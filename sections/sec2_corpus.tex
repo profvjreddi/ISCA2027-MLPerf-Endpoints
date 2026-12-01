@@ -1,0 +1,100 @@
+% source: artifact/analyses/lesson1/ METHOD.md
+% source: artifact/analyses/corpus/results.json (written by artifact/analyses/corpus/analysis.py
+% source: artifact/analyses/lesson3/ noinf_max_bar_share_move_pts (4.58 pts); max computed by
+% source: 'one family' =
+% source: artifact/analyses/lesson1/ sens_excl_inferred.retired_n 13 vs retired_n 12.
+% source: artifact/analyses/lesson1/results.json inf_families (Closed datacenter, the count Sec. III and Fig. 2 use;
+% source: artifact/analyses/corpus/ div_orgs
+% source: artifact/analyses/range/ accelerator_span_closed_hardware_lanes.value.{min,max,decades} (1.0, 11616.0, 4.065 -> 'about four orders of magnitude');
+% source: artifact/analyses/range/ accelerators_per_system_closed.value.{inference_dc,inference_edge,training,hpc,storage,mobile,tiny}.N_entries (1194, 381, 1268, 60, 491, 36, 129) and inference_dc.max (512.0);
+% source: artifact/analyses/range/ classes_union_closed.value.n (6); results_per_class_closed.value.training["other/unknown"] (47);
+% source: artifact/analyses/range/ glyph_size_bins.value.{edges,labels} (1..9, 10..99, 100..999, >=1000); fixed_one_check.value.{mobile,tiny}.fixed_at_1 (1 on every row).
+% source: artifact/analyses/hwclass/ map_strings.value.total (388); results_per_class_per_suite_closed.value.{tiny.microcontroller (291), mobile["NPU/DSP"] (194), inference.ASIC (820), training.ASIC (174)};
+% source: artifact/analyses/spread/ groups_k_ge2.value (1281); spread_all.value.ratio_median (1.0407 -> 4.1%);
+% source: artifact/analyses/spread/ within_org_spread.value.power_rows_removed.ratio_median (1.0148 -> 1.5%);
+% source: artifact/analyses/spread/ server_over_offline_excess.value.k_ge2.point (2.3118 -> about 2.3x).
+% source: artifact/analyses/spread/ spread_all.value.ratio_median 1.0407 (excess over 1); 1.5% = artifact/analyses/spread/
+% source: artifact/analyses/corpus/ corpus_results_total.all_divisions, artifact/analyses/corpus/ div_orgs.overall_normalized, artifact/analyses/corpus/ inf_closed_dc_submitters_by_round
+% source: artifact/analyses/range/ accelerator_span_closed_hardware_lanes
+% source: artifact/analyses/range/ classes_union_closed.n
+% source: artifact/analyses/lesson4/ max_metered_acc_range
+% source: artifact/analyses/generations/ gen_definitions
+% source: artifact/analyses/generations/ gen_definitions, artifact/analyses/generations/ gen_rounds
+% source: artifact/analyses/generations/ representative_workloads
+% source: artifact/analyses/generations/ representative_workloads, artifact/analyses/generations/ representative_new_workloads
+% source: artifact/analyses/lesson1/ llm_first_most_submitted
+% source: artifact/analyses/generations/ ge72_share
+% source: artifact/analyses/generations/ closed_dc_rows_by_gen, artifact/analyses/generations/ ge72_share
+% source: artifact/analyses/generations/ gen_rounds, artifact/analyses/generations/ closed_dc_rows_by_gen, artifact/analyses/generations/ ge72_share
+% source: artifact/analyses/generations/ gen3_ge72_curves
+% source: artifact/analyses/generations/ gen3_curves_on_72way_domain_hardware
+% source: artifact/analyses/generations/ dominant_lowest_weight_precision
+% source: artifact/analyses/corpus/ div_systems.overall_names, artifact/analyses/corpus/ inf_families_all
+% source: artifact/analyses/corpus/ div_span
+\section{AI Serving Workloads and MLPerf Results}
+\label{sec:corpus}
+
+% source: artifact/analyses/lesson1/ inf_families.
+% source: artifact/analyses/halflife/ headline.inf_datacenter.halflife_months 29.2 and METHOD.md split_3dunet_dataset
+% source: artifact/analyses/halflife/ headline.inf_datacenter.ci95_workload_boot;
+% source: artifact/analyses/lesson1/
+\providecommand{\figpanelhead}[2]{{\usefont{T1}{phv}{b}{n}\fontsize{9}{11}\selectfont #1\hspace{0.7em}\fontsize{8.2}{11}\selectfont #2}}
+\begin{figure*}[t]
+  \centering
+  \raggedright\figpanelhead{a}{Submitters per model family, by workload type and era}\par\vspace{2pt}
+  \centering\includegraphics[width=0.95\textwidth]{artifact/figures/fig02_lifecycle/fig_model_heatmap.pdf}\par\vspace{4pt}
+  \begin{minipage}[t]{0.645\textwidth}\raggedright\figpanelhead{b}{Suite coverage per round}\par\vspace{2pt}\includegraphics[width=\linewidth]{artifact/figures/fig02_lifecycle/fig_suite_coverage.pdf}\end{minipage}\hfill
+  \begin{minipage}[t]{0.333\textwidth}\raggedright\figpanelhead{c}{Model half-life}\par\vspace{2pt}\includegraphics[width=\linewidth]{artifact/figures/fig02_lifecycle/fig_halflife.pdf}\end{minipage}
+  \caption{Models turn over in two to two and a half years, and after v5.0 the median submitter ran fewer of the models offered. (a)~Closed datacenter submitters per Inference model family (rows) and round (columns), darker for more, with the generative and stateful eras shaded. A red bar ends a retired family, labeled with its last round's submitters over its busiest round's. (b)~Families offered (gray bars), the median number a submitter ran (dots), and mean coverage, the share of offered families a submitter ran (red line). (c)~Share of a snapshot's workloads still in the suite after a delay, on a log axis, with the SPEC family and TPC dashed. Dots mark half-lives of \val{halflife-training-months} months for Training and \val{halflife-inference-months} for Inference, against \val{halflife-spec-family-months} for the SPEC family (SPEC's benchmarks other than CPU, embedded, graphics, and tools), \val{halflife-spec-months} for SPEC CPU, and \val{halflife-tpc-months} for TPC. A curve can step up at long delays, where few snapshots remain.}
+% source: artifact/analyses/lesson1/ inf_families, artifact/analyses/generations/ type_definitions, artifact/analyses/generations/ era_rounds, artifact/analyses/lesson1/ coverage_by_round, artifact/analyses/lesson1/ coverage_mean_frac_min_through_v5_0, artifact/analyses/lesson1/ coverage_mean_frac_after_v5_0, artifact/analyses/halflife/ headline
+  \label{fig:lifecycle}
+\end{figure*}
+\input{artifact/tables/tab01_generations/table_generations}
+
+To decide what a serving benchmark must measure, we start from what each generation of workloads demands of a system, then turn to the MLPerf results that recorded them.
+% source: artifact/analyses/corpus/ feat_inf_power_closed_dc, artifact/analyses/corpus/ feat_network_division_rounds, artifact/analyses/corpus/ feat_inf_multinode_closed_dc, artifact/analyses/corpus/ feat_interactive_scenario_first
+% source: artifact/analyses/corpus/ div_span, artifact/analyses/corpus/ n_suites
+
+\subsection{How AI Serving Workloads Evolved}
+\label{sec:corpus-evolution}
+
+We group MLPerf's serving workloads by type into the three generations of the introduction (Table~\ref{tab:generations}). Each generation changed the unit of work and the state a server keeps, and with them the part of the system that sets performance. Figure~\ref{fig:lifecycle}a places the \val{inf-families} Inference model families, each a reference model and its variants across rounds, by type and round. An era begins in the round the first workload of its type entered, so the predictive era runs from 2019 to 2023, the generative era from 2023 to 2026, and the stateful era from 2026.
+% source: artifact/analyses/lesson1/ inf_families, artifact/analyses/generations/ gen_rounds
+
+Gen I Predictive covers image, speech, recommendation, and language-encoder models. Each query is answered on its own with no state kept between queries, so a system is judged by its compute throughput and by how well it batches many small inputs, and one server holds the whole model. Predictive workloads stayed in the suite after their era ended, but their share of Closed Inference results fell from \val{predictive-share-v31-pct}\% in v3.1, when Gen~II began, to \val{predictive-share-v61-pct}\% in v6.1.
+% source: artifact/analyses/suites_state/ sens_type_rules.s1.predictive_share_pct (Whisper counted as generative)
+% source: artifact/analyses/lesson1/ inf_families, artifact/analyses/generations/ closed_dc_rows_by_type
+% source: artifact/analyses/generations/ gen_definitions, artifact/analyses/generations/ gen_rounds, artifact/analyses/generations/ representative_workloads
+% source: artifact/analyses/generations/ representative_by_type, artifact/analyses/suites_state/ state_predictive, artifact/analyses/generations/ closed_dc_rows_by_type, artifact/analyses/generations/ ge72_by_type, artifact/analyses/suites_state/ predictive_after_generative_era, artifact/analyses/suites_state/ first_entry_by_suite
+
+Gen II Generative covers LLMs, MoE models, and diffusion models, which produce their output over many steps within one request. GPT-J opened the era in Inference v3.1, and generative workloads also entered Training and Storage. An LLM serves each request in two phases. Prompt processing (prefill) reuses each weight across many input tokens and is bound by compute. Output generation (decode) produces one token at a time and at every step reads the active weights, shared across the batch, and each sequence's KV cache, which lasts for that request only. Because every step repeats these reads, the bandwidth of high-bandwidth memory (HBM) sets the token rate, HBM capacity sets the batch a system can hold, and per-token latency becomes a target of its own. Large models and MoE models outgrew one server (Section~\ref{sec:lesson3}), and their weight precision fell (Section~\ref{sec:lesson2}).
+% source: artifact/analyses/generations/ representative_workloads (gen2; gen3 score 4 each), artifact/analyses/generations/ representative_new_workloads (gen2)
+% source: artifact/analyses/lesson1/ llm_first_most_submitted (v4.1, submitters 15, llm_led_every_round_since true)
+% source: artifact/analyses/generations/ representative_by_type, artifact/analyses/suites_state/ state_generative, artifact/analyses/lesson1/ llm_first_entry, artifact/analyses/suites_state/ first_entry_by_suite, artifact/analyses/generations/ ge72_by_type, artifact/analyses/generations/ ge72_by_type_and_era, artifact/analyses/generations/ precision_by_type
+
+Gen III Stateful agentic serving covers workloads that keep state across requests, either the context of a multi-turn tool-use session, reused across its turns, or the stored data of a retrieval or vector-database workload. Production systems already keep and route KV caches across requests~\cite{kwon2023pagedattention, qin2025mooncake}, so performance also depends on how much context a system can hold across turns and memory tiers, on routing each turn to the worker that holds its context, and on the rack-scale fabric that joins those workers. The stateful era opened in 2026 across four suites (Section~\ref{sec:corpus-breadth}). Storage v3.0 sets the era's start date as the first suite to add a stateful workload. Among Closed datacenter Inference results, Gen~III so far holds two retrieval-augmented generation (RAG) workloads, the end-to-end (E2E) rows at the bottom right of Figure~\ref{fig:lifecycle}a, each run by one submitter. Across the three generations, the state a server keeps for a request grew from none, to one request's KV cache, to tens of thousands of tokens carried through a session, and the systems that serve these workloads grew from single servers to racks.
+% source: artifact/analyses/lesson1/ submitters_matrix (e2e-rag rows, one submitter each in v6.1), artifact/analyses/suites_state/ era_boundaries.stateful_era_start (storage v3.0)
+% source: artifact/analyses/generations/ closed_dc_rows_by_gen, artifact/analyses/generations/ ge72_share (gen1 0 of 3,545; gen2 11 of 4,633; inference_2026 118 of 908 = 13.0%)
+% source: artifact/analyses/generations/ gen3_ge72_curves (0 of 12, max 48), artifact/analyses/generations/ gen3_curves_on_72way_domain_hardware (10 of 12)
+% source: artifact/analyses/generations/ dominant_lowest_weight_precision (gen2 8-bit 80.8% of 1,411 -> most; inference_2026 4-bit 69.4% -> most)
+% source: artifact/analyses/generations/ representative_by_type, artifact/analyses/suites_state/ state_stateful, artifact/analyses/suites_state/ era_boundaries, artifact/analyses/suites_state/ first_entry_by_suite, artifact/analyses/generations/ gen3_ge72_curves, artifact/analyses/generations/ gen3_curves_on_72way_domain_hardware, artifact/analyses/generations/ precision_by_type
+
+\subsection{Eight Years of MLPerf Results}
+\label{sec:corpus-breadth}
+
+MLPerf grew alongside these generations, from one Training suite in December 2018~\cite{mattson2020mlperftraining} to ten suites that share common rules for measurement and review by November 2026~\cite{mattson2020mlperfmicro, mlcommons2026endpointspage}. Training, Inference~\cite{reddi2020mlperfinference}, Endpoints, HPC~\cite{farrell2021mlperfhpc}, and Storage~\cite{balmau2022mlperfstorage} evaluate datacenter systems. Mobile~\cite{reddi2022mlperfmobile}, Tiny~\cite{banbury2021mlperftiny}, Automotive, and Client evaluate devices, and AlgoPerf compares training algorithms. In Figure~\ref{fig:family}, each lane is one suite, with Inference split into datacenter and edge lanes and Automotive and AlgoPerf not drawn, and each dot one published round, sized by its number of Closed results. The suites follow the generations of Section~\ref{sec:corpus-evolution}. Predictive models filled the first rounds of Training, Inference, Mobile, and Tiny, and generative models entered Inference, Training, and Storage from 2023. Stateful workloads arrived in 2026. Storage v3.0 added KV-cache and vector-database workloads, and Inference v6.1 added RAG and an agentic edge workload that times a single-stream replay of recorded multi-turn coding sessions. Endpoints v1.0 added multi-turn curves, which its rules call agentic benchmarks~\cite{mlcommons2026endpointsmultiturn, mlcommons2026endpointsrules}, and Training v6.1 added multi-turn post-training. Endpoints, in the shaded band, branches from the datacenter Inference lane, whose red labels mark the reporting milestones that Section~\ref{sec:lessons} returns to.
+% source: artifact/analyses/corpus/ div_span, artifact/analyses/corpus/ n_suites
+
+Nearly eight years of MLPerf results stand behind this family of suites, \val{corpus-results} results by \val{corpus-submitters} submitters from more than \val{corpus-system-names-floor} distinct system names. Closed datacenter Inference grew from \val{inf-dc-submitters-v07} submitters in v0.7 to \val{inf-dc-submitters-v61} in v6.1, so its trends rest on many competing builders. Across all suites, the submitted systems span six hardware classes, from milliwatt microcontrollers through CPUs and GPUs to custom accelerators, and hold \val{accelerators-per-system-min} to \val{accelerators-per-system-max} accelerators, the largest in Training.
+% source: artifact/analyses/corpus/ div_systems, artifact/analyses/corpus/ corpus_results_total, artifact/analyses/corpus/ div_orgs
+% source: artifact/analyses/corpus/ corpus_results_total.all_divisions, artifact/analyses/corpus/ div_orgs.overall_normalized
+% source: artifact/analyses/corpus/ div_systems.overall_names (2,270 -> more than 2,200), artifact/analyses/corpus/ inf_families_all (28)
+% source: artifact/analyses/corpus/ inf_closed_dc_submitters_by_round
+% source: artifact/analyses/range/ classes_union_closed.n, artifact/analyses/range/ accelerator_span_closed_hardware_lanes
+
+\label{sec:corpus-contents}Hardware alone does not set a result, since the same accelerator gives different results in different hands. Across submitters running the same accelerator on the same benchmark, best results differ by a median of \val{spread-cross-submitter-pct}\%, whereas a submitter's own results in the same group, setting aside power-limited runs, differ by \val{spread-within-submitter-pct}\%. Hosts, memory, cooling, and power limits can also differ within a group, so the \val{spread-cross-submitter-pct}\% gap mixes software and tuning with these differences. A result must therefore declare its software and configuration.
+% source: artifact/analyses/spread/ spread_all.ratio_median
+
+Alongside those disclosures, Inference makes results comparable with one measurement design, set in 2019. The Closed division fixes the reference model, dataset, accuracy target, and latency bounds and changes them only between rounds. The load generator (LoadGen), a library linked into the server under test, issues queries from host memory, timestamps replies, and computes the metric~\cite{reddi2020mlperfinference}, so the clock excludes the network except in the Network division (Section~\ref{sec:endpoints-clusters}). Queries carry no state from one to the next, and the rules prohibit reusing one query's KV cache for another~\cite{mlcommons2026inferencerules}. Each result reports one operating point per scenario. Offline reports throughput, and Server reports the highest Poisson arrival rate that meets a tail-latency bound, with time-to-first-token and per-token bounds for LLMs from Llama 2 70B on. Power is an optional wall-plug measurement at that load~\cite{tschand2025mlperfpower}. The design rests on four assumptions that held in 2019, that the suite is fixed, that queries carry no state, that the system under test is one server, and that one operating point describes a system.
+% source: artifact/analyses/spread/ spread_all.ratio_median, artifact/analyses/spread/ within_org_spread.power_rows_removed.ratio_median, artifact/analyses/spread/ spread_all_ratio_median_ci95, artifact/analyses/spread/ groups_k_ge2
+

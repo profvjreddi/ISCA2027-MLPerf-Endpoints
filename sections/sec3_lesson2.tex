@@ -1,0 +1,31 @@
+% source: artifact/analyses/lesson2/METHOD.md (Workload classes: 70B, 405B dense + 8x7B MoE large; GPT-J and 8B small). Prefill sentence split. No new numbers.
+% source: artifact/analyses/lesson2/results.json, written by artifact/analyses/lesson2/analysis.py
+\subsection{Lesson 2. Memory Traffic in LLM Serving}
+\label{sec:lesson2}
+
+With the LLMs of Gen II, memory traffic came to strongly affect serving speed. Inference's clock covers the memory traffic inside each query, but its second assumption, that queries carry no state between them, leaves out the traffic that grows once a conversation spans many turns, reading context cached by earlier turns and routing each turn to the worker that holds it.
+Because decode speed follows HBM bandwidth and capacity (Section~\ref{sec:corpus-evolution}), system builders adopt larger, faster HBM and cut the bytes per token with lower weight precision.
+
+Two same-generation accelerators in MLPerf's results form a natural experiment. They share rated dense compute and thermal design power, but the larger-memory part has \val{bw-ratio}$\times$ the HBM bandwidth and \val{capacity-ratio}$\times$ the capacity.
+% source: artifact/analyses/lesson2/ rated_flops_ratio, artifact/analyses/lesson2/ rated_tdp_ratio
+% source: artifact/analyses/lesson2/ rated_bw_ratio, artifact/analyses/lesson2/ capacity_ratio, artifact/analyses/lesson2/ rated_flops_ratio, artifact/analyses/lesson2/ bvb_large_llm.median
+% source: artifact/analyses/lesson2/ class_tick_models
+On the large LLMs (Llama 2 70B, Llama 3.1 405B, and Mixtral 8x7B), across \val{bw-large-llm-comparisons} comparisons in which both parts ran the same model, round, and scenario on one node, the best per-accelerator result on the larger-memory part was a median \val{bw-large-llm-median-ratio}$\times$ the best on the smaller part, and no comparison fell below parity (Figure~\ref{fig:bytes}a).
+% source: artifact/analyses/lesson2/ bvb_large_llm.n, artifact/analyses/lesson2/ ss_large_llm.median, artifact/analyses/lesson2/ bvb_non_llm.median
+Within one submitter, which removes most software difference, the median is \val{bw-large-llm-same-submitter-median-ratio}.
+% source: artifact/analyses/lesson2/ ss_large_llm.median
+Non-LLM workloads stay near parity, at a median \val{bw-non-llm-median-ratio} best against best, as compute-bound workloads would.
+% source: artifact/analyses/lesson2/ bvb_non_llm.median
+% source: artifact/analyses/lesson2/ bvb_small_llm_cells_org
+Software and batch size can differ within a comparison, and bandwidth and capacity rise together, so these comparisons show that submitted systems on the part with more bandwidth and capacity ran faster, without separating the two or ruling out other differences.
+
+Lower weight precision cuts memory traffic from the model side, since 4-bit weights read half the bytes of 8-bit weights for each token.
+The share of Closed datacenter results naming 4-bit as their lowest weight precision rose from \val{fp4-share-v50-pct}\% in v5.0 to \val{fp4-share-v61-pct}\% in v6.1 (Figure~\ref{fig:bytes}b).
+% source: artifact/analyses/lesson2/ fp4_share_first_pct, artifact/analyses/lesson2/ fp4_share_last_pct, artifact/analyses/lesson2/ rules_v61_dc_accuracy_targets, artifact/analyses/lesson2/ acc70b_v61_rows
+% source: artifact/analyses/lesson2/ fp4_share_last_pct
+Even on Llama 2 70B, whose sole Closed target in v6.1 is \val{llama2-70b-v61-target-pct}\% of reference quality, nearly every result named 4-bit weights and all cleared the target, so at that accuracy target, the bytes each token moves became the submitter's choice.
+% source: artifact/analyses/lesson2/ rules_v61_dc_accuracy_targets, artifact/analyses/lesson2/ acc70b_v61_rows
+
+\textbf{Takeaway.} With Gen II LLMs, the bytes each token moves strongly affect how fast a system serves, and multi-turn serving adds reads of context cached by earlier turns. Inference neither exercises that reuse nor records a system's memory footprint, and its free-text weight-precision field holds \val{weight-precision-strings-v61} different entries in v6.1.
+% source: artifact/analyses/lesson2/ wdt_distinct_strings
+This means Endpoints must replay multi-turn sessions, so that reaching cached context falls inside each timed turn (Section~\ref{sec:endpoints-sessions}), and should record memory use and precision in structured fields (Section~\ref{sec:discussion}).

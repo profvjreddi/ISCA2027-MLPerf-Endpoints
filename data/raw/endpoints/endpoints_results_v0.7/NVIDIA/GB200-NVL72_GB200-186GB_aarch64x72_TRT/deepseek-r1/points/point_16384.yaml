@@ -1,0 +1,57 @@
+concurrency: 16384
+region: high_throughput
+runtime_settings:
+  load_pattern: concurrency
+  target_concurrency: 16384
+  stream_all_chunks: true
+  min_duration_ms: 1000
+  max_duration_ms: 0
+  min_sample_count: 453200
+  n_samples_to_issue: 453200
+  runtime:
+    scheduler_random_seed: 42
+    dataloader_random_seed: 42
+dataset: perf-test
+run_id: 20260619-232107
+is_pareto_optimal: true
+parallelism:
+  tp: null
+  gen_type: dep8-mtp0
+  sweep_family: pareto-nvl72
+  num_gen_workers: 8
+  num_ctx_workers: 2
+  num_frontends: 4
+  gpus_per_gen: 8
+  gpus_per_ctx: 4
+  total_gpus: 72
+metrics:
+  tps_per_gpu: 5674.79737
+  tps_per_user_sys: 24.938074
+  tps_per_user_tpot: 27.1635
+  system_tps_derived: 408585.410624
+  osl_mean: 3761.786273
+  ttft_p50_ms: 452.520918
+  ttft_p95_ms: 12684.803525
+  ttft_p99_ms: 48314.216886
+  tpot_p50_ms: 36.814107
+  tpot_p95_ms: 37.445176
+  throughput_req_per_s: 108.614733
+  output_tps: 408585.410624
+  duration_s: 4172.546289
+  n_samples_completed: 453200
+source:
+  repo: endpoints-launch
+  cluster: ptyche
+  run_dir: sflow_output/2265812-trtllm_disagg-20260619-232107-2d335b
+  git_sha: b71f8e9
+accuracy:
+  exact_match: 81.495
+  livecodebench: 88.5387
+  status: pass
+warmup:
+  duration_s: 0
+  requests_issued: 0
+  requests_completed: 0
+  data_source: n/a
+  concurrency: 1
+  initialization_steps: []

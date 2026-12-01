@@ -1,0 +1,2002 @@
+{
+ "manifest": {
+  "script": "artifact/analyses/hwclass/analysis.py",
+  "script_sha256": "b559733130da2f8c1a5492ed43d350932213ab68615116d2c1498001108fb298",
+  "command": "/usr/local/bin/python3 analysis.py",
+  "run_utc": "2026-12-02T23:08:10+00:00",
+  "python": "Python 3.14.3",
+  "pandas": "3.0.5",
+  "platform": "macOS-26.4-arm64-arm-64bit-Mach-O",
+  "inputs": {
+   "inference": {
+    "path": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+    "sha256": "0e78368a20df560353c3ecdd3c0c135d1f4fe91dd39cca17aa0c50ed905a162e"
+   },
+   "training": {
+    "path": "training/mlperf_training_all_versions.csv",
+    "sha256": "d2f9a771f8294f8d1961838c67863a340a0c638c6a9691de961db14d4754cf04"
+   },
+   "hpc": {
+    "path": "hpc/mlperf_hpc_all_versions.csv",
+    "sha256": "a8d3ab5f1398da354c9b731f82c3be7436ddb67b685a48c52c5c45767a6fa58c"
+   },
+   "mobile": {
+    "path": "mobile/mlperf_mobile_public.csv",
+    "sha256": "df59b39abfa29c5602d331d4f57899c0ff8c66113baf372c06161b7f75a70200"
+   },
+   "tiny": {
+    "path": "tiny/mlperf_tiny_public.csv",
+    "sha256": "92d210e7b56a396d848dad28c4510f174b66ed75a9bf09eb1292e210c9fcd1a2"
+   },
+   "automotive": {
+    "path": "automotive_and_algoperf/mlperf_automotive_v0.5.csv",
+    "sha256": "aff797978e27549761fc26c5d29a69aa4dc6da4125996a656f9cb37cc4af7f73"
+   }
+  },
+  "outputs": {
+   "hwclass_map.csv": "d55246a7ed294b849fd485e493237f1b8c98e874e7e7df477dbb72ffb2181744"
+  },
+  "code_repo": "not a git repository; script hash recorded instead"
+ },
+ "results": {
+  "map_strings": {
+   "value": {
+    "accelerator": 269,
+    "host": 119,
+    "total": 388
+   },
+   "kind": "count",
+   "filter": "distinct norm_l1 strings: accelerator column on rows that declare one; host-processor column on rows that declare no accelerator",
+   "source": "all six suite files",
+   "note": "the map file is hwclass_map.csv (constructed)"
+  },
+  "map_strings_by_field_class": {
+   "value": {
+    "accelerator": {
+     "GPU": 166,
+     "ASIC": 50,
+     "FPGA": 19,
+     "NPU/DSP": 31,
+     "CPU-only": 1,
+     "microcontroller": 2,
+     "other/unknown": 0
+    },
+    "host": {
+     "GPU": 1,
+     "ASIC": 0,
+     "FPGA": 0,
+     "NPU/DSP": 0,
+     "CPU-only": 99,
+     "microcontroller": 18,
+     "other/unknown": 1
+    }
+   },
+   "kind": "constructed",
+   "field_kinds": {
+    "*.*": "count"
+   },
+   "note": "counts of distinct strings per author-assigned class"
+  },
+  "map_confidence": {
+   "value": {
+    "high": 350,
+    "medium": 34,
+    "low": 4
+   },
+   "kind": "constructed",
+   "field_kinds": {
+    "*": "count"
+   },
+   "N": 388
+  },
+  "map_evidence": {
+   "value": {
+    "documented_family": 220,
+    "in_string": 42,
+    "system_name": 2,
+    "corpus_cooccurrence": 27,
+    "submitter_context": 1,
+    "isa_extension": 2,
+    "declared_fields": 94
+   },
+   "kind": "constructed",
+   "field_kinds": {
+    "*": "count"
+   },
+   "N": 388,
+   "note": "in_string: the string names the class; system_name: every row's system name says fpga or names an FPGA development board; corpus_cooccurrence: a part token of the string also appears in another corpus string that names the class; documented_family: outside product documentation only; submitter_context; isa_extension"
+  },
+  "map_unmatched": {
+   "value": 0,
+   "kind": "count"
+  },
+  "row_hardware_field_coverage": {
+   "value": {
+    "inference": {
+     "accelerator": 13972,
+     "host_only": 49466,
+     "neither": 325,
+     "rows": 63763
+    },
+    "training": {
+     "accelerator": 2655,
+     "host_only": 38,
+     "neither": 47,
+     "rows": 2740
+    },
+    "hpc": {
+     "accelerator": 130,
+     "host_only": 35,
+     "neither": 0,
+     "rows": 165
+    },
+    "mobile": {
+     "accelerator": 292,
+     "host_only": 0,
+     "neither": 0,
+     "rows": 292
+    },
+    "tiny": {
+     "accelerator": 209,
+     "host_only": 446,
+     "neither": 0,
+     "rows": 655
+    },
+    "automotive": {
+     "accelerator": 3,
+     "host_only": 6,
+     "neither": 0,
+     "rows": 9
+    }
+   },
+   "kind": "count",
+   "filter": "corpus universe rows (all divisions; Training deduplicated, Reference excluded; Closed reference rows of Mobile and Tiny excluded)",
+   "note": "rows with neither string are class other/unknown (hardware not recorded)"
+  },
+  "rows_on_low_confidence_strings": {
+   "value": {
+    "inference": 6,
+    "training": 0,
+    "hpc": 0,
+    "mobile": 0,
+    "tiny": 11,
+    "automotive": 0
+   },
+   "kind": "count"
+  },
+  "distinct_accelerator_strings_per_class": {
+   "value": {
+    "l1": {
+     "GPU": 166,
+     "ASIC": 50,
+     "FPGA": 19,
+     "NPU/DSP": 31,
+     "CPU-only": 1,
+     "microcontroller": 2,
+     "other/unknown": 0
+    },
+    "l2": {
+     "GPU": 87,
+     "ASIC": 42,
+     "FPGA": 19,
+     "NPU/DSP": 24,
+     "CPU-only": 1,
+     "microcontroller": 2,
+     "other/unknown": 0
+    },
+    "l1_total": 269,
+    "l2_total": 175,
+    "by_suite_l1": {
+     "inference": {
+      "GPU": 127,
+      "ASIC": 36,
+      "FPGA": 11,
+      "NPU/DSP": 3,
+      "CPU-only": 0,
+      "microcontroller": 0,
+      "other/unknown": 0
+     },
+     "training": {
+      "GPU": 58,
+      "ASIC": 19,
+      "FPGA": 0,
+      "NPU/DSP": 0,
+      "CPU-only": 0,
+      "microcontroller": 0,
+      "other/unknown": 0
+     },
+     "hpc": {
+      "GPU": 12,
+      "ASIC": 0,
+      "FPGA": 0,
+      "NPU/DSP": 0,
+      "CPU-only": 0,
+      "microcontroller": 0,
+      "other/unknown": 0
+     },
+     "mobile": {
+      "GPU": 2,
+      "ASIC": 0,
+      "FPGA": 0,
+      "NPU/DSP": 13,
+      "CPU-only": 1,
+      "microcontroller": 0,
+      "other/unknown": 0
+     },
+     "tiny": {
+      "GPU": 0,
+      "ASIC": 0,
+      "FPGA": 8,
+      "NPU/DSP": 15,
+      "CPU-only": 0,
+      "microcontroller": 2,
+      "other/unknown": 0
+     },
+     "automotive": {
+      "GPU": 2,
+      "ASIC": 0,
+      "FPGA": 0,
+      "NPU/DSP": 0,
+      "CPU-only": 0,
+      "microcontroller": 0,
+      "other/unknown": 0
+     }
+    }
+   },
+   "kind": "count",
+   "filter": "accelerator strings only (rows that declare an accelerator)",
+   "source": "all six suite files",
+   "note": "distinct name strings, not distinct chips: l1 (norm_l1) keeps SKU/memory/partition variants apart (upper bound); l2 (acc_l2) merges most. A string naming several units (mobile 'NPU; CPU; GPU') or two GPU families is one string. l2_total can be below the sum of per-class l2 if one l2 name spans classes"
+  },
+  "distinct_host_strings_per_class_cpu_only_rows": {
+   "value": {
+    "GPU": 1,
+    "ASIC": 0,
+    "FPGA": 0,
+    "NPU/DSP": 0,
+    "CPU-only": 99,
+    "microcontroller": 18,
+    "other/unknown": 1
+   },
+   "kind": "count",
+   "filter": "host-processor strings of rows that declare no accelerator"
+  },
+  "results_per_class_per_suite_closed": {
+   "value": {
+    "inference": {
+     "GPU": 10865,
+     "ASIC": 820,
+     "FPGA": 30,
+     "NPU/DSP": 6,
+     "CPU-only": 952,
+     "microcontroller": 0,
+     "other/unknown": 0
+    },
+    "training": {
+     "GPU": 2449,
+     "ASIC": 174,
+     "FPGA": 0,
+     "NPU/DSP": 0,
+     "CPU-only": 33,
+     "microcontroller": 0,
+     "other/unknown": 47
+    },
+    "hpc": {
+     "GPU": 90,
+     "ASIC": 0,
+     "FPGA": 0,
+     "NPU/DSP": 0,
+     "CPU-only": 12,
+     "microcontroller": 0,
+     "other/unknown": 0
+    },
+    "mobile": {
+     "GPU": 15,
+     "ASIC": 0,
+     "FPGA": 0,
+     "NPU/DSP": 194,
+     "CPU-only": 6,
+     "microcontroller": 0,
+     "other/unknown": 0
+    },
+    "tiny": {
+     "GPU": 0,
+     "ASIC": 0,
+     "FPGA": 12,
+     "NPU/DSP": 99,
+     "CPU-only": 30,
+     "microcontroller": 291,
+     "other/unknown": 0
+    },
+    "automotive": {
+     "GPU": 2,
+     "ASIC": 0,
+     "FPGA": 0,
+     "NPU/DSP": 0,
+     "CPU-only": 0,
+     "microcontroller": 0,
+     "other/unknown": 0
+    },
+    "inference_closed_datacenter": {
+     "GPU": 8156,
+     "ASIC": 327,
+     "FPGA": 14,
+     "NPU/DSP": 0,
+     "CPU-only": 589,
+     "microcontroller": 0,
+     "other/unknown": 0
+    },
+    "inference_closed_edge": {
+     "GPU": 2709,
+     "ASIC": 493,
+     "FPGA": 16,
+     "NPU/DSP": 6,
+     "CPU-only": 363,
+     "microcontroller": 0,
+     "other/unknown": 0
+    }
+   },
+   "kind": "count",
+   "N": {
+    "inference": 12673,
+    "training": 2703,
+    "hpc": 102,
+    "mobile": 215,
+    "tiny": 432,
+    "automotive": 2,
+    "inference_closed_datacenter": 9086,
+    "inference_closed_edge": 3587
+   },
+   "filter": "Closed division (Automotive: Category closed); reference implementations excluded; distinct corpus RESULT_KEYS (Automotive rows); Inference datacenter = track 'datacenter', edge = track contains 'edge'",
+   "source": "all six suite files + hwclass_map.csv (constructed classes)",
+   "note": "kind=count means results were counted, but the class of each result comes from the author-constructed class map (hwclass_map.csv); per-class counts therefore rest on a constructed classification and move if a string is reclassified"
+  },
+  "results_per_class_per_suite_all_divisions": {
+   "value": {
+    "inference": {
+     "GPU": 12961,
+     "ASIC": 932,
+     "FPGA": 43,
+     "NPU/DSP": 9,
+     "CPU-only": 49458,
+     "microcontroller": 0,
+     "other/unknown": 328
+    },
+    "training": {
+     "GPU": 2463,
+     "ASIC": 187,
+     "FPGA": 0,
+     "NPU/DSP": 0,
+     "CPU-only": 38,
+     "microcontroller": 0,
+     "other/unknown": 47
+    },
+    "hpc": {
+     "GPU": 92,
+     "ASIC": 0,
+     "FPGA": 0,
+     "NPU/DSP": 0,
+     "CPU-only": 23,
+     "microcontroller": 0,
+     "other/unknown": 0
+    },
+    "mobile": {
+     "GPU": 24,
+     "ASIC": 0,
+     "FPGA": 0,
+     "NPU/DSP": 196,
+     "CPU-only": 6,
+     "microcontroller": 0,
+     "other/unknown": 0
+    },
+    "tiny": {
+     "GPU": 0,
+     "ASIC": 0,
+     "FPGA": 23,
+     "NPU/DSP": 99,
+     "CPU-only": 34,
+     "microcontroller": 291,
+     "other/unknown": 0
+    },
+    "automotive": {
+     "GPU": 3,
+     "ASIC": 0,
+     "FPGA": 0,
+     "NPU/DSP": 0,
+     "CPU-only": 6,
+     "microcontroller": 0,
+     "other/unknown": 0
+    }
+   },
+   "kind": "count",
+   "N": {
+    "inference": 63731,
+    "training": 2735,
+    "hpc": 115,
+    "mobile": 226,
+    "tiny": 447,
+    "automotive": 9
+   },
+   "filter": "all divisions (Inference includes open and network); same keys and exclusions",
+   "note": "kind=count means results were counted, but the class of each result comes from the author-constructed class map (hwclass_map.csv); per-class counts therefore rest on a constructed classification and move if a string is reclassified"
+  },
+  "results_per_class_inference_all_divisions_excl_open_bulk4": {
+   "value": {
+    "GPU": 11084,
+    "ASIC": 915,
+    "FPGA": 43,
+    "NPU/DSP": 9,
+    "CPU-only": 1159,
+    "microcontroller": 0,
+    "other/unknown": 0
+   },
+   "kind": "count",
+   "filter": "Inference, all divisions, minus Open rows of the four bulk Open submitters (corpus inf_open_bulk4_rows)",
+   "note": "the bulk Open submitters supply most CPU-only Inference results; this shows the class mix without them. kind=count means results were counted, but the class of each result comes from the author-constructed class map (hwclass_map.csv); per-class counts therefore rest on a constructed classification and move if a string is reclassified"
+  },
+  "results_share_per_class_per_suite_closed": {
+   "value": {
+    "inference": {
+     "GPU": 0.857,
+     "ASIC": 0.065,
+     "FPGA": 0.002,
+     "NPU/DSP": 0.0,
+     "CPU-only": 0.075
+    },
+    "training": {
+     "GPU": 0.906,
+     "ASIC": 0.064,
+     "CPU-only": 0.012,
+     "other/unknown": 0.017
+    },
+    "hpc": {
+     "GPU": 0.882,
+     "CPU-only": 0.118
+    },
+    "mobile": {
+     "GPU": 0.07,
+     "NPU/DSP": 0.902,
+     "CPU-only": 0.028
+    },
+    "tiny": {
+     "FPGA": 0.028,
+     "NPU/DSP": 0.229,
+     "CPU-only": 0.069,
+     "microcontroller": 0.674
+    },
+    "automotive": {
+     "GPU": 1.0
+    },
+    "inference_closed_datacenter": {
+     "GPU": 0.898,
+     "ASIC": 0.036,
+     "FPGA": 0.002,
+     "CPU-only": 0.065
+    },
+    "inference_closed_edge": {
+     "GPU": 0.755,
+     "ASIC": 0.137,
+     "FPGA": 0.004,
+     "NPU/DSP": 0.002,
+     "CPU-only": 0.101
+    }
+   },
+   "kind": "derived",
+   "formula": "results_per_class_per_suite_closed[suite][class] / sum over classes, 3 dp; classes with 0 omitted",
+   "note": "kind=count means results were counted, but the class of each result comes from the author-constructed class map (hwclass_map.csv); per-class counts therefore rest on a constructed classification and move if a string is reclassified"
+  },
+  "classes_present_by_suite": {
+   "value": {
+    "inference": [
+     "GPU",
+     "ASIC",
+     "FPGA",
+     "NPU/DSP",
+     "CPU-only",
+     "other/unknown"
+    ],
+    "training": [
+     "GPU",
+     "ASIC",
+     "CPU-only",
+     "other/unknown"
+    ],
+    "hpc": [
+     "GPU",
+     "CPU-only"
+    ],
+    "mobile": [
+     "GPU",
+     "NPU/DSP",
+     "CPU-only"
+    ],
+    "tiny": [
+     "FPGA",
+     "NPU/DSP",
+     "CPU-only",
+     "microcontroller"
+    ],
+    "automotive": [
+     "GPU",
+     "CPU-only"
+    ]
+   },
+   "kind": "count",
+   "filter": "class has at least one result in any division",
+   "note": "kind=count means results were counted, but the class of each result comes from the author-constructed class map (hwclass_map.csv); per-class counts therefore rest on a constructed classification and move if a string is reclassified"
+  },
+  "suites_per_class": {
+   "value": {
+    "GPU": 5,
+    "ASIC": 2,
+    "FPGA": 2,
+    "NPU/DSP": 3,
+    "CPU-only": 6,
+    "microcontroller": 1,
+    "other/unknown": 2
+   },
+   "kind": "count",
+   "note": "number of the six suites with the class. kind=count means results were counted, but the class of each result comes from the author-constructed class map (hwclass_map.csv); per-class counts therefore rest on a constructed classification and move if a string is reclassified"
+  },
+  "classes_present_by_suite_closed": {
+   "value": {
+    "inference": [
+     "GPU",
+     "ASIC",
+     "FPGA",
+     "NPU/DSP",
+     "CPU-only"
+    ],
+    "training": [
+     "GPU",
+     "ASIC",
+     "CPU-only",
+     "other/unknown"
+    ],
+    "hpc": [
+     "GPU",
+     "CPU-only"
+    ],
+    "mobile": [
+     "GPU",
+     "NPU/DSP",
+     "CPU-only"
+    ],
+    "tiny": [
+     "FPGA",
+     "NPU/DSP",
+     "CPU-only",
+     "microcontroller"
+    ],
+    "automotive": [
+     "GPU"
+    ]
+   },
+   "kind": "count",
+   "note": "kind=count means results were counted, but the class of each result comes from the author-constructed class map (hwclass_map.csv); per-class counts therefore rest on a constructed classification and move if a string is reclassified"
+  },
+  "inference_closed_npu_dsp_cell": {
+   "value": {
+    "results": 6,
+    "submitters": 1,
+    "systems": 1,
+    "rounds": [
+     "v3.1"
+    ]
+   },
+   "kind": "count",
+   "field_kinds": {
+    "rounds": "declared"
+   },
+   "filter": "Closed Inference results classed NPU/DSP (all tracks)",
+   "note": "a cell this small describes one submission, not a class trend. kind=count means results were counted, but the class of each result comes from the author-constructed class map (hwclass_map.csv); per-class counts therefore rest on a constructed classification and move if a string is reclassified"
+  },
+  "sens_unrecorded_hardware_closed_by_system_name": {
+   "value": {
+    "training": {
+     "results": 47,
+     "rounds": [
+      "v0.5"
+     ],
+     "by_system_name_class": {
+      "GPU": 28,
+      "ASIC": 11,
+      "CPU-only": 8
+     }
+    }
+   },
+   "kind": "constructed",
+   "field_kinds": {
+    "*.results": "count",
+    "*.rounds": "declared",
+    "*.by_system_name_class": "count"
+   },
+   "filter": "Closed results whose rows carry neither an accelerator nor a host-processor string",
+   "note": "default counts keep these as other/unknown; this reclassifies them from the system name with SYS_RULES (constructed). Training v0.5 is the main case"
+  },
+  "sens_closed_cpu_only_with_accelerator_in_system_name": {
+   "value": {
+    "inference": {
+     "results": 70,
+     "of_cpu_only": 952,
+     "rounds": [
+      "v0.7",
+      "v1.0",
+      "v1.1",
+      "v2.0",
+      "v2.1",
+      "v3.0",
+      "v3.1"
+     ]
+    },
+    "training": {
+     "results": 0,
+     "of_cpu_only": 33,
+     "rounds": []
+    },
+    "hpc": {
+     "results": 0,
+     "of_cpu_only": 12,
+     "rounds": []
+    },
+    "mobile": {
+     "results": 0,
+     "of_cpu_only": 6,
+     "rounds": []
+    },
+    "tiny": {
+     "results": 0,
+     "of_cpu_only": 30,
+     "rounds": []
+    },
+    "automotive": {
+     "results": 0,
+     "of_cpu_only": 0,
+     "rounds": []
+    }
+   },
+   "kind": "count",
+   "field_kinds": {
+    "*.rounds": "declared"
+   },
+   "filter": "Closed CPU-only results whose system name matches the product-name pattern _acc_name in analysis.py",
+   "note": "such results may have run on the host CPU of an accelerator board; the record declares no accelerator"
+  },
+  "closed_results_per_class_per_round": {
+   "value": {
+    "inference": {
+     "v0.5": {
+      "GPU": 50,
+      "ASIC": 36,
+      "FPGA": 2,
+      "NPU/DSP": 0,
+      "CPU-only": 12,
+      "microcontroller": 0,
+      "other/unknown": 0
+     },
+     "v0.7": {
+      "GPU": 632,
+      "ASIC": 4,
+      "FPGA": 10,
+      "NPU/DSP": 0,
+      "CPU-only": 61,
+      "microcontroller": 0,
+      "other/unknown": 0
+     },
+     "v1.0": {
+      "GPU": 883,
+      "ASIC": 32,
+      "FPGA": 12,
+      "NPU/DSP": 0,
+      "CPU-only": 70,
+      "microcontroller": 0,
+      "other/unknown": 0
+     },
+     "v1.1": {
+      "GPU": 1078,
+      "ASIC": 58,
+      "FPGA": 4,
+      "NPU/DSP": 0,
+      "CPU-only": 90,
+      "microcontroller": 0,
+      "other/unknown": 0
+     },
+     "v2.0": {
+      "GPU": 1385,
+      "ASIC": 208,
+      "FPGA": 2,
+      "NPU/DSP": 0,
+      "CPU-only": 39,
+      "microcontroller": 0,
+      "other/unknown": 0
+     },
+     "v2.1": {
+      "GPU": 958,
+      "ASIC": 84,
+      "FPGA": 0,
+      "NPU/DSP": 0,
+      "CPU-only": 50,
+      "microcontroller": 0,
+      "other/unknown": 0
+     },
+     "v3.0": {
+      "GPU": 1078,
+      "ASIC": 195,
+      "FPGA": 0,
+      "NPU/DSP": 0,
+      "CPU-only": 78,
+      "microcontroller": 0,
+      "other/unknown": 0
+     },
+     "v3.1": {
+      "GPU": 1049,
+      "ASIC": 97,
+      "FPGA": 0,
+      "NPU/DSP": 6,
+      "CPU-only": 178,
+      "microcontroller": 0,
+      "other/unknown": 0
+     },
+     "v4.0": {
+      "GPU": 696,
+      "ASIC": 89,
+      "FPGA": 0,
+      "NPU/DSP": 0,
+      "CPU-only": 83,
+      "microcontroller": 0,
+      "other/unknown": 0
+     },
+     "v4.1": {
+      "GPU": 765,
+      "ASIC": 15,
+      "FPGA": 0,
+      "NPU/DSP": 0,
+      "CPU-only": 79,
+      "microcontroller": 0,
+      "other/unknown": 0
+     },
+     "v5.0": {
+      "GPU": 847,
+      "ASIC": 2,
+      "FPGA": 0,
+      "NPU/DSP": 0,
+      "CPU-only": 67,
+      "microcontroller": 0,
+      "other/unknown": 0
+     },
+     "v5.1": {
+      "GPU": 527,
+      "ASIC": 0,
+      "FPGA": 0,
+      "NPU/DSP": 0,
+      "CPU-only": 82,
+      "microcontroller": 0,
+      "other/unknown": 0
+     },
+     "v6.0": {
+      "GPU": 474,
+      "ASIC": 0,
+      "FPGA": 0,
+      "NPU/DSP": 0,
+      "CPU-only": 30,
+      "microcontroller": 0,
+      "other/unknown": 0
+     },
+     "v6.1": {
+      "GPU": 443,
+      "ASIC": 0,
+      "FPGA": 0,
+      "NPU/DSP": 0,
+      "CPU-only": 33,
+      "microcontroller": 0,
+      "other/unknown": 0
+     }
+    },
+    "training": {
+     "v0.5": {
+      "GPU": 0,
+      "ASIC": 0,
+      "FPGA": 0,
+      "NPU/DSP": 0,
+      "CPU-only": 0,
+      "microcontroller": 0,
+      "other/unknown": 47
+     },
+     "v0.6": {
+      "GPU": 34,
+      "ASIC": 26,
+      "FPGA": 0,
+      "NPU/DSP": 0,
+      "CPU-only": 2,
+      "microcontroller": 0,
+      "other/unknown": 0
+     },
+     "v0.7": {
+      "GPU": 91,
+      "ASIC": 35,
+      "FPGA": 0,
+      "NPU/DSP": 0,
+      "CPU-only": 7,
+      "microcontroller": 0,
+      "other/unknown": 0
+     },
+     "v1.0": {
+      "GPU": 109,
+      "ASIC": 26,
+      "FPGA": 0,
+      "NPU/DSP": 0,
+      "CPU-only": 9,
+      "microcontroller": 0,
+      "other/unknown": 0
+     },
+     "v1.1": {
+      "GPU": 163,
+      "ASIC": 17,
+      "FPGA": 0,
+      "NPU/DSP": 0,
+      "CPU-only": 0,
+      "microcontroller": 0,
+      "other/unknown": 0
+     },
+     "v2.0": {
+      "GPU": 231,
+      "ASIC": 26,
+      "FPGA": 0,
+      "NPU/DSP": 0,
+      "CPU-only": 0,
+      "microcontroller": 0,
+      "other/unknown": 0
+     },
+     "v2.1": {
+      "GPU": 184,
+      "ASIC": 4,
+      "FPGA": 0,
+      "NPU/DSP": 0,
+      "CPU-only": 6,
+      "microcontroller": 0,
+      "other/unknown": 0
+     },
+     "v3.0": {
+      "GPU": 244,
+      "ASIC": 10,
+      "FPGA": 0,
+      "NPU/DSP": 0,
+      "CPU-only": 4,
+      "microcontroller": 0,
+      "other/unknown": 0
+     },
+     "v3.1": {
+      "GPU": 194,
+      "ASIC": 8,
+      "FPGA": 0,
+      "NPU/DSP": 0,
+      "CPU-only": 5,
+      "microcontroller": 0,
+      "other/unknown": 0
+     },
+     "v4.0": {
+      "GPU": 199,
+      "ASIC": 6,
+      "FPGA": 0,
+      "NPU/DSP": 0,
+      "CPU-only": 0,
+      "microcontroller": 0,
+      "other/unknown": 0
+     },
+     "v4.1": {
+      "GPU": 142,
+      "ASIC": 11,
+      "FPGA": 0,
+      "NPU/DSP": 0,
+      "CPU-only": 0,
+      "microcontroller": 0,
+      "other/unknown": 0
+     },
+     "v5.0": {
+      "GPU": 200,
+      "ASIC": 1,
+      "FPGA": 0,
+      "NPU/DSP": 0,
+      "CPU-only": 0,
+      "microcontroller": 0,
+      "other/unknown": 0
+     },
+     "v5.1": {
+      "GPU": 185,
+      "ASIC": 0,
+      "FPGA": 0,
+      "NPU/DSP": 0,
+      "CPU-only": 0,
+      "microcontroller": 0,
+      "other/unknown": 0
+     },
+     "v6.0": {
+      "GPU": 227,
+      "ASIC": 0,
+      "FPGA": 0,
+      "NPU/DSP": 0,
+      "CPU-only": 0,
+      "microcontroller": 0,
+      "other/unknown": 0
+     },
+     "v6.1": {
+      "GPU": 246,
+      "ASIC": 4,
+      "FPGA": 0,
+      "NPU/DSP": 0,
+      "CPU-only": 0,
+      "microcontroller": 0,
+      "other/unknown": 0
+     }
+    },
+    "hpc": {
+     "v0.7": {
+      "GPU": 8,
+      "ASIC": 0,
+      "FPGA": 0,
+      "NPU/DSP": 0,
+      "CPU-only": 3,
+      "microcontroller": 0,
+      "other/unknown": 0
+     },
+     "v1.0": {
+      "GPU": 33,
+      "ASIC": 0,
+      "FPGA": 0,
+      "NPU/DSP": 0,
+      "CPU-only": 3,
+      "microcontroller": 0,
+      "other/unknown": 0
+     },
+     "v2.0": {
+      "GPU": 25,
+      "ASIC": 0,
+      "FPGA": 0,
+      "NPU/DSP": 0,
+      "CPU-only": 3,
+      "microcontroller": 0,
+      "other/unknown": 0
+     },
+     "v3.0": {
+      "GPU": 24,
+      "ASIC": 0,
+      "FPGA": 0,
+      "NPU/DSP": 0,
+      "CPU-only": 3,
+      "microcontroller": 0,
+      "other/unknown": 0
+     }
+    },
+    "mobile": {
+     "v0.7": {
+      "GPU": 5,
+      "ASIC": 0,
+      "FPGA": 0,
+      "NPU/DSP": 14,
+      "CPU-only": 0,
+      "microcontroller": 0,
+      "other/unknown": 0
+     },
+     "v1.0": {
+      "GPU": 5,
+      "ASIC": 0,
+      "FPGA": 0,
+      "NPU/DSP": 15,
+      "CPU-only": 0,
+      "microcontroller": 0,
+      "other/unknown": 0
+     },
+     "v1.1": {
+      "GPU": 5,
+      "ASIC": 0,
+      "FPGA": 0,
+      "NPU/DSP": 10,
+      "CPU-only": 0,
+      "microcontroller": 0,
+      "other/unknown": 0
+     },
+     "v2.0": {
+      "GPU": 0,
+      "ASIC": 0,
+      "FPGA": 0,
+      "NPU/DSP": 12,
+      "CPU-only": 0,
+      "microcontroller": 0,
+      "other/unknown": 0
+     },
+     "v2.1": {
+      "GPU": 0,
+      "ASIC": 0,
+      "FPGA": 0,
+      "NPU/DSP": 15,
+      "CPU-only": 0,
+      "microcontroller": 0,
+      "other/unknown": 0
+     },
+     "v3.0": {
+      "GPU": 0,
+      "ASIC": 0,
+      "FPGA": 0,
+      "NPU/DSP": 24,
+      "CPU-only": 0,
+      "microcontroller": 0,
+      "other/unknown": 0
+     },
+     "v3.1": {
+      "GPU": 0,
+      "ASIC": 0,
+      "FPGA": 0,
+      "NPU/DSP": 12,
+      "CPU-only": 6,
+      "microcontroller": 0,
+      "other/unknown": 0
+     },
+     "v4.0": {
+      "GPU": 0,
+      "ASIC": 0,
+      "FPGA": 0,
+      "NPU/DSP": 39,
+      "CPU-only": 0,
+      "microcontroller": 0,
+      "other/unknown": 0
+     },
+     "v4.1": {
+      "GPU": 0,
+      "ASIC": 0,
+      "FPGA": 0,
+      "NPU/DSP": 19,
+      "CPU-only": 0,
+      "microcontroller": 0,
+      "other/unknown": 0
+     },
+     "v5.0": {
+      "GPU": 0,
+      "ASIC": 0,
+      "FPGA": 0,
+      "NPU/DSP": 27,
+      "CPU-only": 0,
+      "microcontroller": 0,
+      "other/unknown": 0
+     },
+     "v6.0": {
+      "GPU": 0,
+      "ASIC": 0,
+      "FPGA": 0,
+      "NPU/DSP": 7,
+      "CPU-only": 0,
+      "microcontroller": 0,
+      "other/unknown": 0
+     }
+    },
+    "tiny": {
+     "v0.5": {
+      "GPU": 0,
+      "ASIC": 0,
+      "FPGA": 0,
+      "NPU/DSP": 1,
+      "CPU-only": 8,
+      "microcontroller": 4,
+      "other/unknown": 0
+     },
+     "v0.7": {
+      "GPU": 0,
+      "ASIC": 0,
+      "FPGA": 0,
+      "NPU/DSP": 6,
+      "CPU-only": 0,
+      "microcontroller": 41,
+      "other/unknown": 0
+     },
+     "v1.0": {
+      "GPU": 0,
+      "ASIC": 0,
+      "FPGA": 0,
+      "NPU/DSP": 19,
+      "CPU-only": 0,
+      "microcontroller": 40,
+      "other/unknown": 0
+     },
+     "v1.1": {
+      "GPU": 0,
+      "ASIC": 0,
+      "FPGA": 9,
+      "NPU/DSP": 6,
+      "CPU-only": 0,
+      "microcontroller": 96,
+      "other/unknown": 0
+     },
+     "v1.2": {
+      "GPU": 0,
+      "ASIC": 0,
+      "FPGA": 1,
+      "NPU/DSP": 10,
+      "CPU-only": 2,
+      "microcontroller": 60,
+      "other/unknown": 0
+     },
+     "v1.3": {
+      "GPU": 0,
+      "ASIC": 0,
+      "FPGA": 1,
+      "NPU/DSP": 15,
+      "CPU-only": 8,
+      "microcontroller": 19,
+      "other/unknown": 0
+     },
+     "v1.4": {
+      "GPU": 0,
+      "ASIC": 0,
+      "FPGA": 1,
+      "NPU/DSP": 42,
+      "CPU-only": 12,
+      "microcontroller": 31,
+      "other/unknown": 0
+     }
+    },
+    "automotive": {
+     "v0.5": {
+      "GPU": 2,
+      "ASIC": 0,
+      "FPGA": 0,
+      "NPU/DSP": 0,
+      "CPU-only": 0,
+      "microcontroller": 0,
+      "other/unknown": 0
+     }
+    },
+    "inference_closed_datacenter": {
+     "v0.7": {
+      "GPU": 464,
+      "ASIC": 0,
+      "FPGA": 4,
+      "NPU/DSP": 0,
+      "CPU-only": 41,
+      "microcontroller": 0,
+      "other/unknown": 0
+     },
+     "v1.0": {
+      "GPU": 579,
+      "ASIC": 8,
+      "FPGA": 6,
+      "NPU/DSP": 0,
+      "CPU-only": 50,
+      "microcontroller": 0,
+      "other/unknown": 0
+     },
+     "v1.1": {
+      "GPU": 696,
+      "ASIC": 16,
+      "FPGA": 2,
+      "NPU/DSP": 0,
+      "CPU-only": 56,
+      "microcontroller": 0,
+      "other/unknown": 0
+     },
+     "v2.0": {
+      "GPU": 854,
+      "ASIC": 84,
+      "FPGA": 2,
+      "NPU/DSP": 0,
+      "CPU-only": 18,
+      "microcontroller": 0,
+      "other/unknown": 0
+     },
+     "v2.1": {
+      "GPU": 617,
+      "ASIC": 34,
+      "FPGA": 0,
+      "NPU/DSP": 0,
+      "CPU-only": 14,
+      "microcontroller": 0,
+      "other/unknown": 0
+     },
+     "v3.0": {
+      "GPU": 811,
+      "ASIC": 81,
+      "FPGA": 0,
+      "NPU/DSP": 0,
+      "CPU-only": 45,
+      "microcontroller": 0,
+      "other/unknown": 0
+     },
+     "v3.1": {
+      "GPU": 697,
+      "ASIC": 46,
+      "FPGA": 0,
+      "NPU/DSP": 0,
+      "CPU-only": 54,
+      "microcontroller": 0,
+      "other/unknown": 0
+     },
+     "v4.0": {
+      "GPU": 554,
+      "ASIC": 50,
+      "FPGA": 0,
+      "NPU/DSP": 0,
+      "CPU-only": 65,
+      "microcontroller": 0,
+      "other/unknown": 0
+     },
+     "v4.1": {
+      "GPU": 734,
+      "ASIC": 6,
+      "FPGA": 0,
+      "NPU/DSP": 0,
+      "CPU-only": 79,
+      "microcontroller": 0,
+      "other/unknown": 0
+     },
+     "v5.0": {
+      "GPU": 806,
+      "ASIC": 2,
+      "FPGA": 0,
+      "NPU/DSP": 0,
+      "CPU-only": 49,
+      "microcontroller": 0,
+      "other/unknown": 0
+     },
+     "v5.1": {
+      "GPU": 493,
+      "ASIC": 0,
+      "FPGA": 0,
+      "NPU/DSP": 0,
+      "CPU-only": 61,
+      "microcontroller": 0,
+      "other/unknown": 0
+     },
+     "v6.0": {
+      "GPU": 427,
+      "ASIC": 0,
+      "FPGA": 0,
+      "NPU/DSP": 0,
+      "CPU-only": 24,
+      "microcontroller": 0,
+      "other/unknown": 0
+     },
+     "v6.1": {
+      "GPU": 424,
+      "ASIC": 0,
+      "FPGA": 0,
+      "NPU/DSP": 0,
+      "CPU-only": 33,
+      "microcontroller": 0,
+      "other/unknown": 0
+     }
+    },
+    "inference_closed_edge": {
+     "v0.5": {
+      "GPU": 50,
+      "ASIC": 36,
+      "FPGA": 2,
+      "NPU/DSP": 0,
+      "CPU-only": 12,
+      "microcontroller": 0,
+      "other/unknown": 0
+     },
+     "v0.7": {
+      "GPU": 168,
+      "ASIC": 4,
+      "FPGA": 6,
+      "NPU/DSP": 0,
+      "CPU-only": 20,
+      "microcontroller": 0,
+      "other/unknown": 0
+     },
+     "v1.0": {
+      "GPU": 304,
+      "ASIC": 24,
+      "FPGA": 6,
+      "NPU/DSP": 0,
+      "CPU-only": 20,
+      "microcontroller": 0,
+      "other/unknown": 0
+     },
+     "v1.1": {
+      "GPU": 382,
+      "ASIC": 42,
+      "FPGA": 2,
+      "NPU/DSP": 0,
+      "CPU-only": 34,
+      "microcontroller": 0,
+      "other/unknown": 0
+     },
+     "v2.0": {
+      "GPU": 531,
+      "ASIC": 124,
+      "FPGA": 0,
+      "NPU/DSP": 0,
+      "CPU-only": 21,
+      "microcontroller": 0,
+      "other/unknown": 0
+     },
+     "v2.1": {
+      "GPU": 341,
+      "ASIC": 50,
+      "FPGA": 0,
+      "NPU/DSP": 0,
+      "CPU-only": 36,
+      "microcontroller": 0,
+      "other/unknown": 0
+     },
+     "v3.0": {
+      "GPU": 267,
+      "ASIC": 114,
+      "FPGA": 0,
+      "NPU/DSP": 0,
+      "CPU-only": 33,
+      "microcontroller": 0,
+      "other/unknown": 0
+     },
+     "v3.1": {
+      "GPU": 352,
+      "ASIC": 51,
+      "FPGA": 0,
+      "NPU/DSP": 6,
+      "CPU-only": 124,
+      "microcontroller": 0,
+      "other/unknown": 0
+     },
+     "v4.0": {
+      "GPU": 142,
+      "ASIC": 39,
+      "FPGA": 0,
+      "NPU/DSP": 0,
+      "CPU-only": 18,
+      "microcontroller": 0,
+      "other/unknown": 0
+     },
+     "v4.1": {
+      "GPU": 31,
+      "ASIC": 9,
+      "FPGA": 0,
+      "NPU/DSP": 0,
+      "CPU-only": 0,
+      "microcontroller": 0,
+      "other/unknown": 0
+     },
+     "v5.0": {
+      "GPU": 41,
+      "ASIC": 0,
+      "FPGA": 0,
+      "NPU/DSP": 0,
+      "CPU-only": 18,
+      "microcontroller": 0,
+      "other/unknown": 0
+     },
+     "v5.1": {
+      "GPU": 34,
+      "ASIC": 0,
+      "FPGA": 0,
+      "NPU/DSP": 0,
+      "CPU-only": 21,
+      "microcontroller": 0,
+      "other/unknown": 0
+     },
+     "v6.0": {
+      "GPU": 47,
+      "ASIC": 0,
+      "FPGA": 0,
+      "NPU/DSP": 0,
+      "CPU-only": 6,
+      "microcontroller": 0,
+      "other/unknown": 0
+     },
+     "v6.1": {
+      "GPU": 19,
+      "ASIC": 0,
+      "FPGA": 0,
+      "NPU/DSP": 0,
+      "CPU-only": 0,
+      "microcontroller": 0,
+      "other/unknown": 0
+     }
+    }
+   },
+   "kind": "count",
+   "N": {
+    "inference": {
+     "v0.5": 100,
+     "v0.7": 707,
+     "v1.0": 997,
+     "v1.1": 1230,
+     "v2.0": 1634,
+     "v2.1": 1092,
+     "v3.0": 1351,
+     "v3.1": 1330,
+     "v4.0": 868,
+     "v4.1": 859,
+     "v5.0": 916,
+     "v5.1": 609,
+     "v6.0": 504,
+     "v6.1": 476
+    },
+    "training": {
+     "v0.5": 47,
+     "v0.6": 62,
+     "v0.7": 133,
+     "v1.0": 144,
+     "v1.1": 180,
+     "v2.0": 257,
+     "v2.1": 194,
+     "v3.0": 258,
+     "v3.1": 207,
+     "v4.0": 205,
+     "v4.1": 153,
+     "v5.0": 201,
+     "v5.1": 185,
+     "v6.0": 227,
+     "v6.1": 250
+    },
+    "hpc": {
+     "v0.7": 11,
+     "v1.0": 36,
+     "v2.0": 28,
+     "v3.0": 27
+    },
+    "mobile": {
+     "v0.7": 19,
+     "v1.0": 20,
+     "v1.1": 15,
+     "v2.0": 12,
+     "v2.1": 15,
+     "v3.0": 24,
+     "v3.1": 18,
+     "v4.0": 39,
+     "v4.1": 19,
+     "v5.0": 27,
+     "v6.0": 7
+    },
+    "tiny": {
+     "v0.5": 13,
+     "v0.7": 47,
+     "v1.0": 59,
+     "v1.1": 111,
+     "v1.2": 73,
+     "v1.3": 43,
+     "v1.4": 86
+    },
+    "automotive": {
+     "v0.5": 2
+    },
+    "inference_closed_datacenter": {
+     "v0.7": 509,
+     "v1.0": 643,
+     "v1.1": 770,
+     "v2.0": 958,
+     "v2.1": 665,
+     "v3.0": 937,
+     "v3.1": 797,
+     "v4.0": 669,
+     "v4.1": 819,
+     "v5.0": 857,
+     "v5.1": 554,
+     "v6.0": 451,
+     "v6.1": 457
+    },
+    "inference_closed_edge": {
+     "v0.5": 100,
+     "v0.7": 198,
+     "v1.0": 354,
+     "v1.1": 460,
+     "v2.0": 676,
+     "v2.1": 427,
+     "v3.0": 414,
+     "v3.1": 533,
+     "v4.0": 199,
+     "v4.1": 40,
+     "v5.0": 59,
+     "v5.1": 55,
+     "v6.0": 53,
+     "v6.1": 19
+    }
+   },
+   "filter": "as results_per_class_per_suite_closed, split by round; rounds with no Closed result omitted",
+   "note": "kind=count means results were counted, but the class of each result comes from the author-constructed class map (hwclass_map.csv); per-class counts therefore rest on a constructed classification and move if a string is reclassified"
+  },
+  "closed_distinct_classes_per_round": {
+   "value": {
+    "inference": {
+     "v0.5": 4,
+     "v0.7": 4,
+     "v1.0": 4,
+     "v1.1": 4,
+     "v2.0": 4,
+     "v2.1": 3,
+     "v3.0": 3,
+     "v3.1": 4,
+     "v4.0": 3,
+     "v4.1": 3,
+     "v5.0": 3,
+     "v5.1": 2,
+     "v6.0": 2,
+     "v6.1": 2
+    },
+    "training": {
+     "v0.5": 0,
+     "v0.6": 3,
+     "v0.7": 3,
+     "v1.0": 3,
+     "v1.1": 2,
+     "v2.0": 2,
+     "v2.1": 3,
+     "v3.0": 3,
+     "v3.1": 3,
+     "v4.0": 2,
+     "v4.1": 2,
+     "v5.0": 2,
+     "v5.1": 1,
+     "v6.0": 1,
+     "v6.1": 2
+    },
+    "hpc": {
+     "v0.7": 2,
+     "v1.0": 2,
+     "v2.0": 2,
+     "v3.0": 2
+    },
+    "mobile": {
+     "v0.7": 2,
+     "v1.0": 2,
+     "v1.1": 2,
+     "v2.0": 1,
+     "v2.1": 1,
+     "v3.0": 1,
+     "v3.1": 2,
+     "v4.0": 1,
+     "v4.1": 1,
+     "v5.0": 1,
+     "v6.0": 1
+    },
+    "tiny": {
+     "v0.5": 3,
+     "v0.7": 2,
+     "v1.0": 2,
+     "v1.1": 3,
+     "v1.2": 4,
+     "v1.3": 4,
+     "v1.4": 4
+    },
+    "automotive": {
+     "v0.5": 1
+    },
+    "inference_closed_datacenter": {
+     "v0.7": 3,
+     "v1.0": 4,
+     "v1.1": 4,
+     "v2.0": 4,
+     "v2.1": 3,
+     "v3.0": 3,
+     "v3.1": 3,
+     "v4.0": 3,
+     "v4.1": 3,
+     "v5.0": 3,
+     "v5.1": 2,
+     "v6.0": 2,
+     "v6.1": 2
+    },
+    "inference_closed_edge": {
+     "v0.5": 4,
+     "v0.7": 4,
+     "v1.0": 4,
+     "v1.1": 4,
+     "v2.0": 3,
+     "v2.1": 3,
+     "v3.0": 3,
+     "v3.1": 4,
+     "v4.0": 3,
+     "v4.1": 2,
+     "v5.0": 2,
+     "v5.1": 2,
+     "v6.0": 2,
+     "v6.1": 1
+    }
+   },
+   "kind": "count",
+   "note": "known classes (other/unknown not counted) with >= 1 result. kind=count means results were counted, but the class of each result comes from the author-constructed class map (hwclass_map.csv); per-class counts therefore rest on a constructed classification and move if a string is reclassified"
+  },
+  "concentration_closed_dc_inference_by_round": {
+   "value": {
+    "v0.7": {
+     "N_results": 509,
+     "largest_class": "GPU",
+     "largest_class_results": 464,
+     "largest_class_share": 0.912,
+     "largest_vendor_results": 464,
+     "largest_vendor_share": 0.912,
+     "results_unattributed_vendor": 0,
+     "results_multi_vendor_string": 0,
+     "distinct_classes": 3,
+     "distinct_vendors": 4,
+     "hhi_class": 0.838,
+     "hhi_vendor_attributed": 0.838,
+     "N_systems": 52,
+     "largest_class_share_by_system": 0.692,
+     "largest_vendor_share_by_system": 0.692
+    },
+    "v1.0": {
+     "N_results": 643,
+     "largest_class": "GPU",
+     "largest_class_results": 579,
+     "largest_class_share": 0.9,
+     "largest_vendor_results": 579,
+     "largest_vendor_share": 0.9,
+     "results_unattributed_vendor": 0,
+     "results_multi_vendor_string": 0,
+     "distinct_classes": 4,
+     "distinct_vendors": 5,
+     "hhi_class": 0.817,
+     "hhi_vendor_attributed": 0.817,
+     "N_systems": 62,
+     "largest_class_share_by_system": 0.742,
+     "largest_vendor_share_by_system": 0.742
+    },
+    "v1.1": {
+     "N_results": 770,
+     "largest_class": "GPU",
+     "largest_class_results": 696,
+     "largest_class_share": 0.904,
+     "largest_vendor_results": 696,
+     "largest_vendor_share": 0.904,
+     "results_unattributed_vendor": 0,
+     "results_multi_vendor_string": 0,
+     "distinct_classes": 4,
+     "distinct_vendors": 4,
+     "hhi_class": 0.823,
+     "hhi_vendor_attributed": 0.823,
+     "N_systems": 66,
+     "largest_class_share_by_system": 0.818,
+     "largest_vendor_share_by_system": 0.818
+    },
+    "v2.0": {
+     "N_results": 958,
+     "largest_class": "GPU",
+     "largest_class_results": 854,
+     "largest_class_share": 0.891,
+     "largest_vendor_results": 854,
+     "largest_vendor_share": 0.891,
+     "results_unattributed_vendor": 12,
+     "results_multi_vendor_string": 0,
+     "distinct_classes": 4,
+     "distinct_vendors": 4,
+     "hhi_class": 0.803,
+     "hhi_vendor_attributed": 0.821,
+     "N_systems": 86,
+     "largest_class_share_by_system": 0.826,
+     "largest_vendor_share_by_system": 0.826
+    },
+    "v2.1": {
+     "N_results": 665,
+     "largest_class": "GPU",
+     "largest_class_results": 617,
+     "largest_class_share": 0.928,
+     "largest_vendor_results": 609,
+     "largest_vendor_share": 0.916,
+     "results_unattributed_vendor": 8,
+     "results_multi_vendor_string": 0,
+     "distinct_classes": 3,
+     "distinct_vendors": 4,
+     "hhi_class": 0.864,
+     "hhi_vendor_attributed": 0.862,
+     "N_systems": 69,
+     "largest_class_share_by_system": 0.855,
+     "largest_vendor_share_by_system": 0.826
+    },
+    "v3.0": {
+     "N_results": 937,
+     "largest_class": "GPU",
+     "largest_class_results": 811,
+     "largest_class_share": 0.866,
+     "largest_vendor_results": 811,
+     "largest_vendor_share": 0.866,
+     "results_unattributed_vendor": 0,
+     "results_multi_vendor_string": 0,
+     "distinct_classes": 3,
+     "distinct_vendors": 4,
+     "hhi_class": 0.759,
+     "hhi_vendor_attributed": 0.757,
+     "N_systems": 79,
+     "largest_class_share_by_system": 0.797,
+     "largest_vendor_share_by_system": 0.797
+    },
+    "v3.1": {
+     "N_results": 797,
+     "largest_class": "GPU",
+     "largest_class_results": 697,
+     "largest_class_share": 0.875,
+     "largest_vendor_results": 697,
+     "largest_vendor_share": 0.875,
+     "results_unattributed_vendor": 0,
+     "results_multi_vendor_string": 0,
+     "distinct_classes": 3,
+     "distinct_vendors": 4,
+     "hhi_class": 0.773,
+     "hhi_vendor_attributed": 0.773,
+     "N_systems": 64,
+     "largest_class_share_by_system": 0.766,
+     "largest_vendor_share_by_system": 0.766
+    },
+    "v4.0": {
+     "N_results": 669,
+     "largest_class": "GPU",
+     "largest_class_results": 554,
+     "largest_class_share": 0.828,
+     "largest_vendor_results": 554,
+     "largest_vendor_share": 0.828,
+     "results_unattributed_vendor": 0,
+     "results_multi_vendor_string": 0,
+     "distinct_classes": 3,
+     "distinct_vendors": 4,
+     "hhi_class": 0.701,
+     "hhi_vendor_attributed": 0.701,
+     "N_systems": 63,
+     "largest_class_share_by_system": 0.683,
+     "largest_vendor_share_by_system": 0.683
+    },
+    "v4.1": {
+     "N_results": 819,
+     "largest_class": "GPU",
+     "largest_class_results": 734,
+     "largest_class_share": 0.896,
+     "largest_vendor_results": 722,
+     "largest_vendor_share": 0.882,
+     "results_unattributed_vendor": 0,
+     "results_multi_vendor_string": 0,
+     "distinct_classes": 3,
+     "distinct_vendors": 5,
+     "hhi_class": 0.813,
+     "hhi_vendor_attributed": 0.787,
+     "N_systems": 64,
+     "largest_class_share_by_system": 0.828,
+     "largest_vendor_share_by_system": 0.797
+    },
+    "v5.0": {
+     "N_results": 857,
+     "largest_class": "GPU",
+     "largest_class_results": 806,
+     "largest_class_share": 0.94,
+     "largest_vendor_results": 784,
+     "largest_vendor_share": 0.915,
+     "results_unattributed_vendor": 0,
+     "results_multi_vendor_string": 0,
+     "distinct_classes": 3,
+     "distinct_vendors": 4,
+     "hhi_class": 0.888,
+     "hhi_vendor_attributed": 0.841,
+     "N_systems": 67,
+     "largest_class_share_by_system": 0.91,
+     "largest_vendor_share_by_system": 0.821
+    },
+    "v5.1": {
+     "N_results": 554,
+     "largest_class": "GPU",
+     "largest_class_results": 493,
+     "largest_class_share": 0.89,
+     "largest_vendor_results": 387,
+     "largest_vendor_share": 0.699,
+     "results_unattributed_vendor": 0,
+     "results_multi_vendor_string": 0,
+     "distinct_classes": 2,
+     "distinct_vendors": 3,
+     "hhi_class": 0.804,
+     "hhi_vendor_attributed": 0.535,
+     "N_systems": 80,
+     "largest_class_share_by_system": 0.887,
+     "largest_vendor_share_by_system": 0.662
+    },
+    "v6.0": {
+     "N_results": 451,
+     "largest_class": "GPU",
+     "largest_class_results": 427,
+     "largest_class_share": 0.947,
+     "largest_vendor_results": 306,
+     "largest_vendor_share": 0.678,
+     "results_unattributed_vendor": 0,
+     "results_multi_vendor_string": 0,
+     "distinct_classes": 2,
+     "distinct_vendors": 3,
+     "hhi_class": 0.899,
+     "hhi_vendor_attributed": 0.516,
+     "N_systems": 82,
+     "largest_class_share_by_system": 0.927,
+     "largest_vendor_share_by_system": 0.671
+    },
+    "v6.1": {
+     "N_results": 457,
+     "largest_class": "GPU",
+     "largest_class_results": 424,
+     "largest_class_share": 0.928,
+     "largest_vendor_results": 303,
+     "largest_vendor_share": 0.663,
+     "results_unattributed_vendor": 0,
+     "results_multi_vendor_string": 8,
+     "distinct_classes": 2,
+     "distinct_vendors": 3,
+     "hhi_class": 0.866,
+     "hhi_vendor_attributed": 0.513,
+     "N_systems": 96,
+     "largest_class_share_by_system": 0.896,
+     "largest_vendor_share_by_system": 0.656
+    }
+   },
+   "kind": "derived",
+   "field_kinds": {
+    "*.largest_class": "constructed",
+    "*.N_results": "count",
+    "*.largest_class_results": "count",
+    "*.largest_vendor_results": "count",
+    "*.results_unattributed_vendor": "count",
+    "*.results_multi_vendor_string": "count",
+    "*.distinct_classes": "count",
+    "*.distinct_vendors": "count",
+    "*.N_systems": "count"
+   },
+   "formula": "largest_*_share = largest bucket count / N_results (3 dp); hhi = sum of squared shares over buckets (class: all classes incl. other/unknown; vendor: attributed single-vendor buckets only); *_by_system repeats the shares counting each distinct (normalized submitter, normalized system name) once",
+   "N": {
+    "v0.7": 509,
+    "v1.0": 643,
+    "v1.1": 770,
+    "v2.0": 958,
+    "v2.1": 665,
+    "v3.0": 937,
+    "v3.1": 797,
+    "v4.0": 669,
+    "v4.1": 819,
+    "v5.0": 857,
+    "v5.1": 554,
+    "v6.0": 451,
+    "v6.1": 457
+   },
+   "filter": "Closed division, track 'datacenter', distinct RESULT_KEYS; rounds with no such result omitted",
+   "note": "vendor attribution is constructed (company name or co-occurring product word; CPU-only results by host string); vendor identity is withheld by design. Unattributed and multi-vendor results stay in N_results, so largest_vendor_share is a lower bound on the top vendor's share"
+  },
+  "concentration_closed_dc_inference_summary": {
+   "value": {
+    "rounds": 13,
+    "first_round": "v0.7",
+    "last_round": "v6.1",
+    "largest_class_share_first": 0.912,
+    "largest_class_share_last": 0.928,
+    "largest_class_share_min": 0.828,
+    "largest_class_share_max": 0.947,
+    "largest_vendor_share_first": 0.912,
+    "largest_vendor_share_last": 0.663,
+    "largest_vendor_share_min": 0.663,
+    "largest_vendor_share_max": 0.916,
+    "same_largest_class_every_round": true,
+    "N_results_min": 451,
+    "N_results_max": 958
+   },
+   "kind": "derived",
+   "field_kinds": {
+    "first_round": "declared",
+    "last_round": "declared"
+   },
+   "formula": "min/max/first/last over concentration_closed_dc_inference_by_round"
+  },
+  "concentration_same_top_vendor_every_round": {
+   "value": {
+    "same": true,
+    "distinct_top_vendors": 1
+   },
+   "kind": "count",
+   "note": "identity withheld; counts how many different vendors were ever the largest"
+  },
+  "span_accelerator_count_by_suite_class": {
+   "value": {
+    "inference": {
+     "GPU": {
+      "min": 1,
+      "max": 512,
+      "rows": 12962
+     },
+     "ASIC": {
+      "min": 1,
+      "max": 128,
+      "rows": 942
+     },
+     "FPGA": {
+      "min": 1,
+      "max": 7,
+      "rows": 43
+     },
+     "NPU/DSP": {
+      "min": 1,
+      "max": 3,
+      "rows": 13
+     }
+    },
+    "training": {
+     "GPU": {
+      "min": 1,
+      "max": 11616,
+      "rows": 2468
+     },
+     "ASIC": {
+      "min": 8,
+      "max": 8192,
+      "rows": 187
+     }
+    },
+    "hpc": {
+     "GPU": {
+      "min": 36,
+      "max": 5120,
+      "rows": 130
+     }
+    },
+    "automotive": {
+     "GPU": {
+      "min": 1,
+      "max": 2,
+      "rows": 3
+     }
+    }
+   },
+   "kind": "count",
+   "field_kinds": {
+    "hpc.*": "count on an assumed field meaning"
+   },
+   "filter": "inference total_accelerators; training accelerator_count, falling back to accelerators_per_node on rows with no nodes value; hpc accelerators_per_node (assumed to hold the system total); automotive a#; values > 0; all divisions",
+   "assumptions": {
+    "hpc_accelerators_per_node_is_system_total": {
+     "kind": "assumed",
+     "basis": "the HPC file's accelerator_count and nodes columns are empty on every row (rows with accelerator_count > 0: 0; rows with nodes > 0: 0), so accelerators_per_node is read as the system total, as in corpus div_accelerators_per_system; no raw column confirms this"
+    }
+   },
+   "note": "same fields as corpus div_accelerators_per_system. Mobile and Tiny list one accelerator on every row and are left out. For CPU-only rows a positive count is a submitter entry and is reported as recorded. kind=count means results were counted, but the class of each result comes from the author-constructed class map (hwclass_map.csv); per-class counts therefore rest on a constructed classification and move if a string is reclassified"
+  },
+  "span_largest_system": {
+   "value": {
+    "accelerators": 11616,
+    "class": "GPU",
+    "suite": "training",
+    "round": "v4.0",
+    "rounds_at_max": [
+     "v4.0",
+     "v4.1"
+    ],
+    "suites_at_max": [
+     "training"
+    ],
+    "closed": true,
+    "all_rows_at_max_closed": true,
+    "rows_at_max": 2
+   },
+   "kind": "count",
+   "field_kinds": {
+    "class": "constructed",
+    "suite": "declared",
+    "round": "declared",
+    "rounds_at_max": "declared",
+    "suites_at_max": "declared"
+   },
+   "filter": "largest accelerator count over the four suites in span_accelerator_count_by_suite_class",
+   "note": "'round' is the first row at the maximum in sort order; rounds_at_max lists every round with a row at the maximum"
+  },
+  "span_smallest_systems": {
+   "value": {
+    "microcontroller_results_tiny_all_divisions": 291,
+    "microcontroller_results_tiny_closed": 291,
+    "tiny_distinct_mcu_host_strings": 18,
+    "single_accelerator_rows_by_suite": {
+     "inference": 5041,
+     "training": 2,
+     "hpc": 0,
+     "automotive": 2
+    }
+   },
+   "kind": "count",
+   "note": "the smallest systems are microcontroller-class Tiny results (no accelerator, or an ISA extension); no power or size field is common to all suites, so 'smallest' is by class, not a measured quantity"
+  },
+  "span_nodes_max_by_suite": {
+   "value": {
+    "inference": 72,
+    "training": 2560,
+    "hpc": null
+   },
+   "kind": "count",
+   "filter": "nodes column, all divisions",
+   "note": "training nodes is missing on older rounds (see corpus fallback rule)"
+  }
+ }
+}

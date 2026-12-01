@@ -1,0 +1,228 @@
+{
+ "manifest": {
+  "script": "artifact/analyses/curve_cost/analysis.py",
+  "script_sha256": "6568ac66d6a1ee82de4f4802814632a21be1127062bf8423a51945a1450cd05c",
+  "code_git_note": "script_sha256 identifies the code",
+  "command": "/usr/local/bin/python3 analysis.py",
+  "run_utc": "2026-12-02T23:08:25+00:00",
+  "python": "3.14.3",
+  "inputs": {
+   "artifact/analyses/endpoints/results.json": "d40fcbfc09549ced94450271bd892b84a71eb1254c3c68f89287922d9573df93"
+  },
+  "raw_result_summaries": {
+   "files": 137,
+   "sha256_of_sorted_file_sha256": "3a8397e091db030ad4e37950711d99ef63fb8aba0f25f5b3a727e4bd3163e2d8",
+   "note": "result_summary.json files read; paths are in inputs.json"
+  }
+ },
+ "results": {
+  "curves": {
+   "value": [
+    {
+     "sub": "Sub-A",
+     "cohort": "C0",
+     "model": "DeepSeek-V4.1-Flash",
+     "workload": "multi-turn tool use",
+     "accelerator_class": "HBM3e tray",
+     "accelerators": 4,
+     "points": 9,
+     "timed_hours": 8.899797918798889,
+     "accelerator_hours": 35.599191675195556,
+     "longest_point_hours": 1.6388564276297222
+    },
+    {
+     "sub": "Sub-A",
+     "cohort": "C0",
+     "model": "Kimi K3",
+     "workload": "multi-turn tool use",
+     "accelerator_class": "HBM3e tray",
+     "accelerators": 48,
+     "points": 16,
+     "timed_hours": 31.231867558154445,
+     "accelerator_hours": 1499.1296427914133,
+     "longest_point_hours": 2.827297611353333
+    },
+    {
+     "sub": "Sub-A",
+     "cohort": "C0",
+     "model": "Kimi K3",
+     "workload": "multi-turn tool use",
+     "accelerator_class": "HBM4 tray",
+     "accelerators": 48,
+     "points": 13,
+     "timed_hours": 14.487725496047501,
+     "accelerator_hours": 695.41082381028,
+     "longest_point_hours": 1.6158282878041668
+    },
+    {
+     "sub": "Sub-A",
+     "cohort": "C0",
+     "model": "Qwen3.6-35B-A3B",
+     "workload": "multi-turn tool use",
+     "accelerator_class": "HBM3e tray",
+     "accelerators": 4,
+     "points": 9,
+     "timed_hours": 10.563325848674722,
+     "accelerator_hours": 42.25330339469889,
+     "longest_point_hours": 1.5766016903025
+    },
+    {
+     "sub": "Sub-A",
+     "cohort": "C1",
+     "model": "DeepSeek-V4.1-Flash",
+     "workload": "multi-turn tool use",
+     "accelerator_class": "HBM4 tray",
+     "accelerators": 4,
+     "points": 10,
+     "timed_hours": 8.80277956411889,
+     "accelerator_hours": 35.21111825647556,
+     "longest_point_hours": 1.3386064986811113
+    },
+    {
+     "sub": "Sub-A",
+     "cohort": "C1",
+     "model": "Qwen3.6-35B-A3B",
+     "workload": "multi-turn tool use",
+     "accelerator_class": "HBM4 tray",
+     "accelerators": 4,
+     "points": 11,
+     "timed_hours": 10.085802099316668,
+     "accelerator_hours": 40.34320839726667,
+     "longest_point_hours": 1.3417743830758333
+    },
+    {
+     "sub": "Sub-B",
+     "cohort": "C0",
+     "model": "DeepSeek-R1",
+     "workload": "single-turn",
+     "accelerator_class": "HBM3e tray",
+     "accelerators": 72,
+     "points": 10,
+     "timed_hours": 11.544478297365,
+     "accelerator_hours": 831.20243741028,
+     "longest_point_hours": 1.8060924845638888
+    },
+    {
+     "sub": "Sub-B",
+     "cohort": "C0",
+     "model": "DeepSeek-V4.1-Flash",
+     "workload": "multi-turn tool use",
+     "accelerator_class": "HBM3e tray",
+     "accelerators": 4,
+     "points": 9,
+     "timed_hours": 10.093134158368333,
+     "accelerator_hours": 40.37253663347333,
+     "longest_point_hours": 1.7040069854233333
+    },
+    {
+     "sub": "Sub-B",
+     "cohort": "C0",
+     "model": "GPT-OSS-120B",
+     "workload": "single-turn",
+     "accelerator_class": "HBM3e tray",
+     "accelerators": 72,
+     "points": 8,
+     "timed_hours": 3.7248620959655554,
+     "accelerator_hours": 268.19007090952,
+     "longest_point_hours": 1.0276176259444445
+    },
+    {
+     "sub": "Sub-B",
+     "cohort": "C0",
+     "model": "Kimi K3",
+     "workload": "multi-turn tool use",
+     "accelerator_class": "HBM3e tray",
+     "accelerators": 32,
+     "points": 10,
+     "timed_hours": 20.465995883391113,
+     "accelerator_hours": 654.9118682685156,
+     "longest_point_hours": 2.861919818200555
+    },
+    {
+     "sub": "Sub-B",
+     "cohort": "C0",
+     "model": "Qwen3.6-35B-A3B",
+     "workload": "multi-turn tool use",
+     "accelerator_class": "HBM3e tray",
+     "accelerators": 4,
+     "points": 9,
+     "timed_hours": 10.916131325943333,
+     "accelerator_hours": 43.66452530377333,
+     "longest_point_hours": 1.543643538186111
+    },
+    {
+     "sub": "Sub-C",
+     "cohort": "C0",
+     "model": "Qwen3.6-35B-A3B",
+     "workload": "multi-turn tool use",
+     "accelerator_class": "CPU server",
+     "accelerators": 0,
+     "points": 7,
+     "timed_hours": 72.50559393693416,
+     "accelerator_hours": 0.0,
+     "longest_point_hours": 15.18653159129889
+    },
+    {
+     "sub": "Sub-D",
+     "cohort": "C1",
+     "model": "DeepSeek-V4.1-Flash",
+     "workload": "multi-turn tool use",
+     "accelerator_class": "HBM3e server",
+     "accelerators": 8,
+     "points": 9,
+     "timed_hours": 19.31270031312889,
+     "accelerator_hours": 154.50160250503112,
+     "longest_point_hours": 4.3110298989027775
+    },
+    {
+     "sub": "Sub-E",
+     "cohort": "C1",
+     "model": "Kimi K3",
+     "workload": "multi-turn tool use",
+     "accelerator_class": "HBM3e tray",
+     "accelerators": 48,
+     "points": 7,
+     "timed_hours": 13.308038851487778,
+     "accelerator_hours": 638.7858648714133,
+     "longest_point_hours": 2.6635425755794446
+    }
+   ],
+   "kind": "derived",
+   "N": 14,
+   "filter": "v1.0 curves (endpoints table2_rows); sum of result_summary duration_ns per curve",
+   "note": "lower bound: drain, warm-up, accuracy runs and setup excluded"
+  },
+  "timed_hours_range": {
+   "value": [
+    3.7248620959655554,
+    72.50559393693416
+   ],
+   "kind": "derived",
+   "N": 14
+  },
+  "timed_hours_median": {
+   "value": 11.230304811654166,
+   "kind": "derived",
+   "N": 14
+  },
+  "timed_hours_total": {
+   "value": 245.94223334769526,
+   "kind": "derived",
+   "N": 14
+  },
+  "accelerator_hours_range": {
+   "value": [
+    35.21111825647556,
+    1499.1296427914133
+   ],
+   "kind": "derived",
+   "N": 13,
+   "filter": "accelerator curves only"
+  },
+  "accelerator_hours_total": {
+   "value": 4979.576194227337,
+   "kind": "derived",
+   "N": 13
+  }
+ }
+}

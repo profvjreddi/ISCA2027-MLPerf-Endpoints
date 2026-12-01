@@ -1,0 +1,1214 @@
+{
+ "manifest": {
+  "script": "artifact/analyses/spread/analysis.py",
+  "script_sha256": "b2d380935f771c804ed6ef4be50227c2d1541276a38a9d6223e935cc5d7dc74f",
+  "command": "/usr/local/bin/python3 analysis.py",
+  "run_utc": "2026-12-02T23:08:20+00:00",
+  "python": "3.14.3",
+  "pandas": "3.0.5",
+  "numpy": "2.5.3",
+  "platform": "macOS-26.4-arm64-arm-64bit-Mach-O",
+  "inputs": {
+   "inference": {
+    "path": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+    "sha256": "0e78368a20df560353c3ecdd3c0c135d1f4fe91dd39cca17aa0c50ed905a162e"
+   }
+  },
+  "seed": 20261123,
+  "bootstrap_reps": 4000,
+  "code_repo": "not a git repository; script hash recorded instead"
+ },
+ "results": {
+  "filter_steps": {
+   "value": {
+    "closed_dc_rows": 9086,
+    "after_result_key_dedup": 9086,
+    "nodes_eq_1": 8853,
+    "accelerator_and_count_present": 8264,
+    "result_positive": 8264,
+    "not_inferred": 8147
+   },
+   "kind": "derived",
+   "filter": "division=='closed' & track=='datacenter'; dedup on corpus RESULT_KEYS; nodes==1; accelerator string and a positive integer accelerators_per_node present (CPU-only rows drop here); result>0; inferred==False",
+   "note": "rows remaining after each successive filter",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "vendor_unmapped_rows": {
+   "value": 0,
+   "kind": "derived",
+   "N": 8147,
+   "note": "rows in the analysis universe whose accelerator string matched no vendor pattern",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "groups_total": {
+   "value": 3784,
+   "kind": "derived",
+   "N": 8147,
+   "filter": "all (release, benchmark, scenario, unit, accelerator, count) groups in the universe, any number of orgs",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "groups_by_n_orgs": {
+   "value": {
+    "1": 2503,
+    "2": 684,
+    "3": 290,
+    "4": 127,
+    "5": 55,
+    "6": 53,
+    "7": 37,
+    "8": 12,
+    "9": 9,
+    "10": 4,
+    "11": 2,
+    "12": 6,
+    "13": 2
+   },
+   "kind": "derived",
+   "note": "number of groups by how many distinct normalized organizations they hold",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "groups_k_ge2": {
+   "value": 1281,
+   "kind": "derived",
+   "filter": "Closed datacenter Inference, nodes==1, inferred rows excluded; group = (release, benchmark incl. accuracy target and interactive variant, scenario, unit, accelerator string normalized at level 1, accelerators per node); one value per normalized organization = its best result in the group; groups with >=2 organizations",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "groups_k_ge3": {
+   "value": 597,
+   "kind": "derived",
+   "filter": "Closed datacenter Inference, nodes==1, inferred rows excluded; group = (release, benchmark incl. accuracy target and interactive variant, scenario, unit, accelerator string normalized at level 1, accelerators per node); one value per normalized organization = its best result in the group; groups with >=3 organizations",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "rows_in_k_ge2_groups": {
+   "value": 5147,
+   "kind": "derived",
+   "note": "analysis-universe rows that fall in a group with >=2 organizations (before taking each org's best)",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "hardware_configs_k_ge2": {
+   "value": 112,
+   "kind": "derived",
+   "note": "distinct (release, accelerator, count) clusters among the >=2-org groups; used as bootstrap clusters",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "distinct_orgs_k_ge2": {
+   "value": 47,
+   "kind": "derived",
+   "note": "distinct normalized organizations appearing in at least one >=2-org group",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "distinct_accelerators_k_ge2": {
+   "value": 36,
+   "kind": "derived",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "spread_all": {
+   "value": {
+    "groups": 1281,
+    "groups_k_ge3": 597,
+    "ratio_median": 1.0407,
+    "ratio_q25": 1.0158,
+    "ratio_q75": 1.0978,
+    "ratio_q90": 1.2573,
+    "ratio_max": 14.272,
+    "cv_median": 0.0214,
+    "cv_q25": 0.0091,
+    "cv_q75": 0.0529,
+    "share_ratio_gt_1.10": 0.2443,
+    "share_ratio_gt_1.25": 0.1038,
+    "share_ratio_gt_1.50": 0.0429,
+    "share_ratio_gt_2.00": 0.0172
+   },
+   "kind": "derived",
+   "N": 1281,
+   "filter": "Closed datacenter Inference, nodes==1, inferred rows excluded; group = (release, benchmark incl. accuracy target and interactive variant, scenario, unit, accelerator string normalized at level 1, accelerators per node); one value per normalized organization = its best result in the group; groups with >=2 organizations",
+   "formula": "ratio = max/min of the org-best values in a group; cv = sample std (ddof=1) / mean of org-best values; quantiles by numpy linear interpolation; share_* = fraction of groups above the threshold",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "spread_all_ratio_median_ci95": {
+   "value": {
+    "lo": 1.0327,
+    "hi": 1.0481,
+    "clusters": 112,
+    "reps": 4000,
+    "seed": 20261123
+   },
+   "kind": "derived",
+   "N": 1281,
+   "formula": "cluster bootstrap over (release, accelerator, count), percentile interval of the median",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "spread_all_cv_median_ci95": {
+   "value": {
+    "lo": 0.0179,
+    "hi": 0.0254,
+    "clusters": 112,
+    "reps": 4000,
+    "seed": 20261123
+   },
+   "kind": "derived",
+   "N": 1281,
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "spread_k_ge3": {
+   "value": {
+    "groups": 597,
+    "groups_k_ge3": 597,
+    "ratio_median": 1.0551,
+    "ratio_q25": 1.0276,
+    "ratio_q75": 1.1219,
+    "ratio_q90": 1.2676,
+    "ratio_max": 14.272,
+    "cv_median": 0.0246,
+    "cv_q25": 0.0123,
+    "cv_q75": 0.0538,
+    "share_ratio_gt_1.10": 0.2898,
+    "share_ratio_gt_1.25": 0.1089,
+    "share_ratio_gt_1.50": 0.0503,
+    "share_ratio_gt_2.00": 0.0168
+   },
+   "kind": "derived",
+   "N": 597,
+   "filter": "Closed datacenter Inference, nodes==1, inferred rows excluded; group = (release, benchmark incl. accuracy target and interactive variant, scenario, unit, accelerator string normalized at level 1, accelerators per node); one value per normalized organization = its best result in the group; groups with >=3 organizations",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "spread_k_ge3_ratio_median_ci95": {
+   "value": {
+    "lo": 1.0482,
+    "hi": 1.0696,
+    "clusters": 53,
+    "reps": 4000,
+    "seed": 20261123
+   },
+   "kind": "derived",
+   "N": 597,
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "spread_k_ge3_max_over_median": {
+   "value": {
+    "median": 1.0228,
+    "q75": 1.0495
+   },
+   "kind": "derived",
+   "N": 597,
+   "formula": "best org-best value / median org-best value (inverted for latency); a top-outlier check",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "spread_k_eq2": {
+   "value": {
+    "groups": 684,
+    "groups_k_ge3": 0,
+    "ratio_median": 1.0257,
+    "ratio_q25": 1.0089,
+    "ratio_q75": 1.0748,
+    "ratio_q90": 1.2477,
+    "ratio_max": 5.4344,
+    "cv_median": 0.0179,
+    "cv_q25": 0.0062,
+    "cv_q75": 0.051,
+    "share_ratio_gt_1.10": 0.2047,
+    "share_ratio_gt_1.25": 0.0994,
+    "share_ratio_gt_1.50": 0.0365,
+    "share_ratio_gt_2.00": 0.0175
+   },
+   "kind": "derived",
+   "N": 684,
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "spread_by_scenario": {
+   "value": {
+    "interactive": {
+     "groups": 11,
+     "groups_k_ge3": 8,
+     "ratio_median": 1.1803,
+     "ratio_q25": 1.0584,
+     "ratio_q75": 1.2054,
+     "ratio_q90": 1.2107,
+     "ratio_max": 1.2107,
+     "cv_median": 0.0611,
+     "cv_q25": 0.0315,
+     "cv_q75": 0.0711,
+     "share_ratio_gt_1.10": 0.6364,
+     "share_ratio_gt_1.25": 0.0,
+     "share_ratio_gt_1.50": 0.0,
+     "share_ratio_gt_2.00": 0.0
+    },
+    "offline": {
+     "groups": 706,
+     "groups_k_ge3": 325,
+     "ratio_median": 1.0281,
+     "ratio_q25": 1.0141,
+     "ratio_q75": 1.0599,
+     "ratio_q90": 1.1595,
+     "ratio_max": 3.9208,
+     "cv_median": 0.0155,
+     "cv_q25": 0.0077,
+     "cv_q75": 0.0335,
+     "share_ratio_gt_1.10": 0.1516,
+     "share_ratio_gt_1.25": 0.0708,
+     "share_ratio_gt_1.50": 0.0241,
+     "share_ratio_gt_2.00": 0.0099
+    },
+    "server": {
+     "groups": 562,
+     "groups_k_ge3": 262,
+     "ratio_median": 1.0649,
+     "ratio_q25": 1.0244,
+     "ratio_q75": 1.1472,
+     "ratio_q90": 1.3398,
+     "ratio_max": 14.272,
+     "cv_median": 0.0336,
+     "cv_q25": 0.014,
+     "cv_q75": 0.0828,
+     "share_ratio_gt_1.10": 0.3523,
+     "share_ratio_gt_1.25": 0.1477,
+     "share_ratio_gt_1.50": 0.0676,
+     "share_ratio_gt_2.00": 0.0267
+    },
+    "single_stream": {
+     "groups": 2,
+     "groups_k_ge3": 2,
+     "ratio_median": 1.0774,
+     "ratio_q25": 1.0471,
+     "ratio_q75": 1.1076,
+     "ratio_q90": 1.1258,
+     "ratio_max": 1.1379,
+     "cv_median": 0.0392,
+     "cv_q25": 0.024,
+     "cv_q75": 0.0544,
+     "share_ratio_gt_1.10": 0.5,
+     "share_ratio_gt_1.25": 0.0,
+     "share_ratio_gt_1.50": 0.0,
+     "share_ratio_gt_2.00": 0.0
+    }
+   },
+   "kind": "derived",
+   "N": 1281,
+   "filter": "Closed datacenter Inference, nodes==1, inferred rows excluded; group = (release, benchmark incl. accuracy target and interactive variant, scenario, unit, accelerator string normalized at level 1, accelerators per node); one value per normalized organization = its best result in the group; groups with >=2 organizations",
+   "note": "scenario as in the raw scenario column; single_stream rows are latency (lower is better)",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "spread_by_round": {
+   "value": {
+    "v0.7": {
+     "groups": 92,
+     "ratio_median": 1.0182,
+     "cv_median": 0.0121
+    },
+    "v1.0": {
+     "groups": 68,
+     "ratio_median": 1.0642,
+     "cv_median": 0.0382
+    },
+    "v1.1": {
+     "groups": 110,
+     "ratio_median": 1.0928,
+     "cv_median": 0.049
+    },
+    "v2.0": {
+     "groups": 114,
+     "ratio_median": 1.0557,
+     "cv_median": 0.0284
+    },
+    "v2.1": {
+     "groups": 60,
+     "ratio_median": 1.0509,
+     "cv_median": 0.0246
+    },
+    "v3.0": {
+     "groups": 164,
+     "ratio_median": 1.0374,
+     "cv_median": 0.0232
+    },
+    "v3.1": {
+     "groups": 113,
+     "ratio_median": 1.0324,
+     "cv_median": 0.0185
+    },
+    "v4.0": {
+     "groups": 97,
+     "ratio_median": 1.0471,
+     "cv_median": 0.023
+    },
+    "v4.1": {
+     "groups": 151,
+     "ratio_median": 1.0225,
+     "cv_median": 0.0105
+    },
+    "v5.0": {
+     "groups": 144,
+     "ratio_median": 1.0383,
+     "cv_median": 0.0166
+    },
+    "v5.1": {
+     "groups": 70,
+     "ratio_median": 1.0321,
+     "cv_median": 0.0167
+    },
+    "v6.0": {
+     "groups": 57,
+     "ratio_median": 1.0436,
+     "cv_median": 0.023
+    },
+    "v6.1": {
+     "groups": 41,
+     "ratio_median": 1.039,
+     "cv_median": 0.0176
+    }
+   },
+   "kind": "derived",
+   "N": 1281,
+   "filter": "Closed datacenter Inference, nodes==1, inferred rows excluded; group = (release, benchmark incl. accuracy target and interactive variant, scenario, unit, accelerator string normalized at level 1, accelerators per node); one value per normalized organization = its best result in the group; groups with >=2 organizations",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "spread_by_unit_family": {
+   "value": {
+    "tokens_per_s": {
+     "groups": 269,
+     "groups_k_ge3": 151,
+     "ratio_median": 1.0418,
+     "ratio_q25": 1.018,
+     "ratio_q75": 1.082,
+     "ratio_q90": 1.1804,
+     "ratio_max": 5.4344,
+     "cv_median": 0.0181,
+     "cv_q25": 0.0088,
+     "cv_q75": 0.0397,
+     "share_ratio_gt_1.10": 0.2007,
+     "share_ratio_gt_1.25": 0.0632,
+     "share_ratio_gt_1.50": 0.0223,
+     "share_ratio_gt_2.00": 0.0112
+    },
+    "other_units": {
+     "groups": 1012,
+     "groups_k_ge3": 446,
+     "ratio_median": 1.04,
+     "ratio_q25": 1.0157,
+     "ratio_q75": 1.1054,
+     "ratio_q90": 1.275,
+     "ratio_max": 14.272,
+     "cv_median": 0.022,
+     "cv_q25": 0.0094,
+     "cv_q75": 0.0584,
+     "share_ratio_gt_1.10": 0.2559,
+     "share_ratio_gt_1.25": 0.1146,
+     "share_ratio_gt_1.50": 0.0484,
+     "share_ratio_gt_2.00": 0.0188
+    }
+   },
+   "kind": "derived",
+   "N": 1281,
+   "note": "tokens/s groups are the LLM-style benchmarks; the rest report samples/s, queries/s or latency",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "server_over_offline_excess": {
+   "value": {
+    "k_ge2": {
+     "point": 2.3118,
+     "lo": 1.9298,
+     "hi": 2.8167,
+     "clusters": 112,
+     "reps": 4000,
+     "valid_reps": 4000,
+     "server_groups": 562,
+     "offline_groups": 706
+    },
+    "k_eq2_only": {
+     "point": 2.2557,
+     "lo": 1.6539,
+     "hi": 2.9076,
+     "clusters": 88,
+     "reps": 4000,
+     "valid_reps": 4000,
+     "server_groups": 300,
+     "offline_groups": 381
+    }
+   },
+   "kind": "derived",
+   "N": 1268,
+   "filter": "Closed datacenter Inference, nodes==1, inferred rows excluded; group = (release, benchmark incl. accuracy target and interactive variant, scenario, unit, accelerator string normalized at level 1, accelerators per node); one value per normalized organization = its best result in the group; groups with >=2 organizations; Server and Offline only",
+   "formula": "(median Server ratio - 1) / (median Offline ratio - 1); 95% cluster-bootstrap percentile interval",
+   "note": "k_eq2_only removes any difference in organizations per group between the scenarios",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "ties_and_possible_republication": {
+   "value": {
+    "groups_ratio_exactly_1": 22,
+    "groups_ratio_below_1.001": 60,
+    "groups_with_tied_leader": 32,
+    "groups_joint_string_with_own_partner": 13
+   },
+   "kind": "derived",
+   "rests_on_constructed_inputs": [
+    "JOINT_RAW (constructed list of 11 joint-partner submitter strings, from analysis/corpus)"
+   ],
+   "N": 1281,
+   "filter": "Closed datacenter Inference, nodes==1, inferred rows excluded; group = (release, benchmark incl. accuracy target and interactive variant, scenario, unit, accelerator string normalized at level 1, accelerators per node); one value per normalized organization = its best result in the group; groups with >=2 organizations",
+   "note": "a ratio of exactly 1 or below 1.001 is consistent with one result published under more than one organization; a joint-partner string next to one of its own partners counts one company twice. tied leader = two or more orgs equal to the group best within rtol 1e-9",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "sens_drop_ratio_below_1001": {
+   "value": {
+    "groups": 1221,
+    "groups_k_ge3": 594,
+    "ratio_median": 1.044,
+    "ratio_q25": 1.018,
+    "ratio_q75": 1.1053,
+    "ratio_q90": 1.2674,
+    "ratio_max": 14.272,
+    "cv_median": 0.0229,
+    "cv_q25": 0.0104,
+    "cv_q75": 0.0561,
+    "share_ratio_gt_1.10": 0.2563,
+    "share_ratio_gt_1.25": 0.1089,
+    "share_ratio_gt_1.50": 0.045,
+    "share_ratio_gt_2.00": 0.018
+   },
+   "kind": "derived",
+   "N": 1221,
+   "filter": "Closed datacenter Inference, nodes==1, inferred rows excluded; group = (release, benchmark incl. accuracy target and interactive variant, scenario, unit, accelerator string normalized at level 1, accelerators per node); one value per normalized organization = its best result in the group; groups with >=2 organizations; groups with ratio < 1.001 (possible republication) removed",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "sens_drop_joint_when_partner_present": {
+   "value": {
+    "groups": 1281,
+    "groups_k_ge3": 597,
+    "ratio_median": 1.0406,
+    "ratio_q25": 1.0158,
+    "ratio_q75": 1.0978,
+    "ratio_q90": 1.2573,
+    "ratio_max": 14.272,
+    "cv_median": 0.0214,
+    "cv_q25": 0.0093,
+    "cv_q75": 0.0529,
+    "share_ratio_gt_1.10": 0.2443,
+    "share_ratio_gt_1.25": 0.1038,
+    "share_ratio_gt_1.50": 0.0429,
+    "share_ratio_gt_2.00": 0.0172,
+    "org_best_rows_removed": 13
+   },
+   "kind": "derived",
+   "rests_on_constructed_inputs": [
+    "JOINT_RAW (constructed list of 11 joint-partner submitter strings, from analysis/corpus)"
+   ],
+   "N": 1281,
+   "filter": "Closed datacenter Inference, nodes==1, inferred rows excluded; group = (release, benchmark incl. accuracy target and interactive variant, scenario, unit, accelerator string normalized at level 1, accelerators per node); one value per normalized organization = its best result in the group; groups with >=2 organizations; in a group where a joint-partner string sits next to one of its own partners, the joint string's org-best row is removed before computing the spread",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "vendor_present_groups": {
+   "value": {
+    "groups_with_vendor": 640,
+    "groups_without_vendor": 641,
+    "groups_vendor_unmapped": 0
+   },
+   "kind": "derived",
+   "rests_on_constructed_inputs": [
+    "VENDOR_RX (constructed accelerator-string-to-vendor regex map in analysis.py)"
+   ],
+   "N": 1281,
+   "filter": "Closed datacenter Inference, nodes==1, inferred rows excluded; group = (release, benchmark incl. accuracy target and interactive variant, scenario, unit, accelerator string normalized at level 1, accelerators per node); one value per normalized organization = its best result in the group; groups with >=2 organizations; vendor submitted = a normalized organization equals the accelerator vendor's normalized name (vendor taken from the accelerator string by a regex map in analysis.py)",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "vendor_leads": {
+   "value": {
+    "groups": 640,
+    "leads_untied_only": 164,
+    "groups_vendor_in_tied_lead": 19,
+    "leads_ties_as_lead": 183,
+    "leads_fractional_credit": 173.3333,
+    "expected_if_random": 208.319,
+    "p_lower_le_untied_if_random": 4.36e-05,
+    "p_lower_le_ties_as_lead_if_random": 0.0139,
+    "rank_counts_competition": {
+     "1": 183,
+     "2": 209,
+     "3": 128,
+     "4": 65,
+     "5": 31,
+     "6": 10,
+     "7": 6,
+     "8": 4,
+     "9": 2,
+     "10": 2
+    },
+    "best_over_vendor_median_when_not_leading": 1.0304,
+    "best_over_vendor_q75_when_not_leading": 1.0733,
+    "distinct_vendors": 4,
+    "groups_by_vendor_count_sorted": [
+     591,
+     32,
+     10,
+     7
+    ]
+   },
+   "kind": "derived",
+   "rests_on_constructed_inputs": [
+    "VENDOR_RX (constructed accelerator-string-to-vendor regex map in analysis.py)"
+   ],
+   "N": 640,
+   "filter": "groups with >=2 orgs in which the accelerator vendor itself submitted",
+   "formula": "expected_if_random = sum over groups of 1/k; p_lower = exact Poisson-binomial P(X <= observed) for the untied and ties-as-lead counts, treating groups as independent (they are not: groups share systems across benchmarks, scenarios and accuracy targets, so these p-values are indicative only; see vendor_leads_cluster_vote); best_over_vendor = leader value / vendor value (inverted for latency). tie rule: orgs equal to the group best within rtol 1e-9 share the lead. leads_untied_only counts groups where the vendor alone is best; leads_ties_as_lead also counts groups where the vendor is among tied leaders; leads_fractional_credit gives 1/(number tied) for a shared lead, which has the same expectation as an untied lead under random order. Ranks are competition ranks (1 + orgs strictly better), so tied orgs share the better rank",
+   "note": "vendor counts are listed without names, largest first",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "vendor_proximity_to_leader": {
+   "value": {
+    "within_1pct": 278,
+    "within_3pct": 410,
+    "within_5pct": 475,
+    "more_than_10pct_behind": 87,
+    "leader_over_vendor_median_all": 1.0157
+   },
+   "kind": "derived",
+   "rests_on_constructed_inputs": [
+    "VENDOR_RX (constructed accelerator-string-to-vendor regex map in analysis.py)"
+   ],
+   "N": 640,
+   "formula": "leader value / vendor value (inverted for latency); 1.0 when the vendor leads or ties the lead",
+   "note": "counts of vendor-present groups (>=2 orgs) by how close the vendor's own best result is to the group best",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "vendor_leads_split_largest_vs_rest": {
+   "value": {
+    "largest_vendor": {
+     "groups": 591,
+     "leads_untied_only": 134,
+     "groups_vendor_in_tied_lead": 19,
+     "leads_ties_as_lead": 153,
+     "leads_fractional_credit": 143.3333,
+     "expected_if_random": 192.8952,
+     "p_lower_le_untied_if_random": 2.03e-08,
+     "p_lower_le_ties_as_lead_if_random": 0.000125,
+     "median_k": 3.0,
+     "clusters": 44
+    },
+    "other_vendors_combined": {
+     "groups": 49,
+     "leads_untied_only": 30,
+     "groups_vendor_in_tied_lead": 0,
+     "leads_ties_as_lead": 30,
+     "leads_fractional_credit": 30.0,
+     "expected_if_random": 15.4238,
+     "p_lower_le_untied_if_random": 1.0,
+     "p_lower_le_ties_as_lead_if_random": 1.0,
+     "vendors": 3,
+     "median_k": 4.0,
+     "clusters": 8,
+     "p_upper_ge_ties_as_lead_if_random": 5.06e-06,
+     "cluster_vote_fractional_credit": {
+      "clusters": 8,
+      "above_expected": 6,
+      "below_expected": 1,
+      "equal": 1,
+      "sign_test_p_two_sided": 0.125
+     }
+    }
+   },
+   "kind": "derived",
+   "rests_on_constructed_inputs": [
+    "VENDOR_RX (constructed accelerator-string-to-vendor regex map in analysis.py)"
+   ],
+   "N": 640,
+   "note": "the largest vendor is the one with the most vendor-present groups; no name is written. tie rule: orgs equal to the group best within rtol 1e-9 share the lead. leads_untied_only counts groups where the vendor alone is best; leads_ties_as_lead also counts groups where the vendor is among tied leaders; leads_fractional_credit gives 1/(number tied) for a shared lead, which has the same expectation as an untied lead under random order. Ranks are competition ranks (1 + orgs strictly better), so tied orgs share the better rank",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "vendor_leads_k_ge3": {
+   "value": {
+    "groups": 445,
+    "leads_untied_only": 70,
+    "groups_vendor_in_tied_lead": 6,
+    "leads_ties_as_lead": 76,
+    "leads_fractional_credit": 72.8333,
+    "expected_if_random": 110.819,
+    "p_lower_le_untied_if_random": 1.29e-06,
+    "p_lower_le_ties_as_lead_if_random": 3.62e-05
+   },
+   "kind": "derived",
+   "rests_on_constructed_inputs": [
+    "VENDOR_RX (constructed accelerator-string-to-vendor regex map in analysis.py)"
+   ],
+   "N": 445,
+   "note": "groups treated as independent; indicative only. tie rule: orgs equal to the group best within rtol 1e-9 share the lead. leads_untied_only counts groups where the vendor alone is best; leads_ties_as_lead also counts groups where the vendor is among tied leaders; leads_fractional_credit gives 1/(number tied) for a shared lead, which has the same expectation as an untied lead under random order. Ranks are competition ranks (1 + orgs strictly better), so tied orgs share the better rank",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "vendor_leads_cluster_vote": {
+   "value": {
+    "all_vendors_fractional_credit": {
+     "clusters": 52,
+     "above_expected": 21,
+     "below_expected": 30,
+     "equal": 1,
+     "sign_test_p_two_sided": 0.262
+    },
+    "all_vendors_ties_as_lead": {
+     "clusters": 52,
+     "above_expected": 22,
+     "below_expected": 27,
+     "equal": 3,
+     "sign_test_p_two_sided": 0.568
+    },
+    "largest_vendor_fractional_credit": {
+     "clusters": 44,
+     "above_expected": 15,
+     "below_expected": 29,
+     "equal": 0,
+     "sign_test_p_two_sided": 0.0488
+    },
+    "largest_vendor_ties_as_lead": {
+     "clusters": 44,
+     "above_expected": 16,
+     "below_expected": 26,
+     "equal": 2,
+     "sign_test_p_two_sided": 0.164
+    }
+   },
+   "kind": "derived",
+   "rests_on_constructed_inputs": [
+    "VENDOR_RX (constructed accelerator-string-to-vendor regex map in analysis.py)"
+   ],
+   "N": 52,
+   "formula": "per (release, accelerator, count) cluster: vendor lead credit summed over the cluster's vendor-present groups vs the cluster's own expectation (sum of 1/k); exact two-sided sign test on above vs below, equal clusters excluded",
+   "note": "one vote per hardware cluster; this is the test that respects the dependence among groups",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "sens_vendor_leads_joint_counts_as_vendor": {
+   "value": {
+    "groups": 640,
+    "leads_ties_as_lead": 183,
+    "leads_fractional_credit": 173.3333,
+    "expected_if_random": 208.319
+   },
+   "kind": "derived",
+   "rests_on_constructed_inputs": [
+    "VENDOR_RX (constructed accelerator-string-to-vendor regex map in analysis.py)",
+    "JOINT_RAW (constructed list of 11 joint-partner submitter strings, from analysis/corpus)"
+   ],
+   "N": 640,
+   "note": "a joint-partner string that contains the vendor's name also counts as the vendor (the expectation still gives the vendor one slot of k, so it is slightly low when vendor and joint string are both present)",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "spread_vendor_present_vs_absent": {
+   "value": {
+    "vendor_present": {
+     "groups": 640,
+     "groups_k_ge3": 445,
+     "ratio_median": 1.0456,
+     "ratio_q25": 1.0191,
+     "ratio_q75": 1.1048,
+     "ratio_q90": 1.2782,
+     "ratio_max": 14.272,
+     "cv_median": 0.0211,
+     "cv_q25": 0.0099,
+     "cv_q75": 0.0476,
+     "share_ratio_gt_1.10": 0.2547,
+     "share_ratio_gt_1.25": 0.1187,
+     "share_ratio_gt_1.50": 0.0516,
+     "share_ratio_gt_2.00": 0.0234
+    },
+    "vendor_absent": {
+     "groups": 641,
+     "groups_k_ge3": 152,
+     "ratio_median": 1.0338,
+     "ratio_q25": 1.0134,
+     "ratio_q75": 1.0941,
+     "ratio_q90": 1.2081,
+     "ratio_max": 5.4344,
+     "cv_median": 0.0216,
+     "cv_q25": 0.0084,
+     "cv_q75": 0.0557,
+     "share_ratio_gt_1.10": 0.234,
+     "share_ratio_gt_1.25": 0.0889,
+     "share_ratio_gt_1.50": 0.0343,
+     "share_ratio_gt_2.00": 0.0109
+    }
+   },
+   "kind": "derived",
+   "rests_on_constructed_inputs": [
+    "VENDOR_RX (constructed accelerator-string-to-vendor regex map in analysis.py)"
+   ],
+   "N": 1281,
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "spread_excluding_vendor_org": {
+   "value": {
+    "groups": 1086,
+    "groups_k_ge3": 424,
+    "ratio_median": 1.0411,
+    "ratio_q25": 1.0166,
+    "ratio_q75": 1.0903,
+    "ratio_q90": 1.203,
+    "ratio_max": 14.272,
+    "cv_median": 0.0221,
+    "cv_q25": 0.0097,
+    "cv_q75": 0.0514,
+    "share_ratio_gt_1.10": 0.2201,
+    "share_ratio_gt_1.25": 0.082,
+    "share_ratio_gt_1.50": 0.0387,
+    "share_ratio_gt_2.00": 0.0147
+   },
+   "kind": "derived",
+   "rests_on_constructed_inputs": [
+    "VENDOR_RX (constructed accelerator-string-to-vendor regex map in analysis.py)"
+   ],
+   "N": 1086,
+   "filter": "Closed datacenter Inference, nodes==1, inferred rows excluded; group = (release, benchmark incl. accuracy target and interactive variant, scenario, unit, accelerator string normalized at level 1, accelerators per node); one value per normalized organization = its best result in the group; groups with >=2 organizations; the accelerator vendor's own rows removed before grouping",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "cpu_field_missing_rows": {
+   "value": 0,
+   "kind": "derived",
+   "N": 8147,
+   "note": "host_cpu after cpu_l2 cleaning",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "spread_cpu_matched": {
+   "value": {
+    "groups": 527,
+    "groups_k_ge3": 140,
+    "ratio_median": 1.0238,
+    "ratio_q25": 1.0068,
+    "ratio_q75": 1.0609,
+    "ratio_q90": 1.1198,
+    "ratio_max": 14.272,
+    "cv_median": 0.0148,
+    "cv_q25": 0.0043,
+    "cv_q75": 0.038,
+    "share_ratio_gt_1.10": 0.112,
+    "share_ratio_gt_1.25": 0.0455,
+    "share_ratio_gt_1.50": 0.0228,
+    "share_ratio_gt_2.00": 0.0114
+   },
+   "kind": "derived",
+   "N": 527,
+   "filter": "Closed datacenter Inference, nodes==1, inferred rows excluded; group = (release, benchmark incl. accuracy target and interactive variant, scenario, unit, accelerator string normalized at level 1, accelerators per node); one value per normalized organization = its best result in the group; groups with >=2 organizations; group key also includes host CPU (cpu_l2 normalization) and host processors per node",
+   "note": "descriptive only. A CPU-matched group is a subset of a main group's organizations, and max/min over a subset can never exceed max/min over the full set, so this median is not comparable with spread_all. See cpu_matched_subset_null for the size-controlled comparison",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "spread_cpu_matched_ratio_median_ci95": {
+   "value": {
+    "lo": 1.0163,
+    "hi": 1.0356,
+    "clusters": 43,
+    "reps": 4000,
+    "seed": 20261123
+   },
+   "kind": "derived",
+   "N": 527,
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "cpu_matched_vs_main_k2_only": {
+   "value": {
+    "cpu_matched_k2": {
+     "groups": 387,
+     "groups_k_ge3": 0,
+     "ratio_median": 1.0206,
+     "ratio_q25": 1.0052,
+     "ratio_q75": 1.0552,
+     "ratio_q90": 1.101,
+     "ratio_max": 1.9062,
+     "cv_median": 0.0144,
+     "cv_q25": 0.0037,
+     "cv_q75": 0.038,
+     "share_ratio_gt_1.10": 0.1008,
+     "share_ratio_gt_1.25": 0.0336,
+     "share_ratio_gt_1.50": 0.0103,
+     "share_ratio_gt_2.00": 0.0
+    },
+    "main_k2": {
+     "groups": 684,
+     "groups_k_ge3": 0,
+     "ratio_median": 1.0257,
+     "ratio_q25": 1.0089,
+     "ratio_q75": 1.0748,
+     "ratio_q90": 1.2477,
+     "ratio_max": 5.4344,
+     "cv_median": 0.0179,
+     "cv_q25": 0.0062,
+     "cv_q75": 0.051,
+     "share_ratio_gt_1.10": 0.2047,
+     "share_ratio_gt_1.25": 0.0994,
+     "share_ratio_gt_1.50": 0.0365,
+     "share_ratio_gt_2.00": 0.0175
+    }
+   },
+   "kind": "derived",
+   "N": 1071,
+   "note": "both sets restricted to two-organization groups",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "spread_by_cpu_homogeneity": {
+   "value": {
+    "org_best_rows_share_one_cpu": {
+     "groups": 161,
+     "groups_k_ge3": 22,
+     "ratio_median": 1.0158,
+     "ratio_q25": 1.003,
+     "ratio_q75": 1.0479,
+     "ratio_q90": 1.0925,
+     "ratio_max": 1.7662,
+     "cv_median": 0.0111,
+     "cv_q25": 0.0021,
+     "cv_q75": 0.0286,
+     "share_ratio_gt_1.10": 0.087,
+     "share_ratio_gt_1.25": 0.0435,
+     "share_ratio_gt_1.50": 0.0062,
+     "share_ratio_gt_2.00": 0.0
+    },
+    "org_best_rows_mixed_cpu": {
+     "groups": 1120,
+     "groups_k_ge3": 575,
+     "ratio_median": 1.045,
+     "ratio_q25": 1.018,
+     "ratio_q75": 1.109,
+     "ratio_q90": 1.2741,
+     "ratio_max": 14.272,
+     "cv_median": 0.0229,
+     "cv_q25": 0.0102,
+     "cv_q75": 0.0584,
+     "share_ratio_gt_1.10": 0.267,
+     "share_ratio_gt_1.25": 0.1125,
+     "share_ratio_gt_1.50": 0.0482,
+     "share_ratio_gt_2.00": 0.0196
+    },
+    "k2_one_cpu": {
+     "groups": 139,
+     "groups_k_ge3": 0,
+     "ratio_median": 1.0134,
+     "ratio_q25": 1.0024,
+     "ratio_q75": 1.0403,
+     "ratio_q90": 1.0826,
+     "ratio_max": 1.466,
+     "cv_median": 0.0094,
+     "cv_q25": 0.0017,
+     "cv_q75": 0.028,
+     "share_ratio_gt_1.10": 0.0719,
+     "share_ratio_gt_1.25": 0.036,
+     "share_ratio_gt_1.50": 0.0,
+     "share_ratio_gt_2.00": 0.0
+    },
+    "k2_mixed_cpu": {
+     "groups": 545,
+     "groups_k_ge3": 0,
+     "ratio_median": 1.03,
+     "ratio_q25": 1.0114,
+     "ratio_q75": 1.0956,
+     "ratio_q90": 1.2786,
+     "ratio_max": 5.4344,
+     "cv_median": 0.0209,
+     "cv_q25": 0.008,
+     "cv_q75": 0.0645,
+     "share_ratio_gt_1.10": 0.2385,
+     "share_ratio_gt_1.25": 0.1156,
+     "share_ratio_gt_1.50": 0.0459,
+     "share_ratio_gt_2.00": 0.022
+    }
+   },
+   "kind": "derived",
+   "N": 1281,
+   "note": "splits the main groups by whether the org-best rows report one host CPU or several. The all-k split is confounded by k (one-CPU groups are mostly k=2); the k2 split holds k fixed. Some one-CPU pairs may be one system published under two organizations (see ties_and_possible_republication), so even the k2 split is weak evidence",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "cpu_matched_subset_null": {
+   "value": {
+    "one_subset_per_group_largest_cpu_ratio": {
+     "subsets": 461,
+     "main_groups": 461,
+     "median_matched_subset_ratio": 1.0253,
+     "median_random_same_size_ratio": 1.0266,
+     "subsets_equal_to_whole_group": 162,
+     "proper_subsets_below_null": 118,
+     "proper_subsets_above_null": 180,
+     "sign_test_p_two_sided_proper": 0.000392
+    },
+    "every_cpu_matched_subset": {
+     "subsets": 527,
+     "main_groups": 461,
+     "median_matched_subset_ratio": 1.0238,
+     "median_random_same_size_ratio": 1.028,
+     "subsets_equal_to_whole_group": 162,
+     "proper_subsets_below_null": 170,
+     "proper_subsets_above_null": 194,
+     "sign_test_p_two_sided_proper": 0.228
+    }
+   },
+   "kind": "derived",
+   "N": 527,
+   "filter": "Closed datacenter Inference, nodes==1, inferred rows excluded; group = (release, benchmark incl. accuracy target and interactive variant, scenario, unit, accelerator string normalized at level 1, accelerators per node); one value per normalized organization = its best result in the group; groups with >=2 organizations; CPU-matched subgroups (>=2 orgs) mapped back to their main group",
+   "formula": "matched subset ratio = max/min of the main group's org-best values over the orgs in the CPU-matched subgroup; null = mean max/min over all same-size org subsets of that main group (or 3000 random subsets when there are more, seed 20261124). Below/above counts and the sign test use proper subsets only (a subset equal to the whole group equals its null by definition)",
+   "note": "the first variant keeps one subgroup per main group (the one with the largest ratio on CPU-matched values); the second uses every CPU-matched subgroup",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "spread_by_software_homogeneity": {
+   "value": {
+    "org_best_rows_same_software_tokens": {
+     "groups": 1073,
+     "groups_k_ge3": 495,
+     "ratio_median": 1.0416,
+     "ratio_q25": 1.0157,
+     "ratio_q75": 1.1046,
+     "ratio_q90": 1.2633,
+     "ratio_max": 14.272,
+     "cv_median": 0.0223,
+     "cv_q25": 0.0089,
+     "cv_q75": 0.0551,
+     "share_ratio_gt_1.10": 0.2535,
+     "share_ratio_gt_1.25": 0.1072,
+     "share_ratio_gt_1.50": 0.0382,
+     "share_ratio_gt_2.00": 0.014
+    },
+    "org_best_rows_different_software_tokens": {
+     "groups": 208,
+     "groups_k_ge3": 102,
+     "ratio_median": 1.0392,
+     "ratio_q25": 1.0178,
+     "ratio_q75": 1.0808,
+     "ratio_q90": 1.208,
+     "ratio_max": 5.4344,
+     "cv_median": 0.0199,
+     "cv_q25": 0.0108,
+     "cv_q75": 0.0435,
+     "share_ratio_gt_1.10": 0.1971,
+     "share_ratio_gt_1.25": 0.0865,
+     "share_ratio_gt_1.50": 0.0673,
+     "share_ratio_gt_2.00": 0.0337
+    }
+   },
+   "kind": "derived",
+   "N": 1281,
+   "note": "software string compared after sw_l2 (version tokens dropped)",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "within_org_spread": {
+   "value": {
+    "all_rows": {
+     "org_groups_with_ge2_rows": 1418,
+     "ratio_median": 1.0329,
+     "ratio_q25": 1.0058,
+     "ratio_q75": 1.162
+    },
+    "power_rows_removed": {
+     "org_groups_with_ge2_rows": 1090,
+     "ratio_median": 1.0148,
+     "ratio_q25": 1.0036,
+     "ratio_q75": 1.0547
+    }
+   },
+   "kind": "derived",
+   "N": 8147,
+   "note": "same org, same group, two or more rows (different systems, power runs or submissions): max/min across that org's rows. power_rows_removed drops has_power rows first, which run under power limits; it is the cleaner baseline for spread without a change of submitter. Compare with spread_all.ratio_median (between organizations)",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "sens_include_inferred": {
+   "value": {
+    "groups": 1300,
+    "groups_k_ge3": 608,
+    "ratio_median": 1.0413,
+    "ratio_q25": 1.016,
+    "ratio_q75": 1.0979,
+    "ratio_q90": 1.2609,
+    "ratio_max": 14.272,
+    "cv_median": 0.0216,
+    "cv_q25": 0.0093,
+    "cv_q75": 0.0536,
+    "share_ratio_gt_1.10": 0.2454,
+    "share_ratio_gt_1.25": 0.1046,
+    "share_ratio_gt_1.50": 0.0431,
+    "share_ratio_gt_2.00": 0.0177,
+    "vendor_groups": 648,
+    "vendor_leads_untied_only": 167,
+    "vendor_leads_ties_as_lead": 186,
+    "vendor_leads_fractional_credit": 176.3333,
+    "vendor_expected_if_random": 209.9523
+   },
+   "kind": "derived",
+   "rests_on_constructed_inputs": [
+    "VENDOR_RX (constructed accelerator-string-to-vendor regex map in analysis.py)"
+   ],
+   "filter": "as main but inferred rows kept",
+   "note": "vendor_* fields rest on the constructed vendor map; spread fields do not",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "sens_exclude_power_rows": {
+   "value": {
+    "groups": 1266,
+    "groups_k_ge3": 589,
+    "ratio_median": 1.041,
+    "ratio_q25": 1.0158,
+    "ratio_q75": 1.0974,
+    "ratio_q90": 1.25,
+    "ratio_max": 14.272,
+    "cv_median": 0.0215,
+    "cv_q25": 0.0093,
+    "cv_q75": 0.0511,
+    "share_ratio_gt_1.10": 0.2417,
+    "share_ratio_gt_1.25": 0.0995,
+    "share_ratio_gt_1.50": 0.0434,
+    "share_ratio_gt_2.00": 0.0174,
+    "vendor_groups": 629,
+    "vendor_leads_untied_only": 154,
+    "vendor_leads_ties_as_lead": 173,
+    "vendor_leads_fractional_credit": 163.3333,
+    "vendor_expected_if_random": 204.3912
+   },
+   "kind": "derived",
+   "rests_on_constructed_inputs": [
+    "VENDOR_RX (constructed accelerator-string-to-vendor regex map in analysis.py)"
+   ],
+   "filter": "as main but has_power rows removed",
+   "note": "vendor_* fields rest on the constructed vendor map; spread fields do not",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "sens_available_only": {
+   "value": {
+    "groups": 1205,
+    "groups_k_ge3": 539,
+    "ratio_median": 1.041,
+    "ratio_q25": 1.0165,
+    "ratio_q75": 1.0979,
+    "ratio_q90": 1.2517,
+    "ratio_max": 13.3685,
+    "cv_median": 0.0214,
+    "cv_q25": 0.0095,
+    "cv_q75": 0.0551,
+    "share_ratio_gt_1.10": 0.2456,
+    "share_ratio_gt_1.25": 0.1021,
+    "share_ratio_gt_1.50": 0.0448,
+    "share_ratio_gt_2.00": 0.0191,
+    "vendor_groups": 624,
+    "vendor_leads_untied_only": 164,
+    "vendor_leads_ties_as_lead": 183,
+    "vendor_leads_fractional_credit": 173.1667,
+    "vendor_expected_if_random": 204.819
+   },
+   "kind": "derived",
+   "rests_on_constructed_inputs": [
+    "VENDOR_RX (constructed accelerator-string-to-vendor regex map in analysis.py)"
+   ],
+   "filter": "as main but preview and rdi rows removed",
+   "note": "vendor_* fields rest on the constructed vendor map; spread fields do not",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "sens_drop_joint_orgs": {
+   "value": {
+    "groups": 1277,
+    "groups_k_ge3": 595,
+    "ratio_median": 1.0406,
+    "ratio_q25": 1.0158,
+    "ratio_q75": 1.0978,
+    "ratio_q90": 1.2587,
+    "ratio_max": 14.272,
+    "cv_median": 0.0214,
+    "cv_q25": 0.0093,
+    "cv_q75": 0.0529,
+    "share_ratio_gt_1.10": 0.2443,
+    "share_ratio_gt_1.25": 0.1042,
+    "share_ratio_gt_1.50": 0.0431,
+    "share_ratio_gt_2.00": 0.0172,
+    "vendor_groups": 640,
+    "vendor_leads_untied_only": 164,
+    "vendor_leads_ties_as_lead": 183,
+    "vendor_leads_fractional_credit": 173.3333,
+    "vendor_expected_if_random": 208.867
+   },
+   "kind": "derived",
+   "rests_on_constructed_inputs": [
+    "VENDOR_RX (constructed accelerator-string-to-vendor regex map in analysis.py)",
+    "JOINT_RAW (constructed list of 11 joint-partner submitter strings, from analysis/corpus)"
+   ],
+   "filter": "as main but rows of the 11 joint-partner submitter strings removed",
+   "note": "vendor_* fields rest on the constructed vendor map; spread fields do not",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "sens_accelerator_level2": {
+   "value": {
+    "groups": 1113,
+    "groups_k_ge3": 590,
+    "ratio_median": 1.071,
+    "ratio_q25": 1.0215,
+    "ratio_q75": 1.2401,
+    "ratio_q90": 1.6083,
+    "ratio_max": 81.5814,
+    "cv_median": 0.0369,
+    "cv_q25": 0.0132,
+    "cv_q75": 0.1102,
+    "share_ratio_gt_1.10": 0.4331,
+    "share_ratio_gt_1.25": 0.248,
+    "share_ratio_gt_1.50": 0.1357,
+    "share_ratio_gt_2.00": 0.0296,
+    "vendor_groups": 528,
+    "vendor_leads_untied_only": 145,
+    "vendor_leads_ties_as_lead": 158,
+    "vendor_leads_fractional_credit": 151.3333,
+    "vendor_expected_if_random": 147.0177
+   },
+   "kind": "derived",
+   "rests_on_constructed_inputs": [
+    "VENDOR_RX (constructed accelerator-string-to-vendor regex map in analysis.py)"
+   ],
+   "filter": "as main but accelerator normalized at level 2 (form factor, memory size, wattage dropped), which merges SKU variants that are not identical hardware; an upper-bound grouping",
+   "note": "vendor_* fields rest on the constructed vendor map; spread fields do not",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "sens_one_accuracy_target": {
+   "value": {
+    "groups": 931,
+    "groups_k_ge3": 436,
+    "ratio_median": 1.0415,
+    "ratio_q25": 1.0157,
+    "ratio_q75": 1.097,
+    "ratio_q90": 1.2266,
+    "ratio_max": 14.272,
+    "cv_median": 0.0218,
+    "cv_q25": 0.0094,
+    "cv_q75": 0.0502,
+    "share_ratio_gt_1.10": 0.2395,
+    "share_ratio_gt_1.25": 0.0902,
+    "share_ratio_gt_1.50": 0.0365,
+    "share_ratio_gt_2.00": 0.015,
+    "vendor_groups": 450,
+    "vendor_leads_untied_only": 110,
+    "vendor_leads_ties_as_lead": 122,
+    "vendor_leads_fractional_credit": 115.8333,
+    "vendor_expected_if_random": 144.6642
+   },
+   "kind": "derived",
+   "rests_on_constructed_inputs": [
+    "VENDOR_RX (constructed accelerator-string-to-vendor regex map in analysis.py)"
+   ],
+   "N": 5877,
+   "filter": "as main but a 99.9-target row is dropped when a 99-target row exists for the same release, family, scenario, unit, accelerator and count (removes groups that repeat the same runs)",
+   "note": "vendor_* fields rest on the constructed vendor map; spread fields do not",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "sens_any_node_count": {
+   "value": {
+    "groups": 1305,
+    "groups_k_ge3": 603,
+    "ratio_median": 1.0407,
+    "ratio_q25": 1.0158,
+    "ratio_q75": 1.0978,
+    "ratio_q90": 1.2617,
+    "ratio_max": 14.272,
+    "cv_median": 0.0214,
+    "cv_q25": 0.009,
+    "cv_q75": 0.0528,
+    "share_ratio_gt_1.10": 0.2437,
+    "share_ratio_gt_1.25": 0.105,
+    "share_ratio_gt_1.50": 0.0437,
+    "share_ratio_gt_2.00": 0.0176,
+    "vendor_groups": 660,
+    "vendor_leads_untied_only": 167,
+    "vendor_leads_ties_as_lead": 186,
+    "vendor_leads_fractional_credit": 176.3333,
+    "vendor_expected_if_random": 216.819
+   },
+   "kind": "derived",
+   "rests_on_constructed_inputs": [
+    "VENDOR_RX (constructed accelerator-string-to-vendor regex map in analysis.py)"
+   ],
+   "filter": "as main but any node count, with nodes in the key",
+   "note": "vendor_* fields rest on the constructed vendor map; spread fields do not",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  }
+ }
+}

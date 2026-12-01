@@ -1,0 +1,851 @@
+{
+ "manifest": {
+  "script": "artifact/analyses/frame/analysis.py",
+  "script_sha256": "038ec576ea76953678489011781c116e421a402c35a801a7d983d731dd441305",
+  "code_git_sha": null,
+  "code_git_note": "folder is not a git repository; script_sha256 identifies the code",
+  "command": "/usr/local/bin/python3 analysis.py",
+  "run_utc": "2026-12-02T23:06:14+00:00",
+  "python": "3.14.3",
+  "pandas": "3.0.5",
+  "numpy": "2.5.3",
+  "scipy": "1.17.1",
+  "platform": "macOS-26.4-arm64-arm-64bit-Mach-O",
+  "seeds": "none (deterministic counts, order statistics, Fisher exact test; no sampling)",
+  "inputs": {
+   "inference": {
+    "path": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+    "sha256": "0e78368a20df560353c3ecdd3c0c135d1f4fe91dd39cca17aa0c50ed905a162e"
+   },
+   "inference_rules": {
+    "path": "inference/inference_policies_inference_rules.adoc",
+    "sha256": "94c69f01f1e0be24dc057180af6db878d1f5339fd31d54cbe5c386f8e198ce08"
+   },
+   "inf_v50": {
+    "path": "inference/inference_v5.0_summary_results.json",
+    "sha256": "5a9edf18b4272a85eaac8e15a96680b1562dee73d2fdae95efdfcd29ca63e570"
+   },
+   "inf_v51": {
+    "path": "inference/inference_v5.1_summary_results.json",
+    "sha256": "68c19b46cf5a87f535beae81154d61c3d981fe850ae3d09af530c769b6e0cc68"
+   },
+   "inf_v60": {
+    "path": "inference/inference_v6.0_summary_results.json",
+    "sha256": "52fa813a27834e8de38eca9fd381688df1cf9cd95020d2bd9e951f6cc16384ae"
+   },
+   "inf_v61": {
+    "path": "inference/inference_v6.1.csv",
+    "sha256": "87980a2dfba85139ca806b63634305bcbc4ad6803bf2d520351e022ba905065a"
+   },
+   "specs": {
+    "path": "hardware_specs/epoch_nvidia_sxm_specs.csv",
+    "sha256": "33b6c6ac2740a9013fb224ceb6009e861551cbfa1779200059f70c5dbdcee9ce"
+   },
+   "training": {
+    "path": "training/mlperf_training_all_versions.csv",
+    "sha256": "d2f9a771f8294f8d1961838c67863a340a0c638c6a9691de961db14d4754cf04"
+   },
+   "endpoints_all": {
+    "path": "endpoints/mlperf_endpoints_all_versions.csv",
+    "sha256": "3769fc887795516b2047c5b672bacf67801b175849597a89e96e71afc7bf046b"
+   },
+   "endpoints_v07": {
+    "path": "endpoints/mlperf_endpoints_v0.7_public.csv",
+    "sha256": "afbb5eadcfb5bfe073f3e51258c387ee1812c49326b82922385e705f4057cd89"
+   },
+   "endpoints_v10": {
+    "path": "endpoints/mlperf_endpoints_v1.0_public.csv",
+    "sha256": "7d2663ed8598a2589ecbc1640114d55308d6d2d1f37a2d57bf5a86dec833b358"
+   },
+   "endpoints_power": {
+    "path": "endpoints/endpoints_v1.0_system_power.json",
+    "sha256": "6f626c35cc13bce078e732e4dca0b06cb2437d684c0fc3ff196ce543f7deed13"
+   },
+   "endpoints_rules": {
+    "path": "endpoints/endpoints_policies_endpoints_rules.md",
+    "sha256": "47aec0ea8687ba6fd16f34f513f1375bd5de8859912040a8dac6069379e35845"
+   }
+  },
+  "input_trees": {
+   "endpoints_v1.0_points": "endpoints/endpoints_results_v1.0/*/*/*/results/*/*/*/{config.yaml,system_desc.json,accuracy_results.json}"
+  }
+ },
+ "results": {
+  "inf_rounds": {
+   "value": 14,
+   "kind": "count",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "used_in": "intro"
+  },
+  "inf_first_last": {
+   "value": {
+    "first": "v0.5",
+    "first_date": "2019-11-06",
+    "last": "v6.1",
+    "last_date": "2026-09-16"
+   },
+   "kind": "count",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "used_in": "abstract, intro"
+  },
+  "inf_rows_all": {
+   "value": 63763,
+   "kind": "count",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "inf_rows_closed": {
+   "value": 12705,
+   "kind": "count",
+   "filter": "division=='closed'",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "cdc_rows": {
+   "value": 9086,
+   "kind": "count",
+   "filter": "division=='closed' and track=='datacenter' (exact; the 12 v5.0 'datacenter,edge' rows excluded)",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "used_in": "intro, conclusion"
+  },
+  "cdc_rounds": {
+   "value": {
+    "n": 13,
+    "first": "v0.7",
+    "last": "v6.1"
+   },
+   "kind": "count",
+   "filter": "division=='closed' and track=='datacenter' (exact; the 12 v5.0 'datacenter,edge' rows excluded)",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "used_in": "intro"
+  },
+  "cdc_inferred_rows": {
+   "value": 166,
+   "kind": "count",
+   "filter": "division=='closed' and track=='datacenter' (exact; the 12 v5.0 'datacenter,edge' rows excluded) and inferred",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "used_in": "conclusion"
+  },
+  "closed_orgs_distinct": {
+   "value": {
+    "normalized": 79,
+    "cdc_normalized": 66,
+    "cdc_raw_string": 72
+   },
+   "kind": "count",
+   "filter": "division=='closed'; normalized = lowercase, alphanumerics only, one corporate suffix stripped",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "used_in": "conclusion"
+  },
+  "cdc_submitters_first_last": {
+   "value": {
+    "first_round": "v0.7",
+    "first": 14,
+    "last_round": "v6.1",
+    "last": 29
+   },
+   "kind": "count",
+   "filter": "division=='closed' and track=='datacenter' (exact; the 12 v5.0 'datacenter,edge' rows excluded); normalized organization",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "trn_first_last_date": {
+   "value": {
+    "first": "2018-12-12",
+    "last": "2026-11-11"
+   },
+   "kind": "count",
+   "source": "training/mlperf_training_all_versions.csv",
+   "used_in": "intro"
+  },
+  "n_suites": {
+   "value": 10,
+   "kind": "count",
+   "note": "suites with a results or release file under data/raw: Training, Inference, HPC, Storage, Mobile, Tiny, Automotive, AlgoPerf, Client, Endpoints",
+   "used_in": "intro"
+  },
+  "l1_families": {
+   "value": 22,
+   "kind": "count",
+   "filter": "division=='closed' and track=='datacenter' (exact; the 12 v5.0 'datacenter,edge' rows excluded); family map INF_FAMILY",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "l1_retired": {
+   "value": 12,
+   "kind": "count",
+   "n": 22,
+   "filter": "families absent from v6.1",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "used_in": "intro"
+  },
+  "l1_retired_final_ge10": {
+   "value": 9,
+   "kind": "count",
+   "n": 12,
+   "filter": "retired families with >= 10 distinct submitters in their final round",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "used_in": "abstract, intro"
+  },
+  "l1_retired_median_final_over_peak": {
+   "value": 0.7573529411764706,
+   "kind": "derived",
+   "n": 12,
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "l1_coverage_through_v5_0": {
+   "value": {
+    "min": 0.6526315789473685,
+    "max": 0.8452380952380952
+   },
+   "kind": "derived",
+   "n": 10,
+   "filter": "division=='closed' and track=='datacenter' (exact; the 12 v5.0 'datacenter,edge' rows excluded); mean over submitters of (families run / families offered), rounds v0.7..v5.0",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "used_in": "intro"
+  },
+  "l1_coverage_after_v5_0": {
+   "value": {
+    "v5.1": 0.4137931034482758,
+    "v6.0": 0.33596837944664026,
+    "v6.1": 0.3551724137931033
+   },
+   "kind": "derived",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "used_in": "intro"
+  },
+  "l1_surv24": {
+   "value": {
+    "early_alive": 6,
+    "early_n": 7,
+    "late_alive": 1,
+    "late_n": 5,
+    "fisher_p_two_sided": 0.07196969696969698
+   },
+   "kind": "derived",
+   "n": 12,
+   "filter": "families with >= 24 months of follow-up before the final round; alive = present in the first round dated >= entry + 24 x 30.4375 days; early = entry year <= 2022",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "used_in": "conclusion"
+  },
+  "l2_rated_ratios": {
+   "value": {
+    "compute": 1.0001010713563776,
+    "tdp": 1.0,
+    "bandwidth": 1.4328358208955223,
+    "capacity": 1.7625
+   },
+   "kind": "rated",
+   "source": "hardware_specs/epoch_nvidia_sxm_specs.csv; capacity parsed from the accelerator strings in inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "note": "larger-memory part over smaller-memory part",
+   "used_in": "abstract, intro"
+  },
+  "l2_bvb_large": {
+   "value": {
+    "n": 14,
+    "median": 1.1820910971416083
+   },
+   "kind": "derived",
+   "n": 14,
+   "filter": "division=='closed' and track=='datacenter' (exact; the 12 v5.0 'datacenter,edge' rows excluded); nodes==1; total_accelerators>0; scenario in offline/server/interactive; the two accelerator strings; -99/-99.0/-99.9 suffixes collapsed; cell = (release, model, scenario, unit)",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "note": "best per-accelerator throughput on each part",
+   "used_in": "abstract, intro"
+  },
+  "l2_bvb_non_llm": {
+   "value": {
+    "n": 26,
+    "median": 1.0424127552244307
+   },
+   "kind": "derived",
+   "n": 26,
+   "filter": "division=='closed' and track=='datacenter' (exact; the 12 v5.0 'datacenter,edge' rows excluded); nodes==1; total_accelerators>0; scenario in offline/server/interactive; the two accelerator strings; -99/-99.0/-99.9 suffixes collapsed; cell = (release, model, scenario, unit)",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "note": "best per-accelerator throughput on each part",
+   "used_in": "abstract, intro"
+  },
+  "l2_bvb_small": {
+   "value": {
+    "n": 8,
+    "median": 1.0317136419604944
+   },
+   "kind": "derived",
+   "n": 8,
+   "filter": "division=='closed' and track=='datacenter' (exact; the 12 v5.0 'datacenter,edge' rows excluded); nodes==1; total_accelerators>0; scenario in offline/server/interactive; the two accelerator strings; -99/-99.0/-99.9 suffixes collapsed; cell = (release, model, scenario, unit)",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "note": "best per-accelerator throughput on each part"
+  },
+  "l2_ss_large": {
+   "value": {
+    "n": 22,
+    "median": 1.1348402146461156
+   },
+   "kind": "derived",
+   "n": 22,
+   "filter": "division=='closed' and track=='datacenter' (exact; the 12 v5.0 'datacenter,edge' rows excluded); nodes==1; total_accelerators>0; scenario in offline/server/interactive; the two accelerator strings; -99/-99.0/-99.9 suffixes collapsed; cell = (release, model, scenario, unit)",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "note": "same normalized submitter on both parts",
+   "used_in": "abstract, intro"
+  },
+  "l2_ss_non_llm": {
+   "value": {
+    "n": 29,
+    "median": 1.0543184520592368
+   },
+   "kind": "derived",
+   "n": 29,
+   "filter": "division=='closed' and track=='datacenter' (exact; the 12 v5.0 'datacenter,edge' rows excluded); nodes==1; total_accelerators>0; scenario in offline/server/interactive; the two accelerator strings; -99/-99.0/-99.9 suffixes collapsed; cell = (release, model, scenario, unit)",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "note": "same normalized submitter on both parts",
+   "used_in": "abstract, intro"
+  },
+  "l2_ss_small": {
+   "value": {
+    "n": 12,
+    "median": 1.0155291342824935
+   },
+   "kind": "derived",
+   "n": 12,
+   "filter": "division=='closed' and track=='datacenter' (exact; the 12 v5.0 'datacenter,edge' rows excluded); nodes==1; total_accelerators>0; scenario in offline/server/interactive; the two accelerator strings; -99/-99.0/-99.9 suffixes collapsed; cell = (release, model, scenario, unit)",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "note": "same normalized submitter on both parts"
+  },
+  "l2_4bit_share": {
+   "value": {
+    "v5.0": {
+     "k": 52,
+     "n": 857,
+     "pct": 6.0676779463243875
+    },
+    "v5.1": {
+     "k": 166,
+     "n": 554,
+     "pct": 29.96389891696751
+    },
+    "v6.0": {
+     "k": 306,
+     "n": 451,
+     "pct": 67.84922394678492
+    },
+    "v6.1": {
+     "k": 324,
+     "n": 457,
+     "pct": 70.89715536105032
+    }
+   },
+   "kind": "count",
+   "n": 2319,
+   "filter": "per-round official exports, closed datacenter, all result rows; 4-bit = weight_data_types names fp4/int4/uint4/nvfp4/mxfp4 (the lowest named width is then 4-bit)",
+   "source": "inference/inference_v5.0|v5.1|v6.0_summary_results.json; inference/inference_v6.1.csv",
+   "used_in": "abstract, intro"
+  },
+  "l2_4bit_rounds": {
+   "value": 4,
+   "kind": "count",
+   "note": "v5.0, v5.1, v6.0, v6.1",
+   "used_in": "intro"
+  },
+  "l3_single_node_through_v4_0": {
+   "value": {
+    "rows": 5948,
+    "single_node": 5948
+   },
+   "kind": "count",
+   "filter": "division=='closed' and track=='datacenter' (exact; the 12 v5.0 'datacenter,edge' rows excluded); releases v0.7..v4.0",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "used_in": "abstract, intro"
+  },
+  "l3_system_median_range": {
+   "value": {
+    "min": 4.0,
+    "max": 8.0,
+    "last4": [
+     8.0,
+     8.0,
+     8.0,
+     8.0
+    ]
+   },
+   "kind": "derived",
+   "filter": "division=='closed' and track=='datacenter' (exact; the 12 v5.0 'datacenter,edge' rows excluded); distinct (release, organization, system_name); total_accelerators max per key; systems with 0 accelerators dropped",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "used_in": "intro"
+  },
+  "l3_system_max": {
+   "value": {
+    "through_v4_0": 24.0,
+    "last_round": "v6.1",
+    "last": 512.0
+   },
+   "kind": "derived",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "used_in": "abstract, intro"
+  },
+  "l3_multinode_share_last": {
+   "value": {
+    "multi": 109,
+    "rows": 457,
+    "share": 0.23851203501094093
+   },
+   "kind": "count",
+   "filter": "division=='closed' and track=='datacenter' (exact; the 12 v5.0 'datacenter,edge' rows excluded); nodes > 1",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "l4_power_share_pct": {
+   "value": {
+    "peak_round": "v2.0",
+    "peak": 15.24008350730689,
+    "last_two": {
+     "v6.0": 0.0,
+     "v6.1": 0.0
+    }
+   },
+   "kind": "count",
+   "n": 9086,
+   "filter": "division=='closed' and track=='datacenter' (exact; the 12 v5.0 'datacenter,edge' rows excluded); has_power",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "used_in": "abstract, intro"
+  },
+  "l4_power_orgs": {
+   "value": {
+    "peak": 6,
+    "last_two": {
+     "v6.0": 0,
+     "v6.1": 0
+    }
+   },
+   "kind": "count",
+   "filter": "division=='closed' and track=='datacenter' (exact; the 12 v5.0 'datacenter,edge' rows excluded); has_power; normalized organization",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "used_in": "intro"
+  },
+  "l4_power_rows_multinode_any_division": {
+   "value": 0,
+   "kind": "count",
+   "n": 10314,
+   "filter": "all divisions and tracks; has_power and nodes > 1",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "used_in": "intro"
+  },
+  "l4_metered_max": {
+   "value": {
+    "accelerators": 18.0,
+    "nodes": 1.0
+   },
+   "kind": "count",
+   "filter": "division=='closed' and track=='datacenter' (exact; the 12 v5.0 'datacenter,edge' rows excluded); has_power",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "used_in": "intro"
+  },
+  "l4_server_offline": {
+   "value": {
+    "n": 250,
+    "thr_median": 0.8981447500675006,
+    "pw_median": 0.9966303980053756,
+    "dropped_outliers": 1
+   },
+   "kind": "derived",
+   "n": 250,
+   "filter": "division=='closed', has_power, watts, Server and Offline on the same (release, organization, system_name, public_id, canonical_model); repeated key rows dropped; -99/-99.9 twins (identical four measured values) kept once; throughput ratio >= 0.01",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "note": "ratios of measured values",
+   "used_in": "abstract, intro"
+  },
+  "ep_all": {
+   "value": {
+    "points": 237,
+    "releases": [
+     "v0.7",
+     "v1.0"
+    ]
+   },
+   "kind": "count",
+   "source": "endpoints/mlperf_endpoints_all_versions.csv"
+  },
+  "ep_v07": {
+   "value": {
+    "points": 100,
+    "curves": 10
+   },
+   "kind": "count",
+   "source": "endpoints/mlperf_endpoints_v0.7_public.csv",
+   "note": "curve = (submitter, system, model)"
+  },
+  "ep_v10": {
+   "value": {
+    "points": 137,
+    "curves": 14,
+    "submitters": 5,
+    "cohorts": [
+     "2026-11-C0",
+     "2026-11-C1"
+    ]
+   },
+   "kind": "count",
+   "source": "endpoints/mlperf_endpoints_v1.0_public.csv",
+   "note": "curve = (cohort, submitter, submission_package); submitter field as published",
+   "used_in": "abstract, intro"
+  },
+  "ep_total": {
+   "value": {
+    "points": 237,
+    "curves": 24
+   },
+   "kind": "count",
+   "note": "v0.7 + v1.0",
+   "used_in": "abstract, intro"
+  },
+  "ep_multiturn_points": {
+   "value": {
+    "by_tool_calls": 119,
+    "by_dataset": 119,
+    "curves": 12
+   },
+   "kind": "count",
+   "n": 137,
+   "filter": "tool_calls_count > 0 (cross-check: dataset not single-turn)",
+   "source": "endpoints/mlperf_endpoints_v1.0_public.csv",
+   "used_in": "intro"
+  },
+  "ep_isl_measured": {
+   "value": {
+    "points": 16,
+    "of": 119,
+    "curves": 2,
+    "of_curves": 12,
+    "mean_min": 60513.73,
+    "mean_max": 80250.49
+   },
+   "kind": "measured",
+   "filter": "multi-turn points with input_tokens_mean > 0 (0.0 means the counter was off)",
+   "source": "endpoints/mlperf_endpoints_v1.0_public.csv",
+   "used_in": "intro, conclusion"
+  },
+  "ep_multitray_points": {
+   "value": {
+    "points": 64,
+    "max_total_accelerators": 72.0
+   },
+   "kind": "count",
+   "n": 137,
+   "filter": "nodes > 1 (a node is one accelerator tray)",
+   "source": "endpoints/mlperf_endpoints_v1.0_public.csv",
+   "used_in": "intro"
+  },
+  "ep_multitray_disaggregated": {
+   "value": {
+    "multitray_disaggregated": 64,
+    "multitray": 64,
+    "singletray_disaggregated": 0,
+    "singletray": 73
+   },
+   "kind": "count",
+   "filter": "system_desc.json 'disaggregated' per point",
+   "source": "endpoints/endpoints_results_v1.0/",
+   "used_in": "intro"
+  },
+  "ep_loopback_points": {
+   "value": 62,
+   "kind": "count",
+   "n": 137,
+   "filter": "config.yaml endpoint_config.endpoints host is 127.0.0.1 or localhost",
+   "source": "endpoints/endpoints_results_v1.0/",
+   "used_in": "conclusion"
+  },
+  "e1_bounds_ms": {
+   "value": {
+    "deepseek-r1": {
+     "Server": [
+      2000,
+      80
+     ],
+     "Interactive": [
+      1500,
+      15
+     ]
+    },
+    "gpt-oss-120b": {
+     "Server": [
+      3000,
+      80
+     ],
+     "Interactive": [
+      2000,
+      20
+     ]
+    }
+   },
+   "kind": "rule",
+   "source": "inference/inference_policies_inference_rules.adoc",
+   "note": "p99 TTFT / p99 TPOT"
+  },
+  "e1_deepseek_curve_accelerators": {
+   "value": {
+    "min": 68,
+    "max": 72,
+    "curves": 5
+   },
+   "kind": "count",
+   "filter": "v0.7: node_config leading count, times the '(N GPU/node)' factor where stated; v1.0: total_accelerators",
+   "source": "endpoints/mlperf_endpoints_v0.7_public.csv; endpoints/mlperf_endpoints_v1.0_public.csv",
+   "used_in": "intro"
+  },
+  "e1_server_frac_of_peak": {
+   "value": {
+    "deepseek_curves": 5,
+    "deepseek_min": 0.02373715616920446,
+    "deepseek_max": 0.3323006292575899,
+    "gptoss_values": [
+     0.4623704888537665,
+     0.46999974634025643,
+     0.6062512952071674
+    ]
+   },
+   "kind": "derived",
+   "n": 83,
+   "filter": "v0.7 + v1.0 curves of the two models that carry Inference bounds; best point meeting both Server p99 bounds over the curve's maximum system_tps (public CSVs)",
+   "source": "endpoints/mlperf_endpoints_v0.7_public.csv; endpoints/mlperf_endpoints_v1.0_public.csv",
+   "used_in": "abstract, intro"
+  },
+  "e1_server_fail_breakdown": {
+   "value": {
+    "ttft_only": 35,
+    "tpot_only": 0,
+    "both": 3,
+    "n_points": 83,
+    "n_curves": 8
+   },
+   "kind": "derived",
+   "n": 38,
+   "filter": "pooled over the v0.7 + v1.0 curves of both models that carry Inference bounds (deepseek-r1, Server 2000/80 ms; gpt-oss-120b, Server 3000/80 ms), each point tested against its own model's Server p99 bounds; n = failing points, n_points = all points on those curves",
+   "source": "endpoints/mlperf_endpoints_v0.7_public.csv; endpoints/mlperf_endpoints_v1.0_public.csv",
+   "note": "not cited in prose; the intro cites e1_server_fail_breakdown_reasoning"
+  },
+  "e1_server_fail_breakdown_reasoning": {
+   "value": {
+    "ttft_only": 30,
+    "tpot_only": 0,
+    "both": 0,
+    "n_points": 54,
+    "n_curves": 5
+   },
+   "kind": "derived",
+   "n": 30,
+   "filter": "v0.7 + v1.0 curves of the reasoning MoE (deepseek-r1) only, Server p99 bounds 2000/80 ms; n = failing points, n_points = all points on those curves",
+   "source": "endpoints/mlperf_endpoints_v0.7_public.csv; endpoints/mlperf_endpoints_v1.0_public.csv",
+   "used_in": "intro"
+  },
+  "e1_server_fail_breakdown_120b": {
+   "value": {
+    "ttft_only": 5,
+    "tpot_only": 0,
+    "both": 3,
+    "n_points": 29,
+    "n_curves": 3
+   },
+   "kind": "derived",
+   "n": 8,
+   "filter": "v0.7 + v1.0 curves of the 120B MoE (gpt-oss-120b) only, Server p99 bounds 3000/80 ms",
+   "source": "endpoints/mlperf_endpoints_v0.7_public.csv; endpoints/mlperf_endpoints_v1.0_public.csv"
+  },
+  "e2_spec_points": {
+   "value": 122,
+   "kind": "count",
+   "n": 137,
+   "filter": "point.yaml speculative_decoding is a non-empty mapping",
+   "source": "endpoints/endpoints_results_v1.0/",
+   "note": "declared configuration, not measured"
+  },
+  "e3_ratios": {
+   "value": {
+    "pairs_of_curves": 2,
+    "submitters": 2,
+    "n": 10,
+    "tok_min": 0.8894807918610133,
+    "tok_max": 1.1759661114696032,
+    "turn_min": 2.18796151294733,
+    "turn_max": 2.893798521532767,
+    "total_accelerators": [
+     4.0
+    ]
+   },
+   "kind": "derived",
+   "filter": "(submitter, accelerator string, total accelerators) groups holding exactly one curve of each of the two models, on the accelerator string that more than one submitter ran; matched concurrency 32-512; smaller model over larger model; system_tps (output tokens / duration) and qps (completed turns / duration)",
+   "source": "endpoints/mlperf_endpoints_v1.0_public.csv",
+   "note": "ratios of measured rates",
+   "used_in": "abstract, intro"
+  },
+  "sens_e3_ratios_all_groups": {
+   "value": {
+    "pairs_of_curves": 3,
+    "submitters": 2,
+    "n": 15,
+    "tok_min": 0.8894807918610133,
+    "tok_max": 1.1759661114696032,
+    "turn_min": 2.18796151294733,
+    "turn_max": 2.893798521532767
+   },
+   "kind": "derived",
+   "filter": "as e3_ratios, every qualifying group including a single-submitter tray of another accelerator",
+   "source": "endpoints/mlperf_endpoints_v1.0_public.csv"
+  },
+  "e3_output_tokens_per_turn_median": {
+   "value": {
+    "small_moe": 374.5,
+    "large_moe": 922.44,
+    "n_points": {
+     "qwen3_6-35b-a3b": 18,
+     "deepseek-v4_1-flash": 18
+    }
+   },
+   "kind": "measured",
+   "filter": "points of the paired curves above; median over points of the per-point mean output tokens per turn",
+   "source": "endpoints/mlperf_endpoints_v1.0_public.csv",
+   "used_in": "intro"
+  },
+  "e3_swebench_median": {
+   "value": {
+    "small_moe": {
+     "n": 8,
+     "median": 0.7024999999999999
+    },
+    "large_moe": {
+     "n": 8,
+     "median": 0.975
+    },
+    "unit_samples_distinct": [
+     200
+    ]
+   },
+   "kind": "submitter-reported",
+   "filter": "points of the paired curves above that carry a swe_bench entry in accuracy_results.json (submitters pooled)",
+   "source": "endpoints/endpoints_results_v1.0/",
+   "note": "score field only; no per-task outcomes in data/raw",
+   "used_in": "intro"
+  },
+  "e3_model_sizes": {
+   "value": {
+    "small_moe": {
+     "total_b": 35,
+     "readme_cell": "35B total / 3B active"
+    },
+    "large_moe": {
+     "total_b": 552,
+     "readme_cell": "552B backbone / 8B prefill, 16B decode active"
+    }
+   },
+   "kind": "metadata",
+   "source": "endpoints/agentic_specs/endpoints_10_Agentic_Inference_README.md",
+   "note": "total parameters in billions from the README model table; the largest suite model's size is not printed",
+   "used_in": "intro"
+  },
+  "e7_descriptors": {
+   "value": {
+    "files": 14,
+    "methods": {
+     "component_sum": 8,
+     "node_scaling": 6
+    },
+    "measured_method": 0
+   },
+   "kind": "count",
+   "source": "endpoints/endpoints_v1.0_system_power.json",
+   "note": "measured_method = descriptors with a node set whose power_method is neither of the two Tier 3 rated methods",
+   "used_in": "intro, conclusion"
+  },
+  "e7_overheads": {
+   "value": {
+    "liquid": 0.3,
+    "air": 0.5
+   },
+   "kind": "rule",
+   "source": "endpoints/endpoints_policies_endpoints_rules.md",
+   "note": "parsed from the 'overhead_fraction = 0.30 liquid ... = 0.50 air' block of the rules"
+  },
+  "e7_air_over_liquid": {
+   "value": 1.1538461538461537,
+   "kind": "derived",
+   "source": "endpoints/endpoints_policies_endpoints_rules.md",
+   "note": "factor on a component-sum rating from declaring air instead of liquid cooling",
+   "used_in": "conclusion"
+  },
+  "e7_same_tray": {
+   "value": {
+    "component_sum_kw": 8.4344,
+    "node_scaling_kw": 7.5,
+    "ratio_minus_1": 0.12458666666666662
+   },
+   "kind": "rated",
+   "filter": "the one single-tray system_desc_id rated by both methods; component sum = (CPU TDP x count + accelerator TDP x count + scale-up bandwidth x 8 x pJ/bit) x (1 + cooling overhead); TDPs read from the descriptor notes (Appendix D defaults)",
+   "source": "endpoints/endpoints_v1.0_system_power.json",
+   "used_in": "intro"
+  },
+  "e8_curves_top_vendor": {
+   "value": {
+    "top": 13,
+    "curves": 14,
+    "cpu_only": 1
+   },
+   "kind": "count",
+   "filter": "first word of accelerator_model per curve; vendor names withheld",
+   "source": "endpoints/mlperf_endpoints_v1.0_public.csv",
+   "used_in": "abstract, intro, conclusion"
+  },
+  "e8_pairs": {
+   "value": {
+    "pairs": 3,
+    "matched_points": 25,
+    "median_gap": 0.017576900339595844,
+    "one_submitter_in_every_pair": true
+   },
+   "kind": "derived",
+   "filter": "curves with the same model, accelerator string, and total accelerators from different submitters; gap = |a-b|/min(a,b) of system_tps at matched concurrency",
+   "source": "endpoints/mlperf_endpoints_v1.0_public.csv",
+   "used_in": "conclusion"
+  },
+  "e8_pairs_shared_src": {
+   "value": {
+    "pairs": [
+     {
+      "model": "deepseek-v4_1-flash",
+      "a": "2026-11-C0|Google|1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.2",
+      "b": "2026-11-C0|NVIDIA|1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.1",
+      "a_files": 84,
+      "b_files": 36,
+      "shared_files": 29
+     },
+     {
+      "model": "kimi-k3",
+      "a": "2026-11-C0|NVIDIA|1.0.0.kimi-k3.agentic_combined.1",
+      "b": "2026-11-C1|org|1.0.1.kimi-k3.agentic_combined.2",
+      "a_files": 31,
+      "b_files": 36,
+      "shared_files": 5
+     },
+     {
+      "model": "qwen3_6-35b-a3b",
+      "a": "2026-11-C0|Google|1.0.0.qwen3_6-35b-a3b.mlperf_agentic_inference_dataset.1",
+      "b": "2026-11-C0|NVIDIA|1.0.0.qwen3_6-35b-a3b.agentic_coding.1",
+      "a_files": 87,
+      "b_files": 36,
+      "shared_files": 8
+     }
+    ],
+    "shared_counts": [
+     29,
+     5,
+     8
+    ],
+    "every_pair_shares": true
+   },
+   "kind": "count",
+   "filter": "the cross-submitter pairs of e8_pairs; distinct SHA-256 digests of regular files under each package's src/ directory, intersected per pair (counts are distinct digests)",
+   "source": "endpoints/endpoints_results_v1.0/<cohort>/<submitter>/<submission_package>/src/",
+   "used_in": "conclusion"
+  },
+  "ep_repeated_points": {
+   "value": 0,
+   "kind": "count",
+   "n": 137,
+   "filter": "points sharing (curve, concurrency)",
+   "note": "0 means every point is one run",
+   "used_in": "conclusion"
+  }
+ }
+}

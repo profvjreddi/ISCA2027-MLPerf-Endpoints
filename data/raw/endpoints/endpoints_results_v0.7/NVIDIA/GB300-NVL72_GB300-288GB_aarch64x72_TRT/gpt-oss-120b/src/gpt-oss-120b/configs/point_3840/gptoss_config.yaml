@@ -1,0 +1,50 @@
+variables:
+  # Disagg topology for point_3840 (concurrency=3840):
+  # 12 ctx (1 GPU each) + 15 gen (4 GPUs each) = 72 GPUs = 18 nodes.
+  NUM_CTX_SERVERS:
+    type: integer
+    value: 12
+  GPUS_PER_CTX_RANK:
+    type: integer
+    value: 1
+  NUM_GEN_SERVERS:
+    type: integer
+    value: 15
+  GPUS_PER_GEN_RANK:
+    type: integer
+    value: 4
+  TOTAL_GPUS:
+    description: "Aggregate GPU count: ctx + gen"
+    type: integer
+    value: ${{ variables.NUM_CTX_SERVERS * variables.GPUS_PER_CTX_RANK + variables.NUM_GEN_SERVERS * variables.GPUS_PER_GEN_RANK }}
+  NUM_FRONTEND_SERVERS:
+    type: integer
+    value: 15
+  BASE_PORT:
+    description: "Base port for ctx/gen trtllm-serve replicas"
+    type: integer
+    value: 30000
+  FRONTEND_PORT:
+    description: "Base port for frontend replicas"
+    type: integer
+    value: 8000
+
+  # Server-related paths (in-container; /work is mounted from WORK_DIR)
+  MODEL_PATH:
+    value: /home/mlperf_inference_storage/models/gpt-oss/gpt-oss-120b
+  TRTLLM_YAML_CTX:
+    value: /work/NVIDIA/src/configs/GB300-NVL72_GB300-288GB_aarch64x72_TRT/gpt-oss-120b/point_3840/server-ctx.yaml
+  TRTLLM_ENV_YAML_CTX:
+    value: /work/NVIDIA/src/configs/GB300-NVL72_GB300-288GB_aarch64x72_TRT/gpt-oss-120b/point_3840/server-env.yaml
+  TRTLLM_YAML_GEN:
+    value: /work/NVIDIA/src/configs/GB300-NVL72_GB300-288GB_aarch64x72_TRT/gpt-oss-120b/point_3840/server-gen.yaml
+  TRTLLM_ENV_YAML_GEN:
+    value: /work/NVIDIA/src/configs/GB300-NVL72_GB300-288GB_aarch64x72_TRT/gpt-oss-120b/point_3840/server-env.yaml
+
+  # Endpoint client
+  ENDPOINT_CONFIG:
+    description: "Inference-endpoint benchmark client config; frontend URLs are injected at runtime by generate_endpoint_yaml.py"
+    value: /work/NVIDIA/src/configs/GB300-NVL72_GB300-288GB_aarch64x72_TRT/gpt-oss-120b/point_3840/client.yaml
+  ENDPOINT_ENV_YAML:
+    description: "Flat KEY: value YAML of env vars exported before launching inference-endpoint"
+    value: /work/NVIDIA/src/configs/GB300-NVL72_GB300-288GB_aarch64x72_TRT/gpt-oss-120b/point_3840/endpoint_env.yaml

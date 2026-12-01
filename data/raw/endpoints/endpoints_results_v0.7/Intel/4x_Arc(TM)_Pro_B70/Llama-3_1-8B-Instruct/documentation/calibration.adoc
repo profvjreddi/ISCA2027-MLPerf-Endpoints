@@ -1,0 +1,5 @@
+### Calibration details
+
+We use GPTQ quantizatization algorithm with 4-bit weights and 8-bit activation scheme for quantization (W4A8). 
+We also apply a symmetric per-tensor 8-bit float scheme for kv-quantization with default scales.
+All this is accomplished with the `llmcompressor` tool. See ../src/README.md for quantized model generation details

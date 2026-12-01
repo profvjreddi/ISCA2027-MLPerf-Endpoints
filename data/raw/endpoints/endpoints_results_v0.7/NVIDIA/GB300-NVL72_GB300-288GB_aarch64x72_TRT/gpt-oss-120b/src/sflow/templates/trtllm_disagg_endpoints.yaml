@@ -1,0 +1,186 @@
+version: "0.1"
+
+# In-sflow LiveCodeBench: native lcb_service task (bash-bearing lcb image)
+# colocated with the benchmark client on node 0 (sflow packs all 0-GPU tasks onto
+# the same control node). The scorer connects to ws://localhost:13835 — no scorer
+# change needed. Requires an `lcb_sqsh` operator on the bash-bearing lcb image.
+variables:
+artifacts:
+  - name: CTX_URLS
+    uri: file://ctx_urls.txt
+    content: ""
+  - name: GEN_URLS
+    uri: file://gen_urls.txt
+    content: ""
+  - name: FRONTEND_URLS
+    uri: file://frontend_urls.txt
+    content: ""
+workflow:
+  name: trtllm_disagg
+  tasks:
+    - name: prefill_server
+      replicas:
+        count: ${{ variables.NUM_CTX_SERVERS }}
+        policy: parallel
+      resources:
+        gpus:
+          count: ${{ variables.GPUS_PER_CTX_RANK }}
+      operator:
+        name: test_container
+        ntasks: ${{ variables.GPUS_PER_CTX_RANK }}
+        ntasks_per_node: ${{ [variables.GPUS_PER_CTX_RANK, variables.GPUS_PER_NODE] | min }}
+      script:
+        - export PYTHONNOUSERSITE=1
+        - if [ "${SLURM_PROCID:-0}" = "0" ]; then echo "$(echo ${SFLOW_TASK_ASSIGNED_NODE_IPS} | cut -d',' -f1):$(( ${{ variables.BASE_PORT }} + ${SFLOW_REPLICA_INDEX} ))" >> ${{ artifacts.CTX_URLS.path }}; fi
+        - eval "$(python3 /work/NVIDIA/src/sflow/tools/run_with_env.py ${{ variables.TRTLLM_ENV_YAML_CTX }} | tee /dev/stderr)"
+        - >
+          trtllm-llmapi-launch
+          trtllm-serve ${{ variables.MODEL_PATH }}
+          --host 0.0.0.0
+          --port $(( ${{ variables.BASE_PORT }} + ${SFLOW_REPLICA_INDEX} ))
+          --extra_llm_api_options ${{ variables.TRTLLM_YAML_CTX }}
+          2>&1 | tee ${SFLOW_TASK_OUTPUT_DIR}/prefill_rank${SLURM_PROCID}.log
+      probes:
+        readiness:
+          log_watch:
+            regex_pattern: "Application startup complete"
+          timeout: 1800
+          interval: 10
+
+    - name: decode_server
+      replicas:
+        count: ${{ variables.NUM_GEN_SERVERS }}
+        policy: parallel
+      resources:
+        gpus:
+          count: ${{ variables.GPUS_PER_GEN_RANK }}
+      operator:
+        name: test_container
+        ntasks: ${{ variables.GPUS_PER_GEN_RANK }}
+        ntasks_per_node: ${{ [variables.GPUS_PER_GEN_RANK, variables.GPUS_PER_NODE] | min }}
+      script:
+        - export PYTHONNOUSERSITE=1
+        - if [ "${SLURM_PROCID:-0}" = "0" ]; then echo "$(echo ${SFLOW_TASK_ASSIGNED_NODE_IPS} | cut -d',' -f1):$(( ${{ variables.BASE_PORT }} + ${{ variables.NUM_CTX_SERVERS }} + ${SFLOW_REPLICA_INDEX} ))" >> ${{ artifacts.GEN_URLS.path }}; fi
+        - eval "$(python3 /work/NVIDIA/src/sflow/tools/run_with_env.py ${{ variables.TRTLLM_ENV_YAML_GEN }} | tee /dev/stderr)"
+        - >
+          trtllm-llmapi-launch
+          trtllm-serve ${{ variables.MODEL_PATH }}
+          --host 0.0.0.0
+          --port $(( ${{ variables.BASE_PORT }} + ${{ variables.NUM_CTX_SERVERS }} + ${SFLOW_REPLICA_INDEX} ))
+          --extra_llm_api_options ${{ variables.TRTLLM_YAML_GEN }}
+          2>&1 | tee ${SFLOW_TASK_OUTPUT_DIR}/decode_rank${SLURM_PROCID}.log
+      probes:
+        readiness:
+          log_watch:
+            regex_pattern: "Application startup complete"
+          timeout: 1800
+          interval: 10
+
+    - name: frontend_server
+      replicas:
+        count: ${{ variables.NUM_FRONTEND_SERVERS }}
+        policy: parallel
+      resources:
+        nodes:
+          count: 1
+      operator:
+        name: test_container
+        ntasks: 1
+        ntasks_per_node: 1
+      script:
+        - export PYTHONNOUSERSITE=1
+        - FRONTEND_MY_PORT=$(( ${{ variables.FRONTEND_PORT }} + ${SFLOW_REPLICA_INDEX} ))
+        - MY_IP=$(echo ${SFLOW_TASK_ASSIGNED_NODE_IPS} | cut -d',' -f1)
+        - MY_CONFIG=${SFLOW_TASK_OUTPUT_DIR}/server_config_${SFLOW_REPLICA_INDEX}.yaml
+        - CTX_URLS_LIST=$(grep -v '^[[:space:]]*$' ${{ artifacts.CTX_URLS.path }} | paste -sd ',')
+        - GEN_URLS_LIST=$(grep -v '^[[:space:]]*$' ${{ artifacts.GEN_URLS.path }} | paste -sd ',')
+        - >
+          python3 /work/NVIDIA/src/sflow/tools/generate_master_yaml.py
+          --hostname "${MY_IP}"
+          --port "${FRONTEND_MY_PORT}"
+          --ctx-urls "${CTX_URLS_LIST}"
+          --gen-urls "${GEN_URLS_LIST}"
+          --output "${MY_CONFIG}"
+          --register-url-to ${{ artifacts.FRONTEND_URLS.path }}
+        # --request_timeout: the disagg router's aiohttp ClientTimeout(total=) on the
+        # router->gen stream (trtllm-serve default 180s). At high concurrency the gen
+        # decode rate per request drops, so the longest greedy CoT (aime/gpqa/lcb, up to
+        # max_new_tokens) take >180s and get SEVERED mid-token (asyncio.TimeoutError ->
+        # abort -> truncated response, finish_reason null) -> truncated reasoning ->
+        # accuracy collapse on long-CoT sets. 1800s covers a full 20k-token output even
+        # at the slowest high-C decode rate. No-op for fast/low-C points (they finish <180s).
+        - trtllm-serve disaggregated -c "${MY_CONFIG}" --server_start_timeout 900 --request_timeout 1800
+      probes:
+        readiness:
+          log_watch:
+            regex_pattern: "Application startup complete"
+          timeout: 900
+          interval: 10
+      depends_on:
+        - prefill_server
+        - decode_server
+
+    # ---- Native LiveCodeBench WebSocket service (bash-bearing lcb image) ----
+    # Colocated with the benchmark client on node 0 (sflow places all 0-GPU tasks
+    # on the same control node). The acc scorer connects to ws://localhost:13835.
+    - name: lcb_service
+      operator:
+        name: lcb_sqsh
+        ntasks: 1
+        ntasks_per_node: 1
+      resources:
+        nodes:
+          count: 1
+      script:
+        - 'echo "lcb_service starting on port 13835 (localhost)"'
+        - cd /app
+        - /app/venv/bin/uvicorn server:app --host 0.0.0.0 --port 13835 --timeout-keep-alive 7200 --ws-ping-interval 30 --ws-ping-timeout 10
+      probes:
+        readiness:
+          log_watch:
+            regex_pattern: "Uvicorn running"
+          timeout: 300
+          interval: 5
+      depends_on:
+        - frontend_server
+
+    # ---- Client: SUBMISSION run — perf phase + accuracy phase in ONE invocation ----
+    # client.yaml is type=submission, so `from-config --mode both` runs the online
+    # concurrency perf phase, then the full accuracy phase (scored). LiveCodeBench is
+    # graded in-run via the co-located lcb_service on localhost:13835.
+    - name: endpoint_benchmark
+      operator:
+        name: endpoint_sqsh
+        ntasks: 1
+        ntasks_per_node: 1
+      resources:
+        nodes:
+          count: 1
+      script:
+        - set -euo pipefail
+        - export PYTHONNOUSERSITE=1
+        - export MODEL_DIR=${{ variables.MODEL_PATH }}
+        # Self-contained client image (the published release/v0.5 client image, see README §2.2): the deepseek_r1
+        # evaluator (source + its own .venv + mlperf_eval) is baked at /mnt/inference-endpoint/src/…
+        # The image ENV defaults UV_PROJECT_ENVIRONMENT=/opt/venv, so override it to the
+        # subproject's own venv; DeepSeekR1Scorer's default project path resolves to the same dir.
+        - export DEEPSEEK_EVAL_PROJECT_PATH=/mnt/inference-endpoint/src/inference_endpoint/evaluation/deepseek_r1
+        - export UV_PROJECT_ENVIRONMENT=/mnt/inference-endpoint/src/inference_endpoint/evaluation/deepseek_r1/.venv
+        - export UV_FROZEN=1
+        - export UV_CACHE_DIR=/tmp/uvcache
+        - FRONTEND_URLS_LIST=$(grep -v '^[[:space:]]*$' ${{ artifacts.FRONTEND_URLS.path }} | paste -sd ',')
+        - 'echo "FRONTEND_URLS_LIST=${FRONTEND_URLS_LIST}"'
+        - RESOLVED_ENDPOINT_YAML=${SFLOW_TASK_OUTPUT_DIR}/endpoint_resolved.yaml
+        # Use the venv python (has pyyaml etc.) — the published image keeps the package in
+        # /opt/venv, so system python3 lacks the helper-script deps (e.g. yaml).
+        - >
+          /opt/venv/bin/python /work/NVIDIA/src/sflow/tools/generate_endpoint_yaml.py
+          --input ${{ variables.ENDPOINT_CONFIG }}
+          --frontend-urls "${FRONTEND_URLS_LIST}"
+          --output "${RESOLVED_ENDPOINT_YAML}"
+        - eval "$(/opt/venv/bin/python /work/NVIDIA/src/sflow/tools/run_with_env.py ${{ variables.ENDPOINT_ENV_YAML }} | tee /dev/stderr)"
+        - 'echo "self-contained client image: inference-endpoint at /opt/venv, evaluator+venv+mlperf_eval baked at /mnt — no editable install, no runtime sync, no host endpoints mount"'
+        - inference-endpoint benchmark from-config -c "${RESOLVED_ENDPOINT_YAML}" --mode both
+      depends_on:
+        - frontend_server
+        - lcb_service

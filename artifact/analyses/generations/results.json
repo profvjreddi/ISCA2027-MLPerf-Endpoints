@@ -1,0 +1,1490 @@
+{
+ "manifest": {
+  "generated_utc": "2026-12-02T23:08:26+00:00",
+  "script": "artifact/analyses/generations/analysis.py",
+  "script_sha256": "ba64a0c709f593fc535b2a10dbec4999a44885b4827d736b3dc09cb95dbe2d2f",
+  "prereg": "artifact/analyses/generations/PREREG.md",
+  "prereg_sha256": "fa6e9a5519acc04daef060cbb5188c4b7f5a42086871e6b8bd668e01feca9f0e",
+  "code_sha": "04641ef9cdcfb1f8430c9d63ca01e98bb53ccb81",
+  "dirty": true,
+  "command": "cd artifact/analyses/generations && /usr/local/bin/python3 analysis.py",
+  "python": "3.14.3",
+  "pandas": "3.0.5",
+  "numpy": "2.5.3",
+  "platform": "macOS-26.4-arm64-arm-64bit-Mach-O",
+  "inputs": {
+   "inference": {
+    "path": "data/raw/inference/mlperf_inference_all_14_rounds_public.csv.gz",
+    "sha256": "0e78368a20df560353c3ecdd3c0c135d1f4fe91dd39cca17aa0c50ed905a162e"
+   },
+   "endpoints_v10": {
+    "path": "data/raw/endpoints/mlperf_endpoints_v1.0_public.csv",
+    "sha256": "7d2663ed8598a2589ecbc1640114d55308d6d2d1f37a2d57bf5a86dec833b358"
+   },
+   "inference_rules": {
+    "path": "data/raw/inference/inference_policies_inference_rules.adoc",
+    "sha256": "94c69f01f1e0be24dc057180af6db878d1f5339fd31d54cbe5c386f8e198ce08"
+   },
+   "endpoints_rules": {
+    "path": "data/raw/endpoints/endpoints_policies_endpoints_rules.md",
+    "sha256": "47aec0ea8687ba6fd16f34f513f1375bd5de8859912040a8dac6069379e35845"
+   },
+   "endpoints_readme": {
+    "path": "data/raw/endpoints/endpoints_repo_README.md",
+    "sha256": "0e4c5a810d489421c27daa0ee5e7961279e4f74a1ff5450f63f681d0fe7e908d"
+   },
+   "multiturn_readme": {
+    "path": "data/raw/endpoints/agentic_specs/endpoints_10_Agentic_Inference_README.md",
+    "sha256": "f1f1877f115031006d6b10cc3feb1f2c98c215fb1ad7f7137765ed828c273297"
+   },
+   "edge_example_readme": {
+    "path": "data/raw/endpoints/agentic_specs/endpoints_11_Edge_Agentic_Example_README.md",
+    "sha256": "977596c0952940f4a6ffeacd836f7f9f407e23c6890cc28007f6636be6613b39"
+   },
+   "inference_readme": {
+    "path": "data/raw/inference/inference_README.md",
+    "sha256": "45395059630616f2f414679a4bc44307c09be80aa090cd6d12acab6070dd20b4"
+   },
+   "prec_v5.0": {
+    "path": "data/raw/inference/inference_v5.0_summary_results.json",
+    "sha256": "5a9edf18b4272a85eaac8e15a96680b1562dee73d2fdae95efdfcd29ca63e570"
+   },
+   "prec_v5.1": {
+    "path": "data/raw/inference/inference_v5.1_summary_results.json",
+    "sha256": "68c19b46cf5a87f535beae81154d61c3d981fe850ae3d09af530c769b6e0cc68"
+   },
+   "prec_v6.0": {
+    "path": "data/raw/inference/inference_v6.0_summary_results.json",
+    "sha256": "52fa813a27834e8de38eca9fd381688df1cf9cd95020d2bd9e951f6cc16384ae"
+   },
+   "prec_v6.1": {
+    "path": "data/raw/inference/inference_v6.1.csv",
+    "sha256": "87980a2dfba85139ca806b63634305bcbc4ad6803bf2d520351e022ba905065a"
+   }
+  },
+  "derived_inputs": {
+   "artifact/analyses/lesson1/results.json": "4ffef97c1b45dd4e21ced1febb4fd39aaa4da14b584095f254b5ec04db46ba19",
+   "artifact/analyses/lesson2/results.json": "d912d19a4a4c591392427972a2e37596cb096c737bd556fa1e354afadc597a6c",
+   "artifact/analyses/halflife/results.json": "8c18a64f9c4f25daef2f38bd0a11268a12a02dc056e137d50fd2c5d23f111ba5",
+   "artifact/analyses/endpoints/results.json": "d40fcbfc09549ced94450271bd892b84a71eb1254c3c68f89287922d9573df93",
+   "artifact/analyses/corpus/results.json": "8b56b3cef11bcdc1430b1cf3fb80cf7930a05e169adf3f728265dc3234bc325c",
+   "artifact/analyses/suites_state/results.json": "b5e2a417ae19020b8491a067e0cb0635f33b86922fff340cd2be2e904237a386"
+  }
+ },
+ "results": {
+  "gen_definitions": {
+   "value": {
+    "gen1": {
+     "name": "Gen I Predictive",
+     "years": [
+      2019,
+      2022
+     ],
+     "rule": "Inference rounds dated 2019 through 2022"
+    },
+    "gen2": {
+     "name": "Gen II Generative",
+     "years": [
+      2023,
+      2025
+     ],
+     "rule": "Inference rounds dated 2023 through 2025"
+    },
+    "gen3": {
+     "name": "Gen III Stateful",
+     "years_from": 2026,
+     "rule": "Endpoints v1.0 multi-turn curves"
+    },
+    "inference_2026": {
+     "rule": "Inference rounds dated 2026, beside Endpoints; in no generation"
+    }
+   },
+   "kind": "definition",
+   "note": "author-approved generation names and year ranges (PREREG.md); not derived from data"
+  },
+  "gen_rounds": {
+   "value": {
+    "gen1": {
+     "closed_dc_rounds": [
+      "v0.7",
+      "v1.0",
+      "v1.1",
+      "v2.0",
+      "v2.1"
+     ],
+     "all_rounds": [
+      "v0.5",
+      "v0.7",
+      "v1.0",
+      "v1.1",
+      "v2.0",
+      "v2.1"
+     ],
+     "first_date": "2019-11-06",
+     "last_date": "2022-09-08",
+     "first_closed_dc_date": "2020-10-21",
+     "last_closed_dc_date": "2022-09-08"
+    },
+    "gen2": {
+     "closed_dc_rounds": [
+      "v3.0",
+      "v3.1",
+      "v4.0",
+      "v4.1",
+      "v5.0",
+      "v5.1"
+     ],
+     "all_rounds": [
+      "v3.0",
+      "v3.1",
+      "v4.0",
+      "v4.1",
+      "v5.0",
+      "v5.1"
+     ],
+     "first_date": "2023-04-05",
+     "last_date": "2025-09-09",
+     "first_closed_dc_date": "2023-04-05",
+     "last_closed_dc_date": "2025-09-09"
+    },
+    "inference_2026": {
+     "closed_dc_rounds": [
+      "v6.0",
+      "v6.1"
+     ],
+     "all_rounds": [
+      "v6.0",
+      "v6.1"
+     ],
+     "first_date": "2026-04-01",
+     "last_date": "2026-09-16",
+     "first_closed_dc_date": "2026-04-01",
+     "last_closed_dc_date": "2026-09-16"
+    }
+   },
+   "kind": "derived",
+   "source": "inference release_date (raw) and corpus inf_round_dates",
+   "note": "v0.5 (2019) has no Closed datacenter row, so Gen I Closed datacenter rows start at v0.7"
+  },
+  "closed_dc_rows_by_gen": {
+   "value": {
+    "gen1": 3545,
+    "gen2": 4633,
+    "inference_2026": 908
+   },
+   "kind": "count",
+   "filter": "division=='closed' & track=='datacenter' (exact)"
+  },
+  "crosscheck_submitters_matrix_cells": {
+   "value": {
+    "cells": 299,
+    "mismatches": 0
+   },
+   "kind": "check",
+   "note": "own model_raw prefix rules + org normalization vs lesson1 submitters_matrix"
+  },
+  "representative_workloads": {
+   "value": {
+    "gen1": {
+     "ranking": "submitter-rounds (lesson1 submitters_matrix)",
+     "families": [
+      {
+       "family": "resnet50",
+       "public_name": "ResNet-50",
+       "class_label": "Image classifier",
+       "score": 66
+      },
+      {
+       "family": "bert",
+       "public_name": "BERT",
+       "class_label": "Language encoder",
+       "score": 56
+      },
+      {
+       "family": "3d-unet",
+       "public_name": "3D-UNet",
+       "class_label": "3D medical segmenter",
+       "score": 51
+      }
+     ],
+     "tie_at_third": false
+    },
+    "gen2": {
+     "ranking": "submitter-rounds (lesson1 submitters_matrix)",
+     "families": [
+      {
+       "family": "retinanet",
+       "public_name": "RetinaNet",
+       "class_label": "Object detector",
+       "score": 87
+      },
+      {
+       "family": "resnet50",
+       "public_name": "ResNet-50",
+       "class_label": "Image classifier",
+       "score": 75
+      },
+      {
+       "family": "3d-unet",
+       "public_name": "3D-UNet",
+       "class_label": "3D medical segmenter",
+       "score": 71
+      }
+     ],
+     "tie_at_third": false
+    },
+    "inference_2026": {
+     "ranking": "submitter-rounds (lesson1 submitters_matrix)",
+     "families": [
+      {
+       "family": "gpt-oss-120b",
+       "public_name": "GPT-OSS-120B",
+       "class_label": "120B MoE LLM",
+       "score": 37
+      },
+      {
+       "family": "llama2-70b",
+       "public_name": "Llama 2 70B",
+       "class_label": "70B LLM",
+       "score": 32
+      },
+      {
+       "family": "llama3.1-8b",
+       "public_name": "Llama 3.1 8B",
+       "class_label": "8B LLM",
+       "score": 24
+      }
+     ],
+     "tie_at_third": false
+    },
+    "gen3": {
+     "ranking": "multi-turn curves per model (endpoints v1.0)",
+     "families": [
+      {
+       "family": "deepseek-v4_1-flash",
+       "public_name": "DeepSeek-V4.1-Flash",
+       "score": 4
+      },
+      {
+       "family": "kimi-k3",
+       "public_name": "Kimi K3",
+       "score": 4
+      },
+      {
+       "family": "qwen3_6-35b-a3b",
+       "public_name": "Qwen3.6-35B-A3B",
+       "score": 4
+      }
+     ],
+     "tie_at_third": false
+    }
+   },
+   "kind": "derived",
+   "note": "top three by submitter-rounds in the generation's Closed datacenter rounds (Gen III: by curves); families tied with the third are listed"
+  },
+  "sens_representative_by_rows": {
+   "value": {
+    "gen1": {
+     "families": [
+      {
+       "family": "bert",
+       "public_name": "BERT",
+       "class_label": "Language encoder",
+       "score": 984
+      },
+      {
+       "family": "dlrm-v1",
+       "public_name": "DLRM",
+       "class_label": "Recommender v1",
+       "score": 676
+      },
+      {
+       "family": "resnet50",
+       "public_name": "ResNet-50",
+       "class_label": "Image classifier",
+       "score": 626
+      }
+     ],
+     "tie_at_third": false,
+     "same_set_as_primary": false
+    },
+    "gen2": {
+     "families": [
+      {
+       "family": "bert",
+       "public_name": "BERT",
+       "class_label": "Language encoder",
+       "score": 718
+      },
+      {
+       "family": "llama2-70b",
+       "public_name": "Llama 2 70B",
+       "class_label": "70B LLM",
+       "score": 680
+      },
+      {
+       "family": "retinanet",
+       "public_name": "RetinaNet",
+       "class_label": "Object detector",
+       "score": 511
+      }
+     ],
+     "tie_at_third": false,
+     "same_set_as_primary": false
+    },
+    "inference_2026": {
+     "families": [
+      {
+       "family": "llama2-70b",
+       "public_name": "Llama 2 70B",
+       "class_label": "70B LLM",
+       "score": 265
+      },
+      {
+       "family": "gpt-oss-120b",
+       "public_name": "GPT-OSS-120B",
+       "class_label": "120B MoE LLM",
+       "score": 172
+      },
+      {
+       "family": "llama3.1-8b",
+       "public_name": "Llama 3.1 8B",
+       "class_label": "8B LLM",
+       "score": 144
+      }
+     ],
+     "tie_at_third": false,
+     "same_set_as_primary": true
+    }
+   },
+   "kind": "derived",
+   "note": "ranking by Closed datacenter row count, own rules"
+  },
+  "representative_new_workloads": {
+   "value": {
+    "gen1": {
+     "ranking": "submitter-rounds among families whose entry round is in the generation",
+     "entering_families": 7,
+     "families": [
+      {
+       "family": "resnet50",
+       "public_name": "ResNet-50",
+       "class_label": "Image classifier",
+       "score": 66
+      },
+      {
+       "family": "bert",
+       "public_name": "BERT",
+       "class_label": "Language encoder",
+       "score": 56
+      },
+      {
+       "family": "3d-unet",
+       "public_name": "3D-UNet",
+       "class_label": "3D medical segmenter",
+       "score": 51
+      }
+     ],
+     "tie_at_third": false
+    },
+    "gen2": {
+     "ranking": "submitter-rounds among families whose entry round is in the generation",
+     "entering_families": 10,
+     "families": [
+      {
+       "family": "llama2-70b",
+       "public_name": "Llama 2 70B",
+       "class_label": "70B LLM",
+       "score": 64
+      },
+      {
+       "family": "gptj",
+       "public_name": "GPT-J",
+       "class_label": "Small LLM",
+       "score": 54
+      },
+      {
+       "family": "dlrm-v2",
+       "public_name": "DLRM v2",
+       "class_label": "Recommender v2",
+       "score": 51
+      }
+     ],
+     "tie_at_third": false
+    },
+    "inference_2026": {
+     "ranking": "submitter-rounds among families whose entry round is in the generation",
+     "entering_families": 6,
+     "families": [
+      {
+       "family": "gpt-oss-120b",
+       "public_name": "GPT-OSS-120B",
+       "class_label": "120B MoE LLM",
+       "score": 37
+      },
+      {
+       "family": "qwen3-vl-235b",
+       "public_name": "Qwen3-VL-235B",
+       "class_label": "235B vision-language",
+       "score": 15
+      },
+      {
+       "family": "wan2.2-t2v",
+       "public_name": "Wan 2.2",
+       "class_label": "Text-to-video",
+       "score": 13
+      }
+     ],
+     "tie_at_third": false
+    }
+   },
+   "kind": "derived",
+   "source": "lesson1 submitters_matrix, lifecycle.entry",
+   "note": "added after the run: the pre-registered ranking (representative_workloads) is kept and printed too"
+  },
+  "ge72_share": {
+   "value": {
+    "gen1": {
+     "k": 0,
+     "n": 3545,
+     "pct": 0.0
+    },
+    "gen2": {
+     "k": 11,
+     "n": 4633,
+     "pct": 0.23742715303259226
+    },
+    "inference_2026": {
+     "k": 118,
+     "n": 908,
+     "pct": 12.995594713656388
+    }
+   },
+   "kind": "derived",
+   "formula": "k / n * 100",
+   "filter": "Closed datacenter rows; numerator total_accelerators >= 72; denominator all rows (0 or missing < 72)"
+  },
+  "sens_ge72_positive_acc": {
+   "value": {
+    "gen1": {
+     "k": 0,
+     "n": 3366,
+     "pct": 0.0
+    },
+    "gen2": {
+     "k": 11,
+     "n": 4280,
+     "pct": 0.2570093457943925
+    },
+    "inference_2026": {
+     "k": 118,
+     "n": 851,
+     "pct": 13.866039952996475
+    }
+   },
+   "kind": "derived",
+   "filter": "denominator restricted to total_accelerators > 0"
+  },
+  "sens_ge72_no_inferred": {
+   "value": {
+    "gen1": {
+     "k": 0,
+     "n": 3545,
+     "pct": 0.0
+    },
+    "gen2": {
+     "k": 11,
+     "n": 4633,
+     "pct": 0.23742715303259226
+    },
+    "inference_2026": {
+     "k": 78,
+     "n": 742,
+     "pct": 10.512129380053908
+    }
+   },
+   "kind": "derived",
+   "filter": "rows flagged inferred excluded"
+  },
+  "missing_or_zero_accelerator_rows": {
+   "value": {
+    "gen1": 179,
+    "gen2": 353,
+    "inference_2026": 57
+   },
+   "kind": "count"
+  },
+  "gen3_ge72_curves": {
+   "value": {
+    "k": 0,
+    "n": 12,
+    "pct": 0.0,
+    "max_accelerators": 48.0
+   },
+   "kind": "derived",
+   "filter": "Endpoints v1.0 multi-turn curves; curve counts when max total_accelerators over its points >= 72"
+  },
+  "sens_gen3_ge72_all_v10_curves": {
+   "value": {
+    "k": 2,
+    "n": 14,
+    "pct": 14.285714285714286,
+    "max_accelerators": 72.0
+   },
+   "kind": "derived",
+   "filter": "all 14 v1.0 curves"
+  },
+  "sens_gen3_ge72_points": {
+   "value": {
+    "k": 0,
+    "n": 119,
+    "pct": 0.0
+   },
+   "kind": "derived",
+   "filter": "multi-turn points"
+  },
+  "gen3_curves_on_72way_domain_hardware": {
+   "value": {
+    "k": 10,
+    "n": 12,
+    "pct": 83.33333333333333
+   },
+   "kind": "derived",
+   "source": "endpoints table2_rows accel_class",
+   "note": "added after the run (METHOD.md, deviations): multi-turn curves whose accelerator class names a 72-way scale-up domain, whatever number of accelerators the curve used"
+  },
+  "dominant_lowest_weight_precision": {
+   "value": {
+    "gen1": {
+     "recorded": false,
+     "rounds_without_precision": [
+      "v0.7",
+      "v1.0",
+      "v1.1",
+      "v2.0",
+      "v2.1"
+     ]
+    },
+    "gen2": {
+     "classes": [
+      "8-bit"
+     ],
+     "count": 1140,
+     "total": 1411,
+     "share_pct": 80.7937632884479,
+     "counts": {
+      "16-bit": 39,
+      "32-bit": 6,
+      "4-bit": 218,
+      "8-bit": 1140,
+      "unstated": 8
+     },
+     "recorded": true,
+     "rounds_recorded": [
+      "v5.0",
+      "v5.1"
+     ],
+     "rounds_without_precision": [
+      "v3.0",
+      "v3.1",
+      "v4.0",
+      "v4.1"
+     ],
+     "rows_recorded": 1411
+    },
+    "inference_2026": {
+     "classes": [
+      "4-bit"
+     ],
+     "count": 630,
+     "total": 908,
+     "share_pct": 69.38325991189427,
+     "counts": {
+      "16-bit": 50,
+      "32-bit": 27,
+      "4-bit": 630,
+      "8-bit": 201,
+      "unstated": 0
+     },
+     "recorded": true,
+     "rounds_recorded": [
+      "v6.0",
+      "v6.1"
+     ],
+     "rounds_without_precision": [],
+     "rows_recorded": 908
+    },
+    "gen3": {
+     "classes": [
+      "4-bit"
+     ],
+     "count": 6,
+     "total": 12,
+     "share_pct": 50.0,
+     "counts": {
+      "4-bit": 6,
+      "8-bit": 5,
+      "unstated": 1
+     },
+     "recorded": true,
+     "unit": "curve"
+    }
+   },
+   "kind": "derived",
+   "source": "lesson2 prec_counts (Inference rows); endpoints v1.0 public CSV model_precision (Gen III curves)",
+   "note": "class = lowest bit width named; share = rows (curves for Gen III) of the most common class over all, unstated in the denominator"
+  },
+  "sens_gen3_precision": {
+   "value": {
+    "all_v10_curves": {
+     "classes": [
+      "4-bit"
+     ],
+     "count": 8,
+     "total": 14,
+     "share_pct": 57.142857142857146,
+     "counts": {
+      "4-bit": 8,
+      "8-bit": 5,
+      "unstated": 1
+     }
+    },
+    "multi_turn_points": {
+     "classes": [
+      "4-bit"
+     ],
+     "count": 65,
+     "total": 119,
+     "share_pct": 54.621848739495796,
+     "counts": {
+      "4-bit": 65,
+      "8-bit": 45,
+      "unstated": 9
+     }
+    }
+   },
+   "kind": "derived"
+  },
+  "turnover_24_months": {
+   "value": {
+    "gen1": {
+     "alive": 6,
+     "followed": 7
+    },
+    "gen2": {
+     "alive": 1,
+     "followed": 5
+    },
+    "fisher_p": 0.072,
+    "gen3": {
+     "measurable": false,
+     "reason": "no Endpoints model has 24 months of results (corpus ep_plot_dates)",
+     "endpoints_cohort_dates": {
+      "v0.7": "2026-07-15",
+      "v1.0": "2026-11-15"
+     }
+    }
+   },
+   "kind": "derived",
+   "source": "lesson1 inf_surv24_table, inf_surv24_fisher_p",
+   "note": "families followed 24 months after entry and still measured; the entry-year split (<=2022, >=2023) is the Gen I / Gen II year split"
+  },
+  "spec_contrast": {
+   "value": {
+    "snapshot_first": "CPU89",
+    "snapshot_last": "CPU2026",
+    "snapshots": 7,
+    "workloads": 112,
+    "halflife_years": 8.914442166666666,
+    "inf_datacenter_halflife_years": 2.4312115
+   },
+   "kind": "derived",
+   "source": "halflife spec_summary, headline.spec, halflife_years"
+  },
+  "descriptive_cells": {
+   "value": {
+    "unit_of_work": {
+     "gen1": {
+      "text": "one query of samples, such as an image or a sentence",
+      "sources": [
+       {
+        "file": "data/raw/inference/inference_policies_inference_rules.adoc",
+        "line": 25,
+        "quote": "A _sample_ is the unit on which inference is run. E.g., an image, or a sentence."
+       },
+       {
+        "file": "data/raw/inference/inference_policies_inference_rules.adoc",
+        "line": 27,
+        "quote": "A _query_ is a set of N samples that are issued to an inference system"
+       }
+      ]
+     },
+     "gen2": {
+      "text": "one sequence for LLMs, with first-token and mean per-token latency limits in the Server and Interactive scenarios from Llama 2 70B on (GPT-J kept a whole-query limit); a prompt, or a prompt pair for video, for diffusion",
+      "sources": [
+       {
+        "file": "data/raw/inference/inference_policies_inference_rules.adoc",
+        "line": 185,
+        "quote": "|Llama2-70b\t            |one sequence"
+       },
+       {
+        "file": "data/raw/inference/inference_policies_inference_rules.adoc",
+        "line": 184,
+        "quote": "|a pair of positive and negative prompts"
+       },
+       {
+        "file": "data/raw/inference/inference_policies_inference_rules.adoc",
+        "line": 270,
+        "quote": "which measures the average interval between all the tokens generated"
+       },
+       {
+        "file": "data/raw/inference/inference_policies_inference_rules.adoc",
+        "line": 267,
+        "quote": "TTFT/TPOT: 2000 ms/200 ms. Interactive category: TTFT/TPOT: 450 ms/40 ms"
+       },
+       {
+        "file": "data/raw/inference/inference_policies_inference_rules.adoc",
+        "line": 270,
+        "quote": "time to first token (TTFT) which measures the latency of the first token"
+       }
+      ]
+     },
+     "gen3": {
+      "text": "one turn of a multi-turn conversation",
+      "sources": [
+       {
+        "file": "data/raw/endpoints/agentic_specs/endpoints_10_Agentic_Inference_README.md",
+        "line": 4,
+        "quote": "endpoint. The client preserves conversation order, sends one in-flight turn per"
+       },
+       {
+        "file": "data/raw/endpoints/agentic_specs/endpoints_10_Agentic_Inference_README.md",
+        "line": 10,
+        "quote": "Rows for each `conversation_id` must be"
+       }
+      ]
+     }
+    },
+    "state": {
+     "gen1": {
+      "text": "none kept across queries",
+      "sources": [
+       {
+        "file": "data/raw/inference/inference_policies_inference_rules.adoc",
+        "line": 459,
+        "quote": "Caching of any other queries, query parameters, or intermediate results is"
+       }
+      ]
+     },
+     "gen2": {
+      "text": "KV cache within one LLM query only",
+      "sources": [
+       {
+        "file": "data/raw/inference/inference_policies_inference_rules.adoc",
+        "line": 897,
+        "quote": "where it does not apply across queries"
+       }
+      ]
+     },
+     "gen3": {
+      "text": "conversation context reused across turns",
+      "sources": [
+       {
+        "file": "data/raw/endpoints/agentic_specs/endpoints_10_Agentic_Inference_README.md",
+        "line": 143,
+        "quote": "1. Fully allowed within a trajectory."
+       },
+       {
+        "file": "data/raw/endpoints/endpoints_policies_endpoints_rules.md",
+        "line": 864,
+        "quote": "**Endpoints-specific delta \u2014 cross-query KV reuse:** Sharing KV cache state across independent"
+       },
+       {
+        "file": "data/raw/endpoints/agentic_specs/endpoints_10_Agentic_Inference_README.md",
+        "line": 6,
+        "quote": "so a router can keep a conversation on the same backend."
+       }
+      ]
+     }
+    },
+    "harness": {
+     "gen1": {
+      "text": "LoadGen issues queries from a trace held in DRAM",
+      "sources": [
+       {
+        "file": "data/raw/inference/inference_policies_inference_rules.adoc",
+        "line": 391,
+        "quote": "The LoadGen is provided in C++ with Python bindings and must be used by all"
+       },
+       {
+        "file": "data/raw/inference/inference_policies_inference_rules.adoc",
+        "line": 447,
+        "quote": "* The trace generated by LoadGen must be stored in the DRAM"
+       }
+      ]
+     },
+     "gen2": {
+      "text": "LoadGen issues queries from a trace held in DRAM",
+      "sources": [
+       {
+        "file": "data/raw/inference/inference_policies_inference_rules.adoc",
+        "line": 391,
+        "quote": "The LoadGen is provided in C++ with Python bindings and must be used by all"
+       },
+       {
+        "file": "data/raw/inference/inference_policies_inference_rules.adoc",
+        "line": 447,
+        "quote": "* The trace generated by LoadGen must be stored in the DRAM"
+       }
+      ]
+     },
+     "gen3": {
+      "text": "reference HTTP client, streaming responses",
+      "sources": [
+       {
+        "file": "data/raw/endpoints/endpoints_policies_endpoints_rules.md",
+        "line": 129,
+        "quote": "- The client must use the MLPerf Endpoints reference client"
+       },
+       {
+        "file": "data/raw/endpoints/endpoints_repo_README.md",
+        "line": 84,
+        "quote": "Multi-process HTTP workers"
+       },
+       {
+        "file": "data/raw/endpoints/endpoints_policies_endpoints_rules.md",
+        "line": 2466,
+        "quote": "- Fixed-concurrency performance runs must use streaming responses"
+       }
+      ]
+     }
+    }
+   },
+   "kind": "descriptive",
+   "note": "short descriptions of the benchmark definitions; each quote is checked present at the stated line of the rules or README as published in data/raw (latest versions; earlier rule versions are not in data/raw)"
+  },
+  "network_division_note": {
+   "value": {
+    "rounds": [
+     "v2.1",
+     "v3.0",
+     "v3.1",
+     "v4.0"
+    ],
+    "rows": 48
+   },
+   "kind": "derived",
+   "source": "corpus network_division_summary",
+   "note": "LoadGen over a network ran in a separate Network division"
+  },
+  "weight_footprint_check": {
+   "value": {
+    "size_statements": [
+     {
+      "file": "data/raw/endpoints/agentic_specs/endpoints_11_Edge_Agentic_Example_README.md",
+      "line": 60
+     },
+     {
+      "file": "data/raw/endpoints/agentic_specs/endpoints_11_Edge_Agentic_Example_README.md",
+      "line": 67
+     }
+    ],
+    "only_model_with_size": "qwen3.6-27b",
+    "that_model_in_results": false,
+    "row_included": false
+   },
+   "kind": "check",
+   "note": "the only weight size stated in data/raw READMEs is for an edge example model that has no result; parameter counts are not footprints, so the footprint row is omitted (PREREG cell rule)"
+  },
+  "type_definitions": {
+   "value": {
+    "names": {
+     "predictive": "Gen I Predictive",
+     "generative": "Gen II Generative",
+     "stateful": "Gen III Stateful agentic"
+    },
+    "family_type": {
+     "3d-unet": "predictive",
+     "bert": "predictive",
+     "dlrm-v1": "predictive",
+     "resnet50": "predictive",
+     "rnnt": "predictive",
+     "ssd-resnet34": "predictive",
+     "retinanet": "predictive",
+     "dlrm-v2": "predictive",
+     "gptj": "generative",
+     "llama2-70b": "generative",
+     "sdxl": "generative",
+     "mixtral-8x7b": "generative",
+     "llama3.1-405b": "generative",
+     "rgat": "predictive",
+     "deepseek-r1": "generative",
+     "llama3.1-8b": "generative",
+     "whisper": "predictive",
+     "dlrm-v3": "predictive",
+     "gpt-oss-120b": "generative",
+     "qwen3-vl-235b": "generative",
+     "wan2.2-t2v": "generative",
+     "e2e-rag-db": "stateful",
+     "e2e-rag-qna": "stateful"
+    },
+    "rule": "generation = workload type (suites_state PREREG); era = time, from the first round a type entered (suites_state era_boundaries)"
+   },
+   "kind": "definition",
+   "source": "suites_state entrants_by_suite (inference), era_boundaries",
+   "note": "Gen III is stateful agentic serving; the Endpoints rules call multi-turn workloads agentic benchmarks"
+  },
+  "era_rounds": {
+   "value": {
+    "predictive": {
+     "closed_dc_rounds": [
+      "v0.7",
+      "v1.0",
+      "v1.1",
+      "v2.0",
+      "v2.1",
+      "v3.0"
+     ],
+     "all_rounds": [
+      "v0.5",
+      "v0.7",
+      "v1.0",
+      "v1.1",
+      "v2.0",
+      "v2.1",
+      "v3.0"
+     ],
+     "start_date": "2019-11-06",
+     "first_inference_entry_round": "v0.7",
+     "first_inference_entry_date": "2020-10-21"
+    },
+    "generative": {
+     "closed_dc_rounds": [
+      "v3.1",
+      "v4.0",
+      "v4.1",
+      "v5.0",
+      "v5.1",
+      "v6.0"
+     ],
+     "all_rounds": [
+      "v3.1",
+      "v4.0",
+      "v4.1",
+      "v5.0",
+      "v5.1",
+      "v6.0"
+     ],
+     "start_date": "2023-09-11",
+     "first_inference_entry_round": "v3.1",
+     "first_inference_entry_date": "2023-09-11"
+    },
+    "stateful": {
+     "closed_dc_rounds": [
+      "v6.1"
+     ],
+     "all_rounds": [
+      "v6.1"
+     ],
+     "start_date": "2026-09-01",
+     "first_inference_entry_round": "v6.1",
+     "first_inference_entry_date": "2026-09-16"
+    }
+   },
+   "kind": "derived",
+   "source": "suites_state era_boundaries; inference release_date; lesson1 lifecycle.entry",
+   "note": "an Inference round belongs to the latest era whose start date is on or before its release date; the stateful era starts with Storage v3.0, so Inference v6.1 is the first stateful-era Inference round"
+  },
+  "closed_dc_rows_by_type": {
+   "value": {
+    "predictive": 6587,
+    "generative": 2497,
+    "stateful": 2
+   },
+   "kind": "count",
+   "filter": "division=='closed' & track=='datacenter' (exact); type by family"
+  },
+  "closed_dc_rows_by_type_and_era": {
+   "value": {
+    "predictive": {
+     "predictive": 4482,
+     "generative": 2071,
+     "stateful": 34
+    },
+    "generative": {
+     "predictive": 0,
+     "generative": 2076,
+     "stateful": 421
+    },
+    "stateful": {
+     "predictive": 0,
+     "generative": 0,
+     "stateful": 2
+    }
+   },
+   "kind": "count",
+   "note": "rows of each type (outer key) in the rounds of each era (inner key); predictive rows continue in later eras"
+  },
+  "representative_by_type": {
+   "value": {
+    "predictive": {
+     "families": [
+      {
+       "family": "resnet50",
+       "public_name": "ResNet-50",
+       "class_label": "Image classifier",
+       "score": 141
+      },
+      {
+       "family": "3d-unet",
+       "public_name": "3D-UNet",
+       "class_label": "3D medical segmenter",
+       "score": 122
+      },
+      {
+       "family": "bert",
+       "public_name": "BERT",
+       "class_label": "Language encoder",
+       "score": 121
+      }
+     ],
+     "tie_at_third": false,
+     "families_of_type": 11
+    },
+    "generative": {
+     "families": [
+      {
+       "family": "llama2-70b",
+       "public_name": "Llama 2 70B",
+       "class_label": "70B LLM",
+       "score": 96
+      },
+      {
+       "family": "gptj",
+       "public_name": "GPT-J",
+       "class_label": "Small LLM",
+       "score": 54
+      },
+      {
+       "family": "sdxl",
+       "public_name": "Stable Diffusion XL",
+       "class_label": "Text-to-image",
+       "score": 48
+      }
+     ],
+     "tie_at_third": false,
+     "families_of_type": 10
+    },
+    "stateful": {
+     "families": [
+      {
+       "family": "e2e-rag-db",
+       "public_name": "E2E RAG vector DB",
+       "class_label": "Retrieval vector DB",
+       "score": 1
+      },
+      {
+       "family": "e2e-rag-qna",
+       "public_name": "E2E RAG QnA",
+       "class_label": "Retrieval QA pipeline",
+       "score": 1
+      }
+     ],
+     "tie_at_third": false,
+     "families_of_type": 2
+    }
+   },
+   "kind": "derived",
+   "source": "lesson1 submitters_matrix (all Closed datacenter rounds)",
+   "note": "top three families of each type by submitter-rounds over every round; fewer when the type has fewer"
+  },
+  "ge72_by_type": {
+   "value": {
+    "predictive": {
+     "k": 2,
+     "n": 6587,
+     "pct": 0.030362835888872022
+    },
+    "generative": {
+     "k": 127,
+     "n": 2497,
+     "pct": 5.0861033239887865
+    },
+    "stateful": {
+     "k": 0,
+     "n": 2,
+     "pct": 0.0
+    }
+   },
+   "kind": "derived",
+   "formula": "k / n * 100",
+   "filter": "Closed datacenter rows of the type, all rounds; numerator total_accelerators >= 72"
+  },
+  "ge72_by_type_and_era": {
+   "value": {
+    "predictive": {
+     "predictive": {
+      "k": 0,
+      "n": 4482,
+      "pct": 0.0
+     },
+     "generative": {
+      "k": 2,
+      "n": 2071,
+      "pct": 0.09657170449058426
+     },
+     "stateful": {
+      "k": 0,
+      "n": 34,
+      "pct": 0.0
+     }
+    },
+    "generative": {
+     "generative": {
+      "k": 57,
+      "n": 2076,
+      "pct": 2.745664739884393
+     },
+     "stateful": {
+      "k": 70,
+      "n": 421,
+      "pct": 16.6270783847981
+     }
+    },
+    "stateful": {
+     "stateful": {
+      "k": 0,
+      "n": 2,
+      "pct": 0.0
+     }
+    }
+   },
+   "kind": "derived",
+   "formula": "k / n * 100",
+   "filter": "Closed datacenter rows of the type (outer key) in the rounds of each era (inner key)"
+  },
+  "sens_ge72_by_type_positive_acc": {
+   "value": {
+    "predictive": {
+     "k": 2,
+     "n": 6090,
+     "pct": 0.03284072249589491
+    },
+    "generative": {
+     "k": 127,
+     "n": 2405,
+     "pct": 5.28066528066528
+    },
+    "stateful": {
+     "k": 0,
+     "n": 2,
+     "pct": 0.0
+    }
+   },
+   "kind": "derived",
+   "filter": "denominator restricted to total_accelerators > 0"
+  },
+  "precision_by_type": {
+   "value": {
+    "predictive": {
+     "classes": [
+      "8-bit"
+     ],
+     "count": 423,
+     "total": 508,
+     "share_pct": 83.26771653543307,
+     "counts": {
+      "16-bit": 72,
+      "32-bit": 6,
+      "4-bit": 7,
+      "8-bit": 423
+     },
+     "rounds_recorded": [
+      "v5.0",
+      "v5.1",
+      "v6.0",
+      "v6.1"
+     ],
+     "share_pct_by_class": {
+      "16-bit": 14.173228346456693,
+      "32-bit": 1.1811023622047243,
+      "4-bit": 1.3779527559055118,
+      "8-bit": 83.26771653543307
+     },
+     "by_round": {
+      "v5.0": {
+       "classes": [
+        "8-bit"
+       ],
+       "count": 283,
+       "total": 291,
+       "share_pct": 97.2508591065292,
+       "counts": {
+        "16-bit": 3,
+        "32-bit": 5,
+        "8-bit": 283
+       }
+      },
+      "v5.1": {
+       "classes": [
+        "8-bit"
+       ],
+       "count": 103,
+       "total": 134,
+       "share_pct": 76.86567164179104,
+       "counts": {
+        "16-bit": 30,
+        "32-bit": 1,
+        "8-bit": 103
+       }
+      },
+      "v6.0": {
+       "classes": [
+        "16-bit"
+       ],
+       "count": 30,
+       "total": 49,
+       "share_pct": 61.224489795918366,
+       "counts": {
+        "16-bit": 30,
+        "4-bit": 6,
+        "8-bit": 13
+       }
+      },
+      "v6.1": {
+       "classes": [
+        "8-bit"
+       ],
+       "count": 24,
+       "total": 34,
+       "share_pct": 70.58823529411765,
+       "counts": {
+        "16-bit": 9,
+        "4-bit": 1,
+        "8-bit": 24
+       }
+      }
+     }
+    },
+    "generative": {
+     "classes": [
+      "8-bit"
+     ],
+     "count": 918,
+     "total": 1809,
+     "share_pct": 50.74626865671642,
+     "counts": {
+      "16-bit": 17,
+      "32-bit": 26,
+      "4-bit": 840,
+      "8-bit": 918,
+      "unstated": 8
+     },
+     "rounds_recorded": [
+      "v5.0",
+      "v5.1",
+      "v6.0",
+      "v6.1"
+     ],
+     "share_pct_by_class": {
+      "16-bit": 0.9397457158651189,
+      "32-bit": 1.437258153676064,
+      "4-bit": 46.434494195688224,
+      "8-bit": 50.74626865671642,
+      "unstated": 0.44223327805417356
+     },
+     "by_round": {
+      "v5.0": {
+       "classes": [
+        "8-bit"
+       ],
+       "count": 500,
+       "total": 566,
+       "share_pct": 88.33922261484099,
+       "counts": {
+        "16-bit": 6,
+        "4-bit": 52,
+        "8-bit": 500,
+        "unstated": 8
+       }
+      },
+      "v5.1": {
+       "classes": [
+        "8-bit"
+       ],
+       "count": 254,
+       "total": 420,
+       "share_pct": 60.476190476190474,
+       "counts": {
+        "4-bit": 166,
+        "8-bit": 254
+       }
+      },
+      "v6.0": {
+       "classes": [
+        "4-bit"
+       ],
+       "count": 300,
+       "total": 402,
+       "share_pct": 74.6268656716418,
+       "counts": {
+        "16-bit": 2,
+        "32-bit": 22,
+        "4-bit": 300,
+        "8-bit": 78
+       }
+      },
+      "v6.1": {
+       "classes": [
+        "4-bit"
+       ],
+       "count": 322,
+       "total": 421,
+       "share_pct": 76.48456057007125,
+       "counts": {
+        "16-bit": 9,
+        "32-bit": 4,
+        "4-bit": 322,
+        "8-bit": 86
+       }
+      }
+     }
+    },
+    "stateful": {
+     "classes": [
+      "32-bit",
+      "4-bit"
+     ],
+     "count": 1,
+     "total": 2,
+     "share_pct": 50.0,
+     "counts": {
+      "32-bit": 1,
+      "4-bit": 1
+     },
+     "rounds_recorded": [
+      "v6.1"
+     ],
+     "share_pct_by_class": {
+      "32-bit": 50.0,
+      "4-bit": 50.0
+     },
+     "by_round": {
+      "v6.1": {
+       "classes": [
+        "32-bit",
+        "4-bit"
+       ],
+       "count": 1,
+       "total": 2,
+       "share_pct": 50.0,
+       "counts": {
+        "32-bit": 1,
+        "4-bit": 1
+       }
+      }
+     }
+    }
+   },
+   "kind": "derived",
+   "filter": "Category/Division=='closed' and Suite/SystemType=='datacenter'; class per lesson2 rule; per-round class counts asserted equal to lesson2 prec_counts",
+   "source": "inference/inference_v5.0|v5.1|v6.0_summary_results.json; inference/inference_v6.1.csv",
+   "note": "v5.0 to v6.1 only (earlier rounds record no precision); unstated in the denominator"
+  },
+  "turnover_24_months_by_type": {
+   "value": {
+    "predictive": {
+     "alive": 6,
+     "followed": 8,
+     "families": [
+      "3d-unet",
+      "bert",
+      "dlrm-v1",
+      "resnet50",
+      "rnnt",
+      "ssd-resnet34",
+      "retinanet",
+      "dlrm-v2"
+     ]
+    },
+    "generative": {
+     "alive": 1,
+     "followed": 4,
+     "families": [
+      "gptj",
+      "llama2-70b",
+      "sdxl",
+      "mixtral-8x7b"
+     ]
+    },
+    "stateful": {
+     "alive": 0,
+     "followed": 0,
+     "families": []
+    },
+    "fisher_p_predictive_vs_generative": 0.22222222222222227,
+    "stateful_note": "no stateful family has 24 months of results"
+   },
+   "kind": "derived",
+   "formula": "two-sided Fisher exact test on alive/gone counts",
+   "source": "lesson1 inf_surv24_families",
+   "note": "families followed 24 months after entry and still measured, split by type instead of entry year; exit dated at the family's last round. kept as the last-round sensitivity of turnover_24_months_by_type_in_force"
+  },
+  "turnover_24_months_by_type_in_force": {
+   "value": {
+    "predictive": {
+     "alive": 7,
+     "followed": 8,
+     "families": [
+      "3d-unet",
+      "bert",
+      "dlrm-v1",
+      "resnet50",
+      "rnnt",
+      "ssd-resnet34",
+      "retinanet",
+      "dlrm-v2"
+     ]
+    },
+    "generative": {
+     "alive": 3,
+     "followed": 4,
+     "families": [
+      "gptj",
+      "llama2-70b",
+      "sdxl",
+      "mixtral-8x7b"
+     ]
+    },
+    "stateful": {
+     "alive": 0,
+     "followed": 0,
+     "families": []
+    },
+    "fisher_p_predictive_vs_generative": 1.0,
+    "exit_convention": "measured until the round after the last result (half-life headline, in_force)",
+    "sensitivity_last_round_exit": {
+     "predictive": {
+      "alive": 6,
+      "followed": 8
+     },
+     "generative": {
+      "alive": 1,
+      "followed": 4
+     },
+     "stateful": {
+      "alive": 0,
+      "followed": 0
+     },
+     "fisher_p_predictive_vs_generative": 0.22222222222222227,
+     "key": "turnover_24_months_by_type"
+    },
+    "stateful_note": "no stateful family has 24 months of results"
+   },
+   "kind": "derived",
+   "formula": "two-sided Fisher exact test on alive/gone counts",
+   "source": "lesson1 inf_surv24_families_in_force",
+   "note": "headline convention for Table I and the text; turnover_24_months_by_type is the last-round sensitivity"
+  }
+ }
+}

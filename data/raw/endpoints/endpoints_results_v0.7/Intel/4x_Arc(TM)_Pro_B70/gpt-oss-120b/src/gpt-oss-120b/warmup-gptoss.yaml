@@ -1,0 +1,50 @@
+name: "gpt-oss-120b-benchmark"
+version: "v0.7"
+type: "submission"
+benchmark_mode: online
+submission_ref:
+  model: "gpt-oss-120b"
+  ruleset: "mlperf-inference-v6.0"
+
+model_params:
+  name: "openai/gpt-oss-120b"
+  temperature: 1.0
+  top_k: -1
+  top_p: 1.0
+  max_new_tokens: 128
+  streaming: "on"
+
+datasets:
+  - name: bench_warmup
+    type: "performance"
+    path: "dummy_1k.jsonl"
+    parser:
+      prompt: text_input
+
+settings:
+  runtime:
+    min_duration_ms: 600000
+    max_duration_ms: 0
+    scheduler_random_seed: 42
+    dataloader_random_seed: 42
+    n_samples_to_issue: 16
+
+  load_pattern:
+    type: "concurrency"
+    target_concurrency: 16
+
+  client:
+    stream_all_chunks: true
+    num_workers: 4
+    max_connections: 1024
+    warmup_connections: 1
+    min_required_connections: 4
+    worker_initialization_timeout: 120
+
+endpoint_config:
+  endpoints:
+    - "http://localhost:8086"
+  api_key: null
+  api_type: "openai_completions"
+
+report_dir: submission-logs/gpt-oss-warmup

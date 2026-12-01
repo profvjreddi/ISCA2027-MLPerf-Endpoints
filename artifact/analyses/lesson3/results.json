@@ -1,0 +1,3108 @@
+{
+ "manifest": {
+  "script": "artifact/analyses/lesson3/analysis.py",
+  "script_sha256": "5ae4f59d2f8a749f0d934fe7038eaa4f65e2a9dc7bb9837ce4ad09f90159334d",
+  "code_git_sha": null,
+  "code_git_note": "folder is not a git repository; script_sha256 identifies the code",
+  "command": "/usr/local/bin/python3 analysis.py",
+  "run_utc": "2026-12-02T23:08:12+00:00",
+  "python": "3.14.3",
+  "pandas": "3.0.5",
+  "numpy": "2.5.3",
+  "platform": "macOS-26.4-arm64-arm-64bit-Mach-O",
+  "seeds": "none (deterministic counts and order statistics; no sampling)",
+  "inputs": {
+   "inference_public": {
+    "path": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+    "sha256": "0e78368a20df560353c3ecdd3c0c135d1f4fe91dd39cca17aa0c50ed905a162e"
+   },
+   "training": {
+    "path": "training/mlperf_training_all_versions.csv",
+    "sha256": "d2f9a771f8294f8d1961838c67863a340a0c638c6a9691de961db14d4754cf04"
+   }
+  }
+ },
+ "results": {
+  "inf_release_dates": {
+   "value": {
+    "v0.7": "2020-10-21",
+    "v1.0": "2021-04-21",
+    "v1.1": "2021-09-22",
+    "v2.0": "2022-04-06",
+    "v2.1": "2022-09-08",
+    "v3.0": "2023-04-05",
+    "v3.1": "2023-09-11",
+    "v4.0": "2024-03-27",
+    "v4.1": "2024-08-28",
+    "v5.0": "2025-04-02",
+    "v5.1": "2025-09-09",
+    "v6.0": "2026-04-01",
+    "v6.1": "2026-09-16"
+   },
+   "kind": "metadata",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "inf_total_eq_nodes_x_apn_share": {
+   "value": 1.0,
+   "kind": "count",
+   "n": 8674,
+   "filter": "division=='closed' and track=='datacenter' (exact; the 12 v5.0 'datacenter,edge' rows are excluded) and nodes, accelerators_per_node, total_accelerators all present",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "note": "1.0 means total_accelerators is always the system total"
+  },
+  "cdc_rows_by_round": {
+   "value": {
+    "v0.7": 509,
+    "v1.0": 643,
+    "v1.1": 770,
+    "v2.0": 958,
+    "v2.1": 665,
+    "v3.0": 937,
+    "v3.1": 797,
+    "v4.0": 669,
+    "v4.1": 819,
+    "v5.0": 857,
+    "v5.1": 554,
+    "v6.0": 451,
+    "v6.1": 457
+   },
+   "kind": "count",
+   "n": 9086,
+   "filter": "division=='closed' and track=='datacenter' (exact; the 12 v5.0 'datacenter,edge' rows are excluded)",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "early_rows_v07_v40": {
+   "value": 5948,
+   "kind": "count",
+   "filter": "division=='closed' and track=='datacenter' (exact; the 12 v5.0 'datacenter,edge' rows are excluded) and release v0.7..v4.0",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "early_rows_single_node": {
+   "value": 5948,
+   "kind": "count",
+   "n": 5948,
+   "filter": "nodes == 1",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "early_rows_nodes_missing": {
+   "value": 0,
+   "kind": "count",
+   "n": 5948,
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "early_rows_multi_node": {
+   "value": 0,
+   "kind": "count",
+   "n": 5948,
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "multinode_rows_by_round": {
+   "value": {
+    "v0.7": {
+     "multi": 0,
+     "rows": 509,
+     "share": 0.0
+    },
+    "v1.0": {
+     "multi": 0,
+     "rows": 643,
+     "share": 0.0
+    },
+    "v1.1": {
+     "multi": 0,
+     "rows": 770,
+     "share": 0.0
+    },
+    "v2.0": {
+     "multi": 0,
+     "rows": 958,
+     "share": 0.0
+    },
+    "v2.1": {
+     "multi": 0,
+     "rows": 665,
+     "share": 0.0
+    },
+    "v3.0": {
+     "multi": 0,
+     "rows": 937,
+     "share": 0.0
+    },
+    "v3.1": {
+     "multi": 0,
+     "rows": 797,
+     "share": 0.0
+    },
+    "v4.0": {
+     "multi": 0,
+     "rows": 669,
+     "share": 0.0
+    },
+    "v4.1": {
+     "multi": 8,
+     "rows": 819,
+     "share": 0.009768009768009768
+    },
+    "v5.0": {
+     "multi": 6,
+     "rows": 857,
+     "share": 0.007001166861143524
+    },
+    "v5.1": {
+     "multi": 45,
+     "rows": 554,
+     "share": 0.0812274368231047
+    },
+    "v6.0": {
+     "multi": 65,
+     "rows": 451,
+     "share": 0.14412416851441243
+    },
+    "v6.1": {
+     "multi": 109,
+     "rows": 457,
+     "share": 0.23851203501094093
+    }
+   },
+   "kind": "count",
+   "filter": "division=='closed' and track=='datacenter' (exact; the 12 v5.0 'datacenter,edge' rows are excluded); multi = nodes > 1; share = multi/rows (all rows, CPU-only included)",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "multinode_decomposition": {
+   "value": {
+    "v4.1": {
+     "tray_full_rack72": 0,
+     "tray_partial_rack": 0,
+     "tray_multi_rack": 0,
+     "other_multi_node": 8,
+     "multi": 8,
+     "tray_partial_rack_sizes": {},
+     "two_tray_8acc": 0,
+     "other_multi_node_sizes": {
+      "16": 4,
+      "32": 4
+     },
+     "tray_multi_rack_sizes": {}
+    },
+    "v5.0": {
+     "tray_full_rack72": 2,
+     "tray_partial_rack": 0,
+     "tray_multi_rack": 0,
+     "other_multi_node": 4,
+     "multi": 6,
+     "tray_partial_rack_sizes": {},
+     "two_tray_8acc": 0,
+     "other_multi_node_sizes": {
+      "32": 4
+     },
+     "tray_multi_rack_sizes": {}
+    },
+    "v5.1": {
+     "tray_full_rack72": 9,
+     "tray_partial_rack": 2,
+     "tray_multi_rack": 0,
+     "other_multi_node": 34,
+     "multi": 45,
+     "tray_partial_rack_sizes": {
+      "8": 2
+     },
+     "two_tray_8acc": 2,
+     "other_multi_node_sizes": {
+      "16": 20,
+      "24": 4,
+      "32": 6,
+      "48": 4
+     },
+     "tray_multi_rack_sizes": {}
+    },
+    "v6.0": {
+     "tray_full_rack72": 38,
+     "tray_partial_rack": 10,
+     "tray_multi_rack": 2,
+     "other_multi_node": 15,
+     "multi": 65,
+     "tray_partial_rack_sizes": {
+      "8": 4,
+      "64": 6
+     },
+     "two_tray_8acc": 4,
+     "other_multi_node_sizes": {
+      "16": 3,
+      "24": 4,
+      "88": 6,
+      "96": 2
+     },
+     "tray_multi_rack_sizes": {
+      "288": 2
+     }
+    },
+    "v6.1": {
+     "tray_full_rack72": 60,
+     "tray_partial_rack": 19,
+     "tray_multi_rack": 4,
+     "other_multi_node": 26,
+     "multi": 109,
+     "tray_partial_rack_sizes": {
+      "8": 14,
+      "16": 3,
+      "36": 2
+     },
+     "two_tray_8acc": 14,
+     "other_multi_node_sizes": {
+      "16": 18,
+      "32": 2,
+      "72": 2,
+      "512": 4
+     },
+     "tray_multi_rack_sizes": {
+      "288": 4
+     }
+    }
+   },
+   "kind": "count",
+   "filter": "division=='closed' and track=='datacenter' (exact; the 12 v5.0 'datacenter,edge' rows are excluded) and nodes > 1; tray = accelerator or system_name matches GB200|GB300|VR200; tray_full_rack72: tray and total==72; tray_partial_rack: tray and total<72; tray_multi_rack: tray and total>72; other_multi_node: not tray",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "note": "for tray products the nodes field counts compute trays, so a 72-accelerator rack reports 18 nodes"
+  },
+  "tray_rows_apn_values": {
+   "value": {
+    "4": 146
+   },
+   "kind": "count",
+   "n": 146,
+   "filter": "multi-node tray rows",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "note": "accelerators per node on tray products; 4 means a node is one 4-accelerator tray"
+  },
+  "tray_full_rack_nodes_values": {
+   "value": {
+    "18": 109
+   },
+   "kind": "count",
+   "n": 109,
+   "filter": "multi-node tray rows with total_accelerators == 72",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "note": "nodes reported by a full 72-accelerator tray rack; {value: rows}"
+  },
+  "cpu_only_rows_by_round": {
+   "value": {
+    "v0.7": 41,
+    "v1.0": 50,
+    "v1.1": 56,
+    "v2.0": 18,
+    "v2.1": 14,
+    "v3.0": 45,
+    "v3.1": 54,
+    "v4.0": 65,
+    "v4.1": 79,
+    "v5.0": 49,
+    "v5.1": 61,
+    "v6.0": 24,
+    "v6.1": 33
+   },
+   "kind": "count",
+   "n": 589,
+   "filter": "division=='closed' and track=='datacenter' (exact; the 12 v5.0 'datacenter,edge' rows are excluded) and (total_accelerators missing or 0)",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "note": "every such row also has an empty accelerator field; these are host-CPU-only systems"
+  },
+  "row_bins_by_round": {
+   "value": {
+    "v0.7": {
+     "n": 468,
+     "le8": 322,
+     "9to72": 146,
+     "gt72": 0,
+     "share_le8": 0.688034188034188,
+     "share_9to72": 0.31196581196581197,
+     "share_gt72": 0.0
+    },
+    "v1.0": {
+     "n": 593,
+     "le8": 569,
+     "9to72": 24,
+     "gt72": 0,
+     "share_le8": 0.9595278246205734,
+     "share_9to72": 0.04047217537942664,
+     "share_gt72": 0.0
+    },
+    "v1.1": {
+     "n": 714,
+     "le8": 666,
+     "9to72": 48,
+     "gt72": 0,
+     "share_le8": 0.9327731092436975,
+     "share_9to72": 0.06722689075630252,
+     "share_gt72": 0.0
+    },
+    "v2.0": {
+     "n": 940,
+     "le8": 872,
+     "9to72": 68,
+     "gt72": 0,
+     "share_le8": 0.9276595744680851,
+     "share_9to72": 0.07234042553191489,
+     "share_gt72": 0.0
+    },
+    "v2.1": {
+     "n": 651,
+     "le8": 615,
+     "9to72": 36,
+     "gt72": 0,
+     "share_le8": 0.9447004608294931,
+     "share_9to72": 0.055299539170506916,
+     "share_gt72": 0.0
+    },
+    "v3.0": {
+     "n": 892,
+     "le8": 802,
+     "9to72": 90,
+     "gt72": 0,
+     "share_le8": 0.899103139013453,
+     "share_9to72": 0.10089686098654709,
+     "share_gt72": 0.0
+    },
+    "v3.1": {
+     "n": 743,
+     "le8": 695,
+     "9to72": 48,
+     "gt72": 0,
+     "share_le8": 0.9353970390309556,
+     "share_9to72": 0.06460296096904442,
+     "share_gt72": 0.0
+    },
+    "v4.0": {
+     "n": 604,
+     "le8": 584,
+     "9to72": 20,
+     "gt72": 0,
+     "share_le8": 0.9668874172185431,
+     "share_9to72": 0.033112582781456956,
+     "share_gt72": 0.0
+    },
+    "v4.1": {
+     "n": 740,
+     "le8": 729,
+     "9to72": 11,
+     "gt72": 0,
+     "share_le8": 0.9851351351351352,
+     "share_9to72": 0.014864864864864866,
+     "share_gt72": 0.0
+    },
+    "v5.0": {
+     "n": 808,
+     "le8": 802,
+     "9to72": 6,
+     "gt72": 0,
+     "share_le8": 0.9925742574257426,
+     "share_9to72": 0.007425742574257425,
+     "share_gt72": 0.0
+    },
+    "v5.1": {
+     "n": 493,
+     "le8": 446,
+     "9to72": 47,
+     "gt72": 0,
+     "share_le8": 0.9046653144016227,
+     "share_9to72": 0.09533468559837728,
+     "share_gt72": 0.0
+    },
+    "v6.0": {
+     "n": 427,
+     "le8": 354,
+     "9to72": 63,
+     "gt72": 10,
+     "share_le8": 0.8290398126463701,
+     "share_9to72": 0.14754098360655737,
+     "share_gt72": 0.0234192037470726
+    },
+    "v6.1": {
+     "n": 424,
+     "le8": 329,
+     "9to72": 87,
+     "gt72": 8,
+     "share_le8": 0.7759433962264151,
+     "share_9to72": 0.20518867924528303,
+     "share_gt72": 0.018867924528301886
+    }
+   },
+   "kind": "count",
+   "filter": "division=='closed' and track=='datacenter' (exact; the 12 v5.0 'datacenter,edge' rows are excluded) and total_accelerators >= 1; bins on total_accelerators: <=8, 9..72, >72",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "note": "shares are of rows with at least one accelerator in that round"
+  },
+  "system_bins_by_round": {
+   "value": {
+    "v0.7": {
+     "n": 38,
+     "le8": 26,
+     "9to72": 12,
+     "gt72": 0,
+     "share_le8": 0.6842105263157895,
+     "share_9to72": 0.3157894736842105,
+     "share_gt72": 0.0
+    },
+    "v1.0": {
+     "n": 50,
+     "le8": 48,
+     "9to72": 2,
+     "gt72": 0,
+     "share_le8": 0.96,
+     "share_9to72": 0.04,
+     "share_gt72": 0.0
+    },
+    "v1.1": {
+     "n": 57,
+     "le8": 53,
+     "9to72": 4,
+     "gt72": 0,
+     "share_le8": 0.9298245614035088,
+     "share_9to72": 0.07017543859649122,
+     "share_gt72": 0.0
+    },
+    "v2.0": {
+     "n": 83,
+     "le8": 76,
+     "9to72": 7,
+     "gt72": 0,
+     "share_le8": 0.9156626506024096,
+     "share_9to72": 0.08433734939759036,
+     "share_gt72": 0.0
+    },
+    "v2.1": {
+     "n": 67,
+     "le8": 60,
+     "9to72": 7,
+     "gt72": 0,
+     "share_le8": 0.8955223880597015,
+     "share_9to72": 0.1044776119402985,
+     "share_gt72": 0.0
+    },
+    "v3.0": {
+     "n": 74,
+     "le8": 65,
+     "9to72": 9,
+     "gt72": 0,
+     "share_le8": 0.8783783783783784,
+     "share_9to72": 0.12162162162162163,
+     "share_gt72": 0.0
+    },
+    "v3.1": {
+     "n": 56,
+     "le8": 52,
+     "9to72": 4,
+     "gt72": 0,
+     "share_le8": 0.9285714285714286,
+     "share_9to72": 0.07142857142857142,
+     "share_gt72": 0.0
+    },
+    "v4.0": {
+     "n": 53,
+     "le8": 49,
+     "9to72": 4,
+     "gt72": 0,
+     "share_le8": 0.9245283018867925,
+     "share_9to72": 0.07547169811320754,
+     "share_gt72": 0.0
+    },
+    "v4.1": {
+     "n": 56,
+     "le8": 53,
+     "9to72": 3,
+     "gt72": 0,
+     "share_le8": 0.9464285714285714,
+     "share_9to72": 0.05357142857142857,
+     "share_gt72": 0.0
+    },
+    "v5.0": {
+     "n": 62,
+     "le8": 60,
+     "9to72": 2,
+     "gt72": 0,
+     "share_le8": 0.967741935483871,
+     "share_9to72": 0.03225806451612903,
+     "share_gt72": 0.0
+    },
+    "v5.1": {
+     "n": 72,
+     "le8": 62,
+     "9to72": 10,
+     "gt72": 0,
+     "share_le8": 0.8611111111111112,
+     "share_9to72": 0.1388888888888889,
+     "share_gt72": 0.0
+    },
+    "v6.0": {
+     "n": 76,
+     "le8": 66,
+     "9to72": 8,
+     "gt72": 2,
+     "share_le8": 0.868421052631579,
+     "share_9to72": 0.10526315789473684,
+     "share_gt72": 0.02631578947368421
+    },
+    "v6.1": {
+     "n": 86,
+     "le8": 64,
+     "9to72": 18,
+     "gt72": 4,
+     "share_le8": 0.7441860465116279,
+     "share_9to72": 0.20930232558139536,
+     "share_gt72": 0.046511627906976744
+    }
+   },
+   "kind": "count",
+   "filter": "division=='closed' and track=='datacenter' (exact; the 12 v5.0 'datacenter,edge' rows are excluded) and total_accelerators >= 1; a system is a distinct (release, organization, system_name) sized by the max total_accelerators over its results; bins <=8, 9..72, >72",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "note": "same system key as systems_by_round (Fig. 4b); one count per system, however many models and scenarios it ran"
+  },
+  "system_bins_by_round_hwkey": {
+   "value": {
+    "v0.7": {
+     "n": 31,
+     "le8": 21,
+     "9to72": 10,
+     "gt72": 0,
+     "share_le8": 0.6774193548387096,
+     "share_9to72": 0.3225806451612903,
+     "share_gt72": 0.0
+    },
+    "v1.0": {
+     "n": 38,
+     "le8": 36,
+     "9to72": 2,
+     "gt72": 0,
+     "share_le8": 0.9473684210526315,
+     "share_9to72": 0.05263157894736842,
+     "share_gt72": 0.0
+    },
+    "v1.1": {
+     "n": 39,
+     "le8": 35,
+     "9to72": 4,
+     "gt72": 0,
+     "share_le8": 0.8974358974358975,
+     "share_9to72": 0.10256410256410256,
+     "share_gt72": 0.0
+    },
+    "v2.0": {
+     "n": 51,
+     "le8": 46,
+     "9to72": 5,
+     "gt72": 0,
+     "share_le8": 0.9019607843137255,
+     "share_9to72": 0.09803921568627451,
+     "share_gt72": 0.0
+    },
+    "v2.1": {
+     "n": 48,
+     "le8": 41,
+     "9to72": 7,
+     "gt72": 0,
+     "share_le8": 0.8541666666666666,
+     "share_9to72": 0.14583333333333334,
+     "share_gt72": 0.0
+    },
+    "v3.0": {
+     "n": 55,
+     "le8": 50,
+     "9to72": 5,
+     "gt72": 0,
+     "share_le8": 0.9090909090909091,
+     "share_9to72": 0.09090909090909091,
+     "share_gt72": 0.0
+    },
+    "v3.1": {
+     "n": 49,
+     "le8": 46,
+     "9to72": 3,
+     "gt72": 0,
+     "share_le8": 0.9387755102040817,
+     "share_9to72": 0.061224489795918366,
+     "share_gt72": 0.0
+    },
+    "v4.0": {
+     "n": 46,
+     "le8": 43,
+     "9to72": 3,
+     "gt72": 0,
+     "share_le8": 0.9347826086956522,
+     "share_9to72": 0.06521739130434782,
+     "share_gt72": 0.0
+    },
+    "v4.1": {
+     "n": 48,
+     "le8": 45,
+     "9to72": 3,
+     "gt72": 0,
+     "share_le8": 0.9375,
+     "share_9to72": 0.0625,
+     "share_gt72": 0.0
+    },
+    "v5.0": {
+     "n": 52,
+     "le8": 50,
+     "9to72": 2,
+     "gt72": 0,
+     "share_le8": 0.9615384615384616,
+     "share_9to72": 0.038461538461538464,
+     "share_gt72": 0.0
+    },
+    "v5.1": {
+     "n": 64,
+     "le8": 54,
+     "9to72": 10,
+     "gt72": 0,
+     "share_le8": 0.84375,
+     "share_9to72": 0.15625,
+     "share_gt72": 0.0
+    },
+    "v6.0": {
+     "n": 74,
+     "le8": 62,
+     "9to72": 9,
+     "gt72": 3,
+     "share_le8": 0.8378378378378378,
+     "share_9to72": 0.12162162162162163,
+     "share_gt72": 0.04054054054054054
+    },
+    "v6.1": {
+     "n": 78,
+     "le8": 56,
+     "9to72": 19,
+     "gt72": 3,
+     "share_le8": 0.717948717948718,
+     "share_9to72": 0.24358974358974358,
+     "share_gt72": 0.038461538461538464
+    }
+   },
+   "kind": "count",
+   "filter": "division=='closed' and track=='datacenter' (exact; the 12 v5.0 'datacenter,edge' rows are excluded) and total_accelerators >= 1; a system is a distinct (release, organization, accelerator string, nodes, total_accelerators)",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "note": "sensitivity of the system key for system_bins_by_round"
+  },
+  "systems_by_round": {
+   "value": {
+    "v0.7": {
+     "systems": 38,
+     "median": 7.0,
+     "max": 21.0,
+     "p90": 17.200000000000017,
+     "systems_gt8": 12,
+     "orgs_gt8": 6,
+     "orgs_with_accel_systems": 12,
+     "orgs_all_rows": 14,
+     "top_org_gt8_systems": 4,
+     "system_entries_gt72": 0,
+     "orgs_gt72": 0,
+     "hw_configs_gt72": 0,
+     "hw_orgs_gt72": 0,
+     "max_holder_orgs": 1
+    },
+    "v1.0": {
+     "systems": 50,
+     "median": 4.0,
+     "max": 10.0,
+     "p90": 8.0,
+     "systems_gt8": 2,
+     "orgs_gt8": 1,
+     "orgs_with_accel_systems": 12,
+     "orgs_all_rows": 13,
+     "top_org_gt8_systems": 2,
+     "system_entries_gt72": 0,
+     "orgs_gt72": 0,
+     "hw_configs_gt72": 0,
+     "hw_orgs_gt72": 0,
+     "max_holder_orgs": 1
+    },
+    "v1.1": {
+     "systems": 57,
+     "median": 8.0,
+     "max": 16.0,
+     "p90": 8.0,
+     "systems_gt8": 4,
+     "orgs_gt8": 4,
+     "orgs_with_accel_systems": 12,
+     "orgs_all_rows": 13,
+     "top_org_gt8_systems": 1,
+     "system_entries_gt72": 0,
+     "orgs_gt72": 0,
+     "hw_configs_gt72": 0,
+     "hw_orgs_gt72": 0,
+     "max_holder_orgs": 1
+    },
+    "v2.0": {
+     "systems": 83,
+     "median": 8.0,
+     "max": 18.0,
+     "p90": 8.0,
+     "systems_gt8": 7,
+     "orgs_gt8": 5,
+     "orgs_with_accel_systems": 14,
+     "orgs_all_rows": 14,
+     "top_org_gt8_systems": 2,
+     "system_entries_gt72": 0,
+     "orgs_gt72": 0,
+     "hw_configs_gt72": 0,
+     "hw_orgs_gt72": 0,
+     "max_holder_orgs": 1
+    },
+    "v2.1": {
+     "systems": 67,
+     "median": 8.0,
+     "max": 24.0,
+     "p90": 9.599999999999994,
+     "systems_gt8": 7,
+     "orgs_gt8": 5,
+     "orgs_with_accel_systems": 16,
+     "orgs_all_rows": 17,
+     "top_org_gt8_systems": 2,
+     "system_entries_gt72": 0,
+     "orgs_gt72": 0,
+     "hw_configs_gt72": 0,
+     "hw_orgs_gt72": 0,
+     "max_holder_orgs": 1
+    },
+    "v3.0": {
+     "systems": 74,
+     "median": 8.0,
+     "max": 18.0,
+     "p90": 10.0,
+     "systems_gt8": 9,
+     "orgs_gt8": 3,
+     "orgs_with_accel_systems": 17,
+     "orgs_all_rows": 19,
+     "top_org_gt8_systems": 4,
+     "system_entries_gt72": 0,
+     "orgs_gt72": 0,
+     "hw_configs_gt72": 0,
+     "hw_orgs_gt72": 0,
+     "max_holder_orgs": 1
+    },
+    "v3.1": {
+     "systems": 56,
+     "median": 8.0,
+     "max": 16.0,
+     "p90": 8.0,
+     "systems_gt8": 4,
+     "orgs_gt8": 2,
+     "orgs_with_accel_systems": 21,
+     "orgs_all_rows": 21,
+     "top_org_gt8_systems": 2,
+     "system_entries_gt72": 0,
+     "orgs_gt72": 0,
+     "hw_configs_gt72": 0,
+     "hw_orgs_gt72": 0,
+     "max_holder_orgs": 1
+    },
+    "v4.0": {
+     "systems": 53,
+     "median": 8.0,
+     "max": 16.0,
+     "p90": 8.0,
+     "systems_gt8": 4,
+     "orgs_gt8": 3,
+     "orgs_with_accel_systems": 16,
+     "orgs_all_rows": 18,
+     "top_org_gt8_systems": 2,
+     "system_entries_gt72": 0,
+     "orgs_gt72": 0,
+     "hw_configs_gt72": 0,
+     "hw_orgs_gt72": 0,
+     "max_holder_orgs": 3
+    },
+    "v4.1": {
+     "systems": 56,
+     "median": 5.0,
+     "max": 32.0,
+     "p90": 8.0,
+     "systems_gt8": 3,
+     "orgs_gt8": 2,
+     "orgs_with_accel_systems": 18,
+     "orgs_all_rows": 19,
+     "top_org_gt8_systems": 2,
+     "system_entries_gt72": 0,
+     "orgs_gt72": 0,
+     "hw_configs_gt72": 0,
+     "hw_orgs_gt72": 0,
+     "max_holder_orgs": 1
+    },
+    "v5.0": {
+     "systems": 62,
+     "median": 8.0,
+     "max": 72.0,
+     "p90": 8.0,
+     "systems_gt8": 2,
+     "orgs_gt8": 2,
+     "orgs_with_accel_systems": 18,
+     "orgs_all_rows": 19,
+     "top_org_gt8_systems": 1,
+     "system_entries_gt72": 0,
+     "orgs_gt72": 0,
+     "hw_configs_gt72": 0,
+     "hw_orgs_gt72": 0,
+     "max_holder_orgs": 1
+    },
+    "v5.1": {
+     "systems": 72,
+     "median": 8.0,
+     "max": 72.0,
+     "p90": 16.0,
+     "systems_gt8": 10,
+     "orgs_gt8": 6,
+     "orgs_with_accel_systems": 28,
+     "orgs_all_rows": 29,
+     "top_org_gt8_systems": 3,
+     "system_entries_gt72": 0,
+     "orgs_gt72": 0,
+     "hw_configs_gt72": 0,
+     "hw_orgs_gt72": 0,
+     "max_holder_orgs": 1
+    },
+    "v6.0": {
+     "systems": 76,
+     "median": 8.0,
+     "max": 288.0,
+     "p90": 20.0,
+     "systems_gt8": 10,
+     "orgs_gt8": 8,
+     "orgs_with_accel_systems": 23,
+     "orgs_all_rows": 23,
+     "top_org_gt8_systems": 2,
+     "system_entries_gt72": 2,
+     "orgs_gt72": 2,
+     "hw_configs_gt72": 3,
+     "hw_orgs_gt72": 2,
+     "max_holder_orgs": 1
+    },
+    "v6.1": {
+     "systems": 86,
+     "median": 8.0,
+     "max": 512.0,
+     "p90": 72.0,
+     "systems_gt8": 22,
+     "orgs_gt8": 13,
+     "orgs_with_accel_systems": 28,
+     "orgs_all_rows": 29,
+     "top_org_gt8_systems": 3,
+     "system_entries_gt72": 4,
+     "orgs_gt72": 3,
+     "hw_configs_gt72": 3,
+     "hw_orgs_gt72": 3,
+     "max_holder_orgs": 1
+    }
+   },
+   "kind": "derived",
+   "filter": "division=='closed' and track=='datacenter' (exact; the 12 v5.0 'datacenter,edge' rows are excluded) and total_accelerators >= 1; a system entry is a distinct (release, organization, system_name); its size is the max total_accelerators over its rows; organizations normalized. orgs_with_accel_systems = organizations with at least one row with total_accelerators >= 1 in the round; orgs_all_rows = organizations with any closed datacenter row in the round, CPU-only included. hw_configs_gt72 = distinct (organization, accelerator string, nodes, total_accelerators) above 72 accelerators",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "note": "CPU-only systems (0 or missing accelerators) are dropped before the median. A system entry is a name, not a machine: in v6.1 two of the four entries above 72 are the same 64-node cluster under two system_names that differ only by model and software (see hw_configs_gt72). The key also merges same-named entries of different sizes (one organization's 72- and 288-accelerator rack entries in v6.0 and v6.1); see systems_by_round_total_in_key"
+  },
+  "systems_by_round_total_in_key": {
+   "value": {
+    "v0.7": {
+     "systems": 39,
+     "median": 8.0,
+     "max": 21.0,
+     "systems_gt8": 12,
+     "systems_gt72": 0
+    },
+    "v1.0": {
+     "systems": 50,
+     "median": 4.0,
+     "max": 10.0,
+     "systems_gt8": 2,
+     "systems_gt72": 0
+    },
+    "v1.1": {
+     "systems": 57,
+     "median": 8.0,
+     "max": 16.0,
+     "systems_gt8": 4,
+     "systems_gt72": 0
+    },
+    "v2.0": {
+     "systems": 84,
+     "median": 8.0,
+     "max": 18.0,
+     "systems_gt8": 7,
+     "systems_gt72": 0
+    },
+    "v2.1": {
+     "systems": 67,
+     "median": 8.0,
+     "max": 24.0,
+     "systems_gt8": 7,
+     "systems_gt72": 0
+    },
+    "v3.0": {
+     "systems": 74,
+     "median": 8.0,
+     "max": 18.0,
+     "systems_gt8": 9,
+     "systems_gt72": 0
+    },
+    "v3.1": {
+     "systems": 56,
+     "median": 8.0,
+     "max": 16.0,
+     "systems_gt8": 4,
+     "systems_gt72": 0
+    },
+    "v4.0": {
+     "systems": 53,
+     "median": 8.0,
+     "max": 16.0,
+     "systems_gt8": 4,
+     "systems_gt72": 0
+    },
+    "v4.1": {
+     "systems": 57,
+     "median": 4.0,
+     "max": 32.0,
+     "systems_gt8": 3,
+     "systems_gt72": 0
+    },
+    "v5.0": {
+     "systems": 62,
+     "median": 8.0,
+     "max": 72.0,
+     "systems_gt8": 2,
+     "systems_gt72": 0
+    },
+    "v5.1": {
+     "systems": 72,
+     "median": 8.0,
+     "max": 72.0,
+     "systems_gt8": 10,
+     "systems_gt72": 0
+    },
+    "v6.0": {
+     "systems": 80,
+     "median": 8.0,
+     "max": 288.0,
+     "systems_gt8": 12,
+     "systems_gt72": 3
+    },
+    "v6.1": {
+     "systems": 88,
+     "median": 8.0,
+     "max": 512.0,
+     "systems_gt8": 23,
+     "systems_gt72": 4
+    }
+   },
+   "kind": "derived",
+   "filter": "division=='closed' and track=='datacenter' (exact; the 12 v5.0 'datacenter,edge' rows are excluded) and total_accelerators >= 1; system key (release, organization, system_name, total_accelerators)",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "note": "sensitivity of the system key; compare with systems_by_round"
+  },
+  "system_key_sensitivity_changes": {
+   "value": {
+    "v0.7": {
+     "median": [
+      7.0,
+      8.0
+     ],
+     "systems": [
+      38,
+      39
+     ]
+    },
+    "v2.0": {
+     "systems": [
+      83,
+      84
+     ]
+    },
+    "v4.1": {
+     "median": [
+      5.0,
+      4.0
+     ],
+     "systems": [
+      56,
+      57
+     ]
+    },
+    "v6.0": {
+     "systems": [
+      76,
+      80
+     ],
+     "systems_gt8": [
+      10,
+      12
+     ],
+     "systems_gt72": [
+      2,
+      3
+     ]
+    },
+    "v6.1": {
+     "systems": [
+      86,
+      88
+     ],
+     "systems_gt8": [
+      22,
+      23
+     ]
+    }
+   },
+   "kind": "derived",
+   "filter": "rounds and fields where adding total_accelerators to the system key changes the value; [primary, total_in_key]",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "gt72_system_entries_detail": {
+   "value": {
+    "v6.0": [
+     {
+      "org": "amd",
+      "system_name": "AMD MI355X Custom Cluster",
+      "nodes": 11,
+      "total": 88,
+      "rows": 6
+     },
+     {
+      "org": "amd",
+      "system_name": "AMD MI355X Custom Cluster",
+      "nodes": 12,
+      "total": 96,
+      "rows": 2
+     },
+     {
+      "org": "nvidia",
+      "system_name": "NVIDIA GB300 NVL72 (72x GB300-288GB_aarch64, TensorRT)",
+      "nodes": 72,
+      "total": 288,
+      "rows": 2
+     }
+    ],
+    "v6.1": [
+     {
+      "org": "azure",
+      "system_name": "Azure GB200 NVL72 (288x GB200-186GB_aarch64, TensorRT)",
+      "nodes": 72,
+      "total": 288,
+      "rows": 2
+     },
+     {
+      "org": "crusoe",
+      "system_name": "Crusoe Cloud 64x8 MI355X (512 GPU) \u2014 DeepSeek-R1 / SGLang",
+      "nodes": 64,
+      "total": 512,
+      "rows": 2
+     },
+     {
+      "org": "crusoe",
+      "system_name": "Crusoe Cloud 64x8 MI355X (512 GPU) \u2014 gpt-oss-120b / vLLM",
+      "nodes": 64,
+      "total": 512,
+      "rows": 2
+     },
+     {
+      "org": "nvidia",
+      "system_name": "NVIDIA GB300 NVL72 (72x GB300-288GB_aarch64, TensorRT)",
+      "nodes": 72,
+      "total": 288,
+      "rows": 2
+     }
+    ]
+   },
+   "kind": "count",
+   "filter": "division=='closed' and track=='datacenter' (exact; the 12 v5.0 'datacenter,edge' rows are excluded) and total_accelerators > 72",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "note": "audit only; raw names must not reach the paper"
+  },
+  "rows_gt8_org_concentration": {
+   "value": {
+    "v0.7": {
+     "rows_gt8": 146,
+     "orgs": 6,
+     "top1_rows": 60,
+     "top3_rows": 124,
+     "top3_share": 0.8493150684931506
+    },
+    "v1.0": {
+     "rows_gt8": 24,
+     "orgs": 1,
+     "top1_rows": 24,
+     "top3_rows": 24,
+     "top3_share": 1.0
+    },
+    "v1.1": {
+     "rows_gt8": 48,
+     "orgs": 4,
+     "top1_rows": 16,
+     "top3_rows": 40,
+     "top3_share": 0.8333333333333334
+    },
+    "v2.0": {
+     "rows_gt8": 68,
+     "orgs": 5,
+     "top1_rows": 16,
+     "top3_rows": 44,
+     "top3_share": 0.6470588235294118
+    },
+    "v2.1": {
+     "rows_gt8": 36,
+     "orgs": 5,
+     "top1_rows": 10,
+     "top3_rows": 30,
+     "top3_share": 0.8333333333333334
+    },
+    "v3.0": {
+     "rows_gt8": 90,
+     "orgs": 3,
+     "top1_rows": 32,
+     "top3_rows": 90,
+     "top3_share": 1.0
+    },
+    "v3.1": {
+     "rows_gt8": 48,
+     "orgs": 2,
+     "top1_rows": 32,
+     "top3_rows": 48,
+     "top3_share": 1.0
+    },
+    "v4.0": {
+     "rows_gt8": 20,
+     "orgs": 3,
+     "top1_rows": 16,
+     "top3_rows": 20,
+     "top3_share": 1.0
+    },
+    "v4.1": {
+     "rows_gt8": 11,
+     "orgs": 2,
+     "top1_rows": 8,
+     "top3_rows": 11,
+     "top3_share": 1.0
+    },
+    "v5.0": {
+     "rows_gt8": 6,
+     "orgs": 2,
+     "top1_rows": 4,
+     "top3_rows": 6,
+     "top3_share": 1.0
+    },
+    "v5.1": {
+     "rows_gt8": 47,
+     "orgs": 6,
+     "top1_rows": 18,
+     "top3_rows": 35,
+     "top3_share": 0.7446808510638298
+    },
+    "v6.0": {
+     "rows_gt8": 73,
+     "orgs": 8,
+     "top1_rows": 34,
+     "top3_rows": 54,
+     "top3_share": 0.7397260273972602
+    },
+    "v6.1": {
+     "rows_gt8": 95,
+     "orgs": 13,
+     "top1_rows": 27,
+     "top3_rows": 53,
+     "top3_share": 0.5578947368421052
+    }
+   },
+   "kind": "count",
+   "filter": "division=='closed' and track=='datacenter' (exact; the 12 v5.0 'datacenter,edge' rows are excluded) and total_accelerators > 8; organizations normalized",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "median_system_values": {
+   "value": [
+    7.0,
+    4.0,
+    8.0,
+    8.0,
+    8.0,
+    8.0,
+    8.0,
+    8.0,
+    5.0,
+    8.0,
+    8.0,
+    8.0,
+    8.0
+   ],
+   "kind": "derived",
+   "filter": "see systems_by_round",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "note": "order v0.7..v6.1"
+  },
+  "max_system_values": {
+   "value": [
+    21.0,
+    10.0,
+    16.0,
+    18.0,
+    24.0,
+    18.0,
+    16.0,
+    16.0,
+    32.0,
+    72.0,
+    72.0,
+    288.0,
+    512.0
+   ],
+   "kind": "derived",
+   "filter": "see systems_by_round",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "note": "order v0.7..v6.1"
+  },
+  "fig4_n_ranges": {
+   "value": {
+    "inference_rows_with_accel_per_round": [
+     424,
+     940
+    ],
+    "inference_system_entries_per_round": [
+     38,
+     86
+    ]
+   },
+   "kind": "count",
+   "filter": "panel (a) bars: row_bins_by_round n (rows with total_accelerators >= 1, CPU-only rows excluded); panel (b): systems_by_round systems (distinct release, organization, system_name); [min, max] over v0.7..v6.1",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "note": "for the Fig. 4 caption; bins count total accelerators, not nodes"
+  },
+  "max_system_early_v07_v40": {
+   "value": 24.0,
+   "kind": "derived",
+   "filter": "largest distinct system, v0.7..v4.0",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "median_system_range_v07_v61": {
+   "value": [
+    4.0,
+    8.0
+   ],
+   "kind": "derived",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "first_multinode_round": {
+   "value": "v4.1",
+   "kind": "count",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "early_gt8_rows": {
+   "value": 480,
+   "kind": "count",
+   "filter": "division=='closed' and track=='datacenter' (exact; the 12 v5.0 'datacenter,edge' rows are excluded) and release v0.7..v4.0 and total_accelerators > 8",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "early_gt8_rows_single_node": {
+   "value": 480,
+   "kind": "count",
+   "n": 480,
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "early_gt8_max_total_by_round": {
+   "value": {
+    "v0.7": 21.0,
+    "v1.0": 10.0,
+    "v1.1": 16.0,
+    "v2.0": 18.0,
+    "v2.1": 24.0,
+    "v3.0": 18.0,
+    "v3.1": 16.0,
+    "v4.0": 16.0
+   },
+   "kind": "count",
+   "filter": "division=='closed' and track=='datacenter' (exact; the 12 v5.0 'datacenter,edge' rows are excluded) and total_accelerators > 8; largest single-node row per round, v0.7..v4.0",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "early_gt8_rows_by_round": {
+   "value": {
+    "v0.7": 146,
+    "v1.0": 24,
+    "v1.1": 48,
+    "v2.0": 68,
+    "v2.1": 36,
+    "v3.0": 90,
+    "v3.1": 48,
+    "v4.0": 20
+   },
+   "kind": "count",
+   "filter": "division=='closed' and track=='datacenter' (exact; the 12 v5.0 'datacenter,edge' rows are excluded) and total_accelerators > 8",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "early_rows_with_accel_v07_v40": {
+   "value": 5605,
+   "kind": "count",
+   "filter": "division=='closed' and track=='datacenter' (exact; the 12 v5.0 'datacenter,edge' rows are excluded) and release v0.7..v4.0 and total_accelerators >= 1 (the Fig. 4a bar rows in those rounds)",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "early_rows_with_accel_single_node": {
+   "value": 5605,
+   "kind": "count",
+   "n": 5605,
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "early_systems_v07_v40": {
+   "value": 478,
+   "kind": "count",
+   "filter": "division=='closed' and track=='datacenter' (exact; the 12 v5.0 'datacenter,edge' rows are excluded) and release v0.7..v4.0 and total_accelerators >= 1; distinct (release, organization, system_name)",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "early_systems_single_node": {
+   "value": 478,
+   "kind": "count",
+   "n": 478,
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "note": "a system counts as single-node when the largest nodes value over its results is 1"
+  },
+  "multinode_systems_last_round": {
+   "value": {
+    "round": "v6.1",
+    "systems": 26,
+    "tray_within_one_rack": 16,
+    "other": 10
+   },
+   "kind": "count",
+   "filter": "division=='closed' and track=='datacenter' (exact; the 12 v5.0 'datacenter,edge' rows are excluded) and total_accelerators >= 1; systems (release, organization, system_name) whose max nodes > 1; tray_within_one_rack = tray product (GB200|GB300|VR200) with at most 72 accelerators",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "note": "system-level counterpart of multinode_decomposition"
+  },
+  "early_gt8_max_accelerators_per_node": {
+   "value": 24.0,
+   "kind": "count",
+   "n": 480,
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "early_gt8_accelerator_strings": {
+   "value": {
+    "NVIDIA T4": 114,
+    "QUALCOMM Cloud AI 100 PCIe/HHHL Pro": 92,
+    "NVIDIA A30": 74,
+    "NVIDIA A100-PCIe-80GB": 36,
+    "NVIDIA L40": 32,
+    "NVIDIA A100-PCIe-40GB": 24,
+    "NVIDIA A100-PCIE-80GB": 22,
+    "NVIDIA Quadro RTX 8000": 16,
+    "QUALCOMM Cloud AI 100 Ultra": 16,
+    "NVIDIA A40": 14,
+    "NVIDIA Quadro RTX 6000": 12,
+    "NVIDIA A100_PCIe_80GB": 12,
+    "QUALCOMM Cloud AI 100 PCIe HHHL": 8,
+    "NVIDIA A100-PCIe": 4,
+    "NVIDIA L40S": 2,
+    "QUALCOMM Cloud AI 100 Pro": 2
+   },
+   "kind": "count",
+   "n": 480,
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "note": "raw strings for audit only; vendor names must not reach the paper"
+  },
+  "max_system_last_round_nodes": {
+   "value": [
+    64
+   ],
+   "kind": "count",
+   "n": 4,
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "max_system_last_round_is_tray": {
+   "value": false,
+   "kind": "count",
+   "n": 4,
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "note": "False means the largest v6.1 system is a NIC-linked cluster of 8-accelerator servers"
+  },
+  "max_system_last_round_apn": {
+   "value": [
+    8
+   ],
+   "kind": "count",
+   "n": 4,
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "inferred_rows_by_round": {
+   "value": {
+    "v0.7": 0,
+    "v1.0": 0,
+    "v1.1": 0,
+    "v2.0": 0,
+    "v2.1": 0,
+    "v3.0": 0,
+    "v3.1": 0,
+    "v4.0": 0,
+    "v4.1": 0,
+    "v5.0": 0,
+    "v5.1": 0,
+    "v6.0": 62,
+    "v6.1": 104
+   },
+   "kind": "count",
+   "n": 166,
+   "filter": "division=='closed' and track=='datacenter' (exact; the 12 v5.0 'datacenter,edge' rows are excluded) and inferred == True",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "note": "rows the submitter derived from another scenario; included in the primary series"
+  },
+  "noinf_cdc_rows_by_round": {
+   "value": {
+    "v0.7": 509,
+    "v1.0": 643,
+    "v1.1": 770,
+    "v2.0": 958,
+    "v2.1": 665,
+    "v3.0": 937,
+    "v3.1": 797,
+    "v4.0": 669,
+    "v4.1": 819,
+    "v5.0": 857,
+    "v5.1": 554,
+    "v6.0": 389,
+    "v6.1": 353
+   },
+   "kind": "count",
+   "n": 8920,
+   "filter": "division=='closed' and track=='datacenter' (exact; the 12 v5.0 'datacenter,edge' rows are excluded)",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "noinf_early_rows_v07_v40": {
+   "value": 5948,
+   "kind": "count",
+   "filter": "division=='closed' and track=='datacenter' (exact; the 12 v5.0 'datacenter,edge' rows are excluded) and release v0.7..v4.0",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "noinf_early_rows_single_node": {
+   "value": 5948,
+   "kind": "count",
+   "n": 5948,
+   "filter": "nodes == 1",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "noinf_early_rows_nodes_missing": {
+   "value": 0,
+   "kind": "count",
+   "n": 5948,
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "noinf_early_rows_multi_node": {
+   "value": 0,
+   "kind": "count",
+   "n": 5948,
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "noinf_multinode_rows_by_round": {
+   "value": {
+    "v0.7": {
+     "multi": 0,
+     "rows": 509,
+     "share": 0.0
+    },
+    "v1.0": {
+     "multi": 0,
+     "rows": 643,
+     "share": 0.0
+    },
+    "v1.1": {
+     "multi": 0,
+     "rows": 770,
+     "share": 0.0
+    },
+    "v2.0": {
+     "multi": 0,
+     "rows": 958,
+     "share": 0.0
+    },
+    "v2.1": {
+     "multi": 0,
+     "rows": 665,
+     "share": 0.0
+    },
+    "v3.0": {
+     "multi": 0,
+     "rows": 937,
+     "share": 0.0
+    },
+    "v3.1": {
+     "multi": 0,
+     "rows": 797,
+     "share": 0.0
+    },
+    "v4.0": {
+     "multi": 0,
+     "rows": 669,
+     "share": 0.0
+    },
+    "v4.1": {
+     "multi": 8,
+     "rows": 819,
+     "share": 0.009768009768009768
+    },
+    "v5.0": {
+     "multi": 6,
+     "rows": 857,
+     "share": 0.007001166861143524
+    },
+    "v5.1": {
+     "multi": 45,
+     "rows": 554,
+     "share": 0.0812274368231047
+    },
+    "v6.0": {
+     "multi": 52,
+     "rows": 389,
+     "share": 0.13367609254498714
+    },
+    "v6.1": {
+     "multi": 73,
+     "rows": 353,
+     "share": 0.20679886685552407
+    }
+   },
+   "kind": "count",
+   "filter": "division=='closed' and track=='datacenter' (exact; the 12 v5.0 'datacenter,edge' rows are excluded); multi = nodes > 1; share = multi/rows (all rows, CPU-only included)",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "noinf_multinode_decomposition": {
+   "value": {
+    "v4.1": {
+     "tray_full_rack72": 0,
+     "tray_partial_rack": 0,
+     "tray_multi_rack": 0,
+     "other_multi_node": 8,
+     "multi": 8,
+     "tray_partial_rack_sizes": {},
+     "two_tray_8acc": 0,
+     "other_multi_node_sizes": {
+      "16": 4,
+      "32": 4
+     },
+     "tray_multi_rack_sizes": {}
+    },
+    "v5.0": {
+     "tray_full_rack72": 2,
+     "tray_partial_rack": 0,
+     "tray_multi_rack": 0,
+     "other_multi_node": 4,
+     "multi": 6,
+     "tray_partial_rack_sizes": {},
+     "two_tray_8acc": 0,
+     "other_multi_node_sizes": {
+      "32": 4
+     },
+     "tray_multi_rack_sizes": {}
+    },
+    "v5.1": {
+     "tray_full_rack72": 9,
+     "tray_partial_rack": 2,
+     "tray_multi_rack": 0,
+     "other_multi_node": 34,
+     "multi": 45,
+     "tray_partial_rack_sizes": {
+      "8": 2
+     },
+     "two_tray_8acc": 2,
+     "other_multi_node_sizes": {
+      "16": 20,
+      "24": 4,
+      "32": 6,
+      "48": 4
+     },
+     "tray_multi_rack_sizes": {}
+    },
+    "v6.0": {
+     "tray_full_rack72": 28,
+     "tray_partial_rack": 10,
+     "tray_multi_rack": 2,
+     "other_multi_node": 12,
+     "multi": 52,
+     "tray_partial_rack_sizes": {
+      "8": 4,
+      "64": 6
+     },
+     "two_tray_8acc": 4,
+     "other_multi_node_sizes": {
+      "16": 2,
+      "24": 4,
+      "88": 4,
+      "96": 2
+     },
+     "tray_multi_rack_sizes": {
+      "288": 2
+     }
+    },
+    "v6.1": {
+     "tray_full_rack72": 32,
+     "tray_partial_rack": 14,
+     "tray_multi_rack": 4,
+     "other_multi_node": 23,
+     "multi": 73,
+     "tray_partial_rack_sizes": {
+      "8": 14
+     },
+     "two_tray_8acc": 14,
+     "other_multi_node_sizes": {
+      "16": 15,
+      "32": 2,
+      "72": 2,
+      "512": 4
+     },
+     "tray_multi_rack_sizes": {
+      "288": 4
+     }
+    }
+   },
+   "kind": "count",
+   "filter": "division=='closed' and track=='datacenter' (exact; the 12 v5.0 'datacenter,edge' rows are excluded) and nodes > 1; tray = accelerator or system_name matches GB200|GB300|VR200; tray_full_rack72: tray and total==72; tray_partial_rack: tray and total<72; tray_multi_rack: tray and total>72; other_multi_node: not tray",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "note": "for tray products the nodes field counts compute trays, so a 72-accelerator rack reports 18 nodes"
+  },
+  "noinf_tray_rows_apn_values": {
+   "value": {
+    "4": 103
+   },
+   "kind": "count",
+   "n": 103,
+   "filter": "multi-node tray rows",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "note": "accelerators per node on tray products; 4 means a node is one 4-accelerator tray"
+  },
+  "noinf_tray_full_rack_nodes_values": {
+   "value": {
+    "18": 71
+   },
+   "kind": "count",
+   "n": 71,
+   "filter": "multi-node tray rows with total_accelerators == 72",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "note": "nodes reported by a full 72-accelerator tray rack; {value: rows}"
+  },
+  "noinf_cpu_only_rows_by_round": {
+   "value": {
+    "v0.7": 41,
+    "v1.0": 50,
+    "v1.1": 56,
+    "v2.0": 18,
+    "v2.1": 14,
+    "v3.0": 45,
+    "v3.1": 54,
+    "v4.0": 65,
+    "v4.1": 79,
+    "v5.0": 49,
+    "v5.1": 61,
+    "v6.0": 24,
+    "v6.1": 33
+   },
+   "kind": "count",
+   "n": 589,
+   "filter": "division=='closed' and track=='datacenter' (exact; the 12 v5.0 'datacenter,edge' rows are excluded) and (total_accelerators missing or 0)",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "note": "every such row also has an empty accelerator field; these are host-CPU-only systems"
+  },
+  "noinf_row_bins_by_round": {
+   "value": {
+    "v0.7": {
+     "n": 468,
+     "le8": 322,
+     "9to72": 146,
+     "gt72": 0,
+     "share_le8": 0.688034188034188,
+     "share_9to72": 0.31196581196581197,
+     "share_gt72": 0.0
+    },
+    "v1.0": {
+     "n": 593,
+     "le8": 569,
+     "9to72": 24,
+     "gt72": 0,
+     "share_le8": 0.9595278246205734,
+     "share_9to72": 0.04047217537942664,
+     "share_gt72": 0.0
+    },
+    "v1.1": {
+     "n": 714,
+     "le8": 666,
+     "9to72": 48,
+     "gt72": 0,
+     "share_le8": 0.9327731092436975,
+     "share_9to72": 0.06722689075630252,
+     "share_gt72": 0.0
+    },
+    "v2.0": {
+     "n": 940,
+     "le8": 872,
+     "9to72": 68,
+     "gt72": 0,
+     "share_le8": 0.9276595744680851,
+     "share_9to72": 0.07234042553191489,
+     "share_gt72": 0.0
+    },
+    "v2.1": {
+     "n": 651,
+     "le8": 615,
+     "9to72": 36,
+     "gt72": 0,
+     "share_le8": 0.9447004608294931,
+     "share_9to72": 0.055299539170506916,
+     "share_gt72": 0.0
+    },
+    "v3.0": {
+     "n": 892,
+     "le8": 802,
+     "9to72": 90,
+     "gt72": 0,
+     "share_le8": 0.899103139013453,
+     "share_9to72": 0.10089686098654709,
+     "share_gt72": 0.0
+    },
+    "v3.1": {
+     "n": 743,
+     "le8": 695,
+     "9to72": 48,
+     "gt72": 0,
+     "share_le8": 0.9353970390309556,
+     "share_9to72": 0.06460296096904442,
+     "share_gt72": 0.0
+    },
+    "v4.0": {
+     "n": 604,
+     "le8": 584,
+     "9to72": 20,
+     "gt72": 0,
+     "share_le8": 0.9668874172185431,
+     "share_9to72": 0.033112582781456956,
+     "share_gt72": 0.0
+    },
+    "v4.1": {
+     "n": 740,
+     "le8": 729,
+     "9to72": 11,
+     "gt72": 0,
+     "share_le8": 0.9851351351351352,
+     "share_9to72": 0.014864864864864866,
+     "share_gt72": 0.0
+    },
+    "v5.0": {
+     "n": 808,
+     "le8": 802,
+     "9to72": 6,
+     "gt72": 0,
+     "share_le8": 0.9925742574257426,
+     "share_9to72": 0.007425742574257425,
+     "share_gt72": 0.0
+    },
+    "v5.1": {
+     "n": 493,
+     "le8": 446,
+     "9to72": 47,
+     "gt72": 0,
+     "share_le8": 0.9046653144016227,
+     "share_9to72": 0.09533468559837728,
+     "share_gt72": 0.0
+    },
+    "v6.0": {
+     "n": 365,
+     "le8": 306,
+     "9to72": 51,
+     "gt72": 8,
+     "share_le8": 0.8383561643835616,
+     "share_9to72": 0.13972602739726028,
+     "share_gt72": 0.021917808219178082
+    },
+    "v6.1": {
+     "n": 320,
+     "le8": 261,
+     "9to72": 51,
+     "gt72": 8,
+     "share_le8": 0.815625,
+     "share_9to72": 0.159375,
+     "share_gt72": 0.025
+    }
+   },
+   "kind": "count",
+   "filter": "division=='closed' and track=='datacenter' (exact; the 12 v5.0 'datacenter,edge' rows are excluded) and total_accelerators >= 1; bins on total_accelerators: <=8, 9..72, >72",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "note": "shares are of rows with at least one accelerator in that round"
+  },
+  "noinf_system_bins_by_round": {
+   "value": {
+    "v0.7": {
+     "n": 38,
+     "le8": 26,
+     "9to72": 12,
+     "gt72": 0,
+     "share_le8": 0.6842105263157895,
+     "share_9to72": 0.3157894736842105,
+     "share_gt72": 0.0
+    },
+    "v1.0": {
+     "n": 50,
+     "le8": 48,
+     "9to72": 2,
+     "gt72": 0,
+     "share_le8": 0.96,
+     "share_9to72": 0.04,
+     "share_gt72": 0.0
+    },
+    "v1.1": {
+     "n": 57,
+     "le8": 53,
+     "9to72": 4,
+     "gt72": 0,
+     "share_le8": 0.9298245614035088,
+     "share_9to72": 0.07017543859649122,
+     "share_gt72": 0.0
+    },
+    "v2.0": {
+     "n": 83,
+     "le8": 76,
+     "9to72": 7,
+     "gt72": 0,
+     "share_le8": 0.9156626506024096,
+     "share_9to72": 0.08433734939759036,
+     "share_gt72": 0.0
+    },
+    "v2.1": {
+     "n": 67,
+     "le8": 60,
+     "9to72": 7,
+     "gt72": 0,
+     "share_le8": 0.8955223880597015,
+     "share_9to72": 0.1044776119402985,
+     "share_gt72": 0.0
+    },
+    "v3.0": {
+     "n": 74,
+     "le8": 65,
+     "9to72": 9,
+     "gt72": 0,
+     "share_le8": 0.8783783783783784,
+     "share_9to72": 0.12162162162162163,
+     "share_gt72": 0.0
+    },
+    "v3.1": {
+     "n": 56,
+     "le8": 52,
+     "9to72": 4,
+     "gt72": 0,
+     "share_le8": 0.9285714285714286,
+     "share_9to72": 0.07142857142857142,
+     "share_gt72": 0.0
+    },
+    "v4.0": {
+     "n": 53,
+     "le8": 49,
+     "9to72": 4,
+     "gt72": 0,
+     "share_le8": 0.9245283018867925,
+     "share_9to72": 0.07547169811320754,
+     "share_gt72": 0.0
+    },
+    "v4.1": {
+     "n": 56,
+     "le8": 53,
+     "9to72": 3,
+     "gt72": 0,
+     "share_le8": 0.9464285714285714,
+     "share_9to72": 0.05357142857142857,
+     "share_gt72": 0.0
+    },
+    "v5.0": {
+     "n": 62,
+     "le8": 60,
+     "9to72": 2,
+     "gt72": 0,
+     "share_le8": 0.967741935483871,
+     "share_9to72": 0.03225806451612903,
+     "share_gt72": 0.0
+    },
+    "v5.1": {
+     "n": 72,
+     "le8": 62,
+     "9to72": 10,
+     "gt72": 0,
+     "share_le8": 0.8611111111111112,
+     "share_9to72": 0.1388888888888889,
+     "share_gt72": 0.0
+    },
+    "v6.0": {
+     "n": 73,
+     "le8": 63,
+     "9to72": 8,
+     "gt72": 2,
+     "share_le8": 0.863013698630137,
+     "share_9to72": 0.1095890410958904,
+     "share_gt72": 0.0273972602739726
+    },
+    "v6.1": {
+     "n": 76,
+     "le8": 58,
+     "9to72": 14,
+     "gt72": 4,
+     "share_le8": 0.7631578947368421,
+     "share_9to72": 0.18421052631578946,
+     "share_gt72": 0.05263157894736842
+    }
+   },
+   "kind": "count",
+   "filter": "division=='closed' and track=='datacenter' (exact; the 12 v5.0 'datacenter,edge' rows are excluded) and total_accelerators >= 1; a system is a distinct (release, organization, system_name) sized by the max total_accelerators over its results; bins <=8, 9..72, >72",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "note": "same system key as systems_by_round (Fig. 4b); one count per system, however many models and scenarios it ran"
+  },
+  "noinf_system_bins_by_round_hwkey": {
+   "value": {
+    "v0.7": {
+     "n": 31,
+     "le8": 21,
+     "9to72": 10,
+     "gt72": 0,
+     "share_le8": 0.6774193548387096,
+     "share_9to72": 0.3225806451612903,
+     "share_gt72": 0.0
+    },
+    "v1.0": {
+     "n": 38,
+     "le8": 36,
+     "9to72": 2,
+     "gt72": 0,
+     "share_le8": 0.9473684210526315,
+     "share_9to72": 0.05263157894736842,
+     "share_gt72": 0.0
+    },
+    "v1.1": {
+     "n": 39,
+     "le8": 35,
+     "9to72": 4,
+     "gt72": 0,
+     "share_le8": 0.8974358974358975,
+     "share_9to72": 0.10256410256410256,
+     "share_gt72": 0.0
+    },
+    "v2.0": {
+     "n": 51,
+     "le8": 46,
+     "9to72": 5,
+     "gt72": 0,
+     "share_le8": 0.9019607843137255,
+     "share_9to72": 0.09803921568627451,
+     "share_gt72": 0.0
+    },
+    "v2.1": {
+     "n": 48,
+     "le8": 41,
+     "9to72": 7,
+     "gt72": 0,
+     "share_le8": 0.8541666666666666,
+     "share_9to72": 0.14583333333333334,
+     "share_gt72": 0.0
+    },
+    "v3.0": {
+     "n": 55,
+     "le8": 50,
+     "9to72": 5,
+     "gt72": 0,
+     "share_le8": 0.9090909090909091,
+     "share_9to72": 0.09090909090909091,
+     "share_gt72": 0.0
+    },
+    "v3.1": {
+     "n": 49,
+     "le8": 46,
+     "9to72": 3,
+     "gt72": 0,
+     "share_le8": 0.9387755102040817,
+     "share_9to72": 0.061224489795918366,
+     "share_gt72": 0.0
+    },
+    "v4.0": {
+     "n": 46,
+     "le8": 43,
+     "9to72": 3,
+     "gt72": 0,
+     "share_le8": 0.9347826086956522,
+     "share_9to72": 0.06521739130434782,
+     "share_gt72": 0.0
+    },
+    "v4.1": {
+     "n": 48,
+     "le8": 45,
+     "9to72": 3,
+     "gt72": 0,
+     "share_le8": 0.9375,
+     "share_9to72": 0.0625,
+     "share_gt72": 0.0
+    },
+    "v5.0": {
+     "n": 52,
+     "le8": 50,
+     "9to72": 2,
+     "gt72": 0,
+     "share_le8": 0.9615384615384616,
+     "share_9to72": 0.038461538461538464,
+     "share_gt72": 0.0
+    },
+    "v5.1": {
+     "n": 64,
+     "le8": 54,
+     "9to72": 10,
+     "gt72": 0,
+     "share_le8": 0.84375,
+     "share_9to72": 0.15625,
+     "share_gt72": 0.0
+    },
+    "v6.0": {
+     "n": 73,
+     "le8": 61,
+     "9to72": 9,
+     "gt72": 3,
+     "share_le8": 0.8356164383561644,
+     "share_9to72": 0.1232876712328767,
+     "share_gt72": 0.0410958904109589
+    },
+    "v6.1": {
+     "n": 70,
+     "le8": 52,
+     "9to72": 15,
+     "gt72": 3,
+     "share_le8": 0.7428571428571429,
+     "share_9to72": 0.21428571428571427,
+     "share_gt72": 0.04285714285714286
+    }
+   },
+   "kind": "count",
+   "filter": "division=='closed' and track=='datacenter' (exact; the 12 v5.0 'datacenter,edge' rows are excluded) and total_accelerators >= 1; a system is a distinct (release, organization, accelerator string, nodes, total_accelerators)",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "note": "sensitivity of the system key for system_bins_by_round"
+  },
+  "noinf_systems_by_round": {
+   "value": {
+    "v0.7": {
+     "systems": 38,
+     "median": 7.0,
+     "max": 21.0,
+     "p90": 17.200000000000017,
+     "systems_gt8": 12,
+     "orgs_gt8": 6,
+     "orgs_with_accel_systems": 12,
+     "orgs_all_rows": 14,
+     "top_org_gt8_systems": 4,
+     "system_entries_gt72": 0,
+     "orgs_gt72": 0,
+     "hw_configs_gt72": 0,
+     "hw_orgs_gt72": 0,
+     "max_holder_orgs": 1
+    },
+    "v1.0": {
+     "systems": 50,
+     "median": 4.0,
+     "max": 10.0,
+     "p90": 8.0,
+     "systems_gt8": 2,
+     "orgs_gt8": 1,
+     "orgs_with_accel_systems": 12,
+     "orgs_all_rows": 13,
+     "top_org_gt8_systems": 2,
+     "system_entries_gt72": 0,
+     "orgs_gt72": 0,
+     "hw_configs_gt72": 0,
+     "hw_orgs_gt72": 0,
+     "max_holder_orgs": 1
+    },
+    "v1.1": {
+     "systems": 57,
+     "median": 8.0,
+     "max": 16.0,
+     "p90": 8.0,
+     "systems_gt8": 4,
+     "orgs_gt8": 4,
+     "orgs_with_accel_systems": 12,
+     "orgs_all_rows": 13,
+     "top_org_gt8_systems": 1,
+     "system_entries_gt72": 0,
+     "orgs_gt72": 0,
+     "hw_configs_gt72": 0,
+     "hw_orgs_gt72": 0,
+     "max_holder_orgs": 1
+    },
+    "v2.0": {
+     "systems": 83,
+     "median": 8.0,
+     "max": 18.0,
+     "p90": 8.0,
+     "systems_gt8": 7,
+     "orgs_gt8": 5,
+     "orgs_with_accel_systems": 14,
+     "orgs_all_rows": 14,
+     "top_org_gt8_systems": 2,
+     "system_entries_gt72": 0,
+     "orgs_gt72": 0,
+     "hw_configs_gt72": 0,
+     "hw_orgs_gt72": 0,
+     "max_holder_orgs": 1
+    },
+    "v2.1": {
+     "systems": 67,
+     "median": 8.0,
+     "max": 24.0,
+     "p90": 9.599999999999994,
+     "systems_gt8": 7,
+     "orgs_gt8": 5,
+     "orgs_with_accel_systems": 16,
+     "orgs_all_rows": 17,
+     "top_org_gt8_systems": 2,
+     "system_entries_gt72": 0,
+     "orgs_gt72": 0,
+     "hw_configs_gt72": 0,
+     "hw_orgs_gt72": 0,
+     "max_holder_orgs": 1
+    },
+    "v3.0": {
+     "systems": 74,
+     "median": 8.0,
+     "max": 18.0,
+     "p90": 10.0,
+     "systems_gt8": 9,
+     "orgs_gt8": 3,
+     "orgs_with_accel_systems": 17,
+     "orgs_all_rows": 19,
+     "top_org_gt8_systems": 4,
+     "system_entries_gt72": 0,
+     "orgs_gt72": 0,
+     "hw_configs_gt72": 0,
+     "hw_orgs_gt72": 0,
+     "max_holder_orgs": 1
+    },
+    "v3.1": {
+     "systems": 56,
+     "median": 8.0,
+     "max": 16.0,
+     "p90": 8.0,
+     "systems_gt8": 4,
+     "orgs_gt8": 2,
+     "orgs_with_accel_systems": 21,
+     "orgs_all_rows": 21,
+     "top_org_gt8_systems": 2,
+     "system_entries_gt72": 0,
+     "orgs_gt72": 0,
+     "hw_configs_gt72": 0,
+     "hw_orgs_gt72": 0,
+     "max_holder_orgs": 1
+    },
+    "v4.0": {
+     "systems": 53,
+     "median": 8.0,
+     "max": 16.0,
+     "p90": 8.0,
+     "systems_gt8": 4,
+     "orgs_gt8": 3,
+     "orgs_with_accel_systems": 16,
+     "orgs_all_rows": 18,
+     "top_org_gt8_systems": 2,
+     "system_entries_gt72": 0,
+     "orgs_gt72": 0,
+     "hw_configs_gt72": 0,
+     "hw_orgs_gt72": 0,
+     "max_holder_orgs": 3
+    },
+    "v4.1": {
+     "systems": 56,
+     "median": 5.0,
+     "max": 32.0,
+     "p90": 8.0,
+     "systems_gt8": 3,
+     "orgs_gt8": 2,
+     "orgs_with_accel_systems": 18,
+     "orgs_all_rows": 19,
+     "top_org_gt8_systems": 2,
+     "system_entries_gt72": 0,
+     "orgs_gt72": 0,
+     "hw_configs_gt72": 0,
+     "hw_orgs_gt72": 0,
+     "max_holder_orgs": 1
+    },
+    "v5.0": {
+     "systems": 62,
+     "median": 8.0,
+     "max": 72.0,
+     "p90": 8.0,
+     "systems_gt8": 2,
+     "orgs_gt8": 2,
+     "orgs_with_accel_systems": 18,
+     "orgs_all_rows": 19,
+     "top_org_gt8_systems": 1,
+     "system_entries_gt72": 0,
+     "orgs_gt72": 0,
+     "hw_configs_gt72": 0,
+     "hw_orgs_gt72": 0,
+     "max_holder_orgs": 1
+    },
+    "v5.1": {
+     "systems": 72,
+     "median": 8.0,
+     "max": 72.0,
+     "p90": 16.0,
+     "systems_gt8": 10,
+     "orgs_gt8": 6,
+     "orgs_with_accel_systems": 28,
+     "orgs_all_rows": 29,
+     "top_org_gt8_systems": 3,
+     "system_entries_gt72": 0,
+     "orgs_gt72": 0,
+     "hw_configs_gt72": 0,
+     "hw_orgs_gt72": 0,
+     "max_holder_orgs": 1
+    },
+    "v6.0": {
+     "systems": 73,
+     "median": 8.0,
+     "max": 288.0,
+     "p90": 22.399999999999977,
+     "systems_gt8": 10,
+     "orgs_gt8": 8,
+     "orgs_with_accel_systems": 22,
+     "orgs_all_rows": 22,
+     "top_org_gt8_systems": 2,
+     "system_entries_gt72": 2,
+     "orgs_gt72": 2,
+     "hw_configs_gt72": 3,
+     "hw_orgs_gt72": 2,
+     "max_holder_orgs": 1
+    },
+    "v6.1": {
+     "systems": 76,
+     "median": 8.0,
+     "max": 512.0,
+     "p90": 72.0,
+     "systems_gt8": 18,
+     "orgs_gt8": 12,
+     "orgs_with_accel_systems": 27,
+     "orgs_all_rows": 28,
+     "top_org_gt8_systems": 3,
+     "system_entries_gt72": 4,
+     "orgs_gt72": 3,
+     "hw_configs_gt72": 3,
+     "hw_orgs_gt72": 3,
+     "max_holder_orgs": 1
+    }
+   },
+   "kind": "derived",
+   "filter": "division=='closed' and track=='datacenter' (exact; the 12 v5.0 'datacenter,edge' rows are excluded) and total_accelerators >= 1; a system entry is a distinct (release, organization, system_name); its size is the max total_accelerators over its rows; organizations normalized. orgs_with_accel_systems = organizations with at least one row with total_accelerators >= 1 in the round; orgs_all_rows = organizations with any closed datacenter row in the round, CPU-only included. hw_configs_gt72 = distinct (organization, accelerator string, nodes, total_accelerators) above 72 accelerators",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "note": "CPU-only systems (0 or missing accelerators) are dropped before the median. A system entry is a name, not a machine: in v6.1 two of the four entries above 72 are the same 64-node cluster under two system_names that differ only by model and software (see hw_configs_gt72). The key also merges same-named entries of different sizes (one organization's 72- and 288-accelerator rack entries in v6.0 and v6.1); see systems_by_round_total_in_key"
+  },
+  "noinf_systems_by_round_total_in_key": {
+   "value": {
+    "v0.7": {
+     "systems": 39,
+     "median": 8.0,
+     "max": 21.0,
+     "systems_gt8": 12,
+     "systems_gt72": 0
+    },
+    "v1.0": {
+     "systems": 50,
+     "median": 4.0,
+     "max": 10.0,
+     "systems_gt8": 2,
+     "systems_gt72": 0
+    },
+    "v1.1": {
+     "systems": 57,
+     "median": 8.0,
+     "max": 16.0,
+     "systems_gt8": 4,
+     "systems_gt72": 0
+    },
+    "v2.0": {
+     "systems": 84,
+     "median": 8.0,
+     "max": 18.0,
+     "systems_gt8": 7,
+     "systems_gt72": 0
+    },
+    "v2.1": {
+     "systems": 67,
+     "median": 8.0,
+     "max": 24.0,
+     "systems_gt8": 7,
+     "systems_gt72": 0
+    },
+    "v3.0": {
+     "systems": 74,
+     "median": 8.0,
+     "max": 18.0,
+     "systems_gt8": 9,
+     "systems_gt72": 0
+    },
+    "v3.1": {
+     "systems": 56,
+     "median": 8.0,
+     "max": 16.0,
+     "systems_gt8": 4,
+     "systems_gt72": 0
+    },
+    "v4.0": {
+     "systems": 53,
+     "median": 8.0,
+     "max": 16.0,
+     "systems_gt8": 4,
+     "systems_gt72": 0
+    },
+    "v4.1": {
+     "systems": 57,
+     "median": 4.0,
+     "max": 32.0,
+     "systems_gt8": 3,
+     "systems_gt72": 0
+    },
+    "v5.0": {
+     "systems": 62,
+     "median": 8.0,
+     "max": 72.0,
+     "systems_gt8": 2,
+     "systems_gt72": 0
+    },
+    "v5.1": {
+     "systems": 72,
+     "median": 8.0,
+     "max": 72.0,
+     "systems_gt8": 10,
+     "systems_gt72": 0
+    },
+    "v6.0": {
+     "systems": 77,
+     "median": 8.0,
+     "max": 288.0,
+     "systems_gt8": 12,
+     "systems_gt72": 3
+    },
+    "v6.1": {
+     "systems": 78,
+     "median": 8.0,
+     "max": 512.0,
+     "systems_gt8": 19,
+     "systems_gt72": 4
+    }
+   },
+   "kind": "derived",
+   "filter": "division=='closed' and track=='datacenter' (exact; the 12 v5.0 'datacenter,edge' rows are excluded) and total_accelerators >= 1; system key (release, organization, system_name, total_accelerators)",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "note": "sensitivity of the system key; compare with systems_by_round"
+  },
+  "noinf_system_key_sensitivity_changes": {
+   "value": {
+    "v0.7": {
+     "median": [
+      7.0,
+      8.0
+     ],
+     "systems": [
+      38,
+      39
+     ]
+    },
+    "v2.0": {
+     "systems": [
+      83,
+      84
+     ]
+    },
+    "v4.1": {
+     "median": [
+      5.0,
+      4.0
+     ],
+     "systems": [
+      56,
+      57
+     ]
+    },
+    "v6.0": {
+     "systems": [
+      73,
+      77
+     ],
+     "systems_gt8": [
+      10,
+      12
+     ],
+     "systems_gt72": [
+      2,
+      3
+     ]
+    },
+    "v6.1": {
+     "systems": [
+      76,
+      78
+     ],
+     "systems_gt8": [
+      18,
+      19
+     ]
+    }
+   },
+   "kind": "derived",
+   "filter": "rounds and fields where adding total_accelerators to the system key changes the value; [primary, total_in_key]",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "noinf_gt72_system_entries_detail": {
+   "value": {
+    "v6.0": [
+     {
+      "org": "amd",
+      "system_name": "AMD MI355X Custom Cluster",
+      "nodes": 11,
+      "total": 88,
+      "rows": 4
+     },
+     {
+      "org": "amd",
+      "system_name": "AMD MI355X Custom Cluster",
+      "nodes": 12,
+      "total": 96,
+      "rows": 2
+     },
+     {
+      "org": "nvidia",
+      "system_name": "NVIDIA GB300 NVL72 (72x GB300-288GB_aarch64, TensorRT)",
+      "nodes": 72,
+      "total": 288,
+      "rows": 2
+     }
+    ],
+    "v6.1": [
+     {
+      "org": "azure",
+      "system_name": "Azure GB200 NVL72 (288x GB200-186GB_aarch64, TensorRT)",
+      "nodes": 72,
+      "total": 288,
+      "rows": 2
+     },
+     {
+      "org": "crusoe",
+      "system_name": "Crusoe Cloud 64x8 MI355X (512 GPU) \u2014 DeepSeek-R1 / SGLang",
+      "nodes": 64,
+      "total": 512,
+      "rows": 2
+     },
+     {
+      "org": "crusoe",
+      "system_name": "Crusoe Cloud 64x8 MI355X (512 GPU) \u2014 gpt-oss-120b / vLLM",
+      "nodes": 64,
+      "total": 512,
+      "rows": 2
+     },
+     {
+      "org": "nvidia",
+      "system_name": "NVIDIA GB300 NVL72 (72x GB300-288GB_aarch64, TensorRT)",
+      "nodes": 72,
+      "total": 288,
+      "rows": 2
+     }
+    ]
+   },
+   "kind": "count",
+   "filter": "division=='closed' and track=='datacenter' (exact; the 12 v5.0 'datacenter,edge' rows are excluded) and total_accelerators > 72",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "note": "audit only; raw names must not reach the paper"
+  },
+  "noinf_rows_gt8_org_concentration": {
+   "value": {
+    "v0.7": {
+     "rows_gt8": 146,
+     "orgs": 6,
+     "top1_rows": 60,
+     "top3_rows": 124,
+     "top3_share": 0.8493150684931506
+    },
+    "v1.0": {
+     "rows_gt8": 24,
+     "orgs": 1,
+     "top1_rows": 24,
+     "top3_rows": 24,
+     "top3_share": 1.0
+    },
+    "v1.1": {
+     "rows_gt8": 48,
+     "orgs": 4,
+     "top1_rows": 16,
+     "top3_rows": 40,
+     "top3_share": 0.8333333333333334
+    },
+    "v2.0": {
+     "rows_gt8": 68,
+     "orgs": 5,
+     "top1_rows": 16,
+     "top3_rows": 44,
+     "top3_share": 0.6470588235294118
+    },
+    "v2.1": {
+     "rows_gt8": 36,
+     "orgs": 5,
+     "top1_rows": 10,
+     "top3_rows": 30,
+     "top3_share": 0.8333333333333334
+    },
+    "v3.0": {
+     "rows_gt8": 90,
+     "orgs": 3,
+     "top1_rows": 32,
+     "top3_rows": 90,
+     "top3_share": 1.0
+    },
+    "v3.1": {
+     "rows_gt8": 48,
+     "orgs": 2,
+     "top1_rows": 32,
+     "top3_rows": 48,
+     "top3_share": 1.0
+    },
+    "v4.0": {
+     "rows_gt8": 20,
+     "orgs": 3,
+     "top1_rows": 16,
+     "top3_rows": 20,
+     "top3_share": 1.0
+    },
+    "v4.1": {
+     "rows_gt8": 11,
+     "orgs": 2,
+     "top1_rows": 8,
+     "top3_rows": 11,
+     "top3_share": 1.0
+    },
+    "v5.0": {
+     "rows_gt8": 6,
+     "orgs": 2,
+     "top1_rows": 4,
+     "top3_rows": 6,
+     "top3_share": 1.0
+    },
+    "v5.1": {
+     "rows_gt8": 47,
+     "orgs": 6,
+     "top1_rows": 18,
+     "top3_rows": 35,
+     "top3_share": 0.7446808510638298
+    },
+    "v6.0": {
+     "rows_gt8": 59,
+     "orgs": 8,
+     "top1_rows": 24,
+     "top3_rows": 41,
+     "top3_share": 0.6949152542372882
+    },
+    "v6.1": {
+     "rows_gt8": 59,
+     "orgs": 12,
+     "top1_rows": 12,
+     "top3_rows": 32,
+     "top3_share": 0.5423728813559322
+    }
+   },
+   "kind": "count",
+   "filter": "division=='closed' and track=='datacenter' (exact; the 12 v5.0 'datacenter,edge' rows are excluded) and total_accelerators > 8; organizations normalized",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "noinf_max_bar_share_move_pts": {
+   "value": {
+    "pts": 4.581367924528304,
+    "round": "v6.1",
+    "bin": "9to72"
+   },
+   "kind": "derived",
+   "filter": "max over rounds and bins of |share(primary) - share(no inferred rows)| in Fig. 4a, percentage points",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "noinf_median_max_changed_rounds": {
+   "value": [],
+   "kind": "derived",
+   "filter": "rounds where median or max system size differs without inferred rows",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "trn_closed_rows": {
+   "value": 2715,
+   "kind": "count",
+   "filter": "source=='mlcommons_tableau_master_2026_11' and division=='closed'",
+   "source": "training/mlperf_training_all_versions.csv"
+  },
+  "trn_systems_by_round": {
+   "value": {
+    "v0.5": {
+     "date": "2018-12-12",
+     "systems": 0,
+     "gt8": 0,
+     "share_gt8": null
+    },
+    "v0.6": {
+     "date": "2019-07-10",
+     "systems": 26,
+     "gt8": 25,
+     "share_gt8": 0.9615384615384616
+    },
+    "v0.7": {
+     "date": "2020-07-29",
+     "systems": 53,
+     "gt8": 38,
+     "share_gt8": 0.7169811320754716
+    },
+    "v1.0": {
+     "date": "2021-06-23",
+     "systems": 62,
+     "gt8": 34,
+     "share_gt8": 0.5483870967741935
+    },
+    "v1.1": {
+     "date": "2021-12-01",
+     "systems": 75,
+     "gt8": 43,
+     "share_gt8": 0.5733333333333334
+    },
+    "v2.0": {
+     "date": "2022-06-29",
+     "systems": 105,
+     "gt8": 56,
+     "share_gt8": 0.5333333333333333
+    },
+    "v2.1": {
+     "date": "2022-11-09",
+     "systems": 69,
+     "gt8": 35,
+     "share_gt8": 0.5072463768115942
+    },
+    "v3.0": {
+     "date": "2023-06-27",
+     "systems": 74,
+     "gt8": 33,
+     "share_gt8": 0.44594594594594594
+    },
+    "v3.1": {
+     "date": "2023-11-08",
+     "systems": 61,
+     "gt8": 27,
+     "share_gt8": 0.4426229508196721
+    },
+    "v4.0": {
+     "date": "2024-06-12",
+     "systems": 56,
+     "gt8": 29,
+     "share_gt8": 0.5178571428571429
+    },
+    "v4.1": {
+     "date": "2024-11-13",
+     "systems": 61,
+     "gt8": 35,
+     "share_gt8": 0.5737704918032787
+    },
+    "v5.0": {
+     "date": "2025-06-04",
+     "systems": 73,
+     "gt8": 37,
+     "share_gt8": 0.5068493150684932
+    },
+    "v5.1": {
+     "date": "2025-11-05",
+     "systems": 65,
+     "gt8": 30,
+     "share_gt8": 0.46153846153846156
+    },
+    "v6.0": {
+     "date": "2026-05-20",
+     "systems": 95,
+     "gt8": 52,
+     "share_gt8": 0.5473684210526316
+    },
+    "v6.1": {
+     "date": "2026-11-11",
+     "systems": 104,
+     "gt8": 69,
+     "share_gt8": 0.6634615384615384
+    }
+   },
+   "kind": "count",
+   "filter": "source=='mlcommons_tableau_master_2026_11' and division=='closed'; a system is a distinct (round, submitter, system) with a positive system total (CPU-only excluded), sized by its max system total; share_gt8 = systems above 8 accelerators / systems",
+   "source": "training/mlperf_training_all_versions.csv",
+   "note": "Fig. 4a Training line; v0.5 has no accelerator field"
+  },
+  "trn_by_round": {
+   "value": {
+    "v0.5": {
+     "date": "2018-12-12",
+     "rows": 54,
+     "rows_with_total": 0,
+     "field": "accelerators_per_node",
+     "gt8": 0,
+     "share_gt8": null,
+     "max": null,
+     "median": null
+    },
+    "v0.6": {
+     "date": "2019-07-10",
+     "rows": 62,
+     "rows_with_total": 60,
+     "field": "accelerators_per_node",
+     "gt8": 54,
+     "share_gt8": 0.9,
+     "max": 1536.0,
+     "median": 96.0
+    },
+    "v0.7": {
+     "date": "2020-07-29",
+     "rows": 133,
+     "rows_with_total": 133,
+     "field": "accelerators_per_node",
+     "gt8": 80,
+     "share_gt8": 0.6015037593984962,
+     "max": 4096.0,
+     "median": 16.0
+    },
+    "v1.0": {
+     "date": "2021-06-23",
+     "rows": 144,
+     "rows_with_total": 144,
+     "field": "accelerators_per_node",
+     "gt8": 47,
+     "share_gt8": 0.3263888888888889,
+     "max": 4096.0,
+     "median": 8.0
+    },
+    "v1.1": {
+     "date": "2021-12-01",
+     "rows": 180,
+     "rows_with_total": 180,
+     "field": "accelerators_per_node",
+     "gt8": 57,
+     "share_gt8": 0.31666666666666665,
+     "max": 4320.0,
+     "median": 8.0
+    },
+    "v2.0": {
+     "date": "2022-06-29",
+     "rows": 257,
+     "rows_with_total": 257,
+     "field": "accelerators_per_node",
+     "gt8": 85,
+     "share_gt8": 0.33073929961089493,
+     "max": 4216.0,
+     "median": 8.0
+    },
+    "v2.1": {
+     "date": "2022-11-09",
+     "rows": 194,
+     "rows_with_total": 194,
+     "field": "accelerators_per_node",
+     "gt8": 71,
+     "share_gt8": 0.36597938144329895,
+     "max": 4216.0,
+     "median": 8.0
+    },
+    "v3.0": {
+     "date": "2023-06-27",
+     "rows": 258,
+     "rows_with_total": 258,
+     "field": "accelerators_per_node",
+     "gt8": 72,
+     "share_gt8": 0.27906976744186046,
+     "max": 3584.0,
+     "median": 8.0
+    },
+    "v3.1": {
+     "date": "2023-11-08",
+     "rows": 207,
+     "rows_with_total": 207,
+     "field": "accelerators_per_node",
+     "gt8": 51,
+     "share_gt8": 0.2463768115942029,
+     "max": 10752.0,
+     "median": 8.0
+    },
+    "v4.0": {
+     "date": "2024-06-12",
+     "rows": 205,
+     "rows_with_total": 205,
+     "field": "accelerator_count",
+     "gt8": 70,
+     "share_gt8": 0.34146341463414637,
+     "max": 11616.0,
+     "median": 8.0
+    },
+    "v4.1": {
+     "date": "2024-11-13",
+     "rows": 153,
+     "rows_with_total": 153,
+     "field": "accelerator_count",
+     "gt8": 50,
+     "share_gt8": 0.32679738562091504,
+     "max": 11616.0,
+     "median": 8.0
+    },
+    "v5.0": {
+     "date": "2025-06-04",
+     "rows": 205,
+     "rows_with_total": 205,
+     "field": "accelerator_count",
+     "gt8": 81,
+     "share_gt8": 0.3951219512195122,
+     "max": 8192.0,
+     "median": 8.0
+    },
+    "v5.1": {
+     "date": "2025-11-05",
+     "rows": 185,
+     "rows_with_total": 185,
+     "field": "accelerator_count",
+     "gt8": 84,
+     "share_gt8": 0.4540540540540541,
+     "max": 5120.0,
+     "median": 8.0
+    },
+    "v6.0": {
+     "date": "2026-05-20",
+     "rows": 227,
+     "rows_with_total": 227,
+     "field": "accelerator_count",
+     "gt8": 107,
+     "share_gt8": 0.4713656387665198,
+     "max": 8192.0,
+     "median": 8.0
+    },
+    "v6.1": {
+     "date": "2026-11-11",
+     "rows": 251,
+     "rows_with_total": 251,
+     "field": "accelerator_count",
+     "gt8": 156,
+     "share_gt8": 0.6215139442231076,
+     "max": 10240.0,
+     "median": 32.0
+    }
+   },
+   "kind": "count",
+   "filter": "source=='mlcommons_tableau_master_2026_11' and division=='closed'; system total = accelerators_per_node before v4.0, accelerator_count from v4.0; share_gt8 = rows with total > 8 / rows with the field present",
+   "source": "training/mlperf_training_all_versions.csv",
+   "note": "v0.5 has no accelerator fields at all, so it has no value"
+  },
+  "trn_v40plus_acc_eq_nodes_x_apn_share": {
+   "value": 1.0,
+   "kind": "count",
+   "n": 1226,
+   "filter": "source=='mlcommons_tableau_master_2026_11' and division=='closed' and round >= v4.0",
+   "source": "training/mlperf_training_all_versions.csv",
+   "note": "1.0 confirms accelerator_count is the system total from v4.0"
+  },
+  "trn_pre_v40_nodes_present": {
+   "value": 0,
+   "kind": "count",
+   "n": 1489,
+   "source": "training/mlperf_training_all_versions.csv",
+   "note": "the nodes field is empty before v4.0"
+  },
+  "trn_pre_v40_named_node_rows_apn_gt_node_token": {
+   "value": 218,
+   "kind": "count",
+   "n": 218,
+   "filter": "pre-v4.0 rows whose system name carries an _n<k> node-count token",
+   "source": "training/mlperf_training_all_versions.csv",
+   "note": "accelerators_per_node exceeds the node count in the system name, so it holds the system total"
+  },
+  "trn_pre_v40_named_node_rows_apn_eq_8x_token": {
+   "value": 205,
+   "kind": "count",
+   "n": 218,
+   "source": "training/mlperf_training_all_versions.csv"
+  },
+  "trn_nodes_gt1_by_round_v40plus": {
+   "value": {
+    "v4.0": {
+     "rows": 205,
+     "multi": 69,
+     "share": 0.33658536585365856
+    },
+    "v4.1": {
+     "rows": 153,
+     "multi": 50,
+     "share": 0.32679738562091504
+    },
+    "v5.0": {
+     "rows": 205,
+     "multi": 90,
+     "share": 0.43902439024390244
+    },
+    "v5.1": {
+     "rows": 185,
+     "multi": 91,
+     "share": 0.4918918918918919
+    },
+    "v6.0": {
+     "rows": 227,
+     "multi": 130,
+     "share": 0.5726872246696035
+    },
+    "v6.1": {
+     "rows": 251,
+     "multi": 180,
+     "share": 0.7171314741035857
+    }
+   },
+   "kind": "count",
+   "n": 1226,
+   "filter": "source=='mlcommons_tableau_master_2026_11' and division=='closed' and round >= v4.0; multi = nodes > 1",
+   "source": "training/mlperf_training_all_versions.csv"
+  },
+  "fig4_trn_n_range": {
+   "value": [
+    60,
+    258
+   ],
+   "kind": "count",
+   "filter": "trn_by_round rows_with_total over plotted rounds (v0.6..v6.1; v0.5 has no accelerator field)",
+   "source": "training/mlperf_training_all_versions.csv",
+   "note": "for the Fig. 4 caption: Training line uses rows where the system-total field is present"
+  },
+  "trn_max_pre_v40": {
+   "value": 10752.0,
+   "kind": "count",
+   "filter": "largest system total over v0.6..v3.1",
+   "source": "training/mlperf_training_all_versions.csv"
+  },
+  "moe_retention": {
+   "value": {
+    "nic_offline": {
+     "cells": 4,
+     "systems_org_name": 3,
+     "systems_release_org_name": 4,
+     "median": 0.9452709707074736,
+     "min": 0.8819101482726044,
+     "max": 0.9754750317077255,
+     "sizes": [
+      16,
+      288
+     ],
+     "size_cells": {
+      "16": 2,
+      "288": 2
+     },
+     "size_systems_org_name": {
+      "16": 2,
+      "288": 1
+     },
+     "size_systems_release_org_name": {
+      "16": 2,
+      "288": 2
+     },
+     "size_releases": {
+      "16": [
+       "v6.1"
+      ],
+      "288": [
+       "v6.0",
+       "v6.1"
+      ]
+     },
+     "baseline_other_org_cells": 4,
+     "same_org_cells": 2,
+     "same_org_median": 0.9821511492337951
+    },
+    "nic_server": {
+     "cells": 4,
+     "systems_org_name": 3,
+     "systems_release_org_name": 4,
+     "median": 0.6489051415550019,
+     "min": 0.568990853688692,
+     "max": 0.8267657792519103,
+     "sizes": [
+      16,
+      288
+     ],
+     "size_cells": {
+      "16": 2,
+      "288": 2
+     },
+     "size_systems_org_name": {
+      "16": 2,
+      "288": 1
+     },
+     "size_systems_release_org_name": {
+      "16": 2,
+      "288": 2
+     },
+     "size_releases": {
+      "16": [
+       "v6.1"
+      ],
+      "288": [
+       "v6.0",
+       "v6.1"
+      ]
+     },
+     "baseline_other_org_cells": 4,
+     "same_org_cells": 2,
+     "same_org_median": 0.7527343520490855
+    },
+    "rack_offline": {
+     "cells": 7,
+     "systems_org_name": 5,
+     "systems_release_org_name": 7,
+     "median": 0.9615276712199148,
+     "min": 0.9151434923544286,
+     "max": 0.9952050043466953,
+     "sizes": [
+      72
+     ],
+     "size_cells": {
+      "72": 7
+     },
+     "size_systems_org_name": {
+      "72": 5
+     },
+     "size_systems_release_org_name": {
+      "72": 7
+     },
+     "size_releases": {
+      "72": [
+       "v5.1",
+       "v6.0",
+       "v6.1"
+      ]
+     },
+     "baseline_other_org_cells": 6,
+     "same_org_cells": 3,
+     "same_org_median": 0.9808135238213329
+    },
+    "rack_server": {
+     "cells": 7,
+     "systems_org_name": 5,
+     "systems_release_org_name": 7,
+     "median": 0.9734232162832943,
+     "min": 0.6897070221671059,
+     "max": 1.0316506321403174,
+     "sizes": [
+      72
+     ],
+     "size_cells": {
+      "72": 7
+     },
+     "size_systems_org_name": {
+      "72": 5
+     },
+     "size_systems_release_org_name": {
+      "72": 7
+     },
+     "size_releases": {
+      "72": [
+       "v5.1",
+       "v6.0",
+       "v6.1"
+      ]
+     },
+     "baseline_other_org_cells": 5,
+     "same_org_cells": 3,
+     "same_org_median": 0.981485345312195
+    }
+   },
+   "kind": "derived",
+   "filter": "division=='closed' and track=='datacenter' (exact; the 12 v5.0 'datacenter,edge' rows are excluded); model deepseek-r1 (accuracy suffix stripped); scenarios offline, server; single-accelerator-type systems; retention = per-accelerator throughput of a multi-node row with >8 accelerators / best per-accelerator throughput among rows with <=8 accelerators in the same release, model, scenario and accelerator string; rack = tray product with <=72 accelerators (one coherent domain); nic = every other multi-node row. systems_org_name counts distinct (organization, system_name) across releases, so a same-named system in two rounds counts once; systems_release_org_name uses the unit-wide key (release, organization, system_name); size_cells / size_systems_org_name / size_systems_release_org_name / size_releases break each class down by system total accelerators",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "note": "supporting aside only; the baseline usually comes from another submitter, and the 8-accelerator baseline on tray products is itself two trays"
+  }
+ }
+}

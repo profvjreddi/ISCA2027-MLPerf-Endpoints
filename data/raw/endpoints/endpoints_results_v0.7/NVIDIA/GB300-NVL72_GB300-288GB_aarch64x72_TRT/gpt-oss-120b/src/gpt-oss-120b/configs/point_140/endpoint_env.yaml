@@ -1,0 +1,8 @@
+# gpt-oss client env. harmony tiktoken vocab from pre-populated /work cache (compute nodes offline);
+# HF caches node-local on /tmp (writable, --exclusive). HF_TOKEN injected by template.
+PATH: /opt/venv/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+TIKTOKEN_RS_CACHE_DIR: /work/harmony_cache_gptoss
+HF_HOME: /tmp/hf_cache_gptoss
+HF_HUB_CACHE: /tmp/hf_cache_gptoss/hub
+TRANSFORMERS_CACHE: /tmp/hf_cache_gptoss
+XDG_CACHE_HOME: /tmp/hf_cache_gptoss

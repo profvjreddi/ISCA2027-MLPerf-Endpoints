@@ -1,0 +1,74 @@
+concurrency: 7168
+region: high_throughput
+runtime_settings:
+  load_pattern: concurrency
+  target_concurrency: 7168
+  stream_all_chunks: true
+  min_duration_ms: 1000
+  max_duration_ms: 7200000
+  min_sample_count: 953004
+  n_samples_to_issue: 953004
+  runtime:
+    scheduler_random_seed: 42
+    dataloader_random_seed: 42
+dataset: gpt-oss-120b-perf
+run_id: acc_2142801_sil_dep8_sys7168_ng7_nc16_g1024_c32_fe7
+is_pareto_optimal: true
+result_status: ttft_failed
+parallelism:
+  tp: null
+  gen_type: dep8
+  num_gen_workers: 7
+  num_ctx_workers: 16
+  num_frontends: 7
+  gpus_per_gen: 8
+  gpus_per_ctx: 1
+  total_gpus: 72
+server_caps:
+  ctx:
+    max_batch_size: 32
+    max_num_tokens: 65536
+  gen:
+    max_batch_size: 128
+    max_num_tokens: 1024
+metrics:
+  tps_per_gpu: 8734.377396
+  tps_per_user_sys: 87.733702
+  tps_per_user_tpot: 104.409604
+  system_tps_derived: 628875.172481
+  osl_mean: 1230.416564
+  ttft_p50_ms: 1303.367951
+  ttft_p95_ms: 6115.785572
+  ttft_p99_ms: 9945.793053
+  tpot_p50_ms: 9.577663
+  tpot_p95_ms: 9.843004
+  throughput_req_per_s: 511.107531
+  output_tps: 628875.172481
+  duration_s: 872.137413
+  n_samples_completed: 445756
+predicted:
+  ctx_capacity_ratio: 1.0042298032243964
+  ctx_run_id: ctx_c32_mnt65536
+  gen_run_id: gen_dep8_c1024_ctx8
+  matched_req_per_s: 529.3520319458025
+  tpot_p50_ms: 10.776624539574469
+  tps_per_gpu: 9043.09721240746
+  tps_per_user: 92.79343418968983
+  ttft_p95_ms: 1190.2076279999999
+source:
+  study: gptoss_gb300_acc_2026-06
+  log_dir: sflow_output/sil_dep8_sys7168_ng7_nc16_g1024_c32_fe7/2142801-trtllm_disagg_gptoss_acc-20260616-224559-8dd659
+  job_id: '2142801'
+accuracy:
+  weighted: 0.8299
+  aime25: 0.7792
+  gpqa: 0.7323
+  livecodebench: 0.8496
+  status: pass
+warmup:
+  duration_s: 0
+  requests_issued: 0
+  requests_completed: 0
+  data_source: n/a
+  concurrency: 1
+  initialization_steps: []

@@ -1,0 +1,95 @@
+variables:
+  # TRT-LLM server image. Two options:
+  #   docker://  — pyxis imports per-node at job start (slow on 18 nodes, needs NGC access)
+  #   .sqsh path — pre-imported once via sflow/tools/copy_sqsh_to_local.yaml (recommended)
+  #
+  # To pre-import (run once, then reuse across jobs):
+  #   TMPDIR=/tmp uv run sflow batch \
+  #     -f sflow/tools/copy_sqsh_to_local.yaml \
+  #     --set DOCKER_IMAGE=docker://nvcr.io/nvidia/tensorrt-llm/release:1.3.0rc14 \
+  #     --set DUMP_DIR=<your-sqsh-dir> \
+  #     --set SQSH_NAME=trtllm_release_1.3.0rc14 \
+  #     --account=<acct> --partition=<part> -o /tmp/import.sh --submit
+  #   Then pass: --set CONTAINER_IMAGE=<your-sqsh-dir>/trtllm_release_1.3.0rc14.sqsh
+  CONTAINER_IMAGE:
+    value: docker://nvcr.io/nvidia/tensorrt-llm/release:1.3.0rc14
+  ENDPOINT_CONTAINER_IMAGE:
+    # Published REDACTED (REDACTED) self-contained client image (scripts/Dockerfile.dev). docker://
+    # pulls per-node; for the 18-node run pre-import once to a .sqsh and override with --set.
+    description: "inference-endpoint client image (REDACTED REDACTED, self-contained)."
+    value: docker://registry.gitlab.com/nvidia/mlperf-inference-partner/nv-mlpinf-partner/inference-endpoint:bbc8697385c312691a2121582c124c4da5a6682d
+  LCB_CONTAINER_IMAGE:
+    description: "REQUIRED. lcb-service .sqsh — import via sflow/tools/copy_sqsh_to_local.yaml, pass via --set."
+    value: ""
+
+  WORK_DIR:
+    description: "REQUIRED. Host path to repo root (endpoints-launch); mounted at /work. Set via --set WORK_DIR=$PWD."
+    value: ""
+  SCRATCH_DIR:
+    value: ""
+  # Self-contained: the deepseek_r1 evaluator is baked into the client image (no extra host mount).
+  CONTAINER_MOUNTS:
+    value: "${{ variables.WORK_DIR }}:/work,${{ variables.SCRATCH_DIR }}:/home/mlperf_inference_storage"
+
+  SLURM_ACCOUNT:
+    value: ""
+  SLURM_PARTITION:
+    value: ""
+  SLURM_TIME:
+    value: "04:30:00"
+  GPUS_PER_NODE:
+    type: integer
+    value: 4
+  SLURM_NODES:
+    description: "Computed: ceil(TOTAL_GPUS / GPUS_PER_NODE)."
+    type: integer
+    value: ${{ ((variables.TOTAL_GPUS / variables.GPUS_PER_NODE) | round(0, "ceil")) | int }}
+
+operators:
+  - name: test_container
+    type: srun
+    container_image: ${{ variables.CONTAINER_IMAGE }}
+    container_writable: false
+    container_mount_home: true
+    container_remap_root: true
+    mpi: pmi2
+    container_mounts:
+      - ${{ variables.CONTAINER_MOUNTS }}
+    container_workdir: /work
+
+  - name: endpoint_sqsh
+    type: srun
+    container_image: ${{ variables.ENDPOINT_CONTAINER_IMAGE }}
+    # writable: lets `uv run --project <baked subproject>` touch its venv if needed (ephemeral layer)
+    container_writable: true
+    container_mount_home: true
+    container_remap_root: true
+    mpi: pmi2
+    container_mounts:
+      - ${{ variables.CONTAINER_MOUNTS }}
+    container_workdir: /work
+
+  # Native LiveCodeBench WebSocket service (bash-bearing lcb image).
+  # No MPI (single uvicorn); /work mounted so it can write the LCB_URL artifact;
+  # workdir /app for `from lib.lcb_serve import LCBServe`.
+  - name: lcb_sqsh
+    type: srun
+    container_image: ${{ variables.LCB_CONTAINER_IMAGE }}
+    container_writable: false
+    container_mount_home: false
+    container_remap_root: false
+    container_mounts:
+      - ${{ variables.CONTAINER_MOUNTS }}
+    container_workdir: /app
+
+backends:
+  - name: slurm_cluster
+    type: slurm
+    default: true
+    account: ${{ variables.SLURM_ACCOUNT }}
+    partition: ${{ variables.SLURM_PARTITION }}
+    gpus_per_node: ${{ variables.GPUS_PER_NODE }}
+    time: ${{ variables.SLURM_TIME }}
+    nodes: ${{ variables.SLURM_NODES }}
+    extra_args:
+      - "--gres=gpu:${{ variables.GPUS_PER_NODE }}"

@@ -1,0 +1,51 @@
+variables:
+  # Disagg topology for point_8192 (concurrency=8192).
+  # Source: REDACTED - 4 ctx (2 GPU each) + 4 gen (16 GPUs each) = 72 GPUs;
+  # + 8 client-reserve = 80 schedulable GPUs = 20 nodes (see CLIENT_RESERVE_GPUS).
+  NUM_CTX_SERVERS:
+    type: integer
+    value: 4
+  GPUS_PER_CTX_RANK:
+    type: integer
+    value: 2
+  NUM_GEN_SERVERS:
+    type: integer
+    value: 4
+  GPUS_PER_GEN_RANK:
+    type: integer
+    value: 16
+  CLIENT_RESERVE_GPUS:
+    description: "Placement (case 3): GPUs the client reserves to fill ctx's partial --segment chunk = (segment - ctx_nodes)*4 (seg4, 4xDEP2 ctx packs to 2 nodes: (4-2)*4=8). Forces a dedicated client node AND keeps gens chunk-aligned; included in TOTAL_GPUS so sflow's pool covers the client's nodes. WITHOUT this the _segment template excludes 4 control+ctx nodes from an 18-node pool -> gen sees only 14 -> decode_server_3 can't place."
+    type: integer
+    value: 8
+  TOTAL_GPUS:
+    description: "Aggregate schedulable GPU count: ctx + gen + client reservation (sflow sizes its pool from this, so it must include the client's nodes)"
+    type: integer
+    value: ${{ variables.NUM_CTX_SERVERS * variables.GPUS_PER_CTX_RANK + variables.NUM_GEN_SERVERS * variables.GPUS_PER_GEN_RANK + variables.CLIENT_RESERVE_GPUS }}
+  NUM_FRONTEND_SERVERS:
+    type: integer
+    value: 4
+  BASE_PORT:
+    description: "Base port for ctx/gen trtllm-serve replicas"
+    type: integer
+    value: 30000
+  FRONTEND_PORT:
+    description: "Base port for frontend replicas"
+    type: integer
+    value: 8000
+
+  MODEL_PATH:
+    value: /home/mlperf_inference_storage/models/deepseek-r1/fp4-quantized-modelopt/deepseek_r1-torch-fp4
+  TRTLLM_YAML_CTX:
+    value: /work/NVIDIA/src/configs/GB300-NVL72_GB300-288GB_aarch64x72_TRT/deepseek-r1/point_8192/server-ctx.yaml
+  TRTLLM_ENV_YAML_CTX:
+    value: /work/NVIDIA/src/configs/GB300-NVL72_GB300-288GB_aarch64x72_TRT/deepseek-r1/point_8192/server-env.yaml
+  TRTLLM_YAML_GEN:
+    value: /work/NVIDIA/src/configs/GB300-NVL72_GB300-288GB_aarch64x72_TRT/deepseek-r1/point_8192/server-gen.yaml
+  TRTLLM_ENV_YAML_GEN:
+    value: /work/NVIDIA/src/configs/GB300-NVL72_GB300-288GB_aarch64x72_TRT/deepseek-r1/point_8192/server-env.yaml
+  ENDPOINT_CONFIG:
+    value: /work/NVIDIA/src/configs/GB300-NVL72_GB300-288GB_aarch64x72_TRT/deepseek-r1/point_8192/client.yaml
+  ENDPOINT_ENV_YAML:
+    value: /work/NVIDIA/src/configs/GB300-NVL72_GB300-288GB_aarch64x72_TRT/deepseek-r1/point_8192/endpoint_env.yaml
+

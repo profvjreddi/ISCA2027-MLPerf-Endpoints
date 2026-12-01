@@ -1,0 +1,93 @@
+variables:
+  CONTAINER_IMAGE:
+    description: "TRT-LLM server image (enroot .sqsh path or docker://)."
+    value: docker://nvcr.io/nvidia/tensorrt-llm/release:1.3.0rc14
+  ENDPOINT_CONTAINER_IMAGE:
+    description: "REQUIRED. inference-endpoint client image built from the pinned release/v0.5 ref; use the image in NVIDIA/src/sflow/README.md Section 2.2 or build via sflow/tools/generate_client_sqsh.yaml."
+    value: "docker://registry.gitlab.com/nvidia/mlperf-inference-partner/nv-mlpinf-partner/inference-endpoint:bbc8697385c312691a2121582c124c4da5a6682d"
+  LCB_CONTAINER_IMAGE:
+    description: "REQUIRED. lcb-service .sqsh - import via sflow/tools/copy_sqsh_to_local.yaml, pass via --set."
+    value: ""
+
+  # HF token for predefined accuracy datasets (aime25/gpqa) downloaded at runtime.
+  # Injected into the endpoint container env by the template; pass via --set HF_TOKEN=...
+  # at submit time so the secret stays out of committed files.
+  HF_TOKEN:
+    description: "HuggingFace token (predefined accuracy datasets; gpqa is gated). Pass via --set HF_TOKEN=..."
+    value: ""
+
+  WORK_DIR:
+    description: "REQUIRED. Host path to repo root (main worktree), mounted at /work. Set via --set WORK_DIR=..."
+    value: ""
+  SCRATCH_DIR:
+    description: "Host path to MLPerf scratch (datasets + models), mounted at /home/mlperf_inference_storage."
+    value: ""
+  CONTAINER_MOUNTS:
+    value: "${{ variables.WORK_DIR }}:/work,${{ variables.SCRATCH_DIR }}:/home/mlperf_inference_storage"
+
+  SLURM_ACCOUNT:
+    value: "" # Your SLURM account
+  SLURM_PARTITION:
+    description: "Your SLURM partition for the GPU nodes. Read by `sflow run`; for `sflow batch` pass --partition=<...> instead."
+    value: "" # Your SLURM partition
+  SLURM_TIME:
+    value: "03:00:00"
+  GPUS_PER_NODE:
+    type: integer
+    value: 4
+  SLURM_NODES:
+    description: "Computed: ceil(TOTAL_GPUS / GPUS_PER_NODE). dep_d4_ng12 x72 -> 18 nodes."
+    type: integer
+    value: ${{ ((variables.TOTAL_GPUS / variables.GPUS_PER_NODE) | round(0, "ceil")) | int }}
+  SEGMENT:
+    description: "Topology segment size. =SLURM_NODES -> one rack (NVLink). =1 -> max spread across racks. Override with --set SEGMENT=1."
+    type: integer
+    value: ${{ variables.SLURM_NODES }}
+
+operators:
+  - name: test_container
+    type: srun
+    container_image: ${{ variables.CONTAINER_IMAGE }}
+    container_writable: false
+    container_mount_home: true
+    container_remap_root: true
+    mpi: pmix
+    container_mounts:
+      - ${{ variables.CONTAINER_MOUNTS }}
+    container_workdir: /work
+
+  - name: endpoint_sqsh
+    type: srun
+    container_image: ${{ variables.ENDPOINT_CONTAINER_IMAGE }}
+    container_writable: false
+    container_mount_home: true
+    container_remap_root: true
+    mpi: pmix
+    container_mounts:
+      - ${{ variables.CONTAINER_MOUNTS }}
+    container_workdir: /work
+
+  # LiveCodeBench WebSocket scorer (bash-bearing lcb image). No MPI (single uvicorn),
+  # workdir /app (server:app + /app/venv).
+  - name: lcb_sqsh
+    type: srun
+    container_image: ${{ variables.LCB_CONTAINER_IMAGE }}
+    container_writable: false
+    container_mount_home: false
+    container_remap_root: false
+    container_mounts:
+      - ${{ variables.CONTAINER_MOUNTS }}
+    container_workdir: /app
+
+backends:
+  - name: slurm_cluster
+    type: slurm
+    default: true
+    account: ${{ variables.SLURM_ACCOUNT }}
+    partition: ${{ variables.SLURM_PARTITION }}
+    gpus_per_node: ${{ variables.GPUS_PER_NODE }}
+    time: ${{ variables.SLURM_TIME }}
+    nodes: ${{ variables.SLURM_NODES }}
+    extra_args:
+      - "--segment=${{ variables.SEGMENT }}"
+      - "--exclusive"

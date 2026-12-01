@@ -1,0 +1,988 @@
+{
+ "manifest": {
+  "script": "analysis.py",
+  "script_sha256": "b7b294e59160a0550ddad50a89835aebb428acea1d92632ac87d19d094dac6ca",
+  "code_git_sha": "not stated in source",
+  "code_git_note": "project directory is not a git repository",
+  "command": "/usr/local/bin/python3 analysis.py",
+  "run_utc": "2026-12-02T23:08:16+00:00",
+  "python": "3.14.3",
+  "pandas": "3.0.5",
+  "pyyaml": "6.0.3",
+  "platform": "macOS-26.4-arm64-arm-64bit-Mach-O",
+  "seeds": "none (nothing sampled)",
+  "inputs": {
+   "rules": {
+    "path": "endpoints/endpoints_policies_endpoints_rules.md",
+    "sha256": "47aec0ea8687ba6fd16f34f513f1375bd5de8859912040a8dac6069379e35845"
+   },
+   "agentic_readme": {
+    "path": "endpoints/agentic_specs/endpoints_10_Agentic_Inference_README.md",
+    "sha256": "f1f1877f115031006d6b10cc3feb1f2c98c215fb1ad7f7137765ed828c273297"
+   },
+   "v07_results_readme": {
+    "path": "endpoints/endpoints_results_v0.7/README.md",
+    "sha256": "5d98fd8216330ac755d713ed862c274f5b58b27d9cd1a7635d707cfd20a9c41c"
+   },
+   "csv_v0.7": {
+    "path": "endpoints/mlperf_endpoints_v0.7_public.csv",
+    "sha256": "afbb5eadcfb5bfe073f3e51258c387ee1812c49326b82922385e705f4057cd89"
+   },
+   "csv_v1.0": {
+    "path": "endpoints/mlperf_endpoints_v1.0_public.csv",
+    "sha256": "7d2663ed8598a2589ecbc1640114d55308d6d2d1f37a2d57bf5a86dec833b358"
+   },
+   "raw_manifest": {
+    "path": "raw_manifest.json",
+    "sha256": "0bd6c5026420770f52af78b401d8544487cce203c68ddd0678d8eab7a34d0611"
+   },
+   "inference_rules": {
+    "path": "inference/inference_policies_inference_rules.adoc",
+    "sha256": "94c69f01f1e0be24dc057180af6db878d1f5339fd31d54cbe5c386f8e198ce08"
+   }
+  }
+ },
+ "results": {
+  "rules_like_files_in_raw": {
+   "value": [
+    "client/MLPerf_Client_Rules.md",
+    "endpoints/endpoints_policies_endpoints_rules.md",
+    "hpc/training_policies_hpc_training_rules.adoc",
+    "inference/inference_policies_inference_rules.adoc",
+    "training/historical_training_rules_commits.json",
+    "training/training_policies_power_measurement.adoc",
+    "training/training_policies_training_rules.adoc"
+   ],
+   "kind": "metadata",
+   "note": "every file under data/raw whose basename contains 'rule' or 'polic'"
+  },
+  "endpoints_rule_documents": {
+   "value": [
+    "endpoints/endpoints_policies_endpoints_rules.md"
+   ],
+   "kind": "count",
+   "N": 1
+  },
+  "v07_rules_document_present": {
+   "value": false,
+   "kind": "metadata",
+   "note": "False means no v0.7 rules text exists in data/raw; v0.7 locations below are retrospective sentences inside the v1.0 draft, or 'not stated in source'"
+  },
+  "v07_mentions_in_rules": {
+   "value": [
+    {
+     "loc": "endpoints/endpoints_policies_endpoints_rules.md:83",
+     "text": "> submitter feedback from the v0.7 round (which closed on 2026-06-26) and on working-group"
+    },
+    {
+     "loc": "endpoints/endpoints_policies_endpoints_rules.md:195",
+     "text": "> entries below may be revised after v0.7 submitter feedback."
+    },
+    {
+     "loc": "endpoints/endpoints_policies_endpoints_rules.md:1306",
+     "text": "> **TTFT versioning.** The historical v0.7 rules used **P95** for the publication plot and as the"
+    },
+    {
+     "loc": "endpoints/endpoints_policies_endpoints_rules.md:1388",
+     "text": "Until v0.7, a point's metrics ([§4.1](#41-primary-metrics)) were averaged over the whole"
+    },
+    {
+     "loc": "endpoints/endpoints_policies_endpoints_rules.md:2344",
+     "text": "> Current constraints, thresholds, and duration values are locked for the v0.7 submission in June"
+    },
+    {
+     "loc": "endpoints/endpoints_policies_endpoints_rules.md:2405",
+     "text": "> For v0.7, the inference client may use performance dataset during warmup. In such case - salting"
+    }
+   ],
+   "kind": "rule_text",
+   "note": "every line of the v1.0 draft that names v0.7"
+  },
+  "changelog_rows": {
+   "value": [
+    {
+     "key": "ttft_percentile",
+     "change": "Reported TTFT percentile P95 -> P90",
+     "v0.7_text": [
+      {
+       "loc": "endpoints/endpoints_policies_endpoints_rules.md:1306",
+       "text": "> **TTFT versioning.** The historical v0.7 rules used **P95** for the publication plot and as the"
+      }
+     ],
+     "v1.0_text": [
+      {
+       "loc": "endpoints/endpoints_policies_endpoints_rules.md:1292",
+       "text": "| Time to First Token (P90) | `ttft_p90_ms` | 90th-percentile time, in milliseconds, from query issuance until the client receives the first non-empty text fragment (`len(s) > 0`) in any response category (visible-output, tool-call, or reas"
+      },
+      {
+       "loc": "endpoints/endpoints_policies_endpoints_rules.md:1307",
+       "text": "> primary TTFT metric. These v1.0 rules use **P90**; only `ttft_p90_ms` is required to be reported"
+      },
+      {
+       "loc": "endpoints/endpoints_policies_endpoints_rules.md:1290",
+       "text": "| TPS per User | `tps_per_user` | `tps_per_user = 1000 / tpot_p90_ms`, where `tpot_p90_ms` is the P90 of valid per-response TPOT samples. Higher is better. |"
+      }
+     ],
+     "description": "Primary TTFT metric and publication plot move from P95 (v0.7) to P90; per-user speed is 1000 / TPOT P90.",
+     "rules_text_states_a_change": true,
+     "corroboration_keys": [
+      "csv_v07_latency_columns",
+      "csv_v10_latency_columns"
+     ]
+    },
+    {
+     "key": "steady_state",
+     "change": "Steady-state reporting window",
+     "v0.7_text": [
+      {
+       "loc": "endpoints/endpoints_policies_endpoints_rules.md:1388",
+       "text": "Until v0.7, a point's metrics ([§4.1](#41-primary-metrics)) were averaged over the whole"
+      },
+      {
+       "loc": "endpoints/endpoints_policies_endpoints_rules.md:1412",
+       "text": "| **`total` (whole-run) metrics** | Metrics averaged over the entire post-`TEST_STARTED` run (the pre-1.0 basis). Reported as supplementary alongside the steady-state result, and the official fallback where no steady state holds. |"
+      }
+     ],
+     "v1.0_text": [
+      {
+       "loc": "endpoints/endpoints_policies_endpoints_rules.md:1386",
+       "text": "### 4.4 Reporting Basis (Steady-State Window)"
+      },
+      {
+       "loc": "endpoints/endpoints_policies_endpoints_rules.md:1391",
+       "text": "did not remove. For 1.0 and beyond, the **official result is instead computed over the detected"
+      }
+     ],
+     "description": "Official per-point metrics move from the whole post-TEST_STARTED run (v0.7) to a detected steady-state window on issue time; whole-run metrics become supplementary and the fallback.",
+     "rules_text_states_a_change": true,
+     "corroboration_keys": [
+      "v10_points_with_steady_state_block"
+     ]
+    },
+    {
+     "key": "power_tiers",
+     "change": "Provisioned-power normalization (Tier 3)",
+     "v0.7_text": "not stated in source",
+     "v1.0_text": [
+      {
+       "loc": "endpoints/endpoints_policies_endpoints_rules.md:1461",
+       "text": "> **`[TENTATIVE — Pending working-group ratification]`** This section introduces power-based"
+      },
+      {
+       "loc": "endpoints/endpoints_policies_endpoints_rules.md:1522",
+       "text": "| **Tier 3** | The **sum of the rated power of the key power-consuming components**, plus an assumed margin. Where publicly available and verifiable data is absent, MLCommons may substitute a proxy value for a component based on public data"
+      },
+      {
+       "loc": "endpoints/endpoints_policies_endpoints_rules.md:1534",
+       "text": "**Why Tier 3 first.** The component-sum definition is less precise than nameplate power, but it"
+      }
+     ],
+     "description": "v1.0 introduces throughput per provisioned kW for Standardized submissions, starting at Tier 3 (component-rating sum plus margin); Tier 2 is a target and Tier 1 undefined. Section marked tentative pending ratification.",
+     "rules_text_states_a_change": true,
+     "corroboration_keys": [
+      "system_power_files",
+      "csv_v07_power_boundary"
+     ]
+    },
+    {
+     "key": "per_point_nodes",
+     "change": "Per-point node declaration (nodes_used)",
+     "v0.7_text": "not stated in source",
+     "v1.0_text": [
+      {
+       "loc": "endpoints/endpoints_policies_endpoints_rules.md:1827",
+       "text": "**Normalization is per measurement point.** A point that engages only part of a multi-node system is"
+      },
+      {
+       "loc": "endpoints/endpoints_policies_endpoints_rules.md:1905",
+       "text": "**Declaring the node count.** A submitter electing per-point normalization declares the nodes used"
+      },
+      {
+       "loc": "endpoints/endpoints_policies_endpoints_rules.md:2711",
+       "text": "| `nodes_used` | **Optional.** The nodes engaged at this point, for per-point power normalization ([§4.5.3](#453-normalized-metric)). A list of `{ system_node_ensemble_id, nodes }` entries — one entry for a homogeneous system, one per node "
+      }
+     ],
+     "description": "Each point may declare the whole nodes it engages; the power denominator scales by that node fraction, and an undeclared point is charged full provisioned power.",
+     "rules_text_states_a_change": false,
+     "corroboration_keys": [
+      "nodes_used_declared"
+     ]
+    },
+    {
+     "key": "rolling_cohorts",
+     "change": "Rolling dated cohorts",
+     "v0.7_text": [
+      {
+       "loc": "endpoints/endpoints_policies_endpoints_rules.md:83",
+       "text": "> submitter feedback from the v0.7 round (which closed on 2026-06-26) and on working-group"
+      }
+     ],
+     "v1.0_text": [
+      {
+       "loc": "endpoints/endpoints_policies_endpoints_rules.md:81",
+       "text": "> **2026-10-12**, after which rolling submission begins. Sections explicitly marked"
+      },
+      {
+       "loc": "endpoints/endpoints_policies_endpoints_rules.md:2746",
+       "text": "| `cohort-number` | Cohort Number for this submission (e.g., `0` for the first cohort of a given version, `1` for the second, etc.)"
+      },
+      {
+       "loc": "endpoints/endpoints_policies_endpoints_rules.md:2800",
+       "text": "| **Seed-set validity** | For an initial submission, every point must record the same seed set, and that set must have been published for `target_cohort` or one of the three immediately preceding cohorts. For an amendment, every new or repl"
+      }
+     ],
+     "description": "v0.7 was one round with a close date; v1.0 opens on a date after which submission is rolling, with a cohort number in every result ID and seed sets and drafter approvals tied to cohorts.",
+     "rules_text_states_a_change": true,
+     "corroboration_keys": [
+      "cohort_dirs",
+      "result_id_prefixes_v10"
+     ]
+    },
+    {
+     "key": "offline_point",
+     "change": "Offline point added; minimum point count",
+     "v0.7_text": "not stated in source",
+     "v1.0_text": [
+      {
+       "loc": "endpoints/endpoints_policies_endpoints_rules.md:2219",
+       "text": "> **`[TENTATIVE — Pending working-group ratification]`** The Offline point is newly introduced for"
+      },
+      {
+       "loc": "endpoints/endpoints_policies_endpoints_rules.md:1962",
+       "text": "Each submission for a non-agentic benchmark must include a minimum of **8 measurement points**,"
+      },
+      {
+       "loc": "endpoints/endpoints_policies_endpoints_rules.md:1963",
+       "text": "structured as **1 + 3 + 3 + 1**. Agentic benchmarks require **7 points** (`1 + 3 + 3`), since the"
+      }
+     ],
+     "description": "v1.0 adds a mandatory Offline point for single-turn benchmarks (minimum 8 = 1+3+3+1); multi-turn curves need 7 (1+3+3). The v0.7 minimum is not stated in the source.",
+     "rules_text_states_a_change": true,
+     "corroboration_keys": [
+      "points_per_curve"
+     ]
+    },
+    {
+     "key": "swe_bench",
+     "change": "SWE-bench accuracy runs and inline accuracy (multi-turn)",
+     "v0.7_text": "not stated in source",
+     "v1.0_text": [
+      {
+       "loc": "endpoints/endpoints_policies_endpoints_rules.md:1334",
+       "text": "benchmarks, this is the SWE-bench evaluation. **Inline accuracy** is scored on the performance"
+      },
+      {
+       "loc": "endpoints/endpoints_policies_endpoints_rules.md:1347",
+       "text": "| Agentic | **4** | One SWE-bench evaluation per concurrency region; the Offline point does not apply ([§5.7](#57-offline-point)) |"
+      },
+      {
+       "loc": "endpoints/endpoints_policies_endpoints_rules.md:1372",
+       "text": "For agentic benchmarks, the mean-of-`N` gate applies to the four SWE-bench validation results."
+      }
+     ],
+     "description": "Multi-turn curves run one SWE-bench evaluation per concurrency region (N = 4) gated on the mean, and every point carries an inline accuracy score gated per point. The v0.7 rule text is not available; v0.7 published no multi-turn curve.",
+     "rules_text_states_a_change": false,
+     "corroboration_keys": [
+      "accuracy_results_files",
+      "v07_datasets"
+     ]
+    },
+    {
+     "key": "salt",
+     "change": "Salting requirements (warmup; agentic performance runs)",
+     "v0.7_text": [
+      {
+       "loc": "endpoints/endpoints_policies_endpoints_rules.md:2405",
+       "text": "> For v0.7, the inference client may use performance dataset during warmup. In such case - salting"
+      },
+      {
+       "loc": "endpoints/endpoints_policies_endpoints_rules.md:2406",
+       "text": "> must be enabled. The salting flag is not enabled by default — submitters must manually enable it"
+      }
+     ],
+     "v1.0_text": [
+      {
+       "loc": "endpoints/endpoints_policies_endpoints_rules.md:2399",
+       "text": "If the inference client uses benchmark performance dataset, then *salting must be enabled*."
+      },
+      {
+       "loc": "endpoints/endpoints_policies_endpoints_rules.md:926",
+       "text": "> Agentic benchmarks use benchmark-specific random salting to control KV-cache reuse. The mechanism"
+      },
+      {
+       "loc": "endpoints/endpoints_policies_endpoints_rules.md:844",
+       "text": "> **`[TENTATIVE — Subject to change after 2026-10-12]`** This section **intentionally diverges from"
+      }
+     ],
+     "description": "The v0.7 note requires salting when warmup uses performance data and says the client flag is off by default (a client default, not a rule); v1.0 states the same warmup requirement (:2399) and adds that agentic salting MUST be enabled for submissions. The text does not state that the rule changed; the v0.7 rule on performance-run salting is not stated in source.",
+     "rules_text_states_a_change": false,
+     "corroboration_keys": [
+      "salt_declared"
+     ]
+    },
+    {
+     "key": "drafter_list",
+     "change": "Approved speculative-decoding drafter list",
+     "v0.7_text": "not stated in source",
+     "v1.0_text": [
+      {
+       "loc": "endpoints/endpoints_policies_endpoints_rules.md:723",
+       "text": "**v1.0 change.** Speculative decoding is now governed by a **curated approved-drafter-list model,"
+      }
+     ],
+     "description": "Speculative decoding is governed by a curated, per-benchmark approved-drafter list instead of one fixed drafter; drafter configuration may vary per point.",
+     "rules_text_states_a_change": true,
+     "corroboration_keys": []
+    }
+   ],
+   "kind": "rule_text",
+   "N": 9
+  },
+  "csv_v07_latency_columns": {
+   "value": [
+    "tpot_p50_ms",
+    "tpot_p95_ms",
+    "tpot_p99_ms",
+    "ttft_p50_ms",
+    "ttft_p95_ms",
+    "ttft_p99_ms"
+   ],
+   "kind": "metadata",
+   "source": "endpoints/mlperf_endpoints_v0.7_public.csv"
+  },
+  "csv_v10_latency_columns": {
+   "value": [
+    "tpot_p50_ms",
+    "tpot_p95_ms",
+    "tpot_p99_ms",
+    "ttft_p50_ms",
+    "ttft_p95_ms",
+    "ttft_p99_ms"
+   ],
+   "kind": "metadata",
+   "source": "endpoints/mlperf_endpoints_v1.0_public.csv",
+   "note": "the public CSV carries p50/p95/p99; p90 lives in result_summary percentiles"
+  },
+  "csv_v07_power_boundary": {
+   "value": {
+    "NONE": 100
+   },
+   "kind": "count",
+   "N": 100,
+   "source": "endpoints/mlperf_endpoints_v0.7_public.csv"
+  },
+  "v10_points_with_steady_state_block": {
+   "value": 0,
+   "kind": "count",
+   "N": 137,
+   "note": "result_summary.json 'steady_state' present and non-empty"
+  },
+  "v10_points_with_ttft_p90_in_summary": {
+   "value": 137,
+   "kind": "count",
+   "N": 137
+  },
+  "v10_config_steady_state_setting": {
+   "value": {
+    "\"absent\"": 18,
+    "{\"enabled\": false}": 119
+   },
+   "kind": "count",
+   "N": 137,
+   "note": "settings.steady_state in each v1.0 config.yaml; '\"absent\"' = key not present"
+  },
+  "system_power_files": {
+   "value": {
+    "v0.7": 0,
+    "v1.0": 15
+   },
+   "kind": "count"
+  },
+  "accuracy_results_files": {
+   "value": {
+    "v0.7": 0,
+    "v1.0": 129
+   },
+   "kind": "count"
+  },
+  "nodes_used_declared": {
+   "value": {
+    "v1.0": [
+     85,
+     137
+    ],
+    "v0.7": [
+     0,
+     100
+    ]
+   },
+   "kind": "count",
+   "note": "[points declaring nodes_used, point YAMLs present]"
+  },
+  "cohort_dirs": {
+   "value": {
+    "v1.0": [
+     "2026-11-C0",
+     "2026-11-C1"
+    ]
+   },
+   "kind": "metadata"
+  },
+  "result_id_prefixes_v10": {
+   "value": {
+    "1.0.0": 13,
+    "1.0.1": 1
+   },
+   "kind": "count",
+   "N": 14,
+   "note": "<major>.<minor>.<cohort> of each v1.0 submission package (rules s8.5)"
+  },
+  "points_per_curve": {
+   "value": {
+    "v0.7": {
+     "curves": 10,
+     "min": 7,
+     "max": 14
+    },
+    "v1.0": {
+     "curves": 14,
+     "min": 7,
+     "max": 16
+    }
+   },
+   "kind": "count",
+   "note": "published practice, not the v0.7 rule"
+  },
+  "v07_datasets": {
+   "value": [
+    "None",
+    "cnn_dailymail::llama3_8b",
+    "dsr1-perf",
+    "gpt-oss-120b-perf",
+    "perf-test"
+   ],
+   "kind": "metadata",
+   "note": "dataset field of v0.7 point YAMLs (only packages that ship point YAMLs)"
+  },
+  "v07_models": {
+   "value": [
+    "Llama-3_1-8B-Instruct",
+    "deepseek-r1",
+    "deepseek_r1-torch-fp4",
+    "gpt-oss-120b"
+   ],
+   "kind": "metadata"
+  },
+  "salt_declared": {
+   "value": {
+    "v0.7_warmup_salt_true": [
+     44,
+     100
+    ],
+    "v1.0_agentic_enable_salt_true": [
+     119,
+     119
+    ]
+   },
+   "kind": "count"
+  },
+  "rules_header": {
+   "value": {
+    "version": "Version 1.0 Draft",
+    "date": "2026-05-05",
+    "loc": "endpoints/endpoints_policies_endpoints_rules.md:3"
+   },
+   "kind": "rule_text"
+  },
+  "rules_dates_mentioned": {
+   "value": [
+    "2026-05-05",
+    "2026-06-26",
+    "2026-10-12"
+   ],
+   "kind": "metadata"
+  },
+  "rules_body_dates_after_header": {
+   "value": [
+    "2026-06-26",
+    "2026-10-12"
+   ],
+   "kind": "derived",
+   "note": "dates in the body later than the header date: the header date is not the revision date"
+  },
+  "rules_stability_note": {
+   "value": [
+    {
+     "loc": "endpoints/endpoints_policies_endpoints_rules.md:80",
+     "text": "> **Rule Stability.** These rules are *tentative* until the **v1.0** submission round opens on"
+    },
+    {
+     "loc": "endpoints/endpoints_policies_endpoints_rules.md:81",
+     "text": "> **2026-10-12**, after which rolling submission begins. Sections explicitly marked"
+    }
+   ],
+   "kind": "rule_text"
+  },
+  "rules_tentative_markers": {
+   "value": 12,
+   "kind": "count"
+  },
+  "rules_doc_commit_sha": {
+   "value": "not stated in source",
+   "kind": "metadata",
+   "note": "no 40-hex commit of endpoints_policies appears in the rules file; raw_manifest gives only a local source path and SHA-256"
+  },
+  "rules_file_provenance": {
+   "value": {
+    "sha256_manifest": "47aec0ea8687ba6fd16f34f513f1375bd5de8859912040a8dac6069379e35845",
+    "sha256_now": "47aec0ea8687ba6fd16f34f513f1375bd5de8859912040a8dac6069379e35845",
+    "source": "local copy (path withheld)",
+    "source_is_url": false
+   },
+   "kind": "metadata"
+  },
+  "policies_repo_link": {
+   "value": [
+    {
+     "loc": "endpoints/endpoints_results_v0.7/README.md:4",
+     "text": "For benchmark code see [main MLPerf Endpoints repository](https://github.com/mlcommons/endpoints) and for rules please see the [MLPerf Endpoints policies repository](https://github.com/mlcommons/endpoints_policies)."
+    }
+   ],
+   "kind": "rule_text"
+  },
+  "readme_rules_link": {
+   "value": [
+    {
+     "loc": "endpoints/agentic_specs/endpoints_10_Agentic_Inference_README.md:414",
+     "text": "[four mandatory regions](https://github.com/mlcommons/endpoints_policies/blob/main/endpoints_rules.md#54-regions-of-interest)"
+    }
+   ],
+   "kind": "rule_text"
+  },
+  "submission_docs_policies_commits": {
+   "value": {
+    "fcfb1e34468cf50c9d8fe4c286bf77c2b86aab6a": 2
+   },
+   "kind": "count",
+   "note": "endpoints_policies commits cited inside submitted docs; a submitter reference, not a statement by the rules of which revision governs"
+  },
+  "result_id_major_minor": {
+   "value": [
+    {
+     "loc": "endpoints/endpoints_policies_endpoints_rules.md:2744",
+     "text": "| `major-version` | Major version of the MLPerf Endpoints rules under which the result was submitted (e.g., `1` for v1.0). |"
+    },
+    {
+     "loc": "endpoints/endpoints_policies_endpoints_rules.md:2745",
+     "text": "| `minor-version` | Minor version of the same (e.g., `0` for v1.0). |"
+    }
+   ],
+   "kind": "rule_text"
+  },
+  "reconfig_drafter_config_varies": {
+   "value": [
+    {
+     "loc": "endpoints/endpoints_policies_endpoints_rules.md:813",
+     "text": "drafter (same head, same algorithm). Different **configurations** of the same drafter (e.g.,"
+    },
+    {
+     "loc": "endpoints/endpoints_policies_endpoints_rules.md:815",
+     "text": "including disabling speculation entirely at some points. The drafter itself is fixed across the"
+    }
+   ],
+   "kind": "rule_text"
+  },
+  "reconfig_parallelism_per_point": {
+   "value": [
+    {
+     "loc": "endpoints/endpoints_policies_endpoints_rules.md:1836",
+     "text": "A_replica          = accelerators required by one replica   (TP × PP × EP at that point)"
+    }
+   ],
+   "kind": "rule_text",
+   "note": "TP x PP x EP 'at that point': parallelism is a per-point quantity"
+  },
+  "reconfig_consistency_check": {
+   "value": [
+    {
+     "loc": "endpoints/endpoints_policies_endpoints_rules.md:2801",
+     "text": "| **Configuration consistency** | Same model, endpoint configuration, software stack, and seed set across all measurement points. | Flag inconsistencies. |"
+    }
+   ],
+   "kind": "rule_text",
+   "note": "automated check: same model, endpoint configuration, software stack, seed set across points; action 'Flag inconsistencies' (not reject)"
+  },
+  "reconfig_accuracy_same_config": {
+   "value": [
+    {
+     "loc": "endpoints/endpoints_policies_endpoints_rules.md:1341",
+     "text": "non-agentic benchmarks, one at the Offline point. Accuracy and performance runs MUST use the same"
+    },
+    {
+     "loc": "endpoints/endpoints_policies_endpoints_rules.md:1342",
+     "text": "server endpoint configuration, model weights, and software stack."
+    }
+   ],
+   "kind": "rule_text"
+  },
+  "reconfig_warmup_per_point": {
+   "value": [
+    {
+     "loc": "endpoints/endpoints_policies_endpoints_rules.md:2391",
+     "text": "contributing to reported metrics is collected. The warmup period is optional but must not exceed 24"
+    },
+    {
+     "loc": "endpoints/endpoints_policies_endpoints_rules.md:2392",
+     "text": "hours, per measurement point."
+    },
+    {
+     "loc": "endpoints/endpoints_policies_endpoints_rules.md:2388",
+     "text": "A warmup period may precede every measurement period. Warmup events — all requests issued before"
+    }
+   ],
+   "kind": "rule_text"
+  },
+  "reconfig_warmup_disclosure": {
+   "value": [
+    {
+     "loc": "endpoints/endpoints_policies_endpoints_rules.md:2427",
+     "text": "- Any platform-specific initialization steps performed (e.g., CUDA graph capture, engine loading,"
+    }
+   ],
+   "kind": "rule_text"
+  },
+  "reconfig_word_hits_in_rules": {
+   "value": 0,
+   "kind": "count",
+   "note": "0 means the rules never mention reconfiguration, redeploy, or restart time"
+  },
+  "reconfig_word_hits_in_readme": {
+   "value": 0,
+   "kind": "count"
+  },
+  "accuracy_thresholds": {
+   "value": {
+    "Inline accuracy": {
+     "Kimi K3": {
+      "threshold_pct": 58.32,
+      "reference_pct": 58.9,
+      "threshold_over_reference": 0.9902
+     },
+     "Qwen3.6-35B-A3B": {
+      "threshold_pct": 55.86,
+      "reference_pct": 56.43,
+      "threshold_over_reference": 0.9899
+     },
+     "DeepSeek-V4.1-Flash": {
+      "threshold_pct": 52.36,
+      "reference_pct": 53.16,
+      "threshold_over_reference": 0.985
+     }
+    },
+    "SWE-bench accuracy": {
+     "Kimi K3": {
+      "threshold_pct": 93.5,
+      "reference_pct": 94.83,
+      "threshold_over_reference": 0.986
+     },
+     "Qwen3.6-35B-A3B": {
+      "threshold_pct": 69.0,
+      "reference_pct": 71.7,
+      "threshold_over_reference": 0.9623
+     },
+     "DeepSeek-V4.1-Flash": {
+      "threshold_pct": 96.4,
+      "reference_pct": 97.5,
+      "threshold_over_reference": 0.9887
+     }
+    }
+   },
+   "kind": "rule_text",
+   "source": "endpoints/agentic_specs/endpoints_10_Agentic_Inference_README.md:420",
+   "note": "models named here for audit; paper guidance uses ranges"
+  },
+  "inline_threshold_range_pct": {
+   "value": [
+    52.36,
+    58.32
+   ],
+   "kind": "derived"
+  },
+  "swe_threshold_range_pct": {
+   "value": [
+    69.0,
+    96.4
+   ],
+   "kind": "derived"
+  },
+  "swe_num_instances": {
+   "value": 200,
+   "kind": "rule_text",
+   "source": "endpoints/agentic_specs/endpoints_10_Agentic_Inference_README.md:401"
+  },
+  "threshold_location_in_rules": {
+   "value": [
+    {
+     "loc": "endpoints/endpoints_policies_endpoints_rules.md:1375",
+     "text": "performance run and individually meet the model-specific inline threshold defined by the"
+    }
+   ],
+   "kind": "rule_text",
+   "note": "the rules defer threshold values to the reference implementation; no value in the rules"
+  },
+  "rules_threshold_values_present": {
+   "value": "not stated in source",
+   "kind": "metadata",
+   "note": "no inline or SWE-bench percentage threshold appears in the rules document"
+  },
+  "session_word_hits_in_rules": {
+   "value": 0,
+   "kind": "count"
+  },
+  "session_header_readme": {
+   "value": [
+    {
+     "loc": "endpoints/agentic_specs/endpoints_10_Agentic_Inference_README.md:5",
+     "text": "active conversation, and adds `X-Session-ID: <conversation_id>` on every request"
+    },
+    {
+     "loc": "endpoints/agentic_specs/endpoints_10_Agentic_Inference_README.md:6",
+     "text": "so a router can keep a conversation on the same backend."
+    }
+   ],
+   "kind": "rule_text",
+   "note": "the header carries the conversation id (not random); stated purpose: routing"
+  },
+  "salt_rationale_rules": {
+   "value": [
+    {
+     "loc": "endpoints/endpoints_policies_endpoints_rules.md:869",
+     "text": "salt guarantees that the only prefix two queries can share is the system prompt itself; any KV state"
+    },
+    {
+     "loc": "endpoints/endpoints_policies_endpoints_rules.md:889",
+     "text": "seed is declared in the run configuration. This makes the salt sequence reproducible across runs"
+    },
+    {
+     "loc": "endpoints/endpoints_policies_endpoints_rules.md:897",
+     "text": "how many times the dataset is replayed. (Storing salt in the dataset would lose uniqueness across"
+    }
+   ],
+   "kind": "rule_text"
+  },
+  "salt_entropy_rule": {
+   "value": [
+    {
+     "loc": "endpoints/endpoints_policies_endpoints_rules.md:887",
+     "text": "- **MUST** carry at least 64 bits of entropy per query."
+    }
+   ],
+   "kind": "rule_text"
+  },
+  "agentic_salt_readme": {
+   "value": [
+    {
+     "loc": "endpoints/agentic_specs/endpoints_10_Agentic_Inference_README.md:139",
+     "text": "deterministic `[salt: ...]` marker before the system prompt for the trajectory"
+    },
+    {
+     "loc": "endpoints/agentic_specs/endpoints_10_Agentic_Inference_README.md:141",
+     "text": "four hex characters. This restricts kv-cache reuse to:"
+    },
+    {
+     "loc": "endpoints/agentic_specs/endpoints_10_Agentic_Inference_README.md:143",
+     "text": "1. Fully allowed within a trajectory."
+    },
+    {
+     "loc": "endpoints/agentic_specs/endpoints_10_Agentic_Inference_README.md:145",
+     "text": "3. Disallowed across multiple iterations of dataset."
+    }
+   ],
+   "kind": "rule_text"
+  },
+  "agentic_salt_bits": {
+   "value": 16,
+   "kind": "derived",
+   "note": "hex characters x 4 bits; compare with the 64-bit per-query floor of rules s2.9.5.1; the rules' agentic note (rules line 926) says agentic benchmarks use benchmark-specific salting; whether the 64-bit floor applies to it is not stated in source"
+  },
+  "submission_rules_companion_present": {
+   "value": false,
+   "kind": "metadata",
+   "note": "False: the Endpoints submission/review process file is referenced (rules s1) but absent"
+  },
+  "rules_companion_submission_process": {
+   "value": [
+    {
+     "loc": "endpoints/endpoints_policies_endpoints_rules.md:6",
+     "text": "- Submission, review, and publication process: [endpoints_submission_rules.md](endpoints_submission_rules.md)"
+    }
+   ],
+   "kind": "rule_text"
+  },
+  "rules_inherit_general_submission": {
+   "value": [
+    {
+     "loc": "endpoints/endpoints_policies_endpoints_rules.md:7",
+     "text": "- General MLPerf submission rules (inherited where not overridden): [submission_rules.adoc](https://github.com/mlcommons/policies/blob/master/submission_rules.adoc)"
+    }
+   ],
+   "kind": "rule_text"
+  },
+  "review_committee_client_commit": {
+   "value": [
+    {
+     "loc": "endpoints/endpoints_policies_endpoints_rules.md:131",
+     "text": "accessible to the MLCommons review committee. Submitters MAY configure runtime behavior via the"
+    }
+   ],
+   "kind": "rule_text"
+  },
+  "review_mlc_peer_reproduction": {
+   "value": [
+    {
+     "loc": "endpoints/endpoints_policies_endpoints_rules.md:418",
+     "text": "- **By Any 3rd Party (MLC Peer):** A review committee member or designated auditor can reproduce the"
+    }
+   ],
+   "kind": "rule_text"
+  },
+  "review_methodology_objection": {
+   "value": [
+    {
+     "loc": "endpoints/endpoints_policies_endpoints_rules.md:862",
+     "text": "subject to Methodology objections during peer review even after disclosure."
+    },
+    {
+     "loc": "endpoints/endpoints_policies_endpoints_rules.md:1861",
+     "text": "YAML ([§8.3](#83-measurement-point-yaml)) and is subject to Methodology objection during peer"
+    },
+    {
+     "loc": "endpoints/endpoints_policies_endpoints_rules.md:2433",
+     "text": "> warmup documentation is grounds for a Methodology objection under"
+    },
+    {
+     "loc": "endpoints/endpoints_policies_endpoints_rules.md:2712",
+     "text": "| `dp_shortfall` | Present only where `DP` is lower than `floor(A_provisioned / A_replica)` ([§4.5.3](#453-normalized-metric)). Declares the `DP` actually run, the `DP` the formula gives, and the reason the further replica could not be form"
+    },
+    {
+     "loc": "endpoints/endpoints_policies_endpoints_rules.md:2828",
+     "text": "the benchmark's approved list — informs a Methodology objection under"
+    }
+   ],
+   "kind": "rule_text",
+   "note": "every line naming a Methodology objection during peer review"
+  },
+  "review_overrides_fixed": {
+   "value": [
+    {
+     "loc": "endpoints/endpoints_policies_endpoints_rules.md:2057",
+     "text": "Override declarations are fixed once peer review starts; see"
+    }
+   ],
+   "kind": "rule_text"
+  },
+  "review_manual_cross_submission": {
+   "value": [
+    {
+     "loc": "endpoints/endpoints_policies_endpoints_rules.md:2824",
+     "text": "- Cross-submission consistency for the same hardware platform."
+    }
+   ],
+   "kind": "rule_text"
+  },
+  "inference_submitters_nominate_audit": {
+   "value": [
+    {
+     "loc": "inference/inference_policies_inference_rules.adoc:111",
+     "text": "During the review process, a github issue shall be opened where submitters can nominate systems for audit. Each nomination shall contain a reason, such as new HW or SW, unusual or interesting features, performance outside of expectations, e"
+    }
+   ],
+   "kind": "rule_text",
+   "note": "Inference rules; Endpoints inherits the general MLPerf submission rules (rules_inherit_general_submission)"
+  },
+  "accuracy_inline_every_agentic_point": {
+   "value": [
+    {
+     "loc": "endpoints/endpoints_policies_endpoints_rules.md:2799",
+     "text": "| **Agentic inline accuracy** | Every submitted agentic performance point, including all submitter's-choice points, reports an inline score from its performance run and individually meets the model-specific threshold (§4.3). Missing, null, "
+    }
+   ],
+   "kind": "rule_text",
+   "note": "multi-turn (agentic) points only; reject if below threshold"
+  },
+  "accuracy_run_count": {
+   "value": [
+    {
+     "loc": "endpoints/endpoints_policies_endpoints_rules.md:2779",
+     "text": "| **Accuracy run count** | Exactly `N` accuracy validation results are present — 5 for non-agentic, 4 for agentic ([§4.3](#43-accuracy-metric)) — one per mandatory point, and none at a submitter's-choice point. Inline accuracy scores neithe"
+    }
+   ],
+   "kind": "rule_text",
+   "note": "single-turn 5 and agentic 4 separate accuracy validation results"
+  },
+  "accuracy_validation_mean": {
+   "value": [
+    {
+     "loc": "endpoints/endpoints_policies_endpoints_rules.md:2798",
+     "text": "| **Accuracy validation** | Validation results are present for all points required by §5.3 and satisfy the applicable single-turn or multi-turn gate in §4.3. For agentic benchmarks, the mean is over the four SWE-bench results only. | Reject"
+    }
+   ],
+   "kind": "rule_text"
+  },
+  "client_on_prem_definition": {
+   "value": [
+    {
+     "loc": "endpoints/endpoints_policies_endpoints_rules.md:123",
+     "text": "#### 2.1.1 Client on Prem (CoP)"
+    },
+    {
+     "loc": "endpoints/endpoints_policies_endpoints_rules.md:131",
+     "text": "accessible to the MLCommons review committee. Submitters MAY configure runtime behavior via the"
+    }
+   ],
+   "kind": "rule_text"
+  },
+  "client_over_network_definition": {
+   "value": [
+    {
+     "loc": "endpoints/endpoints_policies_endpoints_rules.md:147",
+     "text": "#### 2.1.2 Client over Network (CoN)"
+    },
+    {
+     "loc": "endpoints/endpoints_policies_endpoints_rules.md:150",
+     "text": "an endpoint accessed over the public Internet."
+    },
+    {
+     "loc": "endpoints/endpoints_policies_endpoints_rules.md:154",
+     "text": "- All timing measurements include public Internet network latency between the MLCommons client and"
+    }
+   ],
+   "kind": "rule_text"
+  },
+  "power_rationale_rules": {
+   "value": [
+    {
+     "loc": "endpoints/endpoints_policies_endpoints_rules.md:1479",
+     "text": "**Goal.** MLPerf Endpoints will transition to mandatory provisioned-power-based normalization of"
+    },
+    {
+     "loc": "endpoints/endpoints_policies_endpoints_rules.md:1482",
+     "text": "measured power as an additional normalization option."
+    },
+    {
+     "loc": "endpoints/endpoints_policies_endpoints_rules.md:1486",
+     "text": "- It is a good proxy for **total cost of ownership** (cost of acquisition + cost of operation). In"
+    },
+    {
+     "loc": "endpoints/endpoints_policies_endpoints_rules.md:1497",
+     "text": "- The prior **measured-power approach saw very limited uptake**, because it required additional"
+    },
+    {
+     "loc": "endpoints/endpoints_policies_endpoints_rules.md:1534",
+     "text": "**Why Tier 3 first.** The component-sum definition is less precise than nameplate power, but it"
+    }
+   ],
+   "kind": "rule_text"
+  }
+ }
+}

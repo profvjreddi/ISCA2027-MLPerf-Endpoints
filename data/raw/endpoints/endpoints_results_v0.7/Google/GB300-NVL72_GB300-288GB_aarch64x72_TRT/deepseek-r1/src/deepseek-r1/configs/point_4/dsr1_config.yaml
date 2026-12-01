@@ -1,0 +1,46 @@
+variables:
+  # Disagg topology for point_4 (concurrency=4).
+  # Source: REDACTED - 4 ctx (2 GPU each) + 8 gen (8 GPUs each) = 72 GPUs = 18 nodes.
+  NUM_CTX_SERVERS:
+    type: integer
+    value: 4
+  GPUS_PER_CTX_RANK:
+    type: integer
+    value: 2
+  NUM_GEN_SERVERS:
+    type: integer
+    value: 8
+  GPUS_PER_GEN_RANK:
+    type: integer
+    value: 8
+  TOTAL_GPUS:
+    description: "Aggregate GPU count: ctx + gen"
+    type: integer
+    value: ${{ variables.NUM_CTX_SERVERS * variables.GPUS_PER_CTX_RANK + variables.NUM_GEN_SERVERS * variables.GPUS_PER_GEN_RANK }}
+  NUM_FRONTEND_SERVERS:
+    type: integer
+    value: 4
+  BASE_PORT:
+    description: "Base port for ctx/gen trtllm-serve replicas"
+    type: integer
+    value: 30000
+  FRONTEND_PORT:
+    description: "Base port for frontend replicas"
+    type: integer
+    value: 8000
+
+  MODEL_PATH:
+    value: /home/mlperf_inference_storage/models/deepseek-r1/fp4-quantized-modelopt/deepseek_r1-torch-fp4
+  TRTLLM_YAML_CTX:
+    value: /work/NVIDIA/src/configs/GB300-NVL72_GB300-288GB_aarch64x72_TRT/deepseek-r1/point_4/server-ctx.yaml
+  TRTLLM_ENV_YAML_CTX:
+    value: /work/NVIDIA/src/configs/GB300-NVL72_GB300-288GB_aarch64x72_TRT/deepseek-r1/point_4/server-env.yaml
+  TRTLLM_YAML_GEN:
+    value: /work/NVIDIA/src/configs/GB300-NVL72_GB300-288GB_aarch64x72_TRT/deepseek-r1/point_4/server-gen.yaml
+  TRTLLM_ENV_YAML_GEN:
+    value: /work/NVIDIA/src/configs/GB300-NVL72_GB300-288GB_aarch64x72_TRT/deepseek-r1/point_4/server-env.yaml
+  ENDPOINT_CONFIG:
+    value: /work/NVIDIA/src/configs/GB300-NVL72_GB300-288GB_aarch64x72_TRT/deepseek-r1/point_4/client.yaml
+  ENDPOINT_ENV_YAML:
+    value: /work/NVIDIA/src/configs/GB300-NVL72_GB300-288GB_aarch64x72_TRT/deepseek-r1/point_4/endpoint_env.yaml
+

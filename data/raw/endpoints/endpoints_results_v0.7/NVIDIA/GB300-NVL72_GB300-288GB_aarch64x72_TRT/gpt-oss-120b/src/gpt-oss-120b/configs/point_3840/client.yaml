@@ -1,0 +1,62 @@
+# sil_dep4_sys3840_ng15_nc12_g256_c8_fe15: perf (~15min) + accuracy (aime25/gpqa/livecodebench). C=3840.
+# perf per-dataset mnt 10240 (KV-stable), accuracy 32768 (no CoT truncation).
+name: gpt-oss-120b-sil_dep4_sys3840_ng15_nc12_g256_c8_fe15
+version: '1.0'
+type: online
+timeout: 9000
+model_params:
+  name: /home/mlperf_inference_storage/models/gpt-oss/gpt-oss-120b
+  temperature: 1.0
+  top_p: 1.0
+  top_k: 0
+  max_new_tokens: 10240
+  streaming: 'on'
+datasets:
+- name: perf
+  type: performance
+  max_new_tokens: 10240
+  path: /home/mlperf_inference_storage/data/gpt-oss/v4/perf/perf_eval_ref.parquet
+  parser:
+    input_tokens: input_tokens
+- name: aime25::gptoss
+  type: accuracy
+  max_new_tokens: 32768
+  accuracy_config:
+    eval_method: pass_at_1
+    ground_truth: answer
+    extractor: boxed_math_extractor
+    num_repeats: 8
+- name: gpqa::gptoss
+  type: accuracy
+  max_new_tokens: 32768
+  accuracy_config:
+    eval_method: pass_at_1
+    ground_truth: ground_truth
+    extractor: abcd_extractor
+    num_repeats: 5
+- name: livecodebench::gptoss
+  type: accuracy
+  max_new_tokens: 32768
+  accuracy_config:
+    eval_method: code_bench_scorer
+    extractor: python_code_extractor
+    num_repeats: 3
+settings:
+  runtime:
+    min_duration_ms: 900000
+    max_duration_ms: 7200000
+    scheduler_random_seed: 42
+    dataloader_random_seed: 42
+    n_samples_to_issue: 321134
+  load_pattern:
+    type: concurrency
+    target_concurrency: 3840
+  client:
+    num_workers: 16
+    worker_initialization_timeout: 300.0
+    log_level: WARN
+    worker_gc_mode: disabled
+endpoint_config:
+  endpoints: []
+  api_type: openai_completions
+report_dir: ${SFLOW_TASK_OUTPUT_DIR}

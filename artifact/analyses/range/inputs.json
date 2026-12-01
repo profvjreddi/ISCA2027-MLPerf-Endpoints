@@ -1,0 +1,22 @@
+{
+ "unit": "range",
+ "script": "artifact/analyses/range/analysis.py",
+ "script_sha256": "ec18743b8b774f324c10eff7ad860d82f2400abe902a8afe26f5d4ba2883160f",
+ "written_by": "artifact/repro/write_unit_inputs.py from the artifact/reproduce.sh file trace",
+ "raw_inputs": {
+  "data/raw/hpc/mlperf_hpc_all_versions.csv": "a8d3ab5f1398da354c9b731f82c3be7436ddb67b685a48c52c5c45767a6fa58c",
+  "data/raw/inference/mlperf_inference_all_14_rounds_public.csv.gz": "0e78368a20df560353c3ecdd3c0c135d1f4fe91dd39cca17aa0c50ed905a162e",
+  "data/raw/mobile/mlperf_mobile_public.csv": "df59b39abfa29c5602d331d4f57899c0ff8c66113baf372c06161b7f75a70200",
+  "data/raw/storage/mlperf_storage_all_versions.csv": "fd08f2829384044514476ea83d80c0525fa17044cd3bdc0eaa8a61d7ccdcdc81",
+  "data/raw/tiny/mlperf_tiny_public.csv": "92d210e7b56a396d848dad28c4510f174b66ed75a9bf09eb1292e210c9fcd1a2",
+  "data/raw/training/mlperf_training_all_versions.csv": "d2f9a771f8294f8d1961838c67863a340a0c638c6a9691de961db14d4754cf04"
+ },
+ "artifact_inputs": {
+  "artifact/analyses/corpus/results.json": "8b56b3cef11bcdc1430b1cf3fb80cf7930a05e169adf3f728265dc3234bc325c",
+  "artifact/analyses/hwclass/hwclass_map.csv": "d55246a7ed294b849fd485e493237f1b8c98e874e7e7df477dbb72ffb2181744",
+  "artifact/analyses/hwclass/results.json": "5f146deb532d9d36348d4d29fef45b52c191c391c26c62027efe7a68339f031a"
+ },
+ "outputs": {
+  "artifact/analyses/range/results.json": "cecf1b8260ef1dbd57448eaafa146e01319d171cdc8ffd7e29edc3fe59cc6c06"
+ }
+}

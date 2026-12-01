@@ -1,0 +1,39 @@
+= Calibration and Weight Transformation
+
+== Overview
+
+CoreWeave's DeepSeek-R1 submission uses NVIDIA's published, pre-quantized checkpoint as-is;
+no custom calibration or weight transformation was performed by the submitter.
+
+* Model / Weights: `nvidia/DeepSeek-R1-0528-NVFP4-v2`
+  (https://huggingface.co/nvidia/DeepSeek-R1-0528-NVFP4-v2)
+* Precision: NVFP4 (`model_precision: nvfp4`), served with an FP8 KV cache
+* Serving stack: disaggregated TensorRT-LLM (`nvcr.io/nvidia/tensorrt-llm/release:1.3.0rc14`),
+  launched via the NVIDIA `nv-sflow` harness — identical to NVIDIA's submission
+* Target system: NVIDIA GB200 NVL72 (`NVIDIA_GB200_NVL72`; see the system JSON for details)
+
+== Speculative Decoding
+
+* Method: Multi-Token Prediction (MTP)
+* Number of next-token prediction layers: 3, reduced to 1 at `point_8192` and `point_16384`
+* The MTP head is part of the canonical DeepSeek-R1 architecture and was not fine-tuned or modified
+
+== Training and Fine-Tuning
+
+No retraining, fine-tuning, LoRA, adapter training, RLHF, or gradient-based weight update was
+applied for this submission.
+
+== Calibration Data
+
+The quantization/calibration procedure uses the calibration recipe associated with the
+submitted ModelOpt/TensorRT-LLM configuration. No benchmark performance or accuracy input
+data was manually encoded into the model weights, kernels, or serving configuration.
+
+== Accuracy Validation
+
+Each submitted Pareto point includes an accuracy result under:
+
+`pareto/NVIDIA_GB200_NVL72/deepseek_r1-torch-fp4/results/point_<concurrency>/results.json`
+(the `accuracy_scores` field).
+
+All submitted points meet the DeepSeek-R1 accuracy target used by the MLPerf Endpoints checker.

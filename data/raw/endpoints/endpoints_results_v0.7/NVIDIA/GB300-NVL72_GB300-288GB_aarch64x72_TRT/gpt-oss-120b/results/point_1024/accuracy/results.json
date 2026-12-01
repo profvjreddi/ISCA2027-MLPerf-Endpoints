@@ -1,0 +1,29 @@
+{
+  "aime25::gptoss": {
+    "dataset_name": "aime25::gptoss",
+    "num_samples": 30,
+    "extractor": "BoxedMathExtractor",
+    "ground_truth_column": "answer",
+    "score": 0.7791666666666667,
+    "n_repeats": 8,
+    "complete": true
+  },
+  "gpqa::gptoss": {
+    "dataset_name": "gpqa::gptoss",
+    "num_samples": 198,
+    "extractor": "ABCDExtractor",
+    "ground_truth_column": "ground_truth",
+    "score": 0.7525252525252525,
+    "n_repeats": 5,
+    "complete": true
+  },
+  "livecodebench::gptoss": {
+    "dataset_name": "livecodebench::gptoss",
+    "num_samples": 1055,
+    "extractor": "PythonCodeExtractor",
+    "ground_truth_column": null,
+    "score": 0.841390205371248,
+    "n_repeats": 3,
+    "complete": true
+  }
+}

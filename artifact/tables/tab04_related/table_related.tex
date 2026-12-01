@@ -1,0 +1,25 @@
+\providecommand{\cmY}{\CIRCLE}
+\providecommand{\cmP}{\LEFTcircle}
+\providecommand{\cmN}{\Circle}
+\begin{table}[t]
+  \centering
+  \caption{Serving benchmarks and tools ({\normalfont\cmY}~yes, {\normalfont\cmP}~partial, {\normalfont\cmN}~no).}
+  \label{tab:related-compare}
+  \footnotesize
+  \setlength{\tabcolsep}{1.5pt}
+  \renewcommand{\arraystretch}{1.0}
+  \begin{tabular}{@{}l c c c c c c c@{}}
+    \toprule
+    & Client- & Load & Multi- & Output & & Per-point & Peer \\
+    Benchmark & timed & sweep & turn & check & Power & config & review \\
+    \midrule
+    SPECpower~\cite{lange2009specpower}           & \cmN & \cmY & \cmN & \cmN & \cmY & \cmN & \cmY \\
+    MLPerf Inference~\cite{reddi2020mlperfinference} & \cmN & \cmN & \cmP & \cmY & \cmP & \cmN & \cmY \\
+    InferenceX~\cite{chen2025inferencemax}        & \cmY & \cmY & \cmY & \cmY & \cmP & \cmP & \cmN \\
+    GenAI-Perf~\cite{nvidia2026genaiperf}         & \cmY & \cmP & \cmP & \cmN & \cmP & \cmN & \cmN \\
+    \midrule
+    \textbf{Endpoints v1.0} & \cmY & \cmY & \cmY & \cmY & \cmP & \cmP & \cmY \\
+    \bottomrule
+  \end{tabular}
+  \par\smallskip\parbox{\columnwidth}{\scriptsize\raggedright \textit{Notes.} Power is yes when metered at every load point and partial when metering is optional (MLPerf Inference), from chip telemetry (InferenceX, GenAI-Perf), or a provisioned rating alone (Endpoints v1.0); multi-turn is partial for an optional mode or one single-stream replay; per-point config records parallelism, batching, and precision at each load point; peer review is formal review of each result by competing submitters.}
+\end{table}

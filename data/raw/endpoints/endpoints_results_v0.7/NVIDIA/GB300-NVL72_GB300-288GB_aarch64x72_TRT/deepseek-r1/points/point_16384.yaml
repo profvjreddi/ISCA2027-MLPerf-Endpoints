@@ -1,0 +1,54 @@
+concurrency: 16384
+region: high_throughput
+runtime_settings:
+  load_pattern: concurrency
+  target_concurrency: 16384
+  stream_all_chunks: true
+  min_duration_ms: 1000
+  n_samples_to_issue: 360000
+  runtime:
+    scheduler_random_seed: 42
+    dataloader_random_seed: 42
+dataset: dsr1-perf
+run_id: 20260606-100831
+is_pareto_optimal: true
+result_status: completed
+parallelism:
+  tp: null
+  gen_type: dep16-mtp3
+  num_gen_workers: 4
+  num_ctx_workers: 4
+  num_frontends: 4
+  gpus_per_gen: 16
+  gpus_per_ctx: 2
+  total_gpus: 72
+metrics:
+  tps_per_gpu: 6523.175157
+  tps_per_user_sys: 28.666297
+  tps_per_user_tpot: 31.127546
+  system_tps_derived: 469668.611335
+  osl_mean: 3749.417622
+  ttft_p50_ms: 535.731409
+  ttft_p95_ms: 19876.974528
+  ttft_p99_ms: 46294.987516
+  tpot_p50_ms: 32.125886
+  tpot_p95_ms: 37.320728
+  throughput_req_per_s: 125.264417
+  output_tps: 469668.611335
+  duration_s: 2873.920699
+  n_samples_completed: 360000
+source:
+  cluster: theia
+  source_repo: REDACTED
+  log_dir: rate-matching/dsr1/pareto-nvl72/c16384/runs/20260606-100831
+accuracy:
+  exact_match: 81.2899
+  livecodebench: 88.2521
+  status: pass
+warmup:
+  duration_s: 0
+  requests_issued: 0
+  requests_completed: 0
+  data_source: n/a
+  concurrency: 1
+  initialization_steps: []

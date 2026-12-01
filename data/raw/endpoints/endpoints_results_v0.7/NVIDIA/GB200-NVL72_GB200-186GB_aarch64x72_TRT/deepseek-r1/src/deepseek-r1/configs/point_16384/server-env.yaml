@@ -1,0 +1,33 @@
+# DSR1 disagg shared env vars — exported into every CTX and GEN srun step
+# by native-launch.sh (env_to_export flattens this file to KEY=VAL,...).
+# Settings here mirror nv-mlpinf's reference NVLink/UCX/GEMM-fusion tuning;
+# load-bearing flags are commented inline.
+
+# --- DSR1 model / TRT-LLM core ---
+TRTLLM_MOE_ENABLE_ALLTOALL_WITHOUT_ALLGATHER: '1'   # MoE alltoall without allgather pre-step
+TRTLLM_SERVER_DISABLE_GC: '1'                       # disable Python GC on the server proc (latency)
+TRTLLM_WORKER_DISABLE_GC: '1'                       # disable Python GC on worker procs (latency)
+TRTLLM_ENABLE_PDL: '1'                              # programmatic dependent launch (kernel launch overlap)
+
+# --- HuggingFace cache (REQUIRED for multi-node servers; see NVIDIA/src/sflow/README.md) ---
+# Shared, writable mount so every node of a multi-node (DEP) server shares the trust_remote_code
+# modules; the default per-node read-only /root/.cache makes multi-node gen workers fail on load.
+HF_HOME: /work/.hf_cache
+
+# --- NCCL / NVLink correctness ---
+NCCL_GRAPH_MIXING_SUPPORT: '0'                      # prevents segfaults in MNNVL memory operations + CUDA-graph deadlock on DeepEP path
+
+# --- UCX (KV cache transceiver between ctx and gen) ---
+UCX_CUDA_IPC_ENABLE_MNNVL: 'n'                      # disable MNNVL in UCX CUDA-IPC path
+# UCX rendezvous scheme. Switched from get_zcopy: get_zcopy caused KV-cache transfer hangs at C>=2048. put_zcopy per TRT-LLM's own hang advice and the GB300 branch.
+# Bare value with the note on its own line so no env-flattener can fold the comment into the value.
+UCX_RNDV_SCHEME: put_zcopy
+# UCX_TLS: '^posix'                                 # GB300 branch sets this to dodge an aws-cmh mm_posix /proc fd issue. Probably not needed on REDACTED — uncomment if same-node ctx+gen workers hit "mm_posix.c ... Permission denied" stalls.
+# UCX_LOG_LEVEL: 'info'                             # toggle on temporarily to see UCX transport selection per peer endpoint in worker rank logs. Off by default — at info level UCX is noisy enough to noticeably slow some runs.
+
+# --- NVLink-throughput perf knobs ---
+TRTLLM_GEMM_ALLREDUCE_FUSION_ENABLED: '1'           # fuse GEMM+allreduce kernels
+# TRTLLM_GEMM_ALLREDUCE_WORKSPACE_SIZE: <bytes>     # only set if profiling shows the fused path needs > default
+
+# --- Worker placement ---
+TLLM_NUMA_AWARE_WORKER_AFFINITY: '1'                # pin workers per NUMA node so each GPU talks over its local NVLink tree

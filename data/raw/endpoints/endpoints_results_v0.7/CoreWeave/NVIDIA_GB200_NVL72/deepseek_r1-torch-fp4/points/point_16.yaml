@@ -1,0 +1,29 @@
+concurrency: 16
+dataset: dsr1-perf
+region: low_latency
+runtime_settings:
+  load_pattern: concurrency
+  min_duration_ms: 1000
+  min_sample_count: 4300
+  runtime:
+    dataloader_random_seed: 42
+    max_duration_ms: 0
+    min_duration_ms: 1000
+    n_samples_to_issue: 4300
+    scheduler_random_seed: 42
+  stream_all_chunks: true
+  warmup:
+    concurrency: 1
+    data_source: n/a
+    duration_s: 0
+    initialization_steps: &id001 []
+    requests_completed: 0
+    requests_issued: 0
+warmup:
+  concurrency: 1
+  data_source: n/a
+  duration_s: 0
+  enabled: false
+  initialization_steps: *id001
+  requests_completed: 0
+  requests_issued: 0

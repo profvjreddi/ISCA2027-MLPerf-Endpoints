@@ -1,0 +1,937 @@
+# artifact/numbers/registry.yml: every data-derived number printed in the paper, one entry per number, in paper order.
+#
+# The paper writes each number as \val{key}. artifact/numbers/build_numbers.py reads this file, looks up each entry
+# in artifact/analyses/<unit>/results.json, formats it, and writes artifact/numbers/numbers.tex, which main.tex
+# inputs. No number in this file is typed: each entry only says where the value is and how to print it.
+#
+#   key     the name used in the paper, \val{key}
+#   unit    the analysis folder, artifact/analyses/<unit>/
+#   path    where the value sits inside that unit's results.json, starting at its "results" block:
+#           dotted field names, [i] for a list index, ["name"] for a field name holding dots or spaces
+#   format  how to print it (omitted when it prints as a plain integer):
+#             decimals  digits after the point
+#             sep       thousands separator, "{,}" or "," (as the surrounding text was typeset)
+#             scale     multiply first, e.g. 100 for a fraction printed as a percent
+#             offset    add before scaling, e.g. -1 for a ratio 1.041 printed as "4.1% above"
+#             abs       print the absolute value
+#             floor_to  round down to a multiple, for wording such as "more than 2,200"
+#   what    the quantity in plain words
+#
+# A number printed twice is one entry used twice. A value printed at two precisions has two entries.
+# To add or change a number: edit this file (or the analysis that computes the value), then run
+#   /usr/local/bin/python3 artifact/numbers/build_numbers.py
+# or the full artifact/reproduce.sh. See artifact/numbers/README.md.
+
+# ============================================================ sections/abstract.tex
+- key: corpus-results
+  unit: corpus
+  path: corpus_results_total.value.all_divisions
+  format: {sep: "{,}"}
+  what: published MLPerf results, all suites and divisions
+- key: corpus-submitters
+  unit: corpus
+  path: div_orgs.value.overall_normalized
+  what: distinct submitting organizations across all suites, names normalized
+- key: hpc-carryover-results
+  unit: corpus
+  path: hpc_carryover_results.value.total
+  what: HPC results left out of the corpus count because their metric values repeat an earlier round's result from the same submitter or system
+- key: hpc-carryover-closed
+  unit: corpus
+  path: hpc_carryover_results.value.closed
+  what: of those, Closed-division results
+- key: hpc-carryover-open
+  unit: corpus
+  path: hpc_carryover_results.value.open
+  what: of those, Open-division results
+- key: gen-peak-ratio-min-1d
+  unit: interactivity
+  path: gen_pairs_range.value.peak_ratio.min
+  format: {decimals: 1}
+  what: newer over older system throughput at peak, lowest of the three system-generation pairs (printed as "about")
+- key: gen-fast-ratio-min
+  unit: interactivity
+  path: gen_pairs_range.value.R_at_largest_shared_target.min
+  format: {decimals: 1}
+  what: newer over older system throughput at the fastest per-user target both curves reach, lowest of the three pairs
+- key: gen-fast-ratio-max
+  unit: interactivity
+  path: gen_pairs_range.value.R_at_largest_shared_target.max
+  format: {decimals: 1}
+  what: the same ratio, highest of the three pairs
+
+# ============================================================ sections/sec1_intro.tex
+- key: tpcc-approved-year
+  unit: impact
+  path: tpcc_approved_year.value
+  what: year TPC-C was approved (cited, tpc.org)
+- key: top500-first-year
+  unit: impact
+  path: top500_first_year.value
+  what: year of the first TOP500 list (cited, top500.org)
+- key: capex-2025-usd-billion
+  unit: impact
+  path: capex_2025_usd_billion.value
+  what: capital spending of the largest technology companies in 2025, USD billion (cited, IEA)
+- key: capex-growth-2026-pct
+  unit: impact
+  path: capex_growth_2026_pct.value
+  what: expected rise of that spending in 2026, percent (cited, IEA)
+- key: ai-dc-electricity-growth-2025-pct
+  unit: impact
+  path: ai_dc_electricity_growth_2025_pct.value
+  what: growth of electricity use by AI-focused data centers in 2025, percent (cited, IEA)
+- key: fp4-share-v50-pct
+  unit: lesson2
+  path: fp4_share_first_pct.value
+  format: {decimals: 1}
+  what: share of Closed datacenter Inference results naming 4-bit weights in v5.0, percent
+- key: fp4-share-v61-pct
+  unit: lesson2
+  path: fp4_share_last_pct.value
+  format: {decimals: 1}
+  what: the same share in v6.1, percent
+- key: inf-max-system-accelerators
+  unit: lesson3
+  path: 'systems_by_round.value["v6.1"].max'
+  what: accelerators in the largest Closed datacenter Inference system (v6.1)
+- key: ep-curves
+  unit: corpus
+  path: ep_curves_total.value
+  what: Endpoints load curves, v0.7 and v1.0
+- key: config-varies-split-curves
+  unit: findings-curves
+  path: e2_curves_declared_config_varies.excluding_src_doc_partition_and_no_accel_partition.value
+  what: curves (among those whose own per-point records give the accelerator split) that change at least one declared setting between load points
+- key: split-recorded-curves
+  unit: findings-curves
+  path: e2_curves_declared_config_varies.excluding_src_doc_partition_and_no_accel_partition.N
+  what: curves whose own per-point records give their accelerator split
+- key: split-varies-curves
+  unit: findings-curves
+  path: e2_curves_declared_config_varies.excluding_src_doc_partition_and_no_accel_partition.partition_varies
+  what: of those, curves that change the split itself
+- key: split-declared-curves
+  unit: findings-curves
+  path: e2_curves_declared_config_varies.excluding_src_doc_partition_and_no_accel_partition.split_declared
+  what: of the curves whose own per-point records give their accelerator partitioning, those that declare a prefill/decode split
+- key: split-declared-varies-curves
+  unit: findings-curves
+  path: e2_curves_declared_config_varies.excluding_src_doc_partition_and_no_accel_partition.split_declared_varies
+  what: of those, curves that change the prefill/decode split along the curve
+
+# ============================================================ sections/sec2_corpus.tex
+
+# Figure 2 caption
+- key: coverage-min-through-v50
+  unit: lesson1
+  path: coverage_mean_frac_min_through_v5_0.value
+  format: {decimals: 2}
+  what: lowest mean suite coverage of a Closed datacenter submitter, rounds v0.7 to v5.0
+- key: coverage-v51
+  unit: lesson1
+  path: 'coverage_mean_frac_after_v5_0.value["v5.1"]'
+  format: {decimals: 2}
+  what: mean suite coverage in v5.1
+- key: halflife-inference-months
+  unit: halflife
+  path: headline.value.inf_datacenter.halflife_months
+  what: model half-life of Closed datacenter Inference, months
+- key: halflife-training-months
+  unit: halflife
+  path: headline.value.trn.halflife_months
+  what: model half-life of MLPerf Training, months
+- key: halflife-spec-months
+  unit: halflife
+  path: headline.value.spec.halflife_months
+  what: model half-life of SPEC CPU, months
+- key: halflife-spec-family-months
+  unit: halflife
+  path: headline.value.spec_family.halflife_months
+  what: workload half-life of the SPEC family (SPEC benchmarks other than CPU, embedded, graphics), months
+- key: halflife-spec-family-ci-low-months
+  unit: halflife
+  path: headline.value.spec_family.ci95_workload_boot[0]
+  what: lower end of the SPEC family half-life's 95% workload-bootstrap interval, months
+- key: halflife-spec-family-ci-high-months
+  unit: halflife
+  path: headline.value.spec_family.ci95_workload_boot[1]
+  what: upper end of the SPEC family half-life's 95% workload-bootstrap interval, months
+- key: spec-family-workloads
+  unit: halflife
+  path: headline.value.spec_family.workloads
+  what: SPEC family benchmarks with sourced entry and exit months
+- key: halflife-tpc-months
+  unit: halflife
+  path: headline.value.tpc.halflife_months
+  what: workload half-life of TPC benchmarks, months
+- key: halflife-tpc-ci-low-months
+  unit: halflife
+  path: headline.value.tpc.ci95_workload_boot[0]
+  what: lower end of the TPC half-life's 95% workload-bootstrap interval (the upper end is not reached), months
+- key: tpc-workloads
+  unit: halflife
+  path: headline.value.tpc.workloads
+  what: TPC benchmarks with sourced entry and exit months
+- key: mt-peak-ttft-p99-median-s
+  unit: interactivity
+  path: mt_peak_ttft_p99_s.value.median
+  format: {decimals: 0}
+  what: median over multi-turn curves of the P99 time to first token at the peak-throughput point, seconds
+- key: mt-peak-ttft-p99-max-s
+  unit: interactivity
+  path: mt_peak_ttft_p99_s.value.max
+  format: {decimals: 0}
+  what: largest P99 time to first token at a multi-turn curve's peak-throughput point, seconds
+- key: gen-step-ratio-min
+  unit: interactivity
+  path: gen_pairs_range.value.R_step_at_largest_shared_target.min
+  format: {decimals: 2}
+  what: newer over older throughput at the fastest shared preset target, measured points only (best at the target or faster), lowest pair
+- key: gen-step-ratio-max
+  unit: interactivity
+  path: gen_pairs_range.value.R_step_at_largest_shared_target.max
+  format: {decimals: 2}
+  what: same, highest pair
+- key: matched-config-points
+  unit: stepcost
+  path: matched_config_ratios.value.n_points
+  what: load points (model and concurrency) where both curves of a pair declare the same layout key, drafter length, and trays
+- key: matched-config-ratio-min
+  unit: stepcost
+  path: matched_config_ratios.value.min
+  format: {decimals: 2}
+  what: newer over older throughput at matched declared configuration, lowest
+- key: matched-config-ratio-max
+  unit: stepcost
+  path: matched_config_ratios.value.max
+  format: {decimals: 2}
+  what: newer over older throughput at matched declared configuration, highest
+- key: retired-families
+  unit: lesson1
+  path: retired_n.value
+  what: retired Closed datacenter Inference model families
+- key: retired-ge-half-peak
+  unit: lesson1
+  path: retired_ge_half_peak_n.value
+  what: retired families whose last-round submitters were at least half their peak
+- key: spec-family-workloads-left-out
+  unit: halflife
+  path: spec_family_summary.value.workloads_left_out_n
+  what: SPEC family benchmarks left out because no source dates their entry or their retirement
+- key: tpc-workloads-left-out
+  unit: halflife
+  path: tpc_summary.value.workloads_left_out_n
+  what: TPC benchmarks left out because no source dates their entry or their retirement
+
+# Section II-A
+- key: inf-families
+  unit: lesson1
+  path: inf_families.value
+  what: Closed datacenter Inference model families
+- key: predictive-share-v31-pct
+  unit: suites_state
+  path: 'predictive_after_generative_era.value.inference_all_tracks.predictive_share_pct["v3.1"]'
+  format: {decimals: 1}
+  what: share of Inference results on predictive workloads in v3.1, percent
+- key: predictive-share-v61-pct
+  unit: suites_state
+  path: 'predictive_after_generative_era.value.inference_all_tracks.predictive_share_pct["v6.1"]'
+  format: {decimals: 1}
+  what: the same share in v6.1, percent
+
+# Section II-B
+- key: predictive-share-v61-whisper-generative-pct
+  unit: suites_state
+  path: 'sens_type_rules.value.s1.predictive_share_pct["v6.1"]'
+  format: {decimals: 1}
+  what: predictive share of Closed Inference results in v6.1 if Whisper counts as generative (rule s1)
+- key: corpus-system-names-floor
+  unit: corpus
+  path: div_systems.value.overall_names
+  format: {floor_to: 100, sep: "{,}"}
+  what: distinct system names across all suites, rounded down to hundreds (printed "more than")
+- key: inf-dc-submitters-v07
+  unit: corpus
+  path: 'inf_closed_dc_submitters_by_round.value["v0.7"]'
+  what: Closed datacenter Inference submitters in v0.7
+- key: inf-dc-submitters-v61
+  unit: corpus
+  path: 'inf_closed_dc_submitters_by_round.value["v6.1"]'
+  what: Closed datacenter Inference submitters in v6.1
+- key: accelerators-per-system-min
+  unit: range
+  path: accelerator_span_closed_hardware_lanes.value.min
+  what: fewest accelerators in a Closed system with accelerators
+- key: accelerators-per-system-max
+  unit: range
+  path: accelerator_span_closed_hardware_lanes.value.max
+  format: {sep: "{,}"}
+  what: most accelerators in a Closed system (Training)
+- key: spread-cross-submitter-pct
+  unit: spread
+  path: spread_all.value.ratio_median
+  format: {offset: -1, scale: 100, decimals: 1}
+  what: median spread of best results across submitters on the same accelerator and benchmark, percent above 1
+- key: spread-within-submitter-pct
+  unit: spread
+  path: within_org_spread.value.power_rows_removed.ratio_median
+  format: {offset: -1, scale: 100, decimals: 1}
+  what: median spread within one submitter's results in the same group, percent above 1
+
+# ============================================================ sections/sec3_lesson1.tex
+
+# Figure 3 caption
+- key: bw-large-llm-median-ratio
+  unit: lesson2
+  path: bvb_large_llm.value.median
+  format: {decimals: 2}
+  what: 'large LLMs: median of best result on the larger-memory part over best on the smaller part'
+- key: bw-ratio
+  unit: lesson2
+  path: rated_bw_ratio.value
+  format: {decimals: 2}
+  what: rated HBM bandwidth of the larger-memory part over the smaller part
+- key: capacity-ratio
+  unit: lesson2
+  path: capacity_ratio.value
+  format: {decimals: 2}
+  what: HBM capacity of the larger-memory part over the smaller part
+
+# Lesson 1
+- key: halflife-inference-ci-low-months
+  unit: halflife
+  path: 'headline.value.inf_datacenter.ci95_workload_boot[0]'
+  what: lower end of the 95% bootstrap interval of the Inference half-life, months
+- key: halflife-inference-ci-high-months
+  unit: halflife
+  path: 'headline.value.inf_datacenter.ci95_workload_boot[1]'
+  what: upper end of that interval, months
+- key: turnover-fisher-p
+  unit: generations
+  path: turnover_24_months_by_type.value.fisher_p_predictive_vs_generative
+  format: {decimals: 2}
+  what: Fisher exact p, predictive against generative workloads still measured 24 months after entry
+- key: turnover-predictive-alive
+  unit: generations
+  path: turnover_24_months_by_type_in_force.value.predictive.alive
+  what: predictive workloads still measured 24 months after entry, counting a workload as measured until the round after its last result (half-life convention)
+- key: turnover-predictive-followed
+  unit: generations
+  path: turnover_24_months_by_type_in_force.value.predictive.followed
+  what: predictive workloads that entered at least 24 months before the last round
+- key: turnover-generative-alive
+  unit: generations
+  path: turnover_24_months_by_type_in_force.value.generative.alive
+  what: generative workloads still measured 24 months after entry, same convention
+- key: turnover-generative-followed
+  unit: generations
+  path: turnover_24_months_by_type_in_force.value.generative.followed
+  what: generative workloads that entered at least 24 months before the last round
+- key: turnover-fisher-p-in-force
+  unit: generations
+  path: turnover_24_months_by_type_in_force.value.fisher_p_predictive_vs_generative
+  format: {decimals: 2}
+  what: Fisher exact p for those counts, predictive against generative (half-life exit convention; turnover-fisher-p is the last-round sensitivity)
+- key: median-families-after-v50
+  unit: lesson1
+  path: after_v5_0_ranges.value.median_families_per_submitter.max
+  what: median families a Closed datacenter submitter ran, rounds v5.1 to v6.1 (the same in each round)
+- key: families-offered-after-v50-min
+  unit: lesson1
+  path: after_v5_0_ranges.value.families_offered.min
+  what: fewest Closed datacenter families offered in a round from v5.1 on (printed "or more")
+
+# ============================================================ sections/sec3_lesson2.tex
+- key: bw-large-llm-comparisons
+  unit: lesson2
+  path: bvb_large_llm.value.n
+  what: large-LLM comparisons where both parts ran the same model, round, and scenario on one node
+- key: bw-large-llm-same-submitter-median-ratio
+  unit: lesson2
+  path: ss_large_llm.value.median
+  format: {decimals: 2}
+  what: 'large LLMs, within one submitter: median larger-memory over smaller-memory throughput'
+- key: bw-non-llm-median-ratio
+  unit: lesson2
+  path: bvb_non_llm.value.median
+  format: {decimals: 2}
+  what: 'non-LLM workloads: median best-against-best ratio'
+- key: llama2-70b-v61-target-pct
+  unit: lesson2
+  path: 'rules_v61_dc_accuracy_targets_pct.value["llama2-70b"][0]'
+  format: {decimals: 1}
+  what: Llama 2 70B's only Closed datacenter quality target in the v6.1 rules, percent of reference (cited rule)
+- key: weight-precision-strings-v61
+  unit: lesson2
+  path: 'wdt_distinct_strings.value["v6.1"]'
+  what: distinct entries in Inference's free-text weight-precision field, v6.1
+
+# ============================================================ sections/sec3_lesson3.tex
+- key: inf-max-single-node-accelerators-v40
+  unit: lesson3
+  path: max_system_early_v07_v40.value
+  what: accelerators in the largest Inference system, v0.7 to v4.0 (all single node)
+- key: gen-results-ge72-v61-pct
+  unit: generations
+  path: ge72_by_type_and_era.value.generative.stateful.pct
+  format: {decimals: 1}
+  what: share of Closed datacenter results for generative workloads on 72 or more accelerators, stateful era (v6.1), percent
+- key: multinode-tray-rack-systems-v61
+  unit: lesson3
+  path: multinode_systems_last_round.value.tray_within_one_rack
+  what: v6.1 multi-node systems that are trays inside one rack
+- key: multinode-systems-v61
+  unit: lesson3
+  path: multinode_systems_last_round.value.systems
+  what: v6.1 multi-node systems
+
+# ============================================================ sections/sec3_lesson4.tex
+- key: power-share-peak-pct
+  unit: lesson4
+  path: cdc_power_share_peak.value.pct
+  format: {decimals: 1}
+  what: peak share of Closed datacenter results with power (v2.0), percent
+- key: metered-max-accelerators
+  unit: lesson4
+  path: 'max_metered_acc_range.value[1]'
+  what: most accelerators in a metered Inference system (one node)
+- key: server-over-offline-pct
+  unit: lesson4
+  path: so_all.value.thr_median
+  format: {scale: 100}
+  what: median Server throughput as a share of Offline throughput on metered systems, percent
+- key: maxq-throughput-loss-pct
+  unit: lesson4
+  path: maxq_pairs.value.ratio_median_dedup
+  format: {offset: -1, scale: 100, abs: true}
+  what: median throughput given up by energy-tuned configurations against the same submitter's best untuned one, percent
+
+# ============================================================ sections/sec4_endpoints.tex
+
+# Section IV-A (rule constants are cited documents captured in source_facts)
+- key: rule-curve-max-points
+  unit: source_facts
+  path: 'curve_point_cap_rationale.value[0]'
+  what: most load points a curve may hold (rules)
+- key: rule-min-points-multiturn
+  unit: endpoints
+  path: min_points.value.agentic
+  what: fewest load points in a multi-turn curve (rules)
+- key: rule-min-points-single-turn
+  unit: endpoints
+  path: min_points.value.single_turn
+  what: fewest load points in a single-turn curve (rules)
+- key: rule-ultralow-cmin-low
+  unit: source_facts
+  path: 'ultra_low_cmin_max.value[0]'
+  what: concurrency at which the ultra-low region starts (rules)
+- key: rule-cmin-max
+  unit: source_facts
+  path: 'ultra_low_cmin_max.value[1]'
+  what: largest allowed C_min (rules)
+- key: rule-agentic-min-duration-low-s
+  unit: source_facts
+  path: 'agentic_min_duration_low_s.value[2]'
+  what: example minimum run duration for agentic points at low concurrency, seconds (rules)
+- key: rule-agentic-low-conc-from
+  unit: source_facts
+  path: 'agentic_min_duration_low_s.value[0]'
+  what: lowest concurrency of that duration band (rules)
+- key: rule-agentic-low-conc-to
+  unit: source_facts
+  path: 'agentic_min_duration_low_s.value[1]'
+  what: highest concurrency of that duration band (rules)
+- key: rule-agentic-min-duration-high-s
+  unit: source_facts
+  path: 'agentic_min_duration_high_s.value[1]'
+  format: {sep: ","}
+  what: example minimum run duration above that band, seconds (rules)
+- key: rule-agentic-high-conc-above
+  unit: source_facts
+  path: 'agentic_min_duration_high_s.value[0]'
+  what: concurrency above which the longer duration applies (rules)
+- key: e2e-rate-matches-client-points
+  unit: endpoints
+  path: e2e_interactivity_equals_osl_over_client_latency_points.value
+  what: v1.0 points whose published per-user rate equals output tokens over the client-recorded latency (all of them)
+- key: single-turn-points
+  unit: endpoints
+  path: n_single_turn_points.value
+  what: v1.0 single-turn load points
+
+# Section IV-C
+- key: agentic-dataset-conversations
+  unit: source_facts
+  path: 'agentic_dataset_trajectories.value[0]'
+  what: conversations in the fixed multi-turn dataset (client documentation)
+- key: mean-turns-per-conversation
+  unit: session_workload
+  path: mean_assistant_turns_per_session.value
+  what: mean model turns per conversation, by our count of the run files
+- key: rule-query-tag-min-bits
+  unit: source_facts
+  path: 'per_query_tag_min_bits.value[0]'
+  what: minimum size of the per-query tag, bits (rules)
+
+# Figure 7 caption
+- key: accelerators-per-tray
+  unit: findings-curves
+  path: 'e2_nodes_are_4acc_trays.value[0]'
+  what: accelerators per compute tray on the tray platforms (every declared tray)
+
+# Section IV-D (reference-client documentation, captured in source_facts)
+- key: client-ttft-bias-low-us
+  unit: source_facts
+  path: 'ttft_zmq_bias_us.value[0]'
+  what: low end of the documented TTFT bias from the ZMQ round trip, microseconds
+- key: client-ttft-bias-high-us
+  unit: source_facts
+  path: 'ttft_zmq_bias_us.value[1]'
+  what: high end of that bias, microseconds
+- key: client-query-chars
+  unit: source_facts
+  path: 'client_offline_query_size_chars.value[1]'
+  format: {sep: ","}
+  what: characters per query in the client capacity test
+- key: client-offline-kqps
+  unit: source_facts
+  path: 'client_offline_qps_k_and_workers.value[0]'
+  what: non-streaming client capacity, thousand queries per second
+- key: client-offline-workers
+  unit: source_facts
+  path: 'client_offline_qps_k_and_workers.value[1]'
+  what: worker processes in that test
+- key: client-overhead-us
+  unit: source_facts
+  path: 'client_per_request_overhead_us.value[0]'
+  what: client overhead per request in each worker, microseconds
+- key: client-streaming-kqps-x86
+  unit: source_facts
+  path: 'client_streaming_send_qps_k.value[0]'
+  format: {decimals: 1}
+  what: streaming send rate on the x86 server, thousand queries per second
+- key: client-streaming-kqps-arm
+  unit: source_facts
+  path: 'client_streaming_send_qps_k.value[2]'
+  what: streaming send rate on the Arm server, thousand queries per second
+- key: multitray-domain-accelerators
+  unit: endpoints
+  path: 'multitray_scaleup_domain_sizes.value[0]'
+  what: accelerators in the scale-up domain of every multi-tray point
+
+# Section IV-E
+- key: curves-stated-kw
+  unit: endpoints
+  path: curves_with_stated_kw.value
+  what: v1.0 curves whose submitter states the provisioned rating
+- key: curves-computed-kw
+  unit: endpoints
+  path: curves_without_stated_kw.value
+  what: v1.0 curves whose rating is computed from the declared components
+- key: rule-overhead-liquid-pct
+  unit: endpoints
+  path: overhead_percent.value.liquid
+  what: rating overhead for liquid cooling, percent (rules)
+- key: rule-overhead-air-pct
+  unit: endpoints
+  path: overhead_percent.value.air
+  what: rating overhead for air cooling, percent (rules)
+
+# Section IV-F
+- key: rule-embargo-max-days
+  unit: source_facts
+  path: 'embargo_max_days.value[0]'
+  what: longest embargo after review, days (policies)
+- key: rule-review-window-days
+  unit: source_facts
+  path: 'review_window_days.value[0]'
+  what: days reviewers have to file objections (policies)
+- key: rule-objection-resolution-days
+  unit: source_facts
+  path: 'objection_resolution_days.value[0]'
+  what: day by which objections are resolved or escalate (policies)
+
+# ============================================================ sections/sec5a_findings.tex
+- key: ep-points
+  unit: corpus
+  path: ep_points_total.value
+  what: Endpoints load points, v0.7 and v1.0
+- key: ep-curves-v10
+  unit: corpus
+  path: 'ep_by_release.value["v1.0"].curves'
+  what: Endpoints v1.0 load curves
+- key: fig7-curves-drawn
+  unit: interactivity
+  path: dominated_points_drawn.value.curves_drawn
+  what: multi-turn curves drawn in Figure 7 (all but the CPU curve)
+- key: multiturn-curves
+  unit: interactivity
+  path: dominated_points_drawn.value.curves_multiturn
+  what: v1.0 multi-turn curves
+- key: ep-curves-v07
+  unit: corpus
+  path: 'ep_by_release.value["v0.7"].curves'
+  what: Endpoints v0.7 load curves (all single-turn)
+- key: fig7-dominated-points
+  unit: interactivity
+  path: dominated_points_drawn.value.points
+  what: dominated (hollow) points among the curves drawn in Figure 7
+- key: fig7-dominated-curves
+  unit: interactivity
+  path: dominated_points_drawn.value.curves
+  what: curves that hold those points
+
+# Share of peak kept at 100 tok/s per user, by model (multi-turn curves that reach that rate)
+- key: qwen-frac-peak-interp-min
+  unit: interactivity
+  path: 'frac_peak_range_by_model.value["100"]["35B MoE (3B active)"].interp.min'
+  format: {decimals: 2}
+  what: 'Qwen3.6-35B-A3B curves: lowest share of peak kept at 100 tok/s per user, interpolated'
+- key: qwen-frac-peak-interp-max
+  unit: interactivity
+  path: 'frac_peak_range_by_model.value["100"]["35B MoE (3B active)"].interp.max'
+  format: {decimals: 2}
+  what: the same, highest
+- key: deepseek-frac-peak-interp-min
+  unit: interactivity
+  path: 'frac_peak_range_by_model.value["100"]["552B MoE"].interp.min'
+  format: {decimals: 2}
+  what: 'DeepSeek-V4.1-Flash curves: lowest share of peak kept at 100 tok/s per user, interpolated'
+- key: deepseek-frac-peak-interp-max
+  unit: interactivity
+  path: 'frac_peak_range_by_model.value["100"]["552B MoE"].interp.max'
+  format: {decimals: 2}
+  what: the same, highest
+- key: kimi-frac-peak-interp-min
+  unit: interactivity
+  path: 'frac_peak_range_by_model.value["100"]["largest MoE"].interp.min'
+  format: {decimals: 2}
+  what: 'Kimi K3 curves: lowest share of peak kept at 100 tok/s per user, interpolated'
+- key: kimi-frac-peak-interp-max
+  unit: interactivity
+  path: 'frac_peak_range_by_model.value["100"]["largest MoE"].interp.max'
+  format: {decimals: 2}
+  what: the same, highest
+- key: qwen-frac-peak-step-min
+  unit: interactivity
+  path: 'frac_peak_range_by_model.value["100"]["35B MoE (3B active)"].step.min'
+  format: {decimals: 2}
+  what: 'Qwen3.6-35B-A3B curves: lowest share of peak at 100 tok/s per user, official step function'
+- key: qwen-frac-peak-step-max
+  unit: interactivity
+  path: 'frac_peak_range_by_model.value["100"]["35B MoE (3B active)"].step.max'
+  format: {decimals: 2}
+  what: the same, highest
+- key: deepseek-frac-peak-step-min
+  unit: interactivity
+  path: 'frac_peak_range_by_model.value["100"]["552B MoE"].step.min'
+  format: {decimals: 2}
+  what: 'DeepSeek-V4.1-Flash curves: lowest share of peak at 100 tok/s per user, step function'
+- key: deepseek-frac-peak-step-max
+  unit: interactivity
+  path: 'frac_peak_range_by_model.value["100"]["552B MoE"].step.max'
+  format: {decimals: 2}
+  what: the same, highest
+- key: kimi-frac-peak-step-min
+  unit: interactivity
+  path: 'frac_peak_range_by_model.value["100"]["largest MoE"].step.min'
+  format: {decimals: 2}
+  what: 'Kimi K3 curves: lowest share of peak at 100 tok/s per user, step function'
+- key: kimi-frac-peak-step-max
+  unit: interactivity
+  path: 'frac_peak_range_by_model.value["100"]["largest MoE"].step.max'
+  format: {decimals: 2}
+  what: the same, highest
+
+# Section V-B
+- key: gen-peak-ratio-min
+  unit: interactivity
+  path: gen_pairs_range.value.peak_ratio.min
+  format: {decimals: 2}
+  what: newer over older system throughput at peak, lowest of the three pairs
+- key: gen-peak-ratio-max
+  unit: interactivity
+  path: gen_pairs_range.value.peak_ratio.max
+  format: {decimals: 2}
+  what: the same, highest of the three pairs
+- key: h1-margin
+  unit: interactivity
+  path: H1_margin.value
+  format: {decimals: 1}
+  what: 'pre-registered test threshold: ratio at the fastest shared target over the ratio of peaks'
+- key: gen-kw-ratio
+  unit: interactivity
+  path: gen_pairs_range.value.kw_ratio.min
+  format: {decimals: 1}
+  what: newer over older provisioned rating (the same in all three pairs; printed as "about")
+- key: gen-per-kw-peak-ratio-min
+  unit: interactivity
+  path: gen_pairs_range.value.per_point_kw_peak_ratio.min
+  format: {decimals: 1}
+  what: 'per rated kW (each point''s rating scaled by engaged nodes): newer over older at peak, lowest pair (printed as "about"; all three round to it)'
+- key: gen-per-kw-fast-ratio-min
+  unit: interactivity
+  path: gen_pairs_range.value.per_point_kw_R_at_largest_shared_target.min
+  format: {decimals: 2}
+  what: 'per rated kW: newer over older at the fastest shared per-user target, lowest pair'
+- key: gen-per-kw-fast-ratio-max
+  unit: interactivity
+  path: gen_pairs_range.value.per_point_kw_R_at_largest_shared_target.max
+  format: {decimals: 2}
+  what: the same, highest pair
+
+# ============================================================ sections/sec5b_findings.tex
+
+# Figure 8 caption
+- key: fig8-points
+  unit: findings-curves
+  path: e2_figb_curve.value.n_points
+  what: load points of the Figure 8 curve (Sub-A, HBM4 tray, Kimi K3)
+- key: fig8-provisioned-accelerators
+  unit: findings-curves
+  path: e2_figb_curve.value.accelerators_provisioned
+  what: accelerators the Figure 8 curve's power rating covers
+- key: fig8-partition-changes
+  unit: findings-curves
+  path: e2_figb_curve.value.partition_changes
+  what: times the prefill and decode pools change between neighboring points of the Figure 8 curve
+- key: fig8-steps
+  unit: findings-curves
+  path: e2_figb_curve_steps.value
+  what: moves between neighboring load points of the Figure 8 curve
+- key: fig8-concurrency-a
+  unit: pools_inuse
+  path: 'fig7_curve_points.value[7].concurrency'
+  what: concurrency of the eighth point of the Figure 8 curve
+- key: fig8-concurrency-b
+  unit: pools_inuse
+  path: 'fig7_curve_points.value[8].concurrency'
+  what: concurrency of the ninth point, a separate published point
+
+# Section V-C
+- key: config-curves-total
+  unit: findings-curves
+  path: e2_curves_declared_config_varies.N_curves
+  what: Endpoints curves examined for per-point settings, both releases
+- key: config-recorded-curves
+  unit: findings-curves
+  path: e2_curves_declared_config_varies.N
+  what: curves that record at least one setting per load point
+- key: config-varies-curves
+  unit: findings-curves
+  path: e2_curves_declared_config_varies.value
+  what: of those, curves that change a recorded setting along the curve
+- key: config-recorded-curves-point-files
+  unit: findings-curves
+  path: e2_curves_declared_config_varies.per_point_files_only.N
+  what: curves that record at least one setting per load point from point.yaml and system_desc.json alone (no src README or recipe documents)
+- key: config-varies-curves-point-files
+  unit: findings-curves
+  path: e2_curves_declared_config_varies.per_point_files_only.value
+  what: of those, curves that change a recorded setting along the curve
+- key: fig8-accelerators-in-use
+  unit: pools_inuse
+  path: fig7_min_in_pools.value
+  what: accelerators in use on the Figure 8 points below the provisioned size (fewest in use on that curve)
+- key: trays-in-use-points
+  unit: pools_inuse
+  path: all_v10_nodes_used_declared_points.value
+  what: v1.0 points that report trays in use
+- key: v10-points
+  unit: endpoints
+  path: n_points.value
+  what: v1.0 load points
+- key: below-provisioned-points
+  unit: pools_inuse
+  path: all_v10_nodes_used_below_provisioned_points.value
+  what: of those, points on fewer trays than provisioned
+- key: fig8-trays-in-use
+  unit: findings-curves
+  path: 'e2_figb_curve.value.nodes_used_values[0]'
+  what: fewest trays in use on a Figure 8 point
+- key: fig8-trays-provisioned
+  unit: findings-curves
+  path: e2_figb_curve.value.nodes_provisioned
+  what: trays the Figure 8 curve provisions
+
+# Section V-D
+- key: multiturn-points
+  unit: endpoints
+  path: n_agentic_points.value
+  what: v1.0 multi-turn load points
+- key: input-length-curves
+  unit: findings-work
+  path: e4_curves_with_input_length.value
+  what: curves whose points count input tokens
+- key: input-over-output-min
+  unit: findings-work
+  path: 'e4_input_over_output_range.value[0]'
+  what: lowest ratio of a turn's input to its output tokens on those points
+- key: input-over-output-max
+  unit: findings-work
+  path: 'e4_input_over_output_range.value[1]'
+  what: highest such ratio
+- key: kimi-worker-configs
+  unit: findings-work
+  path: e6_distinct_configs_with_host_kv.N
+  what: distinct Kimi K3 worker configurations
+- key: kimi-host-kv-configs
+  unit: findings-work
+  path: e6_distinct_configs_with_host_kv.value
+  what: of those, configurations that reserve a host-DRAM KV tier
+
+# Section V-E
+- key: loopback-points
+  unit: endpoints
+  path: endpoint_url_kinds_points.value.loopback
+  what: v1.0 points whose client reached the server through a loopback address
+- key: multiturn-max-accelerators
+  unit: generations
+  path: gen3_ge72_curves.value.max_accelerators
+  what: most accelerators used by a multi-turn curve
+- key: multiturn-curves-72-domain
+  unit: generations
+  path: gen3_curves_on_72way_domain_hardware.value.k
+  what: multi-turn curves on hardware built around a 72-accelerator domain
+- key: multiturn-curves-gen3
+  unit: generations
+  path: gen3_curves_on_72way_domain_hardware.value.n
+  what: v1.0 multi-turn curves (denominator of the 72-accelerator-domain count)
+- key: top-vendor-curves
+  unit: findings-work
+  path: e8_curves_top_vendor.value
+  what: v1.0 curves on the most common accelerator vendor
+- key: v10-curves
+  unit: endpoints
+  path: n_curves.value
+  what: v1.0 load curves (endpoints unit)
+- key: overlay-35b-max-fold
+  unit: interactivity
+  path: 'overlays.value["Sub-A | Acc-1 | 35B MoE (3B active) | C0  vs  Sub-B | Acc-1 | 35B MoE (3B active) | C0"].max_fold_difference'
+  format: {decimals: 2}
+  what: largest fold difference between two submitters' HBM3e-tray Qwen3.6-35B-A3B curves at matched per-user rate
+- key: overlay-552b-max-fold
+  unit: interactivity
+  path: 'overlays.value["Sub-A | Acc-1 | 552B MoE | C0  vs  Sub-B | Acc-1 | 552B MoE | C0"].max_fold_difference'
+  format: {decimals: 2}
+  what: the same for DeepSeek-V4.1-Flash
+- key: overlay-largest-max-fold
+  unit: interactivity
+  path: 'overlays.value["Sub-A | Acc-1 | largest MoE | C0  vs  Sub-B | Acc-1 | largest MoE | C0"].max_fold_difference'
+  format: {decimals: 2}
+  what: the same for Kimi K3 (the widest shared-dataset pair)
+- key: gen-window-share-bracket-min-pct
+  unit: interactivity
+  path: gen_pairs_range.value.window_share_bracketing_points.min
+  format: {scale: 100}
+  what: lowest timed-window turn share, percent, among the measured points the fast-rate generation ratios interpolate between
+- key: gen-window-share-bracket-max-pct
+  unit: interactivity
+  path: gen_pairs_range.value.window_share_bracketing_points.max
+  format: {scale: 100}
+  what: highest such share, percent
+- key: gen-target-top-tok-s
+  unit: interactivity
+  path: targets_top_tok_s_user.value
+  what: top of the pre-set per-user target grid, tokens per second per user (the fastest target a generation pair can share)
+- key: official-dataset-curves
+  unit: interactivity
+  path: official_dataset_hash_curves.value
+  what: multi-turn curves whose package carries the official dataset hash
+- key: rating-paths-gap-pct
+  unit: findings-work
+  path: e7_same_tray_ratio_minus_1.value
+  format: {decimals: 1, scale: 100}
+  what: difference between the rack-scaled and component-sum ratings of the same tray, percent
+- key: drain-throughput-median
+  unit: session_workload
+  path: drain_bias_throughput.value.W_median
+  format: {decimals: 2}
+  what: median multi-turn throughput counting the drain, as a share of the published value
+- key: drain-throughput-min
+  unit: session_workload
+  path: drain_bias_throughput.value.W_min
+  format: {decimals: 2}
+  what: lowest such share
+- key: timed-window-share-min-pct
+  unit: endpoints
+  path: timed_window_turn_share.value.min
+  format: {scale: 100}
+  what: lowest share of issued turns inside the timed window over the v1.0 multi-turn points, percent
+- key: timed-window-share-median-pct
+  unit: endpoints
+  path: timed_window_turn_share.value.median
+  format: {scale: 100}
+  what: median such share, percent
+- key: timed-window-share-median
+  unit: endpoints
+  path: timed_window_turn_share.value.median
+  format: {decimals: 3}
+  what: median such share, as a fraction
+
+# ============================================================ sections/sec6_discussion.tex
+- key: steady-state-unset-points
+  unit: endpoints
+  path: single_turn_points_steady_state_setting_absent.value
+  what: single-turn points whose configuration leaves steady-state detection unset (all of them)
+- key: git-sha-null-points
+  unit: endpoints
+  path: result_summary_git_sha_null_points.value
+  what: v1.0 result summaries whose client commit field (git_sha) is empty
+- key: git-sha-points-total
+  unit: endpoints
+  path: result_summary_git_sha_null_points.N
+  what: v1.0 result summaries examined (all load points)
+- key: target-cohort-10c1-curves
+  unit: endpoints
+  path: curves_target_cohort_2026_10_c1.value
+  what: v1.0 curves whose points name 2026-10-C1 as their target cohort
+- key: precision-strings-v10
+  unit: endpoints
+  path: point_yaml_model_precision_distinct.value
+  what: distinct strings in the per-point weight-precision field, v1.0
+- key: precision-unstated-points
+  unit: endpoints
+  path: point_yaml_precision_unstated_points.value
+  what: v1.0 points where that field is unspecified
+- key: precision-empty-curves
+  unit: lesson2
+  path: ep_v10_submissions_no_precision.value
+  what: v1.0 curves whose system description leaves weight precision empty
+- key: weight-dtype-unnamed-curves
+  unit: endpoints
+  path: sysdesc_weight_dtype_unnamed_curves.value
+  what: v1.0 curves whose system description weight_dtype names no weight precision (empty or "unspecified")
+- key: curve-timed-hours-min
+  unit: curve_cost
+  path: 'timed_hours_range.value[0]'
+  format: {decimals: 1}
+  what: shortest summed timed window of one v1.0 curve, hours
+- key: curve-timed-hours-max
+  unit: curve_cost
+  path: 'timed_hours_range.value[1]'
+  format: {decimals: 1}
+  what: longest such window (the CPU curve), hours
+- key: curve-timed-hours-median
+  unit: curve_cost
+  path: timed_hours_median.value
+  format: {decimals: 1}
+  what: median such window, hours
+- key: accelerator-curves
+  unit: curve_cost
+  path: accelerator_hours_total.N
+  what: v1.0 curves on accelerators
+- key: accelerator-hours-total
+  unit: curve_cost
+  path: accelerator_hours_total.value
+  format: {sep: "{,}"}
+  what: provisioned accelerator-hours over the timed windows of those curves
+- key: rule-repro-margin-independent-pct
+  unit: source_facts
+  path: 'repro_margin_independent_pct.value[0]'
+  what: reproducibility margin on independent hardware, percent (policies)
+- key: rule-repro-margin-same-system-pct
+  unit: source_facts
+  path: 'repro_margin_same_system_pct.value[0]'
+  what: reproducibility margin on the same system, percent (policies)

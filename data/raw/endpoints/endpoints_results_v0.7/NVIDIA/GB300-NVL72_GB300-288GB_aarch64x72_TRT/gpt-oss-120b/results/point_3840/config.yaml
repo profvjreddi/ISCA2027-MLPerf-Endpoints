@@ -1,0 +1,89 @@
+name: gpt-oss-120b-sil_dep4_sys3840_ng15_nc12_g256_c8_fe15
+version: '1.0'
+type: online
+model_params:
+  name: /home/mlperf_inference_storage/models/gpt-oss/gpt-oss-120b
+  temperature: 1.0
+  top_k: 0
+  top_p: 1.0
+  max_new_tokens: 10240
+  streaming: 'on'
+datasets:
+- name: perf
+  type: performance
+  path: /home/mlperf_inference_storage/data/gpt-oss/v4/perf/perf_eval_ref.parquet
+  max_new_tokens: 10240
+  parser:
+    input_tokens: input_tokens
+- name: aime25::gptoss
+  type: accuracy
+  max_new_tokens: 32768
+  accuracy_config:
+    eval_method: pass_at_1
+    ground_truth: answer
+    extractor: boxed_math_extractor
+    num_repeats: 8
+- name: gpqa::gptoss
+  type: accuracy
+  max_new_tokens: 32768
+  accuracy_config:
+    eval_method: pass_at_1
+    ground_truth: ground_truth
+    extractor: abcd_extractor
+    num_repeats: 5
+- name: livecodebench::gptoss
+  type: accuracy
+  max_new_tokens: 32768
+  accuracy_config:
+    eval_method: code_bench_scorer
+    extractor: python_code_extractor
+    num_repeats: 3
+settings:
+  runtime:
+    min_duration_ms: 900000
+    max_duration_ms: 7200000
+    n_samples_to_issue: 321134
+    scheduler_random_seed: 42
+    dataloader_random_seed: 42
+  load_pattern:
+    type: concurrency
+    target_concurrency: 3840
+  client:
+    num_workers: 16
+    log_level: WARN
+    warmup_connections: -1
+    max_connections: -1
+    transport:
+      type: zmq
+      recv_buffer_size: 16777216
+      send_buffer_size: 16777216
+      io_threads: 4
+      worker_io_threads: 1
+      high_water_mark: 0
+      linger: -1
+      immediate: 1
+    stream_all_chunks: false
+    worker_initialization_timeout: 300.0
+    worker_graceful_shutdown_wait: 0.5
+    worker_force_kill_timeout: 0.5
+    insecure: false
+    max_idle_time: 4.0
+    min_required_connections: -1
+    worker_gc_mode: disabled
+  drain:
+    warmup_timeout_s: 240.0
+    performance_timeout_s: 240.0
+    metrics_drain_timeout_s: 60.0
+    metrics_tokenizer_workers: 2
+  warmup:
+    enabled: false
+    salt: false
+    drain: false
+    warmup_random_seed: 42
+endpoint_config:
+  endpoints: []
+  api_type: openai_completions
+report_dir: results
+timeout: 9000.0
+verbose: false
+enable_cpu_affinity: true

@@ -1,0 +1,44 @@
+name: dsr1-gb300x72-pareto-nvl72-c1
+version: '1.0'
+type: submission
+benchmark_mode: online
+
+model_params:
+  name: deepseek_r1-torch-fp4   # = basename(MODEL_PATH); the id trtllm-serve registers
+  tokenizer_name: "${MODEL_DIR}"  # local path -> perf-metrics tokenizer; avoids HF 401 on the served id
+  temperature: 0.0
+  top_p: 1.0
+  max_new_tokens: 20000         # full DSR1 reasoning output
+  streaming: 'on'               # required for TTFT/TPOT
+
+# PERF-ONLY: accuracy at concurrency 1 needs 4388 samples issued serially (~14.6h) and
+# cannot fit the 5h partition cap. Accuracy for c1 is SHARED from point_4 (verified
+# exact_match 80.93): c1/c2/c4 use the IDENTICAL tep8-mtp3 gen server config and greedy
+# decoding is concurrency-independent at tiny gen batch (1/2/4); c4's batch-4 is the worst
+# case of the three for FP4-batch numeric drift, so a c4 pass bounds c1. See dsr1_gb300_e2e.md.
+datasets:
+  - name: dsr1-perf
+    type: performance
+    path: /work/dataset/ds-r1/deepseek_r1_eval.parquet
+
+settings:
+  runtime:
+    min_duration_ms: 1000
+    n_samples_to_issue: 250   # per-point value (preserved from the prior config)
+    scheduler_random_seed: 42
+    dataloader_random_seed: 42
+  load_pattern:
+    type: concurrency
+    target_concurrency: 1
+  client:
+    num_workers: 8
+    warmup_connections: 0
+    min_required_connections: 0
+    worker_initialization_timeout: 300.0
+
+endpoint_config:
+  endpoints: []
+  api_type: openai_completions
+  api_key: null
+
+report_dir: /work/build/runs/dsr1_gb300x72_c1

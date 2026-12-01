@@ -1,0 +1,63 @@
+name: dsr1-gb200x72-pareto-nvl72-c256
+version: '1.0'
+type: submission
+benchmark_mode: online
+
+model_params:
+  name: deepseek_r1-torch-fp4   # = basename(MODEL_PATH); the id trtllm-serve registers
+  tokenizer_name: "${MODEL_DIR}"  # local path → client perf-metrics tokenizer (ISL/OSL/TPOT); avoids HF 401 on the served id
+  temperature: 0.0
+  top_p: 1.0
+  max_new_tokens: 20000         # full DSR1 reasoning output
+  streaming: 'on'               # required for TTFT/TPOT
+
+datasets:
+  # PERFORMANCE phase — issued under load at concurrency=256, never scored.
+  - name: dsr1-perf
+    type: performance
+    path: /work/dataset/ds-r1/deepseek_r1_eval.parquet
+  # ACCURACY phase — full MLPerf 5-subset eval, scored by the deepseek_r1 scorer.
+  - name: deepseek_r1_accuracy
+    type: accuracy
+    path: /work/dataset/ds-r1/deepseek_r1_eval.parquet
+    accuracy_config:
+      eval_method: deepseek_r1
+      ground_truth: ground_truth
+      num_repeats: 1
+      extras:
+        subset_column: dataset
+        question_column: question
+        # tokenizer for tokens_per_sample; MODEL_DIR exported by the benchmark task.
+        tokenizer_path: "${MODEL_DIR}"
+
+settings:
+  drain:
+    performance_timeout_s: null    # wait for in-flight HTTP responses to drain (bounded by proxy --request_timeout)
+    metrics_drain_timeout_s: 0     # 0 = wait indefinitely for the aggregator to finish ISL/OSL/TPOT tokenization (bounded CPU work)
+    metrics_tokenizer_workers: 16  # default 2 lags far behind at high concurrency -> tasks cancelled -> 'report is incomplete'
+  runtime:
+    # Performance-phase settings; the accuracy phase overrides to the full set at
+    # this point's online concurrency (release/v0.5 #357 — the pinned client image), so these only shape the perf point.
+    min_duration_ms: 1000
+    n_samples_to_issue: 49100  # partner GB200 c256 value (loops the 4388 set)
+    scheduler_random_seed: 42
+    dataloader_random_seed: 42
+  load_pattern:
+    type: concurrency
+    target_concurrency: 256
+  client:
+    # Shared by both phases. num_workers from the perf point; connection pool left
+    # at the default (unlimited, bound by ephemeral ports) so c=256 isn't capped.
+    num_workers: 8
+    warmup_connections: 0
+    min_required_connections: 0
+    worker_initialization_timeout: 300.0
+    stream_all_chunks: true
+
+endpoint_config:
+  # Frontend URLs injected at runtime by sflow/tools/generate_endpoint_yaml.py
+  endpoints: []
+  api_type: openai_completions
+  api_key: null
+
+report_dir: ${SFLOW_TASK_OUTPUT_DIR}/../../reports/dsr1_gb200x72_c256

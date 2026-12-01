@@ -1,0 +1,166 @@
+version: "0.1"
+
+# DSR1 disagg PERF-ONLY with EXPLICIT placement via resources.nodes.* — same mechanism as the
+# _segment template, just WITHOUT the LCB sidecar and the scored-accuracy phase. Every task is pinned
+# with resources.nodes.{indices,exclude,count} -> srun --nodelist, so placement is deterministic
+# (no reliance on declaration order / fake-gres).
+#
+# GENERAL layout, 20 nodes (c16384 / c28080 / c32768 / c65536):
+#   node0      : endpoint_benchmark (client, 0-GPU)
+#   node1      : frontend (spill)                                        (its GPUs idle)
+#   node2,3    : ctx + frontend (ctx-preferred). ctx via exclude[0,1]+gpus.count single-node pack:
+#                DEP4 -> 1/node, DEP2 -> 2/node -- both resolve to [2,3].
+#   node4-19   : gen (exclude[0,1,2,3]+count=ceil(GPUS_PER_GEN_RANK/GPUS_PER_NODE) -> disjoint
+#                nvlblk-aligned slices; DEP16 -> 4 nodes/replica, DEP8 -> 2, DEP4 -> 1).
+# frontend indices [2,3,0,1] = ctx nodes first, then spill to the client region (node0,1).
+# NOTE: the node-index literals (exclude[0,1] / [0,1,2,3], frontend [2,3,0,1]) assume the
+# 2-control + 2-ctx-node (ctx = 8 GPU), <=4-frontend, 20-node footprint shared by all current
+# points; re-derive them for a different ctx footprint or >4 frontends.
+variables:
+artifacts:
+  - name: CTX_URLS
+    uri: file://ctx_urls.txt
+    content: ""
+  - name: GEN_URLS
+    uri: file://gen_urls.txt
+    content: ""
+  - name: FRONTEND_URLS
+    uri: file://frontend_urls.txt
+    content: ""
+workflow:
+  name: trtllm_disagg_segment_perf_only
+  tasks:
+    # ---- ctx: pinned via exclude[0,1] + single-node GPU pack (DEP4 1/node, DEP2 2/node -> [2,3]) ----
+    - name: prefill_server
+      replicas:
+        count: ${{ variables.NUM_CTX_SERVERS }}
+        policy: parallel
+      resources:
+        gpus:
+          count: ${{ variables.GPUS_PER_CTX_RANK }}
+        nodes:
+          # No indices/count -> the single-node GPU-pack fills first-free nodes of the pool.
+          # pool=[2..] (exclude client region [0,1]); gen excludes [0,1,2,3] so ctx resolves to [2,3].
+          exclude: [0, 1]
+      operator:
+        name: test_container
+        ntasks: ${{ variables.GPUS_PER_CTX_RANK }}
+        ntasks_per_node: ${{ [variables.GPUS_PER_CTX_RANK, variables.GPUS_PER_NODE] | min }}
+      script:
+        - export PYTHONNOUSERSITE=1
+        - if [ "${SLURM_PROCID:-0}" = "0" ]; then echo "$(echo ${SFLOW_TASK_ASSIGNED_NODE_IPS} | cut -d',' -f1):$(( ${{ variables.BASE_PORT }} + ${SFLOW_REPLICA_INDEX} ))" >> ${{ artifacts.CTX_URLS.path }}; fi
+        - eval "$(python3 /work/NVIDIA/src/sflow/tools/run_with_env.py ${{ variables.TRTLLM_ENV_YAML_CTX }} | tee /dev/stderr)"
+        - >
+          trtllm-llmapi-launch
+          trtllm-serve ${{ variables.MODEL_PATH }}
+          --host 0.0.0.0
+          --port $(( ${{ variables.BASE_PORT }} + ${SFLOW_REPLICA_INDEX} ))
+          --extra_llm_api_options ${{ variables.TRTLLM_YAML_CTX }}
+          2>&1 | tee ${SFLOW_TASK_OUTPUT_DIR}/prefill_rank${SLURM_PROCID}.log
+      probes:
+        readiness:
+          log_watch:
+            regex_pattern: "Application startup complete"
+          timeout: 1800
+          interval: 10
+
+    # ---- gen: everything except the control region [0,1,2,3], disjoint nvlblk-aligned slices ----
+    - name: decode_server
+      replicas:
+        count: ${{ variables.NUM_GEN_SERVERS }}
+        policy: parallel
+      resources:
+        gpus:
+          count: ${{ variables.GPUS_PER_GEN_RANK }}
+        nodes:
+          exclude: [0, 1, 2, 3]
+          count: ${{ ((variables.GPUS_PER_GEN_RANK / variables.GPUS_PER_NODE) | round(0, "ceil")) | int }}
+      operator:
+        name: test_container
+        ntasks: ${{ variables.GPUS_PER_GEN_RANK }}
+        ntasks_per_node: ${{ [variables.GPUS_PER_GEN_RANK, variables.GPUS_PER_NODE] | min }}
+      script:
+        - export PYTHONNOUSERSITE=1
+        - if [ "${SLURM_PROCID:-0}" = "0" ]; then echo "$(echo ${SFLOW_TASK_ASSIGNED_NODE_IPS} | cut -d',' -f1):$(( ${{ variables.BASE_PORT }} + ${{ variables.NUM_CTX_SERVERS }} + ${SFLOW_REPLICA_INDEX} ))" >> ${{ artifacts.GEN_URLS.path }}; fi
+        - eval "$(python3 /work/NVIDIA/src/sflow/tools/run_with_env.py ${{ variables.TRTLLM_ENV_YAML_GEN }} | tee /dev/stderr)"
+        - >
+          trtllm-llmapi-launch
+          trtllm-serve ${{ variables.MODEL_PATH }}
+          --host 0.0.0.0
+          --port $(( ${{ variables.BASE_PORT }} + ${{ variables.NUM_CTX_SERVERS }} + ${SFLOW_REPLICA_INDEX} ))
+          --extra_llm_api_options ${{ variables.TRTLLM_YAML_GEN }}
+          2>&1 | tee ${SFLOW_TASK_OUTPUT_DIR}/decode_rank${SLURM_PROCID}.log
+      probes:
+        readiness:
+          log_watch:
+            regex_pattern: "Application startup complete"
+          timeout: 1800
+          interval: 10
+
+    # ---- frontend: ctx-preferred (nodes 2,3) then spill to client region (0,1); 1 node per replica ----
+    - name: frontend_server
+      replicas:
+        count: ${{ variables.NUM_FRONTEND_SERVERS }}
+        policy: parallel
+      resources:
+        nodes:
+          indices: [2, 3, 0, 1]
+          count: 1
+      operator:
+        name: test_container
+        ntasks: 1
+        ntasks_per_node: 1
+      script:
+        - export PYTHONNOUSERSITE=1
+        - FRONTEND_MY_PORT=$(( ${{ variables.FRONTEND_PORT }} + ${SFLOW_REPLICA_INDEX} ))
+        - MY_IP=$(echo ${SFLOW_TASK_ASSIGNED_NODE_IPS} | cut -d',' -f1)
+        - MY_CONFIG=${SFLOW_TASK_OUTPUT_DIR}/server_config_${SFLOW_REPLICA_INDEX}.yaml
+        - CTX_URLS_LIST=$(grep -v '^[[:space:]]*$' ${{ artifacts.CTX_URLS.path }} | paste -sd ',')
+        - GEN_URLS_LIST=$(grep -v '^[[:space:]]*$' ${{ artifacts.GEN_URLS.path }} | paste -sd ',')
+        - >
+          python3 /work/NVIDIA/src/sflow/tools/generate_master_yaml.py
+          --hostname "${MY_IP}"
+          --port "${FRONTEND_MY_PORT}"
+          --ctx-urls "${CTX_URLS_LIST}"
+          --gen-urls "${GEN_URLS_LIST}"
+          --output "${MY_CONFIG}"
+          --register-url-to ${{ artifacts.FRONTEND_URLS.path }}
+        # request_timeout default 180s cuts long CoT at high C -> truncated outputs. 1800s lets it finish.
+        - trtllm-serve disaggregated -c "${MY_CONFIG}" --request_timeout 1800 --server_start_timeout 900
+      probes:
+        readiness:
+          log_watch:
+            regex_pattern: "Application startup complete"
+          timeout: 900
+          interval: 10
+      depends_on:
+        - prefill_server
+        - decode_server
+
+    # ---- client: 0-GPU on node0. PERF-ONLY -> no --mode (no scored accuracy, no LCB sidecar). ----
+    - name: endpoint_benchmark
+      operator:
+        name: endpoint_sqsh
+        ntasks: 1
+        ntasks_per_node: 1
+      resources:
+        nodes:
+          indices: [0]
+      script:
+        - set -euo pipefail
+        - export PYTHONNOUSERSITE=1
+        # Published image keeps deps in /opt/venv; use the venv python for the helper scripts (yaml etc.).
+        - export PATH=/opt/venv/bin:$PATH
+        - export MODEL_DIR=${{ variables.MODEL_PATH }}
+        - FRONTEND_URLS_LIST=$(grep -v '^[[:space:]]*$' ${{ artifacts.FRONTEND_URLS.path }} | paste -sd ',')
+        - 'echo "FRONTEND_URLS_LIST=${FRONTEND_URLS_LIST}"'
+        - RESOLVED_ENDPOINT_YAML=${SFLOW_TASK_OUTPUT_DIR}/endpoint_resolved.yaml
+        - >
+          /opt/venv/bin/python /work/NVIDIA/src/sflow/tools/generate_endpoint_yaml.py
+          --input ${{ variables.ENDPOINT_CONFIG }}
+          --frontend-urls "${FRONTEND_URLS_LIST}"
+          --output "${RESOLVED_ENDPOINT_YAML}"
+        - eval "$(/opt/venv/bin/python /work/NVIDIA/src/sflow/tools/run_with_env.py ${{ variables.ENDPOINT_ENV_YAML }} | tee /dev/stderr)"
+        - inference-endpoint benchmark from-config -c "${RESOLVED_ENDPOINT_YAML}"
+      depends_on:
+        - frontend_server

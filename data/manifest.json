@@ -1,0 +1,2382 @@
+{
+  "manifest_version": "2.0.0",
+  "command": "python3 \"<author-workspace>/Papers/MLSys ISCA 2026/scripts/extract_isca_datasets.py\"",
+  "timestamp_utc": "2026-11-20T22:00:58Z",
+  "seeds": null,
+  "generator_script": {
+    "path": "<author-workspace>/Papers/MLSys ISCA 2026/scripts/extract_isca_datasets.py",
+    "size_bytes": 199590,
+    "sha256": "bf0ad6e7bdf274d8cc93bf245ca2aef30d020f64ef6c43a21228fd6e8063924d"
+  },
+  "git_repositories": {
+    "isca_paper_repo": {
+      "commit_sha": null,
+      "branch": null,
+      "dirty": null
+    },
+    "ai_efficiency_repo": {
+      "commit_sha": "00c174e525fef96f412741576497ef53e18a7843",
+      "branch": "main",
+      "dirty": true
+    },
+    "mlperf_nature_repo": {
+      "commit_sha": null,
+      "branch": null,
+      "dirty": null
+    }
+  },
+  "upstream_mlcommons_commits": {
+    "training_results_v6.0": "154a24d3632f85d38ab68b38ff2328562e60731e",
+    "inference_results_v6.1": "4bb63cd28eb136be221bc801a9e38c66c8a7553f",
+    "inference_results_v6.0": "73ed8be9f0ed2a80e7db5ff2ff01fe59ec9fd8fb",
+    "inference_results_v5.1": "f9ac7dc0eb7a5de5a5e8f8b0c5f2d6ef31f7cd00",
+    "endpoints_results_v0.7": "b5328511abb79c84b520e3c7775fb2336b773f37",
+    "tiny_results_v1.4": "152eb358deff9fa32d275ca95e72da2669f738a3"
+  },
+  "preregistration_commit": null,
+  "hardware_and_runtime": {
+    "platform": "macOS-26.4-arm64-arm-64bit-Mach-O",
+    "machine": "arm64",
+    "python_version": "3.14.3"
+  },
+  "inputs_count": 460,
+  "inputs": [
+    {
+      "path": "<author-workspace>/AI-Efficiency/research/research_plots/epoch_nvidia_sxm_specs.csv",
+      "size_bytes": 1268,
+      "sha256": "33b6c6ac2740a9013fb224ceb6009e861551cbfa1779200059f70c5dbdcee9ce"
+    },
+    {
+      "path": "<author-workspace>/AI-Efficiency/research/research_plots/laics_2025_card_specs.csv",
+      "size_bytes": 17299,
+      "sha256": "dcc9fb9d502c296383c0d16fc831585f3e0bfc8d517052fc511bfebc05d9b83e"
+    },
+    {
+      "path": "<author-workspace>/AI-Efficiency/research/research_plots/master_workload_pruning_matrix.csv",
+      "size_bytes": 28317,
+      "sha256": "b201034369cb62ef2aa8cbd0bb49441f0a016154564192e5947c11ce235ed534"
+    },
+    {
+      "path": "<author-workspace>/AI-Efficiency/research/research_plots/matched_wall_energy_gains.csv",
+      "size_bytes": 4584,
+      "sha256": "e236208fe6d67c8f9b8c05194fd6961d5483bdd36f58c50628c3f1d6af038746"
+    },
+    {
+      "path": "<author-workspace>/AI-Efficiency/research/research_plots/mlperf_contract_inventory.csv",
+      "size_bytes": 50335,
+      "sha256": "3836d9ea6e46954d20a0cdb07e8feadee30fecfd745eab466f538480bbbf6bbf"
+    },
+    {
+      "path": "<author-workspace>/AI-Efficiency/research/research_plots/mlperf_endpoints_public.csv",
+      "size_bytes": 64368,
+      "sha256": "afbb5eadcfb5bfe073f3e51258c387ee1812c49326b82922385e705f4057cd89"
+    },
+    {
+      "path": "<author-workspace>/AI-Efficiency/research/research_plots/mlperf_filter_funnel.csv",
+      "size_bytes": 572,
+      "sha256": "ba7639b809ee5151abf4a81764938d931d2aedf625b2b50b702b17bc9da93780"
+    },
+    {
+      "path": "<author-workspace>/AI-Efficiency/research/research_plots/mlperf_fixed_scale_frontiers.csv",
+      "size_bytes": 149524,
+      "sha256": "302ff6a5fa6e4fab2f4c95b3931260030dacb0d8a5c3ed0d32415b7b65800392"
+    },
+    {
+      "path": "<author-workspace>/AI-Efficiency/research/research_plots/mlperf_hardware_throughput_power_energy.csv",
+      "size_bytes": 3598,
+      "sha256": "3dc159682710e61dece1d56ebcc0e6f21534aadd45093da849e07a363e8ed1f5"
+    },
+    {
+      "path": "<author-workspace>/AI-Efficiency/research/research_plots/mlperf_inference_public.csv.gz",
+      "size_bytes": 1142865,
+      "sha256": "861c936dd7cd750fa8a684a7cbb4e0aef80d20eed28578ccc405a983c67ccba2"
+    },
+    {
+      "path": "<author-workspace>/AI-Efficiency/research/research_plots/mlperf_mobile_public.csv",
+      "size_bytes": 129895,
+      "sha256": "df59b39abfa29c5602d331d4f57899c0ff8c66113baf372c06161b7f75a70200"
+    },
+    {
+      "path": "<author-workspace>/AI-Efficiency/research/research_plots/mlperf_release_coverage.csv",
+      "size_bytes": 6769,
+      "sha256": "9aa1b8d6bcaf22a7cf5c9a9c224587e0b026975b9ce424c5477d3b5f778f2403"
+    },
+    {
+      "path": "<author-workspace>/AI-Efficiency/research/research_plots/mlperf_release_frontiers.csv",
+      "size_bytes": 277259,
+      "sha256": "326c60095cb594c666a010cf0f985da13117fb2cf3ceaf3941575c38a983f4c8"
+    },
+    {
+      "path": "<author-workspace>/AI-Efficiency/research/research_plots/mlperf_tiny_public.csv",
+      "size_bytes": 211640,
+      "sha256": "92d210e7b56a396d848dad28c4510f174b66ed75a9bf09eb1292e210c9fcd1a2"
+    },
+    {
+      "path": "<author-workspace>/AI-Efficiency/research/research_plots/mlperf_yoy_energy_summary.csv",
+      "size_bytes": 774,
+      "sha256": "1cfe69d4f145ab2e76a43e7be14fc50ff5113315ebd9f0a7e74bbc8e3adb72f0"
+    },
+    {
+      "path": "<author-workspace>/AI-Efficiency/research/research_plots/mlperf_yoy_performance.csv",
+      "size_bytes": 335316,
+      "sha256": "a985d1eb6b984282aa84bb9eef01fb45a7d6fcd82e7947db8666994d31324441"
+    },
+    {
+      "path": "<author-workspace>/AI-Efficiency/research/research_plots/mlperf_yoy_performance_energy_join.csv",
+      "size_bytes": 20949,
+      "sha256": "42d195066d0c875cbaf0d8a1ceb3941f82db1b5af81bcdec12654c4268b21fb4"
+    },
+    {
+      "path": "<author-workspace>/AI-Efficiency/research/research_plots/mlperf_yoy_performance_summary.csv",
+      "size_bytes": 778,
+      "sha256": "fa73c0556e33148336d558b8fe46cd58ecd7f84fe92c781c5ce48c29ab2405a9"
+    },
+    {
+      "path": "<author-workspace>/AI-Efficiency/research/research_plots/normalized_spl_traces.csv.gz",
+      "size_bytes": 61026,
+      "sha256": "b1dc33422dcf9e5f3169ab35d3a62b9fa1fb1ad9ca1b05f7f85d4b264dfa2a13"
+    },
+    {
+      "path": "<author-workspace>/AI-Efficiency/research/research_plots/reports/expert_reviews/benchmark_training_v50_lenovo_bert_power_runs.csv",
+      "size_bytes": 7080,
+      "sha256": "93fbc76bb4ca4c3740489bc5aa6e5deb4434eb9c1c49db4c8089b5bab2cbfa49"
+    },
+    {
+      "path": "<author-workspace>/AI-Efficiency/research/research_plots/reports/expert_reviews/benchmark_training_v50_lenovo_other_power_runs.csv",
+      "size_bytes": 21287,
+      "sha256": "bea8c7988e846025cb41f49d739c85df36bdb9c3873eece77dfb5190475268ec"
+    },
+    {
+      "path": "<author-workspace>/AI-Efficiency/research/research_plots/reports/expert_reviews/mlperf_client_v20_official_config_inventory.csv",
+      "size_bytes": 2405,
+      "sha256": "66b74126999304c777e053151dd4e3fdad79e0f5ac5c82ad2a45b388d3661686"
+    },
+    {
+      "path": "<author-workspace>/AI-Efficiency/research/research_plots/reports/expert_reviews/mlperf_client_v20_official_results.csv",
+      "size_bytes": 88,
+      "sha256": "ab331da44f4b66f5b1639eb010bf57496298b6a9754e59dbf7d50a8aacdbc5ae"
+    },
+    {
+      "path": "<author-workspace>/AI-Efficiency/research/research_plots/target_hardware_transitions.csv",
+      "size_bytes": 986,
+      "sha256": "4610c614c4c986534a4d692892b9b93c6969d82fdb011254462c82addd2d7011"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/README.md",
+      "size_bytes": 13399,
+      "sha256": "27db943628e1f911033571c49fe1ecdc5718ea700d16f0f6e8294160db8c5c3b"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/energy_and_power_audit.json",
+      "size_bytes": 11794,
+      "sha256": "c32b2711c07ae20346a228464d475a2da3a7f172fc1f127762d55c5c1b8f6e45"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/endpoints_policies_endpoints_rules.md",
+      "size_bytes": 250250,
+      "sha256": "47aec0ea8687ba6fd16f34f513f1375bd5de8859912040a8dac6069379e35845"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/endpoints_results_v0.7/CoreWeave/NVIDIA_GB200_NVL72/deepseek_r1-torch-fp4/results/point_1024/results_summary.json",
+      "size_bytes": 13804,
+      "sha256": "f20d2db7270f7e634f78d00df8452256eda828ec5ea12c084dbd26bc3a275bc7"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/endpoints_results_v0.7/CoreWeave/NVIDIA_GB200_NVL72/deepseek_r1-torch-fp4/results/point_16/results_summary.json",
+      "size_bytes": 13658,
+      "sha256": "fd593dcad791511610caf69544627c07a26cb2ed47fd37c32df53bbba0edad2b"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/endpoints_results_v0.7/CoreWeave/NVIDIA_GB200_NVL72/deepseek_r1-torch-fp4/results/point_16384/results_summary.json",
+      "size_bytes": 13879,
+      "sha256": "bd3f8e866acb46e194ae67b623e9bf611c8d436257c808d45e5d0a1259b9612e"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/endpoints_results_v0.7/CoreWeave/NVIDIA_GB200_NVL72/deepseek_r1-torch-fp4/results/point_2048/results_summary.json",
+      "size_bytes": 13828,
+      "sha256": "9a0822682d96ba87ea48880016420e214116a36dfb0ade6a512f0a12aecf200a"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/endpoints_results_v0.7/CoreWeave/NVIDIA_GB200_NVL72/deepseek_r1-torch-fp4/results/point_256/results_summary.json",
+      "size_bytes": 13748,
+      "sha256": "6ddb50165328bc3c5965b5b563e059d9d810b077a16aaed264e33cd567cef5cd"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/endpoints_results_v0.7/CoreWeave/NVIDIA_GB200_NVL72/deepseek_r1-torch-fp4/results/point_32/results_summary.json",
+      "size_bytes": 13618,
+      "sha256": "65e4473e356e518ee4619987bbf63a98dc50d1baf3b753370becc3871f5ae6c5"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/endpoints_results_v0.7/CoreWeave/NVIDIA_GB200_NVL72/deepseek_r1-torch-fp4/results/point_4096/results_summary.json",
+      "size_bytes": 13876,
+      "sha256": "d6513f8c3438c37c4d3b6f605f353db5bf18285eecb6e5e4e2ca356849f48dc7"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/endpoints_results_v0.7/CoreWeave/NVIDIA_GB200_NVL72/deepseek_r1-torch-fp4/results/point_48/results_summary.json",
+      "size_bytes": 13642,
+      "sha256": "12e6e06d39fe4f68f36faece4176294c312d6954fed20664e57f802ff48ebcdc"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/endpoints_results_v0.7/CoreWeave/NVIDIA_GB200_NVL72/deepseek_r1-torch-fp4/results/point_512/results_summary.json",
+      "size_bytes": 13778,
+      "sha256": "1047aaba478af85cd328cd21e5d3ad9b1d1e7173b801826532d86ec8d5886462"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/endpoints_results_v0.7/CoreWeave/NVIDIA_GB200_NVL72/deepseek_r1-torch-fp4/results/point_8192/results_summary.json",
+      "size_bytes": 13899,
+      "sha256": "d797f77de7af720a26ca493e9824bed222946e1b933aa853b9a211ec74c1c581"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/endpoints_results_v0.7/Google/GB300-NVL72_GB300-288GB_aarch64x72_TRT/deepseek-r1/results/point_1024/results_summary.json",
+      "size_bytes": 13726,
+      "sha256": "a84b9730b4ecf72cb3cee832419a1cbcc3b21696dc9f7ee562eb3692093ba48c"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/endpoints_results_v0.7/Google/GB300-NVL72_GB300-288GB_aarch64x72_TRT/deepseek-r1/results/point_2048/results_summary.json",
+      "size_bytes": 13792,
+      "sha256": "6a40c2cf8c0a1c152bee86a50b42b7f2957f80cdb70a82e57cae5ece59358b6c"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/endpoints_results_v0.7/Google/GB300-NVL72_GB300-288GB_aarch64x72_TRT/deepseek-r1/results/point_256/results_summary.json",
+      "size_bytes": 13695,
+      "sha256": "c24d5645eee59223fd6b79160e5dc91256d7b6db778ba992df1be08ce2105398"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/endpoints_results_v0.7/Google/GB300-NVL72_GB300-288GB_aarch64x72_TRT/deepseek-r1/results/point_4/results_summary.json",
+      "size_bytes": 13538,
+      "sha256": "93f3f07d5624a1ff59deef0564e8efa088555280647ff34c4274375c8023b747"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/endpoints_results_v0.7/Google/GB300-NVL72_GB300-288GB_aarch64x72_TRT/deepseek-r1/results/point_4096/results_summary.json",
+      "size_bytes": 13852,
+      "sha256": "fa8b21fb9ad682b6d1ecb9a1cc1353f439321b066e89f6d6f2f05e1185015edb"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/endpoints_results_v0.7/Google/GB300-NVL72_GB300-288GB_aarch64x72_TRT/deepseek-r1/results/point_48/results_summary.json",
+      "size_bytes": 13621,
+      "sha256": "cf72c14f4aa48fe4681cfa9306e45bcd506c7ef37ca6f83e3b689c5b4467e3df"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/endpoints_results_v0.7/Google/GB300-NVL72_GB300-288GB_aarch64x72_TRT/deepseek-r1/results/point_512/results_summary.json",
+      "size_bytes": 13701,
+      "sha256": "9fe0a499c3238a074c83fca5bcf8f7d01f45edeea88d65f9b02d8b6a47a18045"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/endpoints_results_v0.7/Google/GB300-NVL72_GB300-288GB_aarch64x72_TRT/deepseek-r1/results/point_64/results_summary.json",
+      "size_bytes": 13648,
+      "sha256": "f68d7a8274d23fbda2c6e750eefbadf042f0af90e5d7f1c1273ec21d96b69505"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/endpoints_results_v0.7/Google/GB300-NVL72_GB300-288GB_aarch64x72_TRT/deepseek-r1/results/point_8192/results_summary.json",
+      "size_bytes": 13890,
+      "sha256": "049270232cc4085506a092b7ee87ae2118b9121f354c4e19137d0e8cdce4a27d"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/endpoints_results_v0.7/Intel/1-node-2S-GNR_128C/Llama-3_1-8B-Instruct/results/point_1024/results_summary.json",
+      "size_bytes": 13847,
+      "sha256": "5c62f79d1334a8664cc35b792b43bb2636324e822a3a16b7925d4b7ccfdb463f"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/endpoints_results_v0.7/Intel/1-node-2S-GNR_128C/Llama-3_1-8B-Instruct/results/point_128/results_summary.json",
+      "size_bytes": 13596,
+      "sha256": "8a2cad59abb91ba5528cf6c43e78f167754e83479803e526d06ee6c894d0b816"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/endpoints_results_v0.7/Intel/1-node-2S-GNR_128C/Llama-3_1-8B-Instruct/results/point_1536/results_summary.json",
+      "size_bytes": 13700,
+      "sha256": "a4b44e635e65d459d489ed871774cc01a6dbba48dd2bea9b7b12c71e5cbd1957"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/endpoints_results_v0.7/Intel/1-node-2S-GNR_128C/Llama-3_1-8B-Instruct/results/point_16/results_summary.json",
+      "size_bytes": 13571,
+      "sha256": "1d5d2420d40e9b804fed1f6f6e9b7ed5f5adb3da4e976ed6709d51a3420a25a7"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/endpoints_results_v0.7/Intel/1-node-2S-GNR_128C/Llama-3_1-8B-Instruct/results/point_2048/results_summary.json",
+      "size_bytes": 13876,
+      "sha256": "ac5cb54beb304ac2cb52a82ea3b8af7e06a3fa93444fbd54a1621e36489e50df"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/endpoints_results_v0.7/Intel/1-node-2S-GNR_128C/Llama-3_1-8B-Instruct/results/point_256/results_summary.json",
+      "size_bytes": 13802,
+      "sha256": "312ce4791124ab37f113cf8ed2e261805c311c60b6560f3e887981c6d2666611"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/endpoints_results_v0.7/Intel/1-node-2S-GNR_128C/Llama-3_1-8B-Instruct/results/point_3/results_summary.json",
+      "size_bytes": 13571,
+      "sha256": "0442a6c016486d9b8771233bc4776f3262a1a80eb3daf8a7b8ddacf7efda7850"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/endpoints_results_v0.7/Intel/1-node-2S-GNR_128C/Llama-3_1-8B-Instruct/results/point_3072/results_summary.json",
+      "size_bytes": 13886,
+      "sha256": "487d5ccd7b46246b65f1cf3288ee002598579a37c708d30dea44f6270c70371d"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/endpoints_results_v0.7/Intel/1-node-2S-GNR_128C/Llama-3_1-8B-Instruct/results/point_40/results_summary.json",
+      "size_bytes": 13595,
+      "sha256": "39a158f6c0d263be65b42bb5154e2f4d5ba535fb1fc1b1de613f5c6a3286de8a"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/endpoints_results_v0.7/Intel/1-node-2S-GNR_128C/Llama-3_1-8B-Instruct/results/point_512/results_summary.json",
+      "size_bytes": 13846,
+      "sha256": "c85f23d4c6d458c0d8112bb8900e768f9e39b462111f3b8aee901413faa97e5c"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/endpoints_results_v0.7/Intel/4x_Arc(TM)_Pro_B70/Llama-3_1-8B-Instruct/results/point_1024/results_summary.json",
+      "size_bytes": 13843,
+      "sha256": "d5e79435a62d48935ad69899c0c8fa4d09653cf678a9d71656d4d5da448a4012"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/endpoints_results_v0.7/Intel/4x_Arc(TM)_Pro_B70/Llama-3_1-8B-Instruct/results/point_128/results_summary.json",
+      "size_bytes": 13741,
+      "sha256": "970fdb049278f206b2b0ece342382840dc9aa98fd40b697c19c2cba4d5856f41"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/endpoints_results_v0.7/Intel/4x_Arc(TM)_Pro_B70/Llama-3_1-8B-Instruct/results/point_1536/results_summary.json",
+      "size_bytes": 13814,
+      "sha256": "15e16823a7c87a335f8f88ca85e416fc1351b83690b002f6ac3d6cedb6d9f5f5"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/endpoints_results_v0.7/Intel/4x_Arc(TM)_Pro_B70/Llama-3_1-8B-Instruct/results/point_16/results_summary.json",
+      "size_bytes": 13695,
+      "sha256": "6f45de87256b7a13735b0e2d287e970349a6bec9b2925316f8f69cff06f83bae"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/endpoints_results_v0.7/Intel/4x_Arc(TM)_Pro_B70/Llama-3_1-8B-Instruct/results/point_256/results_summary.json",
+      "size_bytes": 13776,
+      "sha256": "e95056249937a553ea5c61b11e48440ed6e17a63ae423c360c414292a3dd4c3f"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/endpoints_results_v0.7/Intel/4x_Arc(TM)_Pro_B70/Llama-3_1-8B-Instruct/results/point_32/results_summary.json",
+      "size_bytes": 13726,
+      "sha256": "d671e65e6016cc6bcd57dea3e2b3a3b169777bfc7bf5a2daf71d13257ac6844b"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/endpoints_results_v0.7/Intel/4x_Arc(TM)_Pro_B70/Llama-3_1-8B-Instruct/results/point_40/results_summary.json",
+      "size_bytes": 13717,
+      "sha256": "81f3133be5f558e727461a6837734297c6b1bd0fb88fabd3327a4fff214940be"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/endpoints_results_v0.7/Intel/4x_Arc(TM)_Pro_B70/Llama-3_1-8B-Instruct/results/point_512/results_summary.json",
+      "size_bytes": 13842,
+      "sha256": "2f9ae1647de31f342a27c72d89e27383e27e068382b5d981d33730d7d5c2532f"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/endpoints_results_v0.7/Intel/4x_Arc(TM)_Pro_B70/Llama-3_1-8B-Instruct/results/point_64/results_summary.json",
+      "size_bytes": 13720,
+      "sha256": "4446fc2dea765e542d698dd9b7191695410060077431534a825e9afc73765b37"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/endpoints_results_v0.7/Intel/4x_Arc(TM)_Pro_B70/gpt-oss-120b/results/point_128/results_summary.json",
+      "size_bytes": 13786,
+      "sha256": "62e093a4f00c6f8d731952325b8981a236142cf9326748818226182d135569ba"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/endpoints_results_v0.7/Intel/4x_Arc(TM)_Pro_B70/gpt-oss-120b/results/point_16/results_summary.json",
+      "size_bytes": 13588,
+      "sha256": "9633e46935830b0bb1598336c9bcdc9ae7c87edb3a1f4fa5d1d2d368ace73f4e"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/endpoints_results_v0.7/Intel/4x_Arc(TM)_Pro_B70/gpt-oss-120b/results/point_256/results_summary.json",
+      "size_bytes": 13793,
+      "sha256": "3fc9721d347be67afa565a9ac96c491ab2eb4c26cc2251226e61b97c21c94b44"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/endpoints_results_v0.7/Intel/4x_Arc(TM)_Pro_B70/gpt-oss-120b/results/point_32/results_summary.json",
+      "size_bytes": 13752,
+      "sha256": "dddf9ac7ac2614686d4e8f4e56866a4d7f10f08b5d032340452133c39f6b161d"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/endpoints_results_v0.7/Intel/4x_Arc(TM)_Pro_B70/gpt-oss-120b/results/point_384/results_summary.json",
+      "size_bytes": 13804,
+      "sha256": "77210cb638162e98c29e3cf98d35391a911bbbfdcf79b8fa94a1ee5d71587787"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/endpoints_results_v0.7/Intel/4x_Arc(TM)_Pro_B70/gpt-oss-120b/results/point_40/results_summary.json",
+      "size_bytes": 13753,
+      "sha256": "4c13859a9d5c59a38ce536c802e342ca2c059ddeee7ba877da550e9fc48fb9e8"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/endpoints_results_v0.7/Intel/4x_Arc(TM)_Pro_B70/gpt-oss-120b/results/point_64/results_summary.json",
+      "size_bytes": 13772,
+      "sha256": "6ddb4231ba2c4381696687d8c3cc3ef85836d093274f22faa01f704a0e4e00bd"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/endpoints_results_v0.7/Krai/Dell_PowerEdge_XE9680-default/Llama-3_1-8B-Instruct/results/point_1024/results_summary.json",
+      "size_bytes": 13661,
+      "sha256": "3e43499af4c776a14045c0f3e4e4c960f8ee503b9814ea10fd3e8963cefd07af"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/endpoints_results_v0.7/Krai/Dell_PowerEdge_XE9680-default/Llama-3_1-8B-Instruct/results/point_128/results_summary.json",
+      "size_bytes": 13627,
+      "sha256": "344d9fa2ae27d750aaf4240fc12d0c499a73cd61668fdca934c96428a298485a"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/endpoints_results_v0.7/Krai/Dell_PowerEdge_XE9680-default/Llama-3_1-8B-Instruct/results/point_2048/results_summary.json",
+      "size_bytes": 13676,
+      "sha256": "f9398b2447f37e1587a61383796049b53a8c2f94dc11f19000581b642d7ce063"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/endpoints_results_v0.7/Krai/Dell_PowerEdge_XE9680-default/Llama-3_1-8B-Instruct/results/point_256/results_summary.json",
+      "size_bytes": 13634,
+      "sha256": "088cca28e64e3a10eda38b491cbcfb64e4e3785bcd67891c1b610c7c84a05aee"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/endpoints_results_v0.7/Krai/Dell_PowerEdge_XE9680-default/Llama-3_1-8B-Instruct/results/point_32/results_summary.json",
+      "size_bytes": 13570,
+      "sha256": "6f3ef153ef4b1999e69c18ecf3d2f2195d70c1ce0ddae9a4a63f02ca588aa909"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/endpoints_results_v0.7/Krai/Dell_PowerEdge_XE9680-default/Llama-3_1-8B-Instruct/results/point_40/results_summary.json",
+      "size_bytes": 13564,
+      "sha256": "b243164be6b0c25b35b98ef6bfdb17740160ac6304d2e384f6167df4848d4f15"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/endpoints_results_v0.7/Krai/Dell_PowerEdge_XE9680-default/Llama-3_1-8B-Instruct/results/point_512/results_summary.json",
+      "size_bytes": 13657,
+      "sha256": "2a9b3708e6049c9619aaff8671dc027533fdf1286a742e6b5f1e9fc7d32c0434"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/endpoints_results_v0.7/Krai/Dell_PowerEdge_XE9680-default/Llama-3_1-8B-Instruct/results/point_64/results_summary.json",
+      "size_bytes": 13574,
+      "sha256": "632acf4da1bc92213047c2f530c9464105280bbf733f0318b5fcf1cb6f5a67bf"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/endpoints_results_v0.7/Krai/Dell_PowerEdge_XE9680-optimized/Llama-3_1-8B-Instruct/results/point_1024/results_summary.json",
+      "size_bytes": 13661,
+      "sha256": "924bf169d53c62319005f15c89ee01c507e1ac0d2e3831beebf49ceec16e4ca4"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/endpoints_results_v0.7/Krai/Dell_PowerEdge_XE9680-optimized/Llama-3_1-8B-Instruct/results/point_128/results_summary.json",
+      "size_bytes": 13616,
+      "sha256": "1baa08f282dbd7d18b7954f80cbb955bf70fbeb9ac1f0c575b5ef779164402e9"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/endpoints_results_v0.7/Krai/Dell_PowerEdge_XE9680-optimized/Llama-3_1-8B-Instruct/results/point_2048/results_summary.json",
+      "size_bytes": 13666,
+      "sha256": "b36a86e6585b75ac4ed9452f88ad3111c77be9dd98fb470a97920f2d63646aec"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/endpoints_results_v0.7/Krai/Dell_PowerEdge_XE9680-optimized/Llama-3_1-8B-Instruct/results/point_256/results_summary.json",
+      "size_bytes": 13637,
+      "sha256": "e5f09f46ada04424e03a0b7188015397ff8dda24709a04fcc556fdfab27ab4be"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/endpoints_results_v0.7/Krai/Dell_PowerEdge_XE9680-optimized/Llama-3_1-8B-Instruct/results/point_32/results_summary.json",
+      "size_bytes": 13558,
+      "sha256": "1f0ddc161441aa946e96d85adf0b5e7b80dd1716a5a8d6b3c0c262839c356316"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/endpoints_results_v0.7/Krai/Dell_PowerEdge_XE9680-optimized/Llama-3_1-8B-Instruct/results/point_40/results_summary.json",
+      "size_bytes": 13573,
+      "sha256": "c90e7441336b9e21e0de2d982ac3c560836db962d3fb870ba386f0f2dcc07121"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/endpoints_results_v0.7/Krai/Dell_PowerEdge_XE9680-optimized/Llama-3_1-8B-Instruct/results/point_512/results_summary.json",
+      "size_bytes": 13650,
+      "sha256": "6de6908facc30b7c5a58a660df2e7acd052730a28fb3f66d035404974efc315b"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/endpoints_results_v0.7/Krai/Dell_PowerEdge_XE9680-optimized/Llama-3_1-8B-Instruct/results/point_64/results_summary.json",
+      "size_bytes": 13585,
+      "sha256": "022261bdeec530390bc3709c4393dc3e1b5f34e213b8a459a54d2109efb3051e"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/endpoints_results_v0.7/NVIDIA/GB200-NVL72_GB200-186GB_aarch64x72_TRT/deepseek-r1/results/point_1024/results_summary.json",
+      "size_bytes": 13777,
+      "sha256": "5f39db42f7cd78730617f4d1e617805fb62de2ca0433cc0940feec5b7dc1c6b0"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/endpoints_results_v0.7/NVIDIA/GB200-NVL72_GB200-186GB_aarch64x72_TRT/deepseek-r1/results/point_128/results_summary.json",
+      "size_bytes": 13688,
+      "sha256": "a75eebae3fe6154bf4424071668515ad0307c22c1d81f8a0d2d206bebce9f6cc"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/endpoints_results_v0.7/NVIDIA/GB200-NVL72_GB200-186GB_aarch64x72_TRT/deepseek-r1/results/point_16/results_summary.json",
+      "size_bytes": 13627,
+      "sha256": "bcd825b684b8664354d1d282b9c750f930ba94c90b7421a04d9a2a495bed89aa"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/endpoints_results_v0.7/NVIDIA/GB200-NVL72_GB200-186GB_aarch64x72_TRT/deepseek-r1/results/point_16384/results_summary.json",
+      "size_bytes": 13886,
+      "sha256": "4061c52310e67018b342411f66c50c9c4fc511bbc10c6885db1b38788271791c"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/endpoints_results_v0.7/NVIDIA/GB200-NVL72_GB200-186GB_aarch64x72_TRT/deepseek-r1/results/point_2048/results_summary.json",
+      "size_bytes": 13843,
+      "sha256": "43b919f54d6ae5db2fb6745d4025c5b278126c034f5cafbce142afffa910a4be"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/endpoints_results_v0.7/NVIDIA/GB200-NVL72_GB200-186GB_aarch64x72_TRT/deepseek-r1/results/point_256/results_summary.json",
+      "size_bytes": 13762,
+      "sha256": "6acf9b12d11125c287f6a0abe1791d7f64c478dfbc134fc3d74d6e3775379a9f"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/endpoints_results_v0.7/NVIDIA/GB200-NVL72_GB200-186GB_aarch64x72_TRT/deepseek-r1/results/point_32/results_summary.json",
+      "size_bytes": 13643,
+      "sha256": "e5449be62b640e8ae335820e57a9f791d33f92efff0881f01a4759dd05a4cd6a"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/endpoints_results_v0.7/NVIDIA/GB200-NVL72_GB200-186GB_aarch64x72_TRT/deepseek-r1/results/point_4096/results_summary.json",
+      "size_bytes": 13883,
+      "sha256": "2ca3e9b560fe10c700b745422ae0bf4fb7ea87b6360a50102aa35637fe987c5f"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/endpoints_results_v0.7/NVIDIA/GB200-NVL72_GB200-186GB_aarch64x72_TRT/deepseek-r1/results/point_48/results_summary.json",
+      "size_bytes": 13658,
+      "sha256": "2ca70569fd6bba0eda4b3942c1b059bcf0209e03f1a5eeae2d401b22e19612de"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/endpoints_results_v0.7/NVIDIA/GB200-NVL72_GB200-186GB_aarch64x72_TRT/deepseek-r1/results/point_512/results_summary.json",
+      "size_bytes": 13758,
+      "sha256": "94fd4adf4da14e5ca6ebbda082b2252a5e253ebf426aa754a3f66751659b2555"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/endpoints_results_v0.7/NVIDIA/GB200-NVL72_GB200-186GB_aarch64x72_TRT/deepseek-r1/results/point_8192/results_summary.json",
+      "size_bytes": 13875,
+      "sha256": "a3c3dd847d52f46dc4c560d9f0c0dab7149e4ef5de12fc2b1d11a472b74bb334"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/endpoints_results_v0.7/NVIDIA/GB300-NVL72_GB300-288GB_aarch64x72_TRT/deepseek-r1/results/point_1/results_summary.json",
+      "size_bytes": 13472,
+      "sha256": "17e5c6c76e55fc7e037a774c2719a66a0bc554b8361a546d373ba7ee2467153f"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/endpoints_results_v0.7/NVIDIA/GB300-NVL72_GB300-288GB_aarch64x72_TRT/deepseek-r1/results/point_1024/results_summary.json",
+      "size_bytes": 13754,
+      "sha256": "b0b144f22a88bcf5b2d24221eb81c90a73761439be7665d43cc378f25552ce7a"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/endpoints_results_v0.7/NVIDIA/GB300-NVL72_GB300-288GB_aarch64x72_TRT/deepseek-r1/results/point_128/results_summary.json",
+      "size_bytes": 13689,
+      "sha256": "f58763fc07f24f09340cd8358b99d347ea40d1efcd0b11dfc52267eae8f44a1e"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/endpoints_results_v0.7/NVIDIA/GB300-NVL72_GB300-288GB_aarch64x72_TRT/deepseek-r1/results/point_16384/results_summary.json",
+      "size_bytes": 13916,
+      "sha256": "3b77c5b1898321ef1af8bf9e7a768ffbb53cd5906e2f12b17ea8a30d6aef4bfd"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/endpoints_results_v0.7/NVIDIA/GB300-NVL72_GB300-288GB_aarch64x72_TRT/deepseek-r1/results/point_2/results_summary.json",
+      "size_bytes": 13557,
+      "sha256": "acfb3fc2b3024f7d82487988f36df297356490cf8544a743f977573ccd8437fe"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/endpoints_results_v0.7/NVIDIA/GB300-NVL72_GB300-288GB_aarch64x72_TRT/deepseek-r1/results/point_2048/results_summary.json",
+      "size_bytes": 13829,
+      "sha256": "b03d13997b656426b78fd8ff9f69346b614c702705c5583d566376b0cb1a2dcd"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/endpoints_results_v0.7/NVIDIA/GB300-NVL72_GB300-288GB_aarch64x72_TRT/deepseek-r1/results/point_256/results_summary.json",
+      "size_bytes": 13715,
+      "sha256": "1d11070e04836ec33cab5f47277b1c1e48938443a24ba62087eb4a7acaee605d"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/endpoints_results_v0.7/NVIDIA/GB300-NVL72_GB300-288GB_aarch64x72_TRT/deepseek-r1/results/point_28080/results_summary.json",
+      "size_bytes": 13887,
+      "sha256": "38851d3be641c23df64f9b0b461b94801fc60d3b5efc5111fb7ae5e492781a58"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/endpoints_results_v0.7/NVIDIA/GB300-NVL72_GB300-288GB_aarch64x72_TRT/deepseek-r1/results/point_4/results_summary.json",
+      "size_bytes": 13554,
+      "sha256": "448157960fff804b3ecfc54c7f66b56e6bd51443f525367e0a88964271506ecd"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/endpoints_results_v0.7/NVIDIA/GB300-NVL72_GB300-288GB_aarch64x72_TRT/deepseek-r1/results/point_4096/results_summary.json",
+      "size_bytes": 13860,
+      "sha256": "39a50827e17bb94ffff3f7c431859bf3536d67bb2f446322fe7ed91afa6972aa"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/endpoints_results_v0.7/NVIDIA/GB300-NVL72_GB300-288GB_aarch64x72_TRT/deepseek-r1/results/point_48/results_summary.json",
+      "size_bytes": 13655,
+      "sha256": "e5b0141d4e21031736fdf376fd502572e1ad08579a0e0144a083a527751823cd"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/endpoints_results_v0.7/NVIDIA/GB300-NVL72_GB300-288GB_aarch64x72_TRT/deepseek-r1/results/point_512/results_summary.json",
+      "size_bytes": 13731,
+      "sha256": "1d620865e83b55768bb602ab0e6cd75134abfc9ab784024cdff0f419e4e6fe38"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/endpoints_results_v0.7/NVIDIA/GB300-NVL72_GB300-288GB_aarch64x72_TRT/deepseek-r1/results/point_64/results_summary.json",
+      "size_bytes": 13637,
+      "sha256": "81111d0fd1a6bb4d13083301a1a2632b5768d3ffaab6f26bb7406596379ec4ee"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/endpoints_results_v0.7/NVIDIA/GB300-NVL72_GB300-288GB_aarch64x72_TRT/deepseek-r1/results/point_8192/results_summary.json",
+      "size_bytes": 13872,
+      "sha256": "417cbc2e6f20880a05e92a556e79fde636d6643d2e5a774f041e140d01b6e980"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/endpoints_results_v0.7/NVIDIA/GB300-NVL72_GB300-288GB_aarch64x72_TRT/gpt-oss-120b/results/point_1024/results_summary.json",
+      "size_bytes": 13657,
+      "sha256": "41d2a2a0ad885f37b6e053bc2c472a5932cdb1c2c3dab0ff25c228c8e046147b"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/endpoints_results_v0.7/NVIDIA/GB300-NVL72_GB300-288GB_aarch64x72_TRT/gpt-oss-120b/results/point_12288/results_summary.json",
+      "size_bytes": 13773,
+      "sha256": "3bb6eed02ef41b3cf5d65a1570672967581f1a2a2bce54ecb2a23ce2b6c2f8df"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/endpoints_results_v0.7/NVIDIA/GB300-NVL72_GB300-288GB_aarch64x72_TRT/gpt-oss-120b/results/point_12800/results_summary.json",
+      "size_bytes": 13740,
+      "sha256": "dffa82c504dee20d243a0d114ad2a13d5e0df8a8e8f34e2246137e6b3403e9c9"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/endpoints_results_v0.7/NVIDIA/GB300-NVL72_GB300-288GB_aarch64x72_TRT/gpt-oss-120b/results/point_140/results_summary.json",
+      "size_bytes": 13648,
+      "sha256": "3e325c6562fe20b3abffe41598870765faaf1cab14fe43b4d47a0ef6c311e3c5"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/endpoints_results_v0.7/NVIDIA/GB300-NVL72_GB300-288GB_aarch64x72_TRT/gpt-oss-120b/results/point_17/results_summary.json",
+      "size_bytes": 13561,
+      "sha256": "f50be4110dbd8535ac489700b636fb214edda11a8fb8390486f5b7a14fe5eae2"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/endpoints_results_v0.7/NVIDIA/GB300-NVL72_GB300-288GB_aarch64x72_TRT/gpt-oss-120b/results/point_2048/results_summary.json",
+      "size_bytes": 13658,
+      "sha256": "851da166c610608cdca0d7719e7b3e526f1a46d93eed7812d21e8e90089f1a29"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/endpoints_results_v0.7/NVIDIA/GB300-NVL72_GB300-288GB_aarch64x72_TRT/gpt-oss-120b/results/point_22528/results_summary.json",
+      "size_bytes": 13798,
+      "sha256": "f50b09d10f2941021c4586ba140f10abe90d27de2ff9faaff48873a0169198db"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/endpoints_results_v0.7/NVIDIA/GB300-NVL72_GB300-288GB_aarch64x72_TRT/gpt-oss-120b/results/point_272/results_summary.json",
+      "size_bytes": 13638,
+      "sha256": "e32ebec8b40501628525d2c267db2abbda33792a32c0201cdcb1c215eb1ad6d0"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/endpoints_results_v0.7/NVIDIA/GB300-NVL72_GB300-288GB_aarch64x72_TRT/gpt-oss-120b/results/point_35/results_summary.json",
+      "size_bytes": 13593,
+      "sha256": "6a5ab1a6fe9b8d33f57bc3e6c5a67c6156de325c769256b565accc4eaaf47f6f"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/endpoints_results_v0.7/NVIDIA/GB300-NVL72_GB300-288GB_aarch64x72_TRT/gpt-oss-120b/results/point_3840/results_summary.json",
+      "size_bytes": 13727,
+      "sha256": "53affde3b09ad9a9264f992d65c5c12eb16143307a29dcbf0c34ac59ced35619"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/endpoints_results_v0.7/NVIDIA/GB300-NVL72_GB300-288GB_aarch64x72_TRT/gpt-oss-120b/results/point_544/results_summary.json",
+      "size_bytes": 13642,
+      "sha256": "5874822e93f7be8462cffcdffd9e07811070abff103f1bb30851f48aeb482ad3"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/endpoints_results_v0.7/NVIDIA/GB300-NVL72_GB300-288GB_aarch64x72_TRT/gpt-oss-120b/results/point_70/results_summary.json",
+      "size_bytes": 13629,
+      "sha256": "e215f71ef31be56c454db6e962d2c5e3df78c47e4db381fa727218ef832c6cc5"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/endpoints_results_v0.7/NVIDIA/GB300-NVL72_GB300-288GB_aarch64x72_TRT/gpt-oss-120b/results/point_7168/results_summary.json",
+      "size_bytes": 13763,
+      "sha256": "2e823aafd6373d64b316ef2ad291685f0ee3737e1be7a3c334f9d1aaf1da29c3"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/endpoints_results_v0.7/NVIDIA/GB300-NVL72_GB300-288GB_aarch64x72_TRT/gpt-oss-120b/results/point_8/results_summary.json",
+      "size_bytes": 13530,
+      "sha256": "d3e58ab3fde3042b34f4ea8416b3b630a1a1d8ed5a45d11f63910d7d1124077c"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/historical_training_rules_commits.json",
+      "size_bytes": 12391,
+      "sha256": "2a3c1c571974c39ac047983436a7d0d43708e305aa3d403900cfc2e29241a312"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/inference_README.md",
+      "size_bytes": 32068,
+      "sha256": "45395059630616f2f414679a4bc44307c09be80aa090cd6d12acab6070dd20b4"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/inference_policies_inference_rules.adoc",
+      "size_bytes": 79883,
+      "sha256": "94c69f01f1e0be24dc057180af6db878d1f5339fd31d54cbe5c386f8e198ce08"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/inference_results_v5.1_tree.json",
+      "size_bytes": 3489813,
+      "sha256": "c628e9b8af14c46d8f8b758f407cfe6d6bdc4ad69492aac52e07beb8ad8745b6"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/inference_results_v6.0/summary_results.json",
+      "size_bytes": 784457,
+      "sha256": "52fa813a27834e8de38eca9fd381688df1cf9cd95020d2bd9e951f6cc16384ae"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/inference_results_v6.0_tree.json",
+      "size_bytes": 2198301,
+      "sha256": "f2b1eb7bbac9b6f4f33b7daf3c6bd95a3aec9d0f043a9bb4c45cd0798dfd3a05"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/inference_v6.1.csv",
+      "size_bytes": 297581,
+      "sha256": "87980a2dfba85139ca806b63634305bcbc4ad6803bf2d520351e022ba905065a"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/tiny_results_v1.4_tree.json",
+      "size_bytes": 1783470,
+      "sha256": "fb6936ed0fb3259ddb850d8d98c38a07f9a56ce989b56d5e515bfaeb1b62be21"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_README.md",
+      "size_bytes": 11884,
+      "sha256": "331592362c2655eee9be360e6e59129b551d0ed661bdae9579151267fb369fa7"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/AMD/results/8xMI325X_EPYC_9575F_pytorch/flux1/result_0.txt",
+      "size_bytes": 60797,
+      "sha256": "772510ffbeff87319d17162c12e2a5959912072c552167056c20e718665b4b2a"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/AMD/results/MI350X_EPYC_9575F_primus/llama2_70b_lora/result_0.txt",
+      "size_bytes": 15825,
+      "sha256": "f6f72d943846cbabf40a989e03150ada854e61b291722c86c3ad5e75776a95e2"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/AMD/results/MI350X_EPYC_9575F_primus/llama2_70b_lora/scaling.json",
+      "size_bytes": 38,
+      "sha256": "7bcc62b1f2a1436bc8cc1c83be6cb42360de715bc982d8e9e3683e7dd69a16a9"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/AMD/results/MI350X_EPYC_9575F_primus/llama31_8b/result_0.txt",
+      "size_bytes": 32738,
+      "sha256": "a68316ee9332e0f66ce1306390470cafbf001c91258851e433d95cfb960d1bd5"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/AMD/results/MI355X_EPYC_9575F_primus/llama2_70b_lora/result_0.txt",
+      "size_bytes": 15825,
+      "sha256": "34aa01e24bb761b428b675b38654db4538d91c7557a35d9d5fb1f848ae42a074"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/AMD/results/MI355X_EPYC_9575F_primus/llama2_70b_lora/scaling.json",
+      "size_bytes": 38,
+      "sha256": "7bcc62b1f2a1436bc8cc1c83be6cb42360de715bc982d8e9e3683e7dd69a16a9"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/AMD/results/MI355X_EPYC_9575F_primus/llama31_8b/result_0.txt",
+      "size_bytes": 32866,
+      "sha256": "022b46224041acbcd0ee82394793bc6e07430ec4c0863328840fd962cffa01e8"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/AMD/systems/8xMI325X_EPYC_9575F_pytorch.json",
+      "size_bytes": 1804,
+      "sha256": "0c7009f8291f7dc5e379556b716223d2350887e4330c0aef3476f1a6fb49b458"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/AMD/systems/MI350X_EPYC_9575F_primus.json",
+      "size_bytes": 1964,
+      "sha256": "4d3b44f4d39843b4a740918f824c5e844600d336ac144c1b51f97f82bc5bf49b"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/AMD/systems/MI355X_EPYC_9575F_primus.json",
+      "size_bytes": 1850,
+      "sha256": "7410762d44a99694ca952b9b5e1b207f98b6cb1da5cbc83c1034384e8fdd1bf6"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/ASUSTeK/systems/XA_NB3I_E12.json",
+      "size_bytes": 1544,
+      "sha256": "cbba877d57a18304ac918fb9f076b7c56a6c9e699447d1bb9d7b046174625b0c"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Azure/results/2048xAzure_GB200/llama31_405b/result_0.txt",
+      "size_bytes": 429382,
+      "sha256": "97678c78fef0ac07eb7c036338b4be91f34cea454c340426217ff8aa142dcc0e"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Azure/systems/2048xAzure_GB200.json",
+      "size_bytes": 1825,
+      "sha256": "d29d446b3c671d5b9d8cd814b9ec6294cf58b058595308085bd33d789ac9b8de"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Cisco/results/1xC880A_M8-8xB300-SXM-288GB/gpt_oss_20b/result_0.txt",
+      "size_bytes": 159510,
+      "sha256": "0babfb8ef3bf531e2a4b6a462c18536c8a7f7400c2a3a90b975bcf6585adf309"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Cisco/results/1xC880A_M8-8xB300-SXM-288GB/gpt_oss_20b/scaling.json",
+      "size_bytes": 38,
+      "sha256": "da748fdd02d68f966da4ec4362dc0c400ac8a3ded9dfaae7020e754d941bb4c7"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Cisco/results/1xC880A_M8-8xB300-SXM-288GB/llama2_70b_lora/result_0.txt",
+      "size_bytes": 72626,
+      "sha256": "02cee4bdd40f5622dc77fcd8aa1b7730ee05df04a4a659f20823d0075725056e"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Cisco/results/1xC880A_M8-8xB300-SXM-288GB/llama2_70b_lora/scaling.json",
+      "size_bytes": 37,
+      "sha256": "628ba13d84e5596cd1025ba351df398844cc343826f0f9463995db6201aaea43"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Cisco/results/1xC880A_M8-8xB300-SXM-288GB/llama31_8b/result_0.txt",
+      "size_bytes": 175570,
+      "sha256": "5f00234ef4fb0f712f95735ea5707120422768c1c6cdb4dfdab6361f141abe24"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Cisco/results/2xC880A_M8-8xB300-SXM-288GB/llama2_70b_lora/result_0.txt",
+      "size_bytes": 77600,
+      "sha256": "434857319643f60a1c02bbe347d80f8816358ffd334613848c05a70a0a3c7603"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Cisco/results/2xC880A_M8-8xB300-SXM-288GB/llama2_70b_lora/scaling.json",
+      "size_bytes": 37,
+      "sha256": "628ba13d84e5596cd1025ba351df398844cc343826f0f9463995db6201aaea43"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Cisco/results/2xC880A_M8-8xB300-SXM-288GB/llama31_8b/result_0.txt",
+      "size_bytes": 178473,
+      "sha256": "2627d61464aeecf788b21098ef45c55f7fcc3a42447d611fb6c73c22fef40547"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Cisco/results/2xC885A_M8-8xH200-SXM-141GB/llama31_8b/result_0.txt",
+      "size_bytes": 147217,
+      "sha256": "ce9b0cb0c19f5a43be1a813b910d151128e99e7de6ca2118ca42bd35d8a769aa"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Cisco/systems/1xC880A_M8-8xB300-SXM-288GB.json",
+      "size_bytes": 1894,
+      "sha256": "e3ee27000fb15bb65935a770036097c8586bc87f82e319c957147d29bb5a3e01"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Cisco/systems/1xC885A_M8-8xH200-SXM-141GB.json",
+      "size_bytes": 1918,
+      "sha256": "6d00556c3cb4079a0c9283082d82f349f05336617ba294b6b6b40cef3bb3c34d"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Cisco/systems/2xC880A_M8-8xB300-SXM-288GB.json",
+      "size_bytes": 1894,
+      "sha256": "63ca077a2f4f62480bc1e07302c63b5ee5f7b67cfe1d3f4bdd40c14bda1342cc"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Cisco/systems/2xC885A_M8-8xH200-SXM-141GB.json",
+      "size_bytes": 1869,
+      "sha256": "98baac9305a1896acbbb884235366488e999fc5741d8b0ba2d35f1ba10585cda"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Cisco/systems/Zeus_16xH100_SXM_80GB.json",
+      "size_bytes": 1683,
+      "sha256": "97543a69c32791046a60d9a5aea0fced9be61144bfb07587aa0dcb0b54e1e34c"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Cisco/systems/Zeus_2xMI350X.json",
+      "size_bytes": 1704,
+      "sha256": "d7ccd7d17687f18352ce48bbe4f298dd60e6db6597066c997629657483b13c43"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Cisco/systems/Zeus_8xH100_SXM_80GB.json",
+      "size_bytes": 1680,
+      "sha256": "1031a2110e57c5a3ffb3674cc4a5eb62dd5b112ff91f9321b2e3ae91a3d72273"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/CoreWeave/results/CoreWeave_B200_8x8/gpt_oss_20b/result_0.txt",
+      "size_bytes": 76660,
+      "sha256": "d20f3653d948e4dd470fe1c985db39738ce560c4d0ac664a24c766770190fad3"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/CoreWeave/results/CoreWeave_B200_8x8/llama31_8b/result_0.txt",
+      "size_bytes": 74122,
+      "sha256": "f52d71ee8235a3b878490db4d0363e411eb85d34f802c3960f89c587adf6788d"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/CoreWeave/results/CoreWeave_GB300_1024x4/deepseekv3_671b/result_0.txt",
+      "size_bytes": 268564,
+      "sha256": "f7c6a16915a290e290d0bf1db2cd0ecc8f207257f135cf21aa877782870ad13a"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/CoreWeave/results/CoreWeave_GB300_1024x4/deepseekv3_671b/scaling.json",
+      "size_bytes": 37,
+      "sha256": "bce8f5d6289e7abc3c8410421a4d639931abb0cd7272ab1688e478b2d6dec88d"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/CoreWeave/results/CoreWeave_GB300_1024x4_nccl2297/llama31_405b/result_0.txt",
+      "size_bytes": 285313,
+      "sha256": "56c558fbe2f98f64676e7333f804589a4383285428db28c8d2c2b3e943020137"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/CoreWeave/results/CoreWeave_GB300_2048x4/deepseekv3_671b/result_0.txt",
+      "size_bytes": 440601,
+      "sha256": "d8082bdf3d440b4c28af209da4e2affbe0307c46e469616396ecafd3c8293742"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/CoreWeave/results/CoreWeave_GB300_2048x4/deepseekv3_671b/scaling.json",
+      "size_bytes": 37,
+      "sha256": "bce8f5d6289e7abc3c8410421a4d639931abb0cd7272ab1688e478b2d6dec88d"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/CoreWeave/results/CoreWeave_GB300_512x4/deepseekv3_671b/result_0.txt",
+      "size_bytes": 184524,
+      "sha256": "83cd93a72fb83bbbc601f8b4c700def0a6294d1ddcdd8c936ff4a93b3b57f1ac"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/CoreWeave/systems/CoreWeave_B200_8x8.json",
+      "size_bytes": 2229,
+      "sha256": "ee0ce7e22bca8ee1b03924e4664c1077db016313054102b880a046605604709c"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/CoreWeave/systems/CoreWeave_GB300_1024x4.json",
+      "size_bytes": 2573,
+      "sha256": "0abaefeb4487052c692f32dbfc099fa2e06efcc2e669a063be3295a9e2bef4eb"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/CoreWeave/systems/CoreWeave_GB300_1024x4_nccl2297.json",
+      "size_bytes": 2533,
+      "sha256": "2bdcd68644708b312c53865a2bf2fa952cc792e525fade7626b0af152388bee9"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/CoreWeave/systems/CoreWeave_GB300_2048x4.json",
+      "size_bytes": 2573,
+      "sha256": "3b4fe71078c1fb602c3a490eb4264b2cdabd795171e70f0fb49dc2da89c19592"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/CoreWeave/systems/CoreWeave_GB300_512x4.json",
+      "size_bytes": 2570,
+      "sha256": "24dee74aa5ded5fc4bb8f49fc3361562df3872b1270bdad2de958966fe496978"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Dell/results/16xXE9712x4GB300/flux1/result_0.txt",
+      "size_bytes": 218668,
+      "sha256": "5de6c2abdd0f16f549eb6dbdbb0d442a84c705dc819be379a1fc0c995b412e40"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Dell/results/16xXE9712x4GB300/flux1/scaling.json",
+      "size_bytes": 38,
+      "sha256": "329d8a976f1bb4338b7d899e1c6f99e6f5d52a74e1484910cc536654ee4cec07"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Dell/results/16xXE9712x4GB300/gpt_oss_20b/result_0.txt",
+      "size_bytes": 110105,
+      "sha256": "208db5a9306fb206e0895ccfa50671c101c4482e1fbf2f44ed11613df172b743"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Dell/results/16xXE9712x4GB300/llama2_70b_lora/result_0.txt",
+      "size_bytes": 30490,
+      "sha256": "2ff261d32998a98c1e791a89688df401ed15a0c456557b1801bcb506db1eda33"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Dell/results/16xXE9712x4GB300/llama2_70b_lora/scaling.json",
+      "size_bytes": 37,
+      "sha256": "628ba13d84e5596cd1025ba351df398844cc343826f0f9463995db6201aaea43"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Dell/results/16xXE9712x4GB300/llama31_8b/result_0.txt",
+      "size_bytes": 79032,
+      "sha256": "69986f8ed6e91067d883fe60b8cd7826bef1776e932c81c27507a94b512fa4f7"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Dell/results/1xXE7740x8H200-NVL-141GB/llama2_70b_lora/result_0.txt",
+      "size_bytes": 72931,
+      "sha256": "4cec4a531eaa730731215213a9e76bb0460df9df06922a2b1afc05da3bb61ef4"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Dell/results/1xXE7740x8H200-NVL-141GB/llama2_70b_lora/scaling.json",
+      "size_bytes": 38,
+      "sha256": "85eff809f7dc776f989fa0de7609bc343352b2e320e69b824d41ea20c5bccba6"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Dell/results/1xXE7740x8H200-NVL-141GB/llama31_8b/result_0.txt",
+      "size_bytes": 166526,
+      "sha256": "9acdb4d81a11a51b0d1661e1cf1aeafea7ceee47570c0a4f80e7e0074141db72"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Dell/results/1xXE7745x8H200-NVL-141GB/llama2_70b_lora/result_0.txt",
+      "size_bytes": 75172,
+      "sha256": "c3ff17bea7c57d34b1d20494a9015c94e3ddb9080930816b76644b8d08443cf0"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Dell/results/1xXE7745x8H200-NVL-141GB/llama2_70b_lora/scaling.json",
+      "size_bytes": 37,
+      "sha256": "628ba13d84e5596cd1025ba351df398844cc343826f0f9463995db6201aaea43"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Dell/results/1xXE7745x8H200-NVL-141GB/llama31_8b/result_0.txt",
+      "size_bytes": 210473,
+      "sha256": "03a0cf0fdf10ce8c5b7fe0a3e7d279021c668333814b0fc46e6381785ec1d510"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Dell/results/1xXE9712x4GB300/gpt_oss_20b/result_0.txt",
+      "size_bytes": 148985,
+      "sha256": "8ce54167bb39125c4bfac19827bdff521072652c40bb7885f519eab725d283a8"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Dell/results/1xXE9712x4GB300/llama2_70b_lora/result_0.txt",
+      "size_bytes": 24612,
+      "sha256": "323ea3cb3eff609c06b2ef1d506694f65ce03694ea078dc499ae7f40ec6f0f5e"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Dell/results/1xXE9712x4GB300/llama2_70b_lora/scaling.json",
+      "size_bytes": 37,
+      "sha256": "628ba13d84e5596cd1025ba351df398844cc343826f0f9463995db6201aaea43"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Dell/results/1xXE9712x4GB300/llama31_8b/result_0.txt",
+      "size_bytes": 140060,
+      "sha256": "be34c2593e017abd4a1d00cfb316b98b1bf078441fb55e8d2a768e8bda36daf9"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Dell/results/1xXE9780LAPB300-SXM-270GB/dlrm_dcnv2/result_0.txt",
+      "size_bytes": 27887,
+      "sha256": "b22a65f36d34f37736053f7ceaabdb994e51b2a8e3672a1e8441fdd42b892209"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Dell/results/1xXE9780LAPB300-SXM-270GB/dlrm_dcnv2/scaling.json",
+      "size_bytes": 38,
+      "sha256": "e5b260e5f3b3fb671dbc0a0d17951bded908eda13a589ad2927d54fafdc9dcdf"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Dell/results/1xXE9780Lx8B200-SXM-180GB/dlrm_dcnv2/result_0.txt",
+      "size_bytes": 27893,
+      "sha256": "4e175081f4dc8d1cffa828624624d5a3169d95559d8958d1b52e41ecb826953f"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Dell/results/1xXE9780Lx8B200-SXM-180GB/gpt_oss_20b/result_0.txt",
+      "size_bytes": 198957,
+      "sha256": "10bf10f62083864c5f1d51e2404962f3c4e9e449c02c7969977c4b897a3033fb"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Dell/results/1xXE9780Lx8B300-SXM-270GB/dlrm_dcnv2/result_0.txt",
+      "size_bytes": 27872,
+      "sha256": "bb0cb199049ae24a3dc14084df52a1314558bdf71f859324cb11a47f88627035"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Dell/results/1xXE9780Lx8B300-SXM-270GB/dlrm_dcnv2/scaling.json",
+      "size_bytes": 38,
+      "sha256": "e5b260e5f3b3fb671dbc0a0d17951bded908eda13a589ad2927d54fafdc9dcdf"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Dell/results/1xXE9780Lx8B300-SXM-270GB/gpt_oss_20b/result_0.txt",
+      "size_bytes": 159631,
+      "sha256": "e467e785524d76a17119f14f8b7e0ea3296f84a64d5c5cf3afffb7a9bb8c8da2"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Dell/results/1xXE9780Lx8B300-SXM-270GB/gpt_oss_20b/scaling.json",
+      "size_bytes": 38,
+      "sha256": "da748fdd02d68f966da4ec4362dc0c400ac8a3ded9dfaae7020e754d941bb4c7"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Dell/results/1xXE9780Lx8B300-SXM-270GB/llama2_70b_lora/result_0.txt",
+      "size_bytes": 72539,
+      "sha256": "838bacf00fab2116ee307c2eec793fdb036c777a9082850b6dacebca8b8570de"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Dell/results/1xXE9780Lx8B300-SXM-270GB/llama2_70b_lora/scaling.json",
+      "size_bytes": 37,
+      "sha256": "628ba13d84e5596cd1025ba351df398844cc343826f0f9463995db6201aaea43"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Dell/results/1xXE9780x8B200-SXM-180GB/dlrm_dcnv2/result_0.txt",
+      "size_bytes": 30454,
+      "sha256": "ee3826894c99ffc42713c7b96b28d755f980ce6062c5f5994ff99c4e755d2163"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Dell/results/1xXE9780x8B200-SXM-180GB/dlrm_dcnv2/scaling.json",
+      "size_bytes": 38,
+      "sha256": "e5b260e5f3b3fb671dbc0a0d17951bded908eda13a589ad2927d54fafdc9dcdf"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Dell/results/1xXE9780x8B200-SXM-180GB/llama31_8b/result_0.txt",
+      "size_bytes": 175427,
+      "sha256": "a737579dfd1f02dbc8d1800b5819f8ecc5aeeb85cfa135e127af8211bdef1cdf"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Dell/results/1xXE9780x8B300-SXM-270GB/llama2_70b_lora/result_0.txt",
+      "size_bytes": 24610,
+      "sha256": "efebb8840bb96a1d9851fc902e9d5ec2f616d37c4afbf7e9fb32fd5b965aa73a"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Dell/results/1xXE9780x8B300-SXM-270GB/llama2_70b_lora/scaling.json",
+      "size_bytes": 37,
+      "sha256": "628ba13d84e5596cd1025ba351df398844cc343826f0f9463995db6201aaea43"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Dell/results/1xXE9780x8B300-SXM-270GB/llama31_8b/result_0.txt",
+      "size_bytes": 140256,
+      "sha256": "523dcc17e727acb9d1736f7e2b37bb7ec1f4415d67265faa0404d0d2e6b9b8d1"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Dell/results/1xXE9785L_8xMI355X/llama2_70b_lora/result_0.txt",
+      "size_bytes": 18682,
+      "sha256": "793a6933a41b2ea74548fddcd1f4e41aa274ee8c21fde2e115559b5363af23a2"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Dell/results/1xXE9785L_8xMI355X/llama31_8b/result_0.txt",
+      "size_bytes": 33105,
+      "sha256": "aece1148e2e7a1b57620968acc43757ac930ea90ce9c9ea488b4467dedd3cd3f"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Dell/results/1xXE9785Lx8B300-SXM-270GB/gpt_oss_20b/result_0.txt",
+      "size_bytes": 166150,
+      "sha256": "364a6c2bd48dc7bcfd2f3677b37bd656f5fd7e57c1ac19e0f702a764754076eb"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Dell/results/1xXE9785Lx8B300-SXM-270GB/gpt_oss_20b/scaling.json",
+      "size_bytes": 38,
+      "sha256": "7a6fc6ab7b1710a31abedb5b66d854b60566633b7a61e32816d5c672a9baf660"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Dell/results/1xXE9785Lx8B300-SXM-270GB/llama2_70b_lora/result_0.txt",
+      "size_bytes": 72570,
+      "sha256": "19181bd32f05fa27d08b83ea1be021f189f814dcf7fca568c419dc5fbc971afb"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Dell/results/1xXE9785Lx8B300-SXM-270GB/llama2_70b_lora/scaling.json",
+      "size_bytes": 38,
+      "sha256": "7bcc62b1f2a1436bc8cc1c83be6cb42360de715bc982d8e9e3683e7dd69a16a9"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Dell/results/1xXE9785_8xMI355X/llama2_70b_lora/result_0.txt",
+      "size_bytes": 19943,
+      "sha256": "75c4516384696f6f8ccd020e6cfdb43cf051f70b260a06a6917f93ae7057dc74"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Dell/results/1xXE9785_8xMI355X/llama2_70b_lora/scaling.json",
+      "size_bytes": 38,
+      "sha256": "7bcc62b1f2a1436bc8cc1c83be6cb42360de715bc982d8e9e3683e7dd69a16a9"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Dell/results/2xXE9712x4GB300/gpt_oss_20b/result_0.txt",
+      "size_bytes": 117182,
+      "sha256": "b2ffef413a97b3ac1add52389808cfac729ed71c3c05721930b7b3e22450d49d"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Dell/results/2xXE9712x4GB300/gpt_oss_20b/scaling.json",
+      "size_bytes": 38,
+      "sha256": "342f4d976c0b9a72a18719cc4dafc0ee54fc756e64b39b603af083a6293c9256"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Dell/results/2xXE9712x4GB300/llama2_70b_lora/result_0.txt",
+      "size_bytes": 24778,
+      "sha256": "061efe34d77672f65084670aa8205871a48b9f3ab5da25c3d20ec6794851547b"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Dell/results/2xXE9712x4GB300/llama2_70b_lora/scaling.json",
+      "size_bytes": 38,
+      "sha256": "c146582248df1e66042bfd16e667106a5bb4fe0a6bb7afb9a68549f1c8dfa6b9"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Dell/results/2xXE9712x4GB300/llama31_8b/result_0.txt",
+      "size_bytes": 131441,
+      "sha256": "16df72ea00352a516652b9433ea7be60fc6c2dc53b10fdf9b9a0c641992d6eac"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Dell/results/2xXE9780x8B300-SXM-270GB/dlrm_dcnv2/result_0.txt",
+      "size_bytes": 34387,
+      "sha256": "a2f3ace15902d19897a0899f5ea78e5177843275e898a7e49153a1ade5352777"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Dell/results/2xXE9780x8B300-SXM-270GB/gpt_oss_20b/result_0.txt",
+      "size_bytes": 128563,
+      "sha256": "3e975e963824471c096ece8e56a90d36176633e92fbbf515156434c2007cc4e8"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Dell/results/2xXE9780x8B300-SXM-270GB/llama31_8b/result_0.txt",
+      "size_bytes": 124309,
+      "sha256": "4e05ef4ce4d8b39f0f74eda832b5714831786a2912cc04c8cf686b0c582cb102"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Dell/results/4xXE9712x4GB300/flux1/result_0.txt",
+      "size_bytes": 490665,
+      "sha256": "0f5557fca23fde129dd5813e3792374dd69c5b593420af6824abca8350b18259"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Dell/results/4xXE9712x4GB300/llama31_8b/result_0.txt",
+      "size_bytes": 86655,
+      "sha256": "edbf23ba734aceaf009002b2ca722029a91734c32700b1e7409325cb98e68aaa"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Dell/results/8xXE9712x4GB300/flux1/result_0.txt",
+      "size_bytes": 325276,
+      "sha256": "f465ea30287c0fa7000e9ba2f8673d7bdebbd211fb3da138b873291bada85b58"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Dell/results/8xXE9712x4GB300/llama31_8b/result_0.txt",
+      "size_bytes": 112816,
+      "sha256": "b1aa0ed126358f5382e6d9daa4302fef8936ba6dbea002033ebda134f992b67c"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Dell/systems/16xXE9712x4GB300.json",
+      "size_bytes": 1776,
+      "sha256": "6b0e6daa1900c586477f76fd9c8027a2608d4868f9d2d143c678d57d0c7029cc"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Dell/systems/1xXE7740x8H200-NVL-141GB.json",
+      "size_bytes": 1840,
+      "sha256": "85ad32e4f0c191244b3c28ccd3a9f9f9679b06d266ca69d11512fd85ba34da54"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Dell/systems/1xXE7745x8H200-NVL-141GB.json",
+      "size_bytes": 1687,
+      "sha256": "d4d52e57221e01c5c933b6a9bba339e4fb455b5bc871e940d9fe2a0bc73bddd6"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Dell/systems/1xXE9712x4GB300.json",
+      "size_bytes": 1774,
+      "sha256": "7e68322fbdb5e91790c25c695bc59d8a1106576e0654eff6d0a87cb47a3bda05"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Dell/systems/1xXE9780LAPB300-SXM-270GB.json",
+      "size_bytes": 1689,
+      "sha256": "74de3bf9a9047aaf09fa3a08c11a9c05e8899e4b79db54cb323b6f2037d99076"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Dell/systems/1xXE9780Lx8B200-SXM-180GB.json",
+      "size_bytes": 1724,
+      "sha256": "f937fd4bdff56c47a835224c77e0993f384c893dc74e453f466a2eaece8a75fc"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Dell/systems/1xXE9780Lx8B300-SXM-270GB.json",
+      "size_bytes": 1707,
+      "sha256": "e85112c2ec786b74976d6c9ab41d0ecf0ff7f08b0c720df7eecd596a47080d2b"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Dell/systems/1xXE9780x8B200-SXM-180GB.json",
+      "size_bytes": 1724,
+      "sha256": "249810f1a49057e04a993100ac34669343603ae1b9a9f12ed1fed8f1f5c3eb11"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Dell/systems/1xXE9780x8B300-SXM-270GB.json",
+      "size_bytes": 1706,
+      "sha256": "3fea3f4dea7a46f28be406c3cf836f47f3da3bd7ce8393705629d02ec6a59ca9"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Dell/systems/1xXE9780x8B300-SXM-288GB.json",
+      "size_bytes": 1668,
+      "sha256": "8a765a399ec2008a92d4bce5ff305fe00377d89412b3370f8d77ad6cbbee7531"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Dell/systems/1xXE9785L_8xMI355X.json",
+      "size_bytes": 1632,
+      "sha256": "7d66bca285ee47c24da7c398d7399e204fcbe7901ce0f73f92b0f6e74a93d4d4"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Dell/systems/1xXE9785Lx8B300-SXM-270GB.json",
+      "size_bytes": 1701,
+      "sha256": "cf311e35b02949e239004201f3e08b96888f384db9b6121c6c098c6562a83718"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Dell/systems/1xXE9785_8xMI355X.json",
+      "size_bytes": 1631,
+      "sha256": "476255c86d1f2227a36ec70f02eb79e80398fa0299deac06debd38fac1f605e8"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Dell/systems/2xXE9712x4GB300.json",
+      "size_bytes": 1774,
+      "sha256": "8d8bbc1fb2e9af1e8ae8b0f5c8f5d2818ef904398153e7d0e33893a4a04f2fc5"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Dell/systems/2xXE9780x8B300-SXM-270GB.json",
+      "size_bytes": 1704,
+      "sha256": "d084ce65904fc024c3897c6c919873e602d0d09bd24ade9218542cdc8d277357"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Dell/systems/4xXE9712x4GB300.json",
+      "size_bytes": 1774,
+      "sha256": "b1a32a3387ed9f65e30d99bd51209ca0da12a47834cea0c56d7e649c47e10f14"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Dell/systems/8xXE9712x4GB300.json",
+      "size_bytes": 1774,
+      "sha256": "500a29f3a6dfb247c3188bc435cd569b55bd83c2f9a21ffe9fe0de0214c8edc1"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Fujitsu/results/PRIMERGY_CDI_H200_NVL_144GBx8/llama2_70b_lora/result_0.txt",
+      "size_bytes": 107869,
+      "sha256": "c074f99acd6893f0deee9ea1b77be86100f61059f8e1c504cd9d6848dc1388c1"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Fujitsu/results/PRIMERGY_CDI_H200_NVL_144GBx8/llama2_70b_lora/scaling.json",
+      "size_bytes": 37,
+      "sha256": "628ba13d84e5596cd1025ba351df398844cc343826f0f9463995db6201aaea43"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Fujitsu/systems/PRIMERGY_CDI_H200_NVL_144GBx8.json",
+      "size_bytes": 1942,
+      "sha256": "260f192a971a81646266b25086708f202511f5bc507eac4db3014059328164e1"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/GigaComputing/results/DLB2-CB3_hugectr/dlrm_dcnv2/result_0.txt",
+      "size_bytes": 29831,
+      "sha256": "e04894b6cc24f22fd0a9046c339d22d82c031cdfc790b3878a4f0dc507c0da47"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/GigaComputing/results/DLB2-CB3_hugectr/dlrm_dcnv2/scaling.json",
+      "size_bytes": 38,
+      "sha256": "601d7d8f73196cb2bcd3c05e20594314c437ed23255129023d6b076569c7349e"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/GigaComputing/results/DLB2-CB3_pytorch/flux1/result_0.txt",
+      "size_bytes": 225250,
+      "sha256": "df9852c803ed0bdba3e9f2a581f70a51f9b5ad536774bc2320fdd633ffaa5d82"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/GigaComputing/results/DLB2-CB3_pytorch/gpt_oss_20b/result_0.txt",
+      "size_bytes": 102848,
+      "sha256": "a1489498d7798f9475002977092a323eb42fe2c6e13456e2d9d4fc5d913f1636"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/GigaComputing/results/DLB2-CB3_pytorch/gpt_oss_20b/scaling.json",
+      "size_bytes": 38,
+      "sha256": "ee7fe741895933b76152c19baddcff9869f3169582bb6324f409cf695ac4b316"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/GigaComputing/results/DLB2-CB3_pytorch/llama2_70b_lora/result_0.txt",
+      "size_bytes": 32523,
+      "sha256": "2e0d216e8513a6bd85b42219ed9754eb6f1fbd849d14e0d1d8801697a8fe65a8"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/GigaComputing/results/DLB2-CB3_pytorch/llama31_8b/result_0.txt",
+      "size_bytes": 75392,
+      "sha256": "eba0ad34b209b16affa43030adf61410a9005633060ac606933add9f7e68be0c"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/GigaComputing/results/G893-ZX1-AAX4_pytorch/llama2_70b_lora/result_0.txt",
+      "size_bytes": 15776,
+      "sha256": "d5c3190b05570247cf79586be094ccce5266e3527b8c788f11f0152577129c20"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/GigaComputing/results/G893-ZX1-AAX4_pytorch/llama2_70b_lora/scaling.json",
+      "size_bytes": 38,
+      "sha256": "7bcc62b1f2a1436bc8cc1c83be6cb42360de715bc982d8e9e3683e7dd69a16a9"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/GigaComputing/results/G893-ZX1-AAX4_pytorch/llama31_8b/result_0.txt",
+      "size_bytes": 34071,
+      "sha256": "39eabce0ce8de565f80278e260e88e881917f6cb39b3cd4060d6d1c00a26253b"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/GigaComputing/results/G894-SD3-AAX7_hugectr/dlrm_dcnv2/result_0.txt",
+      "size_bytes": 24673,
+      "sha256": "5b577ebc9371ff73e20cac40ea2e98282728e65f974ce0fabcaeba87ee687fed"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/GigaComputing/results/G894-SD3-AAX7_hugectr/dlrm_dcnv2/scaling.json",
+      "size_bytes": 38,
+      "sha256": "97ae79c4831afe354f83f908dc5cb73f2ce0b5a0f791f66528abd9d42531f16c"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/GigaComputing/results/G894-SD3-AAX7_pytorch/gpt_oss_20b/result_0.txt",
+      "size_bytes": 116877,
+      "sha256": "d5b3da3c1c09867677fb47cb9ae4f2b425d077f2ac29b43ffc11313b812399a4"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/GigaComputing/results/G894-SD3-AAX7_pytorch/gpt_oss_20b/scaling.json",
+      "size_bytes": 38,
+      "sha256": "da748fdd02d68f966da4ec4362dc0c400ac8a3ded9dfaae7020e754d941bb4c7"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/GigaComputing/results/G894-SD3-AAX7_pytorch/llama2_70b_lora/result_0.txt",
+      "size_bytes": 24603,
+      "sha256": "5ab851cb6aacd62723b78c34b69a1ba33d1c53ea37588752bbc2c36ffd30951c"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/GigaComputing/results/G894-SD3-AAX7_pytorch/llama2_70b_lora/scaling.json",
+      "size_bytes": 37,
+      "sha256": "628ba13d84e5596cd1025ba351df398844cc343826f0f9463995db6201aaea43"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/GigaComputing/results/G894-SD3-AAX7_pytorch/llama31_8b/result_0.txt",
+      "size_bytes": 131274,
+      "sha256": "ec1c3f13a233246b7f83089f7bb8410a08e503f4484bfc9625cb7d8491a4bf05"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/GigaComputing/systems/DLB2-CB3_hugectr.json",
+      "size_bytes": 1869,
+      "sha256": "2775c2615db73586e02dc62792b45cb0c3290a230d60c40238d9053a5a2c3cc4"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/GigaComputing/systems/DLB2-CB3_pytorch.json",
+      "size_bytes": 1869,
+      "sha256": "811bef8312082bdfc96032ca0777f77462ba522a5d3ab42198392693a5b01f9b"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/GigaComputing/systems/G893-ZX1-AAX4_pytorch.json",
+      "size_bytes": 1330,
+      "sha256": "df4d743a29300793beaf4b5239b3d72b90addb62a41e210f03963267c78a908a"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/GigaComputing/systems/G894-SD3-AAX7_hugectr.json",
+      "size_bytes": 1248,
+      "sha256": "18b76c2b470768809e71fc745296590c819dccc17f1498041d88fadfbaa7bb81"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/GigaComputing/systems/G894-SD3-AAX7_pytorch.json",
+      "size_bytes": 1248,
+      "sha256": "d993e2550cd860a6daf23e656f1a255a2327489a0d98d91cf62418bd6f636107"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Google/results/gb200_nvl72_n64_ngc26.04_nemo/deepseekv3_671b/result_0.txt",
+      "size_bytes": 851352,
+      "sha256": "9b1677456f79ee0e40f652c999f656c7301dc2dc5857d3d83e9f8152bb6905cc"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Google/systems/gb200_nvl72_n64_ngc26.04_nemo.json",
+      "size_bytes": 2481,
+      "sha256": "6edd20e8e39f0b92a11294fc166eb529be7d6cbca83cf5c153cb328b4f6b0ca4"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/HPE/results/HPE-Compute-XD685-MI355X-288GBx8/llama2_70b_lora/result_0.txt",
+      "size_bytes": 18818,
+      "sha256": "73dc2ea9d1368eea4cb634afc497a5e3a7fc8096674c78943b3202d220046444"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/HPE/results/HPE-Compute-XD685-MI355X-288GBx8/llama31_8b/result_0.txt",
+      "size_bytes": 35760,
+      "sha256": "4827f906f917f2577f0b88762290e3069e394940832cdd247036b22c56c5c362"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/HPE/systems/HPE-Compute-XD685-B200-SXM5-192GB_n1_25.09.json",
+      "size_bytes": 2096,
+      "sha256": "6dbf25e3c1f1fabc9fc67ac5a037bf92b736e40ff85236b9747f36c45578e2e3"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/HPE/systems/HPE-Compute-XD685-B200-SXM5-192GB_n2_25.09.json",
+      "size_bytes": 2096,
+      "sha256": "654ed695e91790e7df5587f4e3b356bfd131fc0db2a5a019bb39dc6ac8cf4e99"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/HPE/systems/HPE-Compute-XD685-MI355X-288GBx8.json",
+      "size_bytes": 1953,
+      "sha256": "10d657b0724aabffafb03206c1d9926dac77d5978f6a7a6da4983a7d710ef933"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/HPE/systems/HPE-Compute-XD690-B300-SXM6-288GB_n1_ngc26.04.json",
+      "size_bytes": 2345,
+      "sha256": "6df84f6684f575a743e271f6e89973dccc6784d95163cb35fa5db1ac06dbb371"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/HPE/systems/HPE-GB200-ngpu16_ngc25.09.json",
+      "size_bytes": 1825,
+      "sha256": "5778f5c35d28e787bd0d4ca152920081309629f275186adf48870db7a0acfd53"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/HPE/systems/HPE-GB200-ngpu32_ngc25.09.json",
+      "size_bytes": 1825,
+      "sha256": "6f652b763b314cae32554ebbf4d2a81e53881e80cca36cf9f5d34ceecd76314e"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/HPE/systems/HPE-GB200-ngpu4_ngc25.09.json",
+      "size_bytes": 1825,
+      "sha256": "e2483cee1c6654da91aae021a48705ef8822321a78d95dc8ede976e2ff9bbf64"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/HPE/systems/HPE-GB200-ngpu8_ngc25.09.json",
+      "size_bytes": 1825,
+      "sha256": "45fed30d5b18410bbdbd74c59cb9ecec39c1a440994f670a08bbc16b2b7023db"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/HPE/systems/HPE-GB300-ngpu16_ngc26.04.json",
+      "size_bytes": 1827,
+      "sha256": "116d0b9e3e985ac4255cd7e745c368ed1f2c5096221b982d2e91a705b0f351d6"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/HPE/systems/HPE-GB300-ngpu32_ngc26.04.json",
+      "size_bytes": 1827,
+      "sha256": "33c7f5f29ad0f86553ce7830e4b118cc5d2401f3e9301194c1dc0d9a584f6fe4"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/HPE/systems/HPE-GB300-ngpu72_ngc26.04.json",
+      "size_bytes": 1828,
+      "sha256": "1545380a7b0ee8a7e1815c1c1ad433b6f38db0d27639221c4988c10a606cb056"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/HPE/systems/HPE-GB300-ngpu72_ngc26.04_reduced_gbs.json",
+      "size_bytes": 1867,
+      "sha256": "f3d1108cdee9fac462ebcf39f27ff8d71ff5d517f40313bfe1543fb2c2f0fd8a"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/HPE/systems/HPE-GB300-ngpu72_ngc26.04_reduced_warmup.json",
+      "size_bytes": 1845,
+      "sha256": "9808dc246cb0ab71afde86a768824af6fe0ab37f7e6349227654378db4134967"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/HPE/systems/HPE-GB300-ngpu8_ngc26.04.json",
+      "size_bytes": 1827,
+      "sha256": "f66187d67533339533ce42e5a54751076349ad0ab824c8d617ccb30b42c00b17"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Inventec/results/P9000IG7_ngc26.04_nemo/gpt_oss_20b/result_0.txt",
+      "size_bytes": 115596,
+      "sha256": "16d1465f40af08a131f49092a59db35357e17cad912217e0ee2b4621e82df4e0"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Inventec/results/P9000IG7_ngc26.04_nemo/gpt_oss_20b/scaling.json",
+      "size_bytes": 38,
+      "sha256": "342f4d976c0b9a72a18719cc4dafc0ee54fc756e64b39b603af083a6293c9256"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Inventec/results/P9000IG7_ngc26.04_nemo/llama2_70b_lora/result_0.txt",
+      "size_bytes": 24321,
+      "sha256": "f11b6093652209d98a7a928a4269f121747d55aa6aac6a6b84edafb1015297a4"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Inventec/results/P9000IG7_ngc26.04_nemo/llama2_70b_lora/scaling.json",
+      "size_bytes": 37,
+      "sha256": "628ba13d84e5596cd1025ba351df398844cc343826f0f9463995db6201aaea43"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Inventec/results/P9000IG7_ngc26.04_nemo/llama31_8b/result_0.txt",
+      "size_bytes": 129896,
+      "sha256": "6fc634ade25dc216f15ae351a6d8367c067169b3976e7013334d3eeb692d41d7"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Inventec/systems/P9000IG7_ngc26.04_nemo.json",
+      "size_bytes": 1715,
+      "sha256": "70b883081d6c6576fd5660fb9a7c8ad88a986bce09e4b9076a2bef6245b3882e"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Krai/systems/Cray-XD670-H200-SXM5-141GB_n2_v5.0.json",
+      "size_bytes": 2443,
+      "sha256": "438985a220fe1db315612f704f699f7cd655c3f5abeccfcddbe71fbf75ce65ce"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Krai/systems/Cray-XD670-H200-SXM5-141GB_n4_v5.0.json",
+      "size_bytes": 2443,
+      "sha256": "7ca0d510a69f3a4f96e9163cd649b443ea244d0687a9e427dd6aba66a59b5611"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Krai/systems/Cray-XD670-H200-SXM5-141GB_n8_v5.0.json",
+      "size_bytes": 2354,
+      "sha256": "8e35ba4bf9562731cd7ec1a56dde966e79d014a0f5fc663e41759d792543f16c"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Krai/systems/Isambard-AI-Phase2-GH200-96GB_n16_v6.0.json",
+      "size_bytes": 1762,
+      "sha256": "a56522a79e8be39a9fdfe0ccb439f6959c4254e44201a08ba6b78e400ccfec63"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Krai/systems/Isambard-AI-Phase2-GH200-96GB_n1_v6.0.json",
+      "size_bytes": 1759,
+      "sha256": "ff83d2012e095281ea3065191b9b87430b5f1350e6b5d7f5960392551d8cdce5"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Krai/systems/Isambard-AI-Phase2-GH200-96GB_n2_v6.0.json",
+      "size_bytes": 1759,
+      "sha256": "26923363ad78a250b3c1fde94c85721b8058775a06541011489edbdea6485632"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Krai/systems/Isambard-AI-Phase2-GH200-96GB_n4_v6.0.json",
+      "size_bytes": 1760,
+      "sha256": "680ba5395ae7f1d481022e562aafd395547316ecc98b0c89737f53c9d536d1fe"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Krai/systems/Isambard-AI-Phase2-GH200-96GB_n8_v6.0.json",
+      "size_bytes": 1760,
+      "sha256": "e1bfebc2cd912dacccf2e65c79b1b5d9c78329d355385c4fb98d79cf3c94a695"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Krai/systems/PowerEdge-XE9680-MI300X-192GB_n1_v5.0.json",
+      "size_bytes": 2302,
+      "sha256": "0d0c7a9dd483d0ab6ad5bc3105f2f3bc9d119f6985d8a60044d38ae29c0b062f"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Krai/systems/PowerEdge-XE9680-MI300X-192GB_n1_v5.1.json",
+      "size_bytes": 2302,
+      "sha256": "b7f73deb942a09292319331d9abe57fcd0f9f4fe4d8857e602d0f6d35d69c377"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Lambda/systems/b200_n1_ngc25.09_nemo.json",
+      "size_bytes": 2027,
+      "sha256": "1a8b436324651065fab3c9673b8c321a6151a1dfb00dbd18399ee59db5152366"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Lambda/systems/gb300_n18_ngc25.09_nemo.json",
+      "size_bytes": 1865,
+      "sha256": "829ef809a5ad8bf526e1bebf4389cb198f1994f804fb358aac2fa6045c7d20c8"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/MiTAC/results/8xMI350X_2xEPYC_9575F_SUTA/llama2_70b_lora/result_0.txt",
+      "size_bytes": 18812,
+      "sha256": "f1824929ebcae1512d9a06cb9eaf0d2271fe159299d051b12862241000c53dc2"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/MiTAC/results/8xMI350X_2xEPYC_9575F_SUTA/llama2_70b_lora/scaling.json",
+      "size_bytes": 38,
+      "sha256": "c146582248df1e66042bfd16e667106a5bb4fe0a6bb7afb9a68549f1c8dfa6b9"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/MiTAC/results/8xMI350X_2xEPYC_9575F_SUTB/llama31_8b/result_0.txt",
+      "size_bytes": 33577,
+      "sha256": "e66878065a4aab0055fdb74def23187480690bc515b518555667a94b22f09979"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/MiTAC/results/8xMI355X_2xEPYC_9755/llama2_70b_lora/result_0.txt",
+      "size_bytes": 18810,
+      "sha256": "08ef1ba9d740c3f82fe32202e99b35c3dd1317c4c2944c255459f54f497e133c"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/MiTAC/results/8xMI355X_2xEPYC_9755/llama2_70b_lora/scaling.json",
+      "size_bytes": 37,
+      "sha256": "628ba13d84e5596cd1025ba351df398844cc343826f0f9463995db6201aaea43"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/MiTAC/results/8xMI355X_2xEPYC_9755/llama31_8b/result_0.txt",
+      "size_bytes": 34884,
+      "sha256": "1e293be3c502469af073c79718667cf9bc8f59ecb0f3a7ef6bf93f2bf1850dc5"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/MiTAC/results/MI325X_1node/llama31_8b/result_0.txt",
+      "size_bytes": 25512,
+      "sha256": "6a577c56f31b6734e07a67d3ec4b51a3a80f5b1b7123681db6b88b5248752ba7"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/MiTAC/results/MI325X_1node/llama31_8b/scaling.json",
+      "size_bytes": 38,
+      "sha256": "92fcdd742307b5a1b3bb8a330425ec213943c4d0e757987779df38ea6ae4a1a1"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/MiTAC/results/MI350X_akash_1node_primus/llama2_70b_lora/result_0.txt",
+      "size_bytes": 57305,
+      "sha256": "06dcb553ab49434e106c401da044257981aaee599a21d029790984e0e49b3d1d"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/MiTAC/results/MI350X_akash_1node_primus/llama2_70b_lora/scaling.json",
+      "size_bytes": 38,
+      "sha256": "c146582248df1e66042bfd16e667106a5bb4fe0a6bb7afb9a68549f1c8dfa6b9"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/MiTAC/results/MI350X_akash_1node_primus/llama31_8b/result_0.txt",
+      "size_bytes": 33572,
+      "sha256": "61fa5fea8099a1de84d14a1a81927063db7b8873dd95acf10b683f15a7c257de"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/MiTAC/systems/8xMI350X_2xEPYC_9575F_SUTA.json",
+      "size_bytes": 2112,
+      "sha256": "3e8ce75614d54b0bb17d752403e5db172518df894d40a7162dd4932749e4d4a7"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/MiTAC/systems/8xMI350X_2xEPYC_9575F_SUTB.json",
+      "size_bytes": 2240,
+      "sha256": "6ee8a8b46f99cd26fc1affa879b19280d5eda52151ca98d495dc8145f2d9d071"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/MiTAC/systems/8xMI355X_2xEPYC_9755.json",
+      "size_bytes": 1924,
+      "sha256": "0ea4f265d974f06f26797961654dda8f9abbfd50e54d69cd0237577da1035c6e"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/MiTAC/systems/MI325X_1node.json",
+      "size_bytes": 2216,
+      "sha256": "a248d7d7023fd14e39f71897e5022b0c5ae121294b7304a02f4c6a5ff2d4dc70"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/MiTAC/systems/MI350X_akash_1node_primus.json",
+      "size_bytes": 2138,
+      "sha256": "09d6152938b8bd46b0213f05855298dd68059ff3623ebc520f091d6e98ceb51a"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/NVIDIA/results/hsg_ngpu2560_ngc25.09_nemo/llama31_405b/result_0.txt",
+      "size_bytes": 231786,
+      "sha256": "9ba94fad1eca76bbd84eb0189509d0395e0e4a509137c0258ff6049805a4cc53"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/NVIDIA/results/hsg_ngpu5120_ngc25.09_nemo/llama31_405b/result_0.txt",
+      "size_bytes": 316473,
+      "sha256": "47f5e1fffd06ac7a75dbb7f26058e9bc33de604ed7aea4ca0e4bb30649f23122"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/NVIDIA/results/theia-cmh_ngpu2048_ngc26.04_nemo/llama31_405b/result_0.txt",
+      "size_bytes": 202119,
+      "sha256": "84e315148b11d63699137061a040d037500565de75cef1e38bfffeb477f26c2e"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/NVIDIA/results/theia-cmh_ngpu32_ngc26.03_nemo/flux1/result_0.txt",
+      "size_bytes": 320736,
+      "sha256": "c183b6ef8dc3d1407bcd02007fd5171220f5f06a82a797483b3ac52ed377d343"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/NVIDIA/results/theia-cmh_ngpu512_ngc26.04_nemo/llama31_405b/result_0.txt",
+      "size_bytes": 138490,
+      "sha256": "5fa38df1c116de78071e0fd9859d1fbc76a12771a93bfd316b2d907b10865560"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/NVIDIA/results/theia-cmh_ngpu72_ngc26.03_nemo/flux1/result_0.txt",
+      "size_bytes": 237716,
+      "sha256": "9d86530c86dda7ac1a92cdb9cf795c229e5a6f7b10f1871722501da91fb9fe95"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/NVIDIA/results/theia_ngpu256_ngc26.04_nemo/deepseekv3_671b/result_0.txt",
+      "size_bytes": 114730,
+      "sha256": "c9975926a3274d9a1d25238f916254b4542c9286384e7a3d42cd984fb84f55e7"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/NVIDIA/results/theia_ngpu512_ngc25.09_nemo/flux1/result_0.txt",
+      "size_bytes": 273833,
+      "sha256": "118ad8a08d0662d11f1d16b5c3f7807c97ee0dee574264d5692d38e5b4eb1352"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/NVIDIA/results/theia_ngpu512_ngc26.04_nemo/deepseekv3_671b/result_0.txt",
+      "size_bytes": 125534,
+      "sha256": "2895417ed862ab7ce203e3b28835647551d8e9f495068b9b50dd295f8402972a"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/NVIDIA/results/theia_ngpu512_ngc26.04_nemo/gpt_oss_20b/result_0.txt",
+      "size_bytes": 110609,
+      "sha256": "d86227da2526a7e4440cc41aee1b59408529d5afb51497433ef5c07ae0574308"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/NVIDIA/results/theia_ngpu512_ngc26.04_nemo/gpt_oss_20b/scaling.json",
+      "size_bytes": 38,
+      "sha256": "650b53828c96bd1305cba6c8923a1b834d33480aee3dce79c656742a135b38f2"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/NVIDIA/results/theia_ngpu512_ngc26.04_nemo/llama2_70b_lora/result_0.txt",
+      "size_bytes": 53535,
+      "sha256": "6bd2ce86b89ee7ea5e4bfb3384625e7da48c803767c265275d5c448bdcd25746"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/NVIDIA/results/theia_ngpu512_ngc26.04_nemo/llama2_70b_lora/scaling.json",
+      "size_bytes": 38,
+      "sha256": "2ecc8357f727dc15ea375b723164f5bca9cba38ca363201e22bc1954e73a6e40"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/NVIDIA/results/theia_ngpu512_ngc26.04_nemo/llama31_8b/result_0.txt",
+      "size_bytes": 89743,
+      "sha256": "564eb96a4d5f4f76660c72199be04b819dd402666282a8e6abbf94c4199c5e73"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/NVIDIA/results/theia_ngpu512_ngc26.04_nemo/llama31_8b/scaling.json",
+      "size_bytes": 38,
+      "sha256": "7a5d2f4f4698de1523db9c88e4bc7966d58bcbf90c65bf43713612efc0ac3cfd"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/NVIDIA/results/theia_ngpu64_ngc26.03_hugectr/dlrm_dcnv2/result_0.txt",
+      "size_bytes": 32965,
+      "sha256": "d531e0dfdead2e98e328ebfd088ebd0b51eeb44ce0a536271f8dac2ae744ca08"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/NVIDIA/results/theia_ngpu64_ngc26.03_hugectr/dlrm_dcnv2/scaling.json",
+      "size_bytes": 38,
+      "sha256": "d21cd2bbb4b562ceb3885de29445d5abed1edf195b9d456a0d22abff72e50f72"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/NVIDIA/results/theia_ngpu72_ngc26.04_nemo/gpt_oss_20b/result_0.txt",
+      "size_bytes": 106379,
+      "sha256": "0e15a3af09a19dccf01ebc634ea9c8e45fbb44515869f0ec389f3f226e648beb"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/NVIDIA/results/theia_ngpu72_ngc26.04_nemo/gpt_oss_20b/scaling.json",
+      "size_bytes": 38,
+      "sha256": "c5de05446b90c88e26e1df1ca0d243984f8a6ebc60757f6fdf64caab024ac047"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/NVIDIA/results/theia_ngpu72_ngc26.04_nemo/llama2_70b_lora/result_0.txt",
+      "size_bytes": 25993,
+      "sha256": "2230675531358a7c06d9dc2f69df0674888c91ca01c83c14aa28ef41af374b46"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/NVIDIA/results/theia_ngpu72_ngc26.04_nemo/llama2_70b_lora/scaling.json",
+      "size_bytes": 38,
+      "sha256": "c1a4a8a98cbf28f12b414b3484fba75b39cfe0d7572ded1598367b69cce608bd"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/NVIDIA/results/theia_ngpu72_ngc26.04_nemo/llama31_8b/result_0.txt",
+      "size_bytes": 74300,
+      "sha256": "aa2965ee5394e62018e88d5fbf4512257e3b1a3efa5f57fd4ad783a3dc8bea38"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/NVIDIA/results/theia_ngpu8_ngc26.03_hugectr/dlrm_dcnv2/result_0.txt",
+      "size_bytes": 25590,
+      "sha256": "65e1440462349aa6c92b65a512bdc8f5bd0a6d9346f97f100922ff54c005a2aa"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/NVIDIA/results/theia_ngpu8_ngc26.04_nemo/gpt_oss_20b/result_0.txt",
+      "size_bytes": 122375,
+      "sha256": "391118eacdbb67552ff690676ffb03e99df3ec1908ce3af08419c9e15e560074"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/NVIDIA/results/theia_ngpu8_ngc26.04_nemo/gpt_oss_20b/scaling.json",
+      "size_bytes": 38,
+      "sha256": "ba40b9983826de2d0960056822f7787ba9e16f9d3eb89c04c0b4ebffc1908e1e"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/NVIDIA/results/theia_ngpu8_ngc26.04_nemo/llama2_70b_lora/result_0.txt",
+      "size_bytes": 24480,
+      "sha256": "d413dff2892c33e477b2aed90c88d57e79bd444bd2ba512eab70f9d2bcf96e14"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/NVIDIA/results/theia_ngpu8_ngc26.04_nemo/llama2_70b_lora/scaling.json",
+      "size_bytes": 38,
+      "sha256": "7bcc62b1f2a1436bc8cc1c83be6cb42360de715bc982d8e9e3683e7dd69a16a9"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/NVIDIA/results/theia_ngpu8_ngc26.04_nemo/llama31_8b/result_0.txt",
+      "size_bytes": 130005,
+      "sha256": "7f17f78000ed9220a5d5adb533dd8ef95c1cc5c9bd175f046e3289f0d21f585f"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/NVIDIA/results/tyche-hsg_ngpu1024_ngc26.04_nemo/llama31_8b/result_0.txt",
+      "size_bytes": 111275,
+      "sha256": "9457cefd4106ce7297155e5c3993b4ae53092a98d4539608f396341936053974"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/NVIDIA/results/tyche-hsg_ngpu1024_ngc26.04_nemo/llama31_8b/scaling.json",
+      "size_bytes": 38,
+      "sha256": "7a5d2f4f4698de1523db9c88e4bc7966d58bcbf90c65bf43713612efc0ac3cfd"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/NVIDIA/results/tyche-hsg_ngpu2048_ngc26.04_nemo/deepseekv3_671b/result_0.txt",
+      "size_bytes": 189063,
+      "sha256": "9d08893c257b879ef98c900488542e2e85a73c0d48343308e5294084e5a6f333"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/NVIDIA/results/tyche-hsg_ngpu4096_ngc26.04_nemo/deepseekv3_671b/result_0.txt",
+      "size_bytes": 271162,
+      "sha256": "243282a74cd34d35bb75208004411d6708f4b97992a1710d40ccf4b3f56935ec"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/NVIDIA/results/tyche-hsg_ngpu512_ngc26.04_nemo/deepseekv3_671b/result_0.txt",
+      "size_bytes": 121590,
+      "sha256": "36d8e38445723793dc62f4f1c5745c932af0c478a863fc5ecbc8a9a52df1fbfe"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/NVIDIA/results/tyche-hsg_ngpu72_ngc26.04_nemo/gpt_oss_20b/result_0.txt",
+      "size_bytes": 101383,
+      "sha256": "03c92cf67e33bfaa26f0d3e7bc2be42d85bfa6ff8f6d205eb7af40a5dfe4ad5f"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/NVIDIA/results/tyche-hsg_ngpu8192_ngc26.04_nemo/deepseekv3_671b/result_0.txt",
+      "size_bytes": 439328,
+      "sha256": "8b3994ab329f404c2f9d2a29f4f45afeb9f912a22c9520ca4e655ad7a6c48603"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/NVIDIA/results/tyche-hsg_ngpu8192_ngc26.04_nemo/deepseekv3_671b/scaling.json",
+      "size_bytes": 37,
+      "sha256": "bce8f5d6289e7abc3c8410421a4d639931abb0cd7272ab1688e478b2d6dec88d"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/NVIDIA/results/tyche-hsg_ngpu8_ngc26.04_nemo/gpt_oss_20b/result_0.txt",
+      "size_bytes": 147775,
+      "sha256": "32fafdf9faadcbd0d8e42fcf759cf6120896a13905aa1508e0ef37537b5f94aa"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/NVIDIA/systems/hsg_ngpu2560_ngc25.09_nemo.json",
+      "size_bytes": 1811,
+      "sha256": "5526672e23712148e8734a7e5c3a087522cb284b310ea4a5128ed98cb2b3ca4d"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/NVIDIA/systems/hsg_ngpu5120_ngc25.09_nemo.json",
+      "size_bytes": 1812,
+      "sha256": "045487bdeabf77b81e7aa82996fa59590b1bd649d2fb89e8714bf4497cb56b5d"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/NVIDIA/systems/theia-cmh_ngpu2048_ngc26.04_nemo.json",
+      "size_bytes": 1822,
+      "sha256": "5e0f3e6739e1bb286b8b693582f5e3a299882d709aa892930995171ffa68269c"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/NVIDIA/systems/theia-cmh_ngpu32_ngc26.03_nemo.json",
+      "size_bytes": 1817,
+      "sha256": "2f0663a4046cb6d32c6600fe76927786fe9951bbf574da20cac97c70eaba81b2"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/NVIDIA/systems/theia-cmh_ngpu512_ngc26.04_nemo.json",
+      "size_bytes": 1821,
+      "sha256": "c73232b8652f08e31cddf030dad871674b81d7358b2fcb5a9ae617db5433f484"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/NVIDIA/systems/theia-cmh_ngpu72_ngc26.03_nemo.json",
+      "size_bytes": 1818,
+      "sha256": "61c73cda22c1d15889a3125c93b279c06611b44ebb55da54b0d7083112f513fe"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/NVIDIA/systems/theia_ngpu256_ngc26.04_nemo.json",
+      "size_bytes": 1816,
+      "sha256": "cd1955e3eb84dfe436f0b54dff6385766f7b8719b5e0f012134bc7dcc30616ed"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/NVIDIA/systems/theia_ngpu512_ngc25.09_nemo.json",
+      "size_bytes": 1818,
+      "sha256": "881fdbe49d9b5a39726e2a20f68c35d320f93e5110ebc194045f5d9e5ac449e0"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/NVIDIA/systems/theia_ngpu512_ngc26.04_nemo.json",
+      "size_bytes": 1817,
+      "sha256": "bfd33578cdd7c21111836a7ca61e80ef67e9d9c6287ba85bc44e2ca466d5fa30"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/NVIDIA/systems/theia_ngpu64_ngc26.03_hugectr.json",
+      "size_bytes": 1817,
+      "sha256": "d262f511c0206ff59eb544082e961a25ca9d9f7ee932c09e770c4d1c512dd6e9"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/NVIDIA/systems/theia_ngpu72_ngc26.04_nemo.json",
+      "size_bytes": 1816,
+      "sha256": "7983550e8a561beff1ffd868bcce48e4fe4332fa3d0999a2e7808455c178d553"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/NVIDIA/systems/theia_ngpu8_ngc26.03_hugectr.json",
+      "size_bytes": 1816,
+      "sha256": "ca4dd7e7f05fe13c52a585f2ec47ded2541514e1a308c2e2cb5e9abad13afb94"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/NVIDIA/systems/theia_ngpu8_ngc26.04_nemo.json",
+      "size_bytes": 1815,
+      "sha256": "1a69f4ae53e323760b848cf92a3389a76265184d0cb8d0298c78fd7fc2a81a70"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/NVIDIA/systems/tyche-hsg_ngpu1024_ngc26.04_nemo.json",
+      "size_bytes": 1809,
+      "sha256": "e99b40c4087ea2e1625950fb236a3ec523e51490a7d05e9012be28d4f0b29f62"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/NVIDIA/systems/tyche-hsg_ngpu2048_ngc26.04_nemo.json",
+      "size_bytes": 1809,
+      "sha256": "749e499d94b584655b8ee7c5915ae40af0584074300300ddcc06af605984a073"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/NVIDIA/systems/tyche-hsg_ngpu4096_ngc26.04_nemo.json",
+      "size_bytes": 1810,
+      "sha256": "1ff1d8af0d8d87f6abf7da070281f660f82aea9acfbcec80c27505c7ba5bbcc1"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/NVIDIA/systems/tyche-hsg_ngpu512_ngc26.04_nemo.json",
+      "size_bytes": 1808,
+      "sha256": "c2ce183cde9663a139c91432c7ded19d3b2d08c22defc3108aa8f3a8f22cd720"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/NVIDIA/systems/tyche-hsg_ngpu72_ngc26.04_nemo.json",
+      "size_bytes": 1808,
+      "sha256": "bccce31330a9890691e4e46ff2ca795b74abe3f0ce278e3101f23d41b84ffa23"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/NVIDIA/systems/tyche-hsg_ngpu8192_ngc26.04_nemo.json",
+      "size_bytes": 1811,
+      "sha256": "55ca0095db9970493986325080f70b4fa63e65d5705896859cb16137e3c593c1"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/NVIDIA/systems/tyche-hsg_ngpu8_ngc26.04_nemo.json",
+      "size_bytes": 1807,
+      "sha256": "ad5661804261e0ce6e9754001dbc40e02366ee299cdd5c4077624a7753a65599"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Nebius/systems/nebius_b300_n1.json",
+      "size_bytes": 1980,
+      "sha256": "6db38cb0c2de0e3cea92b4e134dd6ead67e8c017725c027646abf5a2e1fbbc41"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Nebius/systems/nebius_b300_n4.json",
+      "size_bytes": 1981,
+      "sha256": "99985d217fd57dba20a84279b75060cc2dc71f56e87a2e9ae70016b666038f10"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Nebius/systems/nebius_b300_n8.json",
+      "size_bytes": 1981,
+      "sha256": "38af6babdb0ecb5907d31055b5c7c307afbb8088a97ba1a5ed2715c2c6320547"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Nebius/systems/nebius_gb300_n18.json",
+      "size_bytes": 1577,
+      "sha256": "ddcef18aa6a6a6818b7711defa2738f6e934d28da9cd811a5745c9cb6d62643f"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Nebius/systems/nebius_gb300_n2.json",
+      "size_bytes": 1574,
+      "sha256": "d65371d12defd8b3a389111c8a55ec1f5597f2e1be828afdcea6c9baa638d9bc"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Nebius/systems/nebius_gb300_n8.json",
+      "size_bytes": 1574,
+      "sha256": "58b3869153f417e73826192853dfb585de1d1e36fa3cbf2e1e3f86693882fc95"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Netweb_Technologies_India_LTD/results/tyrone_ngpu8/gpt_oss_20b/result_0.txt",
+      "size_bytes": 156521,
+      "sha256": "9247b019a155438c29aa7831236647db2e3b66a7caa3d650b3e2bf93dad42e79"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Netweb_Technologies_India_LTD/results/tyrone_ngpu8/llama2_70b_lora/result_0.txt",
+      "size_bytes": 24340,
+      "sha256": "e4a0541f3688519a0704972ded96a262c31a164a56858c00d77b2c06db770d46"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Netweb_Technologies_India_LTD/results/tyrone_ngpu8/llama2_70b_lora/scaling.json",
+      "size_bytes": 37,
+      "sha256": "628ba13d84e5596cd1025ba351df398844cc343826f0f9463995db6201aaea43"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Netweb_Technologies_India_LTD/systems/tyrone_ngpu8.json",
+      "size_bytes": 1797,
+      "sha256": "8e23c66605b403ddb8acb7e8b2aedaa8585fcdf93dfd0271cde14de2454d135d"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Oracle/results/32GPU.GB300.4.NVL72/flux1/result_0.txt",
+      "size_bytes": 522370,
+      "sha256": "fbff5f3ec05a079300592713f3cf7b5cf64988b7c77169cf168281361fcdf24f"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Oracle/results/512xMI300X_Xeon_8480/flux1/result_0.txt",
+      "size_bytes": 267280,
+      "sha256": "72cd2651435af767569936e93b304acd62ee26f86b17551c4defd7f30ce5a7f0"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Oracle/results/512xMI300X_Xeon_8480/flux1/scaling.json",
+      "size_bytes": 38,
+      "sha256": "fdd2e6ba390847bfa2145c4eb4bce39cecc7b377e4ca47a92822e8b1db1923a5"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Oracle/results/72GPU.GB300.4.NVL72/flux1/result_0.txt",
+      "size_bytes": 636010,
+      "sha256": "74da22d52de81c8a1d1d7d5a310269616e1b1043e43ff00cf35e70c16d30c768"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Oracle/results/72GPU.GB300.4.NVL72/llama31_8b/result_0.txt",
+      "size_bytes": 138272,
+      "sha256": "ea9eaff66c7e83b3d6d6176466aa7a06fbc930f792b41f6e77b1ae7a986876a0"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Oracle/results/8GPU.GB300.4.NVL72/gpt_oss_20b/result_0.txt",
+      "size_bytes": 161518,
+      "sha256": "aca6bd82b4272c369a21e0f862ddaa35e1e4af4c55a1eb4d816d1d811523e719"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Oracle/results/8GPU.GB300.4.NVL72/gpt_oss_20b/scaling.json",
+      "size_bytes": 38,
+      "sha256": "7a6fc6ab7b1710a31abedb5b66d854b60566633b7a61e32816d5c672a9baf660"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Oracle/results/8GPU.GB300.4.NVL72/llama2_70b_lora/result_0.txt",
+      "size_bytes": 73860,
+      "sha256": "45e3c60d59647efc7b595598e5dcbfaa607ead9b15cdbe5b4a3dd2180b911cbb"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Oracle/results/8GPU.GB300.4.NVL72/llama2_70b_lora/scaling.json",
+      "size_bytes": 37,
+      "sha256": "628ba13d84e5596cd1025ba351df398844cc343826f0f9463995db6201aaea43"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Oracle/results/8GPU.GB300.4.NVL72/llama31_8b/result_0.txt",
+      "size_bytes": 176386,
+      "sha256": "cb021f9f47e1ec6d74593480c19850cfa380e023f8e2c580fcce4559152edee7"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Oracle/results/8xMI355X_2xEPYC_9575F/llama31_8b/result_0.txt",
+      "size_bytes": 35755,
+      "sha256": "c3e6a40aa8365e176f77faaad384f6bc1c07550a6ec4c79512bf1a6a9846b4f7"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Oracle/systems/32GPU.GB300.4.NVL72.json",
+      "size_bytes": 1937,
+      "sha256": "15f656fc34ffc2d73c265e34937ccafefbf441c47f805010b0c7b0270c87fc47"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Oracle/systems/512GPU.GB300.4.NVL72.json",
+      "size_bytes": 1939,
+      "sha256": "0c905fd75a95a30e9940be0130c5b9b596f2757566dda23a7bc129849c4035ed"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Oracle/systems/512xMI300X_Xeon_8480.json",
+      "size_bytes": 2184,
+      "sha256": "32db209ffac6b3bf89cbd0b26a5b340dd4ce05694c17f208c44a460e56c011f8"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Oracle/systems/72GPU.GB300.4.NVL72.json",
+      "size_bytes": 1938,
+      "sha256": "0d40d16f8a78e19f5753f0a77019d390966a76d7cc9a779b8fa1a18c2ea71479"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Oracle/systems/8GPU.GB300.4.NVL72.json",
+      "size_bytes": 1937,
+      "sha256": "a596232dacebdcb676db7f8048011fbf4237b720ceeff168a64b19d2620c3d3c"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Oracle/systems/8xMI355X_2xEPYC_9575F.json",
+      "size_bytes": 1397,
+      "sha256": "8695f9e8aadc93d4860b639939d4277d685d96f01dbb6cf02f1214f9daa94bcf"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Quanta_Cloud_Technology/results/D75H-10U/dlrm_dcnv2/result_0.txt",
+      "size_bytes": 24484,
+      "sha256": "bdb2983e7abe26435f742833341229efa497c49aaaee46edb91f0e2244a8db49"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Quanta_Cloud_Technology/results/D75H-10U/dlrm_dcnv2/scaling.json",
+      "size_bytes": 38,
+      "sha256": "7a26af0357724346ce0ed5e81f9c84ee46b89cb866185b78839c1f82cee11c4a"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Quanta_Cloud_Technology/results/D75H-10U/gpt_oss_20b/result_0.txt",
+      "size_bytes": 116037,
+      "sha256": "21228cdd9fedfa236bc9be671d80631fc4214d8014f192ef5e420505cc1fe12f"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Quanta_Cloud_Technology/results/D75H-10U/gpt_oss_20b/scaling.json",
+      "size_bytes": 38,
+      "sha256": "da748fdd02d68f966da4ec4362dc0c400ac8a3ded9dfaae7020e754d941bb4c7"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Quanta_Cloud_Technology/results/D75H-10U/llama2_70b_lora/result_0.txt",
+      "size_bytes": 24413,
+      "sha256": "3d8068c99316cb20126b114180ae7b368437fd2062abd82fa7624c8254711ed8"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Quanta_Cloud_Technology/results/D75H-10U/llama31_8b/result_0.txt",
+      "size_bytes": 130333,
+      "sha256": "2a88c83295005104a273d41e4956332a35c441c8623dda083ddb6e1ca3887d7e"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Quanta_Cloud_Technology/results/D75U-1U_ngpu64/dlrm_dcnv2/result_0.txt",
+      "size_bytes": 32086,
+      "sha256": "0c8fa07e428bd3b578322d4b090ca0646a0b57286f7c1f75bd379e3eb3d4c20a"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Quanta_Cloud_Technology/results/D75U-1U_ngpu64/flux1/result_0.txt",
+      "size_bytes": 261624,
+      "sha256": "eb009c76def0679a02c0d5a10be0cbafe2c0081a50066038de4983ef837515c8"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Quanta_Cloud_Technology/results/D75U-1U_ngpu64/gpt_oss_20b/result_0.txt",
+      "size_bytes": 116147,
+      "sha256": "adb36c12f29ae67781f4efbcaee8ae24feee677efb71c5a7b1951075f72bc434"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Quanta_Cloud_Technology/results/D75U-1U_ngpu64/gpt_oss_20b/scaling.json",
+      "size_bytes": 38,
+      "sha256": "43df560d25ff111bd83c09cdedcc165bca30aae71c77d56fbce7c49826fdb5f5"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Quanta_Cloud_Technology/results/D75U-1U_ngpu64/llama2_70b_lora/result_0.txt",
+      "size_bytes": 27009,
+      "sha256": "c56c0d533942035c75e945d8c876a56e8aaf175af8acda1894589aaf7986a205"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Quanta_Cloud_Technology/results/D75U-1U_ngpu64/llama2_70b_lora/scaling.json",
+      "size_bytes": 38,
+      "sha256": "7bcc62b1f2a1436bc8cc1c83be6cb42360de715bc982d8e9e3683e7dd69a16a9"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Quanta_Cloud_Technology/results/D75U-1U_ngpu64/llama31_8b/result_0.txt",
+      "size_bytes": 77763,
+      "sha256": "20bd051c5c1b2e996b25644d018398b29125d103ae40f6eb0d4493ed04077821"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Quanta_Cloud_Technology/results/D75U-1U_ngpu8/dlrm_dcnv2/result_0.txt",
+      "size_bytes": 24675,
+      "sha256": "2424a0d60b2b105065c2b0b08de1ef0f8d494e693fb0c9565f4d6cc151ad8d01"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Quanta_Cloud_Technology/results/D75U-1U_ngpu8/dlrm_dcnv2/scaling.json",
+      "size_bytes": 38,
+      "sha256": "212b50520ecd721807a91e57fb67be5382cb5703eaeac50c513f131c586a6e03"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Quanta_Cloud_Technology/results/D75U-1U_ngpu8/gpt_oss_20b/result_0.txt",
+      "size_bytes": 116370,
+      "sha256": "bf8a6b7cecc1d99fba182ae5ba1eb83dfd2bc420bad1f26ae5305d6a633d5749"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Quanta_Cloud_Technology/results/D75U-1U_ngpu8/gpt_oss_20b/scaling.json",
+      "size_bytes": 37,
+      "sha256": "b2b64f25bb663d0d0e6eabcda0de9c438ad8ad99a1573b9c68889e784a055f94"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Quanta_Cloud_Technology/results/D75U-1U_ngpu8/llama2_70b_lora/result_0.txt",
+      "size_bytes": 24607,
+      "sha256": "9e65bd12c9bff4e7c5a97c61876bff12c74eef5b0de91e8d7275c24444a68a00"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Quanta_Cloud_Technology/results/D75U-1U_ngpu8/llama2_70b_lora/scaling.json",
+      "size_bytes": 38,
+      "sha256": "c146582248df1e66042bfd16e667106a5bb4fe0a6bb7afb9a68549f1c8dfa6b9"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Quanta_Cloud_Technology/results/D75U-1U_ngpu8/llama31_8b/result_0.txt",
+      "size_bytes": 130551,
+      "sha256": "c4444ac15a589659c93f2b28c9b86b8b4400c67fb592bfdb712b7995a14428d5"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Quanta_Cloud_Technology/systems/D75H-10U.json",
+      "size_bytes": 1760,
+      "sha256": "6d91b2c02025f2e2186f4ab9793d83ea66fad51b2aaba3333ac0b12ac2e9fd73"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Quanta_Cloud_Technology/systems/D75U-1U_ngpu64.json",
+      "size_bytes": 1815,
+      "sha256": "3f763ecabea5fc2baed66aa6af2303a5eb39843ddff840561ec8527c98a92981"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Quanta_Cloud_Technology/systems/D75U-1U_ngpu8.json",
+      "size_bytes": 1813,
+      "sha256": "6ccd8f7f37f030c40bdae759c450d437a59fef5f9df0cbd9b73ec19a36abffd2"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/SCITIX/results/scitix.b200x8.n8/llama31_8b/result_0.txt",
+      "size_bytes": 533247,
+      "sha256": "ae127cbe8ac55a887003f0887f66bfe522d956fbd6b72eda0a1d969ac539726a"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/SCITIX/results/scitix.b200x8.n8/llama31_8b/scaling.json",
+      "size_bytes": 37,
+      "sha256": "3bef2b14f5681fd489646ced8b666f78b373cf98ad3980d3553983e091aa4597"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/SCITIX/systems/scitix.b200x8.n8.json",
+      "size_bytes": 1938,
+      "sha256": "0548e6ba429091fea1adb9358529acea3b9a768a938355b278063d547518827d"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Supermicro/results/ARS-121GL-NB3/flux1/result_0.txt",
+      "size_bytes": 773333,
+      "sha256": "becfe835bbd760fdb12300c940da4dbdce9d1333ad1f30636c0cbbeb9c069cf5"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Supermicro/results/ARS-121GL-NB3/gpt_oss_20b/result_0.txt",
+      "size_bytes": 210385,
+      "sha256": "63d87b56cdf0e303aed64fec2145678f6194bfe8f3e61c32b89cc76354d93457"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Supermicro/results/ARS-121GL-NB3/gpt_oss_20b/scaling.json",
+      "size_bytes": 38,
+      "sha256": "2c5a0799662f1f0df7103dba0ccb5f48d4121e690bb769b0eab943d5455f8907"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Supermicro/results/ARS-121GL-NB3/llama2_70b_lora/result_0.txt",
+      "size_bytes": 130133,
+      "sha256": "e3e9f292e0c5d61e69b4b85b78c27756fd27acca1a996b12adb89c1587b6a8f9"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Supermicro/results/ARS-121GL-NB3/llama31_8b/result_0.txt",
+      "size_bytes": 144834,
+      "sha256": "0c86c9281d37e194c89ad32131a082bbebd53f2c8ac0450e935408f9f0e67076"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Supermicro/results/AS-4126GS-NBR-LCC/llama2_70b_lora/result_0.txt",
+      "size_bytes": 67843,
+      "sha256": "9d8567547a777e59f8699bea6048f2f06f8ae1b00c8b035370325495bae46534"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Supermicro/results/AS-4126GS-NBR-LCC/llama2_70b_lora/scaling.json",
+      "size_bytes": 37,
+      "sha256": "628ba13d84e5596cd1025ba351df398844cc343826f0f9463995db6201aaea43"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Supermicro/results/AS-4126GS-NBR-LCC/llama31_8b/result_0.txt",
+      "size_bytes": 174220,
+      "sha256": "039b91aca29da2d8f157e425c021c7a71d47ab322b1c7e155c4c29a70fb89584"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Supermicro/results/AS-8126GS-NB3RT/llama2_70b_lora/result_0.txt",
+      "size_bytes": 24622,
+      "sha256": "7eca2f05b590f5b6129e4d464c7fe9207c3763fad232a9a18a6fafd844b4b3e6"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Supermicro/results/AS-8126GS-NB3RT/llama31_8b/result_0.txt",
+      "size_bytes": 77924,
+      "sha256": "a26a0d9ea638205e64bea70d8504ec5616cd23cacf49bf6d756a02b211d3064a"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Supermicro/systems/ARS-121GL-NB3.json",
+      "size_bytes": 2064,
+      "sha256": "19ffd86809ba29983d85e92cd5d7126c179ca41333907493100c7c5b7f6ee639"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Supermicro/systems/AS-4126GS-NB3RT-LCC-8xB300_SXM.json",
+      "size_bytes": 1580,
+      "sha256": "4760f38d815f9cbfffc326eaca27ecf59a8e81b678490b0765ad049bb4645042"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Supermicro/systems/AS-4126GS-NBR-LCC.json",
+      "size_bytes": 1947,
+      "sha256": "5204d2667f580a8dfdbdaaae01af1e801d4f2d89f876d21dcc066848fe5d2e07"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Supermicro/systems/AS-4126GS-NMR-LCC_8xMI355X_OAM.json",
+      "size_bytes": 1978,
+      "sha256": "712a065322afe7fa81a946058b7a8adbb34689bb80fdbaaad2a594a5e6be506a"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Supermicro/systems/AS-8126GS-NB3RT.json",
+      "size_bytes": 2291,
+      "sha256": "93c097e4aa70128e140dbaba69450ef48977cdd66ff819ecce03443ef673f424"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Supermicro/systems/SYS-222GS-NB3OT-ALC-8xB300_SXM.json",
+      "size_bytes": 1589,
+      "sha256": "a0fc9bee724f82d4e5d283a9d23906aee9b84caee9b75d13c0d51242b8c61cfc"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Supermicro/systems/SYS-422GS-NB3RT-LCC-8xB300_SXM.json",
+      "size_bytes": 1589,
+      "sha256": "25a753013deba56a0370e16cdd341c4967306aa87a1e6fa67d1b15f91c7fe277"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/Supermicro/systems/SYS-A22GA-NBRT-8xB200_SXM.json",
+      "size_bytes": 1578,
+      "sha256": "64d40d01e9609933678fa134d05cd46df156575ac406633f9778d7decb318ab1"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/TTA/systems/RTX6000Pro_8x96GB.json",
+      "size_bytes": 2058,
+      "sha256": "0e5dade5fa8cc69531edc92a341d877d5fd37e8e7f33510f54face45ad96374e"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/tinycorp/results/tinybox_8xMI350X/llama31_8b/result_0.txt",
+      "size_bytes": 24821,
+      "sha256": "b3cc62ec232e4e8b70f6f8facd6d72b62ed1678d6b58ea47e5395ca73845f30c"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/tinycorp/systems/tinybox_8xMI350X.json",
+      "size_bytes": 1368,
+      "sha256": "fbb7e7b48461c45b076cf906eee2c12292eded1455355e99ff485d33bd6e65e6"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/vultr/results/8xMI355X_2xEPYC_9575F/llama2_70b_lora/result_0.txt",
+      "size_bytes": 18818,
+      "sha256": "ece2914ee76ffccf48c78c03fc95850bd7089f25ea775b312f7bd97e6eebb0a5"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/vultr/results/8xMI355X_2xEPYC_9575F/llama31_8b/result_0.txt",
+      "size_bytes": 33577,
+      "sha256": "e3a27214fa263abbb91cf1025995460871588bf9204f47754a9b577f85150a8f"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0/vultr/systems/8xMI355X_2xEPYC_9575F.json",
+      "size_bytes": 2772,
+      "sha256": "898831fbc3a0da7506d1b367020be38355750252c6c88c0a8f4c411d0206c4a0"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLPerf-Nature/data/raw/training_results_v6.0_tree.json",
+      "size_bytes": 3400272,
+      "sha256": "14fa9245228dae3d02806ccc85cf97474ab9b2ab59cefbcd8f5843bfeb422b97"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLSys ISCA 2026/data/raw/inference/mlperf_inference_all_14_rounds_public.csv.gz",
+      "size_bytes": 1164156,
+      "sha256": "0e78368a20df560353c3ecdd3c0c135d1f4fe91dd39cca17aa0c50ed905a162e"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "<author-workspace>/Papers/MLSys ISCA 2026/data/isca_master_data.json",
+      "size_bytes": 668174,
+      "sha256": "c624aae2ad47513076c4d89c9575bf57317e756eb3cb12dee734f0146fa4f9bc"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLSys ISCA 2026/tables/table1_eras_and_cohorts.md",
+      "size_bytes": 2434,
+      "sha256": "cb1eae2373044a1f79f6b9dc9f7e4b0871e29418bc71d8a6ab77f5d90c950947"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLSys ISCA 2026/tables/table1_eras_and_cohorts.provenance.yml",
+      "size_bytes": 11941,
+      "sha256": "681f640928b423f248e4956c7b385e435ebe9043caa0b0fcb987c6b33976b480"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLSys ISCA 2026/tables/table1_eras_and_cohorts.provenance.md",
+      "size_bytes": 9593,
+      "sha256": "18c4ba6c8b20093bd47535afbb6ea3689a6a689b6421276ef904720c383bed2f"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLSys ISCA 2026/tables/table2_lessons_and_calibration.md",
+      "size_bytes": 4055,
+      "sha256": "2531b3a8ce24af7bf6c4408268ed9aa5dfb5b3e0eefc5bf2d770e7c178116cd5"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLSys ISCA 2026/tables/table2_lessons_and_calibration.provenance.yml",
+      "size_bytes": 17309,
+      "sha256": "bb21af9903f1c20e48b418388c4ea4ea41d9ccacce1f8e2890ffbb6d911997a9"
+    },
+    {
+      "path": "<author-workspace>/Papers/MLSys ISCA 2026/tables/table2_lessons_and_calibration.provenance.md",
+      "size_bytes": 11384,
+      "sha256": "246a723917f10a9277d144c6e6e8dae5637f49712478a2a4785e0b1a42409def"
+    }
+  ]
+}

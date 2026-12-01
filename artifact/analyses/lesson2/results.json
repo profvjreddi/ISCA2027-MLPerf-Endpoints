@@ -1,0 +1,2916 @@
+{
+ "manifest": {
+  "script": "artifact/analyses/lesson2/analysis.py",
+  "script_sha256": "b8e5b46f1910c2421ae2448f186961e775b65a82a0aeef809e94318fbcf763ef",
+  "code_git_sha": null,
+  "code_git_note": "folder is not a git repository; script_sha256 identifies the code",
+  "command": "/usr/local/bin/python3 analysis.py",
+  "run_utc": "2026-12-02T23:08:11+00:00",
+  "python": "3.14.3",
+  "pandas": "3.0.5",
+  "numpy": "2.5.3",
+  "platform": "macOS-26.4-arm64-arm-64bit-Mach-O",
+  "seeds": "none (deterministic counts and order statistics; no sampling)",
+  "inputs": {
+   "inference_public": {
+    "path": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+    "sha256": "0e78368a20df560353c3ecdd3c0c135d1f4fe91dd39cca17aa0c50ed905a162e"
+   },
+   "inference_tableau": {
+    "path": "inference/mlperf_inference_all_14_rounds_tableau.csv.gz",
+    "sha256": "80e5298406f4a786e95ccf6e0efdb0f5b21df714a44a62e6419aae4fb579ac8c"
+   },
+   "specs": {
+    "path": "hardware_specs/epoch_nvidia_sxm_specs.csv",
+    "sha256": "33b6c6ac2740a9013fb224ceb6009e861551cbfa1779200059f70c5dbdcee9ce"
+   },
+   "v5.0": {
+    "path": "inference/inference_v5.0_summary_results.json",
+    "sha256": "5a9edf18b4272a85eaac8e15a96680b1562dee73d2fdae95efdfcd29ca63e570"
+   },
+   "v5.1": {
+    "path": "inference/inference_v5.1_summary_results.json",
+    "sha256": "68c19b46cf5a87f535beae81154d61c3d981fe850ae3d09af530c769b6e0cc68"
+   },
+   "v6.0": {
+    "path": "inference/inference_v6.0_summary_results.json",
+    "sha256": "52fa813a27834e8de38eca9fd381688df1cf9cd95020d2bd9e951f6cc16384ae"
+   },
+   "v6.1": {
+    "path": "inference/inference_v6.1.csv",
+    "sha256": "87980a2dfba85139ca806b63634305bcbc4ad6803bf2d520351e022ba905065a"
+   },
+   "rules": {
+    "path": "inference/inference_policies_inference_rules.adoc",
+    "sha256": "94c69f01f1e0be24dc057180af6db878d1f5339fd31d54cbe5c386f8e198ce08"
+   },
+   "workload_matrix": {
+    "path": "hardware_specs/master_workload_pruning_matrix.csv",
+    "sha256": "b201034369cb62ef2aa8cbd0bb49441f0a016154564192e5947c11ce235ed534"
+   },
+   "endpoints_v1.0_desc_and_config": {
+    "path": "endpoints/endpoints_results_v1.0/**/{system_desc,serving_config}.json",
+    "n_files": 145,
+    "sha256_of_sorted_path_and_file_hashes": "cb065a800cef7e67bd52e1e5ceb8f6a806acf184b1db08df66ea8f5c6cf067b2"
+   }
+  }
+ },
+ "results": {
+  "rated_fp16_tflops_lo": {
+   "value": 989.4,
+   "kind": "rated",
+   "source": "hardware_specs/epoch_nvidia_sxm_specs.csv"
+  },
+  "rated_fp16_tflops_hi": {
+   "value": 989.5,
+   "kind": "rated",
+   "source": "hardware_specs/epoch_nvidia_sxm_specs.csv"
+  },
+  "rated_flops_ratio": {
+   "value": 1.0001010713563776,
+   "kind": "derived",
+   "source": "hardware_specs/epoch_nvidia_sxm_specs.csv",
+   "note": "hi/lo dense FP16/BF16 tensor TFLOPS"
+  },
+  "rated_tdp_ratio": {
+   "value": 1.0,
+   "kind": "derived",
+   "source": "hardware_specs/epoch_nvidia_sxm_specs.csv"
+  },
+  "rated_bw_tb_s_lo": {
+   "value": 3.35,
+   "kind": "rated",
+   "source": "hardware_specs/epoch_nvidia_sxm_specs.csv"
+  },
+  "rated_bw_tb_s_hi": {
+   "value": 4.8,
+   "kind": "rated",
+   "source": "hardware_specs/epoch_nvidia_sxm_specs.csv"
+  },
+  "rated_bw_ratio": {
+   "value": 1.4328358208955223,
+   "kind": "derived",
+   "source": "hardware_specs/epoch_nvidia_sxm_specs.csv"
+  },
+  "capacity_gb_lo": {
+   "value": 80,
+   "kind": "rated",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "note": "parsed from the accelerator string in the results file"
+  },
+  "capacity_gb_hi": {
+   "value": 141,
+   "kind": "rated",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "note": "parsed from the accelerator string in the results file"
+  },
+  "capacity_ratio": {
+   "value": 1.7625,
+   "kind": "derived",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "neutral_labels": {
+   "value": {
+    "lo": "Acc-80",
+    "hi": "Acc-141"
+   },
+   "kind": "label",
+   "note": "names for the paper; the raw strings are 'NVIDIA H100-SXM-80GB' and 'NVIDIA H200-SXM-141GB'"
+  },
+  "pair_rows_in_filter": {
+   "value": 1482,
+   "kind": "count",
+   "filter": "division=='closed' and track=='datacenter' and nodes==1 and total_accelerators>0 and result not null and scenario in {offline, server, interactive} and accelerator in {'NVIDIA H100-SXM-80GB', 'NVIDIA H200-SXM-141GB'}; model suffixes -99/-99.0/-99.9 collapsed; cells are (release, model, scenario, unit)",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "pair_rows_by_accelerator": {
+   "value": {
+    "Acc-80": 898,
+    "Acc-141": 584
+   },
+   "kind": "count",
+   "filter": "division=='closed' and track=='datacenter' and nodes==1 and total_accelerators>0 and result not null and scenario in {offline, server, interactive} and accelerator in {'NVIDIA H100-SXM-80GB', 'NVIDIA H200-SXM-141GB'}; model suffixes -99/-99.0/-99.9 collapsed; cells are (release, model, scenario, unit)",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "pair_rows_in_compared_cells": {
+   "value": 998,
+   "kind": "count",
+   "n": 48,
+   "filter": "division=='closed' and track=='datacenter' and nodes==1 and total_accelerators>0 and result not null and scenario in {offline, server, interactive} and accelerator in {'NVIDIA H100-SXM-80GB', 'NVIDIA H200-SXM-141GB'}; model suffixes -99/-99.0/-99.9 collapsed; cells are (release, model, scenario, unit); only rows in a cell where both parts appear",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "note": "rows of either part behind the best-vs-best cells; n = number of such cells"
+  },
+  "pair_rows_by_release": {
+   "value": {
+    "v2.1": 16,
+    "v3.0": 46,
+    "v3.1": 196,
+    "v4.0": 282,
+    "v4.1": 404,
+    "v5.0": 439,
+    "v5.1": 91,
+    "v6.0": 6,
+    "v6.1": 2
+   },
+   "kind": "count",
+   "filter": "division=='closed' and track=='datacenter' and nodes==1 and total_accelerators>0 and result not null and scenario in {offline, server, interactive} and accelerator in {'NVIDIA H100-SXM-80GB', 'NVIDIA H200-SXM-141GB'}; model suffixes -99/-99.0/-99.9 collapsed; cells are (release, model, scenario, unit)",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "pair_rows_in_compared_releases": {
+   "value": 1216,
+   "kind": "count",
+   "filter": "division=='closed' and track=='datacenter' and nodes==1 and total_accelerators>0 and result not null and scenario in {offline, server, interactive} and accelerator in {'NVIDIA H100-SXM-80GB', 'NVIDIA H200-SXM-141GB'}; model suffixes -99/-99.0/-99.9 collapsed; cells are (release, model, scenario, unit); releases that hold at least one compared cell",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "cells_with_mixed_units": {
+   "value": [
+    [
+     "v4.0",
+     "llama2-70b",
+     "server"
+    ]
+   ],
+   "kind": "count",
+   "filter": "division=='closed' and track=='datacenter' and nodes==1 and total_accelerators>0 and result not null and scenario in {offline, server, interactive} and accelerator in {'NVIDIA H100-SXM-80GB', 'NVIDIA H200-SXM-141GB'}; model suffixes -99/-99.0/-99.9 collapsed; cells are (release, model, scenario, unit)",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "note": "grouping by unit keeps the ratio within one unit; the minority unit is dropped when only one accelerator reports it"
+  },
+  "bvb_large_llm": {
+   "value": {
+    "n": 14,
+    "median": 1.1820910971416083,
+    "min": 1.0618854307622914,
+    "max": 1.443867247985957,
+    "n_release_model": 6,
+    "n_release_model_unfolded": 7,
+    "n_above_bw_ratio": 1,
+    "n_below_1": 0
+   },
+   "kind": "derived",
+   "n": 14,
+   "filter": "division=='closed' and track=='datacenter' and nodes==1 and total_accelerators>0 and result not null and scenario in {offline, server, interactive} and accelerator in {'NVIDIA H100-SXM-80GB', 'NVIDIA H200-SXM-141GB'}; model suffixes -99/-99.0/-99.9 collapsed; cells are (release, model, scenario, unit)",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "note": "best per-accelerator throughput of Acc-141 over Acc-80 in the same cell; best across all submitters"
+  },
+  "bvb_small_llm": {
+   "value": {
+    "n": 8,
+    "median": 1.0317136419604944,
+    "min": 0.9900225297714838,
+    "max": 1.5898003326809027,
+    "n_release_model": 4,
+    "n_release_model_unfolded": 4,
+    "n_above_bw_ratio": 1,
+    "n_below_1": 2
+   },
+   "kind": "derived",
+   "n": 8,
+   "filter": "division=='closed' and track=='datacenter' and nodes==1 and total_accelerators>0 and result not null and scenario in {offline, server, interactive} and accelerator in {'NVIDIA H100-SXM-80GB', 'NVIDIA H200-SXM-141GB'}; model suffixes -99/-99.0/-99.9 collapsed; cells are (release, model, scenario, unit)",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "note": "best per-accelerator throughput of Acc-141 over Acc-80 in the same cell; best across all submitters"
+  },
+  "bvb_non_llm": {
+   "value": {
+    "n": 26,
+    "median": 1.0424127552244307,
+    "min": 0.985792952476306,
+    "max": 1.0922877680071963,
+    "n_release_model": 14,
+    "n_release_model_unfolded": 14,
+    "n_above_bw_ratio": 0,
+    "n_below_1": 2
+   },
+   "kind": "derived",
+   "n": 26,
+   "filter": "division=='closed' and track=='datacenter' and nodes==1 and total_accelerators>0 and result not null and scenario in {offline, server, interactive} and accelerator in {'NVIDIA H100-SXM-80GB', 'NVIDIA H200-SXM-141GB'}; model suffixes -99/-99.0/-99.9 collapsed; cells are (release, model, scenario, unit)",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "note": "best per-accelerator throughput of Acc-141 over Acc-80 in the same cell; best across all submitters"
+  },
+  "bvb_other_llm": {
+   "value": {
+    "n": 0
+   },
+   "kind": "derived",
+   "filter": "division=='closed' and track=='datacenter' and nodes==1 and total_accelerators>0 and result not null and scenario in {offline, server, interactive} and accelerator in {'NVIDIA H100-SXM-80GB', 'NVIDIA H200-SXM-141GB'}; model suffixes -99/-99.0/-99.9 collapsed; cells are (release, model, scenario, unit)",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "ss_large_llm": {
+   "value": {
+    "n": 22,
+    "median": 1.1348402146461156,
+    "min": 1.0256550647851859,
+    "max": 1.496864261830285,
+    "n_release_model": 5,
+    "n_release_model_unfolded": 6,
+    "n_above_bw_ratio": 2,
+    "n_below_1": 0,
+    "n_submitters": 4
+   },
+   "kind": "derived",
+   "n": 22,
+   "filter": "division=='closed' and track=='datacenter' and nodes==1 and total_accelerators>0 and result not null and scenario in {offline, server, interactive} and accelerator in {'NVIDIA H100-SXM-80GB', 'NVIDIA H200-SXM-141GB'}; model suffixes -99/-99.0/-99.9 collapsed; cells are (release, model, scenario, unit)",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "note": "best per-accelerator throughput of Acc-141 over Acc-80 in the same cell; same normalized organization on both sides"
+  },
+  "ss_small_llm": {
+   "value": {
+    "n": 12,
+    "median": 1.0155291342824935,
+    "min": 0.9900225297714838,
+    "max": 1.0615579312280563,
+    "n_release_model": 3,
+    "n_release_model_unfolded": 3,
+    "n_above_bw_ratio": 0,
+    "n_below_1": 1,
+    "n_submitters": 4
+   },
+   "kind": "derived",
+   "n": 12,
+   "filter": "division=='closed' and track=='datacenter' and nodes==1 and total_accelerators>0 and result not null and scenario in {offline, server, interactive} and accelerator in {'NVIDIA H100-SXM-80GB', 'NVIDIA H200-SXM-141GB'}; model suffixes -99/-99.0/-99.9 collapsed; cells are (release, model, scenario, unit)",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "note": "best per-accelerator throughput of Acc-141 over Acc-80 in the same cell; same normalized organization on both sides"
+  },
+  "ss_non_llm": {
+   "value": {
+    "n": 29,
+    "median": 1.0543184520592368,
+    "min": 0.9941794657071604,
+    "max": 1.147118032754751,
+    "n_release_model": 13,
+    "n_release_model_unfolded": 13,
+    "n_above_bw_ratio": 0,
+    "n_below_1": 1,
+    "n_submitters": 4
+   },
+   "kind": "derived",
+   "n": 29,
+   "filter": "division=='closed' and track=='datacenter' and nodes==1 and total_accelerators>0 and result not null and scenario in {offline, server, interactive} and accelerator in {'NVIDIA H100-SXM-80GB', 'NVIDIA H200-SXM-141GB'}; model suffixes -99/-99.0/-99.9 collapsed; cells are (release, model, scenario, unit)",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "note": "best per-accelerator throughput of Acc-141 over Acc-80 in the same cell; same normalized organization on both sides"
+  },
+  "ss_other_llm": {
+   "value": {
+    "n": 0
+   },
+   "kind": "derived",
+   "filter": "division=='closed' and track=='datacenter' and nodes==1 and total_accelerators>0 and result not null and scenario in {offline, server, interactive} and accelerator in {'NVIDIA H100-SXM-80GB', 'NVIDIA H200-SXM-141GB'}; model suffixes -99/-99.0/-99.9 collapsed; cells are (release, model, scenario, unit)",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "sens_noinferred_bvb_large_llm": {
+   "value": {
+    "n": 14,
+    "median": 1.1820910971416083,
+    "min": 1.0618854307622914,
+    "max": 1.443867247985957,
+    "n_release_model": 6
+   },
+   "kind": "derived",
+   "filter": "division=='closed' and track=='datacenter' and nodes==1 and total_accelerators>0 and result not null and scenario in {offline, server, interactive} and accelerator in {'NVIDIA H100-SXM-80GB', 'NVIDIA H200-SXM-141GB'}; model suffixes -99/-99.0/-99.9 collapsed; cells are (release, model, scenario, unit); cells with any inferred row dropped",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "note": "cells dropped: 0"
+  },
+  "sens_noinferred_bvb_small_llm": {
+   "value": {
+    "n": 8,
+    "median": 1.0317136419604944,
+    "min": 0.9900225297714838,
+    "max": 1.5898003326809027,
+    "n_release_model": 4
+   },
+   "kind": "derived",
+   "filter": "division=='closed' and track=='datacenter' and nodes==1 and total_accelerators>0 and result not null and scenario in {offline, server, interactive} and accelerator in {'NVIDIA H100-SXM-80GB', 'NVIDIA H200-SXM-141GB'}; model suffixes -99/-99.0/-99.9 collapsed; cells are (release, model, scenario, unit); cells with any inferred row dropped",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "note": "cells dropped: 0"
+  },
+  "sens_noinferred_bvb_non_llm": {
+   "value": {
+    "n": 26,
+    "median": 1.0424127552244307,
+    "min": 0.985792952476306,
+    "max": 1.0922877680071963,
+    "n_release_model": 14
+   },
+   "kind": "derived",
+   "filter": "division=='closed' and track=='datacenter' and nodes==1 and total_accelerators>0 and result not null and scenario in {offline, server, interactive} and accelerator in {'NVIDIA H100-SXM-80GB', 'NVIDIA H200-SXM-141GB'}; model suffixes -99/-99.0/-99.9 collapsed; cells are (release, model, scenario, unit); cells with any inferred row dropped",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "note": "cells dropped: 0"
+  },
+  "sens_noinferred_ss_large_llm": {
+   "value": {
+    "n": 22,
+    "median": 1.1348402146461156,
+    "min": 1.0256550647851859,
+    "max": 1.496864261830285,
+    "n_release_model": 5
+   },
+   "kind": "derived",
+   "filter": "division=='closed' and track=='datacenter' and nodes==1 and total_accelerators>0 and result not null and scenario in {offline, server, interactive} and accelerator in {'NVIDIA H100-SXM-80GB', 'NVIDIA H200-SXM-141GB'}; model suffixes -99/-99.0/-99.9 collapsed; cells are (release, model, scenario, unit); cells with any inferred row dropped",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "note": "cells dropped: 0"
+  },
+  "sens_noinferred_ss_small_llm": {
+   "value": {
+    "n": 12,
+    "median": 1.0155291342824935,
+    "min": 0.9900225297714838,
+    "max": 1.0615579312280563,
+    "n_release_model": 3
+   },
+   "kind": "derived",
+   "filter": "division=='closed' and track=='datacenter' and nodes==1 and total_accelerators>0 and result not null and scenario in {offline, server, interactive} and accelerator in {'NVIDIA H100-SXM-80GB', 'NVIDIA H200-SXM-141GB'}; model suffixes -99/-99.0/-99.9 collapsed; cells are (release, model, scenario, unit); cells with any inferred row dropped",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "note": "cells dropped: 0"
+  },
+  "sens_noinferred_ss_non_llm": {
+   "value": {
+    "n": 29,
+    "median": 1.0543184520592368,
+    "min": 0.9941794657071604,
+    "max": 1.147118032754751,
+    "n_release_model": 13
+   },
+   "kind": "derived",
+   "filter": "division=='closed' and track=='datacenter' and nodes==1 and total_accelerators>0 and result not null and scenario in {offline, server, interactive} and accelerator in {'NVIDIA H100-SXM-80GB', 'NVIDIA H200-SXM-141GB'}; model suffixes -99/-99.0/-99.9 collapsed; cells are (release, model, scenario, unit); cells with any inferred row dropped",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "note": "cells dropped: 0"
+  },
+  "model_family_fold": {
+   "value": {
+    "llama2-70b-interactive": "llama2-70b"
+   },
+   "kind": "label",
+   "note": "n_release_model counts distinct (release, model) pairs after this fold; n_release_model_unfolded counts the interactive variant as its own model"
+  },
+  "pair_rows_inferred": {
+   "value": 5,
+   "kind": "count",
+   "filter": "division=='closed' and track=='datacenter' and nodes==1 and total_accelerators>0 and result not null and scenario in {offline, server, interactive} and accelerator in {'NVIDIA H100-SXM-80GB', 'NVIDIA H200-SXM-141GB'}; model suffixes -99/-99.0/-99.9 collapsed; cells are (release, model, scenario, unit)",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "scen_bvb_large_llm": {
+   "value": {
+    "offline": {
+     "n": 7,
+     "median": 1.2046547708461357,
+     "min": 1.1059855952043662,
+     "max": 1.314876965187131
+    },
+    "server": {
+     "n": 7,
+     "median": 1.1595274234370807,
+     "min": 1.0618854307622914,
+     "max": 1.443867247985957
+    }
+   },
+   "kind": "derived",
+   "filter": "division=='closed' and track=='datacenter' and nodes==1 and total_accelerators>0 and result not null and scenario in {offline, server, interactive} and accelerator in {'NVIDIA H100-SXM-80GB', 'NVIDIA H200-SXM-141GB'}; model suffixes -99/-99.0/-99.9 collapsed; cells are (release, model, scenario, unit)",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "note": "same cells as bvb_large_llm, split by scenario"
+  },
+  "scen_bvb_small_llm": {
+   "value": {
+    "offline": {
+     "n": 4,
+     "median": 1.0332708033903173,
+     "min": 0.9900225297714838,
+     "max": 1.428853330748406
+    },
+    "server": {
+     "n": 4,
+     "median": 1.0200307296423694,
+     "min": 0.9947478115881616,
+     "max": 1.5898003326809027
+    }
+   },
+   "kind": "derived",
+   "filter": "division=='closed' and track=='datacenter' and nodes==1 and total_accelerators>0 and result not null and scenario in {offline, server, interactive} and accelerator in {'NVIDIA H100-SXM-80GB', 'NVIDIA H200-SXM-141GB'}; model suffixes -99/-99.0/-99.9 collapsed; cells are (release, model, scenario, unit)",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "note": "same cells as bvb_small_llm, split by scenario"
+  },
+  "scen_bvb_non_llm": {
+   "value": {
+    "offline": {
+     "n": 14,
+     "median": 1.053921237326013,
+     "min": 1.00781989437425,
+     "max": 1.0922877680071963
+    },
+    "server": {
+     "n": 12,
+     "median": 1.0301063798490557,
+     "min": 0.985792952476306,
+     "max": 1.0743228007877728
+    }
+   },
+   "kind": "derived",
+   "filter": "division=='closed' and track=='datacenter' and nodes==1 and total_accelerators>0 and result not null and scenario in {offline, server, interactive} and accelerator in {'NVIDIA H100-SXM-80GB', 'NVIDIA H200-SXM-141GB'}; model suffixes -99/-99.0/-99.9 collapsed; cells are (release, model, scenario, unit)",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "note": "same cells as bvb_non_llm, split by scenario"
+  },
+  "scen_ss_large_llm": {
+   "value": {
+    "offline": {
+     "n": 11,
+     "median": 1.126038091495138,
+     "min": 1.086774968722102,
+     "max": 1.4710933173245624
+    },
+    "server": {
+     "n": 11,
+     "median": 1.1436423377970932,
+     "min": 1.0256550647851859,
+     "max": 1.496864261830285
+    }
+   },
+   "kind": "derived",
+   "filter": "division=='closed' and track=='datacenter' and nodes==1 and total_accelerators>0 and result not null and scenario in {offline, server, interactive} and accelerator in {'NVIDIA H100-SXM-80GB', 'NVIDIA H200-SXM-141GB'}; model suffixes -99/-99.0/-99.9 collapsed; cells are (release, model, scenario, unit)",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "note": "same cells as ss_large_llm, split by scenario"
+  },
+  "scen_ss_small_llm": {
+   "value": {
+    "offline": {
+     "n": 6,
+     "median": 1.0258640491974211,
+     "min": 0.9900225297714838,
+     "max": 1.0615579312280563
+    },
+    "server": {
+     "n": 6,
+     "median": 1.008704604323261,
+     "min": 1.000680052823675,
+     "max": 1.0534464690172747
+    }
+   },
+   "kind": "derived",
+   "filter": "division=='closed' and track=='datacenter' and nodes==1 and total_accelerators>0 and result not null and scenario in {offline, server, interactive} and accelerator in {'NVIDIA H100-SXM-80GB', 'NVIDIA H200-SXM-141GB'}; model suffixes -99/-99.0/-99.9 collapsed; cells are (release, model, scenario, unit)",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "note": "same cells as ss_small_llm, split by scenario"
+  },
+  "scen_ss_non_llm": {
+   "value": {
+    "offline": {
+     "n": 16,
+     "median": 1.0583836645439249,
+     "min": 1.00781989437425,
+     "max": 1.0922877680071963
+    },
+    "server": {
+     "n": 13,
+     "median": 1.0450594265617401,
+     "min": 0.9941794657071604,
+     "max": 1.147118032754751
+    }
+   },
+   "kind": "derived",
+   "filter": "division=='closed' and track=='datacenter' and nodes==1 and total_accelerators>0 and result not null and scenario in {offline, server, interactive} and accelerator in {'NVIDIA H100-SXM-80GB', 'NVIDIA H200-SXM-141GB'}; model suffixes -99/-99.0/-99.9 collapsed; cells are (release, model, scenario, unit)",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "note": "same cells as ss_non_llm, split by scenario"
+  },
+  "matched_large_llm_vs_all_ss": {
+   "value": {
+    "n_cells": 12,
+    "n_bvb_below_all_ss": 6,
+    "n_bvb_above_all_ss": 2,
+    "n_mixed": 4,
+    "n_cells_with_2plus_ss": 6,
+    "ss_per_cell_max": 4,
+    "ss_per_cell": [
+     1,
+     1,
+     2,
+     2,
+     1,
+     1,
+     4,
+     4,
+     2,
+     2,
+     1,
+     1
+    ]
+   },
+   "kind": "derived",
+   "n": 12,
+   "filter": "division=='closed' and track=='datacenter' and nodes==1 and total_accelerators>0 and result not null and scenario in {offline, server, interactive} and accelerator in {'NVIDIA H100-SXM-80GB', 'NVIDIA H200-SXM-141GB'}; model suffixes -99/-99.0/-99.9 collapsed; cells are (release, model, scenario, unit); cells present in both sets; best-vs-best compared with every same-submitter ratio in the cell",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "matched_large_llm": {
+   "value": {
+    "n_cells": 12,
+    "n_bvb_only": 2,
+    "n_ss_only": 0,
+    "bvb_median": 1.18857295794081,
+    "ss_median": 1.2539003990403752,
+    "median_bvb_minus_ss": -0.010471152053936894,
+    "n_bvb_above_ss": 4,
+    "n_bvb_below_ss": 8,
+    "n_equal": 0
+   },
+   "kind": "derived",
+   "n": 12,
+   "filter": "division=='closed' and track=='datacenter' and nodes==1 and total_accelerators>0 and result not null and scenario in {offline, server, interactive} and accelerator in {'NVIDIA H100-SXM-80GB', 'NVIDIA H200-SXM-141GB'}; model suffixes -99/-99.0/-99.9 collapsed; cells are (release, model, scenario, unit); cells present in both best-vs-best and same-submitter sets; same-submitter value = median across submitters in the cell",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "matched_small_llm_vs_all_ss": {
+   "value": {
+    "n_cells": 6,
+    "n_bvb_below_all_ss": 1,
+    "n_bvb_above_all_ss": 0,
+    "n_mixed": 5,
+    "n_cells_with_2plus_ss": 4,
+    "ss_per_cell_max": 3,
+    "ss_per_cell": [
+     1,
+     1,
+     2,
+     2,
+     3,
+     3
+    ]
+   },
+   "kind": "derived",
+   "n": 6,
+   "filter": "division=='closed' and track=='datacenter' and nodes==1 and total_accelerators>0 and result not null and scenario in {offline, server, interactive} and accelerator in {'NVIDIA H100-SXM-80GB', 'NVIDIA H200-SXM-141GB'}; model suffixes -99/-99.0/-99.9 collapsed; cells are (release, model, scenario, unit); cells present in both sets; best-vs-best compared with every same-submitter ratio in the cell",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "matched_small_llm": {
+   "value": {
+    "n_cells": 6,
+    "n_bvb_only": 2,
+    "n_ss_only": 0,
+    "bvb_median": 1.0196166556516184,
+    "ss_median": 1.0142482936376636,
+    "median_bvb_minus_ss": 0.0018134226274546528,
+    "n_bvb_above_ss": 3,
+    "n_bvb_below_ss": 2,
+    "n_equal": 1
+   },
+   "kind": "derived",
+   "n": 6,
+   "filter": "division=='closed' and track=='datacenter' and nodes==1 and total_accelerators>0 and result not null and scenario in {offline, server, interactive} and accelerator in {'NVIDIA H100-SXM-80GB', 'NVIDIA H200-SXM-141GB'}; model suffixes -99/-99.0/-99.9 collapsed; cells are (release, model, scenario, unit); cells present in both best-vs-best and same-submitter sets; same-submitter value = median across submitters in the cell",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "matched_non_llm_vs_all_ss": {
+   "value": {
+    "n_cells": 24,
+    "n_bvb_below_all_ss": 9,
+    "n_bvb_above_all_ss": 7,
+    "n_mixed": 8,
+    "n_cells_with_2plus_ss": 5,
+    "ss_per_cell_max": 2,
+    "ss_per_cell": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     2,
+     1,
+     1,
+     2,
+     2,
+     1,
+     1,
+     1,
+     1
+    ]
+   },
+   "kind": "derived",
+   "n": 24,
+   "filter": "division=='closed' and track=='datacenter' and nodes==1 and total_accelerators>0 and result not null and scenario in {offline, server, interactive} and accelerator in {'NVIDIA H100-SXM-80GB', 'NVIDIA H200-SXM-141GB'}; model suffixes -99/-99.0/-99.9 collapsed; cells are (release, model, scenario, unit); cells present in both sets; best-vs-best compared with every same-submitter ratio in the cell",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "matched_non_llm": {
+   "value": {
+    "n_cells": 24,
+    "n_bvb_only": 2,
+    "n_ss_only": 0,
+    "bvb_median": 1.0424127552244307,
+    "ss_median": 1.0458196961152362,
+    "median_bvb_minus_ss": 0.0,
+    "n_bvb_above_ss": 8,
+    "n_bvb_below_ss": 11,
+    "n_equal": 5
+   },
+   "kind": "derived",
+   "n": 24,
+   "filter": "division=='closed' and track=='datacenter' and nodes==1 and total_accelerators>0 and result not null and scenario in {offline, server, interactive} and accelerator in {'NVIDIA H100-SXM-80GB', 'NVIDIA H200-SXM-141GB'}; model suffixes -99/-99.0/-99.9 collapsed; cells are (release, model, scenario, unit); cells present in both best-vs-best and same-submitter sets; same-submitter value = median across submitters in the cell",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "bvb_best_org_large_llm": {
+   "value": {
+    "n": 14,
+    "n_same_best_org": 1,
+    "n_no_shared_submitter": 2
+   },
+   "kind": "count",
+   "n": 14,
+   "filter": "division=='closed' and track=='datacenter' and nodes==1 and total_accelerators>0 and result not null and scenario in {offline, server, interactive} and accelerator in {'NVIDIA H100-SXM-80GB', 'NVIDIA H200-SXM-141GB'}; model suffixes -99/-99.0/-99.9 collapsed; cells are (release, model, scenario, unit)",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "note": "same_best_org: the best row on each part comes from one normalized organization; no_shared_submitter: no organization ran both parts in the cell"
+  },
+  "bvb_best_org_small_llm": {
+   "value": {
+    "n": 8,
+    "n_same_best_org": 2,
+    "n_no_shared_submitter": 2
+   },
+   "kind": "count",
+   "n": 8,
+   "filter": "division=='closed' and track=='datacenter' and nodes==1 and total_accelerators>0 and result not null and scenario in {offline, server, interactive} and accelerator in {'NVIDIA H100-SXM-80GB', 'NVIDIA H200-SXM-141GB'}; model suffixes -99/-99.0/-99.9 collapsed; cells are (release, model, scenario, unit)",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "note": "same_best_org: the best row on each part comes from one normalized organization; no_shared_submitter: no organization ran both parts in the cell"
+  },
+  "bvb_best_org_non_llm": {
+   "value": {
+    "n": 26,
+    "n_same_best_org": 7,
+    "n_no_shared_submitter": 2
+   },
+   "kind": "count",
+   "n": 26,
+   "filter": "division=='closed' and track=='datacenter' and nodes==1 and total_accelerators>0 and result not null and scenario in {offline, server, interactive} and accelerator in {'NVIDIA H100-SXM-80GB', 'NVIDIA H200-SXM-141GB'}; model suffixes -99/-99.0/-99.9 collapsed; cells are (release, model, scenario, unit)",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "note": "same_best_org: the best row on each part comes from one normalized organization; no_shared_submitter: no organization ran both parts in the cell"
+  },
+  "bvb_small_llm_cells_org": {
+   "value": [
+    {
+     "release": "v4.0",
+     "model": "gptj",
+     "scenario": "offline",
+     "ratio": 0.9900225297714838,
+     "same_best_org": true,
+     "n_shared_orgs": 1
+    },
+    {
+     "release": "v4.0",
+     "model": "gptj",
+     "scenario": "server",
+     "ratio": 0.9947478115881616,
+     "same_best_org": false,
+     "n_shared_orgs": 1
+    },
+    {
+     "release": "v4.1",
+     "model": "gptj",
+     "scenario": "offline",
+     "ratio": 1.035242038810891,
+     "same_best_org": false,
+     "n_shared_orgs": 2
+    },
+    {
+     "release": "v4.1",
+     "model": "gptj",
+     "scenario": "server",
+     "ratio": 1.0079337433334936,
+     "same_best_org": true,
+     "n_shared_orgs": 2
+    },
+    {
+     "release": "v5.0",
+     "model": "gptj",
+     "scenario": "offline",
+     "ratio": 1.0312995679697434,
+     "same_best_org": false,
+     "n_shared_orgs": 3
+    },
+    {
+     "release": "v5.0",
+     "model": "gptj",
+     "scenario": "server",
+     "ratio": 1.0321277159512454,
+     "same_best_org": false,
+     "n_shared_orgs": 3
+    },
+    {
+     "release": "v5.1",
+     "model": "llama3.1-8b",
+     "scenario": "offline",
+     "ratio": 1.428853330748406,
+     "same_best_org": false,
+     "n_shared_orgs": 0
+    },
+    {
+     "release": "v5.1",
+     "model": "llama3.1-8b",
+     "scenario": "server",
+     "ratio": 1.5898003326809027,
+     "same_best_org": false,
+     "n_shared_orgs": 0
+    }
+   ],
+   "kind": "derived",
+   "n": 8,
+   "filter": "division=='closed' and track=='datacenter' and nodes==1 and total_accelerators>0 and result not null and scenario in {offline, server, interactive} and accelerator in {'NVIDIA H100-SXM-80GB', 'NVIDIA H200-SXM-141GB'}; model suffixes -99/-99.0/-99.9 collapsed; cells are (release, model, scenario, unit); all small_llm best-vs-best cells",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "gptj_params_b": {
+   "value": 6.0,
+   "kind": "rated",
+   "source": "hardware_specs/master_workload_pruning_matrix.csv",
+   "note": "Model_Params_B for Reference_Model 'GPT-J 6B'"
+  },
+  "class_tick_models": {
+   "value": {
+    "large_llm": "8x7B MoE, 70B, 405B",
+    "small_llm": "6B, 8B"
+   },
+   "kind": "label",
+   "source": "hardware_specs/master_workload_pruning_matrix.csv",
+   "note": "size labels from model names (hand-written map SIZE_LABEL in analysis.py); GPT-J size from gptj_params_b; the script asserts the listed models are exactly those in the compared cells"
+  },
+  "points_bvb": {
+   "value": [
+    {
+     "release": "v4.0",
+     "model": "llama2-70b",
+     "model_label": "70B dense",
+     "scenario": "offline",
+     "unit": "tokens/s",
+     "cls": "large_llm",
+     "ratio": 1.244444743536252,
+     "n_lo": 13,
+     "n_hi": 1,
+     "any_inferred": false
+    },
+    {
+     "release": "v4.0",
+     "model": "llama2-70b",
+     "model_label": "70B dense",
+     "scenario": "server",
+     "unit": "tokens/s",
+     "cls": "large_llm",
+     "ratio": 1.2316450204170273,
+     "n_lo": 11,
+     "n_hi": 1,
+     "any_inferred": false
+    },
+    {
+     "release": "v4.1",
+     "model": "llama2-70b",
+     "model_label": "70B dense",
+     "scenario": "offline",
+     "unit": "tokens/s",
+     "cls": "large_llm",
+     "ratio": 1.309683100744854,
+     "n_lo": 26,
+     "n_hi": 14,
+     "any_inferred": false
+    },
+    {
+     "release": "v4.1",
+     "model": "llama2-70b",
+     "model_label": "70B dense",
+     "scenario": "server",
+     "unit": "tokens/s",
+     "cls": "large_llm",
+     "ratio": 1.2843500708448983,
+     "n_lo": 26,
+     "n_hi": 14,
+     "any_inferred": false
+    },
+    {
+     "release": "v5.0",
+     "model": "llama2-70b",
+     "model_label": "70B dense",
+     "scenario": "offline",
+     "unit": "tokens/s",
+     "cls": "large_llm",
+     "ratio": 1.1324376812705228,
+     "n_lo": 12,
+     "n_hi": 35,
+     "any_inferred": false
+    },
+    {
+     "release": "v5.0",
+     "model": "llama2-70b",
+     "model_label": "70B dense",
+     "scenario": "server",
+     "unit": "tokens/s",
+     "cls": "large_llm",
+     "ratio": 1.0631769127154307,
+     "n_lo": 12,
+     "n_hi": 35,
+     "any_inferred": false
+    },
+    {
+     "release": "v5.0",
+     "model": "llama2-70b-interactive",
+     "model_label": "70B dense, interactive",
+     "scenario": "offline",
+     "unit": "tokens/s",
+     "cls": "large_llm",
+     "ratio": 1.1455008954645929,
+     "n_lo": 6,
+     "n_hi": 23,
+     "any_inferred": false
+    },
+    {
+     "release": "v5.0",
+     "model": "llama2-70b-interactive",
+     "model_label": "70B dense, interactive",
+     "scenario": "server",
+     "unit": "tokens/s",
+     "cls": "large_llm",
+     "ratio": 1.443867247985957,
+     "n_lo": 6,
+     "n_hi": 23,
+     "any_inferred": false
+    },
+    {
+     "release": "v5.0",
+     "model": "llama3.1-405b",
+     "model_label": "405B dense",
+     "scenario": "offline",
+     "unit": "tokens/s",
+     "cls": "large_llm",
+     "ratio": 1.314876965187131,
+     "n_lo": 2,
+     "n_hi": 7,
+     "any_inferred": false
+    },
+    {
+     "release": "v5.0",
+     "model": "llama3.1-405b",
+     "model_label": "405B dense",
+     "scenario": "server",
+     "unit": "tokens/s",
+     "cls": "large_llm",
+     "ratio": 1.0618854307622914,
+     "n_lo": 2,
+     "n_hi": 7,
+     "any_inferred": false
+    },
+    {
+     "release": "v4.1",
+     "model": "mixtral-8x7b",
+     "model_label": "8x7B MoE",
+     "scenario": "offline",
+     "unit": "tokens/s",
+     "cls": "large_llm",
+     "ratio": 1.1059855952043662,
+     "n_lo": 10,
+     "n_hi": 3,
+     "any_inferred": false
+    },
+    {
+     "release": "v4.1",
+     "model": "mixtral-8x7b",
+     "model_label": "8x7B MoE",
+     "scenario": "server",
+     "unit": "tokens/s",
+     "cls": "large_llm",
+     "ratio": 1.112093982183841,
+     "n_lo": 10,
+     "n_hi": 3,
+     "any_inferred": false
+    },
+    {
+     "release": "v5.0",
+     "model": "mixtral-8x7b",
+     "model_label": "8x7B MoE",
+     "scenario": "offline",
+     "unit": "tokens/s",
+     "cls": "large_llm",
+     "ratio": 1.2046547708461357,
+     "n_lo": 2,
+     "n_hi": 11,
+     "any_inferred": false
+    },
+    {
+     "release": "v5.0",
+     "model": "mixtral-8x7b",
+     "model_label": "8x7B MoE",
+     "scenario": "server",
+     "unit": "tokens/s",
+     "cls": "large_llm",
+     "ratio": 1.1595274234370807,
+     "n_lo": 2,
+     "n_hi": 11,
+     "any_inferred": false
+    },
+    {
+     "release": "v4.1",
+     "model": "3d-unet",
+     "model_label": "3d-unet",
+     "scenario": "offline",
+     "unit": "samples/s",
+     "cls": "non_llm",
+     "ratio": 1.0461891468124975,
+     "n_lo": 22,
+     "n_hi": 12,
+     "any_inferred": false
+    },
+    {
+     "release": "v5.0",
+     "model": "3d-unet",
+     "model_label": "3d-unet",
+     "scenario": "offline",
+     "unit": "samples/s",
+     "cls": "non_llm",
+     "ratio": 1.0559235605343713,
+     "n_lo": 8,
+     "n_hi": 22,
+     "any_inferred": false
+    },
+    {
+     "release": "v4.1",
+     "model": "bert",
+     "model_label": "bert",
+     "scenario": "offline",
+     "unit": "samples/s",
+     "cls": "non_llm",
+     "ratio": 1.0125555738514738,
+     "n_lo": 22,
+     "n_hi": 12,
+     "any_inferred": false
+    },
+    {
+     "release": "v4.1",
+     "model": "bert",
+     "model_label": "bert",
+     "scenario": "server",
+     "unit": "queries/s",
+     "cls": "non_llm",
+     "ratio": 0.985792952476306,
+     "n_lo": 22,
+     "n_hi": 12,
+     "any_inferred": false
+    },
+    {
+     "release": "v4.0",
+     "model": "dlrm-v2",
+     "model_label": "dlrm-v2",
+     "scenario": "offline",
+     "unit": "samples/s",
+     "cls": "non_llm",
+     "ratio": 1.00781989437425,
+     "n_lo": 17,
+     "n_hi": 2,
+     "any_inferred": false
+    },
+    {
+     "release": "v4.0",
+     "model": "dlrm-v2",
+     "model_label": "dlrm-v2",
+     "scenario": "server",
+     "unit": "queries/s",
+     "cls": "non_llm",
+     "ratio": 1.0042753825262496,
+     "n_lo": 17,
+     "n_hi": 2,
+     "any_inferred": false
+    },
+    {
+     "release": "v4.1",
+     "model": "dlrm-v2",
+     "model_label": "dlrm-v2",
+     "scenario": "offline",
+     "unit": "samples/s",
+     "cls": "non_llm",
+     "ratio": 1.0519189141176548,
+     "n_lo": 15,
+     "n_hi": 6,
+     "any_inferred": false
+    },
+    {
+     "release": "v4.1",
+     "model": "dlrm-v2",
+     "model_label": "dlrm-v2",
+     "scenario": "server",
+     "unit": "queries/s",
+     "cls": "non_llm",
+     "ratio": 0.9976185037316359,
+     "n_lo": 15,
+     "n_hi": 6,
+     "any_inferred": false
+    },
+    {
+     "release": "v5.0",
+     "model": "dlrm-v2",
+     "model_label": "dlrm-v2",
+     "scenario": "offline",
+     "unit": "samples/s",
+     "cls": "non_llm",
+     "ratio": 1.0922877680071963,
+     "n_lo": 4,
+     "n_hi": 11,
+     "any_inferred": false
+    },
+    {
+     "release": "v5.0",
+     "model": "dlrm-v2",
+     "model_label": "dlrm-v2",
+     "scenario": "server",
+     "unit": "queries/s",
+     "cls": "non_llm",
+     "ratio": 1.0621563591664251,
+     "n_lo": 4,
+     "n_hi": 11,
+     "any_inferred": false
+    },
+    {
+     "release": "v4.1",
+     "model": "resnet",
+     "model_label": "resnet",
+     "scenario": "offline",
+     "unit": "samples/s",
+     "cls": "non_llm",
+     "ratio": 1.0780127413560845,
+     "n_lo": 10,
+     "n_hi": 4,
+     "any_inferred": false
+    },
+    {
+     "release": "v4.1",
+     "model": "resnet",
+     "model_label": "resnet",
+     "scenario": "server",
+     "unit": "queries/s",
+     "cls": "non_llm",
+     "ratio": 1.0743228007877728,
+     "n_lo": 10,
+     "n_hi": 4,
+     "any_inferred": false
+    },
+    {
+     "release": "v5.0",
+     "model": "resnet",
+     "model_label": "resnet",
+     "scenario": "offline",
+     "unit": "samples/s",
+     "cls": "non_llm",
+     "ratio": 1.0767540592360936,
+     "n_lo": 4,
+     "n_hi": 11,
+     "any_inferred": false
+    },
+    {
+     "release": "v5.0",
+     "model": "resnet",
+     "model_label": "resnet",
+     "scenario": "server",
+     "unit": "queries/s",
+     "cls": "non_llm",
+     "ratio": 1.0371425241026868,
+     "n_lo": 4,
+     "n_hi": 11,
+     "any_inferred": false
+    },
+    {
+     "release": "v4.1",
+     "model": "retinanet",
+     "model_label": "retinanet",
+     "scenario": "offline",
+     "unit": "samples/s",
+     "cls": "non_llm",
+     "ratio": 1.032830975161816,
+     "n_lo": 10,
+     "n_hi": 5,
+     "any_inferred": false
+    },
+    {
+     "release": "v4.1",
+     "model": "retinanet",
+     "model_label": "retinanet",
+     "scenario": "server",
+     "unit": "queries/s",
+     "cls": "non_llm",
+     "ratio": 1.0023534797879723,
+     "n_lo": 10,
+     "n_hi": 5,
+     "any_inferred": false
+    },
+    {
+     "release": "v5.0",
+     "model": "retinanet",
+     "model_label": "retinanet",
+     "scenario": "offline",
+     "unit": "samples/s",
+     "cls": "non_llm",
+     "ratio": 1.0384279058328438,
+     "n_lo": 4,
+     "n_hi": 13,
+     "any_inferred": false
+    },
+    {
+     "release": "v5.0",
+     "model": "retinanet",
+     "model_label": "retinanet",
+     "scenario": "server",
+     "unit": "queries/s",
+     "cls": "non_llm",
+     "ratio": 1.0489334013962484,
+     "n_lo": 4,
+     "n_hi": 13,
+     "any_inferred": false
+    },
+    {
+     "release": "v4.0",
+     "model": "stable-diffusion-xl",
+     "model_label": "stable-diffusion-xl",
+     "scenario": "offline",
+     "unit": "samples/s",
+     "cls": "non_llm",
+     "ratio": 1.0386363636363638,
+     "n_lo": 13,
+     "n_hi": 1,
+     "any_inferred": false
+    },
+    {
+     "release": "v4.0",
+     "model": "stable-diffusion-xl",
+     "model_label": "stable-diffusion-xl",
+     "scenario": "server",
+     "unit": "queries/s",
+     "cls": "non_llm",
+     "ratio": 1.0147058823529413,
+     "n_lo": 13,
+     "n_hi": 1,
+     "any_inferred": false
+    },
+    {
+     "release": "v4.1",
+     "model": "stable-diffusion-xl",
+     "model_label": "stable-diffusion-xl",
+     "scenario": "offline",
+     "unit": "samples/s",
+     "cls": "non_llm",
+     "ratio": 1.0625882273723093,
+     "n_lo": 11,
+     "n_hi": 6,
+     "any_inferred": false
+    },
+    {
+     "release": "v4.1",
+     "model": "stable-diffusion-xl",
+     "model_label": "stable-diffusion-xl",
+     "scenario": "server",
+     "unit": "queries/s",
+     "cls": "non_llm",
+     "ratio": 1.0574255329746962,
+     "n_lo": 11,
+     "n_hi": 6,
+     "any_inferred": false
+    },
+    {
+     "release": "v5.0",
+     "model": "stable-diffusion-xl",
+     "model_label": "stable-diffusion-xl",
+     "scenario": "offline",
+     "unit": "samples/s",
+     "cls": "non_llm",
+     "ratio": 1.0582312925170068,
+     "n_lo": 4,
+     "n_hi": 10,
+     "any_inferred": false
+    },
+    {
+     "release": "v5.0",
+     "model": "stable-diffusion-xl",
+     "model_label": "stable-diffusion-xl",
+     "scenario": "server",
+     "unit": "queries/s",
+     "cls": "non_llm",
+     "ratio": 1.0285863633042374,
+     "n_lo": 4,
+     "n_hi": 10,
+     "any_inferred": false
+    },
+    {
+     "release": "v5.1",
+     "model": "stable-diffusion-xl",
+     "model_label": "stable-diffusion-xl",
+     "scenario": "offline",
+     "unit": "samples/s",
+     "cls": "non_llm",
+     "ratio": 1.060124746556763,
+     "n_lo": 1,
+     "n_hi": 2,
+     "any_inferred": false
+    },
+    {
+     "release": "v5.1",
+     "model": "stable-diffusion-xl",
+     "model_label": "stable-diffusion-xl",
+     "scenario": "server",
+     "unit": "queries/s",
+     "cls": "non_llm",
+     "ratio": 1.031626396393874,
+     "n_lo": 1,
+     "n_hi": 2,
+     "any_inferred": false
+    },
+    {
+     "release": "v4.0",
+     "model": "gptj",
+     "model_label": "6B dense",
+     "scenario": "offline",
+     "unit": "samples/s",
+     "cls": "small_llm",
+     "ratio": 0.9900225297714838,
+     "n_lo": 24,
+     "n_hi": 4,
+     "any_inferred": false
+    },
+    {
+     "release": "v4.0",
+     "model": "gptj",
+     "model_label": "6B dense",
+     "scenario": "server",
+     "unit": "queries/s",
+     "cls": "small_llm",
+     "ratio": 0.9947478115881616,
+     "n_lo": 24,
+     "n_hi": 4,
+     "any_inferred": false
+    },
+    {
+     "release": "v4.1",
+     "model": "gptj",
+     "model_label": "6B dense",
+     "scenario": "offline",
+     "unit": "tokens/s",
+     "cls": "small_llm",
+     "ratio": 1.035242038810891,
+     "n_lo": 18,
+     "n_hi": 13,
+     "any_inferred": false
+    },
+    {
+     "release": "v4.1",
+     "model": "gptj",
+     "model_label": "6B dense",
+     "scenario": "server",
+     "unit": "tokens/s",
+     "cls": "small_llm",
+     "ratio": 1.0079337433334936,
+     "n_lo": 18,
+     "n_hi": 13,
+     "any_inferred": false
+    },
+    {
+     "release": "v5.0",
+     "model": "gptj",
+     "model_label": "6B dense",
+     "scenario": "offline",
+     "unit": "tokens/s",
+     "cls": "small_llm",
+     "ratio": 1.0312995679697434,
+     "n_lo": 10,
+     "n_hi": 32,
+     "any_inferred": false
+    },
+    {
+     "release": "v5.0",
+     "model": "gptj",
+     "model_label": "6B dense",
+     "scenario": "server",
+     "unit": "tokens/s",
+     "cls": "small_llm",
+     "ratio": 1.0321277159512454,
+     "n_lo": 10,
+     "n_hi": 32,
+     "any_inferred": false
+    },
+    {
+     "release": "v5.1",
+     "model": "llama3.1-8b",
+     "model_label": "8B dense",
+     "scenario": "offline",
+     "unit": "tokens/s",
+     "cls": "small_llm",
+     "ratio": 1.428853330748406,
+     "n_lo": 1,
+     "n_hi": 3,
+     "any_inferred": false
+    },
+    {
+     "release": "v5.1",
+     "model": "llama3.1-8b",
+     "model_label": "8B dense",
+     "scenario": "server",
+     "unit": "tokens/s",
+     "cls": "small_llm",
+     "ratio": 1.5898003326809027,
+     "n_lo": 1,
+     "n_hi": 3,
+     "any_inferred": false
+    }
+   ],
+   "kind": "derived",
+   "n": 48,
+   "filter": "division=='closed' and track=='datacenter' and nodes==1 and total_accelerators>0 and result not null and scenario in {offline, server, interactive} and accelerator in {'NVIDIA H100-SXM-80GB', 'NVIDIA H200-SXM-141GB'}; model suffixes -99/-99.0/-99.9 collapsed; cells are (release, model, scenario, unit)",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "points_ss": {
+   "value": [
+    {
+     "release": "v4.0",
+     "model": "llama2-70b",
+     "model_label": "70B dense",
+     "scenario": "offline",
+     "unit": "tokens/s",
+     "cls": "large_llm",
+     "ratio": 1.251848100991611,
+     "n_lo": 3,
+     "n_hi": 1,
+     "any_inferred": false,
+     "org_key": "nvidia"
+    },
+    {
+     "release": "v4.0",
+     "model": "llama2-70b",
+     "model_label": "70B dense",
+     "scenario": "server",
+     "unit": "tokens/s",
+     "cls": "large_llm",
+     "ratio": 1.2559526970891393,
+     "n_lo": 2,
+     "n_hi": 1,
+     "any_inferred": false,
+     "org_key": "nvidia"
+    },
+    {
+     "release": "v4.1",
+     "model": "llama2-70b",
+     "model_label": "70B dense",
+     "scenario": "offline",
+     "unit": "tokens/s",
+     "cls": "large_llm",
+     "ratio": 1.3336945285157369,
+     "n_lo": 6,
+     "n_hi": 2,
+     "any_inferred": false,
+     "org_key": "dell"
+    },
+    {
+     "release": "v4.1",
+     "model": "llama2-70b",
+     "model_label": "70B dense",
+     "scenario": "offline",
+     "unit": "tokens/s",
+     "cls": "large_llm",
+     "ratio": 1.2763640218716488,
+     "n_lo": 2,
+     "n_hi": 6,
+     "any_inferred": false,
+     "org_key": "nvidia"
+    },
+    {
+     "release": "v4.1",
+     "model": "llama2-70b",
+     "model_label": "70B dense",
+     "scenario": "server",
+     "unit": "tokens/s",
+     "cls": "large_llm",
+     "ratio": 1.3775369780311149,
+     "n_lo": 6,
+     "n_hi": 2,
+     "any_inferred": false,
+     "org_key": "dell"
+    },
+    {
+     "release": "v4.1",
+     "model": "llama2-70b",
+     "model_label": "70B dense",
+     "scenario": "server",
+     "unit": "tokens/s",
+     "cls": "large_llm",
+     "ratio": 1.394461392062035,
+     "n_lo": 2,
+     "n_hi": 6,
+     "any_inferred": false,
+     "org_key": "nvidia"
+    },
+    {
+     "release": "v5.0",
+     "model": "llama2-70b",
+     "model_label": "70B dense",
+     "scenario": "offline",
+     "unit": "tokens/s",
+     "cls": "large_llm",
+     "ratio": 1.1029589284038355,
+     "n_lo": 2,
+     "n_hi": 2,
+     "any_inferred": false,
+     "org_key": "cis"
+    },
+    {
+     "release": "v5.0",
+     "model": "llama2-70b",
+     "model_label": "70B dense",
+     "scenario": "offline",
+     "unit": "tokens/s",
+     "cls": "large_llm",
+     "ratio": 1.1155083160349555,
+     "n_lo": 2,
+     "n_hi": 4,
+     "any_inferred": false,
+     "org_key": "dell"
+    },
+    {
+     "release": "v5.0",
+     "model": "llama2-70b",
+     "model_label": "70B dense",
+     "scenario": "offline",
+     "unit": "tokens/s",
+     "cls": "large_llm",
+     "ratio": 1.086774968722102,
+     "n_lo": 4,
+     "n_hi": 2,
+     "any_inferred": false,
+     "org_key": "hpe"
+    },
+    {
+     "release": "v5.0",
+     "model": "llama2-70b",
+     "model_label": "70B dense",
+     "scenario": "offline",
+     "unit": "tokens/s",
+     "cls": "large_llm",
+     "ratio": 1.1175910664775703,
+     "n_lo": 2,
+     "n_hi": 4,
+     "any_inferred": false,
+     "org_key": "nvidia"
+    },
+    {
+     "release": "v5.0",
+     "model": "llama2-70b",
+     "model_label": "70B dense",
+     "scenario": "server",
+     "unit": "tokens/s",
+     "cls": "large_llm",
+     "ratio": 1.1436423377970932,
+     "n_lo": 2,
+     "n_hi": 2,
+     "any_inferred": false,
+     "org_key": "cis"
+    },
+    {
+     "release": "v5.0",
+     "model": "llama2-70b",
+     "model_label": "70B dense",
+     "scenario": "server",
+     "unit": "tokens/s",
+     "cls": "large_llm",
+     "ratio": 1.0695161728730633,
+     "n_lo": 2,
+     "n_hi": 4,
+     "any_inferred": false,
+     "org_key": "dell"
+    },
+    {
+     "release": "v5.0",
+     "model": "llama2-70b",
+     "model_label": "70B dense",
+     "scenario": "server",
+     "unit": "tokens/s",
+     "cls": "large_llm",
+     "ratio": 1.0256550647851859,
+     "n_lo": 4,
+     "n_hi": 2,
+     "any_inferred": false,
+     "org_key": "hpe"
+    },
+    {
+     "release": "v5.0",
+     "model": "llama2-70b",
+     "model_label": "70B dense",
+     "scenario": "server",
+     "unit": "tokens/s",
+     "cls": "large_llm",
+     "ratio": 1.0631769127154307,
+     "n_lo": 2,
+     "n_hi": 4,
+     "any_inferred": false,
+     "org_key": "nvidia"
+    },
+    {
+     "release": "v5.0",
+     "model": "llama2-70b-interactive",
+     "model_label": "70B dense, interactive",
+     "scenario": "offline",
+     "unit": "tokens/s",
+     "cls": "large_llm",
+     "ratio": 1.1147485438616305,
+     "n_lo": 2,
+     "n_hi": 4,
+     "any_inferred": false,
+     "org_key": "dell"
+    },
+    {
+     "release": "v5.0",
+     "model": "llama2-70b-interactive",
+     "model_label": "70B dense, interactive",
+     "scenario": "offline",
+     "unit": "tokens/s",
+     "cls": "large_llm",
+     "ratio": 1.4710933173245624,
+     "n_lo": 4,
+     "n_hi": 2,
+     "any_inferred": false,
+     "org_key": "hpe"
+    },
+    {
+     "release": "v5.0",
+     "model": "llama2-70b-interactive",
+     "model_label": "70B dense, interactive",
+     "scenario": "server",
+     "unit": "tokens/s",
+     "cls": "large_llm",
+     "ratio": 1.496864261830285,
+     "n_lo": 2,
+     "n_hi": 4,
+     "any_inferred": false,
+     "org_key": "dell"
+    },
+    {
+     "release": "v5.0",
+     "model": "llama2-70b-interactive",
+     "model_label": "70B dense, interactive",
+     "scenario": "server",
+     "unit": "tokens/s",
+     "cls": "large_llm",
+     "ratio": 1.3847268108547819,
+     "n_lo": 4,
+     "n_hi": 2,
+     "any_inferred": false,
+     "org_key": "hpe"
+    },
+    {
+     "release": "v5.0",
+     "model": "llama3.1-405b",
+     "model_label": "405B dense",
+     "scenario": "offline",
+     "unit": "tokens/s",
+     "cls": "large_llm",
+     "ratio": 1.4074777881251417,
+     "n_lo": 1,
+     "n_hi": 1,
+     "any_inferred": false,
+     "org_key": "dell"
+    },
+    {
+     "release": "v5.0",
+     "model": "llama3.1-405b",
+     "model_label": "405B dense",
+     "scenario": "server",
+     "unit": "tokens/s",
+     "cls": "large_llm",
+     "ratio": 1.0518213802435723,
+     "n_lo": 1,
+     "n_hi": 1,
+     "any_inferred": false,
+     "org_key": "dell"
+    },
+    {
+     "release": "v4.1",
+     "model": "mixtral-8x7b",
+     "model_label": "8x7B MoE",
+     "scenario": "offline",
+     "unit": "tokens/s",
+     "cls": "large_llm",
+     "ratio": 1.126038091495138,
+     "n_lo": 1,
+     "n_hi": 2,
+     "any_inferred": false,
+     "org_key": "nvidia"
+    },
+    {
+     "release": "v4.1",
+     "model": "mixtral-8x7b",
+     "model_label": "8x7B MoE",
+     "scenario": "server",
+     "unit": "tokens/s",
+     "cls": "large_llm",
+     "ratio": 1.1256329288363558,
+     "n_lo": 1,
+     "n_hi": 2,
+     "any_inferred": false,
+     "org_key": "nvidia"
+    },
+    {
+     "release": "v4.1",
+     "model": "3d-unet",
+     "model_label": "3d-unet",
+     "scenario": "offline",
+     "unit": "samples/s",
+     "cls": "non_llm",
+     "ratio": 1.0543184520592368,
+     "n_lo": 4,
+     "n_hi": 2,
+     "any_inferred": false,
+     "org_key": "dell"
+    },
+    {
+     "release": "v5.0",
+     "model": "3d-unet",
+     "model_label": "3d-unet",
+     "scenario": "offline",
+     "unit": "samples/s",
+     "cls": "non_llm",
+     "ratio": 1.0608437685534786,
+     "n_lo": 2,
+     "n_hi": 4,
+     "any_inferred": false,
+     "org_key": "dell"
+    },
+    {
+     "release": "v5.0",
+     "model": "3d-unet",
+     "model_label": "3d-unet",
+     "scenario": "offline",
+     "unit": "samples/s",
+     "cls": "non_llm",
+     "ratio": 1.0559235605343713,
+     "n_lo": 4,
+     "n_hi": 2,
+     "any_inferred": false,
+     "org_key": "hpe"
+    },
+    {
+     "release": "v4.1",
+     "model": "bert",
+     "model_label": "bert",
+     "scenario": "offline",
+     "unit": "samples/s",
+     "cls": "non_llm",
+     "ratio": 1.0234194700869874,
+     "n_lo": 6,
+     "n_hi": 2,
+     "any_inferred": false,
+     "org_key": "dell"
+    },
+    {
+     "release": "v4.1",
+     "model": "bert",
+     "model_label": "bert",
+     "scenario": "server",
+     "unit": "queries/s",
+     "cls": "non_llm",
+     "ratio": 1.0131802928721423,
+     "n_lo": 6,
+     "n_hi": 2,
+     "any_inferred": false,
+     "org_key": "dell"
+    },
+    {
+     "release": "v4.0",
+     "model": "dlrm-v2",
+     "model_label": "dlrm-v2",
+     "scenario": "offline",
+     "unit": "samples/s",
+     "cls": "non_llm",
+     "ratio": 1.00781989437425,
+     "n_lo": 6,
+     "n_hi": 2,
+     "any_inferred": false,
+     "org_key": "nvidia"
+    },
+    {
+     "release": "v4.0",
+     "model": "dlrm-v2",
+     "model_label": "dlrm-v2",
+     "scenario": "server",
+     "unit": "queries/s",
+     "cls": "non_llm",
+     "ratio": 1.0042753825262496,
+     "n_lo": 6,
+     "n_hi": 2,
+     "any_inferred": false,
+     "org_key": "nvidia"
+    },
+    {
+     "release": "v4.1",
+     "model": "dlrm-v2",
+     "model_label": "dlrm-v2",
+     "scenario": "offline",
+     "unit": "samples/s",
+     "cls": "non_llm",
+     "ratio": 1.0699797534827031,
+     "n_lo": 2,
+     "n_hi": 4,
+     "any_inferred": false,
+     "org_key": "nvidia"
+    },
+    {
+     "release": "v4.1",
+     "model": "dlrm-v2",
+     "model_label": "dlrm-v2",
+     "scenario": "server",
+     "unit": "queries/s",
+     "cls": "non_llm",
+     "ratio": 1.147118032754751,
+     "n_lo": 2,
+     "n_hi": 4,
+     "any_inferred": false,
+     "org_key": "nvidia"
+    },
+    {
+     "release": "v5.0",
+     "model": "dlrm-v2",
+     "model_label": "dlrm-v2",
+     "scenario": "offline",
+     "unit": "samples/s",
+     "cls": "non_llm",
+     "ratio": 1.0922877680071963,
+     "n_lo": 2,
+     "n_hi": 2,
+     "any_inferred": false,
+     "org_key": "hpe"
+    },
+    {
+     "release": "v5.0",
+     "model": "dlrm-v2",
+     "model_label": "dlrm-v2",
+     "scenario": "server",
+     "unit": "queries/s",
+     "cls": "non_llm",
+     "ratio": 1.0621563591664251,
+     "n_lo": 2,
+     "n_hi": 2,
+     "any_inferred": false,
+     "org_key": "hpe"
+    },
+    {
+     "release": "v4.1",
+     "model": "resnet",
+     "model_label": "resnet",
+     "scenario": "offline",
+     "unit": "samples/s",
+     "cls": "non_llm",
+     "ratio": 1.0780127413560845,
+     "n_lo": 2,
+     "n_hi": 1,
+     "any_inferred": false,
+     "org_key": "dell"
+    },
+    {
+     "release": "v4.1",
+     "model": "resnet",
+     "model_label": "resnet",
+     "scenario": "server",
+     "unit": "queries/s",
+     "cls": "non_llm",
+     "ratio": 1.0154028092403966,
+     "n_lo": 2,
+     "n_hi": 1,
+     "any_inferred": false,
+     "org_key": "dell"
+    },
+    {
+     "release": "v5.0",
+     "model": "resnet",
+     "model_label": "resnet",
+     "scenario": "offline",
+     "unit": "samples/s",
+     "cls": "non_llm",
+     "ratio": 1.0764710566795341,
+     "n_lo": 1,
+     "n_hi": 1,
+     "any_inferred": false,
+     "org_key": "cis"
+    },
+    {
+     "release": "v5.0",
+     "model": "resnet",
+     "model_label": "resnet",
+     "scenario": "offline",
+     "unit": "samples/s",
+     "cls": "non_llm",
+     "ratio": 1.0713514913454483,
+     "n_lo": 2,
+     "n_hi": 1,
+     "any_inferred": false,
+     "org_key": "hpe"
+    },
+    {
+     "release": "v5.0",
+     "model": "resnet",
+     "model_label": "resnet",
+     "scenario": "server",
+     "unit": "queries/s",
+     "cls": "non_llm",
+     "ratio": 0.9941794657071604,
+     "n_lo": 1,
+     "n_hi": 1,
+     "any_inferred": false,
+     "org_key": "cis"
+    },
+    {
+     "release": "v5.0",
+     "model": "resnet",
+     "model_label": "resnet",
+     "scenario": "server",
+     "unit": "queries/s",
+     "cls": "non_llm",
+     "ratio": 1.0758286197088625,
+     "n_lo": 2,
+     "n_hi": 1,
+     "any_inferred": false,
+     "org_key": "hpe"
+    },
+    {
+     "release": "v4.1",
+     "model": "retinanet",
+     "model_label": "retinanet",
+     "scenario": "offline",
+     "unit": "samples/s",
+     "cls": "non_llm",
+     "ratio": 1.0256408474682268,
+     "n_lo": 2,
+     "n_hi": 1,
+     "any_inferred": false,
+     "org_key": "dell"
+    },
+    {
+     "release": "v4.1",
+     "model": "retinanet",
+     "model_label": "retinanet",
+     "scenario": "server",
+     "unit": "queries/s",
+     "cls": "non_llm",
+     "ratio": 1.0015696691620382,
+     "n_lo": 2,
+     "n_hi": 1,
+     "any_inferred": false,
+     "org_key": "dell"
+    },
+    {
+     "release": "v5.0",
+     "model": "retinanet",
+     "model_label": "retinanet",
+     "scenario": "offline",
+     "unit": "samples/s",
+     "cls": "non_llm",
+     "ratio": 1.0185683640984302,
+     "n_lo": 2,
+     "n_hi": 1,
+     "any_inferred": false,
+     "org_key": "hpe"
+    },
+    {
+     "release": "v5.0",
+     "model": "retinanet",
+     "model_label": "retinanet",
+     "scenario": "server",
+     "unit": "queries/s",
+     "cls": "non_llm",
+     "ratio": 1.0465799656687322,
+     "n_lo": 2,
+     "n_hi": 1,
+     "any_inferred": false,
+     "org_key": "hpe"
+    },
+    {
+     "release": "v4.0",
+     "model": "stable-diffusion-xl",
+     "model_label": "stable-diffusion-xl",
+     "scenario": "offline",
+     "unit": "samples/s",
+     "cls": "non_llm",
+     "ratio": 1.0441736481340442,
+     "n_lo": 3,
+     "n_hi": 1,
+     "any_inferred": false,
+     "org_key": "nvidia"
+    },
+    {
+     "release": "v4.0",
+     "model": "stable-diffusion-xl",
+     "model_label": "stable-diffusion-xl",
+     "scenario": "server",
+     "unit": "queries/s",
+     "cls": "non_llm",
+     "ratio": 1.0237388724035608,
+     "n_lo": 3,
+     "n_hi": 1,
+     "any_inferred": false,
+     "org_key": "nvidia"
+    },
+    {
+     "release": "v4.1",
+     "model": "stable-diffusion-xl",
+     "model_label": "stable-diffusion-xl",
+     "scenario": "offline",
+     "unit": "samples/s",
+     "cls": "non_llm",
+     "ratio": 1.0625882273723093,
+     "n_lo": 2,
+     "n_hi": 1,
+     "any_inferred": false,
+     "org_key": "dell"
+    },
+    {
+     "release": "v4.1",
+     "model": "stable-diffusion-xl",
+     "model_label": "stable-diffusion-xl",
+     "scenario": "offline",
+     "unit": "samples/s",
+     "cls": "non_llm",
+     "ratio": 1.0654620635658536,
+     "n_lo": 1,
+     "n_hi": 2,
+     "any_inferred": false,
+     "org_key": "nvidia"
+    },
+    {
+     "release": "v4.1",
+     "model": "stable-diffusion-xl",
+     "model_label": "stable-diffusion-xl",
+     "scenario": "server",
+     "unit": "queries/s",
+     "cls": "non_llm",
+     "ratio": 1.0622586860303234,
+     "n_lo": 2,
+     "n_hi": 1,
+     "any_inferred": false,
+     "org_key": "dell"
+    },
+    {
+     "release": "v4.1",
+     "model": "stable-diffusion-xl",
+     "model_label": "stable-diffusion-xl",
+     "scenario": "server",
+     "unit": "queries/s",
+     "cls": "non_llm",
+     "ratio": 1.067631958979318,
+     "n_lo": 1,
+     "n_hi": 2,
+     "any_inferred": false,
+     "org_key": "nvidia"
+    },
+    {
+     "release": "v5.0",
+     "model": "stable-diffusion-xl",
+     "model_label": "stable-diffusion-xl",
+     "scenario": "offline",
+     "unit": "samples/s",
+     "cls": "non_llm",
+     "ratio": 1.0496289296707062,
+     "n_lo": 2,
+     "n_hi": 1,
+     "any_inferred": false,
+     "org_key": "hpe"
+    },
+    {
+     "release": "v5.0",
+     "model": "stable-diffusion-xl",
+     "model_label": "stable-diffusion-xl",
+     "scenario": "server",
+     "unit": "queries/s",
+     "cls": "non_llm",
+     "ratio": 1.0450594265617401,
+     "n_lo": 2,
+     "n_hi": 1,
+     "any_inferred": false,
+     "org_key": "hpe"
+    },
+    {
+     "release": "v4.0",
+     "model": "gptj",
+     "model_label": "6B dense",
+     "scenario": "offline",
+     "unit": "samples/s",
+     "cls": "small_llm",
+     "ratio": 0.9900225297714838,
+     "n_lo": 6,
+     "n_hi": 4,
+     "any_inferred": false,
+     "org_key": "nvidia"
+    },
+    {
+     "release": "v4.0",
+     "model": "gptj",
+     "model_label": "6B dense",
+     "scenario": "server",
+     "unit": "queries/s",
+     "cls": "small_llm",
+     "ratio": 1.0094754653130287,
+     "n_lo": 6,
+     "n_hi": 4,
+     "any_inferred": false,
+     "org_key": "nvidia"
+    },
+    {
+     "release": "v4.1",
+     "model": "gptj",
+     "model_label": "6B dense",
+     "scenario": "offline",
+     "unit": "tokens/s",
+     "cls": "small_llm",
+     "ratio": 1.0152917840147129,
+     "n_lo": 2,
+     "n_hi": 2,
+     "any_inferred": false,
+     "org_key": "dell"
+    },
+    {
+     "release": "v4.1",
+     "model": "gptj",
+     "model_label": "6B dense",
+     "scenario": "offline",
+     "unit": "tokens/s",
+     "cls": "small_llm",
+     "ratio": 1.0454047153466601,
+     "n_lo": 2,
+     "n_hi": 6,
+     "any_inferred": false,
+     "org_key": "nvidia"
+    },
+    {
+     "release": "v4.1",
+     "model": "gptj",
+     "model_label": "6B dense",
+     "scenario": "server",
+     "unit": "tokens/s",
+     "cls": "small_llm",
+     "ratio": 1.0079337433334936,
+     "n_lo": 2,
+     "n_hi": 2,
+     "any_inferred": false,
+     "org_key": "dell"
+    },
+    {
+     "release": "v4.1",
+     "model": "gptj",
+     "model_label": "6B dense",
+     "scenario": "server",
+     "unit": "tokens/s",
+     "cls": "small_llm",
+     "ratio": 1.000680052823675,
+     "n_lo": 2,
+     "n_hi": 6,
+     "any_inferred": false,
+     "org_key": "nvidia"
+    },
+    {
+     "release": "v5.0",
+     "model": "gptj",
+     "model_label": "6B dense",
+     "scenario": "offline",
+     "unit": "tokens/s",
+     "cls": "small_llm",
+     "ratio": 1.0615579312280563,
+     "n_lo": 2,
+     "n_hi": 2,
+     "any_inferred": false,
+     "org_key": "cis"
+    },
+    {
+     "release": "v5.0",
+     "model": "gptj",
+     "model_label": "6B dense",
+     "scenario": "offline",
+     "unit": "tokens/s",
+     "cls": "small_llm",
+     "ratio": 1.035961613844568,
+     "n_lo": 2,
+     "n_hi": 4,
+     "any_inferred": false,
+     "org_key": "dell"
+    },
+    {
+     "release": "v5.0",
+     "model": "gptj",
+     "model_label": "6B dense",
+     "scenario": "offline",
+     "unit": "tokens/s",
+     "cls": "small_llm",
+     "ratio": 1.015766484550274,
+     "n_lo": 4,
+     "n_hi": 2,
+     "any_inferred": false,
+     "org_key": "hpe"
+    },
+    {
+     "release": "v5.0",
+     "model": "gptj",
+     "model_label": "6B dense",
+     "scenario": "server",
+     "unit": "tokens/s",
+     "cls": "small_llm",
+     "ratio": 1.0534464690172747,
+     "n_lo": 2,
+     "n_hi": 2,
+     "any_inferred": false,
+     "org_key": "cis"
+    },
+    {
+     "release": "v5.0",
+     "model": "gptj",
+     "model_label": "6B dense",
+     "scenario": "server",
+     "unit": "tokens/s",
+     "cls": "small_llm",
+     "ratio": 1.0190211219622984,
+     "n_lo": 2,
+     "n_hi": 4,
+     "any_inferred": false,
+     "org_key": "dell"
+    },
+    {
+     "release": "v5.0",
+     "model": "gptj",
+     "model_label": "6B dense",
+     "scenario": "server",
+     "unit": "tokens/s",
+     "cls": "small_llm",
+     "ratio": 1.0016292464020808,
+     "n_lo": 4,
+     "n_hi": 2,
+     "any_inferred": false,
+     "org_key": "hpe"
+    }
+   ],
+   "kind": "derived",
+   "n": 63,
+   "filter": "division=='closed' and track=='datacenter' and nodes==1 and total_accelerators>0 and result not null and scenario in {offline, server, interactive} and accelerator in {'NVIDIA H100-SXM-80GB', 'NVIDIA H200-SXM-141GB'}; model suffixes -99/-99.0/-99.9 collapsed; cells are (release, model, scenario, unit)",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "note": "org_key is the normalized organization name; do not print it in the paper"
+  },
+  "class_labels": {
+   "value": {
+    "large_llm": "Large LLMs (8x7B MoE, 70B, 405B dense)",
+    "small_llm": "Small LLMs (GPT-J, 8B dense)",
+    "non_llm": "Non-LLM (vision, BERT, DLRM, 3D U-Net, SDXL)"
+   },
+   "kind": "label"
+  },
+  "pair_releases": {
+   "value": [
+    "v4.0",
+    "v4.1",
+    "v5.0",
+    "v5.1"
+   ],
+   "kind": "label",
+   "filter": "division=='closed' and track=='datacenter' and nodes==1 and total_accelerators>0 and result not null and scenario in {offline, server, interactive} and accelerator in {'NVIDIA H100-SXM-80GB', 'NVIDIA H200-SXM-141GB'}; model suffixes -99/-99.0/-99.9 collapsed; cells are (release, model, scenario, unit)"
+  },
+  "prec_classes_seen": {
+   "value": [
+    "16-bit",
+    "32-bit",
+    "4-bit",
+    "8-bit",
+    "unstated"
+   ],
+   "kind": "label",
+   "filter": "per-round official export, Category/Division=='closed' and Suite/SystemType=='datacenter' (exact; the 12 v5.0 rows tagged 'datacenter,edge' are excluded); all result rows",
+   "source": "inference/inference_v5.0|v5.1|v6.0_summary_results.json; inference/inference_v6.1.csv"
+  },
+  "prec_counts": {
+   "value": {
+    "v5.0": {
+     "16-bit": 9,
+     "32-bit": 5,
+     "4-bit": 52,
+     "8-bit": 783,
+     "unstated": 8
+    },
+    "v5.1": {
+     "16-bit": 30,
+     "32-bit": 1,
+     "4-bit": 166,
+     "8-bit": 357,
+     "unstated": 0
+    },
+    "v6.0": {
+     "16-bit": 32,
+     "32-bit": 22,
+     "4-bit": 306,
+     "8-bit": 91,
+     "unstated": 0
+    },
+    "v6.1": {
+     "16-bit": 18,
+     "32-bit": 5,
+     "4-bit": 324,
+     "8-bit": 110,
+     "unstated": 0
+    }
+   },
+   "kind": "count",
+   "n": 2319,
+   "filter": "per-round official export, Category/Division=='closed' and Suite/SystemType=='datacenter' (exact; the 12 v5.0 rows tagged 'datacenter,edge' are excluded); all result rows",
+   "source": "inference/inference_v5.0|v5.1|v6.0_summary_results.json; inference/inference_v6.1.csv",
+   "note": "class = lowest bit width named in weight_data_types; 'unstated' = empty or 'Dummy'"
+  },
+  "prec_totals": {
+   "value": {
+    "v5.0": 857,
+    "v5.1": 554,
+    "v6.0": 451,
+    "v6.1": 457
+   },
+   "kind": "count",
+   "n": 2319,
+   "filter": "per-round official export, Category/Division=='closed' and Suite/SystemType=='datacenter' (exact; the 12 v5.0 rows tagged 'datacenter,edge' are excluded); all result rows",
+   "source": "inference/inference_v5.0|v5.1|v6.0_summary_results.json; inference/inference_v6.1.csv"
+  },
+  "prec_shares_pct": {
+   "value": {
+    "v5.0": {
+     "16-bit": 1.0501750291715286,
+     "32-bit": 0.5834305717619603,
+     "4-bit": 6.0676779463243875,
+     "8-bit": 91.36522753792299,
+     "unstated": 0.9334889148191365
+    },
+    "v5.1": {
+     "16-bit": 5.415162454873646,
+     "32-bit": 0.18050541516245489,
+     "4-bit": 29.96389891696751,
+     "8-bit": 64.4404332129964,
+     "unstated": 0.0
+    },
+    "v6.0": {
+     "16-bit": 7.095343680709535,
+     "32-bit": 4.878048780487805,
+     "4-bit": 67.84922394678492,
+     "8-bit": 20.177383592017737,
+     "unstated": 0.0
+    },
+    "v6.1": {
+     "16-bit": 3.938730853391685,
+     "32-bit": 1.0940919037199124,
+     "4-bit": 70.89715536105032,
+     "8-bit": 24.070021881838073,
+     "unstated": 0.0
+    }
+   },
+   "kind": "derived",
+   "n": 2319,
+   "filter": "per-round official export, Category/Division=='closed' and Suite/SystemType=='datacenter' (exact; the 12 v5.0 rows tagged 'datacenter,edge' are excluded); all result rows",
+   "source": "inference/inference_v5.0|v5.1|v6.0_summary_results.json; inference/inference_v6.1.csv"
+  },
+  "fp4_share_first_pct": {
+   "value": 6.0676779463243875,
+   "kind": "derived",
+   "n": 857,
+   "filter": "per-round official export, Category/Division=='closed' and Suite/SystemType=='datacenter' (exact; the 12 v5.0 rows tagged 'datacenter,edge' are excluded); all result rows",
+   "source": "inference/inference_v5.0|v5.1|v6.0_summary_results.json; inference/inference_v6.1.csv"
+  },
+  "fp4_share_last_pct": {
+   "value": 70.89715536105032,
+   "kind": "derived",
+   "n": 457,
+   "filter": "per-round official export, Category/Division=='closed' and Suite/SystemType=='datacenter' (exact; the 12 v5.0 rows tagged 'datacenter,edge' are excluded); all result rows",
+   "source": "inference/inference_v5.0|v5.1|v6.0_summary_results.json; inference/inference_v6.1.csv"
+  },
+  "prec_N_total": {
+   "value": 2319,
+   "kind": "count",
+   "filter": "per-round official export, Category/Division=='closed' and Suite/SystemType=='datacenter' (exact; the 12 v5.0 rows tagged 'datacenter,edge' are excluded); all result rows",
+   "source": "inference/inference_v5.0|v5.1|v6.0_summary_results.json; inference/inference_v6.1.csv"
+  },
+  "prec_rounds": {
+   "value": 4,
+   "kind": "count",
+   "note": "v5.0, v5.1, v6.0, v6.1"
+  },
+  "fp4_mixed_string_rows": {
+   "value": {
+    "v5.0": 0,
+    "v5.1": 0,
+    "v6.0": 0,
+    "v6.1": 42
+   },
+   "kind": "count",
+   "filter": "per-round official export, Category/Division=='closed' and Suite/SystemType=='datacenter' (exact; the 12 v5.0 rows tagged 'datacenter,edge' are excluded); all result rows",
+   "source": "inference/inference_v5.0|v5.1|v6.0_summary_results.json; inference/inference_v6.1.csv",
+   "note": "rows whose weight_data_types names 4-bit plus a wider format; counted as 4-bit"
+  },
+  "int4_rows": {
+   "value": {
+    "v5.0": 0,
+    "v5.1": 8,
+    "v6.0": 2,
+    "v6.1": 0
+   },
+   "kind": "count",
+   "filter": "per-round official export, Category/Division=='closed' and Suite/SystemType=='datacenter' (exact; the 12 v5.0 rows tagged 'datacenter,edge' are excluded); all result rows",
+   "source": "inference/inference_v5.0|v5.1|v6.0_summary_results.json; inference/inference_v6.1.csv",
+   "note": "4-bit integer formats (INT4/UINT4)"
+  },
+  "wdt_distinct_strings": {
+   "value": {
+    "v5.0": 9,
+    "v5.1": 12,
+    "v6.0": 10,
+    "v6.1": 23
+   },
+   "kind": "count",
+   "filter": "per-round official export, Category/Division=='closed' and Suite/SystemType=='datacenter' (exact; the 12 v5.0 rows tagged 'datacenter,edge' are excluded); all result rows",
+   "source": "inference/inference_v5.0|v5.1|v6.0_summary_results.json; inference/inference_v6.1.csv",
+   "note": "distinct raw weight_data_types strings per round (free text)"
+  },
+  "wdt_rows_mentioning_kv": {
+   "value": {
+    "v5.0": 0,
+    "v5.1": 0,
+    "v6.0": 0,
+    "v6.1": 25
+   },
+   "kind": "count",
+   "filter": "per-round official export, Category/Division=='closed' and Suite/SystemType=='datacenter' (exact; the 12 v5.0 rows tagged 'datacenter,edge' are excluded); all result rows",
+   "source": "inference/inference_v5.0|v5.1|v6.0_summary_results.json; inference/inference_v6.1.csv",
+   "note": "weight_data_types strings that also describe the KV cache format"
+  },
+  "submitters_with_4bit_rawnames": {
+   "value": {
+    "v5.0": {
+     "with_4bit": 4,
+     "total": 19
+    },
+    "v5.1": {
+     "with_4bit": 14,
+     "total": 29
+    },
+    "v6.0": {
+     "with_4bit": 19,
+     "total": 23
+    },
+    "v6.1": {
+     "with_4bit": 25,
+     "total": 29
+    }
+   },
+   "kind": "count",
+   "filter": "per-round official export, Category/Division=='closed' and Suite/SystemType=='datacenter' (exact; the 12 v5.0 rows tagged 'datacenter,edge' are excluded); all result rows",
+   "source": "inference/inference_v5.0|v5.1|v6.0_summary_results.json; inference/inference_v6.1.csv",
+   "note": "raw organization strings, no normalization (sensitivity)"
+  },
+  "sens_noinferred_fp4": {
+   "value": {
+    "v5.0": {
+     "k4": 52,
+     "n": 857,
+     "pct": 6.0676779463243875
+    },
+    "v5.1": {
+     "k4": 166,
+     "n": 554,
+     "pct": 29.96389891696751
+    },
+    "v6.0": {
+     "k4": 252,
+     "n": 389,
+     "pct": 64.78149100257069
+    },
+    "v6.1": {
+     "k4": 264,
+     "n": 353,
+     "pct": 74.78753541076487
+    }
+   },
+   "kind": "derived",
+   "n": 2153,
+   "filter": "per-round official export, Category/Division=='closed' and Suite/SystemType=='datacenter' (exact; the 12 v5.0 rows tagged 'datacenter,edge' are excluded); all result rows; inferred rows dropped",
+   "source": "inference/inference_v5.0|v5.1|v6.0_summary_results.json; inference/inference_v6.1.csv"
+  },
+  "prec_inferred_rows": {
+   "value": {
+    "v5.0": 0,
+    "v5.1": 0,
+    "v6.0": 62,
+    "v6.1": 104
+   },
+   "kind": "count",
+   "filter": "per-round official export, Category/Division=='closed' and Suite/SystemType=='datacenter' (exact; the 12 v5.0 rows tagged 'datacenter,edge' are excluded); all result rows",
+   "source": "inference/inference_v5.0|v5.1|v6.0_summary_results.json; inference/inference_v6.1.csv"
+  },
+  "submitters_with_4bit": {
+   "value": {
+    "v5.0": {
+     "with_4bit": 4,
+     "total": 19
+    },
+    "v5.1": {
+     "with_4bit": 14,
+     "total": 29
+    },
+    "v6.0": {
+     "with_4bit": 19,
+     "total": 23
+    },
+    "v6.1": {
+     "with_4bit": 25,
+     "total": 29
+    }
+   },
+   "kind": "count",
+   "filter": "per-round official export, Category/Division=='closed' and Suite/SystemType=='datacenter' (exact; the 12 v5.0 rows tagged 'datacenter,edge' are excluded); all result rows",
+   "source": "inference/inference_v5.0|v5.1|v6.0_summary_results.json; inference/inference_v6.1.csv",
+   "note": "normalized organization names (lowercase, alphanumerics, one corporate suffix stripped)"
+  },
+  "prec_span_days": {
+   "value": 532,
+   "kind": "derived",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "note": "release_date v6.1 minus v5.0: 2025-04-02 to 2026-09-16"
+  },
+  "prec_span_months": {
+   "value": 17.478439425051334,
+   "kind": "derived",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "note": "days / 30.4375"
+  },
+  "vendorB_fp4": {
+   "value": {
+    "v5.0": {
+     "k4": 0,
+     "n": 22
+    },
+    "v5.1": {
+     "k4": 0,
+     "n": 100
+    },
+    "v6.0": {
+     "k4": 68,
+     "n": 92
+    },
+    "v6.1": {
+     "k4": 56,
+     "n": 94
+    }
+   },
+   "kind": "count",
+   "filter": "per-round official export, Category/Division=='closed' and Suite/SystemType=='datacenter' (exact; the 12 v5.0 rows tagged 'datacenter,edge' are excluded); all result rows; accelerator string matches AMD|Instinct|MI3xx, rows naming both vendors dropped",
+   "source": "inference/inference_v5.0|v5.1|v6.0_summary_results.json; inference/inference_v6.1.csv",
+   "note": "heterogeneous rows dropped: 8"
+  },
+  "tableau_weight_dtype_nonempty_by_round": {
+   "value": {
+    "v0.5": 0,
+    "v0.7": 0,
+    "v1.0": 0,
+    "v1.1": 0,
+    "v2.0": 0,
+    "v2.1": 0,
+    "v3.0": 0,
+    "v3.1": 0,
+    "v4.0": 0,
+    "v4.1": 0,
+    "v5.0": 0,
+    "v5.1": 914,
+    "v6.0": 522,
+    "v6.1": 502
+   },
+   "kind": "count",
+   "source": "inference/mlperf_inference_all_14_rounds_tableau.csv.gz",
+   "note": "rows per round with a non-empty weight_data_types; total rows per round in tableau_rows_by_round"
+  },
+  "tableau_rows_by_round": {
+   "value": {
+    "v0.5": 654,
+    "v0.7": 1679,
+    "v1.0": 3674,
+    "v1.1": 2478,
+    "v2.0": 8292,
+    "v2.1": 10357,
+    "v3.0": 12077,
+    "v3.1": 17573,
+    "v4.0": 11341,
+    "v4.1": 972,
+    "v5.0": 18127,
+    "v5.1": 1496,
+    "v6.0": 522,
+    "v6.1": 502
+   },
+   "kind": "count",
+   "source": "inference/mlperf_inference_all_14_rounds_tableau.csv.gz"
+  },
+  "early_rounds_without_precision": {
+   "value": [
+    "v0.5",
+    "v0.7",
+    "v1.0",
+    "v1.1",
+    "v2.0",
+    "v2.1",
+    "v3.0",
+    "v3.1",
+    "v4.0",
+    "v4.1"
+   ],
+   "kind": "label",
+   "source": "inference/mlperf_inference_all_14_rounds_tableau.csv.gz",
+   "note": "rounds whose tableau rows carry no weight_data_types; v5.0 is absent from the tableau precision column but present in its own summary_results.json"
+  },
+  "cdc_rows_by_round": {
+   "value": {
+    "v0.5": 0,
+    "v0.7": 509,
+    "v1.0": 643,
+    "v1.1": 770,
+    "v2.0": 958,
+    "v2.1": 665,
+    "v3.0": 937,
+    "v3.1": 797,
+    "v4.0": 669,
+    "v4.1": 819,
+    "v5.0": 857,
+    "v5.1": 554,
+    "v6.0": 451,
+    "v6.1": 457
+   },
+   "kind": "count",
+   "filter": "division=='closed' and track=='datacenter'",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "round_order": {
+   "value": [
+    "v0.5",
+    "v0.7",
+    "v1.0",
+    "v1.1",
+    "v2.0",
+    "v2.1",
+    "v3.0",
+    "v3.1",
+    "v4.0",
+    "v4.1",
+    "v5.0",
+    "v5.1",
+    "v6.0",
+    "v6.1"
+   ],
+   "kind": "label",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "acc70b_v61_models": {
+   "value": [
+    "llama2-70b-99.9"
+   ],
+   "kind": "label",
+   "filter": "per-round official export, Category/Division=='closed' and Suite/SystemType=='datacenter' (exact; the 12 v5.0 rows tagged 'datacenter,edge' are excluded); all result rows; v6.1; Model startswith llama2-70b",
+   "source": "inference/inference_v6.1.csv"
+  },
+  "acc70b_v61_rows": {
+   "value": 87,
+   "kind": "count",
+   "filter": "per-round official export, Category/Division=='closed' and Suite/SystemType=='datacenter' (exact; the 12 v5.0 rows tagged 'datacenter,edge' are excluded); all result rows; v6.1; Model startswith llama2-70b",
+   "source": "inference/inference_v6.1.csv"
+  },
+  "acc70b_v61_4bit_rows": {
+   "value": 83,
+   "kind": "count",
+   "filter": "per-round official export, Category/Division=='closed' and Suite/SystemType=='datacenter' (exact; the 12 v5.0 rows tagged 'datacenter,edge' are excluded); all result rows; v6.1; Model startswith llama2-70b",
+   "source": "inference/inference_v6.1.csv"
+  },
+  "acc70b_v61_4bit_pass_floor": {
+   "value": 83,
+   "kind": "count",
+   "n": 83,
+   "filter": "4-bit rows; ROUGE-1/2/L >= 0.999 x reference and tokens/sample > 0.9 x reference",
+   "source": "inference/inference_v6.1.csv; inference/inference_policies_inference_rules.adoc"
+  },
+  "acc70b_ref": {
+   "value": {
+    "rouge1": 44.4312,
+    "rouge2": 22.0352,
+    "rougeL": 28.6162,
+    "tps": 294.45
+   },
+   "kind": "rated",
+   "source": "inference/inference_policies_inference_rules.adoc",
+   "note": "reference accuracy from the rules table"
+  },
+  "acc70b_floor": {
+   "value": {
+    "rouge1": 44.3867688,
+    "rouge2": 22.0131648,
+    "rougeL": 28.5875838,
+    "tps": 265.005
+   },
+   "kind": "derived",
+   "source": "inference/inference_policies_inference_rules.adoc"
+  },
+  "acc70b_v61_4bit_min_rouge1": {
+   "value": 44.4031,
+   "kind": "measured",
+   "n": 83,
+   "source": "inference/inference_v6.1.csv"
+  },
+  "acc70b_v61_4bit_min_margin_rouge1_pct": {
+   "value": 0.03679294627998431,
+   "kind": "derived",
+   "n": 83,
+   "source": "inference/inference_v6.1.csv",
+   "note": "lowest ROUGE-1 among 4-bit rows relative to the 99.9% floor"
+  },
+  "acc70b_v61_4bit_min_margin_rouge1_points": {
+   "value": 0.01633120000000332,
+   "kind": "derived",
+   "n": 83,
+   "source": "inference/inference_v6.1.csv",
+   "note": "lowest ROUGE-1 among 4-bit rows minus the 99.9% floor, in ROUGE-1 points"
+  },
+  "acc70b_v61_4bit_min_rouge1_pct_of_ref": {
+   "value": 99.9367561533337,
+   "kind": "derived",
+   "n": 83,
+   "source": "inference/inference_v6.1.csv; inference/inference_policies_inference_rules.adoc",
+   "note": "lowest ROUGE-1 among 4-bit rows as a percentage of the reference ROUGE-1"
+  },
+  "acc70b_v61_4bit_unparsed": {
+   "value": 0,
+   "kind": "count",
+   "source": "inference/inference_v6.1.csv"
+  },
+  "rules_v61_dc_accuracy_targets": {
+   "value": {
+    "3d unet": "both",
+    "llama3.1-8b": "both",
+    "llama2-70b": "99.9 only",
+    "llama3.1-405b": "99 only",
+    "mixtral-8x7b": "99 only",
+    "deepseek-r1": "99 only",
+    "gpt-oss-120b": "99 only",
+    "qwen3-vl-235b-a22b": "99 only",
+    "dlrmv3": "99.9 only",
+    "wan-2.2-t2v-a14b": "99 only",
+    "rgat": "99 only",
+    "whisper": "both",
+    "e2e-rag": "other"
+   },
+   "kind": "label",
+   "source": "inference/inference_policies_inference_rules.adoc",
+   "note": "per datacenter model: which quality targets the v6.1 rules table lists (99% and/or 99.9% of the reference)"
+  },
+  "rules_v61_dc_accuracy_targets_pct": {
+   "value": {
+    "3d unet": [
+     99.0,
+     99.9
+    ],
+    "llama3.1-8b": [
+     99.0,
+     99.9
+    ],
+    "llama2-70b": [
+     99.9
+    ],
+    "llama3.1-405b": [
+     99.0
+    ],
+    "mixtral-8x7b": [
+     99.0
+    ],
+    "deepseek-r1": [
+     99.0
+    ],
+    "gpt-oss-120b": [
+     99.0
+    ],
+    "qwen3-vl-235b-a22b": [
+     99.0
+    ],
+    "dlrmv3": [
+     99.9
+    ],
+    "wan-2.2-t2v-a14b": [
+     99.0
+    ],
+    "rgat": [
+     99.0
+    ],
+    "whisper": [
+     99.0,
+     99.9
+    ],
+    "e2e-rag": []
+   },
+   "kind": "label",
+   "source": "inference/inference_policies_inference_rules.adoc",
+   "note": "per datacenter model: the quality targets (percent of reference) in the v6.1 rules table; same cells as rules_v61_dc_accuracy_targets"
+  },
+  "fp4_rows_by_model": {
+   "value": {
+    "v5.0": {
+     "llama2-70b-99": 10,
+     "llama2-70b-99.9": 10,
+     "llama2-70b-interactive-99": 6,
+     "llama2-70b-interactive-99.9": 6,
+     "llama3.1-405b": 12,
+     "mixtral-8x7b": 8
+    },
+    "v5.1": {
+     "deepseek-r1": 16,
+     "llama2-70b-99": 37,
+     "llama2-70b-99.9": 39,
+     "llama3.1-405b": 45,
+     "llama3.1-8b": 29
+    },
+    "v6.0": {
+     "deepseek-r1": 39,
+     "gpt-oss-120b": 60,
+     "llama2-70b-99": 79,
+     "llama2-70b-99.9": 57,
+     "llama3.1-405b": 17,
+     "llama3.1-8b": 44,
+     "mixtral-8x7b": 2,
+     "qwen3-vl-235b-a22b": 2,
+     "whisper": 6
+    },
+    "v6.1": {
+     "deepseek-r1": 70,
+     "e2e-rag-qna": 1,
+     "gpt-oss-120b": 98,
+     "llama2-70b-99.9": 83,
+     "llama3.1-8b": 30,
+     "qwen3-vl-235b-a22b": 31,
+     "wan-2.2-t2v-a14b": 10,
+     "whisper": 1
+    }
+   },
+   "kind": "count",
+   "filter": "per-round official export, Category/Division=='closed' and Suite/SystemType=='datacenter' (exact; the 12 v5.0 rows tagged 'datacenter,edge' are excluded); all result rows; 4-bit rows",
+   "source": "inference/inference_v5.0|v5.1|v6.0_summary_results.json; inference/inference_v6.1.csv",
+   "note": "raw Model strings; the -99 / -99.9 suffix names the accuracy target the row was submitted under"
+  },
+  "fp4_rows_v61_by_target": {
+   "value": {
+    "99 only": 209,
+    "99.9 only": 83,
+    "both": 31,
+    "other": 1
+   },
+   "kind": "count",
+   "n": 324,
+   "filter": "per-round official export, Category/Division=='closed' and Suite/SystemType=='datacenter' (exact; the 12 v5.0 rows tagged 'datacenter,edge' are excluded); all result rows; v6.1; 4-bit rows; target from rules_v61_dc_accuracy_targets",
+   "source": "inference/inference_v6.1.csv; inference/inference_policies_inference_rules.adoc"
+  },
+  "rows_v61_by_target": {
+   "value": {
+    "99 only": 263,
+    "99.9 only": 93,
+    "both": 99,
+    "other": 2
+   },
+   "kind": "count",
+   "n": 457,
+   "filter": "per-round official export, Category/Division=='closed' and Suite/SystemType=='datacenter' (exact; the 12 v5.0 rows tagged 'datacenter,edge' are excluded); all result rows; v6.1; all rows; target from rules_v61_dc_accuracy_targets after alias mapping",
+   "source": "inference/inference_v6.1.csv; inference/inference_policies_inference_rules.adoc"
+  },
+  "fp4_share_v61_by_target_pct": {
+   "value": {
+    "99 only": 79.46768060836501,
+    "99.9 only": 89.24731182795699,
+    "both": 31.31313131313131,
+    "other": 50.0
+   },
+   "kind": "derived",
+   "n": 457,
+   "filter": "per-round official export, Category/Division=='closed' and Suite/SystemType=='datacenter' (exact; the 12 v5.0 rows tagged 'datacenter,edge' are excluded); all result rows; v6.1; 4-bit rows / all rows within each target class",
+   "source": "inference/inference_v6.1.csv; inference/inference_policies_inference_rules.adoc",
+   "note": "row counts per class differ mainly because models differ in how many rows they have"
+  },
+  "v61_aliases_mapped": {
+   "value": {
+    "llama3_1-8b": 24,
+    "dlrm-v3": 6,
+    "e2e-rag-db": 1,
+    "e2e-rag-qna": 1
+   },
+   "kind": "count",
+   "filter": "per-round official export, Category/Division=='closed' and Suite/SystemType=='datacenter' (exact; the 12 v5.0 rows tagged 'datacenter,edge' are excluded); all result rows; v6.1; rows whose base model string is an alias",
+   "source": "inference/inference_v6.1.csv"
+  },
+  "fp4_rows_llama2_70b_99_v50_v61": {
+   "value": 132,
+   "kind": "count",
+   "filter": "per-round official export, Category/Division=='closed' and Suite/SystemType=='datacenter' (exact; the 12 v5.0 rows tagged 'datacenter,edge' are excluded); all result rows; 4-bit rows; Model llama2-70b-99 or llama2-70b-interactive-99",
+   "source": "inference/inference_v5.0|v5.1|v6.0_summary_results.json; inference/inference_v6.1.csv",
+   "note": "70B rows submitted under the 99% target, v5.0 to v6.1"
+  },
+  "fp4_rows_llama2_70b_99_by_round": {
+   "value": {
+    "v5.0": 16,
+    "v5.1": 37,
+    "v6.0": 79,
+    "v6.1": 0
+   },
+   "kind": "count",
+   "filter": "per-round official export, Category/Division=='closed' and Suite/SystemType=='datacenter' (exact; the 12 v5.0 rows tagged 'datacenter,edge' are excluded); all result rows; 4-bit rows",
+   "source": "inference/inference_v5.0|v5.1|v6.0_summary_results.json; inference/inference_v6.1.csv"
+  },
+  "ep_v10_system_desc_files": {
+   "value": 138,
+   "kind": "count",
+   "source": "endpoints/endpoints_results_v1.0/**/system_desc.json",
+   "note": "one system description per submitted point"
+  },
+  "ep_v10_weight_precision_values": {
+   "value": {
+    "<none>": 55,
+    "INT8": 7,
+    "fp8/mxfp4": 10,
+    "mxfp8": 20,
+    "nvfp4": 37,
+    "unspecified": 9
+   },
+   "kind": "count",
+   "n": 138,
+   "source": "endpoints/endpoints_results_v1.0/**/system_desc.json",
+   "note": "weights.weight_dtype, else model_precision; raw strings (free text); <none> = neither present"
+  },
+  "ep_v10_weight_precision_distinct": {
+   "value": 5,
+   "kind": "count",
+   "n": 138,
+   "source": "endpoints/endpoints_results_v1.0/**/system_desc.json"
+  },
+  "ep_v10_desc_no_precision": {
+   "value": 64,
+   "kind": "count",
+   "n": 138,
+   "source": "endpoints/endpoints_results_v1.0/**/system_desc.json",
+   "note": "neither field present, or the value 'unspecified'"
+  },
+  "ep_v10_submissions": {
+   "value": 14,
+   "kind": "count",
+   "source": "endpoints/endpoints_results_v1.0/**/system_desc.json",
+   "note": "distinct <round>/<submitter>/<submission> directories holding a system description"
+  },
+  "ep_v10_submissions_no_precision": {
+   "value": 7,
+   "kind": "count",
+   "n": 14,
+   "source": "endpoints/endpoints_results_v1.0/**/system_desc.json",
+   "note": "submissions none of whose system descriptions state a weight precision"
+  },
+  "ep_v10_serving_config_files": {
+   "value": 7,
+   "kind": "count",
+   "source": "endpoints/endpoints_results_v1.0/**/serving_config.json"
+  },
+  "ep_v10_cpu_kv_cache_configs": {
+   "value": {
+    "n_files": 7,
+    "n_submissions": 1,
+    "n_with_host_gpu_count_0": 7,
+    "n_with_kv_offloading_size_set": 0
+   },
+   "kind": "count",
+   "source": "endpoints/endpoints_results_v1.0/**/serving_config.json",
+   "note": "serving configurations with a non-empty CPU_KV_CACHE_* setting; HOST_GPU_COUNT 0 means the host has no accelerator, so the CPU KV cache is the only KV store, not a tier behind HBM"
+  }
+ }
+}

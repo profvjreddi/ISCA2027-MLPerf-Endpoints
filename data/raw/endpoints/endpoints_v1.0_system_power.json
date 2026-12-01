@@ -1,0 +1,685 @@
+[
+  {
+    "cohort": "2026-11-C0",
+    "path": "2026-11-C0/Google/1.0.0.deepseek-r1.deepseek_r1_eval.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/system_power.json",
+    "system_power": {
+      "system_desc_id": "GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM",
+      "cooling": "liquid",
+      "node_sets": [
+        {
+          "node_set_id": 0,
+          "system_node_ensemble_id": 0,
+          "nodes_provisioned": 18,
+          "power_method": "component_sum",
+          "components": {
+            "cpu": {
+              "model": "NVIDIA Grace 72-core (Arm Neoverse V2)",
+              "count_per_node": 2
+            },
+            "accelerator": {
+              "model": "NVIDIA GB300",
+              "count_per_node": 4
+            },
+            "scale_up_network": {
+              "method": "bandwidth_estimate",
+              "aggregate_bandwidth_tbps": 7.2,
+              "energy_per_bit_pj": {
+                "value_pj": 5,
+                "source_type": "mlc_default",
+                "source": "D.1"
+              }
+            }
+          }
+        }
+      ],
+      "scale_out": {
+        "present": false
+      },
+      "notes": "MLC Estimated Power: CPU and accelerator TDPs use the Appendix D defaults (D.2 Grace 300 W, D.3 GB300 1,400 W). Scale-up network: NVLink 5, 1.8 TB/s per GPU (7.2 TB/s per node), at Appendix D.1's default 5 pJ/bit. Scale-out network is not declared (scale_out.present: false; benchmark KV transfers use NVLink 5 within the NVL72 domain)."
+    }
+  },
+  {
+    "cohort": "2026-11-C0",
+    "path": "2026-11-C0/Google/1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.2/results/GB300-NVL72_GB300-288GB_aarch64x4_vLLM-Dynamo/system_power.json",
+    "system_power": {
+      "system_desc_id": "GB300-NVL72_GB300-288GB_aarch64x4_vLLM-Dynamo",
+      "cooling": "liquid",
+      "node_sets": [
+        {
+          "node_set_id": 0,
+          "system_node_ensemble_id": 0,
+          "nodes_provisioned": 1,
+          "power_method": "component_sum",
+          "components": {
+            "cpu": {
+              "model": "NVIDIA Grace 72-core (Arm Neoverse V2)",
+              "count_per_node": 2
+            },
+            "accelerator": {
+              "model": "NVIDIA GB300",
+              "count_per_node": 4
+            },
+            "scale_up_network": {
+              "method": "bandwidth_estimate",
+              "aggregate_bandwidth_tbps": 7.2,
+              "energy_per_bit_pj": {
+                "value_pj": 5,
+                "source_type": "mlc_default",
+                "source": "D.1"
+              }
+            }
+          }
+        }
+      ],
+      "scale_out": {
+        "present": false
+      },
+      "notes": "MLC Estimated Power: CPU and accelerator TDPs use the Appendix D defaults (D.2 Grace 300 W, D.3 GB300 1,400 W). Scale-up network: NVLink 5, 1.8 TB/s per GPU (7.2 TB/s per node), at Appendix D.1's default 5 pJ/bit. Scale-out network is not declared (scale_out.present: false; benchmark KV transfers use NVLink 5 within the NVL72 domain)."
+    }
+  },
+  {
+    "cohort": "2026-11-C0",
+    "path": "2026-11-C0/Google/1.0.0.gpt-oss-120b.mlperf_gpt_oss_performance.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/system_power.json",
+    "system_power": {
+      "system_desc_id": "GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM",
+      "cooling": "liquid",
+      "node_sets": [
+        {
+          "node_set_id": 0,
+          "system_node_ensemble_id": 0,
+          "nodes_provisioned": 18,
+          "power_method": "component_sum",
+          "components": {
+            "cpu": {
+              "model": "NVIDIA Grace 72-core (Arm Neoverse V2)",
+              "count_per_node": 2
+            },
+            "accelerator": {
+              "model": "NVIDIA GB300",
+              "count_per_node": 4
+            },
+            "scale_up_network": {
+              "method": "bandwidth_estimate",
+              "aggregate_bandwidth_tbps": 7.2,
+              "energy_per_bit_pj": {
+                "value_pj": 5,
+                "source_type": "mlc_default",
+                "source": "D.1"
+              }
+            }
+          }
+        }
+      ],
+      "scale_out": {
+        "present": false
+      },
+      "notes": "MLC Estimated Power: CPU and accelerator TDPs use the Appendix D defaults (D.2 Grace 300 W, D.3 GB300 1,400 W). Scale-up network: NVLink 5, 1.8 TB/s per GPU (7.2 TB/s per node), at Appendix D.1's default 5 pJ/bit. Scale-out network is not declared (scale_out.present: false; benchmark KV transfers use NVLink 5 within the NVL72 domain)."
+    }
+  },
+  {
+    "cohort": "2026-11-C0",
+    "path": "2026-11-C0/Google/1.0.0.kimi-k3.mlperf_agentic_inference_dataset.1/results/GB300-NVL72_GB300-288GB_aarch64x32_TRTLLM-Dynamo/system_power.json",
+    "system_power": {
+      "system_desc_id": "GB300-NVL72_GB300-288GB_aarch64x32_TRTLLM-Dynamo",
+      "cooling": "liquid",
+      "node_sets": [
+        {
+          "node_set_id": 0,
+          "system_node_ensemble_id": 0,
+          "nodes_provisioned": 8,
+          "power_method": "component_sum",
+          "components": {
+            "cpu": {
+              "model": "NVIDIA Grace 72-core (Arm Neoverse V2)",
+              "count_per_node": 2
+            },
+            "accelerator": {
+              "model": "NVIDIA GB300",
+              "count_per_node": 4
+            },
+            "scale_up_network": {
+              "method": "bandwidth_estimate",
+              "aggregate_bandwidth_tbps": 7.2,
+              "energy_per_bit_pj": {
+                "value_pj": 5,
+                "source_type": "mlc_default",
+                "source": "D.1"
+              }
+            }
+          }
+        }
+      ],
+      "scale_out": {
+        "present": false
+      },
+      "notes": "MLC Estimated Power: CPU and accelerator TDPs use the Appendix D defaults (D.2 Grace 300 W, D.3 GB300 1,400 W). Scale-up network: NVLink 5, 1.8 TB/s per GPU (7.2 TB/s per node), at Appendix D.1's default 5 pJ/bit. Scale-out network is not declared (scale_out.present: false; benchmark KV transfers use NVLink 5 within the NVL72 domain)."
+    }
+  },
+  {
+    "cohort": "2026-11-C0",
+    "path": "2026-11-C0/Google/1.0.0.qwen3_6-35b-a3b.mlperf_agentic_inference_dataset.1/results/GB300-NVL72_GB300-288GB_aarch64x4_vLLM-Dynamo/system_power.json",
+    "system_power": {
+      "system_desc_id": "GB300-NVL72_GB300-288GB_aarch64x4_vLLM-Dynamo",
+      "cooling": "liquid",
+      "node_sets": [
+        {
+          "node_set_id": 0,
+          "system_node_ensemble_id": 0,
+          "nodes_provisioned": 1,
+          "power_method": "component_sum",
+          "components": {
+            "cpu": {
+              "model": "NVIDIA Grace 72-core (Arm Neoverse V2)",
+              "count_per_node": 2
+            },
+            "accelerator": {
+              "model": "NVIDIA GB300",
+              "count_per_node": 4
+            },
+            "scale_up_network": {
+              "method": "bandwidth_estimate",
+              "aggregate_bandwidth_tbps": 7.2,
+              "energy_per_bit_pj": {
+                "value_pj": 5,
+                "source_type": "mlc_default",
+                "source": "D.1"
+              }
+            }
+          }
+        }
+      ],
+      "scale_out": {
+        "present": false
+      },
+      "notes": "MLC Estimated Power: CPU and accelerator TDPs use the Appendix D defaults (D.2 Grace 300 W, D.3 GB300 1,400 W). Scale-up network: NVLink 5, 1.8 TB/s per GPU (7.2 TB/s per node), at Appendix D.1's default 5 pJ/bit. Scale-out network is not declared (scale_out.present: false; benchmark KV transfers use NVLink 5 within the NVL72 domain)."
+    }
+  },
+  {
+    "cohort": "2026-11-C0",
+    "path": "2026-11-C0/Intel/1.0.0.qwen3_6-35b-a3b.agentic_combined.1/results/1-node-2S-GNR_128C/system_power.json",
+    "system_power": {
+      "cooling": "air",
+      "node_sets": [
+        {
+          "components": {
+            "accelerator": {
+              "count_per_node": 0,
+              "tdp_per_unit": {
+                "source": "https://www.intel.com/content/www/us/en/products/sku/240777/intel-xeon-6980p-processor-504m-cache-2-00-ghz/specifications.html",
+                "source_type": "vendor_spec",
+                "value_w": 0
+              }
+            },
+            "cpu": {
+              "count_per_node": 2,
+              "model": "Intel\u00ae Xeon\u00ae 6980P Processor",
+              "tdp_per_unit": {
+                "source": "https://www.intel.com/content/www/us/en/products/sku/240777/intel-xeon-6980p-processor-504m-cache-2-00-ghz/specifications.html",
+                "source_type": "vendor_spec",
+                "value_w": 500
+              }
+            },
+            "scale_up_network": {
+              "method": "none"
+            }
+          },
+          "node_set_id": 0,
+          "nodes_provisioned": 1,
+          "power_method": "component_sum",
+          "system_node_ensemble_id": 0
+        }
+      ],
+      "scale_out": {
+        "present": false
+      },
+      "system_desc_id": "1-node-2S-GNR_128C"
+    }
+  },
+  {
+    "cohort": "2026-11-C0",
+    "path": "2026-11-C0/NVIDIA/1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.1/results/NVIDIA_GB300_NVL72_(4-GPU_SUT)/system_power.json",
+    "system_power": {
+      "system_desc_id": "GB300-NVL72_GB300-288GB_aarch64x4_vLLM-Dynamo",
+      "cooling": "liquid",
+      "node_sets": [
+        {
+          "node_set_id": 0,
+          "system_node_ensemble_id": 0,
+          "nodes_provisioned": 1,
+          "power_method": "node_scaling",
+          "published_power": {
+            "value_kw": 135.0,
+            "source_type": "vendor_spec",
+            "source": "https://docs.nvidia.com/mission-control/docs/systems-administration-guide/2.3.1/prs/faq.html#example-1-configuring-a-pd-for-a-gb200-gb300-nvl72-rack"
+          },
+          "nodes_in_published_rack": 18,
+          "components": {
+            "cpu": {
+              "model": "NVIDIA Grace (ARM Neoverse-V2)",
+              "count_per_node": 2,
+              "tdp_per_unit": null
+            },
+            "accelerator": {
+              "model": "NVIDIA GB300",
+              "count_per_node": 4,
+              "tdp_per_unit": null,
+              "below_rated_tdp": null
+            },
+            "combined_cpu_accelerator": null,
+            "scale_up_network": null
+          }
+        }
+      ],
+      "scale_out": {
+        "present": false,
+        "cabling": null,
+        "required_bandwidth_tbps": null,
+        "nics": null,
+        "switches": null
+      },
+      "declared_provisioned_power": null,
+      "computed": {
+        "major_components_w": null,
+        "overhead_fraction": null,
+        "other_components_w": null,
+        "published_node_power_w": null,
+        "scale_out_switch_power_w": null,
+        "total_system_power_w": null
+      },
+      "provisioned_power_kw": 7.5,
+      "mlc_estimated_power": false,
+      "notes": "1 of 18 nodes: \u00a74.5.2.1 rack-level node scaling, 135 kW \u00d7 1/18 = 7.50 kW. The nodes are joined by the NVLink scale-up fabric, which the rack figure includes, so no scale-out fabric is declared."
+    }
+  },
+  {
+    "cohort": "2026-11-C0",
+    "path": "2026-11-C0/NVIDIA/1.0.0.kimi-k3.agentic_combined.1/results/NVIDIA_GB300_NVL72_(TRT-LLM_+_Dynamo)/system_power.json",
+    "system_power": {
+      "system_desc_id": "GB300-NVL72_GB300-288GB_aarch64x48_TRTLLM-Dynamo",
+      "cooling": "liquid",
+      "node_sets": [
+        {
+          "node_set_id": 0,
+          "system_node_ensemble_id": 0,
+          "nodes_provisioned": 12,
+          "power_method": "node_scaling",
+          "published_power": {
+            "value_kw": 135.0,
+            "source_type": "vendor_spec",
+            "source": "https://docs.nvidia.com/mission-control/docs/systems-administration-guide/2.3.1/prs/faq.html#example-1-configuring-a-pd-for-a-gb200-gb300-nvl72-rack"
+          },
+          "nodes_in_published_rack": 18,
+          "components": {
+            "cpu": {
+              "model": "NVIDIA Grace (ARM Neoverse-V2)",
+              "count_per_node": 2,
+              "tdp_per_unit": null
+            },
+            "accelerator": {
+              "model": "NVIDIA GB300",
+              "count_per_node": 4,
+              "tdp_per_unit": null,
+              "below_rated_tdp": null
+            },
+            "combined_cpu_accelerator": null,
+            "scale_up_network": null
+          }
+        }
+      ],
+      "scale_out": {
+        "present": false,
+        "cabling": null,
+        "required_bandwidth_tbps": null,
+        "nics": null,
+        "switches": null
+      },
+      "declared_provisioned_power": null,
+      "computed": {
+        "major_components_w": null,
+        "overhead_fraction": null,
+        "other_components_w": null,
+        "published_node_power_w": null,
+        "scale_out_switch_power_w": null,
+        "total_system_power_w": null
+      },
+      "provisioned_power_kw": 90.0,
+      "mlc_estimated_power": false,
+      "notes": "12 of 18 nodes: \u00a74.5.2.1 rack-level node scaling, 135 kW \u00d7 12/18 = 90.00 kW. The nodes are joined by the NVLink scale-up fabric, which the rack figure includes, so no scale-out fabric is declared."
+    }
+  },
+  {
+    "cohort": "2026-11-C0",
+    "path": "2026-11-C0/NVIDIA/1.0.0.kimi-k3.agentic_combined.2/results/NVIDIA_Vera_Rubin_NVL72_(TRT-LLM_+_Dynamo)/system_power.json",
+    "system_power": {
+      "system_desc_id": "VR-NVL72_VR-288GB_aarch64x48_TRTLLM-Dynamo",
+      "cooling": "liquid",
+      "node_sets": [
+        {
+          "node_set_id": 0,
+          "system_node_ensemble_id": 0,
+          "nodes_provisioned": 12,
+          "power_method": "node_scaling",
+          "published_power": {
+            "value_kw": 227.0,
+            "source_type": "vendor_spec",
+            "source": "https://www.nvidia.com/en-us/data-center/vera-rubin-nvl72/"
+          },
+          "nodes_in_published_rack": 18,
+          "components": {
+            "cpu": {
+              "model": "NVIDIA Vera CPU",
+              "count_per_node": 2,
+              "tdp_per_unit": null
+            },
+            "accelerator": {
+              "model": "NVIDIA Rubin GPU",
+              "count_per_node": 4,
+              "tdp_per_unit": null,
+              "below_rated_tdp": null
+            },
+            "combined_cpu_accelerator": null,
+            "scale_up_network": null
+          }
+        }
+      ],
+      "scale_out": {
+        "present": false,
+        "cabling": null,
+        "required_bandwidth_tbps": null,
+        "nics": null,
+        "switches": null
+      },
+      "declared_provisioned_power": null,
+      "computed": {
+        "major_components_w": null,
+        "overhead_fraction": null,
+        "other_components_w": null,
+        "published_node_power_w": null,
+        "scale_out_switch_power_w": null,
+        "total_system_power_w": null
+      },
+      "provisioned_power_kw": 151.33,
+      "mlc_estimated_power": false,
+      "notes": "12 of 18 nodes: \u00a74.5.2.1 rack-level node scaling, 227 kW \u00d7 12/18 = 151.33 kW. The nodes are joined by the NVLink scale-up fabric, which the rack figure includes, so no scale-out fabric is declared. Rack power: the NVIDIA Vera Rubin datasheet the source page links, Technical Specifications (page 8), Vera Rubin NVL72: MaxP: 227 kW."
+    }
+  },
+  {
+    "cohort": "2026-11-C0",
+    "path": "2026-11-C0/NVIDIA/1.0.0.qwen3_6-35b-a3b.agentic_coding.1/results/NVIDIA_GB300_NVL72_(4-GPU_SUT)/system_power.json",
+    "system_power": {
+      "system_desc_id": "GB300-NVL72_GB300-288GB_aarch64x4_vLLM-Dynamo",
+      "cooling": "liquid",
+      "node_sets": [
+        {
+          "node_set_id": 0,
+          "system_node_ensemble_id": 0,
+          "nodes_provisioned": 1,
+          "power_method": "node_scaling",
+          "published_power": {
+            "value_kw": 135.0,
+            "source_type": "vendor_spec",
+            "source": "https://docs.nvidia.com/mission-control/docs/systems-administration-guide/2.3.1/prs/faq.html#example-1-configuring-a-pd-for-a-gb200-gb300-nvl72-rack"
+          },
+          "nodes_in_published_rack": 18,
+          "components": {
+            "cpu": {
+              "model": "NVIDIA Grace (ARM Neoverse-V2)",
+              "count_per_node": 2,
+              "tdp_per_unit": null
+            },
+            "accelerator": {
+              "model": "NVIDIA GB300",
+              "count_per_node": 4,
+              "tdp_per_unit": null,
+              "below_rated_tdp": null
+            },
+            "combined_cpu_accelerator": null,
+            "scale_up_network": null
+          }
+        }
+      ],
+      "scale_out": {
+        "present": false,
+        "cabling": null,
+        "required_bandwidth_tbps": null,
+        "nics": null,
+        "switches": null
+      },
+      "declared_provisioned_power": null,
+      "computed": {
+        "major_components_w": null,
+        "overhead_fraction": null,
+        "other_components_w": null,
+        "published_node_power_w": null,
+        "scale_out_switch_power_w": null,
+        "total_system_power_w": null
+      },
+      "provisioned_power_kw": 7.5,
+      "mlc_estimated_power": false,
+      "notes": "1 of 18 nodes: \u00a74.5.2.1 rack-level node scaling, 135 kW \u00d7 1/18 = 7.50 kW. The nodes are joined by the NVLink scale-up fabric, which the rack figure includes, so no scale-out fabric is declared."
+    }
+  },
+  {
+    "cohort": "2026-11-C1",
+    "path": "2026-11-C1/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.1/results/HPE_Cray_XD670_(8x_H200-SXM-141GB,_vLLM)/system_power.json",
+    "system_power": {
+      "system_desc_id": "HPE_Cray_XD670_(8x_H200-SXM-141GB,_vLLM)",
+      "cooling": "air",
+      "node_sets": [
+        {
+          "node_set_id": 0,
+          "system_node_ensemble_id": 0,
+          "nodes_provisioned": 1,
+          "power_method": "component_sum",
+          "components": {
+            "cpu": {
+              "model": "Intel(R) Xeon(R) Platinum 8562Y+",
+              "count_per_node": 2,
+              "tdp_per_unit": {
+                "value_w": 300,
+                "source_type": "vendor_spec",
+                "source": "https://www.intel.com/content/www/us/en/products/sku/237558/intel-xeon-platinum-8562y-processor-60m-cache-2-80-ghz/specifications.html"
+              }
+            },
+            "accelerator": {
+              "model": "NVIDIA H200-SXM-141GB",
+              "count_per_node": 8,
+              "tdp_per_unit": {
+                "value_w": 700,
+                "source_type": "vendor_spec",
+                "source": "https://www.nvidia.com/en-us/data-center/h200/"
+              }
+            },
+            "scale_up_network": {
+              "method": "bandwidth_estimate",
+              "switch_count": 4,
+              "aggregate_bandwidth_tbps": 7.2,
+              "energy_per_bit_pj": {
+                "value_pj": 5,
+                "source_type": "mlc_default",
+                "source": "D.1"
+              }
+            }
+          }
+        }
+      ],
+      "scale_out": {
+        "present": false
+      }
+    }
+  },
+  {
+    "cohort": "2026-11-C1",
+    "path": "2026-11-C1/NVIDIA/1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.3/results/NVIDIA_Vera_Rubin_NVL72_(4-GPU_SUT)/system_power.json",
+    "system_power": {
+      "system_desc_id": "VR-NVL72_VR-288GB_aarch64x4_vLLM-Dynamo",
+      "cooling": "liquid",
+      "node_sets": [
+        {
+          "node_set_id": 0,
+          "system_node_ensemble_id": 0,
+          "nodes_provisioned": 1,
+          "power_method": "node_scaling",
+          "published_power": {
+            "value_kw": 227.0,
+            "source_type": "vendor_spec",
+            "source": "https://www.nvidia.com/en-us/data-center/vera-rubin-nvl72/"
+          },
+          "nodes_in_published_rack": 18,
+          "components": {
+            "cpu": {
+              "model": "NVIDIA Vera CPU",
+              "count_per_node": 2,
+              "tdp_per_unit": null
+            },
+            "accelerator": {
+              "model": "NVIDIA Rubin GPU",
+              "count_per_node": 4,
+              "tdp_per_unit": null,
+              "below_rated_tdp": null
+            },
+            "combined_cpu_accelerator": null,
+            "scale_up_network": null
+          }
+        }
+      ],
+      "scale_out": {
+        "present": false,
+        "cabling": null,
+        "required_bandwidth_tbps": null,
+        "nics": null,
+        "switches": null
+      },
+      "declared_provisioned_power": null,
+      "computed": {
+        "major_components_w": null,
+        "overhead_fraction": null,
+        "other_components_w": null,
+        "published_node_power_w": null,
+        "scale_out_switch_power_w": null,
+        "total_system_power_w": null
+      },
+      "provisioned_power_kw": 12.61,
+      "mlc_estimated_power": false,
+      "notes": "1 of 18 nodes: \u00a74.5.2.1 rack-level node scaling, 227 kW \u00d7 1/18 = 12.61 kW. The nodes are joined by the NVLink scale-up fabric, which the rack figure includes, so no scale-out fabric is declared. Rack power: the NVIDIA Vera Rubin datasheet the source page links, Technical Specifications (page 8), Vera Rubin NVL72: MaxP: 227 kW."
+    }
+  },
+  {
+    "cohort": "2026-11-C1",
+    "path": "2026-11-C1/NVIDIA/1.0.0.qwen3_6-35b-a3b.agentic_coding.2/results/NVIDIA_Vera_Rubin_NVL72_(4-GPU_SUT)/system_power.json",
+    "system_power": {
+      "system_desc_id": "VR-NVL72_VR-288GB_aarch64x4_vLLM-Dynamo",
+      "cooling": "liquid",
+      "node_sets": [
+        {
+          "node_set_id": 0,
+          "system_node_ensemble_id": 0,
+          "nodes_provisioned": 1,
+          "power_method": "node_scaling",
+          "published_power": {
+            "value_kw": 227.0,
+            "source_type": "vendor_spec",
+            "source": "https://www.nvidia.com/en-us/data-center/vera-rubin-nvl72/"
+          },
+          "nodes_in_published_rack": 18,
+          "components": {
+            "cpu": {
+              "model": "NVIDIA Vera CPU",
+              "count_per_node": 2,
+              "tdp_per_unit": null
+            },
+            "accelerator": {
+              "model": "NVIDIA Rubin GPU",
+              "count_per_node": 4,
+              "tdp_per_unit": null,
+              "below_rated_tdp": null
+            },
+            "combined_cpu_accelerator": null,
+            "scale_up_network": null
+          }
+        }
+      ],
+      "scale_out": {
+        "present": false,
+        "cabling": null,
+        "required_bandwidth_tbps": null,
+        "nics": null,
+        "switches": null
+      },
+      "declared_provisioned_power": null,
+      "computed": {
+        "major_components_w": null,
+        "overhead_fraction": null,
+        "other_components_w": null,
+        "published_node_power_w": null,
+        "scale_out_switch_power_w": null,
+        "total_system_power_w": null
+      },
+      "provisioned_power_kw": 12.61,
+      "mlc_estimated_power": false,
+      "notes": "1 of 18 nodes: \u00a74.5.2.1 rack-level node scaling, 227 kW \u00d7 1/18 = 12.61 kW. The nodes are joined by the NVLink scale-up fabric, which the rack figure includes, so no scale-out fabric is declared. Rack power: the NVIDIA Vera Rubin datasheet the source page links, Technical Specifications (page 8), Vera Rubin NVL72: MaxP: 227 kW."
+    }
+  },
+  {
+    "cohort": "2026-11-C1",
+    "path": "2026-11-C1/org/1.0.1.kimi-k3.agentic_combined.2/results/Azure_ND_GB300-v6/system_power.json",
+    "system_power": {
+      "system_desc_id": "GB300-NVL72_GB300-288GB_aarch64x48_TRTLLM-Dynamo",
+      "cooling": "liquid",
+      "node_sets": [
+        {
+          "node_set_id": 0,
+          "system_node_ensemble_id": 0,
+          "nodes_provisioned": 12,
+          "power_method": "component_sum",
+          "components": {
+            "cpu": {
+              "model": "NVIDIA Grace (ARM Neoverse-V2)",
+              "count_per_node": 2,
+              "tdp_per_unit": {
+                "value_w": 300.0,
+                "source_type": "mlc_default",
+                "source": "D.2"
+              }
+            },
+            "accelerator": {
+              "model": "NVIDIA GB300",
+              "count_per_node": 4,
+              "tdp_per_unit": {
+                "value_w": 1400.0,
+                "source_type": "public_statement",
+                "source": "https://techcommunity.microsoft.com/blog/azurehighperformancecomputingblog/breaking-the-million-token-barrier-the-technical-achievement-of-azure-nd-gb300-v/4466080"
+              },
+              "below_rated_tdp": null
+            },
+            "combined_cpu_accelerator": null,
+            "scale_up_network": {
+              "method": "bandwidth_estimate",
+              "aggregate_bandwidth_tbps": 7.222222222222222,
+              "energy_per_bit_pj": {
+                "value_pj": 5.0,
+                "source_type": "mlc_default",
+                "source": "D.1"
+              }
+            }
+          }
+        }
+      ],
+      "scale_out": {
+        "present": false
+      },
+      "declared_provisioned_power": null,
+      "computed": {
+        "major_components_w": 77866.66666666667,
+        "overhead_fraction": 0.3,
+        "other_components_w": 23360.0,
+        "published_node_power_w": 0.0,
+        "scale_out_switch_power_w": 0.0,
+        "total_system_power_w": 101226.66666666667
+      },
+      "provisioned_power_kw": 101.23,
+      "mlc_estimated_power": true,
+      "notes": "Component estimate, not a published Azure node/rack rating. Microsoft documents 2 Grace CPUs and 4 GB300 GPUs per VM and 130 TB/s aggregate NVLink bandwidth per 18-VM rack: https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/gpu-accelerated/nd-gb300-v6-series . Microsoft Table 2 publishes a 1400 W per-GPU power limit; CPU power uses the D.2 ARM <=128-core default of 300 W. Proportional shared-fabric allocation assumes identical nodes: 130/18 TB/s per node, entered in aggregate_bandwidth_tbps because the checker costs components per node and multiplies by nodes_provisioned. Across 12 nodes this allocates 130*(12/18) TB/s once; at D.1's 5 pJ/bit the scale-up term is 3466.666666666667 W. Total = (24*300 + 48*1400 + 130*(12/18)*8*5)*1.30 = 101226.66666666667 W, rounded once to 101.23 kW. Nodes communicate through NVLink only for this submission, so no separate scale-out fabric is costed. Shared-fabric proration is an explicitly disclosed allocation assumption, not a vendor-published rating or an expressly approved application of the published-rack scaling rule; reviewer acceptance remains outstanding."
+    }
+  }
+]

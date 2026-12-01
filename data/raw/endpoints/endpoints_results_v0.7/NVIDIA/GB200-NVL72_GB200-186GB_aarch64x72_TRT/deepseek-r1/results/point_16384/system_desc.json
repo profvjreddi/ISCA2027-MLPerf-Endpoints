@@ -1,0 +1,47 @@
+{
+  "submitter_org_names": "NVIDIA",
+  "submitter": "NVIDIA",
+  "system_name": "NVIDIA GB200 NVL72",
+  "system_category": "datacenter",
+  "system_availability_status": "Available",
+  "max_supported_concurrency": 16384,
+  "division": "Standardized",
+  "benchmark_model": "deepseek-r1",
+  "model_name": "deepseek-r1",
+  "endpoint_url": "internal://nvidia/gb200-nvl72-trtllm",
+  "serving_framework": "TensorRT-LLM",
+  "system_type": "datacenter",
+  "system_type_detail": "GB200 NVL72 rack, disaggregated TRT-LLM, NVFP4 weights",
+  "node_types": [
+    {
+      "system_node_ensemble_id": 0,
+      "number_of_nodes": 18,
+      "host_processor_model_name": "NVIDIA Grace (ARM Neoverse V2)",
+      "host_processors_per_node": 1,
+      "host_processor_core_count": 72,
+      "host_memory_capacity": "unspecified",
+      "accelerator_model_name": "NVIDIA GB200",
+      "accelerators_per_node": 4,
+      "accelerator_memory_capacity": "192 GB HBM3e",
+      "accelerator_interconnect": "NVLink 5 + NVSwitch (NVL72)",
+      "accelerator_host_interconnect": "NVLink-C2C (Grace-Blackwell)",
+      "host_networking": "NVLink + InfiniBand",
+      "host_networking_topology": "NVL72 single-rack NVLink domain",
+      "host_storage_capacity": "unspecified",
+      "host_storage_type": "unspecified",
+      "cooling": "Liquid-cooled",
+      "operating_system": "unspecified",
+      "inference_backend": "TensorRT-LLM"
+    }
+  ],
+  "weights": {
+    "model_id": "deepseek-ai/DeepSeek-R1",
+    "weight_dtype": "nvfp4",
+    "kv_cache_dtype": "fp8",
+    "quantization": "modelopt fp4-v2_2"
+  },
+  "provenance": {
+    "source_repo": "REDACTED",
+    "source_branch": "REDACTED"
+  }
+}

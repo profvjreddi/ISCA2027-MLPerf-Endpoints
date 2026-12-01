@@ -1,0 +1,499 @@
+figure_id: fig5_endpoints_architecture
+figure_title: Networked service benchmark architecture of MLPerf Endpoints
+target_section: §V Architecture of MLPerf Endpoints (Figure 5)
+generator_script: artifact/figures/fig05_endpoints_architecture/plot.py
+data_classification: 'Panel `a` (the only panel drawn): `schematic` normative perimeter
+  rules; the former panel `b` values (`measured` r1024 execution timeline + `tdp_proxy`
+  Tier-3 system_power.json) are kept as receipts, not drawn.'
+methodology_note: Panel (a) contrasts controlled MLPerf Inference against MLPerf Endpoints
+  HTTP/SSE streaming, 64-bit single-turn and 4-hex multi-turn tagging, Session-ID
+  sticky routing, and client canonical tokenization. The former panel (b) (cut, values
+  kept as receipts) plotted the measured C=1,024 552B 8-acc HBM3e air-cooled loopback
+  run's tracked window (4.31 h; steady_state detection disabled across v1.0), post-stop
+  drain (1.00 h), full-run inline score (53.1% across 163,224 turns), and off-axis
+  curve-level rules (4 mandatory 200-task SWE-bench runs; 9.73 kW consortium-estimated
+  Tier-3 power).
+output_sha256:
+  pdf: 2749dbed1a15cc7606f2a4d521f7984b3f3fd1dc98226ecd36afc3dca581f8d9
+  png: 61ead031a9f2ff35cc69318a54322d54a8a7e57a29a74f329f7b9176a2cbb5bb
+  svg: 7cef81900d54a419c744e20a928699c721ea5a62e1433d51f1adb67ac8ff7c8e
+data_points:
+- panel: a
+  series: Endpoints Spec Rules
+  label: Endpoints per-query tag entropy floor
+  neutral_label: Endpoints per-query tag entropy floor
+  displayed_text: not drawn (Session tags box; single-turn 64-bit tag)
+  value: 64.0
+  plotted_value: 64.0
+  n: 1
+  unit: bits
+  formula: min_bytes * bits_per_byte
+  raw_inputs:
+    min_bytes: 8.0
+    bits_per_byte: 8.0
+  file_paths:
+  - data/raw/endpoints/endpoints_policies_endpoints_rules.md
+  division_status: Normative Rule (§2.9.5.1)
+  data_class: schematic
+  notes: Single-turn per-query tag injected between system prompt and user context;
+    multi-turn uses two 4-hex tags.
+  file_path: data/raw/endpoints/endpoints_policies_endpoints_rules.md
+  input_sha256:
+    data/raw/endpoints/endpoints_policies_endpoints_rules.md: 47aec0ea8687ba6fd16f34f513f1375bd5de8859912040a8dac6069379e35845
+  commit_sha: 2c114431cf82db291b7af134a6a685cfa9c15d79
+  commit_sha_or_url: 2c114431cf82db291b7af134a6a685cfa9c15d79
+  source_repo: mlcommons/endpoints_results
+  source_repository: mlcommons/endpoints_results
+  division_and_category: Normative Rule (§2.9.5.1)
+- panel: a
+  series: Endpoints Spec Rules
+  label: Endpoints v1.0 minimum submitted curve points
+  neutral_label: Endpoints v1.0 minimum submitted curve points (observed)
+  displayed_text: 'not drawn: 7 to 16 points per curve'
+  value: 7.0
+  plotted_value: 7.0
+  n: 14
+  unit: points
+  formula: min(curve_point_counts)
+  raw_inputs:
+    curve_point_counts:
+    - 7.0
+    - 7.0
+    - 8.0
+    - 9.0
+    - 9.0
+    - 9.0
+    - 9.0
+    - 9.0
+    - 10.0
+    - 10.0
+    - 10.0
+    - 11.0
+    - 13.0
+    - 16.0
+    rule_minimum_agentic_pts: 7.0
+  file_paths:
+  - data/raw/endpoints/mlperf_endpoints_v1.0_public.csv
+  - data/raw/endpoints/endpoints_policies_endpoints_rules.md
+  division_status: Standardized / Available
+  data_class: measured
+  notes: drawn as the observed minimum; the rules' agentic minimum (1 + 3 + 3 points,
+    s5.3) is kept in raw_inputs.
+  file_path: data/raw/endpoints/mlperf_endpoints_v1.0_public.csv
+  input_sha256:
+    data/raw/endpoints/mlperf_endpoints_v1.0_public.csv: 7d2663ed8598a2589ecbc1640114d55308d6d2d1f37a2d57bf5a86dec833b358
+    data/raw/endpoints/endpoints_policies_endpoints_rules.md: 47aec0ea8687ba6fd16f34f513f1375bd5de8859912040a8dac6069379e35845
+  commit_sha: 2c114431cf82db291b7af134a6a685cfa9c15d79
+  commit_sha_or_url: 2c114431cf82db291b7af134a6a685cfa9c15d79
+  source_repo: mlcommons/endpoints_results
+  source_repository: mlcommons/endpoints_results
+  division_and_category: Standardized / Available
+- panel: a
+  series: Endpoints Spec Rules
+  label: Endpoints v1.0 maximum submitted curve points
+  neutral_label: Endpoints v1.0 maximum submitted curve points
+  displayed_text: 'not drawn: 7 to 16 points per curve'
+  value: 16.0
+  plotted_value: 16.0
+  n: 14
+  unit: points
+  formula: low_lat_pts + low_c_pts + med_c_pts + high_c_pts
+  raw_inputs:
+    low_lat_pts: 1.0
+    low_c_pts: 2.0
+    med_c_pts: 5.0
+    high_c_pts: 8.0
+  file_paths:
+  - data/raw/endpoints/mlperf_endpoints_v1.0_public.csv
+  - data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.kimi-k3.agentic_combined.1/results/NVIDIA_GB300_NVL72_(TRT-LLM_+_Dynamo)/kimi-k3/r1024/point.yaml
+  - data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.kimi-k3.agentic_combined.1/results/NVIDIA_GB300_NVL72_(TRT-LLM_+_Dynamo)/kimi-k3/r12/point.yaml
+  - data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.kimi-k3.agentic_combined.1/results/NVIDIA_GB300_NVL72_(TRT-LLM_+_Dynamo)/kimi-k3/r13/point.yaml
+  - data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.kimi-k3.agentic_combined.1/results/NVIDIA_GB300_NVL72_(TRT-LLM_+_Dynamo)/kimi-k3/r16/point.yaml
+  - data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.kimi-k3.agentic_combined.1/results/NVIDIA_GB300_NVL72_(TRT-LLM_+_Dynamo)/kimi-k3/r192/point.yaml
+  - data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.kimi-k3.agentic_combined.1/results/NVIDIA_GB300_NVL72_(TRT-LLM_+_Dynamo)/kimi-k3/r24/point.yaml
+  - data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.kimi-k3.agentic_combined.1/results/NVIDIA_GB300_NVL72_(TRT-LLM_+_Dynamo)/kimi-k3/r288/point.yaml
+  - data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.kimi-k3.agentic_combined.1/results/NVIDIA_GB300_NVL72_(TRT-LLM_+_Dynamo)/kimi-k3/r32/point.yaml
+  - data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.kimi-k3.agentic_combined.1/results/NVIDIA_GB300_NVL72_(TRT-LLM_+_Dynamo)/kimi-k3/r384/point.yaml
+  - data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.kimi-k3.agentic_combined.1/results/NVIDIA_GB300_NVL72_(TRT-LLM_+_Dynamo)/kimi-k3/r448/point.yaml
+  - data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.kimi-k3.agentic_combined.1/results/NVIDIA_GB300_NVL72_(TRT-LLM_+_Dynamo)/kimi-k3/r48/point.yaml
+  - data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.kimi-k3.agentic_combined.1/results/NVIDIA_GB300_NVL72_(TRT-LLM_+_Dynamo)/kimi-k3/r512/point.yaml
+  - data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.kimi-k3.agentic_combined.1/results/NVIDIA_GB300_NVL72_(TRT-LLM_+_Dynamo)/kimi-k3/r576/point.yaml
+  - data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.kimi-k3.agentic_combined.1/results/NVIDIA_GB300_NVL72_(TRT-LLM_+_Dynamo)/kimi-k3/r64/point.yaml
+  - data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.kimi-k3.agentic_combined.1/results/NVIDIA_GB300_NVL72_(TRT-LLM_+_Dynamo)/kimi-k3/r640/point.yaml
+  - data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.kimi-k3.agentic_combined.1/results/NVIDIA_GB300_NVL72_(TRT-LLM_+_Dynamo)/kimi-k3/r80/point.yaml
+  division_status: Standardized / Available
+  data_class: measured
+  notes: Observed maximum concurrency points across 14 v1.0 curves (summed across
+    point.yaml regions).
+  file_path: data/raw/endpoints/mlperf_endpoints_v1.0_public.csv
+  input_sha256:
+    data/raw/endpoints/mlperf_endpoints_v1.0_public.csv: 7d2663ed8598a2589ecbc1640114d55308d6d2d1f37a2d57bf5a86dec833b358
+    ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.kimi-k3.agentic_combined.1/results/NVIDIA_GB300_NVL72_(TRT-LLM_+_Dynamo)/kimi-k3/r1024/point.yaml
+    : b6652d838ca354241caf2424c727f7c369e38027d30dbceedff040eacb6dc390
+    ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.kimi-k3.agentic_combined.1/results/NVIDIA_GB300_NVL72_(TRT-LLM_+_Dynamo)/kimi-k3/r12/point.yaml
+    : 9dd6fa573afc243614d197f66760ba0151ea8118a5e0b2a335fd6c24d26ad8ef
+    ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.kimi-k3.agentic_combined.1/results/NVIDIA_GB300_NVL72_(TRT-LLM_+_Dynamo)/kimi-k3/r13/point.yaml
+    : 5839874befa788394d41184b9ae2740eeba6ea51a550735e1dee37f095e52802
+    ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.kimi-k3.agentic_combined.1/results/NVIDIA_GB300_NVL72_(TRT-LLM_+_Dynamo)/kimi-k3/r16/point.yaml
+    : 2574b3eec6dafd5926718086d57b1df90af9df9af1d1eaf044b7c95f400f1301
+    ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.kimi-k3.agentic_combined.1/results/NVIDIA_GB300_NVL72_(TRT-LLM_+_Dynamo)/kimi-k3/r192/point.yaml
+    : c8986d1643744b17236f8137211d5f6e60bda46df21232362ae0eb288f352700
+    ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.kimi-k3.agentic_combined.1/results/NVIDIA_GB300_NVL72_(TRT-LLM_+_Dynamo)/kimi-k3/r24/point.yaml
+    : 36f1ae89671884008609fe5890e255d1c678a0b975b06f6ede44b72edf3974c1
+    ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.kimi-k3.agentic_combined.1/results/NVIDIA_GB300_NVL72_(TRT-LLM_+_Dynamo)/kimi-k3/r288/point.yaml
+    : 3a48ec434d35335a43dd7966d2cdd2582e8b5f7bd7890c0974f4a093e812e651
+    ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.kimi-k3.agentic_combined.1/results/NVIDIA_GB300_NVL72_(TRT-LLM_+_Dynamo)/kimi-k3/r32/point.yaml
+    : 0a66e2ffc43e331453c6b73116c6e6aa00b5c02bfb59cc4903d8adf720d5f136
+    ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.kimi-k3.agentic_combined.1/results/NVIDIA_GB300_NVL72_(TRT-LLM_+_Dynamo)/kimi-k3/r384/point.yaml
+    : 0a089940b323d90ecddbf7166a54fea6e4c5deb9eee69700f229150a498a2726
+    ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.kimi-k3.agentic_combined.1/results/NVIDIA_GB300_NVL72_(TRT-LLM_+_Dynamo)/kimi-k3/r448/point.yaml
+    : 0e151bb9926aa0549ff64dab6a280545cf8e70da1e473d5510ebcfced26c60ce
+    ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.kimi-k3.agentic_combined.1/results/NVIDIA_GB300_NVL72_(TRT-LLM_+_Dynamo)/kimi-k3/r48/point.yaml
+    : 7695f044a596eb8eec6b5cb31828a7d74a89be12dc567940ffcb654bd085422b
+    ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.kimi-k3.agentic_combined.1/results/NVIDIA_GB300_NVL72_(TRT-LLM_+_Dynamo)/kimi-k3/r512/point.yaml
+    : 1109c6de372a49d3e1bf2949880bdddbec57dd0a6041bd4436583268521eaf94
+    ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.kimi-k3.agentic_combined.1/results/NVIDIA_GB300_NVL72_(TRT-LLM_+_Dynamo)/kimi-k3/r576/point.yaml
+    : 032e1d0333553566e4fb4b00baa9433429e197952681adc0da075f5f396de7a0
+    ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.kimi-k3.agentic_combined.1/results/NVIDIA_GB300_NVL72_(TRT-LLM_+_Dynamo)/kimi-k3/r64/point.yaml
+    : ad6b12cfecb77f1d539f5635e2cebac18ec7f4311925fd11ef003adb083d88fe
+    ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.kimi-k3.agentic_combined.1/results/NVIDIA_GB300_NVL72_(TRT-LLM_+_Dynamo)/kimi-k3/r640/point.yaml
+    : 3021ad1e82f21c2ea0b62ffe1e798ef32c1cef2f316432ed6f4d5fb17eec2d37
+    ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.kimi-k3.agentic_combined.1/results/NVIDIA_GB300_NVL72_(TRT-LLM_+_Dynamo)/kimi-k3/r80/point.yaml
+    : f5c01f24c41f5bab4185706c11c09432b33f8456fa10cd185a389ed90a5051f2
+  commit_sha: 2c114431cf82db291b7af134a6a685cfa9c15d79;4e45d3263f9c8aa6a92dedc9f9735c405ce79256
+  commit_sha_or_url: 2c114431cf82db291b7af134a6a685cfa9c15d79;4e45d3263f9c8aa6a92dedc9f9735c405ce79256
+  source_repo: mlcommons/endpoints_results
+  source_repository: mlcommons/endpoints_results
+  division_and_category: Standardized / Available
+- panel: b
+  series: C=1024 Multi-Turn Timeline
+  label: C=1024 timed window duration (hours)
+  neutral_label: C=1024 timed window duration (hours), previously labeled steady-state
+    duration
+  displayed_text: 'not drawn (panel b cut): Timed window, 4.31 h'
+  value: 4.31103
+  plotted_value: 4.31103
+  n: 1
+  unit: hours
+  formula: duration_ns / 3600000000000.0
+  raw_inputs:
+    duration_ns: 15519707636050.0
+  file_paths:
+  - data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.1/results/HPE_Cray_XD670_(8x_H200-SXM-141GB,_vLLM)/deepseek-v4_1-flash/r1024/result_summary.json
+  - data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.1/results/HPE_Cray_XD670_(8x_H200-SXM-141GB,_vLLM)/deepseek-v4_1-flash/r1024/report.txt
+  division_status: Standardized / Available
+  data_class: measured
+  notes: 'Timed window: result_summary duration_ns, covering turns issued before STOP_PERFORMANCE_TRACKING.
+    Steady-state detection is disabled, so this is not a steady-state measurement.'
+  file_path: data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.1/results/HPE_Cray_XD670_(8x_H200-SXM-141GB,_vLLM)/deepseek-v4_1-flash/r1024/result_summary.json
+  input_sha256:
+    ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.1/results/HPE_Cray_XD670_(8x_H200-SXM-141GB,_vLLM)/deepseek-v4_1-flash/r1024/result_summary.json
+    : 4017eeba2e81d808d0b42df772d52754558283f6547ca9595977105860dbb573
+    ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.1/results/HPE_Cray_XD670_(8x_H200-SXM-141GB,_vLLM)/deepseek-v4_1-flash/r1024/report.txt
+    : 90258a5e4e99a5133e90e0af2b636d66c5df91a8595a4e388e5eb7632234bd45
+  commit_sha: 2c114431cf82db291b7af134a6a685cfa9c15d79
+  commit_sha_or_url: 2c114431cf82db291b7af134a6a685cfa9c15d79
+  source_repo: mlcommons/endpoints_results
+  source_repository: mlcommons/endpoints_results
+  division_and_category: Standardized / Available
+- panel: b
+  series: C=1024 Multi-Turn Timeline
+  label: C=1024 pre-stop tracked turns
+  neutral_label: C=1024 pre-stop tracked turns
+  displayed_text: 'not drawn (panel b cut): not printed'
+  value: 129730.0
+  plotted_value: 129730.0
+  n: 1
+  unit: turns
+  formula: stop_turns + length_turns + tool_turns
+  raw_inputs:
+    stop_turns: 12759.0
+    length_turns: 6018.0
+    tool_turns: 110953.0
+  file_paths:
+  - data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.1/results/HPE_Cray_XD670_(8x_H200-SXM-141GB,_vLLM)/deepseek-v4_1-flash/r1024/result_summary.json
+  division_status: Standardized / Available
+  data_class: measured
+  notes: Turns issued before STOP_PERFORMANCE_TRACKING (summed over finish_reason_counts).
+  file_path: data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.1/results/HPE_Cray_XD670_(8x_H200-SXM-141GB,_vLLM)/deepseek-v4_1-flash/r1024/result_summary.json
+  input_sha256:
+    ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.1/results/HPE_Cray_XD670_(8x_H200-SXM-141GB,_vLLM)/deepseek-v4_1-flash/r1024/result_summary.json
+    : 4017eeba2e81d808d0b42df772d52754558283f6547ca9595977105860dbb573
+  commit_sha: 2c114431cf82db291b7af134a6a685cfa9c15d79
+  commit_sha_or_url: 2c114431cf82db291b7af134a6a685cfa9c15d79
+  source_repo: mlcommons/endpoints_results
+  source_repository: mlcommons/endpoints_results
+  division_and_category: Standardized / Available
+- panel: b
+  series: C=1024 Multi-Turn Timeline
+  label: C=1024 untimed post-stop drain duration (hours)
+  neutral_label: C=1024 untimed post-stop drain duration (hours)
+  displayed_text: 'not drawn (panel b cut): not printed (bar length only)'
+  value: 1.004315
+  plotted_value: 1.004315
+  n: 1
+  unit: hours
+  formula: (full_duration_s - steady_duration_s) / 3600.0
+  raw_inputs:
+    full_duration_s: 19135.24
+    steady_duration_s: 15519.707636
+  file_paths:
+  - data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.1/results/HPE_Cray_XD670_(8x_H200-SXM-141GB,_vLLM)/deepseek-v4_1-flash/r1024/report.txt
+  - data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.1/results/HPE_Cray_XD670_(8x_H200-SXM-141GB,_vLLM)/deepseek-v4_1-flash/r1024/result_summary.json
+  division_status: Standardized / Available
+  data_class: measured
+  notes: Post-stop completion tail excluded from performance throughput.
+  file_path: data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.1/results/HPE_Cray_XD670_(8x_H200-SXM-141GB,_vLLM)/deepseek-v4_1-flash/r1024/report.txt
+  input_sha256:
+    ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.1/results/HPE_Cray_XD670_(8x_H200-SXM-141GB,_vLLM)/deepseek-v4_1-flash/r1024/report.txt
+    : 90258a5e4e99a5133e90e0af2b636d66c5df91a8595a4e388e5eb7632234bd45
+    ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.1/results/HPE_Cray_XD670_(8x_H200-SXM-141GB,_vLLM)/deepseek-v4_1-flash/r1024/result_summary.json
+    : 4017eeba2e81d808d0b42df772d52754558283f6547ca9595977105860dbb573
+  commit_sha: 2c114431cf82db291b7af134a6a685cfa9c15d79
+  commit_sha_or_url: 2c114431cf82db291b7af134a6a685cfa9c15d79
+  source_repo: mlcommons/endpoints_results
+  source_repository: mlcommons/endpoints_results
+  division_and_category: Standardized / Available
+- panel: b
+  series: C=1024 Multi-Turn Timeline
+  label: C=1024 untimed drain turns
+  neutral_label: C=1024 untimed drain turns
+  displayed_text: 'not drawn (panel b cut): not printed'
+  value: 33494.0
+  plotted_value: 33494.0
+  n: 1
+  unit: turns
+  formula: full_turns - steady_turns
+  raw_inputs:
+    full_turns: 163224.0
+    steady_turns: 129730.0
+  file_paths:
+  - data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.1/results/HPE_Cray_XD670_(8x_H200-SXM-141GB,_vLLM)/deepseek-v4_1-flash/r1024/result_summary.json
+  division_status: Standardized / Available
+  data_class: measured
+  notes: Turns issued after STOP_PERFORMANCE_TRACKING during trajectory completion
+    drain.
+  file_path: data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.1/results/HPE_Cray_XD670_(8x_H200-SXM-141GB,_vLLM)/deepseek-v4_1-flash/r1024/result_summary.json
+  input_sha256:
+    ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.1/results/HPE_Cray_XD670_(8x_H200-SXM-141GB,_vLLM)/deepseek-v4_1-flash/r1024/result_summary.json
+    : 4017eeba2e81d808d0b42df772d52754558283f6547ca9595977105860dbb573
+  commit_sha: 2c114431cf82db291b7af134a6a685cfa9c15d79
+  commit_sha_or_url: 2c114431cf82db291b7af134a6a685cfa9c15d79
+  source_repo: mlcommons/endpoints_results
+  source_repository: mlcommons/endpoints_results
+  division_and_category: Standardized / Available
+- panel: b
+  series: C=1024 Multi-Turn Timeline
+  label: C=1024 untimed drain turn share (%)
+  neutral_label: C=1024 untimed drain turn share (%)
+  displayed_text: 'not drawn (panel b cut): Untimed drain, 20.5% of turns'
+  value: 20.520267
+  plotted_value: 20.520267
+  n: 1
+  unit: '%'
+  formula: 100.0 * (full_turns - steady_turns) / full_turns
+  raw_inputs:
+    full_turns: 163224.0
+    steady_turns: 129730.0
+  file_paths:
+  - data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.1/results/HPE_Cray_XD670_(8x_H200-SXM-141GB,_vLLM)/deepseek-v4_1-flash/r1024/result_summary.json
+  division_status: Standardized / Available
+  data_class: measured
+  notes: Fraction of full-run turns issued after STOP_PERFORMANCE_TRACKING.
+  file_path: data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.1/results/HPE_Cray_XD670_(8x_H200-SXM-141GB,_vLLM)/deepseek-v4_1-flash/r1024/result_summary.json
+  input_sha256:
+    ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.1/results/HPE_Cray_XD670_(8x_H200-SXM-141GB,_vLLM)/deepseek-v4_1-flash/r1024/result_summary.json
+    : 4017eeba2e81d808d0b42df772d52754558283f6547ca9595977105860dbb573
+  commit_sha: 2c114431cf82db291b7af134a6a685cfa9c15d79
+  commit_sha_or_url: 2c114431cf82db291b7af134a6a685cfa9c15d79
+  source_repo: mlcommons/endpoints_results
+  source_repository: mlcommons/endpoints_results
+  division_and_category: Standardized / Available
+- panel: b
+  series: C=1024 Multi-Turn Timeline
+  label: C=1024 full-run duration (hours)
+  neutral_label: C=1024 full-run duration (hours)
+  displayed_text: 'not drawn (panel b cut): not printed (bar length only)'
+  value: 5.315344
+  plotted_value: 5.315344
+  n: 1
+  unit: hours
+  formula: full_duration_s / 3600.0
+  raw_inputs:
+    full_duration_s: 19135.24
+  file_paths:
+  - data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.1/results/HPE_Cray_XD670_(8x_H200-SXM-141GB,_vLLM)/deepseek-v4_1-flash/r1024/report.txt
+  division_status: Standardized / Available
+  data_class: measured
+  notes: Total wall-clock duration across tracked window plus post-stop drain.
+  file_path: data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.1/results/HPE_Cray_XD670_(8x_H200-SXM-141GB,_vLLM)/deepseek-v4_1-flash/r1024/report.txt
+  input_sha256:
+    ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.1/results/HPE_Cray_XD670_(8x_H200-SXM-141GB,_vLLM)/deepseek-v4_1-flash/r1024/report.txt
+    : 90258a5e4e99a5133e90e0af2b636d66c5df91a8595a4e388e5eb7632234bd45
+  commit_sha: 2c114431cf82db291b7af134a6a685cfa9c15d79
+  commit_sha_or_url: 2c114431cf82db291b7af134a6a685cfa9c15d79
+  source_repo: mlcommons/endpoints_results
+  source_repository: mlcommons/endpoints_results
+  division_and_category: Standardized / Available
+- panel: b
+  series: C=1024 Multi-Turn Timeline
+  label: C=1024 full-run total turns
+  neutral_label: C=1024 full-run total turns
+  displayed_text: 'not drawn (panel b cut): not printed'
+  value: 163224.0
+  plotted_value: 163224.0
+  n: 8
+  unit: turns
+  formula: passes * turns_per_pass
+  raw_inputs:
+    passes: 8.0
+    turns_per_pass: 20403.0
+  file_paths:
+  - data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.1/results/HPE_Cray_XD670_(8x_H200-SXM-141GB,_vLLM)/deepseek-v4_1-flash/r1024/report.txt
+  - data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.1/results/HPE_Cray_XD670_(8x_H200-SXM-141GB,_vLLM)/deepseek-v4_1-flash/r1024/result_summary.json
+  division_status: Standardized / Available
+  data_class: measured
+  notes: Total turns scored for inline accuracy across 8 dataset passes.
+  file_path: data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.1/results/HPE_Cray_XD670_(8x_H200-SXM-141GB,_vLLM)/deepseek-v4_1-flash/r1024/report.txt
+  input_sha256:
+    ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.1/results/HPE_Cray_XD670_(8x_H200-SXM-141GB,_vLLM)/deepseek-v4_1-flash/r1024/report.txt
+    : 90258a5e4e99a5133e90e0af2b636d66c5df91a8595a4e388e5eb7632234bd45
+    ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.1/results/HPE_Cray_XD670_(8x_H200-SXM-141GB,_vLLM)/deepseek-v4_1-flash/r1024/result_summary.json
+    : 4017eeba2e81d808d0b42df772d52754558283f6547ca9595977105860dbb573
+  commit_sha: 2c114431cf82db291b7af134a6a685cfa9c15d79
+  commit_sha_or_url: 2c114431cf82db291b7af134a6a685cfa9c15d79
+  source_repo: mlcommons/endpoints_results
+  source_repository: mlcommons/endpoints_results
+  division_and_category: Standardized / Available
+- panel: b
+  series: C=1024 Multi-Turn Timeline
+  label: C=1024 full-run inline accuracy score (%)
+  neutral_label: C=1024 full-run inline accuracy score (%)
+  displayed_text: 'not drawn (panel b cut): Accuracy over all turns, 53.1%'
+  value: 53.13
+  plotted_value: 53.13
+  n: 163224
+  unit: '%'
+  formula: raw_score * 100.0
+  raw_inputs:
+    raw_score: 0.5313
+  file_paths:
+  - data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.1/results/HPE_Cray_XD670_(8x_H200-SXM-141GB,_vLLM)/deepseek-v4_1-flash/r1024/accuracy_results.json
+  division_status: Standardized / Available
+  data_class: measured
+  notes: Inline accuracy scored across all 8 dataset passes (163,224 turns).
+  file_path: data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.1/results/HPE_Cray_XD670_(8x_H200-SXM-141GB,_vLLM)/deepseek-v4_1-flash/r1024/accuracy_results.json
+  input_sha256:
+    ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.1/results/HPE_Cray_XD670_(8x_H200-SXM-141GB,_vLLM)/deepseek-v4_1-flash/r1024/accuracy_results.json
+    : 7cbf51925082bfa3e83728a3c502bc502b5603074fc01ee8755d7d870ea84aaa
+  commit_sha: 2c114431cf82db291b7af134a6a685cfa9c15d79
+  commit_sha_or_url: 2c114431cf82db291b7af134a6a685cfa9c15d79
+  source_repo: mlcommons/endpoints_results
+  source_repository: mlcommons/endpoints_results
+  division_and_category: Standardized / Available
+- panel: b
+  series: Curve-Level Envelope
+  label: C=1024 8-acc server provisioned Tier-3 power (kW)
+  neutral_label: C=1024 8-acc server provisioned Tier-3 power (kW)
+  displayed_text: 'not drawn (panel b cut): caption: consortium-estimated 9.73 kW
+    rating'
+  value: 9.73
+  plotted_value: 9.73
+  n: 1
+  unit: kW
+  formula: round((cpu_n * cpu_w + acc_n * acc_w + bw_tbps * 8.0 * pj_per_bit) * 1.5
+    / 1000.0, 2)
+  raw_inputs:
+    cpu_n: 2.0
+    cpu_w: 300.0
+    acc_n: 8.0
+    acc_w: 700.0
+    bw_tbps: 7.2
+    pj_per_bit: 5.0
+  file_paths:
+  - data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.1/results/HPE_Cray_XD670_(8x_H200-SXM-141GB,_vLLM)/system_power.json
+  division_status: Standardized / Available
+  data_class: tdp_proxy
+  notes: Normative §4.5.2 air-cooled component_sum envelope with D.1 5 pJ/bit scale-up
+    default and +50% air overhead.
+  file_path: data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.1/results/HPE_Cray_XD670_(8x_H200-SXM-141GB,_vLLM)/system_power.json
+  input_sha256:
+    ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.1/results/HPE_Cray_XD670_(8x_H200-SXM-141GB,_vLLM)/system_power.json
+    : d5692a9c938f26b1ba0306e8b6635bd778b665b7ef85eeb96f6021c6fddf9778
+  commit_sha: 2c114431cf82db291b7af134a6a685cfa9c15d79
+  commit_sha_or_url: 2c114431cf82db291b7af134a6a685cfa9c15d79
+  source_repo: mlcommons/endpoints_results
+  source_repository: mlcommons/endpoints_results
+  division_and_category: Standardized / Available
+- panel: b
+  series: Off-Path Accuracy Gate
+  label: Fixed SWE-bench region count
+  neutral_label: Fixed SWE-bench region count
+  displayed_text: 'not drawn (panel b cut): caption: SWE-bench Verified, 200 tasks
+    x 4 runs'
+  value: 4.0
+  plotted_value: 4.0
+  n: 1
+  unit: runs
+  formula: ultra_low + low + medium + high
+  raw_inputs:
+    ultra_low: 1.0
+    low: 1.0
+    medium: 1.0
+    high: 1.0
+  file_paths:
+  - data/raw/endpoints/endpoints_policies_endpoints_rules.md
+  - data/raw/endpoints/agentic_specs/endpoints_10_Agentic_Inference_README.md
+  division_status: Normative Rule (§4.3)
+  data_class: schematic
+  notes: Four mandatory SWE-bench Verified validation runs (one per mandatory concurrency
+    region).
+  file_path: data/raw/endpoints/endpoints_policies_endpoints_rules.md
+  input_sha256:
+    data/raw/endpoints/endpoints_policies_endpoints_rules.md: 47aec0ea8687ba6fd16f34f513f1375bd5de8859912040a8dac6069379e35845
+    data/raw/endpoints/agentic_specs/endpoints_10_Agentic_Inference_README.md: f1f1877f115031006d6b10cc3feb1f2c98c215fb1ad7f7137765ed828c273297
+  commit_sha: 2c114431cf82db291b7af134a6a685cfa9c15d79
+  commit_sha_or_url: 2c114431cf82db291b7af134a6a685cfa9c15d79
+  source_repo: mlcommons/endpoints_results
+  source_repository: mlcommons/endpoints_results
+  division_and_category: Normative Rule (§4.3)
+- panel: b
+  series: Off-Path Accuracy Gate
+  label: SWE-bench Verified pinned task count per run
+  neutral_label: SWE-bench Verified pinned task count per run
+  displayed_text: 'not drawn (panel b cut): caption: SWE-bench Verified, 200 tasks
+    x 4 runs'
+  value: 200.0
+  plotted_value: 200.0
+  n: 4
+  unit: tasks
+  formula: curve_total_swe_samples / swe_regions
+  raw_inputs:
+    curve_total_swe_samples: 800.0
+    swe_regions: 4.0
+  file_paths:
+  - data/raw/endpoints/agentic_specs/endpoints_10_Agentic_Inference_README.md
+  - data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.1/results/HPE_Cray_XD670_(8x_H200-SXM-141GB,_vLLM)/deepseek-v4_1-flash/r32/accuracy_results.json
+  - data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.1/results/HPE_Cray_XD670_(8x_H200-SXM-141GB,_vLLM)/deepseek-v4_1-flash/r40/accuracy_results.json
+  - data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.1/results/HPE_Cray_XD670_(8x_H200-SXM-141GB,_vLLM)/deepseek-v4_1-flash/r512/accuracy_results.json
+  - data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.1/results/HPE_Cray_XD670_(8x_H200-SXM-141GB,_vLLM)/deepseek-v4_1-flash/r64/accuracy_results.json
+  division_status: Normative Rule (§4.3)
+  data_class: measured
+  notes: Pinned SWE-bench Verified instance count evaluated at each of the 4 mandatory
+    curve points.
+  file_path: data/raw/endpoints/agentic_specs/endpoints_10_Agentic_Inference_README.md
+  input_sha256:
+    data/raw/endpoints/agentic_specs/endpoints_10_Agentic_Inference_README.md: f1f1877f115031006d6b10cc3feb1f2c98c215fb1ad7f7137765ed828c273297
+    ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.1/results/HPE_Cray_XD670_(8x_H200-SXM-141GB,_vLLM)/deepseek-v4_1-flash/r32/accuracy_results.json
+    : db3cb0d504088b467adba660ee3065e429dbcfcda8378fb5b60a57ce8c158e2c
+    ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.1/results/HPE_Cray_XD670_(8x_H200-SXM-141GB,_vLLM)/deepseek-v4_1-flash/r40/accuracy_results.json
+    : bdbc562da068b88c28c82b831ba40912b6a9edbca97c2b9b99d8b04ea87c2323
+    ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.1/results/HPE_Cray_XD670_(8x_H200-SXM-141GB,_vLLM)/deepseek-v4_1-flash/r512/accuracy_results.json
+    : 7aa7f96526418faa0691e591c907678228051bc3f44e495ff2a7a5e4d0d53796
+    ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.1/results/HPE_Cray_XD670_(8x_H200-SXM-141GB,_vLLM)/deepseek-v4_1-flash/r64/accuracy_results.json
+    : 86e27f7d448358004311ed94a1dc6b47a0a4a51fc23607f401d2271eb8c6bd04
+  commit_sha: 2c114431cf82db291b7af134a6a685cfa9c15d79
+  commit_sha_or_url: 2c114431cf82db291b7af134a6a685cfa9c15d79
+  source_repo: mlcommons/endpoints_results
+  source_repository: mlcommons/endpoints_results
+  division_and_category: Normative Rule (§4.3)

@@ -1,0 +1,36 @@
+# DSR1 disagg shared env vars — exported into every CTX and GEN srun step
+# by native-launch.sh (env_to_export flattens this file to KEY=VAL,...).
+# Settings here mirror REDACTED's reference NVLink/UCX/GEMM-fusion tuning;
+# load-bearing flags are commented inline.
+
+# --- DSR1 model / TRT-LLM core ---
+TRTLLM_MOE_ENABLE_ALLTOALL_WITHOUT_ALLGATHER: '1'   # MoE alltoall without allgather pre-step
+TRTLLM_SERVER_DISABLE_GC: '1'                       # disable Python GC on the server proc (latency)
+TRTLLM_WORKER_DISABLE_GC: '1'                       # disable Python GC on worker procs (latency)
+TRTLLM_ENABLE_PDL: '1'                              # programmatic dependent launch (kernel launch overlap)
+
+# --- HuggingFace cache (REQUIRED for multi-node servers) ---
+# Point HF at the shared, writable /work lustre mount so every node of a multi-node
+# (DEP16 gen) server sees the same trust_remote_code modules. The container root is
+# read-only (container_writable:false), so the default ~/.cache (=/root/.cache) is
+# unwritable AND per-node — multi-node gen workers then die with
+# "No such file or directory: '/root/.cache/huggingface/modules'". /work is shared+writable.
+HF_HOME: /work/.hf_cache
+
+# --- NCCL / NVLink correctness ---
+NCCL_GRAPH_MIXING_SUPPORT: '0'                      # prevents segfaults in MNNVL memory operations + CUDA-graph deadlock on DeepEP path
+
+# --- UCX (KV cache transceiver between ctx and gen) ---
+UCX_CUDA_IPC_ENABLE_MNNVL: 'n'                      # disable MNNVL in UCX CUDA-IPC path
+# UCX rendezvous scheme. Switched from get_zcopy on REDACTED: get_zcopy caused KV-cache transfer hangs at C>=2048 (REDACTED, REDACTED). put_zcopy per TRT-LLM's own hang advice and the GB300 branch.
+# Bare value with the note on its own line so no env-flattener can fold the comment into the value.
+UCX_RNDV_SCHEME: put_zcopy
+# UCX_TLS: '^posix'                                 # GB300 branch sets this to dodge an REDACTED mm_posix /proc fd issue. Probably not needed on REDACTED — uncomment if same-node ctx+gen workers hit "mm_posix.c ... Permission denied" stalls.
+# UCX_LOG_LEVEL: 'info'                             # toggle on temporarily to see UCX transport selection per peer endpoint in worker rank logs. Off by default — at info level UCX is noisy enough to noticeably slow some runs.
+
+# --- NVLink-throughput perf knobs ---
+TRTLLM_GEMM_ALLREDUCE_FUSION_ENABLED: '1'           # fuse GEMM+allreduce kernels
+# TRTLLM_GEMM_ALLREDUCE_WORKSPACE_SIZE: <bytes>     # only set if profiling shows the fused path needs > default
+
+# --- Worker placement ---
+TLLM_NUMA_AWARE_WORKER_AFFINITY: '1'                # pin workers per NUMA node so each GPU talks over its local NVLink tree

@@ -1,0 +1,83 @@
+variables:
+  CONTAINER_IMAGE:
+    description: "Enroot .sqsh container image path (TRT-LLM server image). Validated build for these GB200 runs."
+    value: docker://nvcr.io/nvidia/tensorrt-llm/release:1.3.0rc14
+  ENDPOINT_CONTAINER_IMAGE:
+    description: "REQUIRED. Enroot .sqsh image for the inference-endpoint client (built via sflow/tools/generate_client_sqsh.yaml)"
+    value: docker://registry.gitlab.com/nvidia/mlperf-inference-partner/nv-mlpinf-partner/inference-endpoint:bbc8697385c312691a2121582c124c4da5a6682d
+  LCB_CONTAINER_IMAGE:
+    description: "REQUIRED. lcb-service .sqsh — import via sflow/tools/copy_sqsh_to_local.yaml, pass via --set."
+    value: ""
+
+  WORK_DIR:
+    description: "REQUIRED. Host path to repo root; mounted at /work in containers. Set via --set WORK_DIR=..."
+    value: ""
+  SCRATCH_DIR:
+    description: "Host path to MLPerf scratch (datasets + models); mounted at /home/mlperf_inference_storage."
+    value: ""
+  CONTAINER_MOUNTS:
+    value: "${{ variables.WORK_DIR }}:/work,${{ variables.SCRATCH_DIR }}:/home/mlperf_inference_storage"
+
+  SLURM_ACCOUNT:
+    value: ""
+  SLURM_PARTITION:
+    description: "Your SLURM partition for the GPU nodes. Read by `sflow run`; for `sflow batch` pass --partition=<...> instead."
+    value: ""
+  SLURM_TIME:
+    description: "Walltime. GB200 pareto-nvl72 runs measured ~4000s + startup/teardown; 04:00:00 leaves slack."
+    value: "04:00:00"
+  GPUS_PER_NODE:
+    type: integer
+    value: 4
+  SLURM_NODES:
+    description: "Computed: ceil(TOTAL_GPUS / GPUS_PER_NODE). All DSR1 points are 72 GPUs: ceil(72/4)=18 (full x72)."
+    type: integer
+    value: ${{ ((variables.TOTAL_GPUS / variables.GPUS_PER_NODE) | round(0, "ceil")) | int }}
+
+operators:
+  - name: test_container
+    type: srun
+    container_image: ${{ variables.CONTAINER_IMAGE }}
+    container_writable: false
+    container_mount_home: true
+    container_remap_root: true
+    mpi: pmi2
+    container_mounts:
+      - ${{ variables.CONTAINER_MOUNTS }}
+    container_workdir: /work
+
+  - name: endpoint_sqsh
+    type: srun
+    container_image: ${{ variables.ENDPOINT_CONTAINER_IMAGE }}
+    container_writable: false
+    container_mount_home: true
+    container_remap_root: true
+    mpi: pmi2
+    container_mounts:
+      - ${{ variables.CONTAINER_MOUNTS }}
+    container_workdir: /work
+
+  # Native LiveCodeBench WebSocket service (bash-bearing lcb image).
+  # No MPI (single uvicorn); /work mounted so it can write the LCB_URL artifact;
+  # workdir /app for `from lib.lcb_serve import LCBServe`.
+  - name: lcb_sqsh
+    type: srun
+    container_image: ${{ variables.LCB_CONTAINER_IMAGE }}
+    container_writable: false
+    container_mount_home: false
+    container_remap_root: false
+    container_mounts:
+      - ${{ variables.CONTAINER_MOUNTS }}
+    container_workdir: /app
+
+backends:
+  - name: slurm_cluster
+    type: slurm
+    default: true
+    account: ${{ variables.SLURM_ACCOUNT }}
+    partition: ${{ variables.SLURM_PARTITION }}
+    gpus_per_node: ${{ variables.GPUS_PER_NODE }}
+    time: ${{ variables.SLURM_TIME }}
+    nodes: ${{ variables.SLURM_NODES }}
+    extra_args:
+      - "--gres=gpu:${{ variables.GPUS_PER_NODE }}"

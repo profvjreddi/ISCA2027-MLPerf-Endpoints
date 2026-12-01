@@ -1,0 +1,57 @@
+concurrency: 128
+region: med_throughput
+runtime_settings:
+  load_pattern: concurrency
+  target_concurrency: 128
+  stream_all_chunks: true
+  min_duration_ms: 1000
+  max_duration_ms: 0
+  min_sample_count: 28100
+  n_samples_to_issue: 28100
+  runtime:
+    scheduler_random_seed: 42
+    dataloader_random_seed: 42
+dataset: perf-test
+run_id: 20260608-095830
+is_pareto_optimal: true
+result_status: ttft_pass
+parallelism:
+  tp: null
+  gen_type: dep64-mtp3
+  sweep_family: pareto-nvl72
+  num_gen_workers: 1
+  num_ctx_workers: 2
+  num_frontends: 4
+  gpus_per_gen: 64
+  gpus_per_ctx: 4
+  total_gpus: 72
+metrics:
+  tps_per_gpu: 379.761261
+  tps_per_user_sys: 213.61571
+  tps_per_user_tpot: 216.245111
+  system_tps_derived: 27342.810817
+  osl_mean: 3770.618683
+  ttft_p50_ms: 200.027075
+  ttft_p95_ms: 323.439313
+  ttft_p99_ms: 373.749539
+  tpot_p50_ms: 4.624382
+  tpot_p95_ms: 5.265191
+  throughput_req_per_s: 7.251545
+  output_tps: 27342.810817
+  duration_s: 3875.03632
+  n_samples_completed: 28100
+source:
+  cluster: REDACTED
+  job_id: REDACTED
+  run_dir: dsr1_gb200x72_c128_rerun
+accuracy:
+  exact_match: 81.2671
+  livecodebench: 85.9599
+  status: pass
+warmup:
+  duration_s: 0
+  requests_issued: 0
+  requests_completed: 0
+  data_source: n/a
+  concurrency: 1
+  initialization_steps: []

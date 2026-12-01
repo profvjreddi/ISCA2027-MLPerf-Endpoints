@@ -1,0 +1,3357 @@
+{
+ "manifest": {
+  "script": "artifact/analyses/corpus/analysis.py",
+  "script_sha256": "414e17adfa0b86af7d9529334d1d396751ffe8290126174e2b3bc747ba2510c6",
+  "command": "/usr/local/bin/python3 analysis.py",
+  "run_utc": "2026-12-02T23:06:11+00:00",
+  "python": "Python 3.14.3",
+  "pandas": "3.0.5",
+  "platform": "macOS-26.4-arm64-arm-64bit-Mach-O",
+  "inputs": {
+   "inference": {
+    "path": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+    "sha256": "0e78368a20df560353c3ecdd3c0c135d1f4fe91dd39cca17aa0c50ed905a162e"
+   },
+   "inference_v05_tableau": {
+    "path": "inference/inference_v0.5_tableau.csv",
+    "sha256": "45d6ffecef54c1bb86ca37f265613afdc39918522ff0072d451e1a4486897682"
+   },
+   "training": {
+    "path": "training/mlperf_training_all_versions.csv",
+    "sha256": "d2f9a771f8294f8d1961838c67863a340a0c638c6a9691de961db14d4754cf04"
+   },
+   "hpc": {
+    "path": "hpc/mlperf_hpc_all_versions.csv",
+    "sha256": "a8d3ab5f1398da354c9b731f82c3be7436ddb67b685a48c52c5c45767a6fa58c"
+   },
+   "storage": {
+    "path": "storage/mlperf_storage_all_versions.csv",
+    "sha256": "fd08f2829384044514476ea83d80c0525fa17044cd3bdc0eaa8a61d7ccdcdc81"
+   },
+   "mobile": {
+    "path": "mobile/mlperf_mobile_public.csv",
+    "sha256": "df59b39abfa29c5602d331d4f57899c0ff8c66113baf372c06161b7f75a70200"
+   },
+   "tiny": {
+    "path": "tiny/mlperf_tiny_public.csv",
+    "sha256": "92d210e7b56a396d848dad28c4510f174b66ed75a9bf09eb1292e210c9fcd1a2"
+   },
+   "tiny_v12_github": {
+    "path": "tiny/tiny_v1.2_summary.csv",
+    "sha256": "455e52f12e54e2f6b05f567c8bb6b0bf0ba2bc55ae6284118cdb675b3919dbda"
+   },
+   "master_tableau": {
+    "path": "tableau_extracts/mlcommons_master_all_suites_v2026_11.csv.gz",
+    "sha256": "1a8c9030e52985269c9da0a6488b1fd0c64fb3545df866cb5ad51e42e517a3f5"
+   },
+   "automotive": {
+    "path": "automotive_and_algoperf/mlperf_automotive_v0.5.csv",
+    "sha256": "aff797978e27549761fc26c5d29a69aa4dc6da4125996a656f9cb37cc4af7f73"
+   },
+   "algoperf": {
+    "path": "automotive_and_algoperf/mlperf_algoperf_v0.5.csv",
+    "sha256": "d69eeb9ed0a0db13709d5da2b4620617165a27f3ba33e1116d8a555877a0e8bd"
+   },
+   "endpoints": {
+    "path": "endpoints/mlperf_endpoints_all_versions.csv",
+    "sha256": "3769fc887795516b2047c5b672bacf67801b175849597a89e96e71afc7bf046b"
+   },
+   "client": {
+    "path": "client/mlperf_client_releases_v0.5_v2.0.json",
+    "sha256": "5e261784ea46e35d9ca393a18a171466970f5f409670f21b7c0776da15815b7c"
+   }
+  },
+  "code_repo": "not a git repository; script hash recorded instead"
+ },
+ "results": {
+  "inf_rounds": {
+   "value": 14,
+   "kind": "count",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "inf_round_list": {
+   "value": [
+    "v0.5",
+    "v0.7",
+    "v1.0",
+    "v1.1",
+    "v2.0",
+    "v2.1",
+    "v3.0",
+    "v3.1",
+    "v4.0",
+    "v4.1",
+    "v5.0",
+    "v5.1",
+    "v6.0",
+    "v6.1"
+   ],
+   "kind": "declared",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "inf_round_dates": {
+   "value": {
+    "v0.5": "2019-11-06",
+    "v0.7": "2020-10-21",
+    "v1.0": "2021-04-21",
+    "v1.1": "2021-09-22",
+    "v2.0": "2022-04-06",
+    "v2.1": "2022-09-08",
+    "v3.0": "2023-04-05",
+    "v3.1": "2023-09-11",
+    "v4.0": "2024-03-27",
+    "v4.1": "2024-08-28",
+    "v5.0": "2025-04-02",
+    "v5.1": "2025-09-09",
+    "v6.0": "2026-04-01",
+    "v6.1": "2026-09-16"
+   },
+   "kind": "declared",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "note": "release_date column"
+  },
+  "inf_rows_all": {
+   "value": 63763,
+   "kind": "count",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "inf_rows_closed": {
+   "value": 12705,
+   "kind": "count",
+   "filter": "division==closed",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "inf_rows_closed_dc": {
+   "value": 9086,
+   "kind": "count",
+   "filter": "division==closed & track=='datacenter'",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "inf_rows_closed_edge": {
+   "value": 3619,
+   "kind": "count",
+   "filter": "division==closed & track contains 'edge'",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "inf_rows_closed_dual_track": {
+   "value": {
+    "rows": 12,
+    "rounds": [
+     "v5.0"
+    ]
+   },
+   "kind": "count",
+   "filter": "division==closed & track=='datacenter,edge'",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "note": "assigned to the edge lane so that datacenter + edge partition the closed rows"
+  },
+  "inf_rows_by_division": {
+   "value": {
+    "open": 51010,
+    "closed": 12705,
+    "network": 48
+   },
+   "kind": "count",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "inf_rows_inferred": {
+   "value": 16720,
+   "kind": "count",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "note": "rows the submitter derived from another scenario (rules allow edge inference)"
+  },
+  "inf_closed_submitters_by_round": {
+   "value": {
+    "v0.5": 9,
+    "v0.7": 18,
+    "v1.0": 17,
+    "v1.1": 19,
+    "v2.0": 17,
+    "v2.1": 18,
+    "v3.0": 21,
+    "v3.1": 23,
+    "v4.0": 19,
+    "v4.1": 20,
+    "v5.0": 20,
+    "v5.1": 29,
+    "v6.0": 24,
+    "v6.1": 30
+   },
+   "kind": "count",
+   "filter": "division==closed, all tracks, normalized org",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "inf_closed_dc_submitters_by_round": {
+   "value": {
+    "v0.5": 0,
+    "v0.7": 14,
+    "v1.0": 13,
+    "v1.1": 13,
+    "v2.0": 14,
+    "v2.1": 17,
+    "v3.0": 19,
+    "v3.1": 21,
+    "v4.0": 18,
+    "v4.1": 19,
+    "v5.0": 19,
+    "v5.1": 29,
+    "v6.0": 23,
+    "v6.1": 29
+   },
+   "kind": "count",
+   "filter": "division==closed & track=='datacenter', normalized org",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "inf_closed_edge_submitters_by_round": {
+   "value": {
+    "v0.5": 9,
+    "v0.7": 8,
+    "v1.0": 11,
+    "v1.1": 11,
+    "v2.0": 13,
+    "v2.1": 12,
+    "v3.0": 13,
+    "v3.1": 13,
+    "v4.0": 8,
+    "v4.1": 5,
+    "v5.0": 2,
+    "v5.1": 4,
+    "v6.0": 4,
+    "v6.1": 4
+   },
+   "kind": "count",
+   "filter": "division==closed & track contains 'edge', normalized org",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "inf_closed_dc_rows_by_round": {
+   "value": {
+    "v0.5": 0,
+    "v0.7": 509,
+    "v1.0": 643,
+    "v1.1": 770,
+    "v2.0": 958,
+    "v2.1": 665,
+    "v3.0": 937,
+    "v3.1": 797,
+    "v4.0": 669,
+    "v4.1": 819,
+    "v5.0": 857,
+    "v5.1": 554,
+    "v6.0": 451,
+    "v6.1": 457
+   },
+   "kind": "count",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "inf_closed_edge_rows_by_round": {
+   "value": {
+    "v0.5": 100,
+    "v0.7": 198,
+    "v1.0": 354,
+    "v1.1": 460,
+    "v2.0": 676,
+    "v2.1": 427,
+    "v3.0": 414,
+    "v3.1": 565,
+    "v4.0": 199,
+    "v4.1": 40,
+    "v5.0": 59,
+    "v5.1": 55,
+    "v6.0": 53,
+    "v6.1": 19
+   },
+   "kind": "count",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "inf_closed_dc_families_by_round": {
+   "value": {
+    "v0.5": 0,
+    "v0.7": 6,
+    "v1.0": 6,
+    "v1.1": 6,
+    "v2.0": 6,
+    "v2.1": 6,
+    "v3.0": 6,
+    "v3.1": 7,
+    "v4.0": 9,
+    "v4.1": 9,
+    "v5.0": 10,
+    "v5.1": 10,
+    "v6.0": 11,
+    "v6.1": 10
+   },
+   "kind": "count",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "note": "family = INF_FAMILY regex map on canonical_model"
+  },
+  "sens_inf_closed_dc_submitters_by_round_no_inferred": {
+   "value": {
+    "v0.5": 0,
+    "v0.7": 14,
+    "v1.0": 13,
+    "v1.1": 13,
+    "v2.0": 14,
+    "v2.1": 17,
+    "v3.0": 19,
+    "v3.1": 21,
+    "v4.0": 18,
+    "v4.1": 19,
+    "v5.0": 19,
+    "v5.1": 29,
+    "v6.0": 22,
+    "v6.1": 28
+   },
+   "kind": "count",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "sens_inf_closed_edge_submitters_by_round_no_inferred": {
+   "value": {
+    "v0.5": 9,
+    "v0.7": 8,
+    "v1.0": 11,
+    "v1.1": 11,
+    "v2.0": 13,
+    "v2.1": 12,
+    "v3.0": 13,
+    "v3.1": 13,
+    "v4.0": 8,
+    "v4.1": 5,
+    "v5.0": 2,
+    "v5.1": 4,
+    "v6.0": 2,
+    "v6.1": 1
+   },
+   "kind": "count",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "inf_closed_orgs_distinct": {
+   "value": 79,
+   "kind": "count",
+   "filter": "normalized org, closed, all tracks",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "note": "distinct submitter names; joint-partner strings count as their own names (see sens_inf_joint_*)"
+  },
+  "inf_closed_orgs_one_round": {
+   "value": {
+    "n": 35,
+    "share": 0.443
+   },
+   "kind": "derived",
+   "field_kinds": {
+    "n": "count",
+    "share": "derived"
+   },
+   "formula": "share = n / inf_closed_orgs_distinct, rounded to 3 places",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "inf_closed_dc_orgs_distinct": {
+   "value": {
+    "normalized": 66,
+    "raw_string": 72
+   },
+   "kind": "count",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "inf_closed_edge_orgs_distinct": {
+   "value": 38,
+   "kind": "count",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "inf_closed_joint_submitter_strings": {
+   "value": {
+    "n": 11,
+    "strings": [
+     "Broadcom_Supermicro",
+     "Dell_AMD",
+     "Dell_Broadcom",
+     "Dell_MangoBoost",
+     "Intel_VMware",
+     "Lambda_SIT",
+     "RedHat_Intel",
+     "RedHat_Supermicro",
+     "Supermicro_MangoBoost",
+     "Supermicro_RedHat",
+     "Xilinx/Mipsology"
+    ]
+   },
+   "kind": "count",
+   "filter": "division==closed, raw organization string in the authors' joint-partner list",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "note": "counted as distinct organizations in the default series; see sens_inf_joint_*"
+  },
+  "sens_inf_joint_drop_closed_orgs": {
+   "value": {
+    "distinct": 68,
+    "one_round": 26,
+    "one_round_share": 0.382
+   },
+   "kind": "derived",
+   "field_kinds": {
+    "distinct": "count",
+    "one_round": "count",
+    "one_round_share": "derived"
+   },
+   "formula": "one_round_share = one_round / distinct, rounded to 3 places",
+   "filter": "division==closed, all tracks; joint-partner strings removed",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "sens_inf_joint_drop_closed_dc_submitters_by_round": {
+   "value": {
+    "v0.5": 0,
+    "v0.7": 13,
+    "v1.0": 13,
+    "v1.1": 13,
+    "v2.0": 14,
+    "v2.1": 17,
+    "v3.0": 19,
+    "v3.1": 21,
+    "v4.0": 18,
+    "v4.1": 19,
+    "v5.0": 18,
+    "v5.1": 24,
+    "v6.0": 20,
+    "v6.1": 25
+   },
+   "kind": "count",
+   "filter": "division==closed & track=='datacenter'; joint strings drop",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "sens_inf_joint_split_closed_orgs": {
+   "value": {
+    "distinct": 71,
+    "one_round": 26,
+    "one_round_share": 0.366
+   },
+   "kind": "derived",
+   "field_kinds": {
+    "distinct": "count",
+    "one_round": "count",
+    "one_round_share": "derived"
+   },
+   "formula": "one_round_share = one_round / distinct, rounded to 3 places",
+   "filter": "division==closed, all tracks; joint-partner strings credited to each partner",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "sens_inf_joint_split_closed_dc_submitters_by_round": {
+   "value": {
+    "v0.5": 0,
+    "v0.7": 15,
+    "v1.0": 13,
+    "v1.1": 13,
+    "v2.0": 14,
+    "v2.1": 17,
+    "v3.0": 19,
+    "v3.1": 21,
+    "v4.0": 18,
+    "v4.1": 19,
+    "v5.0": 19,
+    "v5.1": 26,
+    "v6.0": 22,
+    "v6.1": 26
+   },
+   "kind": "count",
+   "filter": "division==closed & track=='datacenter'; joint strings split",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "inf_families_all": {
+   "value": 28,
+   "kind": "count",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "note": "251 rows have canonical_model outside the family map"
+  },
+  "inf_families_closed_dc": {
+   "value": 22,
+   "kind": "count",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "inf_families_closed_edge": {
+   "value": 16,
+   "kind": "count",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "sens_inf_families_rag_unmerged": {
+   "value": {
+    "all": 29,
+    "closed_dc": 23,
+    "closed_dc_last_round": {
+     "round": "v6.1",
+     "merged": 10,
+     "unmerged": 11
+    },
+    "end_to_end_models": [
+     "end-to-end-question-answering",
+     "end-to-end-vector-database"
+    ]
+   },
+   "kind": "count",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "note": "default counts merge the end-to-end retrieval benchmarks into one family"
+  },
+  "inf_open_bulk4_rows": {
+   "value": {
+    "rows": 50521,
+    "of": 63763,
+    "share": 0.792
+   },
+   "kind": "derived",
+   "field_kinds": {
+    "rows": "count",
+    "of": "count",
+    "share": "derived"
+   },
+   "formula": "share = rows / of, rounded to 3 places",
+   "filter": "division==open & normalized org in a four-name list (see METHOD)",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "note": "name-based choice; the raw data labels no row as automated"
+  },
+  "inf_open_top_org_share_by_round": {
+   "value": {
+    "v0.5": {
+     "rows": 8,
+     "of": 110,
+     "share": 0.073
+    },
+    "v0.7": {
+     "rows": 221,
+     "of": 953,
+     "share": 0.232
+    },
+    "v1.0": {
+     "rows": 1768,
+     "of": 2790,
+     "share": 0.634
+    },
+    "v1.1": {
+     "rows": 564,
+     "of": 1814,
+     "share": 0.311
+    },
+    "v2.0": {
+     "rows": 1974,
+     "of": 3632,
+     "share": 0.544
+    },
+    "v2.1": {
+     "rows": 2256,
+     "of": 3414,
+     "share": 0.661
+    },
+    "v3.0": {
+     "rows": 3927,
+     "of": 7288,
+     "share": 0.539
+    },
+    "v3.1": {
+     "rows": 11942,
+     "of": 13427,
+     "share": 0.889
+    },
+    "v4.0": {
+     "rows": 8585,
+     "of": 9485,
+     "share": 0.905
+    },
+    "v4.1": {
+     "rows": 51,
+     "of": 936,
+     "share": 0.054
+    },
+    "v5.0": {
+     "rows": 16495,
+     "of": 17454,
+     "share": 0.945
+    },
+    "v5.1": {
+     "rows": 800,
+     "of": 1448,
+     "share": 0.552
+    },
+    "v6.0": {
+     "rows": 4,
+     "of": 520,
+     "share": 0.008
+    },
+    "v6.1": {
+     "rows": 8,
+     "of": 492,
+     "share": 0.016
+    }
+   },
+   "kind": "derived",
+   "field_kinds": {
+    "*.rows": "count",
+    "*.of": "count",
+    "*.share": "derived"
+   },
+   "formula": "share = rows / of per round, rounded to 3 places",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "note": "largest single open-division organization's rows / all rows in the round (org not named in paper)"
+  },
+  "inf_v05_public_rows": {
+   "value": {
+    "rows": 110,
+    "tracks": [
+     "edge"
+    ],
+    "scenarios": [
+     "offline",
+     "server"
+    ]
+   },
+   "kind": "count",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "inf_v05_tableau_rows": {
+   "value": 654,
+   "kind": "count",
+   "source": "inference/inference_v0.5_tableau.csv"
+  },
+  "inf_scenarios_by_round": {
+   "value": {
+    "v0.5": [
+     "offline",
+     "server"
+    ],
+    "v0.7": [
+     "offline",
+     "server",
+     "single_stream"
+    ],
+    "v1.0": [
+     "offline",
+     "server",
+     "single_stream"
+    ],
+    "v1.1": [
+     "offline",
+     "server",
+     "single_stream"
+    ],
+    "v2.0": [
+     "multi_stream",
+     "offline",
+     "server",
+     "single_stream"
+    ],
+    "v2.1": [
+     "multi_stream",
+     "offline",
+     "server",
+     "single_stream"
+    ],
+    "v3.0": [
+     "multi_stream",
+     "offline",
+     "server",
+     "single_stream"
+    ],
+    "v3.1": [
+     "multi_stream",
+     "offline",
+     "server",
+     "single_stream"
+    ],
+    "v4.0": [
+     "multi_stream",
+     "offline",
+     "server",
+     "single_stream"
+    ],
+    "v4.1": [
+     "multi_stream",
+     "offline",
+     "server",
+     "single_stream"
+    ],
+    "v5.0": [
+     "multi_stream",
+     "offline",
+     "server",
+     "single_stream"
+    ],
+    "v5.1": [
+     "interactive",
+     "multi_stream",
+     "offline",
+     "server",
+     "single_stream"
+    ],
+    "v6.0": [
+     "interactive",
+     "multi_stream",
+     "offline",
+     "server",
+     "single_stream"
+    ],
+    "v6.1": [
+     "interactive",
+     "multi_stream",
+     "offline",
+     "server",
+     "single_stream"
+    ]
+   },
+   "kind": "declared",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "feat_network_division_rounds": {
+   "value": [
+    "v2.1",
+    "v3.0",
+    "v3.1",
+    "v4.0"
+   ],
+   "kind": "declared",
+   "filter": "division=='network'",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "network_division_summary": {
+   "value": {
+    "rows": 48,
+    "rows_by_round": {
+     "v2.1": 16,
+     "v3.0": 14,
+     "v3.1": 12,
+     "v4.0": 6
+    },
+    "organizations": 5,
+    "organizations_normalized": 5,
+    "systems_distinct_org_name": 11,
+    "models": [
+     "bert-99.0",
+     "bert-99.9",
+     "resnet50",
+     "retinanet"
+    ],
+    "model_families": [
+     "bert",
+     "resnet50",
+     "retinanet"
+    ],
+    "scenarios": [
+     "offline",
+     "server"
+    ],
+    "tracks": [
+     "datacenter"
+    ],
+    "nodes_values": [
+     1
+    ],
+    "rows_with_power": 0,
+    "closed_dc_rows_same_rounds": 3068,
+    "share_of_closed_dc_same_rounds": 0.0156
+   },
+   "kind": "count",
+   "field_kinds": {
+    "share_of_closed_dc_same_rounds": "derived",
+    "models": "declared",
+    "model_families": "declared",
+    "scenarios": "declared",
+    "tracks": "declared",
+    "nodes_values": "declared"
+   },
+   "formula": "share = rows / closed_dc_rows_same_rounds",
+   "filter": "division=='network' (all rows); closed_dc_rows_same_rounds = division=='closed' and track=='datacenter' in the same rounds",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "note": "model_families strips the -99/-99.9 accuracy suffix"
+  },
+  "feat_interactive_scenario_first": {
+   "value": {
+    "round": "v5.1",
+    "date": "2025-09-09",
+    "rounds": [
+     "v5.1",
+     "v6.0",
+     "v6.1"
+    ]
+   },
+   "kind": "declared",
+   "filter": "scenario=='interactive'",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "feat_interactive_in_model_name_rounds": {
+   "value": [
+    "v5.0"
+   ],
+   "kind": "declared",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "feat_inf_power_closed_dc": {
+   "value": {
+    "first": "v1.0",
+    "first_date": "2021-04-21",
+    "last": "v5.1",
+    "last_date": "2025-09-09",
+    "rows_total": 610,
+    "of": 9086,
+    "rounds_with_power": 10,
+    "rounds": [
+     "v1.0",
+     "v1.1",
+     "v2.0",
+     "v2.1",
+     "v3.0",
+     "v3.1",
+     "v4.0",
+     "v4.1",
+     "v5.0",
+     "v5.1"
+    ]
+   },
+   "kind": "count",
+   "field_kinds": {
+    "first": "declared",
+    "first_date": "declared",
+    "last": "declared",
+    "last_date": "declared",
+    "rows_total": "count",
+    "of": "count",
+    "rounds_with_power": "count",
+    "rounds": "declared"
+   },
+   "filter": "closed datacenter & has_power",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "feat_inf_power_closed_dc_orgs_by_round": {
+   "value": {
+    "v0.5": 0,
+    "v0.7": 0,
+    "v1.0": 3,
+    "v1.1": 3,
+    "v2.0": 6,
+    "v2.1": 6,
+    "v3.0": 4,
+    "v3.1": 2,
+    "v4.0": 4,
+    "v4.1": 2,
+    "v5.0": 1,
+    "v5.1": 1,
+    "v6.0": 0,
+    "v6.1": 0
+   },
+   "kind": "count",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "feat_inf_multinode_closed_dc": {
+   "value": {
+    "first": "v4.1",
+    "first_date": "2024-08-28",
+    "single_node_rows_before": 5948,
+    "rows_before": 5948,
+    "multinode_rows_by_round": {
+     "v0.5": 0,
+     "v0.7": 0,
+     "v1.0": 0,
+     "v1.1": 0,
+     "v2.0": 0,
+     "v2.1": 0,
+     "v3.0": 0,
+     "v3.1": 0,
+     "v4.0": 0,
+     "v4.1": 8,
+     "v5.0": 6,
+     "v5.1": 45,
+     "v6.0": 65,
+     "v6.1": 109
+    }
+   },
+   "kind": "count",
+   "field_kinds": {
+    "first": "declared",
+    "first_date": "declared",
+    "single_node_rows_before": "count",
+    "rows_before": "count",
+    "multinode_rows_by_round": "count"
+   },
+   "filter": "closed datacenter & nodes>1",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "note": "'node' is the submitter's unit; for tray-based racks a node is one compute tray"
+  },
+  "feat_inf_multinode_all_divisions_first": {
+   "value": {
+    "first": "v4.0",
+    "rows_by_round_division": {
+     "v4.0|open": 2,
+     "v4.1|closed": 8,
+     "v5.0|closed": 6,
+     "v5.1|closed": 45,
+     "v5.1|open": 9,
+     "v6.0|closed": 65,
+     "v6.0|open": 1,
+     "v6.1|closed": 109,
+     "v6.1|open": 3
+    }
+   },
+   "kind": "count",
+   "field_kinds": {
+    "first": "declared",
+    "rows_by_round_division": "count"
+   },
+   "filter": "all rows & nodes>1",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "note": "scopes the 'first multi-node' claim: the first Closed datacenter round differs from the first round in the whole file"
+  },
+  "trn_raw_rows": {
+   "value": {
+    "tableau": 2747,
+    "hpca2025_export": 75
+   },
+   "kind": "count",
+   "source": "training/mlperf_training_all_versions.csv"
+  },
+  "trn_hpca_rows_not_in_tableau": {
+   "value": 0,
+   "kind": "count",
+   "source": "training/mlperf_training_all_versions.csv",
+   "note": "match key (round, public_id, mapped benchmark, minutes rounded to 3 dp)"
+  },
+  "trn_rows_dedup": {
+   "value": 2747,
+   "kind": "count",
+   "source": "training/mlperf_training_all_versions.csv"
+  },
+  "trn_duplicate_rows_removed": {
+   "value": 75,
+   "kind": "derived",
+   "formula": "trn_raw_rows.hpca2025_export - trn_hpca_rows_not_in_tableau",
+   "source": "training/mlperf_training_all_versions.csv"
+  },
+  "trn_rounds": {
+   "value": 15,
+   "kind": "count",
+   "source": "training/mlperf_training_all_versions.csv"
+  },
+  "trn_round_dates": {
+   "value": {
+    "v0.5": "2018-12-12",
+    "v0.6": "2019-07-10",
+    "v0.7": "2020-07-29",
+    "v1.0": "2021-06-23",
+    "v1.1": "2021-12-01",
+    "v2.0": "2022-06-29",
+    "v2.1": "2022-11-09",
+    "v3.0": "2023-06-27",
+    "v3.1": "2023-11-08",
+    "v4.0": "2024-06-12",
+    "v4.1": "2024-11-13",
+    "v5.0": "2025-06-04",
+    "v5.1": "2025-11-05",
+    "v6.0": "2026-05-20",
+    "v6.1": "2026-11-11"
+   },
+   "kind": "declared",
+   "source": "training/mlperf_training_all_versions.csv"
+  },
+  "trn_rows_closed": {
+   "value": 2715,
+   "kind": "count",
+   "source": "training/mlperf_training_all_versions.csv"
+  },
+  "trn_rows_closed_excl_reference": {
+   "value": 2708,
+   "kind": "count",
+   "source": "training/mlperf_training_all_versions.csv",
+   "note": "Closed rows minus the Reference rows (trn_reference_rows); trn_rows_closed includes them"
+  },
+  "trn_closed_submitters_by_round": {
+   "value": {
+    "v0.5": 3,
+    "v0.6": 4,
+    "v0.7": 9,
+    "v1.0": 13,
+    "v1.1": 12,
+    "v2.0": 19,
+    "v2.1": 16,
+    "v3.0": 16,
+    "v3.1": 19,
+    "v4.0": 17,
+    "v4.1": 16,
+    "v5.0": 19,
+    "v5.1": 20,
+    "v6.0": 24,
+    "v6.1": 25
+   },
+   "kind": "count",
+   "filter": "division==closed, normalized org, 'Reference' excluded",
+   "source": "training/mlperf_training_all_versions.csv"
+  },
+  "trn_reference_rows": {
+   "value": {
+    "v0.5": 7
+   },
+   "kind": "count",
+   "source": "training/mlperf_training_all_versions.csv"
+  },
+  "trn_closed_orgs_distinct": {
+   "value": 62,
+   "kind": "count",
+   "source": "training/mlperf_training_all_versions.csv"
+  },
+  "trn_submitters_by_round_all_divisions_incl_reference": {
+   "value": {
+    "v0.5": 4,
+    "v0.6": 5,
+    "v0.7": 9,
+    "v1.0": 13,
+    "v1.1": 14,
+    "v2.0": 21,
+    "v2.1": 18,
+    "v3.0": 16,
+    "v3.1": 20,
+    "v4.0": 17,
+    "v4.1": 16,
+    "v5.0": 19,
+    "v5.1": 20,
+    "v6.0": 24,
+    "v6.1": 25
+   },
+   "kind": "count",
+   "source": "training/mlperf_training_all_versions.csv",
+   "note": "comparison only; Fig. 1 uses closed, Reference excluded"
+  },
+  "trn_closed_joint_submitter_strings": {
+   "value": {
+    "n": 10,
+    "strings": [
+     "Azure+NVIDIA",
+     "Azure-HazyResearch",
+     "CoreWeave + IBM + NVIDIA",
+     "Intel-HabanaLabs",
+     "NVIDIA+CoreWeave",
+     "PCL & PKU",
+     "RedHat-Supermicro",
+     "Supermicro-RedHat",
+     "Supermicro_Cisco",
+     "Supermicro_MangoBoost"
+    ]
+   },
+   "kind": "count",
+   "filter": "division==closed, Reference excluded, raw submitter string in the authors' joint-partner list",
+   "source": "training/mlperf_training_all_versions.csv",
+   "note": "counted as distinct submitter names in the default series"
+  },
+  "sens_trn_joint_drop": {
+   "value": {
+    "distinct": 52,
+    "by_round": {
+     "v0.5": 3,
+     "v0.6": 4,
+     "v0.7": 9,
+     "v1.0": 12,
+     "v1.1": 11,
+     "v2.0": 18,
+     "v2.1": 14,
+     "v3.0": 14,
+     "v3.1": 15,
+     "v4.0": 14,
+     "v4.1": 16,
+     "v5.0": 18,
+     "v5.1": 19,
+     "v6.0": 24,
+     "v6.1": 24
+    }
+   },
+   "kind": "count",
+   "filter": "division==closed, Reference excluded, joint-partner strings removed",
+   "source": "training/mlperf_training_all_versions.csv"
+  },
+  "trn_families": {
+   "value": 24,
+   "kind": "count",
+   "source": "training/mlperf_training_all_versions.csv"
+  },
+  "trn_families_closed": {
+   "value": 24,
+   "kind": "count",
+   "source": "training/mlperf_training_all_versions.csv"
+  },
+  "trn_first_round_benchmarks": {
+   "value": {
+    "round": "v0.5",
+    "n": 7,
+    "families": [
+     "gnmt",
+     "maskrcnn",
+     "minigo",
+     "ncf",
+     "resnet50",
+     "ssd_resnet34",
+     "transformer"
+    ]
+   },
+   "kind": "count",
+   "filter": "first Training round, all divisions, deduplicated rows",
+   "source": "training/mlperf_training_all_versions.csv",
+   "note": "Training began as a suite of several benchmarks, not one"
+  },
+  "feat_trn_power_rounds": {
+   "value": {
+    "rounds": [
+     "v4.0",
+     "v4.1",
+     "v5.0",
+     "v6.1"
+    ],
+    "dates": {
+     "v4.0": "2024-06-12",
+     "v4.1": "2024-11-13",
+     "v5.0": "2025-06-04",
+     "v6.1": "2026-11-11"
+    },
+    "rows_raw": 35,
+    "orgs": 4
+   },
+   "kind": "count",
+   "field_kinds": {
+    "rounds": "declared",
+    "dates": "declared",
+    "rows_raw": "count",
+    "orgs": "count"
+   },
+   "filter": "has_power true (rows before dedup of duplicate power rows)",
+   "source": "training/mlperf_training_all_versions.csv"
+  },
+  "hpc_round_dates": {
+   "value": {
+    "v0.7": "2020-11-18",
+    "v1.0": "2021-11-17",
+    "v2.0": "2022-11-16",
+    "v3.0": "2023-11-13"
+   },
+   "kind": "declared",
+   "source": "hpc/mlperf_hpc_all_versions.csv"
+  },
+  "hpc_rows": {
+   "value": 165,
+   "kind": "count",
+   "source": "hpc/mlperf_hpc_all_versions.csv"
+  },
+  "hpc_rows_closed": {
+   "value": 146,
+   "kind": "count",
+   "source": "hpc/mlperf_hpc_all_versions.csv"
+  },
+  "hpc_closed_submitters_by_round": {
+   "value": {
+    "v0.7": 6,
+    "v1.0": 8,
+    "v2.0": 5,
+    "v3.0": 6
+   },
+   "kind": "count",
+   "source": "hpc/mlperf_hpc_all_versions.csv",
+   "note": "'Fujitsu+RIKEN' is one joint submitter string"
+  },
+  "hpc_closed_orgs_distinct": {
+   "value": 12,
+   "kind": "count",
+   "source": "hpc/mlperf_hpc_all_versions.csv"
+  },
+  "hpc_benchmarks": {
+   "value": 4,
+   "kind": "count",
+   "source": "hpc/mlperf_hpc_all_versions.csv"
+  },
+  "sto_round_dates": {
+   "value": {
+    "v0.5": "2023-09-11",
+    "v1.0": "2024-08-14",
+    "v2.0": "2025-08-06",
+    "v3.0": "2026-09-01"
+   },
+   "kind": "declared",
+   "source": "storage/mlperf_storage_all_versions.csv"
+  },
+  "sto_rows": {
+   "value": 1319,
+   "kind": "count",
+   "source": "storage/mlperf_storage_all_versions.csv",
+   "note": "v0.5-v2.0 from Tableau (metric rows), v3.0 from results repo; not comparable across rounds"
+  },
+  "sto_rows_closed": {
+   "value": 1279,
+   "kind": "count",
+   "source": "storage/mlperf_storage_all_versions.csv"
+  },
+  "sto_closed_submitters_by_round": {
+   "value": {
+    "v0.5": 5,
+    "v1.0": 13,
+    "v2.0": 26,
+    "v3.0": 19
+   },
+   "kind": "count",
+   "source": "storage/mlperf_storage_all_versions.csv"
+  },
+  "sto_closed_orgs_distinct": {
+   "value": 45,
+   "kind": "count",
+   "source": "storage/mlperf_storage_all_versions.csv"
+  },
+  "sto_submitters_by_round_all_divisions": {
+   "value": {
+    "v0.5": 5,
+    "v1.0": 14,
+    "v2.0": 26,
+    "v3.0": 19
+   },
+   "kind": "count",
+   "source": "storage/mlperf_storage_all_versions.csv",
+   "note": "comparison only; memo series"
+  },
+  "sto_orgs_distinct_all_divisions": {
+   "value": 46,
+   "kind": "count",
+   "source": "storage/mlperf_storage_all_versions.csv"
+  },
+  "mob_reference_rows_closed": {
+   "value": {},
+   "kind": "count",
+   "source": "mobile/mlperf_mobile_public.csv",
+   "note": "Closed rows whose Organization names a reference implementation; excluded from submitter counts"
+  },
+  "mob_rounds": {
+   "value": [
+    "v0.7",
+    "v1.0",
+    "v1.1",
+    "v2.0",
+    "v2.1",
+    "v3.0",
+    "v3.1",
+    "v4.0",
+    "v4.1",
+    "v5.0",
+    "v6.0"
+   ],
+   "kind": "declared",
+   "source": "mobile/mlperf_mobile_public.csv"
+  },
+  "mob_round_dates": {
+   "value": {
+    "v0.7": null,
+    "v1.0": "2021-05-19",
+    "v1.1": null,
+    "v2.0": "2022-04-06",
+    "v2.1": null,
+    "v3.0": null,
+    "v3.1": null,
+    "v4.0": "2024-05-20",
+    "v4.1": "2024-08-28",
+    "v5.0": null,
+    "v6.0": null
+   },
+   "kind": "declared",
+   "source": "mobile/mlperf_mobile_public.csv",
+   "note": "Publish Date column; null = not in raw"
+  },
+  "mob_rows": {
+   "value": 292,
+   "kind": "count",
+   "source": "mobile/mlperf_mobile_public.csv"
+  },
+  "mob_rows_closed": {
+   "value": 281,
+   "kind": "count",
+   "source": "mobile/mlperf_mobile_public.csv"
+  },
+  "mob_closed_submitters_by_round": {
+   "value": {
+    "v0.7": 4,
+    "v1.0": 4,
+    "v1.1": 2,
+    "v2.0": 2,
+    "v2.1": 2,
+    "v3.0": 1,
+    "v3.1": 2,
+    "v4.0": 2,
+    "v4.1": 1,
+    "v5.0": 2,
+    "v6.0": 1
+   },
+   "kind": "count",
+   "source": "mobile/mlperf_mobile_public.csv"
+  },
+  "mob_closed_orgs_distinct": {
+   "value": 8,
+   "kind": "count",
+   "source": "mobile/mlperf_mobile_public.csv"
+  },
+  "tiny_reference_rows_closed": {
+   "value": {
+    "v0.5": 8
+   },
+   "kind": "count",
+   "source": "tiny/mlperf_tiny_public.csv",
+   "note": "Closed rows whose Organization names a reference implementation; excluded from submitter counts"
+  },
+  "tiny_rounds": {
+   "value": [
+    "v0.5",
+    "v0.7",
+    "v1.0",
+    "v1.1",
+    "v1.2",
+    "v1.3",
+    "v1.4"
+   ],
+   "kind": "declared",
+   "source": "tiny/mlperf_tiny_public.csv"
+  },
+  "tiny_round_dates": {
+   "value": {
+    "v0.5": "2021-06-16",
+    "v0.7": "2022-04-06",
+    "v1.0": "2022-11-09",
+    "v1.1": "2023-06-27",
+    "v1.2": "2024-04-17",
+    "v1.3": null,
+    "v1.4": null
+   },
+   "kind": "declared",
+   "source": "tiny/mlperf_tiny_public.csv",
+   "note": "Publish Date column; null = not in raw"
+  },
+  "tiny_rows": {
+   "value": 663,
+   "kind": "count",
+   "source": "tiny/mlperf_tiny_public.csv"
+  },
+  "tiny_rows_closed": {
+   "value": 627,
+   "kind": "count",
+   "source": "tiny/mlperf_tiny_public.csv"
+  },
+  "tiny_closed_submitters_by_round": {
+   "value": {
+    "v0.5": 3,
+    "v0.7": 6,
+    "v1.0": 7,
+    "v1.1": 10,
+    "v1.2": 7,
+    "v1.3": 4,
+    "v1.4": 8
+   },
+   "kind": "count",
+   "source": "tiny/mlperf_tiny_public.csv"
+  },
+  "tiny_closed_orgs_distinct": {
+   "value": 22,
+   "kind": "count",
+   "source": "tiny/mlperf_tiny_public.csv"
+  },
+  "audit_lane_sources": {
+   "value": {
+    "HPC": {
+     "rows_per_round_match_master": true,
+     "closed_submitters_per_round_match_master": true,
+     "rows_per_round_match_per_round_files": true
+    },
+    "Tiny": {
+     "rows_per_round_match_master": true,
+     "closed_submitters_per_round_match_master": true,
+     "v1.2_closed_orgs_github_vs_tableau": {
+      "github": 7,
+      "tableau": 7,
+      "symmetric_difference": []
+     }
+    },
+    "Mobile": {
+     "rows_per_round_match_master": true,
+     "closed_submitters_per_round_match_master": true
+    }
+   },
+   "kind": "count",
+   "source": "master_tableau, hpc/per_round, tiny/tiny_v1.2_summary.csv",
+   "note": "consistency between raw files; master Tableau shares the Tableau origin of the suite CSVs"
+  },
+  "auto_rows": {
+   "value": 9,
+   "kind": "count",
+   "source": "automotive_and_algoperf/mlperf_automotive_v0.5.csv"
+  },
+  "auto_rows_closed": {
+   "value": 2,
+   "kind": "count",
+   "source": "automotive_and_algoperf/mlperf_automotive_v0.5.csv"
+  },
+  "auto_closed_orgs": {
+   "value": 1,
+   "kind": "count",
+   "source": "automotive_and_algoperf/mlperf_automotive_v0.5.csv"
+  },
+  "auto_models": {
+   "value": 3,
+   "kind": "count",
+   "source": "automotive_and_algoperf/mlperf_automotive_v0.5.csv"
+  },
+  "algoperf_rows": {
+   "value": 17,
+   "kind": "count",
+   "source": "automotive_and_algoperf/mlperf_algoperf_v0.5.csv",
+   "note": "rows = algorithm submissions"
+  },
+  "ep_by_release": {
+   "value": {
+    "v0.7": {
+     "points": 100,
+     "curves": 10,
+     "submitters": 5,
+     "models": 3,
+     "cohort_labels": [
+      "2026-07-v0.7"
+     ]
+    },
+    "v1.0": {
+     "points": 137,
+     "curves": 14,
+     "submitters": 5,
+     "models": 5,
+     "cohort_labels": [
+      "2026-11-C0",
+      "2026-11-C1"
+     ]
+    }
+   },
+   "kind": "count",
+   "source": "endpoints/mlperf_endpoints_all_versions.csv",
+   "note": "curve = (cohort, submitter, system, model); 'org' is one anonymous submitter"
+  },
+  "ep_model_map": {
+   "value": {
+    "Llama-3_1-8B-Instruct": "llama3.1-8b",
+    "deepseek-r1": "deepseek-r1",
+    "deepseek-v4_1-flash": "deepseek-v4.1-flash",
+    "deepseek_r1-torch-fp4": "deepseek-r1",
+    "gpt-oss-120b": "gpt-oss-120b",
+    "kimi-k3": "kimi-k3",
+    "qwen3_6-35b-a3b": "qwen3.6-35b-a3b"
+   },
+   "kind": "count",
+   "source": "endpoints/mlperf_endpoints_all_versions.csv"
+  },
+  "ep_points_total": {
+   "value": 237,
+   "kind": "count",
+   "source": "endpoints/mlperf_endpoints_all_versions.csv"
+  },
+  "ep_curves_total": {
+   "value": 24,
+   "kind": "count",
+   "source": "endpoints/mlperf_endpoints_all_versions.csv"
+  },
+  "ep_submitters_distinct": {
+   "value": 6,
+   "kind": "count",
+   "source": "endpoints/mlperf_endpoints_all_versions.csv"
+  },
+  "ep_models_distinct": {
+   "value": 6,
+   "kind": "count",
+   "source": "endpoints/mlperf_endpoints_all_versions.csv",
+   "note": "model strings normalized (case, _/-, -instruct, -torch-fp4)"
+  },
+  "ep_models_across_releases": {
+   "value": {
+    "by_release": {
+     "v0.7": 3,
+     "v1.0": 5
+    },
+    "in_every_release": 2,
+    "distinct": 6,
+    "in_every_release_names": [
+     "deepseek-r1",
+     "gpt-oss-120b"
+    ]
+   },
+   "kind": "count",
+   "source": "endpoints/mlperf_endpoints_all_versions.csv",
+   "note": "same normalization as ep_models_distinct (ep_family); names are audit only, the paper prints counts; the v0.7 'deepseek_r1-torch-fp4' folder names model DeepSeek-R1 in its system_desc.json"
+  },
+  "ep_points_incomplete": {
+   "value": {
+    "n": 1,
+    "of": 237
+   },
+   "kind": "count",
+   "filter": "complete == False",
+   "source": "endpoints/mlperf_endpoints_all_versions.csv",
+   "note": "kept in all Endpoints counts"
+  },
+  "ep_submitters_in_closed_dc_inference": {
+   "value": {
+    "n": 5,
+    "of": 6,
+    "not_found": [
+     "org"
+    ]
+   },
+   "kind": "count",
+   "filter": "normalized Endpoints submitter name present among normalized Closed datacenter Inference names (any round)",
+   "source": "endpoints/mlperf_endpoints_all_versions.csv; inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "note": "the one name not found is the anonymous 'org' submitter, which cannot be matched"
+  },
+  "ep_power_method_points": {
+   "value": {
+    "NONE": 100,
+    "component_sum": 69,
+    "node_scaling": 68
+   },
+   "kind": "count",
+   "source": "endpoints/mlperf_endpoints_all_versions.csv"
+  },
+  "ep_plot_dates": {
+   "value": {
+    "v0.7": "2026-07-15",
+    "v1.0": "2026-11-15"
+   },
+   "kind": "constructed",
+   "source": "endpoints/mlperf_endpoints_all_versions.csv",
+   "note": "15th of the month named in the cohort label; labels are not release dates"
+  },
+  "client_releases": {
+   "value": [
+    {
+     "tag": "v0.5",
+     "date": "2024-12-10"
+    },
+    {
+     "tag": "v0.6",
+     "date": "2025-04-28"
+    },
+    {
+     "tag": "v1.0",
+     "date": "2025-07-30"
+    },
+    {
+     "tag": "v1.5",
+     "date": "2025-11-17"
+    },
+    {
+     "tag": "v1.6",
+     "date": "2026-04-06"
+    },
+    {
+     "tag": "v1.6.1",
+     "date": "2026-04-20"
+    },
+    {
+     "tag": "v2.0",
+     "date": "2026-08-18"
+    },
+    {
+     "tag": "v2.0.1",
+     "date": "2026-09-24"
+    }
+   ],
+   "kind": "declared",
+   "source": "client/mlperf_client_releases_v0.5_v2.0.json"
+  },
+  "client_distribution_model": {
+   "value": "Self-service desktop/workstation executable harness with CLI CSV export; MLCommons does not maintain a centralized public client_results submission repository or Tableau leaderboard.",
+   "kind": "statement",
+   "source": "client/mlperf_client_releases_v0.5_v2.0.json",
+   "note": "statement in the release file, not a measurement"
+  },
+  "tableau_publish_dates": {
+   "value": {
+    "HPC v0.7": "2020-11-18",
+    "HPC v1.0": "2021-11-17",
+    "HPC v2.0": "2022-11-14",
+    "HPC v3.0": "2023-11-08",
+    "Inference v0.5": "2019-11-06",
+    "Inference v0.7": "2020-10-21",
+    "Inference v1.0": "2021-04-21",
+    "Inference v1.1": "2021-09-22",
+    "Inference v2.0": "2022-04-06",
+    "Inference v2.1": "2022-08-31",
+    "Inference v3.0": "2023-04-05",
+    "Inference v3.1": "2023-04-05",
+    "Inference v4.0": "2024-03-27",
+    "Inference v4.1": "2024-08-28",
+    "Mobile v1.0": "2021-05-19",
+    "Mobile v2.0": "2022-04-06",
+    "Mobile v4.0": "2024-05-20",
+    "Mobile v4.1": "2024-08-28",
+    "Storage v0.5": "2023-09-11",
+    "Storage v1.0": "2024-09-25",
+    "Tiny v0.5": "2021-06-16",
+    "Tiny v0.7": "2022-04-06",
+    "Tiny v1.0": "2022-11-09",
+    "Tiny v1.1": "2023-06-27",
+    "Tiny v1.2": "2024-04-17",
+    "Training v0.5": "2018-12-12",
+    "Training v0.6": "2019-07-10",
+    "Training v0.7": "2020-07-29",
+    "Training v1.0": "2021-06-30",
+    "Training v1.1": "2021-12-01",
+    "Training v2.0": "2022-06-29",
+    "Training v2.1": "2022-11-09",
+    "Training v3.0": "2023-06-28",
+    "Training v3.1": "2023-11-08",
+    "Training v4.0": "2024-06-12",
+    "Training v4.1": "2024-11-13"
+   },
+   "kind": "declared",
+   "source": "tableau_extracts/mlcommons_master_all_suites_v2026_11.csv.gz",
+   "note": "earliest Publish Date per Benchmark and version"
+  },
+  "mobile_log_floor_dates": {
+   "value": {
+    "v6.0": "2026-04-29"
+   },
+   "kind": "declared",
+   "source": "data/raw/mobile/mobile_results_<round>/ log folder names"
+  },
+  "plot_mobile_positions": {
+   "value": {
+    "v0.7": {
+     "date": "2020-12-09",
+     "dated": false
+    },
+    "v1.0": {
+     "date": "2021-05-19",
+     "dated": true
+    },
+    "v1.1": {
+     "date": "2021-10-27",
+     "dated": false
+    },
+    "v2.0": {
+     "date": "2022-04-06",
+     "dated": true
+    },
+    "v2.1": {
+     "date": "2022-10-16",
+     "dated": false
+    },
+    "v3.0": {
+     "date": "2023-04-28",
+     "dated": false
+    },
+    "v3.1": {
+     "date": "2023-11-08",
+     "dated": false
+    },
+    "v4.0": {
+     "date": "2024-05-20",
+     "dated": true
+    },
+    "v4.1": {
+     "date": "2024-08-28",
+     "dated": true
+    },
+    "v5.0": {
+     "date": "2025-02-05",
+     "dated": false
+    },
+    "v6.0": {
+     "date": "2026-04-29",
+     "dated": false,
+     "placed_by": "earliest log folder date (lower bound)"
+    }
+   },
+   "kind": "constructed",
+   "source": "mobile/mlperf_mobile_public.csv",
+   "note": "undated rounds placed by version order; median step 161 days"
+  },
+  "plot_tiny_positions": {
+   "value": {
+    "v0.5": {
+     "date": "2021-06-16",
+     "dated": true
+    },
+    "v0.7": {
+     "date": "2022-04-06",
+     "dated": true
+    },
+    "v1.0": {
+     "date": "2022-11-09",
+     "dated": true
+    },
+    "v1.1": {
+     "date": "2023-06-27",
+     "dated": true
+    },
+    "v1.2": {
+     "date": "2024-04-17",
+     "dated": true
+    },
+    "v1.3": {
+     "date": "2025-01-04",
+     "dated": false
+    },
+    "v1.4": {
+     "date": "2025-09-23",
+     "dated": false
+    }
+   },
+   "kind": "constructed",
+   "source": "tiny/mlperf_tiny_public.csv",
+   "note": "undated rounds placed by version order; median step 262 days"
+  },
+  "hpc_carryover_results": {
+   "value": {
+    "total": 12,
+    "closed": 8,
+    "open": 4,
+    "closed_by_round": {
+     "v0.7": 0,
+     "v1.0": 0,
+     "v2.0": 3,
+     "v3.0": 5
+    },
+    "open_by_round": {
+     "v0.7": 0,
+     "v1.0": 0,
+     "v2.0": 2,
+     "v3.0": 2
+    },
+    "benchmark_label_differs": 1,
+    "rows": 30,
+    "list": [
+     {
+      "round": "v2.0",
+      "public_id": "2.0-8001",
+      "division": "closed",
+      "submitter": "Fujitsu+RIKEN",
+      "system": "fugaku_A64FX_tensorflow",
+      "benchmark": "CosmoFlow",
+      "values": [
+       114.35
+      ],
+      "first_round": "v1.0",
+      "first_public_id": "1.0-1109",
+      "first_submitter": "Fujitsu+RIKEN",
+      "first_benchmark": "CosmoFlow",
+      "matched_on": "submitter"
+     },
+     {
+      "round": "v2.0",
+      "public_id": "2.0-8007",
+      "division": "closed",
+      "submitter": "TACC",
+      "system": "Frontera-Longhorn",
+      "benchmark": "CosmoFlow",
+      "values": [
+       140.45
+      ],
+      "first_round": "v1.0",
+      "first_public_id": "1.0-1125",
+      "first_submitter": "TACC",
+      "first_benchmark": "CosmoFlow",
+      "matched_on": "submitter"
+     },
+     {
+      "round": "v2.0",
+      "public_id": "2.0-8009",
+      "division": "open",
+      "submitter": "Fujitsu+RIKEN",
+      "system": "fugaku_A64FX_tensorflow",
+      "benchmark": "CosmoFlow",
+      "values": [
+       123.57
+      ],
+      "first_round": "v1.0",
+      "first_public_id": "1.0-1133",
+      "first_submitter": "Fujitsu+RIKEN",
+      "first_benchmark": "CosmoFlow",
+      "matched_on": "submitter"
+     },
+     {
+      "round": "v2.0",
+      "public_id": "2.0-8010",
+      "division": "closed",
+      "submitter": "Fujitsu+RIKEN",
+      "system": "fugaku_A64FX_tensorflow",
+      "benchmark": "CosmoFlow",
+      "values": [
+       1.29,
+       128.0,
+       495.66,
+       637.0
+      ],
+      "first_round": "v1.0",
+      "first_public_id": "1.0-1126",
+      "first_submitter": "Fujitsu+RIKEN",
+      "first_benchmark": "CosmoFlow",
+      "matched_on": "submitter"
+     },
+     {
+      "round": "v2.0",
+      "public_id": "2.0-8015",
+      "division": "open",
+      "submitter": "Fujitsu+RIKEN",
+      "system": "fugaku_A64FX_tensorflow",
+      "benchmark": "CosmoFlow",
+      "values": [
+       0.59,
+       81.0,
+       137.47,
+       512.0
+      ],
+      "first_round": "v1.0",
+      "first_public_id": "1.0-1134",
+      "first_submitter": "Fujitsu+RIKEN",
+      "first_benchmark": "CosmoFlow",
+      "matched_on": "submitter"
+     },
+     {
+      "round": "v3.0",
+      "public_id": "3.0-8001",
+      "division": "closed",
+      "submitter": "Dell",
+      "system": "32XE8545-4xA100-SXM4-40GB",
+      "benchmark": "DeepCAM",
+      "values": [
+       13.0
+      ],
+      "first_round": "v2.0",
+      "first_public_id": "2.0-8000",
+      "first_submitter": "Dell",
+      "first_benchmark": "DeepCAM",
+      "matched_on": "submitter"
+     },
+     {
+      "round": "v3.0",
+      "public_id": "3.0-8002",
+      "division": "closed",
+      "submitter": "Fujitsu+RIKEN",
+      "system": "fugaku_A64FX_tensorflow",
+      "benchmark": "CosmoFlow",
+      "values": [
+       114.35
+      ],
+      "first_round": "v1.0",
+      "first_public_id": "1.0-1109",
+      "first_submitter": "Fujitsu+RIKEN",
+      "first_benchmark": "CosmoFlow",
+      "matched_on": "submitter"
+     },
+     {
+      "round": "v3.0",
+      "public_id": "3.0-8011",
+      "division": "open",
+      "submitter": "Fujitsu+RIKEN",
+      "system": "fugaku_A64FX_tensorflow",
+      "benchmark": "DeepCAM",
+      "values": [
+       123.57
+      ],
+      "first_round": "v1.0",
+      "first_public_id": "1.0-1133",
+      "first_submitter": "Fujitsu+RIKEN",
+      "first_benchmark": "CosmoFlow",
+      "matched_on": "submitter"
+     },
+     {
+      "round": "v3.0",
+      "public_id": "3.0-8012",
+      "division": "closed",
+      "submitter": "Fujitsu+RIKEN",
+      "system": "fugaku_A64FX_tensorflow",
+      "benchmark": "CosmoFlow",
+      "values": [
+       1.29,
+       128.0,
+       495.66,
+       637.0
+      ],
+      "first_round": "v1.0",
+      "first_public_id": "1.0-1126",
+      "first_submitter": "Fujitsu+RIKEN",
+      "first_benchmark": "CosmoFlow",
+      "matched_on": "submitter"
+     },
+     {
+      "round": "v3.0",
+      "public_id": "3.0-8013",
+      "division": "closed",
+      "submitter": "HPE+LBNL",
+      "system": "perlmutter_10x128x4_ngc21.09_mxnet",
+      "benchmark": "CosmoFlow",
+      "values": [
+       0.68,
+       10.0,
+       14.7,
+       512.0
+      ],
+      "first_round": "v1.0",
+      "first_public_id": "1.0-1129",
+      "first_submitter": "LBNL",
+      "first_benchmark": "CosmoFlow",
+      "matched_on": "system"
+     },
+     {
+      "round": "v3.0",
+      "public_id": "3.0-8014",
+      "division": "closed",
+      "submitter": "HPE+LBNL",
+      "system": "perlmutter_10x128x4_ngc21.09_pytorch",
+      "benchmark": "DeepCAM",
+      "values": [
+       2.06,
+       4.85,
+       10.0,
+       512.0
+      ],
+      "first_round": "v1.0",
+      "first_public_id": "1.0-1130",
+      "first_submitter": "LBNL",
+      "first_benchmark": "DeepCAM",
+      "matched_on": "system"
+     },
+     {
+      "round": "v3.0",
+      "public_id": "3.0-8016",
+      "division": "open",
+      "submitter": "Fujitsu+RIKEN",
+      "system": "fugaku_A64FX_tensorflow",
+      "benchmark": "CosmoFlow",
+      "values": [
+       0.59,
+       81.0,
+       137.47,
+       512.0
+      ],
+      "first_round": "v1.0",
+      "first_public_id": "1.0-1134",
+      "first_submitter": "Fujitsu+RIKEN",
+      "first_benchmark": "CosmoFlow",
+      "matched_on": "submitter"
+     }
+    ],
+    "closed_submitters_by_round_excl_carryover": {
+     "v0.7": 6,
+     "v1.0": 8,
+     "v2.0": 4,
+     "v3.0": 4
+    }
+   },
+   "kind": "count",
+   "filter": "result (round, public_id, system, benchmark) whose metric values (multiset, rounded to 2 decimals) equal those of a result in an earlier round from the same normalized submitter or the same system name",
+   "source": "hpc/mlperf_hpc_all_versions.csv",
+   "note": "left out of closed_results_by_lane_round, all_results_by_lane_round, results_by_suite_division and corpus_results_total; hpc_rows, hpc_rows_closed, hpc_closed_submitters_by_round and div_* keep all rows",
+   "field_kinds": {
+    "closed_submitters_by_round_excl_carryover": "count"
+   }
+  },
+  "closed_results_by_lane_round": {
+   "value": {
+    "inference_dc": {
+     "v0.5": 0,
+     "v0.7": 509,
+     "v1.0": 643,
+     "v1.1": 770,
+     "v2.0": 958,
+     "v2.1": 665,
+     "v3.0": 937,
+     "v3.1": 797,
+     "v4.0": 669,
+     "v4.1": 819,
+     "v5.0": 857,
+     "v5.1": 554,
+     "v6.0": 451,
+     "v6.1": 457
+    },
+    "inference_edge": {
+     "v0.5": 100,
+     "v0.7": 198,
+     "v1.0": 354,
+     "v1.1": 460,
+     "v2.0": 676,
+     "v2.1": 427,
+     "v3.0": 414,
+     "v3.1": 533,
+     "v4.0": 199,
+     "v4.1": 40,
+     "v5.0": 59,
+     "v5.1": 55,
+     "v6.0": 53,
+     "v6.1": 19
+    },
+    "inference_all_tracks": {
+     "v0.5": 100,
+     "v0.7": 707,
+     "v1.0": 997,
+     "v1.1": 1230,
+     "v2.0": 1634,
+     "v2.1": 1092,
+     "v3.0": 1351,
+     "v3.1": 1330,
+     "v4.0": 868,
+     "v4.1": 859,
+     "v5.0": 916,
+     "v5.1": 609,
+     "v6.0": 504,
+     "v6.1": 476
+    },
+    "training": {
+     "v0.5": 47,
+     "v0.6": 62,
+     "v0.7": 133,
+     "v1.0": 144,
+     "v1.1": 180,
+     "v2.0": 257,
+     "v2.1": 194,
+     "v3.0": 258,
+     "v3.1": 207,
+     "v4.0": 205,
+     "v4.1": 153,
+     "v5.0": 201,
+     "v5.1": 185,
+     "v6.0": 227,
+     "v6.1": 250
+    },
+    "hpc": {
+     "v0.7": 11,
+     "v1.0": 29,
+     "v2.0": 17,
+     "v3.0": 15
+    },
+    "storage": {
+     "v0.5": 41,
+     "v1.0": 109,
+     "v2.0": 220,
+     "v3.0": 138
+    },
+    "mobile": {
+     "v0.7": 19,
+     "v1.0": 20,
+     "v1.1": 15,
+     "v2.0": 12,
+     "v2.1": 15,
+     "v3.0": 24,
+     "v3.1": 18,
+     "v4.0": 39,
+     "v4.1": 19,
+     "v5.0": 27,
+     "v6.0": 7
+    },
+    "tiny": {
+     "v0.5": 13,
+     "v0.7": 47,
+     "v1.0": 59,
+     "v1.1": 111,
+     "v1.2": 73,
+     "v1.3": 43,
+     "v1.4": 86
+    },
+    "endpoints": {
+     "v0.7": 10,
+     "v1.0": 14
+    }
+   },
+   "kind": "count",
+   "N": {
+    "inference_dc": 9086,
+    "inference_edge": 3587,
+    "inference_all_tracks": 12673,
+    "training": 2703,
+    "hpc": 72,
+    "storage": 508,
+    "mobile": 215,
+    "tiny": 432,
+    "endpoints": 24
+   },
+   "filter": "Closed division, reference implementations excluded; distinct RESULT_KEYS per suite (see METHOD.md); HPC carry-over results (hpc_carryover_results) left out; Inference lanes by track as for submitters (dual-tagged rows in edge); Endpoints = curves (no division field)",
+   "source": "inference, training (deduplicated), hpc, storage, mobile, tiny, endpoints",
+   "note": "Fig. 1 dot area. inference_all_tracks is used only for the v0.5 trunk node. Endpoints counts every curve because the file has no division field"
+  },
+  "all_results_by_lane_round": {
+   "value": {
+    "inference_dc": {
+     "v0.5": 0,
+     "v0.7": 531,
+     "v1.0": 656,
+     "v1.1": 782,
+     "v2.0": 982,
+     "v2.1": 707,
+     "v3.0": 1029,
+     "v3.1": 856,
+     "v4.0": 712,
+     "v4.1": 861,
+     "v5.0": 905,
+     "v5.1": 586,
+     "v6.0": 465,
+     "v6.1": 468
+    },
+    "inference_edge": {
+     "v0.5": 110,
+     "v0.7": 422,
+     "v1.0": 2134,
+     "v1.1": 1032,
+     "v2.0": 2650,
+     "v2.1": 2707,
+     "v3.0": 6259,
+     "v3.1": 12539,
+     "v4.0": 8773,
+     "v4.1": 75,
+     "v5.0": 16549,
+     "v5.1": 862,
+     "v6.0": 55,
+     "v6.1": 24
+    },
+    "inference_all_tracks": {
+     "v0.5": 110,
+     "v0.7": 953,
+     "v1.0": 2790,
+     "v1.1": 1814,
+     "v2.0": 3632,
+     "v2.1": 3414,
+     "v3.0": 7288,
+     "v3.1": 13395,
+     "v4.0": 9485,
+     "v4.1": 936,
+     "v5.0": 17454,
+     "v5.1": 1448,
+     "v6.0": 520,
+     "v6.1": 492
+    },
+    "training": {
+     "v0.5": 47,
+     "v0.6": 63,
+     "v0.7": 138,
+     "v1.0": 149,
+     "v1.1": 186,
+     "v2.0": 262,
+     "v2.1": 199,
+     "v3.0": 259,
+     "v3.1": 209,
+     "v4.0": 205,
+     "v4.1": 153,
+     "v5.0": 201,
+     "v5.1": 185,
+     "v6.0": 229,
+     "v6.1": 250
+    },
+    "hpc": {
+     "v0.7": 15,
+     "v1.0": 31,
+     "v2.0": 17,
+     "v3.0": 15
+    },
+    "storage": {
+     "v0.5": 44,
+     "v1.0": 111,
+     "v2.0": 224,
+     "v3.0": 140
+    },
+    "mobile": {
+     "v0.7": 22,
+     "v1.0": 25,
+     "v1.1": 18,
+     "v2.0": 12,
+     "v2.1": 15,
+     "v3.0": 24,
+     "v3.1": 18,
+     "v4.0": 39,
+     "v4.1": 19,
+     "v5.0": 27,
+     "v6.0": 7
+    },
+    "tiny": {
+     "v0.5": 14,
+     "v0.7": 59,
+     "v1.0": 60,
+     "v1.1": 111,
+     "v1.2": 73,
+     "v1.3": 43,
+     "v1.4": 87
+    },
+    "endpoints": {
+     "v0.7": 10,
+     "v1.0": 14
+    }
+   },
+   "kind": "count",
+   "N": {
+    "inference_dc": 9540,
+    "inference_edge": 54191,
+    "inference_all_tracks": 63731,
+    "training": 2735,
+    "hpc": 78,
+    "storage": 519,
+    "mobile": 226,
+    "tiny": 447,
+    "endpoints": 24
+   },
+   "filter": "all divisions (Closed + Open + Network), each counted with distinct RESULT_KEYS and summed; HPC carry-over results left out; Closed excludes reference implementations, Open and Network keep all rows (as results_by_suite_division); Inference lanes by track (dual-tagged rows in edge); Endpoints = curves (no division field)",
+   "source": "inference, training (deduplicated), hpc, storage, mobile, tiny, endpoints",
+   "note": "Not plotted (Fig. 1 dot area = closed_results_by_lane_round). inference_all_tracks is used only for the v0.5 trunk node. Inference edge Open counts are dominated by the four bulk Open names (inf_open_bulk4_rows)"
+  },
+  "closed_rows_by_lane_round": {
+   "value": {
+    "inference_dc": {
+     "v0.5": 0,
+     "v0.7": 509,
+     "v1.0": 643,
+     "v1.1": 770,
+     "v2.0": 958,
+     "v2.1": 665,
+     "v3.0": 937,
+     "v3.1": 797,
+     "v4.0": 669,
+     "v4.1": 819,
+     "v5.0": 857,
+     "v5.1": 554,
+     "v6.0": 451,
+     "v6.1": 457
+    },
+    "inference_edge": {
+     "v0.5": 100,
+     "v0.7": 198,
+     "v1.0": 354,
+     "v1.1": 460,
+     "v2.0": 676,
+     "v2.1": 427,
+     "v3.0": 414,
+     "v3.1": 565,
+     "v4.0": 199,
+     "v4.1": 40,
+     "v5.0": 59,
+     "v5.1": 55,
+     "v6.0": 53,
+     "v6.1": 19
+    },
+    "training": {
+     "v0.5": 47,
+     "v0.6": 62,
+     "v0.7": 133,
+     "v1.0": 144,
+     "v1.1": 180,
+     "v2.0": 257,
+     "v2.1": 194,
+     "v3.0": 258,
+     "v3.1": 207,
+     "v4.0": 205,
+     "v4.1": 153,
+     "v5.0": 205,
+     "v5.1": 185,
+     "v6.0": 227,
+     "v6.1": 251
+    },
+    "hpc": {
+     "v0.7": 11,
+     "v1.0": 50,
+     "v2.0": 44,
+     "v3.0": 41
+    },
+    "storage": {
+     "v0.5": 164,
+     "v1.0": 327,
+     "v2.0": 650,
+     "v3.0": 138
+    },
+    "mobile": {
+     "v0.7": 35,
+     "v1.0": 36,
+     "v1.1": 27,
+     "v2.0": 22,
+     "v2.1": 27,
+     "v3.0": 24,
+     "v3.1": 18,
+     "v4.0": 39,
+     "v4.1": 19,
+     "v5.0": 27,
+     "v6.0": 7
+    },
+    "tiny": {
+     "v0.5": 13,
+     "v0.7": 73,
+     "v1.0": 97,
+     "v1.1": 152,
+     "v1.2": 91,
+     "v1.3": 70,
+     "v1.4": 131
+    }
+   },
+   "kind": "count",
+   "filter": "Closed rows, reference implementations excluded",
+   "note": "comparison with closed_results_by_lane_round only"
+  },
+  "results_by_suite_division": {
+   "value": {
+    "inference_closed_dc": 9086,
+    "inference_closed_edge": 3587,
+    "inference_closed": 12673,
+    "inference_open": 51010,
+    "inference_open_excl_bulk4": 489,
+    "inference_network": 48,
+    "training_closed": 2703,
+    "training_open": 32,
+    "hpc_closed": 72,
+    "hpc_open": 6,
+    "storage_closed": 508,
+    "storage_open": 11,
+    "mobile_closed": 215,
+    "mobile_open": 11,
+    "tiny_closed": 432,
+    "tiny_open": 15,
+    "endpoints_curves_all": 24,
+    "endpoints_load_points_all": 237
+   },
+   "kind": "count",
+   "filter": "distinct RESULT_KEYS per suite; Closed excludes reference implementations; Open and Network keep all rows; HPC carry-over results (hpc_carryover_results) left out in both divisions",
+   "source": "inference, training (deduplicated), hpc, storage, mobile, tiny, endpoints",
+   "note": "Endpoints has no division field (curves and load points over all submitters); Automotive (auto_rows) and AlgoPerf (algoperf_rows) are row counts, Client has no central results"
+  },
+  "corpus_results_total": {
+   "value": {
+    "all_divisions": 67762,
+    "closed_only": 16605,
+    "parts": [
+     "inference_closed_dc",
+     "inference_closed_edge",
+     "inference_open",
+     "inference_network",
+     "training_closed",
+     "training_open",
+     "hpc_closed",
+     "hpc_open",
+     "storage_closed",
+     "storage_open",
+     "mobile_closed",
+     "mobile_open",
+     "tiny_closed",
+     "tiny_open"
+    ]
+   },
+   "kind": "derived",
+   "formula": "sum of results_by_suite_division parts (+ auto_rows + algoperf_rows for all_divisions; + auto_rows_closed for closed_only, audit fix 2026-11-23: Automotive Closed rows were in all_divisions but missing from closed_only; AlgoPerf has no division)",
+   "note": "Endpoints curves and points not added (different unit); Client has no central results"
+  },
+  "fig1_lanes": {
+   "value": {
+    "training": [
+     {
+      "round": "v0.5",
+      "date": "2018-12-12",
+      "dated": true,
+      "closed_submitters": 3,
+      "closed_results": 47,
+      "all_results": 47
+     },
+     {
+      "round": "v0.6",
+      "date": "2019-07-10",
+      "dated": true,
+      "closed_submitters": 4,
+      "closed_results": 62,
+      "all_results": 63
+     },
+     {
+      "round": "v0.7",
+      "date": "2020-07-29",
+      "dated": true,
+      "closed_submitters": 9,
+      "closed_results": 133,
+      "all_results": 138
+     },
+     {
+      "round": "v1.0",
+      "date": "2021-06-30",
+      "dated": true,
+      "closed_submitters": 13,
+      "closed_results": 144,
+      "all_results": 149
+     },
+     {
+      "round": "v1.1",
+      "date": "2021-12-01",
+      "dated": true,
+      "closed_submitters": 12,
+      "closed_results": 180,
+      "all_results": 186
+     },
+     {
+      "round": "v2.0",
+      "date": "2022-06-29",
+      "dated": true,
+      "closed_submitters": 19,
+      "closed_results": 257,
+      "all_results": 262
+     },
+     {
+      "round": "v2.1",
+      "date": "2022-11-09",
+      "dated": true,
+      "closed_submitters": 16,
+      "closed_results": 194,
+      "all_results": 199
+     },
+     {
+      "round": "v3.0",
+      "date": "2023-06-28",
+      "dated": true,
+      "closed_submitters": 16,
+      "closed_results": 258,
+      "all_results": 259
+     },
+     {
+      "round": "v3.1",
+      "date": "2023-11-08",
+      "dated": true,
+      "closed_submitters": 19,
+      "closed_results": 207,
+      "all_results": 209
+     },
+     {
+      "round": "v4.0",
+      "date": "2024-06-12",
+      "dated": true,
+      "closed_submitters": 17,
+      "closed_results": 205,
+      "all_results": 205
+     },
+     {
+      "round": "v4.1",
+      "date": "2024-11-13",
+      "dated": true,
+      "closed_submitters": 16,
+      "closed_results": 153,
+      "all_results": 153
+     },
+     {
+      "round": "v5.0",
+      "date": "2025-06-04",
+      "dated": false,
+      "closed_submitters": 19,
+      "closed_results": 201,
+      "all_results": 201
+     },
+     {
+      "round": "v5.1",
+      "date": "2025-11-05",
+      "dated": false,
+      "closed_submitters": 20,
+      "closed_results": 185,
+      "all_results": 185
+     },
+     {
+      "round": "v6.0",
+      "date": "2026-05-20",
+      "dated": false,
+      "closed_submitters": 24,
+      "closed_results": 227,
+      "all_results": 229
+     },
+     {
+      "round": "v6.1",
+      "date": "2026-11-11",
+      "dated": false,
+      "closed_submitters": 25,
+      "closed_results": 250,
+      "all_results": 250
+     }
+    ],
+    "storage": [
+     {
+      "round": "v0.5",
+      "date": "2023-09-11",
+      "dated": true,
+      "closed_submitters": 5,
+      "closed_results": 41,
+      "all_results": 44
+     },
+     {
+      "round": "v1.0",
+      "date": "2024-09-25",
+      "dated": true,
+      "closed_submitters": 13,
+      "closed_results": 109,
+      "all_results": 111
+     },
+     {
+      "round": "v2.0",
+      "date": "2025-08-06",
+      "dated": false,
+      "closed_submitters": 26,
+      "closed_results": 220,
+      "all_results": 224
+     },
+     {
+      "round": "v3.0",
+      "date": "2026-09-01",
+      "dated": false,
+      "closed_submitters": 19,
+      "closed_results": 138,
+      "all_results": 140
+     }
+    ],
+    "hpc": [
+     {
+      "round": "v0.7",
+      "date": "2020-11-18",
+      "dated": true,
+      "closed_submitters": 6,
+      "closed_results": 11,
+      "all_results": 15
+     },
+     {
+      "round": "v1.0",
+      "date": "2021-11-17",
+      "dated": true,
+      "closed_submitters": 8,
+      "closed_results": 29,
+      "all_results": 31
+     },
+     {
+      "round": "v2.0",
+      "date": "2022-11-14",
+      "dated": true,
+      "closed_submitters": 5,
+      "closed_results": 17,
+      "all_results": 17
+     },
+     {
+      "round": "v3.0",
+      "date": "2023-11-08",
+      "dated": true,
+      "closed_submitters": 6,
+      "closed_results": 15,
+      "all_results": 15
+     }
+    ],
+    "endpoints": [
+     {
+      "round": "v0.7",
+      "date": "2026-07-15",
+      "dated": false,
+      "label_date": true,
+      "closed_submitters": 5,
+      "closed_results": 10,
+      "all_results": 10
+     },
+     {
+      "round": "v1.0",
+      "date": "2026-11-15",
+      "dated": false,
+      "label_date": true,
+      "closed_submitters": 5,
+      "closed_results": 14,
+      "all_results": 14
+     }
+    ],
+    "inference_trunk_v05": [
+     {
+      "round": "v0.5",
+      "date": "2019-11-06",
+      "dated": true,
+      "closed_submitters": 9,
+      "closed_results": 100,
+      "all_results": 110
+     }
+    ],
+    "inference_dc": [
+     {
+      "round": "v0.7",
+      "date": "2020-10-21",
+      "dated": true,
+      "closed_submitters": 14,
+      "closed_results": 509,
+      "all_results": 531
+     },
+     {
+      "round": "v1.0",
+      "date": "2021-04-21",
+      "dated": true,
+      "closed_submitters": 13,
+      "closed_results": 643,
+      "all_results": 656
+     },
+     {
+      "round": "v1.1",
+      "date": "2021-09-22",
+      "dated": true,
+      "closed_submitters": 13,
+      "closed_results": 770,
+      "all_results": 782
+     },
+     {
+      "round": "v2.0",
+      "date": "2022-04-06",
+      "dated": true,
+      "closed_submitters": 14,
+      "closed_results": 958,
+      "all_results": 982
+     },
+     {
+      "round": "v2.1",
+      "date": "2022-09-08",
+      "dated": true,
+      "closed_submitters": 17,
+      "closed_results": 665,
+      "all_results": 707
+     },
+     {
+      "round": "v3.0",
+      "date": "2023-04-05",
+      "dated": true,
+      "closed_submitters": 19,
+      "closed_results": 937,
+      "all_results": 1029
+     },
+     {
+      "round": "v3.1",
+      "date": "2023-09-11",
+      "dated": true,
+      "closed_submitters": 21,
+      "closed_results": 797,
+      "all_results": 856
+     },
+     {
+      "round": "v4.0",
+      "date": "2024-03-27",
+      "dated": true,
+      "closed_submitters": 18,
+      "closed_results": 669,
+      "all_results": 712
+     },
+     {
+      "round": "v4.1",
+      "date": "2024-08-28",
+      "dated": true,
+      "closed_submitters": 19,
+      "closed_results": 819,
+      "all_results": 861
+     },
+     {
+      "round": "v5.0",
+      "date": "2025-04-02",
+      "dated": true,
+      "closed_submitters": 19,
+      "closed_results": 857,
+      "all_results": 905
+     },
+     {
+      "round": "v5.1",
+      "date": "2025-09-09",
+      "dated": true,
+      "closed_submitters": 29,
+      "closed_results": 554,
+      "all_results": 586
+     },
+     {
+      "round": "v6.0",
+      "date": "2026-04-01",
+      "dated": true,
+      "closed_submitters": 23,
+      "closed_results": 451,
+      "all_results": 465
+     },
+     {
+      "round": "v6.1",
+      "date": "2026-09-16",
+      "dated": true,
+      "closed_submitters": 29,
+      "closed_results": 457,
+      "all_results": 468
+     }
+    ],
+    "inference_edge": [
+     {
+      "round": "v0.7",
+      "date": "2020-10-21",
+      "dated": true,
+      "closed_submitters": 8,
+      "closed_results": 198,
+      "all_results": 422
+     },
+     {
+      "round": "v1.0",
+      "date": "2021-04-21",
+      "dated": true,
+      "closed_submitters": 11,
+      "closed_results": 354,
+      "all_results": 2134
+     },
+     {
+      "round": "v1.1",
+      "date": "2021-09-22",
+      "dated": true,
+      "closed_submitters": 11,
+      "closed_results": 460,
+      "all_results": 1032
+     },
+     {
+      "round": "v2.0",
+      "date": "2022-04-06",
+      "dated": true,
+      "closed_submitters": 13,
+      "closed_results": 676,
+      "all_results": 2650
+     },
+     {
+      "round": "v2.1",
+      "date": "2022-09-08",
+      "dated": true,
+      "closed_submitters": 12,
+      "closed_results": 427,
+      "all_results": 2707
+     },
+     {
+      "round": "v3.0",
+      "date": "2023-04-05",
+      "dated": true,
+      "closed_submitters": 13,
+      "closed_results": 414,
+      "all_results": 6259
+     },
+     {
+      "round": "v3.1",
+      "date": "2023-09-11",
+      "dated": true,
+      "closed_submitters": 13,
+      "closed_results": 533,
+      "all_results": 12539
+     },
+     {
+      "round": "v4.0",
+      "date": "2024-03-27",
+      "dated": true,
+      "closed_submitters": 8,
+      "closed_results": 199,
+      "all_results": 8773
+     },
+     {
+      "round": "v4.1",
+      "date": "2024-08-28",
+      "dated": true,
+      "closed_submitters": 5,
+      "closed_results": 40,
+      "all_results": 75
+     },
+     {
+      "round": "v5.0",
+      "date": "2025-04-02",
+      "dated": true,
+      "closed_submitters": 2,
+      "closed_results": 59,
+      "all_results": 16549
+     },
+     {
+      "round": "v5.1",
+      "date": "2025-09-09",
+      "dated": true,
+      "closed_submitters": 4,
+      "closed_results": 55,
+      "all_results": 862
+     },
+     {
+      "round": "v6.0",
+      "date": "2026-04-01",
+      "dated": true,
+      "closed_submitters": 4,
+      "closed_results": 53,
+      "all_results": 55
+     },
+     {
+      "round": "v6.1",
+      "date": "2026-09-16",
+      "dated": true,
+      "closed_submitters": 4,
+      "closed_results": 19,
+      "all_results": 24
+     }
+    ],
+    "mobile": [
+     {
+      "round": "v0.7",
+      "date": "2020-12-09",
+      "dated": false,
+      "closed_submitters": 4,
+      "closed_results": 19,
+      "all_results": 22
+     },
+     {
+      "round": "v1.0",
+      "date": "2021-05-19",
+      "dated": true,
+      "closed_submitters": 4,
+      "closed_results": 20,
+      "all_results": 25
+     },
+     {
+      "round": "v1.1",
+      "date": "2021-10-27",
+      "dated": false,
+      "closed_submitters": 2,
+      "closed_results": 15,
+      "all_results": 18
+     },
+     {
+      "round": "v2.0",
+      "date": "2022-04-06",
+      "dated": true,
+      "closed_submitters": 2,
+      "closed_results": 12,
+      "all_results": 12
+     },
+     {
+      "round": "v2.1",
+      "date": "2022-10-16",
+      "dated": false,
+      "closed_submitters": 2,
+      "closed_results": 15,
+      "all_results": 15
+     },
+     {
+      "round": "v3.0",
+      "date": "2023-04-28",
+      "dated": false,
+      "closed_submitters": 1,
+      "closed_results": 24,
+      "all_results": 24
+     },
+     {
+      "round": "v3.1",
+      "date": "2023-11-08",
+      "dated": false,
+      "closed_submitters": 2,
+      "closed_results": 18,
+      "all_results": 18
+     },
+     {
+      "round": "v4.0",
+      "date": "2024-05-20",
+      "dated": true,
+      "closed_submitters": 2,
+      "closed_results": 39,
+      "all_results": 39
+     },
+     {
+      "round": "v4.1",
+      "date": "2024-08-28",
+      "dated": true,
+      "closed_submitters": 1,
+      "closed_results": 19,
+      "all_results": 19
+     },
+     {
+      "round": "v5.0",
+      "date": "2025-02-05",
+      "dated": false,
+      "closed_submitters": 2,
+      "closed_results": 27,
+      "all_results": 27
+     },
+     {
+      "round": "v6.0",
+      "date": "2026-04-29",
+      "dated": false,
+      "placed_by": "earliest log folder date (lower bound)",
+      "closed_submitters": 1,
+      "closed_results": 7,
+      "all_results": 7
+     }
+    ],
+    "tiny": [
+     {
+      "round": "v0.5",
+      "date": "2021-06-16",
+      "dated": true,
+      "closed_submitters": 3,
+      "closed_results": 13,
+      "all_results": 14
+     },
+     {
+      "round": "v0.7",
+      "date": "2022-04-06",
+      "dated": true,
+      "closed_submitters": 6,
+      "closed_results": 47,
+      "all_results": 59
+     },
+     {
+      "round": "v1.0",
+      "date": "2022-11-09",
+      "dated": true,
+      "closed_submitters": 7,
+      "closed_results": 59,
+      "all_results": 60
+     },
+     {
+      "round": "v1.1",
+      "date": "2023-06-27",
+      "dated": true,
+      "closed_submitters": 10,
+      "closed_results": 111,
+      "all_results": 111
+     },
+     {
+      "round": "v1.2",
+      "date": "2024-04-17",
+      "dated": true,
+      "closed_submitters": 7,
+      "closed_results": 73,
+      "all_results": 73
+     },
+     {
+      "round": "v1.3",
+      "date": "2025-01-04",
+      "dated": false,
+      "closed_submitters": 4,
+      "closed_results": 43,
+      "all_results": 43
+     },
+     {
+      "round": "v1.4",
+      "date": "2025-09-23",
+      "dated": false,
+      "closed_submitters": 8,
+      "closed_results": 86,
+      "all_results": 87
+     }
+    ],
+    "client": [
+     {
+      "round": "v0.5",
+      "date": "2024-12-10",
+      "dated": true
+     },
+     {
+      "round": "v0.6",
+      "date": "2025-04-28",
+      "dated": true
+     },
+     {
+      "round": "v1.0",
+      "date": "2025-07-30",
+      "dated": true
+     },
+     {
+      "round": "v1.5",
+      "date": "2025-11-17",
+      "dated": true
+     },
+     {
+      "round": "v1.6",
+      "date": "2026-04-06",
+      "dated": true
+     },
+     {
+      "round": "v1.6.1",
+      "date": "2026-04-20",
+      "dated": true
+     },
+     {
+      "round": "v2.0",
+      "date": "2026-08-18",
+      "dated": true
+     },
+     {
+      "round": "v2.0.1",
+      "date": "2026-09-24",
+      "dated": true
+     }
+    ]
+   },
+   "kind": "count",
+   "note": "dot area = closed_results (distinct Closed results in that round, closed_results_by_lane_round; Endpoints: all curves, it has no division field); Training, HPC and Storage dates = master Tableau Publish Date where present (dated), else file date drawn as undated; all_results and closed_submitters kept for other scripts; Inference v0.5 is drawn as one trunk node because its public rows are incomplete and edge-only"
+  },
+  "suites_in_corpus": {
+   "value": [
+    "Training",
+    "Inference",
+    "HPC",
+    "Storage",
+    "Mobile",
+    "Tiny",
+    "Automotive",
+    "AlgoPerf",
+    "Client",
+    "Endpoints"
+   ],
+   "kind": "count",
+   "note": "suites with a raw file under data/raw"
+  },
+  "n_suites": {
+   "value": 10,
+   "kind": "count"
+  },
+  "span_years_training": {
+   "value": 7.92,
+   "kind": "derived",
+   "note": "first to last Training release_date, days/365.25"
+  },
+  "span_years_inference": {
+   "value": 6.86,
+   "kind": "derived"
+  },
+  "edge_contraction": {
+   "value": {
+    "peak_rows_round": "v2.0",
+    "peak_rows": 676,
+    "peak_submitters": 13,
+    "last_round": "v6.1",
+    "last_rows": 19,
+    "last_submitters": 4,
+    "max_submitters": 13
+   },
+   "kind": "count",
+   "filter": "closed, track contains edge",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "dc_growth": {
+   "value": {
+    "first_round": "v0.7",
+    "first": 14,
+    "last_round": "v6.1",
+    "last": 29,
+    "max": 29
+   },
+   "kind": "count",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "trn_growth": {
+   "value": {
+    "first": 3,
+    "last": 25,
+    "max": 25
+   },
+   "kind": "count",
+   "source": "training/mlperf_training_all_versions.csv"
+  },
+  "sto_growth": {
+   "value": {
+    "first": 5,
+    "max": 26,
+    "last": 19
+   },
+   "kind": "count"
+  },
+  "div_orgs": {
+   "value": {
+    "overall_raw_distinct": 200,
+    "overall_normalized": 185,
+    "overall_normalized_incl_endpoints": 186,
+    "by_suite_raw_distinct": {
+     "inference": 95,
+     "training": 67,
+     "hpc": 12,
+     "storage": 47,
+     "mobile": 9,
+     "tiny": 28,
+     "automotive": 2,
+     "algoperf": 7
+    },
+    "by_suite_normalized": {
+     "inference": 89,
+     "training": 65,
+     "hpc": 12,
+     "storage": 46,
+     "mobile": 8,
+     "tiny": 26,
+     "automotive": 2,
+     "algoperf": 7
+    },
+    "endpoints_raw_distinct": 6,
+    "endpoints_normalized": 6,
+    "endpoints_not_in_other_suites": 1,
+    "in_2_or_more_suites": 50,
+    "in_3_or_more_suites": 18,
+    "max_suites_one_org": 5,
+    "algoperf_rows_without_organization": 2
+   },
+   "kind": "count",
+   "filter": "rows behind corpus_results_total (all divisions; Training deduplicated; Closed 'Reference' and 'Harvard (Reference)' rows excluded); organization column per suite in METHOD.md; norm_org spelling rule",
+   "source": "inference, training (deduplicated), hpc, storage, mobile, tiny, automotive, algoperf (+ endpoints where stated)",
+   "note": "distinct submitter names, not companies: joint-submission strings count as their own names; renamed or differently named units of one firm stay separate; AlgoPerf 'Organizations' strings list co-authoring institutions; the anonymous Endpoints 'org' counts as one name"
+  },
+  "div_orgs_joint": {
+   "value": {
+    "joint_strings_in_corpus": 29,
+    "overall_normalized_joint_dropped": 158,
+    "overall_normalized_joint_split": 174
+   },
+   "kind": "count",
+   "filter": "raw organization strings in the authors' joint list (JOINT, TRN_JOINT, DIV_JOINT_EXTRA in analysis.py)",
+   "source": "inference, training (deduplicated), hpc, storage, mobile, tiny, automotive, algoperf (+ endpoints where stated)",
+   "note": "sensitivity for div_orgs.overall_normalized: drop removes joint strings; split credits each partner"
+  },
+  "div_systems": {
+   "value": {
+    "overall_names": 2270,
+    "overall_org_name_pairs": 2373,
+    "overall_org_name_pairs_incl_endpoints": 2388,
+    "by_suite_names": {
+     "inference": 1114,
+     "training": 789,
+     "hpc": 54,
+     "storage": 214,
+     "mobile": 35,
+     "tiny": 93,
+     "automotive": 3
+    },
+    "by_suite_org_name_pairs": {
+     "inference": 1189,
+     "training": 799,
+     "hpc": 56,
+     "storage": 214,
+     "mobile": 35,
+     "tiny": 104,
+     "automotive": 3
+    },
+    "endpoints_names": 16,
+    "endpoints_org_name_pairs": 17,
+    "pairs_in_2_or_more_suites": 27
+   },
+   "kind": "count",
+   "filter": "system-name column per suite (METHOD.md); norm_l1 on the name, norm_org on the submitter",
+   "source": "inference, training (deduplicated), hpc, storage, mobile, tiny, automotive, algoperf (+ endpoints where stated)",
+   "note": "a system is a submitter-declared configuration name; names often encode node count, accelerator count or software version, so one machine can appear under several names. AlgoPerf has no system field"
+  },
+  "div_accelerators": {
+   "value": {
+    "overall_l1": 269,
+    "overall_l2": 175,
+    "overall_l1_excl_mobile_tiny": 228,
+    "overall_l2_excl_mobile_tiny": 141,
+    "by_suite_l1": {
+     "inference": 177,
+     "training": 77,
+     "hpc": 12,
+     "mobile": 16,
+     "tiny": 25,
+     "automotive": 2
+    },
+    "by_suite_l2": {
+     "inference": 120,
+     "training": 39,
+     "hpc": 5,
+     "mobile": 14,
+     "tiny": 20,
+     "automotive": 2
+    },
+    "row_coverage": {
+     "inference": {
+      "with_accelerator_string": 13972,
+      "rows": 63763
+     },
+     "training": {
+      "with_accelerator_string": 2655,
+      "rows": 2740
+     },
+     "hpc": {
+      "with_accelerator_string": 130,
+      "rows": 165
+     },
+     "mobile": {
+      "with_accelerator_string": 292,
+      "rows": 292
+     },
+     "tiny": {
+      "with_accelerator_string": 209,
+      "rows": 655
+     },
+     "automotive": {
+      "with_accelerator_string": 3,
+      "rows": 9
+     }
+    }
+   },
+   "kind": "count",
+   "filter": "accelerator-name column per suite (METHOD.md); l1 = norm_l1 (case, marks, punctuation); l2 = acc_l2 (also drops memory size, wattage, clock, form factor, partition annotations and company words)",
+   "source": "inference, training (deduplicated), hpc, storage, mobile, tiny, automotive, algoperf (+ endpoints where stated)",
+   "note": "distinct accelerator name strings, not distinct chips: l1 keeps SKU, memory and partition variants apart (upper bound); l2 merges most of them. Strings for mixed systems count as their own string. Rows without a string (CPU-only or not recorded; the two cannot be told apart) are not counted. Mobile strings are often unit lists ('NPU; CPU; GPU'); Storage's simulated accelerator is not hardware and is excluded"
+  },
+  "div_host_processors": {
+   "value": {
+    "overall_l1": 464,
+    "overall_l2": 372,
+    "by_suite_l1": {
+     "inference": 340,
+     "training": 128,
+     "hpc": 17,
+     "mobile": 28,
+     "tiny": 42,
+     "automotive": 3
+    },
+    "by_suite_l2": {
+     "inference": 276,
+     "training": 106,
+     "hpc": 14,
+     "mobile": 28,
+     "tiny": 39,
+     "automotive": 3
+    }
+   },
+   "kind": "count",
+   "filter": "host-processor column per suite (METHOD.md); l1 = norm_l1; l2 = cpu_l2",
+   "source": "inference, training (deduplicated), hpc, storage, mobile, tiny, automotive, algoperf (+ endpoints where stated)",
+   "note": "distinct host-processor name strings; l1 is an upper bound (clock and spelling variants stay apart). Mobile and Tiny name the SoC or microcontroller here. Storage has no host-processor field"
+  },
+  "div_accelerators_per_system": {
+   "value": {
+    "overall_min": 1,
+    "overall_max": 11616,
+    "by_suite": {
+     "inference": {
+      "min": 1,
+      "max": 512,
+      "rows_gt0": 13960,
+      "rows_zero": 8842,
+      "rows_missing": 40961
+     },
+     "training_accelerator_count": {
+      "min": 2,
+      "max": 11616,
+      "rows_gt0": 1228,
+      "rows_zero": 0,
+      "rows_missing": 1512
+     },
+     "training_with_fallback": {
+      "min": 1,
+      "max": 11616,
+      "rows_gt0": 2655,
+      "rows_zero": 36,
+      "rows_missing": 49
+     },
+     "hpc": {
+      "min": 36,
+      "max": 5120,
+      "rows_gt0": 130,
+      "rows_zero": 35,
+      "rows_missing": 0
+     },
+     "automotive": {
+      "min": 1,
+      "max": 2,
+      "rows_gt0": 3,
+      "rows_zero": 0,
+      "rows_missing": 6
+     }
+    },
+    "storage_simulated_accelerators": {
+     "min": 1,
+     "max": 1024
+    }
+   },
+   "kind": "count",
+   "filter": "inference total_accelerators; training accelerator_count, falling back to accelerators_per_node only on rows with no nodes value (older rounds store the system total there); hpc accelerators_per_node (holds the system total; e.g. a system named n512 on 8-GPU nodes lists 4096); automotive a#; values > 0",
+   "source": "inference, training (deduplicated), hpc, storage, mobile, tiny, automotive, algoperf (+ endpoints where stated)",
+   "note": "Mobile and Tiny list Total Accelerators = 1 on every row, including Tiny rows that name no accelerator, so they are left out of the range. Storage counts simulated accelerators (load generators), reported separately"
+  },
+  "div_accelerator_vendors": {
+   "value": {
+    "vendors_as_named": 20,
+    "vendors_owner_merged": 18,
+    "vendors_inference_training_hpc_automotive": 17,
+    "accelerator_strings": 280,
+    "strings_unattributed": 28,
+    "strings_multi_vendor": 5,
+    "product_words_rejected_no_cooccurrence": 6
+   },
+   "kind": "constructed",
+   "field_kinds": {
+    "vendors_as_named": "count",
+    "vendors_owner_merged": "count",
+    "vendors_inference_training_hpc_automotive": "count",
+    "accelerator_strings": "count",
+    "strings_unattributed": "count",
+    "strings_multi_vendor": "count",
+    "product_words_rejected_no_cooccurrence": "count"
+   },
+   "filter": "distinct accelerator strings (lowercased, ASCII) of all suites in ACC_COL; attribution by VENDOR_NAMES and by VENDOR_LINES words admitted only when they co-occur with the company name in some string",
+   "source": "inference, training (deduplicated), hpc, storage, mobile, tiny, automotive, algoperf (+ endpoints where stated)",
+   "note": "lower bound: unattributed strings (generic unit lists, part numbers, brands never written with a company name) add no vendor. vendors_owner_merged folds two acquired companies into their acquirers. Vendor names are not recorded here by design (the paper prints no vendor names)"
+  },
+  "div_software": {
+   "value": {
+    "overall_l1": 732,
+    "overall_l2": 395,
+    "by_suite_l1": {
+     "inference": 370,
+     "training": 294,
+     "hpc": 21,
+     "mobile": 21,
+     "tiny": 40,
+     "automotive": 3,
+     "algoperf": 2
+    },
+    "by_suite_l2": {
+     "inference": 184,
+     "training": 165,
+     "hpc": 10,
+     "mobile": 19,
+     "tiny": 32,
+     "automotive": 3,
+     "algoperf": 2
+    }
+   },
+   "kind": "count",
+   "filter": "software column per suite (METHOD.md); l1 = norm_l1 (each version-specific stack string); l2 = sw_l2 (version tokens dropped, token order ignored)",
+   "source": "inference, training (deduplicated), hpc, storage, mobile, tiny, automotive, algoperf (+ endpoints where stated)",
+   "note": "distinct software-stack strings, not distinct frameworks: a string names a stack (framework, runtime, compiler, library versions), written freely by the submitter. Storage has no software field"
+  },
+  "div_workloads": {
+   "value": {
+    "by_suite": {
+     "inference": 28,
+     "training": 24,
+     "hpc": 4,
+     "storage": 12,
+     "mobile": 9,
+     "tiny": 6,
+     "automotive": 3,
+     "algoperf": 14
+    },
+    "endpoints": 6,
+    "sum_over_suites": 100,
+    "sum_over_suites_incl_endpoints": 106,
+    "cross_suite_distinct_names": 82,
+    "algoperf_datasets": 6
+   },
+   "kind": "count",
+   "filter": "inference INF_FAMILY families; training families (TRN_FAMILY); hpc benchmark; storage (workload_category, workload); mobile Model MLC with MOB_ALIAS; tiny Model MLC; automotive Model; algoperf workload columns; endpoints ep_family",
+   "source": "inference, training (deduplicated), hpc, storage, mobile, tiny, automotive, algoperf (+ endpoints where stated)",
+   "note": "cross_suite_distinct_names merges only names identical after wl_norm (one alias, 3dunet = unet3d), so the same model under different spellings in two suites counts twice: an upper bound. algoperf counts 14 workload columns (base workloads and their variants); algoperf_datasets groups them by first word"
+  },
+  "div_span": {
+   "value": {
+    "first_date": "2018-12-12",
+    "first_suite": "training",
+    "first_round": "v0.5",
+    "last_date": "2026-11-11",
+    "last_suite": "training",
+    "last_round": "v6.1",
+    "span_years": 7.92,
+    "rounds_by_suite": {
+     "training": 15,
+     "inference": 14,
+     "hpc": 4,
+     "storage": 4,
+     "mobile": 11,
+     "tiny": 7,
+     "automotive": 1,
+     "algoperf": 1
+    },
+    "rounds_total": 57,
+    "rounds_total_incl_endpoints": 59,
+    "dated_rounds": 46,
+    "client_releases": 8
+   },
+   "kind": "count",
+   "field_kinds": {
+    "first_date": "declared",
+    "first_suite": "declared",
+    "first_round": "declared",
+    "last_date": "declared",
+    "last_suite": "declared",
+    "last_round": "declared",
+    "span_years": "derived",
+    "rounds_by_suite": "count",
+    "rounds_total": "count",
+    "rounds_total_incl_endpoints": "count",
+    "dated_rounds": "count",
+    "client_releases": "count"
+   },
+   "formula": "span_years = (last_date - first_date).days / 365.25, rounded to 2 places",
+   "filter": "dates: release_date (training, inference, hpc, storage), Publish Date (mobile 4 of 11, tiny 5 of 7 rounds); AlgoPerf is one round with no date in its file; Endpoints rounds carry cohort labels, not dates",
+   "source": "inference, training (deduplicated), hpc, storage, mobile, tiny, automotive, algoperf (+ endpoints where stated)",
+   "note": "Client releases are software releases, not result rounds, and are not in rounds_total"
+  }
+ }
+}

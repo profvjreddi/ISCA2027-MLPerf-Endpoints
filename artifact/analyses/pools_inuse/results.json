@@ -1,0 +1,147 @@
+{
+ "manifest": {
+  "script": "artifact/analyses/pools_inuse/analysis.py",
+  "script_sha256": "fc1d97ccfbc3c8eff8b7452d2ff35d204390cc8bdf616f572114d1a8b73b8fd6",
+  "code_git_note": "script_sha256 identifies the code",
+  "command": "/usr/local/bin/python3 analysis.py",
+  "run_utc": "2026-12-02T23:08:25+00:00",
+  "python": "3.14.3",
+  "inputs": {
+   "artifact/analyses/endpoints/results.json": "d40fcbfc09549ced94450271bd892b84a71eb1254c3c68f89287922d9573df93",
+   "artifact/analyses/findings-curves/results.json": "24e766f13e1365700bc752cafd512b58c1aec4086ddd433c2e8f5e9a85abfd30"
+  }
+ },
+ "results": {
+  "fig7_curve_points": {
+   "value": [
+    {
+     "concurrency": 15,
+     "accelerators_in_pools": 48,
+     "trays_in_use": 12,
+     "system_tps": 1564.2610302714024
+    },
+    {
+     "concurrency": 18,
+     "accelerators_in_pools": 32,
+     "trays_in_use": 8,
+     "system_tps": 1718.921565690757
+    },
+    {
+     "concurrency": 40,
+     "accelerators_in_pools": 48,
+     "trays_in_use": 12,
+     "system_tps": 3589.5204067568843
+    },
+    {
+     "concurrency": 48,
+     "accelerators_in_pools": 32,
+     "trays_in_use": 8,
+     "system_tps": 3607.4666178999214
+    },
+    {
+     "concurrency": 56,
+     "accelerators_in_pools": 48,
+     "trays_in_use": 12,
+     "system_tps": 4482.63466532978
+    },
+    {
+     "concurrency": 64,
+     "accelerators_in_pools": 32,
+     "trays_in_use": 8,
+     "system_tps": 4412.590495028011
+    },
+    {
+     "concurrency": 96,
+     "accelerators_in_pools": 32,
+     "trays_in_use": 8,
+     "system_tps": 5569.614194819815
+    },
+    {
+     "concurrency": 192,
+     "accelerators_in_pools": 48,
+     "trays_in_use": 12,
+     "system_tps": 9939.962546426532
+    },
+    {
+     "concurrency": 193,
+     "accelerators_in_pools": 32,
+     "trays_in_use": 8,
+     "system_tps": 9382.886561093937
+    },
+    {
+     "concurrency": 256,
+     "accelerators_in_pools": 32,
+     "trays_in_use": 8,
+     "system_tps": 11259.669687438587
+    },
+    {
+     "concurrency": 512,
+     "accelerators_in_pools": 32,
+     "trays_in_use": 8,
+     "system_tps": 16172.399654510598
+    },
+    {
+     "concurrency": 1024,
+     "accelerators_in_pools": 32,
+     "trays_in_use": 8,
+     "system_tps": 23260.78995870751
+    },
+    {
+     "concurrency": 1536,
+     "accelerators_in_pools": 32,
+     "trays_in_use": 8,
+     "system_tps": 25495.409136966493
+    }
+   ],
+   "kind": "derived",
+   "N": 13,
+   "filter": "Fig. 7 curve (findings-curves fig6b_series)",
+   "note": "accelerators_in_pools = sum of pools x accelerators per pool; equals trays_in_use x 4 on every point"
+  },
+  "fig7_provisioned_accelerators": {
+   "value": 48,
+   "kind": "count"
+  },
+  "fig7_rated_kw": {
+   "value": 151.33,
+   "kind": "metadata",
+   "note": "provisioned rating of the curve, endpoints table2_rows"
+  },
+  "fig7_points_below_provisioned": {
+   "value": 9,
+   "kind": "count",
+   "N": 13
+  },
+  "fig7_min_in_pools": {
+   "value": 32,
+   "kind": "count"
+  },
+  "fig7_top3_throughput_points_in_pools": {
+   "value": [
+    32,
+    32,
+    32
+   ],
+   "kind": "count",
+   "note": "accelerators in pools at the three highest-throughput points"
+  },
+  "all_v10_nodes_used_declared_points": {
+   "value": 85,
+   "kind": "count",
+   "N": 137,
+   "note": "copied from endpoints/results.json nodes_used_declared_points"
+  },
+  "all_v10_nodes_used_below_provisioned_points": {
+   "value": 26,
+   "kind": "count",
+   "N": 85,
+   "note": "copied from endpoints/results.json nodes_used_below_provisioned_points"
+  },
+  "all_v10_curves_nodes_used_varies": {
+   "value": 3,
+   "kind": "count",
+   "N": 8,
+   "note": "copied from endpoints/results.json curves_nodes_used_varies"
+  }
+ }
+}

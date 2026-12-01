@@ -1,0 +1,1589 @@
+{
+ "manifest": {
+  "script": "artifact/analyses/endpoints/analysis.py",
+  "script_sha256": "242f7f32d29f4a7c516ef76ab871d58d833eb5c942a5b03bae1065f8c21098c6",
+  "code_git_sha": null,
+  "code_git_note": "folder is not a git repository; script_sha256 identifies the code",
+  "command": "/usr/local/bin/python3 analysis.py",
+  "run_utc": "2026-12-02T23:06:12+00:00",
+  "python": "3.14.3",
+  "pandas": "3.0.5",
+  "pyyaml": "6.0.3",
+  "platform": "macOS-26.4-arm64-arm-64bit-Mach-O",
+  "seeds": "none (deterministic counts and rule arithmetic; no sampling)",
+  "inputs": {
+   "endpoints_v1.0_public": {
+    "path": "endpoints/mlperf_endpoints_v1.0_public.csv",
+    "sha256": "7d2663ed8598a2589ecbc1640114d55308d6d2d1f37a2d57bf5a86dec833b358"
+   },
+   "endpoints_v0.7_public": {
+    "path": "endpoints/mlperf_endpoints_v0.7_public.csv",
+    "sha256": "afbb5eadcfb5bfe073f3e51258c387ee1812c49326b82922385e705f4057cd89"
+   },
+   "endpoints_v1.0_system_power": {
+    "path": "endpoints/endpoints_v1.0_system_power.json",
+    "sha256": "6f626c35cc13bce078e732e4dca0b06cb2437d684c0fc3ff196ce543f7deed13"
+   },
+   "endpoints_rules": {
+    "path": "endpoints/endpoints_policies_endpoints_rules.md",
+    "sha256": "47aec0ea8687ba6fd16f34f513f1375bd5de8859912040a8dac6069379e35845"
+   },
+   "agentic_readme": {
+    "path": "endpoints/agentic_specs/endpoints_10_Agentic_Inference_README.md",
+    "sha256": "f1f1877f115031006d6b10cc3feb1f2c98c215fb1ad7f7137765ed828c273297"
+   },
+   "workload_matrix": {
+    "path": "hardware_specs/master_workload_pruning_matrix.csv",
+    "sha256": "b201034369cb62ef2aa8cbd0bb49441f0a016154564192e5947c11ce235ed534"
+   }
+  },
+  "point_tree": {
+   "path": "endpoints/endpoints_results_v1.0/",
+   "files_read": 685,
+   "tree_listing_sha256": "3a0f61d933b4b52b50ab53e4250eeeacbe0581514c389d6eb9b565bc4196b3cb"
+  }
+ },
+ "results": {
+  "n_points": {
+   "value": 137,
+   "kind": "count",
+   "source": "endpoints/mlperf_endpoints_v1.0_public.csv"
+  },
+  "n_curves": {
+   "value": 14,
+   "kind": "count",
+   "filter": "group by (cohort, submission_package, system)"
+  },
+  "points_by_cohort": {
+   "value": {
+    "2026-11-C0": 100,
+    "2026-11-C1": 37
+   },
+   "kind": "count"
+  },
+  "curves_by_cohort": {
+   "value": {
+    "2026-11-C0": 10,
+    "2026-11-C1": 4
+   },
+   "kind": "count"
+  },
+  "n_submitters": {
+   "value": 5,
+   "kind": "count",
+   "note": "submitter field as published; 'org' is the anonymous submitter label in the raw data"
+  },
+  "models": {
+   "value": [
+    "deepseek-r1",
+    "deepseek-v4_1-flash",
+    "gpt-oss-120b",
+    "kimi-k3",
+    "qwen3_6-35b-a3b"
+   ],
+   "kind": "metadata"
+  },
+  "n_models": {
+   "value": 5,
+   "kind": "count"
+  },
+  "n_agentic_points": {
+   "value": 119,
+   "kind": "count",
+   "filter": "dataset not in ['deepseek_r1_eval', 'mlperf_gpt_oss_performance']"
+  },
+  "n_single_turn_points": {
+   "value": 18,
+   "kind": "count"
+  },
+  "n_agentic_curves": {
+   "value": 12,
+   "kind": "count"
+  },
+  "divisions": {
+   "value": {
+    "Standardized": 137
+   },
+   "kind": "count"
+  },
+  "availability": {
+   "value": {
+    "Available": 137
+   },
+   "kind": "count"
+  },
+  "submitter_anonymization": {
+   "value": {
+    "NVIDIA": "Sub-A",
+    "Google": "Sub-B",
+    "Intel": "Sub-C",
+    "Krai": "Sub-D",
+    "org": "Sub-E"
+   },
+   "kind": "metadata",
+   "note": "audit only; the paper prints the Sub-X labels. Order rule: most curves first, then earliest cohort, then name"
+  },
+  "curves_by_anon_submitter": {
+   "value": {
+    "Sub-A": 6,
+    "Sub-B": 5,
+    "Sub-C": 1,
+    "Sub-D": 1,
+    "Sub-E": 1
+   },
+   "kind": "count"
+  },
+  "model_size_sources": {
+   "value": {
+    "Kimi K3": {
+     "architecture": "MoE + KDA/Gated MLA",
+     "parameters": "2.8T total / 104B active"
+    },
+    "Qwen3.6-35B-A3B": {
+     "architecture": "MoE + Gated DeltaNet/Attention",
+     "parameters": "35B total / 3B active"
+    },
+    "DeepSeek-V4.1-Flash": {
+     "architecture": "Multimodal MoE + CED/CSA2 + mHC",
+     "parameters": "552B backbone / 8B prefill, 16B decode active"
+    },
+    "Endpoints Serving: DeepSeek-R1 671B": {
+     "reference_model": "DeepSeek-R1 (671B MoE)",
+     "model_size": "671B (37B act)"
+    },
+    "Endpoints Serving: GPT-OSS-120B": {
+     "reference_model": "gpt-oss-120b (MoE)",
+     "model_size": "120B"
+    }
+   },
+   "kind": "metadata",
+   "source": "endpoints/agentic_specs/endpoints_10_Agentic_Inference_README.md (Supported Models table); hardware_specs/master_workload_pruning_matrix.csv"
+  },
+  "model_labels": {
+   "value": {
+    "deepseek-r1": "671B MoE, reasoning",
+    "gpt-oss-120b": "120B MoE",
+    "qwen3_6-35b-a3b": "35B MoE (3B active)",
+    "deepseek-v4_1-flash": "552B MoE",
+    "kimi-k3": "largest MoE"
+   },
+   "kind": "metadata",
+   "note": "Kimi size is printed in the agentic README (2.8T total / 104B active) but the authors' plan and the task bar it; the label stays 'largest MoE' pending an author decision"
+  },
+  "kimi_largest_by_readme": {
+   "value": true,
+   "kind": "derived",
+   "note": "checks that the unnamed model is in fact the largest by total parameters in raw text"
+  },
+  "agentic_routing_header_points": {
+   "value": 119,
+   "kind": "count",
+   "N": 119,
+   "filter": "config.yaml datasets[].agentic_inference.routing_headers non-empty"
+  },
+  "agentic_routing_header_names": {
+   "value": {
+    "X-Dynamo-Session-ID": 28,
+    "X-Session-ID": 91
+   },
+   "kind": "count",
+   "N": 119
+  },
+  "agentic_salt_points": {
+   "value": 119,
+   "kind": "count",
+   "N": 119
+  },
+  "agentic_tool_delay_points": {
+   "value": 119,
+   "kind": "count",
+   "N": 119
+  },
+  "agentic_stop_on_first_false_points": {
+   "value": 119,
+   "kind": "count",
+   "N": 119
+  },
+  "agentic_isl_measured_points": {
+   "value": 16,
+   "kind": "count",
+   "N": 119,
+   "filter": "config.yaml settings.metrics_isl == true"
+  },
+  "agentic_isl_measured_curves": {
+   "value": 2,
+   "kind": "count",
+   "N": 12
+  },
+  "agentic_isl_csv_nonzero_points": {
+   "value": 16,
+   "kind": "count",
+   "N": 119,
+   "note": "cross-check: public CSV input_tokens_mean > 0 (0.0 means not measured)"
+  },
+  "agentic_isl_mean_range_tokens": {
+   "value": [
+    60513.7,
+    80250.5
+   ],
+   "kind": "measured",
+   "N": 16,
+   "note": "client-tokenized mean input length per turn, per point"
+  },
+  "endpoint_url_kinds_points": {
+   "value": {
+    "loopback": 62,
+    "templated (address set at launch)": 39,
+    "host address": 36
+   },
+   "kind": "count",
+   "N": 137,
+   "filter": "config.yaml endpoint_config.endpoints; loopback = 127.0.0.1 or localhost"
+  },
+  "endpoint_url_kinds_curves": {
+   "value": {
+    "loopback": 6,
+    "host address": 4,
+    "templated (address set at launch)": 4
+   },
+   "kind": "count",
+   "N": 14
+  },
+  "spec_points": {
+   "value": 122,
+   "kind": "count",
+   "N": 137,
+   "filter": "point.yaml speculative_decoding non-null"
+  },
+  "spec_curves": {
+   "value": 12,
+   "kind": "count",
+   "N": 14
+  },
+  "multitray_points": {
+   "value": 64,
+   "kind": "count",
+   "N": 137,
+   "filter": "CSV nodes > 1 (node = accelerator tray)"
+  },
+  "multitray_disaggregated": {
+   "value": 64,
+   "kind": "count",
+   "N": 64
+  },
+  "singletray_points": {
+   "value": 73,
+   "kind": "count",
+   "N": 137
+  },
+  "singletray_disaggregated": {
+   "value": 0,
+   "kind": "count",
+   "N": 73
+  },
+  "multitray_scaleup_domain_sizes": {
+   "value": [
+    72
+   ],
+   "kind": "count",
+   "N": 64,
+   "filter": "accelerator_interconnect in system_desc.json, digits after 'NVL'"
+  },
+  "multitray_within_one_domain": {
+   "value": 64,
+   "kind": "count",
+   "N": 64,
+   "filter": "total accelerators <= scale-up domain size"
+  },
+  "multitray_max_accelerators": {
+   "value": 72,
+   "kind": "count"
+  },
+  "accelerator_points": {
+   "value": 130,
+   "kind": "count",
+   "N": 137,
+   "filter": "CSV total_accelerators > 0"
+  },
+  "points_disaggregated_field_stated": {
+   "value": 130,
+   "kind": "count",
+   "N": 137,
+   "filter": "system_desc.json disaggregated is not null"
+  },
+  "accelerator_points_disaggregated_field_stated": {
+   "value": 130,
+   "kind": "count",
+   "N": 130
+  },
+  "accelerator_points_interconnect_stated": {
+   "value": 130,
+   "kind": "count",
+   "N": 130,
+   "filter": "system_desc.json accelerator_interconnect non-empty"
+  },
+  "accelerator_points_interconnect_names_domain": {
+   "value": 121,
+   "kind": "count",
+   "N": 130,
+   "filter": "accelerator_interconnect text contains a domain size (NVL<digits>)"
+  },
+  "non_accelerator_points": {
+   "value": 7,
+   "kind": "count",
+   "N": 137
+  },
+  "nodes_used_declared_points": {
+   "value": 85,
+   "kind": "count",
+   "N": 137
+  },
+  "nodes_used_below_provisioned_points": {
+   "value": 26,
+   "kind": "count",
+   "N": 85
+  },
+  "curves_nodes_used_varies": {
+   "value": 3,
+   "kind": "count",
+   "N": 8
+  },
+  "target_cohorts_declared": {
+   "value": {
+    "2026-10-C1": 82,
+    "2026-11-C0": 55
+   },
+   "kind": "count",
+   "N": 137,
+   "note": "target_cohort in point.yaml; labels, not release dates"
+  },
+  "seed_sets": {
+   "value": {
+    "A": 137
+   },
+   "kind": "count",
+   "N": 137
+  },
+  "curves_target_cohort_2026_10_c1": {
+   "value": 8,
+   "kind": "count",
+   "N": 14,
+   "filter": "v1.0 curves with at least one point whose point.yaml target_cohort is 2026-10-C1",
+   "note": "target_cohort is the cohort a point was prepared for; the published cohort is the folder (2026-11-C0/C1)"
+  },
+  "result_summary_git_sha_null_points": {
+   "value": 103,
+   "kind": "count",
+   "N": 137,
+   "filter": "result_summary.json git_sha is null or absent",
+   "note": "by submitter (Sub-X labels): {\"Sub-B\": 46, \"Sub-C\": 7, \"Sub-A\": 43, \"Sub-E\": 7}"
+  },
+  "result_summary_git_sha_distinct": {
+   "value": 2,
+   "kind": "count",
+   "N": 34,
+   "filter": "distinct non-null git_sha values"
+  },
+  "sysdesc_weight_dtype_unnamed_curves": {
+   "value": 8,
+   "kind": "count",
+   "N": 14,
+   "filter": "curves none of whose points' system_desc.json weights.weight_dtype names a precision (null, empty, or 'unspecified')",
+   "note": "null on 7 curves, 'unspecified' on 1"
+  },
+  "timed_window_turn_share": {
+   "value": {
+    "min": 0.5538687121174991,
+    "median": 0.9240307797872862,
+    "max": 0.9939837278831545,
+    "points_with_share": 119
+   },
+   "kind": "measured",
+   "N": 119,
+   "filter": "multi-turn points; n_samples_completed / output_sequence_lengths_full_run.n_turns_counted in result_summary.json",
+   "note": "the timed window ends when the first simulated user finishes; turns issued after it are not in the published metrics"
+  },
+  "approved_agentic_checkpoint_revisions": {
+   "value": 8,
+   "kind": "count",
+   "source": "endpoints/agentic_specs/endpoints_10_Agentic_Inference_README.md"
+  },
+  "points_with_pinned_revision": {
+   "value": 137,
+   "kind": "count",
+   "N": 137,
+   "filter": "point.yaml link_to_model contains a 40-hex commit"
+  },
+  "agentic_points_revision_in_approved_list": {
+   "value": 119,
+   "kind": "count",
+   "N": 119
+  },
+  "agentic_points_no_revision_in_link": {
+   "value": 0,
+   "kind": "count",
+   "N": 119
+  },
+  "points_with_steady_state_block": {
+   "value": 0,
+   "kind": "count",
+   "N": 137,
+   "filter": "result_summary.json steady_state not null"
+  },
+  "result_summary_files_per_point": {
+   "value": [
+    1
+   ],
+   "kind": "count",
+   "N": 137,
+   "note": "each point directory holds one run summary; no repeat runs are published"
+  },
+  "points_with_steady_state_in_point_yaml": {
+   "value": 0,
+   "kind": "count",
+   "N": 137
+  },
+  "rules_version": {
+   "value": {
+    "version": "Version 1.0 Draft",
+    "date": "2026-05-05"
+   },
+   "kind": "metadata",
+   "source": "endpoints/endpoints_policies_endpoints_rules.md"
+  },
+  "rules_v1_open_date": {
+   "value": "2026-10-12",
+   "kind": "metadata"
+  },
+  "min_points": {
+   "value": {
+    "single_turn": 8,
+    "agentic": 7
+   },
+   "kind": "declared",
+   "source": "rules s5.3"
+  },
+  "min_duration_rule_s": {
+   "value": {
+    "single_turn": {
+     "c_le_32_s": 600,
+     "c_gt_32_s": 1200
+    },
+    "agentic": {
+     "c_le_32_s": 600,
+     "c_gt_32_s": 2400
+    }
+   },
+   "kind": "declared",
+   "source": "rules s6.2 (marked example values, subject to ratification)"
+  },
+  "accuracy_runs_required": {
+   "value": {
+    "single_turn": 5,
+    "agentic": 4
+   },
+   "kind": "declared",
+   "source": "rules s4.3"
+  },
+  "rules_sections_marked_tentative": {
+   "value": [
+    "2.2.1",
+    "2.9",
+    "2.9.3",
+    "2.9.4",
+    "2.9.5",
+    "2.9.6",
+    "2.9.9",
+    "4.1",
+    "4.2",
+    "4.5",
+    "5.7"
+   ],
+   "kind": "metadata",
+   "N": 83,
+   "note": "all numbered headings scanned; list is complete, not a subset"
+  },
+  "rules_sections_marked_tentative_count": {
+   "value": 11,
+   "kind": "count",
+   "N": 83
+  },
+  "rules_s6_work_in_progress": {
+   "value": true,
+   "kind": "metadata"
+  },
+  "rules_s2_9_8_tolerance_wip": {
+   "value": true,
+   "kind": "metadata"
+  },
+  "overhead_fraction": {
+   "value": {
+    "liquid": 0.3,
+    "air": 0.5
+   },
+   "kind": "declared",
+   "source": "rules s4.5.2 Power Model"
+  },
+  "overhead_percent": {
+   "value": {
+    "liquid": 30,
+    "air": 50
+   },
+   "kind": "derived",
+   "note": "overhead_fraction x 100 rounded to a whole percent, as printed in the Table I key"
+  },
+  "air_over_liquid_rating_factor": {
+   "value": 1.1538461538461537,
+   "kind": "derived",
+   "note": "identical components rated air vs liquid; ratio of (1+f)"
+  },
+  "appendix_d_defaults_used": {
+   "value": {
+    "accelerator_W": {
+     "B300": 1100,
+     "B200": 1000,
+     "GB300": 1400,
+     "GB200": 1200
+    },
+    "arm_le128_W": 300,
+    "nvlink_pJ_per_bit": 5.0
+   },
+   "kind": "declared"
+  },
+  "agentic_thresholds": {
+   "value": {
+    "Inline accuracy": {
+     "kimi-k3": 0.5832,
+     "qwen3_6-35b-a3b": 0.5586,
+     "deepseek-v4_1-flash": 0.5236
+    },
+    "SWE-bench accuracy": {
+     "kimi-k3": 0.935,
+     "qwen3_6-35b-a3b": 0.69,
+     "deepseek-v4_1-flash": 0.9640000000000001
+    }
+   },
+   "kind": "declared",
+   "source": "endpoints/agentic_specs/endpoints_10_Agentic_Inference_README.md Accuracy table"
+  },
+  "agentic_points_with_inline_score": {
+   "value": 119,
+   "kind": "count",
+   "N": 119
+  },
+  "agentic_points_inline_meets_threshold": {
+   "value": 119,
+   "kind": "count",
+   "N": 119
+  },
+  "agentic_inline_margin_min": {
+   "value": 0.00029999999999996696,
+   "kind": "derived",
+   "N": 119,
+   "note": "smallest (inline score - threshold), fraction units"
+  },
+  "agentic_curves_swe_runs": {
+   "value": {
+    "4": 12
+   },
+   "kind": "count",
+   "N": 12,
+   "filter": "swe_bench entries in accuracy_results.json across a curve's points"
+  },
+  "agentic_curves_swe_mean_meets_threshold": {
+   "value": 12,
+   "kind": "count",
+   "N": 12
+  },
+  "swe_tasks_per_run": {
+   "value": [
+    200
+   ],
+   "kind": "count"
+  },
+  "single_turn_points_with_accuracy_run": {
+   "value": 10,
+   "kind": "count",
+   "N": 18
+  },
+  "single_turn_accuracy_points_per_curve": {
+   "value": {
+    "1.0.0.deepseek-r1.deepseek_r1_eval.1": 5,
+    "1.0.0.gpt-oss-120b.mlperf_gpt_oss_performance.1": 5
+   },
+   "kind": "count"
+  },
+  "points_meeting_min_duration": {
+   "value": 136,
+   "kind": "derived",
+   "N": 137,
+   "note": "CSV duration_s (timed window) against the s6.2 example minimums; s6.2 is marked work in progress"
+  },
+  "points_below_min_duration_by_curve": {
+   "value": {
+    "Sub-B|1.0.0.gpt-oss-120b.mlperf_gpt_oss_performance.1": 1
+   },
+   "kind": "count"
+  },
+  "points_per_curve_range": {
+   "value": [
+    7,
+    16
+   ],
+   "kind": "count"
+  },
+  "min_concurrency_per_curve": {
+   "value": {
+    "min": 8,
+    "max": 32,
+    "curves_with_concurrency_1": 0
+   },
+   "kind": "count",
+   "N": 14,
+   "note": "lowest concurrency point of each curve; range across curves"
+  },
+  "regions_declared": {
+   "value": {
+    "high_concurrency": 64,
+    "med_concurrency": 39,
+    "low_concurrency": 15,
+    "low_latency": 14,
+    "submitters_choice": 5
+   },
+   "kind": "count",
+   "N": 137
+  },
+  "models_per_curve": {
+   "value": [
+    1
+   ],
+   "kind": "count",
+   "N": 14,
+   "note": "distinct models on one curve, over all curves"
+  },
+  "curves_per_model": {
+   "value": {
+    "120B MoE": 1,
+    "35B MoE (3B active)": 4,
+    "552B MoE": 4,
+    "671B MoE, reasoning": 1,
+    "largest MoE": 4
+   },
+   "kind": "count",
+   "N": 14
+  },
+  "rated_kw_recompute_mismatch": {
+   "value": 0,
+   "kind": "count",
+   "N": 7,
+   "note": "descriptors stating provisioned_power_kw that differ from the rule recompute"
+  },
+  "power_methods_by_curve": {
+   "value": {
+    "rack scaling": 6,
+    "component sum, default TDPs": 5,
+    "component sum, submitter-cited TDPs": 2,
+    "component sum, mixed cited/default TDPs": 1
+   },
+   "kind": "count",
+   "N": 14
+  },
+  "measured_power_curves": {
+   "value": 0,
+   "kind": "count",
+   "N": 14,
+   "note": "no system_power.json carries a measured value; no per-point power file exists"
+  },
+  "per_point_power_files": {
+   "value": 0,
+   "kind": "count",
+   "filter": "files matching *power* inside point dirs"
+  },
+  "rated_kw_range": {
+   "value": [
+    1.5,
+    151.82
+   ],
+   "kind": "rated",
+   "N": 14
+  },
+  "curves_without_stated_kw": {
+   "value": 7,
+   "kind": "count",
+   "N": 14,
+   "note": "descriptor leaves provisioned_power_kw empty; value here is the rule recompute"
+  },
+  "curves_with_stated_kw": {
+   "value": 7,
+   "kind": "count",
+   "N": 14,
+   "note": "descriptor states provisioned_power_kw; complement of curves_without_stated_kw"
+  },
+  "same_tray_rated_kw": {
+   "value": {
+    "component_sum": [
+     8.434,
+     8.436
+    ],
+    "rack_scaling": [
+     7.5
+    ]
+   },
+   "kind": "rated",
+   "note": "288 GB HBM3e 4-accelerator tray, per tray"
+  },
+  "same_tray_component_over_rack_scaling": {
+   "value": 1.1245866666666666,
+   "kind": "derived",
+   "note": "component sum with default TDPs (8.4344 kW/tray) over rack scaling (7.5000 kW/tray)"
+  },
+  "same_tray_pair_kw": {
+   "value": {
+    "component_sum_default_tdp": 8.4344,
+    "rack_scaling": 7.5
+   },
+   "kind": "rated"
+  },
+  "largest_rated": {
+   "value": {
+    "hbm4_48acc_kw": 151.33,
+    "hbm3e_72acc_kw": 151.82,
+    "hbm4_acc": 48,
+    "hbm3e_acc": 72,
+    "hbm4_method": "rack scaling",
+    "hbm3e_method": "component sum, default TDPs",
+    "hbm4_trays": 12,
+    "hbm4_rack_trays": 18,
+    "hbm4_rack_kw": 227.0,
+    "hbm3e_trays": 18
+   },
+   "kind": "rated",
+   "note": "the two ratings come from different Tier-3 methods; not a like-for-like hardware comparison. The HBM4 rating is rack scaling of hbm4_trays out of an hbm4_rack_trays-tray rack rated hbm4_rack_kw, so the 48-accelerator system is part of a rack, not a full rack"
+  },
+  "curves_point_power_varies": {
+   "value": 3,
+   "kind": "count",
+   "N": 14,
+   "note": "rules s4.5.3 point_power_kw = provisioned x (Y/N); varies only where nodes_used varies"
+  },
+  "curves_declaring_host_kv_tier": {
+   "value": 4,
+   "kind": "count",
+   "N": 14,
+   "filter": "host_cache_size > 0 in any submitted src config of the curve's package"
+  },
+  "host_kv_tier_gib_values": {
+   "value": [
+    104.0,
+    128.0,
+    160.0
+   ],
+   "kind": "count"
+  },
+  "host_kv_tier_models": {
+   "value": [
+    "kimi-k3"
+   ],
+   "kind": "metadata"
+  },
+  "host_kv_distinct_config_files": {
+   "value": {
+    "with_setting": 169,
+    "with_positive_tier": 160
+   },
+   "kind": "count",
+   "filter": "distinct file contents (SHA-256) under each package's src/ that set host_cache_size; positive = max setting > 0"
+  },
+  "curves_with_host_kv_zero_settings_too": {
+   "value": 3,
+   "kind": "count",
+   "N": 4,
+   "note": "configs do not map one-to-one to published points"
+  },
+  "curves_by_accelerator_class": {
+   "value": {
+    "288~GB HBM3e, 4 per tray, 72-way domain": 9,
+    "288~GB HBM4, 4 per tray, 72-way domain": 3,
+    "CPU only (2 sockets)": 1,
+    "141~GB HBM3e, 8 per server": 1
+   },
+   "kind": "count",
+   "N": 14
+  },
+  "corpus_concentration": {
+   "value": {
+    "curves_on_72way_domain_accelerators": 12,
+    "distinct_72way_domain_accelerator_classes": 2,
+    "curves_cpu_only": 1,
+    "curves_other_accelerator": 1,
+    "curves_top_submitter": 6,
+    "top_submitter": "Sub-A",
+    "n_curves": 14
+   },
+   "kind": "count",
+   "N": 14,
+   "note": "accelerator class as in Table 2 (Acc-1, Acc-2 are the two 72-way-domain classes); submitter anonymized"
+  },
+  "fig5_label_checks": {
+   "value": {
+    "two_week_cohort_in_raw": false,
+    "max_points_per_curve": 16,
+    "min_points_rule_agentic": 7,
+    "krai_r1024_timed_h": 4.3110298989027775,
+    "krai_r1024_timed_turns": 129730,
+    "krai_r1024_full_turns": 163224,
+    "krai_r1024_full_h": 5.315344444444445,
+    "krai_r1024_inline_score": 0.5313,
+    "krai_r1024_drain_turns": 33494,
+    "krai_r1024_drain_share": 0.20520266627456746,
+    "krai_r1024_endpoint_kind": "loopback",
+    "session_header_names": {
+     "X-Dynamo-Session-ID": 28,
+     "X-Session-ID": 91
+    },
+    "krai_r1024_concurrency": 1024,
+    "krai_r1024_total_accelerators": 8,
+    "krai_r1024_nodes": 1,
+    "krai_r1024_accelerator_memory_type": [
+     "HBM3e"
+    ],
+    "krai_r1024_timed_s": 15519.70763605,
+    "krai_r1024_full_s": 19135.24,
+    "krai_r1024_drain_s": 3615.532363950002,
+    "svg_mentions_two_week": false,
+    "svg_points_label": "7\u201316 points per curve",
+    "svg_points_label_absent_variant_c": true,
+    "svg_variant_c_labels": [
+     "MLPerf Inference",
+     "MLPerf Endpoints",
+     "one server (SUT)",
+     "LoadGen issues queries",
+     "from DRAM; timer here",
+     "model on accelerators",
+     "network outside",
+     "the timed path",
+     "service (SUT)",
+     "router",
+     "workers",
+     "KV tiers",
+     "HTTP",
+     "network, router and cache",
+     "on the timed path"
+    ],
+    "svg_variant_c_labels_present": {
+     "MLPerf Inference": true,
+     "MLPerf Endpoints": true,
+     "one server (SUT)": true,
+     "LoadGen issues queries": true,
+     "from DRAM; timer here": true,
+     "model on accelerators": true,
+     "network outside": true,
+     "the timed path": true,
+     "service (SUT)": true,
+     "router": true,
+     "workers": true,
+     "KV tiers": true,
+     "HTTP": true,
+     "network, router and cache": true,
+     "on the timed path": true
+    },
+    "svg_no_en_or_em_dash": true,
+    "svg_r1024_labels": {
+     "axis": "8-acc. HBM3e server, C=1,024",
+     "timed_h": "Timed window, 4.31 h",
+     "drain_h": "1.00 h",
+     "drain_share": "20.5% of all turns",
+     "inline_acc": "timed and untimed, 53.1%"
+    },
+    "svg_r1024_labels_absent_panel_b_cut": {
+     "axis": true,
+     "timed_h": true,
+     "drain_h": true,
+     "drain_share": true,
+     "inline_acc": true
+    }
+   },
+   "kind": "derived",
+   "source": "figures/fig5_endpoints_architecture.{svg,png} labels vs raw",
+   "note": "krai_r1024_concurrency (point.yaml), krai_r1024_total_accelerators, krai_r1024_nodes and krai_r1024_accelerator_memory_type (system_desc.json) are declared, not measured; timed/full/drain seconds are measured durations and their difference"
+  },
+  "table2_rows": {
+   "value": [
+    {
+     "cohort": "2026-11-C0",
+     "sub": "Sub-A",
+     "package": "1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.1",
+     "model": "deepseek-v4_1-flash",
+     "model_label": "552B MoE",
+     "workload": "multi-turn tool use",
+     "accel_class": "288~GB HBM3e, 4 per tray, 72-way domain",
+     "trays": 1,
+     "accelerators": 4,
+     "trays_used_range": [
+      1,
+      1
+     ],
+     "disagg_points": 0,
+     "spec_points": 9,
+     "points": 9,
+     "cmin": 16,
+     "cmax": 2048,
+     "isl_points": 0.0,
+     "power_method": "rack scaling",
+     "cooling": "liquid",
+     "rated_kw": 7.5,
+     "stated_kw": 7.5,
+     "mlc_estimated_tag": false,
+     "rated_kw_per_tray": 7.5,
+     "rack_trays": 18.0,
+     "rack_kw": 135.0,
+     "host_kv_tier": "none declared"
+    },
+    {
+     "cohort": "2026-11-C0",
+     "sub": "Sub-A",
+     "package": "1.0.0.kimi-k3.agentic_combined.1",
+     "model": "kimi-k3",
+     "model_label": "largest MoE",
+     "workload": "multi-turn tool use",
+     "accel_class": "288~GB HBM3e, 4 per tray, 72-way domain",
+     "trays": 12,
+     "accelerators": 48,
+     "trays_used_range": [
+      8,
+      12
+     ],
+     "disagg_points": 16,
+     "spec_points": 16,
+     "points": 16,
+     "cmin": 12,
+     "cmax": 1024,
+     "isl_points": 0.0,
+     "power_method": "rack scaling",
+     "cooling": "liquid",
+     "rated_kw": 90.0,
+     "stated_kw": 90.0,
+     "mlc_estimated_tag": false,
+     "rated_kw_per_tray": 7.5,
+     "rack_trays": 18.0,
+     "rack_kw": 135.0,
+     "host_kv_tier": "yes"
+    },
+    {
+     "cohort": "2026-11-C0",
+     "sub": "Sub-A",
+     "package": "1.0.0.kimi-k3.agentic_combined.2",
+     "model": "kimi-k3",
+     "model_label": "largest MoE",
+     "workload": "multi-turn tool use",
+     "accel_class": "288~GB HBM4, 4 per tray, 72-way domain",
+     "trays": 12,
+     "accelerators": 48,
+     "trays_used_range": [
+      8,
+      12
+     ],
+     "disagg_points": 13,
+     "spec_points": 13,
+     "points": 13,
+     "cmin": 15,
+     "cmax": 1536,
+     "isl_points": 0.0,
+     "power_method": "rack scaling",
+     "cooling": "liquid",
+     "rated_kw": 151.33,
+     "stated_kw": 151.33,
+     "mlc_estimated_tag": false,
+     "rated_kw_per_tray": 12.611,
+     "rack_trays": 18.0,
+     "rack_kw": 227.0,
+     "host_kv_tier": "yes"
+    },
+    {
+     "cohort": "2026-11-C0",
+     "sub": "Sub-A",
+     "package": "1.0.0.qwen3_6-35b-a3b.agentic_coding.1",
+     "model": "qwen3_6-35b-a3b",
+     "model_label": "35B MoE (3B active)",
+     "workload": "multi-turn tool use",
+     "accel_class": "288~GB HBM3e, 4 per tray, 72-way domain",
+     "trays": 1,
+     "accelerators": 4,
+     "trays_used_range": [
+      1,
+      1
+     ],
+     "disagg_points": 0,
+     "spec_points": 9,
+     "points": 9,
+     "cmin": 32,
+     "cmax": 768,
+     "isl_points": 0.0,
+     "power_method": "rack scaling",
+     "cooling": "liquid",
+     "rated_kw": 7.5,
+     "stated_kw": 7.5,
+     "mlc_estimated_tag": false,
+     "rated_kw_per_tray": 7.5,
+     "rack_trays": 18.0,
+     "rack_kw": 135.0,
+     "host_kv_tier": "none declared"
+    },
+    {
+     "cohort": "2026-11-C1",
+     "sub": "Sub-A",
+     "package": "1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.3",
+     "model": "deepseek-v4_1-flash",
+     "model_label": "552B MoE",
+     "workload": "multi-turn tool use",
+     "accel_class": "288~GB HBM4, 4 per tray, 72-way domain",
+     "trays": 1,
+     "accelerators": 4,
+     "trays_used_range": [
+      1,
+      1
+     ],
+     "disagg_points": 0,
+     "spec_points": 10,
+     "points": 10,
+     "cmin": 16,
+     "cmax": 3072,
+     "isl_points": 0.0,
+     "power_method": "rack scaling",
+     "cooling": "liquid",
+     "rated_kw": 12.61,
+     "stated_kw": 12.61,
+     "mlc_estimated_tag": false,
+     "rated_kw_per_tray": 12.611,
+     "rack_trays": 18.0,
+     "rack_kw": 227.0,
+     "host_kv_tier": "none declared"
+    },
+    {
+     "cohort": "2026-11-C1",
+     "sub": "Sub-A",
+     "package": "1.0.0.qwen3_6-35b-a3b.agentic_coding.2",
+     "model": "qwen3_6-35b-a3b",
+     "model_label": "35B MoE (3B active)",
+     "workload": "multi-turn tool use",
+     "accel_class": "288~GB HBM4, 4 per tray, 72-way domain",
+     "trays": 1,
+     "accelerators": 4,
+     "trays_used_range": [
+      1,
+      1
+     ],
+     "disagg_points": 0,
+     "spec_points": 11,
+     "points": 11,
+     "cmin": 32,
+     "cmax": 1024,
+     "isl_points": 0.0,
+     "power_method": "rack scaling",
+     "cooling": "liquid",
+     "rated_kw": 12.61,
+     "stated_kw": 12.61,
+     "mlc_estimated_tag": false,
+     "rated_kw_per_tray": 12.611,
+     "rack_trays": 18.0,
+     "rack_kw": 227.0,
+     "host_kv_tier": "none declared"
+    },
+    {
+     "cohort": "2026-11-C0",
+     "sub": "Sub-B",
+     "package": "1.0.0.deepseek-r1.deepseek_r1_eval.1",
+     "model": "deepseek-r1",
+     "model_label": "671B MoE, reasoning",
+     "workload": "single-turn",
+     "accel_class": "288~GB HBM3e, 4 per tray, 72-way domain",
+     "trays": 18,
+     "accelerators": 72,
+     "trays_used_range": null,
+     "disagg_points": 10,
+     "spec_points": 10,
+     "points": 10,
+     "cmin": 32,
+     "cmax": 8192,
+     "isl_points": null,
+     "power_method": "component sum, default TDPs",
+     "cooling": "liquid",
+     "rated_kw": 151.82,
+     "stated_kw": null,
+     "mlc_estimated_tag": null,
+     "rated_kw_per_tray": 8.434,
+     "rack_trays": null,
+     "rack_kw": null,
+     "host_kv_tier": "none declared"
+    },
+    {
+     "cohort": "2026-11-C0",
+     "sub": "Sub-B",
+     "package": "1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.2",
+     "model": "deepseek-v4_1-flash",
+     "model_label": "552B MoE",
+     "workload": "multi-turn tool use",
+     "accel_class": "288~GB HBM3e, 4 per tray, 72-way domain",
+     "trays": 1,
+     "accelerators": 4,
+     "trays_used_range": null,
+     "disagg_points": 0,
+     "spec_points": 9,
+     "points": 9,
+     "cmin": 16,
+     "cmax": 2048,
+     "isl_points": 0.0,
+     "power_method": "component sum, default TDPs",
+     "cooling": "liquid",
+     "rated_kw": 8.43,
+     "stated_kw": null,
+     "mlc_estimated_tag": null,
+     "rated_kw_per_tray": 8.434,
+     "rack_trays": null,
+     "rack_kw": null,
+     "host_kv_tier": "none declared"
+    },
+    {
+     "cohort": "2026-11-C0",
+     "sub": "Sub-B",
+     "package": "1.0.0.gpt-oss-120b.mlperf_gpt_oss_performance.1",
+     "model": "gpt-oss-120b",
+     "model_label": "120B MoE",
+     "workload": "single-turn",
+     "accel_class": "288~GB HBM3e, 4 per tray, 72-way domain",
+     "trays": 18,
+     "accelerators": 72,
+     "trays_used_range": null,
+     "disagg_points": 8,
+     "spec_points": 0,
+     "points": 8,
+     "cmin": 17,
+     "cmax": 22528,
+     "isl_points": null,
+     "power_method": "component sum, default TDPs",
+     "cooling": "liquid",
+     "rated_kw": 151.82,
+     "stated_kw": null,
+     "mlc_estimated_tag": null,
+     "rated_kw_per_tray": 8.434,
+     "rack_trays": null,
+     "rack_kw": null,
+     "host_kv_tier": "none declared"
+    },
+    {
+     "cohort": "2026-11-C0",
+     "sub": "Sub-B",
+     "package": "1.0.0.kimi-k3.mlperf_agentic_inference_dataset.1",
+     "model": "kimi-k3",
+     "model_label": "largest MoE",
+     "workload": "multi-turn tool use",
+     "accel_class": "288~GB HBM3e, 4 per tray, 72-way domain",
+     "trays": 8,
+     "accelerators": 32,
+     "trays_used_range": [
+      8,
+      8
+     ],
+     "disagg_points": 10,
+     "spec_points": 10,
+     "points": 10,
+     "cmin": 13,
+     "cmax": 1024,
+     "isl_points": 0.0,
+     "power_method": "component sum, default TDPs",
+     "cooling": "liquid",
+     "rated_kw": 67.48,
+     "stated_kw": null,
+     "mlc_estimated_tag": null,
+     "rated_kw_per_tray": 8.434,
+     "rack_trays": null,
+     "rack_kw": null,
+     "host_kv_tier": "yes"
+    },
+    {
+     "cohort": "2026-11-C0",
+     "sub": "Sub-B",
+     "package": "1.0.0.qwen3_6-35b-a3b.mlperf_agentic_inference_dataset.1",
+     "model": "qwen3_6-35b-a3b",
+     "model_label": "35B MoE (3B active)",
+     "workload": "multi-turn tool use",
+     "accel_class": "288~GB HBM3e, 4 per tray, 72-way domain",
+     "trays": 1,
+     "accelerators": 4,
+     "trays_used_range": null,
+     "disagg_points": 0,
+     "spec_points": 9,
+     "points": 9,
+     "cmin": 32,
+     "cmax": 768,
+     "isl_points": 0.0,
+     "power_method": "component sum, default TDPs",
+     "cooling": "liquid",
+     "rated_kw": 8.43,
+     "stated_kw": null,
+     "mlc_estimated_tag": null,
+     "rated_kw_per_tray": 8.434,
+     "rack_trays": null,
+     "rack_kw": null,
+     "host_kv_tier": "none declared"
+    },
+    {
+     "cohort": "2026-11-C0",
+     "sub": "Sub-C",
+     "package": "1.0.0.qwen3_6-35b-a3b.agentic_combined.1",
+     "model": "qwen3_6-35b-a3b",
+     "model_label": "35B MoE (3B active)",
+     "workload": "multi-turn tool use",
+     "accel_class": "CPU only (2 sockets)",
+     "trays": 1,
+     "accelerators": 0,
+     "trays_used_range": null,
+     "disagg_points": 0,
+     "spec_points": 0,
+     "points": 7,
+     "cmin": 8,
+     "cmax": 256,
+     "isl_points": 7.0,
+     "power_method": "component sum, submitter-cited TDPs",
+     "cooling": "air",
+     "rated_kw": 1.5,
+     "stated_kw": null,
+     "mlc_estimated_tag": null,
+     "rated_kw_per_tray": 1.5,
+     "rack_trays": null,
+     "rack_kw": null,
+     "host_kv_tier": "none declared"
+    },
+    {
+     "cohort": "2026-11-C1",
+     "sub": "Sub-D",
+     "package": "1.0.0.deepseek-v4_1-flash.agentic_combined.1",
+     "model": "deepseek-v4_1-flash",
+     "model_label": "552B MoE",
+     "workload": "multi-turn tool use",
+     "accel_class": "141~GB HBM3e, 8 per server",
+     "trays": 1,
+     "accelerators": 8,
+     "trays_used_range": null,
+     "disagg_points": 0,
+     "spec_points": 9,
+     "points": 9,
+     "cmin": 32,
+     "cmax": 1024,
+     "isl_points": 9.0,
+     "power_method": "component sum, submitter-cited TDPs",
+     "cooling": "air",
+     "rated_kw": 9.73,
+     "stated_kw": null,
+     "mlc_estimated_tag": null,
+     "rated_kw_per_tray": 9.732,
+     "rack_trays": null,
+     "rack_kw": null,
+     "host_kv_tier": "none declared"
+    },
+    {
+     "cohort": "2026-11-C1",
+     "sub": "Sub-E",
+     "package": "1.0.1.kimi-k3.agentic_combined.2",
+     "model": "kimi-k3",
+     "model_label": "largest MoE",
+     "workload": "multi-turn tool use",
+     "accel_class": "288~GB HBM3e, 4 per tray, 72-way domain",
+     "trays": 12,
+     "accelerators": 48,
+     "trays_used_range": [
+      8,
+      12
+     ],
+     "disagg_points": 7,
+     "spec_points": 7,
+     "points": 7,
+     "cmin": 12,
+     "cmax": 1024,
+     "isl_points": 0.0,
+     "power_method": "component sum, mixed cited/default TDPs",
+     "cooling": "liquid",
+     "rated_kw": 101.23,
+     "stated_kw": 101.23,
+     "mlc_estimated_tag": true,
+     "rated_kw_per_tray": 8.436,
+     "rack_trays": null,
+     "rack_kw": null,
+     "host_kv_tier": "yes"
+    }
+   ],
+   "kind": "mixed",
+   "N": 14,
+   "note": "rated_kw is rated (Tier-3 rule); points/flags are counts of published declarations"
+  },
+  "table2_submitter_raw_for_audit": {
+   "value": {
+    "1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.1|2026-11-C0": "NVIDIA",
+    "1.0.0.kimi-k3.agentic_combined.1|2026-11-C0": "NVIDIA",
+    "1.0.0.kimi-k3.agentic_combined.2|2026-11-C0": "NVIDIA",
+    "1.0.0.qwen3_6-35b-a3b.agentic_coding.1|2026-11-C0": "NVIDIA",
+    "1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.3|2026-11-C1": "NVIDIA",
+    "1.0.0.qwen3_6-35b-a3b.agentic_coding.2|2026-11-C1": "NVIDIA",
+    "1.0.0.deepseek-r1.deepseek_r1_eval.1|2026-11-C0": "Google",
+    "1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.2|2026-11-C0": "Google",
+    "1.0.0.gpt-oss-120b.mlperf_gpt_oss_performance.1|2026-11-C0": "Google",
+    "1.0.0.kimi-k3.mlperf_agentic_inference_dataset.1|2026-11-C0": "Google",
+    "1.0.0.qwen3_6-35b-a3b.mlperf_agentic_inference_dataset.1|2026-11-C0": "Google",
+    "1.0.0.qwen3_6-35b-a3b.agentic_combined.1|2026-11-C0": "Intel",
+    "1.0.0.deepseek-v4_1-flash.agentic_combined.1|2026-11-C1": "Krai",
+    "1.0.1.kimi-k3.agentic_combined.2|2026-11-C1": "org"
+   },
+   "kind": "metadata",
+   "note": "audit only; never printed"
+  },
+  "display_names": {
+   "value": {
+    "models": {
+     "qwen3_6-35b-a3b": {
+      "public_name": "Qwen3.6-35B-A3B",
+      "short": "Qwen3.6",
+      "label_before_round15": "35B MoE (3B active)",
+      "source": "README Supported Models row 'Qwen3.6-35B-A3B'"
+     },
+     "deepseek-v4_1-flash": {
+      "public_name": "DeepSeek-V4.1-Flash",
+      "short": "DeepSeek-V4.1",
+      "label_before_round15": "552B MoE",
+      "source": "README Supported Models row 'DeepSeek-V4.1-Flash'"
+     },
+     "kimi-k3": {
+      "public_name": "Kimi K3",
+      "short": "Kimi K3",
+      "label_before_round15": "largest MoE",
+      "source": "README Supported Models row 'Kimi K3'"
+     },
+     "deepseek-r1": {
+      "public_name": "DeepSeek-R1",
+      "short": "DeepSeek-R1",
+      "label_before_round15": "671B MoE, reasoning",
+      "source": "workload matrix Reference_Model 'DeepSeek-R1 (671B MoE)'"
+     },
+     "gpt-oss-120b": {
+      "public_name": "GPT-OSS-120B",
+      "short": "GPT-OSS",
+      "label_before_round15": "120B MoE",
+      "source": "workload matrix Workload 'Endpoints Serving: GPT-OSS-120B'"
+     }
+    },
+    "accelerator_classes": {
+     "288~GB HBM3e, 4 per tray, 72-way domain": {
+      "descriptor": "HBM3e rack-scale GPU tray",
+      "short": "HBM3e tray",
+      "curves_with_gpu_in_every_system_desc": 9,
+      "curves": 9
+     },
+     "288~GB HBM4, 4 per tray, 72-way domain": {
+      "descriptor": "HBM4 rack-scale GPU tray",
+      "short": "HBM4 tray",
+      "curves_with_gpu_in_every_system_desc": 3,
+      "curves": 3
+     },
+     "CPU only (2 sockets)": {
+      "descriptor": "two-socket CPU server",
+      "short": "CPU server",
+      "curves_with_gpu_in_every_system_desc": 0,
+      "curves": 1
+     },
+     "141~GB HBM3e, 8 per server": {
+      "descriptor": "eight-GPU HBM3e server",
+      "short": "HBM3e server",
+      "curves_with_gpu_in_every_system_desc": 1,
+      "curves": 1
+     }
+    }
+   },
+   "kind": "metadata",
+   "N": 14,
+   "note": "public model names from raw text; hardware by technology (memory type, packaging, domain), no vendor or product names; Acc-k codes stay as internal keys"
+  },
+  "point_memory_use_fields": {
+   "value": {
+    "files_scanned": 192,
+    "distinct_key_paths": 215,
+    "key_paths_matching": [],
+    "csv_columns_matching": []
+   },
+   "kind": "count",
+   "filter": "per-point result_summary.json and final_snapshot.json outside src/; public v1.0 CSV header; match = key segment contains mem, hbm, dram or kv (case-insensitive)",
+   "note": "an empty match list means no per-point measured field reports memory or KV-cache use"
+  },
+  "point_division_by_release": {
+   "value": {
+    "v0.7": {
+     "Standardized": 100
+    },
+    "v1.0": {
+     "Standardized": 137
+    }
+   },
+   "kind": "declared",
+   "source": "system_desc.json division of every published point (v0.7 via the v0.7 CSV source_url; v1.0 via source_path)"
+  },
+  "point_status_by_release": {
+   "value": {
+    "v0.7": {
+     "Available": 100
+    },
+    "v1.0": {
+     "Available": 137
+    }
+   },
+   "kind": "declared",
+   "source": "system_desc.json system_availability_status of every published point"
+  },
+  "point_client_scenario_by_release": {
+   "value": {
+    "v0.7": {
+     "not recorded": 91,
+     "CoP": 9
+    },
+    "v1.0": {
+     "not recorded": 137
+    }
+   },
+   "kind": "declared",
+   "filter": "system_desc.json fields scenario, client_scenario, deployment_scenario; 'not recorded' when none is present",
+   "note": "no per-point file names Client over Network; v1.0 opens Client on Prem only by design (Submitter's Guide, artifact/sources/SUBMITTERS_GUIDE_NOTES.md item 1), so the v1.0 scenario is the guide's, not a field"
+  },
+  "rules_system_desc_fields_scenario": {
+   "value": {
+    "n_fields": 51,
+    "scenario_fields": []
+   },
+   "kind": "declared",
+   "source": "endpoints/endpoints_policies_endpoints_rules.md section 8.2 field table",
+   "note": "an empty scenario_fields list means the v1.0 system description defines no client-scenario field"
+  },
+  "point_workload_type_by_release": {
+   "value": {
+    "v0.7": {
+     "single-turn": 100
+    },
+    "v1.0": {
+     "multi-turn": 119,
+     "single-turn": 18
+    }
+   },
+   "kind": "declared",
+   "filter": "point.yaml runtime_settings.load_pattern: agentic_inference -> multi-turn, concurrency -> single-turn"
+  },
+  "curve_workload_type_by_release": {
+   "value": {
+    "v0.7": {
+     "single-turn": 10
+    },
+    "v1.0": {
+     "multi-turn": 12,
+     "single-turn": 2
+    }
+   },
+   "kind": "count",
+   "note": "curve = (submitter, system, model) in v0.7 and (cohort, submission_package, system) in v1.0; every curve has one load pattern"
+  },
+  "dimension_cells": {
+   "value": {
+    "v0.7": {
+     "Standardized|CoP|Available": {
+      "curves": 1,
+      "points": 9
+     },
+     "Standardized|not recorded|Available": {
+      "curves": 9,
+      "points": 91
+     }
+    },
+    "v1.0": {
+     "Standardized|not recorded|Available": {
+      "curves": 14,
+      "points": 137
+     }
+    }
+   },
+   "kind": "count",
+   "note": "cell key = division|client scenario as recorded|publication status"
+  },
+  "v07_files_with_multiturn_marker": {
+   "value": {
+    "n": 0,
+    "of": 692
+   },
+   "kind": "count",
+   "filter": "v0.7 .json/.yaml files outside src/ containing agentic, multi_turn, e2e_avg_interactivity or X-Session-ID"
+  },
+  "e2e_interactivity_equals_osl_over_client_latency_points": {
+   "value": 137,
+   "kind": "count",
+   "N": 137,
+   "filter": "result_summary e2e_avg_interactivity == output_sequence_lengths.total / (latency.total / 1e9), rel tol 1e-9",
+   "note": "the published per-user rate is total output tokens over the summed per-sample latency the client records"
+  },
+  "tps_equals_osl_over_client_duration_points": {
+   "value": 137,
+   "kind": "count",
+   "N": 137,
+   "filter": "result_summary tps == output_sequence_lengths.total / (duration_ns / 1e9), rel tol 1e-9"
+  },
+  "client_snapshot_matches_summary_points": {
+   "value": {
+    "match": 55,
+    "points_with_snapshot": 55
+   },
+   "kind": "count",
+   "N": 137,
+   "filter": "metrics/final_snapshot.json sample_latency_ns.total, tracked_duration_ns, osl.total equal the result_summary values",
+   "note": "final_snapshot.json is the client's metrics-collector state; present for only some points"
+  },
+  "agentic_points_steady_state_disabled": {
+   "value": 119,
+   "kind": "count",
+   "N": 119,
+   "filter": "config.yaml settings.steady_state == {enabled: false}, multi-turn points"
+  },
+  "single_turn_points_steady_state_setting_absent": {
+   "value": 18,
+   "kind": "count",
+   "N": 18,
+   "filter": "config.yaml has no settings.steady_state key, single-turn points"
+  },
+  "point_yaml_model_precision_values": {
+   "value": {
+    "FP8 (vLLM quantization=deepseek_v4_fp8; fp8 KV cache)": 9,
+    "INT8": 7,
+    "MXFP4": 17,
+    "MXFP8 weights (bfloat16 embed/lm_head/layernorms/router gates/linear_attn/MTP projections); FP8 KV cache; float32 Mamba SSM cache": 9,
+    "NVFP4": 10,
+    "fp8/mxfp4": 10,
+    "mxfp8": 20,
+    "nvfp4": 46,
+    "unspecified": 9
+   },
+   "kind": "count",
+   "N": 137,
+   "filter": "point.yaml model_precision, raw strings",
+   "note": "free text; case variants kept apart"
+  },
+  "point_yaml_model_precision_distinct": {
+   "value": 8,
+   "kind": "count",
+   "N": 137,
+   "filter": "distinct raw strings other than absent/unspecified"
+  },
+  "point_yaml_precision_unstated_points": {
+   "value": 9,
+   "kind": "count",
+   "N": 137,
+   "filter": "point.yaml model_precision absent, empty, or 'unspecified'"
+  },
+  "point_yaml_precision_unstated_curves": {
+   "value": 1,
+   "kind": "count",
+   "N": 14,
+   "filter": "curves (cohort, package, system) none of whose points state model_precision"
+  }
+ }
+}

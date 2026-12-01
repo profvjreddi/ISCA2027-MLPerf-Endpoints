@@ -1,0 +1,43 @@
+% source: artifact/analyses/lesson4/ cdc_plotted_rounds rows and omitted_rows), fig:endpoints-arch caption follows the redrawn panel (b). No new numbers.
+% source: artifact/analyses/endpoints/ fig5_label_checks.value.krai_r1024_inline_score (0.5313),
+% source: artifact/analyses/endpoints/ agentic_points_inline_meets_threshold (119 of 119, not printed).
+% source: artifact/analyses/lesson3/results.json, written by artifact/analyses/lesson3/analysis.py
+\subsection{Lesson 3. From Servers to Racks}
+\label{sec:lesson3}
+
+% source: artifact/analyses/lesson3/ early_rows_with_accel_v07_v40;
+% source: artifact/analyses/lesson4/
+% source: artifact/analyses/rules_changelog/ power_rationale_rules).
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.9\columnwidth]{artifact/figures/fig04_system_scale/fig4_system_scale.pdf}
+  \caption{The median Inference system never grew past one eight-accelerator server, while the largest reached \val{inf-max-system-accelerators} accelerators in v6.1. (a)~Share of Closed datacenter Inference systems by size at each release date, counting each submitter's system name once per round at its largest configuration. Every system was a single node through v4.0 (bracket), multi-node systems appear from v4.1 (dotted line), and the teal line is the share above eight accelerators for Closed Training. (b)~Median (blue) and largest (red) accelerators per Inference system, on a log axis. CPU-only systems are excluded.}
+% source: artifact/analyses/lesson3/ median_system_range_v07_v61, artifact/analyses/lesson3/ system_bins_by_round, artifact/analyses/lesson3/ trn_systems_by_round, artifact/analyses/lesson3/ first_multinode_round, artifact/analyses/lesson3/ max_system_values
+  \label{fig:scale}
+\end{figure}
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{artifact/figures/fig05_endpoints_architecture/fig5_endpoints_architecture.pdf}
+  \caption{Endpoints times the whole service from a client outside it, where Inference timed the work inside one server. Left, LoadGen runs inside the system under test and issues queries from host memory, except in the Network division (v2.1 to v4.0), where a separate LoadGen node timed requests over the network. Right, the Endpoints client sends each turn over HTTP and receives streamed tokens, so the router, the KV cache tiers, and any network hop fall inside the timed path. Dashed boxes mark where each timer runs.}
+  \label{fig:endpoints-arch}
+\end{figure}
+
+The third assumption, that the system under test is a single server, held until the large LLMs and MoE models of Gen II, with the memory pressure of Lesson~2, spread across machines and into racks.
+Once a model and its KV cache outgrow a server's HBM, serving systems split prefill and decode across machines~\cite{patel2024splitwise,zhong2024distserve,qin2025mooncake} and spread MoE models over many accelerators~\cite{zhao2025deepseekv3isca}, which puts the interconnect on the serving path.
+MLPerf's Inference results show the shift arriving late.
+Through v4.0 every Closed datacenter Inference system with an accelerator ran on a single node (bracket in Figure~\ref{fig:scale}a).
+% source: artifact/analyses/lesson3/ early_systems_v07_v40, artifact/analyses/lesson3/ early_systems_single_node, artifact/analyses/lesson3/ first_multinode_round
+Those single servers held at most \val{inf-max-single-node-accelerators-v40} accelerators, and multi-node systems first appear in v4.1 (dotted line in Figure~\ref{fig:scale}a, red label in Figure~\ref{fig:family}).
+% source: artifact/analyses/lesson3/ max_system_early_v07_v40
+% source: artifact/analyses/lesson3/ system_bins_by_round
+The median Inference system stayed at or below eight accelerators, one standard server, while the largest reached \val{inf-max-system-accelerators} accelerators in v6.1 (Figure~\ref{fig:scale}b). In that round, \val{gen-results-ge72-v61-pct}\% of Closed datacenter results for generative workloads ran on 72 or more accelerators.
+% source: artifact/analyses/lesson3/ median_system_range_v07_v61, artifact/analyses/lesson3/ max_system_values
+% source: artifact/analyses/generations/ ge72_by_type_and_era
+
+How these large systems are built is harder to see. The result schema records scale only as a node count, so a rack that reports each of its compute trays as a node looks the same as a cluster of servers joined by a network.
+% source: artifact/analyses/lesson3/ multinode_systems_last_round, artifact/analyses/lesson3/ multinode_decomposition
+In v6.1, \val{multinode-tray-rack-systems-v61} of the \val{multinode-systems-v61} multi-node systems are trays inside one rack, and the rest, including the largest, are network-linked clusters.\footnote{A multi-node system from a tray-based rack product of at most 72 accelerators counts as trays inside one rack, and every other multi-node system counts as network-linked.}
+% source: artifact/analyses/lesson3/ multinode_systems_last_round
+
+\textbf{Takeaway.} Once a model spans trays and nodes joined by a fabric and a network, a load generator linked into one host leaves the client's network hop and front end outside its timing, and the result schema cannot describe how accelerators are connected and partitioned.
+This means Endpoints must time the service from a client outside it (Figure~\ref{fig:endpoints-arch}) and record the deployment at every load point (Section~\ref{sec:endpoints-clusters}).

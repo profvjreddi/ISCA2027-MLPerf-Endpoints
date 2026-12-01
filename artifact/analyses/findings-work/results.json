@@ -1,0 +1,1379 @@
+{
+ "manifest": {
+  "script": "artifact/analyses/findings-work/analysis.py",
+  "script_sha256": "e75eca6c805f15de5e3d96a57cb9cf366118343a189845b06604b7aa3c33c0fa",
+  "code_git_sha": null,
+  "code_git_note": "folder is not a git repository; script_sha256 identifies the code",
+  "command": "/usr/local/bin/python3 analysis.py",
+  "run_utc": "2026-12-02T23:06:14+00:00",
+  "python": "3.14.3",
+  "pyyaml": "6.0.3",
+  "pandas": "3.0.5",
+  "platform": "macOS-26.4-arm64-arm-64bit-Mach-O",
+  "seeds": "none (deterministic counts and ratios; no sampling)",
+  "inputs": {
+   "endpoints_v1.0_public": {
+    "path": "endpoints/mlperf_endpoints_v1.0_public.csv",
+    "sha256": "7d2663ed8598a2589ecbc1640114d55308d6d2d1f37a2d57bf5a86dec833b358"
+   },
+   "endpoints_v1.0_system_power": {
+    "path": "endpoints/endpoints_v1.0_system_power.json",
+    "sha256": "6f626c35cc13bce078e732e4dca0b06cb2437d684c0fc3ff196ce543f7deed13"
+   },
+   "endpoints_rules": {
+    "path": "endpoints/endpoints_policies_endpoints_rules.md",
+    "sha256": "47aec0ea8687ba6fd16f34f513f1375bd5de8859912040a8dac6069379e35845"
+   },
+   "agentic_readme": {
+    "path": "endpoints/agentic_specs/endpoints_10_Agentic_Inference_README.md",
+    "sha256": "f1f1877f115031006d6b10cc3feb1f2c98c215fb1ad7f7137765ed828c273297"
+   }
+  },
+  "point_trees": {
+   "paths": [
+    "endpoints/endpoints_results_v1.0/"
+   ],
+   "files_read": 1129,
+   "files_read_listing_sha256": "f08a02ce7549ec56cce3a75ddc969e609d83e4fc36742f2498f43dc57740ebb0"
+  }
+ },
+ "results": {
+  "n_points_v10": {
+   "value": 137,
+   "kind": "count",
+   "source": "endpoints_results_v1.0/*/*/*/results/*/*/*/result_summary.json"
+  },
+  "n_curves_v10": {
+   "value": 14,
+   "kind": "count",
+   "note": "curve = (cohort, submitter, package)"
+  },
+  "check_reported_vs_derived_tps_max_rel_err": {
+   "value": 0.0,
+   "kind": "derived",
+   "N": 137,
+   "note": "result_summary 'tps' vs output_sequence_lengths.total / duration"
+  },
+  "check_qps_equals_completed_over_duration_max_rel_err": {
+   "value": 0.0,
+   "kind": "derived",
+   "N": 137,
+   "note": "result_summary qps vs n_samples_completed / duration; qps is the completed-sample (turn) rate"
+  },
+  "check_osl_avg_equals_total_over_completed_max_rel_err": {
+   "value": 2.628673571316121e-05,
+   "kind": "derived",
+   "N": 137,
+   "note": "output_sequence_lengths.avg vs total / n_samples_completed; tokens/s = turns/s x tokens/turn"
+  },
+  "submitter_anonymization": {
+   "value": {
+    "NVIDIA": "Sub-A",
+    "Google": "Sub-B",
+    "Intel": "Sub-C",
+    "Krai": "Sub-D",
+    "org": "Sub-E"
+   },
+   "kind": "metadata",
+   "note": "audit only; the paper prints Sub-X. Rule: most curves first, then earliest cohort, then name (same rule as analysis/endpoints and analysis/findings-curves)"
+  },
+  "model_labels": {
+   "value": {
+    "qwen3_6-35b-a3b": "35B MoE (3B active)",
+    "deepseek-v4_1-flash": "552B MoE",
+    "kimi-k3": "largest MoE"
+   },
+   "kind": "metadata",
+   "source": "endpoints/agentic_specs/endpoints_10_Agentic_Inference_README.md Supported Models table",
+   "note": "raw strings: {'Qwen3.6-35B-A3B': '35B total / 3B active', 'DeepSeek-V4.1-Flash': '552B backbone / 8B prefill, 16B decode active'}; the largest model's size is not printed (memo section 5)"
+  },
+  "e3_curves": {
+   "value": {
+    "Sub-A|35B MoE (3B active)": {
+     "accelerator": "NVIDIA GB300",
+     "total_accelerators": 4.0,
+     "nodes_used": [
+      "1"
+     ],
+     "n_points": 9,
+     "concurrencies": [
+      32,
+      36,
+      64,
+      128,
+      144,
+      192,
+      256,
+      512,
+      768
+     ]
+    },
+    "Sub-A|552B MoE": {
+     "accelerator": "NVIDIA GB300",
+     "total_accelerators": 4.0,
+     "nodes_used": [
+      "1"
+     ],
+     "n_points": 9,
+     "concurrencies": [
+      16,
+      24,
+      32,
+      64,
+      128,
+      256,
+      512,
+      1024,
+      2048
+     ]
+    },
+    "Sub-B|35B MoE (3B active)": {
+     "accelerator": "NVIDIA GB300",
+     "total_accelerators": 4.0,
+     "nodes_used": [
+      "None"
+     ],
+     "n_points": 9,
+     "concurrencies": [
+      32,
+      36,
+      64,
+      128,
+      144,
+      192,
+      256,
+      512,
+      768
+     ]
+    },
+    "Sub-B|552B MoE": {
+     "accelerator": "NVIDIA GB300",
+     "total_accelerators": 4.0,
+     "nodes_used": [
+      "None"
+     ],
+     "n_points": 9,
+     "concurrencies": [
+      16,
+      24,
+      32,
+      64,
+      128,
+      256,
+      512,
+      1024,
+      2048
+     ]
+    }
+   },
+   "kind": "metadata",
+   "note": "accelerator string is audit-only; paper says 'the same 4-accelerator node'. nodes_used 'None' means point.yaml omits the field (Sub-B); see e3_rated_power_declared for its node count"
+  },
+  "e3_dataset_sha256_by_curve": {
+   "value": {
+    "Sub-A|35B MoE (3B active)": {
+     "sha256": "1beb24c882122df96571cf11b390acbea388944038bc55c78b891475459014ae",
+     "file": "endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.qwen3_6-35b-a3b.agentic_coding.1/src/qwen3.6-35b-a3b/configs/dependencies.json",
+     "field": "DATASET_SHA256"
+    },
+    "Sub-A|552B MoE": {
+     "sha256": "1beb24c882122df96571cf11b390acbea388944038bc55c78b891475459014ae",
+     "file": "endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.1/docs/dataset.md",
+     "field": "'Its SHA-256 must be'"
+    },
+    "Sub-B|35B MoE (3B active)": {
+     "sha256": "1beb24c882122df96571cf11b390acbea388944038bc55c78b891475459014ae",
+     "file": "point.yaml of each point",
+     "field": "dataset_name text"
+    },
+    "Sub-B|552B MoE": {
+     "sha256": "1beb24c882122df96571cf11b390acbea388944038bc55c78b891475459014ae",
+     "file": "point.yaml of each point",
+     "field": "dataset_name text"
+    }
+   },
+   "kind": "metadata"
+  },
+  "e3_declared_recipe": {
+   "value": {
+    "Sub-A|35B MoE (3B active)": {
+     "chat_template_kwargs": {
+      "preserve_thinking": true
+     },
+     "model_precision": "mxfp8",
+     "spec_method": "qwen3_next_mtp",
+     "spec_num_tokens": 3
+    },
+    "Sub-A|552B MoE": {
+     "chat_template_kwargs": {
+      "reasoning_effort": "max",
+      "thinking": true
+     },
+     "model_precision": "unspecified",
+     "spec_method": "DSpark",
+     "spec_num_tokens": 5
+    },
+    "Sub-B|35B MoE (3B active)": {
+     "chat_template_kwargs": {
+      "preserve_thinking": true
+     },
+     "model_precision": "MXFP8 weights (bfloat16 embed/lm_head/layernorms/router gates/linear_attn/MTP projections); FP8 KV cache; float32 Mamba SSM cache",
+     "spec_method": "qwen3_next_mtp",
+     "spec_num_tokens": 3
+    },
+    "Sub-B|552B MoE": {
+     "chat_template_kwargs": {
+      "reasoning_effort": "max",
+      "thinking": true
+     },
+     "model_precision": "FP8 (vLLM quantization=deepseek_v4_fp8; fp8 KV cache)",
+     "spec_method": "dspark",
+     "spec_num_tokens": 5
+    }
+   },
+   "kind": "metadata",
+   "source": "point.yaml model_precision and speculative_decoding; config.yaml model_params.chat_template_kwargs",
+   "note": "declared, constant across every point of each curve. The two models differ in recipe as well as weights: precision, speculative-decoding method and draft length, and the larger model's chat template asks for thinking with maximum reasoning effort"
+  },
+  "e3_larger_model_reasoning_max_all_subs": {
+   "value": true,
+   "kind": "derived",
+   "note": "every E3 curve of the 552B MoE declares chat_template_kwargs thinking: true, reasoning_effort: max; the 35B curves declare only preserve_thinking: true"
+  },
+  "e3_same_dataset_file": {
+   "value": true,
+   "kind": "derived",
+   "N": 4,
+   "note": "all four E3 curves declare the same dataset SHA-256"
+  },
+  "e3_rated_power_declared": {
+   "value": {
+    "Sub-A|35B MoE (3B active)": {
+     "power_method": "node_scaling",
+     "provisioned_power_kw": 7.5,
+     "accelerators_in_descriptor": 4,
+     "total_accelerators_public_csv": 4.0,
+     "nodes_provisioned": 1,
+     "file": "endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.qwen3_6-35b-a3b.agentic_coding.1/results/NVIDIA_GB300_NVL72_(4-GPU_SUT)/system_power.json"
+    },
+    "Sub-A|552B MoE": {
+     "power_method": "node_scaling",
+     "provisioned_power_kw": 7.5,
+     "accelerators_in_descriptor": 4,
+     "total_accelerators_public_csv": 4.0,
+     "nodes_provisioned": 1,
+     "file": "endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.1/results/NVIDIA_GB300_NVL72_(4-GPU_SUT)/system_power.json"
+    },
+    "Sub-B|35B MoE (3B active)": {
+     "power_method": "component_sum",
+     "provisioned_power_kw": null,
+     "accelerators_in_descriptor": 4,
+     "total_accelerators_public_csv": 4.0,
+     "nodes_provisioned": 1,
+     "file": "endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.qwen3_6-35b-a3b.mlperf_agentic_inference_dataset.1/results/GB300-NVL72_GB300-288GB_aarch64x4_vLLM-Dynamo/system_power.json"
+    },
+    "Sub-B|552B MoE": {
+     "power_method": "component_sum",
+     "provisioned_power_kw": null,
+     "accelerators_in_descriptor": 4,
+     "total_accelerators_public_csv": 4.0,
+     "nodes_provisioned": 1,
+     "file": "endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.2/results/GB300-NVL72_GB300-288GB_aarch64x4_vLLM-Dynamo/system_power.json"
+    }
+   },
+   "kind": "rated",
+   "note": "provisioned_power_kw is null where the submitter left the rating to the rule (component sum); see E7. nodes_provisioned and accelerators_in_descriptor (accelerator count_per_node x nodes_provisioned) come from the same system_power.json; with total_accelerators from the public CSV they carry the single-node evidence for Sub-B, whose point.yaml files omit nodes_used"
+  },
+  "e3_matched_concurrency": {
+   "value": [
+    32,
+    64,
+    128,
+    256,
+    512
+   ],
+   "kind": "count",
+   "N": 5,
+   "filters": "Sub-A curves of both models, concurrencies present on both, 32-512"
+  },
+  "e3_tok_ratio_range": {
+   "value": [
+    0.8894807905471727,
+    1.1068170824261019
+   ],
+   "kind": "derived",
+   "N": 5,
+   "note": "tokens/s of the 35B MoE over the larger MoE at matched concurrency, Sub-A; tokens/s = output tokens / duration"
+  },
+  "e3_tok_ratio_max_abs_dev": {
+   "value": 0.11051920945282734,
+   "kind": "derived",
+   "N": 5,
+   "note": "largest |ratio - 1|; prose 'within about 11 percent'"
+  },
+  "e3_turn_ratio_range": {
+   "value": [
+    2.187961521014905,
+    2.7456439461776947
+   ],
+   "kind": "derived",
+   "N": 5,
+   "note": "turns/s (result_summary qps, measured) ratio, 35B MoE over larger MoE, Sub-A"
+  },
+  "e3_ratios_by_submitter": {
+   "value": {
+    "Sub-A": {
+     "concurrency": [
+      32,
+      64,
+      128,
+      256,
+      512
+     ],
+     "tok_ratio": [
+      1.0334973525524607,
+      1.0799761105353733,
+      1.1068170824261019,
+      1.0621938169032297,
+      0.8894807905471727
+     ],
+     "turn_ratio": [
+      2.543268609146527,
+      2.6410550308880825,
+      2.7456439461776947,
+      2.5883393586044234,
+      2.187961521014905
+     ]
+    },
+    "Sub-B": {
+     "concurrency": [
+      32,
+      64,
+      128,
+      256,
+      512
+     ],
+     "tok_ratio": [
+      1.1005634688581443,
+      1.1450111835489276,
+      1.175966113465054,
+      1.1364133872438116,
+      0.9685517727379295
+     ],
+     "turn_ratio": [
+      2.7262194237620614,
+      2.839361027998965,
+      2.8937984194873,
+      2.796641691331214,
+      2.3691722603080603
+     ]
+    }
+   },
+   "kind": "derived",
+   "note": "Sub-B repeats the comparison on its own two curves as a check; same pass rule"
+  },
+  "e3_subB_tok_ratio_range": {
+   "value": [
+    0.9685517727379295,
+    1.175966113465054
+   ],
+   "kind": "derived",
+   "N": 5
+  },
+  "e3_subB_turn_ratio_range": {
+   "value": [
+    2.3691722603080603,
+    2.8937984194873
+   ],
+   "kind": "derived",
+   "N": 5
+  },
+  "e3_tok_ratio_range_both_subs": {
+   "value": [
+    0.8894807905471727,
+    1.175966113465054
+   ],
+   "kind": "derived",
+   "N": 10,
+   "note": "each submitter's own pair at matched concurrency, both submitters together"
+  },
+  "e3_turn_ratio_range_both_subs": {
+   "value": [
+    2.187961521014905,
+    2.8937984194873
+   ],
+   "kind": "derived",
+   "N": 10
+  },
+  "e3_matched_points_35B_ahead": {
+   "value": {
+    "tok_s": 8,
+    "turn_s": 10,
+    "n": 10
+   },
+   "kind": "derived",
+   "note": "matched points (both submitters, 32-512) where the 35B MoE's rate exceeds the 552B MoE's (ratio > 1)"
+  },
+  "e3_tok_lead_margin": {
+   "value": {
+    "n": 8,
+    "min": 0.03349735255246067,
+    "median": 0.10369027564212308,
+    "max": 0.17596611346505409
+   },
+   "kind": "derived",
+   "note": "tokens/s lead of the 35B MoE (ratio - 1) at the matched points where ratio > 1, both submitters, 32-512"
+  },
+  "e3_tok_trail_points": {
+   "value": [
+    {
+     "sub": "Sub-A",
+     "concurrency": 512,
+     "tok_ratio": 0.8894807905471727
+    },
+    {
+     "sub": "Sub-B",
+     "concurrency": 512,
+     "tok_ratio": 0.9685517727379295
+    }
+   ],
+   "kind": "derived",
+   "note": "matched points where the 35B MoE's tokens/s does not exceed the 552B MoE's"
+  },
+  "e3_swebench": {
+   "value": {
+    "35B MoE (3B active)": {
+     "n": 8,
+     "median": 0.7024999999999999,
+     "min": 0.69,
+     "max": 0.725,
+     "n_points_scored_of_curve_points": "8 of 18",
+     "concurrencies_scored": [
+      32,
+      36,
+      64,
+      192
+     ],
+     "points": [
+      {
+       "sub": "Sub-A",
+       "conc": 32,
+       "score": 0.695
+      },
+      {
+       "sub": "Sub-A",
+       "conc": 36,
+       "score": 0.695
+      },
+      {
+       "sub": "Sub-A",
+       "conc": 64,
+       "score": 0.69
+      },
+      {
+       "sub": "Sub-A",
+       "conc": 192,
+       "score": 0.72
+      },
+      {
+       "sub": "Sub-B",
+       "conc": 32,
+       "score": 0.71
+      },
+      {
+       "sub": "Sub-B",
+       "conc": 36,
+       "score": 0.725
+      },
+      {
+       "sub": "Sub-B",
+       "conc": 64,
+       "score": 0.69
+      },
+      {
+       "sub": "Sub-B",
+       "conc": 192,
+       "score": 0.725
+      }
+     ]
+    },
+    "552B MoE": {
+     "n": 8,
+     "median": 0.975,
+     "min": 0.975,
+     "max": 0.985,
+     "n_points_scored_of_curve_points": "8 of 18",
+     "concurrencies_scored": [
+      16,
+      24,
+      128,
+      256,
+      2048
+     ],
+     "points": [
+      {
+       "sub": "Sub-A",
+       "conc": 16,
+       "score": 0.975
+      },
+      {
+       "sub": "Sub-A",
+       "conc": 24,
+       "score": 0.98
+      },
+      {
+       "sub": "Sub-A",
+       "conc": 128,
+       "score": 0.975
+      },
+      {
+       "sub": "Sub-A",
+       "conc": 2048,
+       "score": 0.975
+      },
+      {
+       "sub": "Sub-B",
+       "conc": 16,
+       "score": 0.975
+      },
+      {
+       "sub": "Sub-B",
+       "conc": 24,
+       "score": 0.975
+      },
+      {
+       "sub": "Sub-B",
+       "conc": 128,
+       "score": 0.985
+      },
+      {
+       "sub": "Sub-B",
+       "conc": 256,
+       "score": 0.985
+      }
+     ]
+    }
+   },
+   "kind": "submitter-reported",
+   "filters": "both submitters' curves pooled (Sub-A and Sub-B), every point that carries a swe_bench score",
+   "note": "submitter-reported score from the submitter's SWE-bench harness on the first 200 pinned SWE-bench Verified tasks (agentic README); no per-task receipts (response_counts.scored=0, duration_s=0.0), so not an independent label and not recomputable. Only some points per curve carry a score."
+  },
+  "e3_swebench_record_fields": {
+   "value": {
+    "unit_samples=200": 16,
+    "response_counts.scored=0": 16,
+    "num_repeats=1": 16
+   },
+   "kind": "count",
+   "note": "the raw accuracy record holds the score only; response_counts.scored is 0 and duration_s is 0.0, so no per-task outcomes are in data/raw and the score cannot be recomputed here (submitter-reported)"
+  },
+  "e3_swebench_duration_field": {
+   "value": {
+    "duration_s=0.0": 16
+   },
+   "kind": "count",
+   "note": "duration_s of each swe_bench accuracy entry; 0.0 means the record holds no timed scoring run (submitter-reported score, no per-task receipts)"
+  },
+  "e3_swebench_median_gap": {
+   "value": 0.2725000000000001,
+   "kind": "derived (from submitter-reported scores)",
+   "note": "larger MoE median minus 35B MoE median, pooled; in score points x100"
+  },
+  "e3_swebench_task_scope_in_readme": {
+   "value": true,
+   "kind": "metadata",
+   "source": "endpoints/agentic_specs/endpoints_10_Agentic_Inference_README.md"
+  },
+  "e3_output_tokens_per_turn": {
+   "value": {
+    "35B MoE (3B active)": {
+     "n_points": 18,
+     "median_of_point_means": 374.49754544069435,
+     "min_point_mean": 371.9295401410222,
+     "max_point_mean": 377.98243681461497,
+     "by_submitter": {
+      "Sub-A": 374.54912497857674,
+      "Sub-B": 373.9939538201557
+     },
+     "points_above_1000": [],
+     "range_excluding_c2048": [
+      371.9295401410222,
+      377.98243681461497
+     ],
+     "concurrencies": [
+      32,
+      36,
+      64,
+      128,
+      144,
+      192,
+      256,
+      512,
+      768
+     ]
+    },
+    "552B MoE": {
+     "n_points": 18,
+     "median_of_point_means": 922.4433055791887,
+     "min_point_mean": 906.3128141541005,
+     "max_point_mean": 1101.5974175374427,
+     "by_submitter": {
+      "Sub-A": 921.3229581706938,
+      "Sub-B": 923.5636529876836
+     },
+     "points_above_1000": [
+      [
+       "Sub-A",
+       2048,
+       1101.5974175374427
+      ],
+      [
+       "Sub-B",
+       2048,
+       1098.0425406508557
+      ]
+     ],
+     "range_excluding_c2048": [
+      906.3128141541005,
+      949.6960489906295
+     ],
+     "concurrencies": [
+      16,
+      24,
+      32,
+      64,
+      128,
+      256,
+      512,
+      1024,
+      2048
+     ]
+    }
+   },
+   "kind": "measured",
+   "filters": "all points of both submitters' curves (9 + 9 per model)",
+   "note": "mean output tokens per completed turn at each point (output_sequence_lengths.avg), then the median across points. Never call it a median output length. The 552B per-point range is wider than the 35B range because of its c=2048 points (only the 552B curves reach 2048); see points_above_1000 and range_excluding_c2048."
+  },
+  "e3_tokens_per_turn_ratio": {
+   "value": 2.4631491362478566,
+   "kind": "derived",
+   "note": "larger MoE over 35B MoE"
+  },
+  "e4_multiturn_points": {
+   "value": 119,
+   "kind": "count",
+   "filters": "v1.0 points with finish_reason_counts.tool_calls > 0"
+  },
+  "e4_multiturn_curves": {
+   "value": 12,
+   "kind": "count"
+  },
+  "e4_metrics_isl_setting": {
+   "value": {
+    "False": 103,
+    "True": 16
+   },
+   "kind": "count",
+   "N": 119,
+   "source": "config.yaml settings.metrics_isl per point"
+  },
+  "e4_points_with_input_length": {
+   "value": 16,
+   "kind": "count",
+   "N": 119,
+   "filters": "result_summary input_sequence_lengths.avg present and > 0"
+  },
+  "e4_points_without_input_length": {
+   "value": 103,
+   "kind": "count",
+   "N": 119
+  },
+  "e4_curves_with_input_length": {
+   "value": 2,
+   "kind": "count"
+  },
+  "e4_input_length_by_curve": {
+   "value": {
+    "Sub-C|35B MoE (3B active)": {
+     "accelerator_string_audit_only": null,
+     "total_accelerators": null,
+     "n": 7,
+     "concurrency": [
+      8,
+      12,
+      16,
+      32,
+      64,
+      128,
+      256
+     ],
+     "isl_mean": [
+      80250.48605858922,
+      79319.71543178335,
+      78270.7482532068,
+      75811.04764039906,
+      69699.11778935615,
+      69513.46613729036,
+      64640.635853669184
+     ],
+     "spearman_conc_vs_isl_mean": -1.0,
+     "osl_mean": [
+      386.8937124993697,
+      383.1462953500255,
+      394.0454166232141,
+      382.3737809662594,
+      380.0233221684654,
+      376.00668363123526,
+      378.2500982232505
+     ],
+     "isl_over_osl": [
+      207.4225645595622,
+      207.02200802782227,
+      198.633824811238,
+      198.26424146766647,
+      183.40747455088646,
+      184.87295349639314,
+      170.8939036825234
+     ]
+    },
+    "Sub-D|552B MoE": {
+     "accelerator_string_audit_only": "NVIDIA H200-SXM-141GB",
+     "total_accelerators": 8.0,
+     "n": 9,
+     "concurrency": [
+      32,
+      40,
+      64,
+      128,
+      256,
+      384,
+      512,
+      768,
+      1024
+     ],
+     "isl_mean": [
+      76759.7608008994,
+      76242.71557951483,
+      75269.92507636768,
+      68971.79803812008,
+      69088.50578461538,
+      60513.7311667023,
+      69226.59093481819,
+      69000.08697573558,
+      68738.5536344716
+     ],
+     "spearman_conc_vs_isl_mean": -0.7333333333333333,
+     "osl_mean": [
+      873.9668611810054,
+      872.6651752021563,
+      868.2336573174118,
+      887.9516359346868,
+      911.8562153846154,
+      908.9010761884399,
+      885.0033195147696,
+      892.6338036853952,
+      884.5849919062669
+     ],
+     "isl_over_osl": [
+      87.8291434267573,
+      87.36766144226267,
+      86.69316657100089,
+      77.6751742402255,
+      75.76688585214531,
+      66.57900705814123,
+      78.22184325000477,
+      77.29943308314857,
+      77.70712171629894
+     ]
+    }
+   },
+   "kind": "measured",
+   "note": "isl_mean / osl_mean = mean input / output tokens per turn at each point (measured); Spearman and isl_over_osl are derived"
+  },
+  "e4_output_per_turn_range_measuring_points": {
+   "value": [
+    376.00668363123526,
+    911.8562153846154
+   ],
+   "kind": "measured",
+   "N": 16,
+   "note": "mean output tokens per turn on the same points that measure input length"
+  },
+  "e4_input_over_output_range": {
+   "value": [
+    66.57900705814123,
+    207.4225645595622
+   ],
+   "kind": "derived",
+   "N": 16,
+   "note": "per point, mean input tokens per turn over mean output tokens per turn, same point"
+  },
+  "e4_input_length_range": {
+   "value": [
+    60513.7311667023,
+    80250.48605858922
+   ],
+   "kind": "measured",
+   "N": 16,
+   "note": "range of per-point mean input tokens per turn over the points that measure it"
+  },
+  "e4_check_csv_input_tokens_zero": {
+   "value": 103,
+   "kind": "count",
+   "N": 119,
+   "note": "public CSV input_tokens_mean is 0.0 where not measured; 0.0 means not measured, not zero tokens"
+  },
+  "e4_curves_288GB_trays_with_input_length": {
+   "value": 0,
+   "kind": "count",
+   "N": 10,
+   "note": "multi-turn curves on the 288 GB accelerator trays (GB300 and Rubin strings, audit only) that measure input length"
+  },
+  "e6_kimi_config_files": {
+   "value": 74,
+   "kind": "count",
+   "source": "endpoints_results_v1.0/**/configs/*/point_*.yaml (largest MoE)"
+  },
+  "e6_distinct_worker_configs": {
+   "value": 19,
+   "kind": "count",
+   "note": "distinct by SHA-256 of the concatenated PREFILL_CONFIG and DECODE_CONFIG artifact contents; files are copied across packages, so files overcount configurations"
+  },
+  "e6_distinct_configs_with_host_kv": {
+   "value": 18,
+   "kind": "count",
+   "N": 19,
+   "note": "host_cache_size > 0 in the prefill or decode worker config"
+  },
+  "e6_host_kv_gib_values": {
+   "value": [
+    104.0,
+    128.0,
+    160.0
+   ],
+   "kind": "declared",
+   "note": "host_cache_size bytes / 2^30"
+  },
+  "e6_kimi_published_points": {
+   "value": 46,
+   "kind": "count",
+   "note": "configs do not map one-to-one onto published points"
+  },
+  "e7_rule_constants": {
+   "value": {
+    "overhead_liquid": 0.3,
+    "overhead_air": 0.5,
+    "accel_default_W": {
+     "B300": 1100,
+     "B200": 1000,
+     "GB300": 1400,
+     "GB200": 1200
+    },
+    "arm_le128_W": 300
+   },
+   "kind": "declared",
+   "source": "rules s4.5.2 and Appendix D",
+   "note": "rule-declared constants parsed from the rules text"
+  },
+  "e7_air_over_liquid_factor": {
+   "value": 1.1538461538461537,
+   "kind": "derived"
+  },
+  "e7_power_section_tentative": {
+   "value": true,
+   "kind": "metadata",
+   "note": "quote section 4.5 as the v1.0 draft rule"
+  },
+  "e7_descriptor_files": {
+   "value": 14,
+   "kind": "count"
+  },
+  "e7_distinct_systems": {
+   "value": 8,
+   "kind": "count",
+   "note": "distinct system_desc_id"
+  },
+  "e7_power_methods": {
+   "value": {
+    "component_sum": 8,
+    "node_scaling": 6
+   },
+   "kind": "count",
+   "N": 14
+  },
+  "e7_measured_descriptors": {
+   "value": 0,
+   "kind": "count",
+   "N": 14
+  },
+  "e7_check_rule_matches_stated_kw": {
+   "value": 7,
+   "kind": "count",
+   "N": 14,
+   "note": "descriptors that state provisioned_power_kw; the rule recomputation matches each to 0.01 kW"
+  },
+  "e7_same_tray": {
+   "value": {
+    "system_desc_ids": [
+     "GB300-NVL72_GB300-288GB_aarch64x4_vLLM-Dynamo"
+    ],
+    "component_sum_kw": 8.4344,
+    "node_scaling_kw": 7.5,
+    "component_sum_by": [
+     "Sub-B"
+    ],
+    "node_scaling_by": [
+     "Sub-A"
+    ],
+    "n_descriptors": 4
+   },
+   "kind": "rated",
+   "note": "one 4-accelerator tray (1 node), same system_desc_id, rated by two rule paths"
+  },
+  "e7_same_tray_ratio_minus_1": {
+   "value": 0.12458666666666662,
+   "kind": "derived",
+   "note": "component sum over node scaling, minus 1"
+  },
+  "e7_largest_ratings": {
+   "value": [
+    {
+     "sub": "Sub-B",
+     "accelerators": 72,
+     "kw": 151.81920000000002,
+     "method": "component_sum",
+     "rubin": false
+    },
+    {
+     "sub": "Sub-B",
+     "accelerators": 72,
+     "kw": 151.81920000000002,
+     "method": "component_sum",
+     "rubin": false
+    },
+    {
+     "sub": "Sub-A",
+     "accelerators": 48,
+     "kw": 151.33333333333334,
+     "method": "node_scaling",
+     "rubin": true
+    },
+    {
+     "sub": "Sub-E",
+     "accelerators": 48,
+     "kw": 101.22666666666666,
+     "method": "component_sum",
+     "rubin": false
+    }
+   ],
+   "kind": "rated",
+   "note": "'rubin' flag audit only"
+  },
+  "e7_per_point_power_files": {
+   "value": 0,
+   "kind": "count",
+   "N": 137,
+   "note": "files with 'power' in the name inside point directories"
+  },
+  "e7_results_level_power_files": {
+   "value": 14,
+   "kind": "count"
+  },
+  "e7_rule_point_power_scales_with_nodes_used": {
+   "value": true,
+   "kind": "metadata",
+   "source": "endpoints/endpoints_policies_endpoints_rules.md s4.5.3",
+   "note": "point_power_kw = provisioned_power_kw x (Y/N)"
+  },
+  "e7_curves_with_varying_nodes_used": {
+   "value": {
+    "Sub-A|1.0.0.kimi-k3.agentic_combined.1": [
+     8,
+     12
+    ],
+    "Sub-A|1.0.0.kimi-k3.agentic_combined.2": [
+     8,
+     12
+    ],
+    "Sub-E|1.0.1.kimi-k3.agentic_combined.2": [
+     8,
+     12
+    ]
+   },
+   "kind": "count",
+   "N": 14,
+   "note": "curves whose point.yaml nodes_used total takes more than one value; on these the s4.5.3 denominator changes in whole-node steps between points. Labels: Sub-X|package"
+  },
+  "e7_n_curves_with_varying_nodes_used": {
+   "value": 3,
+   "kind": "count",
+   "N": 14
+  },
+  "e7_varying_nodes_used_models": {
+   "value": [
+    "largest MoE"
+   ],
+   "kind": "metadata"
+  },
+  "e8_curves_by_accelerator_vendor_string": {
+   "value": {
+    "NVIDIA": 13,
+    "none (CPU only)": 1
+   },
+   "kind": "count",
+   "N": 14,
+   "note": "rule: first word of accelerator_model in the public CSV; NaN = CPU-only system. Vendor name is audit only"
+  },
+  "e8_curves_top_vendor": {
+   "value": 13,
+   "kind": "count",
+   "N": 14
+  },
+  "e8_submitters": {
+   "value": 5,
+   "kind": "count"
+  },
+  "e8_curves_top_submitter": {
+   "value": {
+    "sub": "Sub-A",
+    "curves": 6
+   },
+   "kind": "count",
+   "N": 14,
+   "note": "same rule as analysis/endpoints corpus_concentration.curves_top_submitter"
+  },
+  "obs_loopback_points": {
+   "value": 62,
+   "kind": "count",
+   "N": 137,
+   "filters": "config.yaml endpoint_config.endpoints all name 127.0.0.1 or localhost (same rule as analysis/endpoints endpoint_url_kinds_points.loopback)"
+  },
+  "obs_loopback_multinode_points": {
+   "value": 46,
+   "kind": "count",
+   "N": 62,
+   "filters": "loopback points (obs_loopback_points rule) whose curve has public-CSV nodes > 1",
+   "note": "loopback shows only that the load client and the serving front end share a host; on these points the serving system spans several nodes, so inter-node traffic occurs inside the measurement"
+  },
+  "obs_loopback_multinode_curves": {
+   "value": [
+    "Sub-A|1.0.0.kimi-k3.agentic_combined.1|nodes=12",
+    "Sub-A|1.0.0.kimi-k3.agentic_combined.2|nodes=12",
+    "Sub-B|1.0.0.kimi-k3.mlperf_agentic_inference_dataset.1|nodes=8",
+    "Sub-E|1.0.1.kimi-k3.agentic_combined.2|nodes=12"
+   ],
+   "kind": "metadata",
+   "note": "audit only (package names carry model names)"
+  },
+  "e8_pairs": {
+   "value": [
+    {
+     "model": "552B MoE",
+     "total_accelerators": 4.0,
+     "subs": [
+      "Sub-A",
+      "Sub-B"
+     ],
+     "n_matched": 9,
+     "median_gap": 0.04275218212049212,
+     "max_gap": 0.06790803532978343,
+     "distinct_src_contents": [
+      84,
+      36
+     ],
+     "shared_src_contents": 29,
+     "subs_in_src_order": [
+      "Sub-B",
+      "Sub-A"
+     ]
+    },
+    {
+     "model": "largest MoE",
+     "total_accelerators": 48.0,
+     "subs": [
+      "Sub-A",
+      "Sub-E"
+     ],
+     "n_matched": 7,
+     "median_gap": 0.01008905871258821,
+     "max_gap": 0.021188443457544066,
+     "distinct_src_contents": [
+      31,
+      36
+     ],
+     "shared_src_contents": 5,
+     "subs_in_src_order": [
+      "Sub-A",
+      "Sub-E"
+     ]
+    },
+    {
+     "model": "35B MoE (3B active)",
+     "total_accelerators": 4.0,
+     "subs": [
+      "Sub-A",
+      "Sub-B"
+     ],
+     "n_matched": 9,
+     "median_gap": 0.017576902020083798,
+     "max_gap": 0.02018863111344875,
+     "distinct_src_contents": [
+      87,
+      36
+     ],
+     "shared_src_contents": 8,
+     "subs_in_src_order": [
+      "Sub-B",
+      "Sub-A"
+     ]
+    }
+   ],
+   "kind": "derived",
+   "filters": "curves with the same model, accelerator string, and total accelerators, different submitters",
+   "note": "gap = |a-b| / min(a,b) of tokens/s at matched concurrency; shared_src = distinct src file contents (SHA-256) present in both packages, every regular file under src/ including dotfiles (os.walk); distinct_src_contents is listed in subs_in_src_order"
+  },
+  "e8_n_pairs": {
+   "value": 3,
+   "kind": "count"
+  },
+  "e8_pooled_gap": {
+   "value": {
+    "n": 25,
+    "median": 0.017576902020083798,
+    "max": 0.06790803532978343
+   },
+   "kind": "derived"
+  },
+  "e8_pairs_include_subA": {
+   "value": true,
+   "kind": "derived"
+  },
+  "e3_tok_leads_above_e8_max_gap": {
+   "value": {
+    "n": 6,
+    "of": 8
+   },
+   "kind": "derived",
+   "note": "35B MoE tokens/s leads (e3_tok_lead_margin) larger than the largest paired-submitter gap (e8_pooled_gap.max)"
+  },
+  "obs_repeated_points": {
+   "value": 0,
+   "kind": "count",
+   "N": 137,
+   "note": "points sharing (curve, concurrency); 0 = one run per point"
+  },
+  "obs_max_total_accelerators": {
+   "value": 72.0,
+   "kind": "count",
+   "note": "largest system under test in v1.0 (public CSV)"
+  },
+  "obs_scale_out_present": {
+   "value": 0,
+   "kind": "count",
+   "N": 14,
+   "note": "system_power descriptors with scale_out.present true"
+  },
+  "fig7_series": {
+   "value": {
+    "curves": [
+     {
+      "sub": "Sub-A",
+      "model": "qwen3_6-35b-a3b",
+      "label": "35B MoE (3B active)",
+      "points": [
+       {
+        "concurrency": 32,
+        "tok_s": 5357.938213819667,
+        "turn_s": 14.256401477252068
+       },
+       {
+        "concurrency": 36,
+        "tok_s": 5960.429794744283,
+        "turn_s": 15.76906547556767
+       },
+       {
+        "concurrency": 64,
+        "tok_s": 9606.833755307913,
+        "turn_s": 25.5704379354842
+       },
+       {
+        "concurrency": 128,
+        "tok_s": 15813.154431104434,
+        "turn_s": 42.18392611210079
+       },
+       {
+        "concurrency": 144,
+        "tok_s": 17029.234551475744,
+        "turn_s": 45.47848315154691
+       },
+       {
+        "concurrency": 192,
+        "tok_s": 20125.158150580082,
+        "turn_s": 53.8325202498438
+       },
+       {
+        "concurrency": 256,
+        "tok_s": 23467.84876371456,
+        "turn_s": 63.09756615410651
+       },
+       {
+        "concurrency": 512,
+        "tok_s": 31296.572873859404,
+        "turn_s": 83.55799222772043
+       }
+      ]
+     },
+     {
+      "sub": "Sub-A",
+      "model": "deepseek-v4_1-flash",
+      "label": "552B MoE",
+      "points": [
+       {
+        "concurrency": 32,
+        "tok_s": 5184.278605636482,
+        "turn_s": 5.60554297174149
+       },
+       {
+        "concurrency": 64,
+        "tok_s": 8895.413205525023,
+        "turn_s": 9.681902738272694
+       },
+       {
+        "concurrency": 128,
+        "tok_s": 14287.05310225479,
+        "turn_s": 15.363946286927147
+       },
+       {
+        "concurrency": 256,
+        "tok_s": 22093.753880185293,
+        "turn_s": 24.37762496032489
+       },
+       {
+        "concurrency": 512,
+        "tok_s": 35185.21502258303,
+        "turn_s": 38.18988196326293
+       }
+      ]
+     },
+     {
+      "sub": "Sub-B",
+      "model": "qwen3_6-35b-a3b",
+      "label": "35B MoE (3B active)",
+      "points": [
+       {
+        "concurrency": 32,
+        "tok_s": 5463.257734949445,
+        "turn_s": 14.566906513620276
+       },
+       {
+        "concurrency": 36,
+        "tok_s": 6054.648081591986,
+        "turn_s": 16.15586679867689
+       },
+       {
+        "concurrency": 64,
+        "tok_s": 9784.024967465964,
+        "turn_s": 26.263871325948905
+       },
+       {
+        "concurrency": 128,
+        "tok_s": 16084.471675856552,
+        "turn_s": 42.856177804811
+       },
+       {
+        "concurrency": 144,
+        "tok_s": 17276.297071543166,
+        "turn_s": 46.09922443758897
+       },
+       {
+        "concurrency": 192,
+        "tok_s": 20478.89608353152,
+        "turn_s": 54.83345981821217
+       },
+       {
+        "concurrency": 256,
+        "tok_s": 23941.632505431397,
+        "turn_s": 64.03928679137623
+       },
+       {
+        "concurrency": 512,
+        "tok_s": 31911.645251141956,
+        "turn_s": 85.32663409443101
+       }
+      ]
+     },
+     {
+      "sub": "Sub-B",
+      "model": "deepseek-v4_1-flash",
+      "label": "552B MoE",
+      "points": [
+       {
+        "concurrency": 32,
+        "tok_s": 4964.0551313389315,
+        "turn_s": 5.343262683353123
+       },
+       {
+        "concurrency": 64,
+        "tok_s": 8544.916510894394,
+        "turn_s": 9.24992315769662
+       },
+       {
+        "concurrency": 128,
+        "tok_s": 13677.665956260169,
+        "turn_s": 14.809662454789754
+       },
+       {
+        "concurrency": 256,
+        "tok_s": 21067.714243931943,
+        "turn_s": 22.898638388278204
+       },
+       {
+        "concurrency": 512,
+        "tok_s": 32947.79499595898,
+        "turn_s": 36.01537782792379
+       }
+      ]
+     }
+    ],
+    "swe": {
+     "qwen3_6-35b-a3b": {
+      "label": "35B MoE (3B active)",
+      "n": 8,
+      "median": 0.7024999999999999,
+      "min": 0.69,
+      "max": 0.725,
+      "scores": [
+       0.695,
+       0.695,
+       0.69,
+       0.72,
+       0.71,
+       0.725,
+       0.69,
+       0.725
+      ]
+     },
+     "deepseek-v4_1-flash": {
+      "label": "552B MoE",
+      "n": 8,
+      "median": 0.975,
+      "min": 0.975,
+      "max": 0.985,
+      "scores": [
+       0.975,
+       0.98,
+       0.975,
+       0.975,
+       0.975,
+       0.975,
+       0.985,
+       0.985
+      ]
+     }
+    }
+   },
+   "kind": "measured",
+   "note": "tok_s derived (output tokens / duration), turn_s measured (qps), SWE-bench measured by the submitter harness; points with concurrency 32-512 only"
+  }
+ }
+}

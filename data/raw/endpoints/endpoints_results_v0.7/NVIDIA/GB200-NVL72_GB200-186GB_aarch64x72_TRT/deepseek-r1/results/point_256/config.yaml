@@ -1,0 +1,73 @@
+# DSR1 GB200x72 point_256 — SUBMISSION client: perf + accuracy in ONE run.
+#
+# A single `inference-endpoint benchmark from-config --mode both` does both phases
+# (the executor always runs the performance phase, then one accuracy phase per
+# accuracy dataset; accuracy phases are forced to max_throughput):
+#   1. PERFORMANCE — online concurrency=256 over the full eval set (the c=256 point:
+#      tps/GPU, TTFT, TPOT). openai_completions posts the MLPerf pre-tokenized prompts
+#      verbatim (exact ISL); enable_block_reuse:false on the ctx server prevents
+#      prefix-cache cheating when prompts repeat across the n_samples loop.
+#   2. ACCURACY — full MLPerf 4388-sample 5-subset eval, scored by the `deepseek_r1`
+#      scorer (math500/aime/gpqa/mmlu_pro in-run; livecodebench via the co-located
+#      lcb-service WebSocket on localhost:13835).
+# type=submission + benchmark_mode=online makes `from-config` default to mode=both.
+name: dsr1-gb200x72-pareto-nvl72-c256
+version: '1.0'
+type: submission
+benchmark_mode: online
+
+model_params:
+  name: deepseek_r1-torch-fp4   # = basename(MODEL_PATH); the id trtllm-serve registers
+  tokenizer_name: "${MODEL_DIR}"  # local path → client perf-metrics tokenizer (ISL/OSL/TPOT); avoids HF 401 on the served id
+  temperature: 0.0
+  top_p: 1.0
+  max_new_tokens: 20000         # full DSR1 reasoning output
+  streaming: 'on'               # required for TTFT/TPOT
+
+datasets:
+  # PERFORMANCE phase — issued under load at concurrency=256, never scored.
+  - name: dsr1-perf
+    type: performance
+    path: /work/dataset/ds-r1/deepseek_r1_eval.parquet
+  # ACCURACY phase — full MLPerf 5-subset eval, scored by the deepseek_r1 scorer.
+  - name: deepseek_r1_accuracy
+    type: accuracy
+    path: /work/dataset/ds-r1/deepseek_r1_eval.parquet
+    accuracy_config:
+      eval_method: deepseek_r1
+      ground_truth: ground_truth
+      num_repeats: 1
+      extras:
+        subset_column: dataset
+        question_column: question
+        # tokenizer for tokens_per_sample; MODEL_DIR exported by the benchmark task.
+        tokenizer_path: "${MODEL_DIR}"
+
+settings:
+  runtime:
+    # Performance-phase settings; the accuracy phase overrides to the full set at
+    # max_throughput (see execute.py _build_phases), so these only shape the perf point.
+    min_duration_ms: 1000
+    n_samples_to_issue: 49100  # partner GB200 c256 value (loops the 4388 set)
+    scheduler_random_seed: 42
+    dataloader_random_seed: 42
+  load_pattern:
+    type: concurrency
+    target_concurrency: 256
+  client:
+    # Shared by both phases. num_workers from the perf point; connection pool left
+    # at the default (unlimited, bound by ephemeral ports) so c=256 isn't capped.
+    num_workers: 8
+    warmup_connections: 0
+    min_required_connections: 0
+    worker_initialization_timeout: 300.0
+
+endpoint_config:
+  # Frontend URLs injected at runtime by sflow/tools/generate_endpoint_yaml.py
+  endpoints: []
+  api_type: openai_completions
+  api_key: null
+
+# Fixed path (under WORK_DIR=/work); the follow-on LCB scorer reads
+# <report_dir>/deepseek_eval/deepseek_r1_accuracy_{outputs.parquet,results.json}.
+report_dir: /work/build/runs/dsr1_gb200x72_c256_rerun

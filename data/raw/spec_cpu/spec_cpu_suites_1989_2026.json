@@ -1,0 +1,785 @@
+{
+  "span_years": 36.58,
+  "total_generations": 7,
+  "inter_release_intervals_months_all": [
+    35,
+    35,
+    52,
+    80,
+    130,
+    107
+  ],
+  "modern_decade_intervals_months_cpu2006_to_cpu2026": [
+    130,
+    107
+  ],
+  "rate_footprint_growth_cpu2000_to_cpu2026_x": 10.0,
+  "speed_footprint_growth_cpu2000_to_cpu2026_x": 320.0,
+  "speed_footprint_growth_cpu2017_to_cpu2026_x": 4.0,
+  "suites": [
+    {
+      "suite": "CPU89",
+      "official_name": "SPEC Release 1 (SPECmark89)",
+      "release_year_month": "1989-10",
+      "months_since_previous_release": null,
+      "years_since_previous_release": null,
+      "benchmark_entry_count": 10,
+      "distinct_application_count": 10,
+      "carried_over_from_previous_count": 0,
+      "carried_over_from_previous_apps": [],
+      "carryover_fraction_of_previous": null,
+      "target_memory_footprint_rate_gb": 0.008,
+      "target_memory_footprint_speed_gb": 0.008,
+      "memory_footprint_note": "Single-digit megabytes (<8-16 MB); fit inside early workstation secondary caches.",
+      "reference_machine": "DEC VAX-11/780",
+      "subsuites": {
+        "integer": [
+          "001.gcc1.35",
+          "008.espresso",
+          "022.li",
+          "023.eqntott"
+        ],
+        "floating_point": [
+          "013.spice2g6",
+          "015.doduc",
+          "020.nasa7",
+          "030.matrix300",
+          "042.fpppp",
+          "047.tomcatv"
+        ]
+      },
+      "distinct_applications": [
+        "doduc",
+        "eqntott",
+        "espresso",
+        "fpppp",
+        "gcc",
+        "li",
+        "matrix300",
+        "nasa7",
+        "spice2g6",
+        "tomcatv"
+      ],
+      "source_receipt": "SPEC historical archive & Henning (IEEE Computer 2000 / SIGARCH CAN 2007)"
+    },
+    {
+      "suite": "CPU92",
+      "official_name": "SPEC CPU92 (CINT92 / CFP92)",
+      "release_year_month": "1992-09",
+      "months_since_previous_release": 35,
+      "years_since_previous_release": 2.92,
+      "benchmark_entry_count": 20,
+      "distinct_application_count": 19,
+      "carried_over_from_previous_count": 9,
+      "carried_over_from_previous_apps": [
+        "doduc",
+        "eqntott",
+        "espresso",
+        "fpppp",
+        "gcc",
+        "li",
+        "nasa7",
+        "spice2g6",
+        "tomcatv"
+      ],
+      "carryover_fraction_of_previous": 0.9,
+      "target_memory_footprint_rate_gb": 0.032,
+      "target_memory_footprint_speed_gb": 0.032,
+      "memory_footprint_note": "Tens of megabytes (~16-32 MB); separated integer (CINT92) and floating-point (CFP92) suites.",
+      "reference_machine": "DEC VAX-11/780",
+      "subsuites": {
+        "cint92": [
+          "008.espresso",
+          "022.li",
+          "023.eqntott",
+          "026.compress",
+          "072.sc",
+          "085.gcc"
+        ],
+        "cfp92": [
+          "013.spice2g6",
+          "015.doduc",
+          "034.mdljdp2",
+          "039.wave5",
+          "047.tomcatv",
+          "048.ora",
+          "052.alvinn",
+          "056.ear",
+          "077.mdljsp2",
+          "078.swm256",
+          "089.su2cor",
+          "090.hydro2d",
+          "093.nasa7",
+          "094.fpppp"
+        ]
+      },
+      "distinct_applications": [
+        "alvinn",
+        "compress",
+        "doduc",
+        "ear",
+        "eqntott",
+        "espresso",
+        "fpppp",
+        "gcc",
+        "hydro2d",
+        "li",
+        "mdlj",
+        "nasa7",
+        "ora",
+        "sc",
+        "spice2g6",
+        "su2cor",
+        "swim",
+        "tomcatv",
+        "wave5"
+      ],
+      "source_receipt": "https://www.spec.org/cpu92/ & Henning (IEEE Computer 2000)"
+    },
+    {
+      "suite": "CPU95",
+      "official_name": "SPEC CPU95 (CINT95 / CFP95)",
+      "release_year_month": "1995-08",
+      "months_since_previous_release": 35,
+      "years_since_previous_release": 2.92,
+      "benchmark_entry_count": 18,
+      "distinct_application_count": 18,
+      "carried_over_from_previous_count": 9,
+      "carried_over_from_previous_apps": [
+        "compress",
+        "fpppp",
+        "gcc",
+        "hydro2d",
+        "li",
+        "su2cor",
+        "swim",
+        "tomcatv",
+        "wave5"
+      ],
+      "carryover_fraction_of_previous": 0.4737,
+      "target_memory_footprint_rate_gb": 0.064,
+      "target_memory_footprint_speed_gb": 0.064,
+      "memory_footprint_note": "~64 MB working-set scale; expanded run times and introduced multi-copy rate metrics.",
+      "reference_machine": "Sun SPARCstation 10/40 (40 MHz SuperSPARC)",
+      "subsuites": {
+        "cint95": [
+          "099.go",
+          "124.m88ksim",
+          "126.gcc",
+          "129.compress",
+          "130.li",
+          "132.ijpeg",
+          "134.perl",
+          "147.vortex"
+        ],
+        "cfp95": [
+          "101.tomcatv",
+          "102.swim",
+          "103.su2cor",
+          "104.hydro2d",
+          "107.mgrid",
+          "110.applu",
+          "125.turb3d",
+          "141.apsi",
+          "145.fpppp",
+          "146.wave5"
+        ]
+      },
+      "distinct_applications": [
+        "applu",
+        "apsi",
+        "compress",
+        "fpppp",
+        "gcc",
+        "go",
+        "hydro2d",
+        "ijpeg",
+        "li",
+        "m88ksim",
+        "mgrid",
+        "perl",
+        "su2cor",
+        "swim",
+        "tomcatv",
+        "turb3d",
+        "vortex",
+        "wave5"
+      ],
+      "source_receipt": "https://www.spec.org/cpu95/CINT95/ & https://www.spec.org/cpu95/CFP95/"
+    },
+    {
+      "suite": "CPU2000",
+      "official_name": "SPEC CPU2000 (CINT2000 / CFP2000)",
+      "release_year_month": "1999-12",
+      "months_since_previous_release": 52,
+      "years_since_previous_release": 4.33,
+      "benchmark_entry_count": 26,
+      "distinct_application_count": 26,
+      "carried_over_from_previous_count": 7,
+      "carried_over_from_previous_apps": [
+        "applu",
+        "apsi",
+        "gcc",
+        "mgrid",
+        "perl",
+        "swim",
+        "vortex"
+      ],
+      "carryover_fraction_of_previous": 0.3889,
+      "target_memory_footprint_rate_gb": 0.2,
+      "target_memory_footprint_speed_gb": 0.2,
+      "memory_footprint_note": "200 MB (0.2 GB) per-copy design target so benchmarks exceed off-chip L2 caches (Henning, IEEE Computer 2000).",
+      "reference_machine": "Sun Ultra 5_10 (300 MHz UltraSPARC IIi, 256 MB RAM)",
+      "subsuites": {
+        "cint2000": [
+          "164.gzip",
+          "175.vpr",
+          "176.gcc",
+          "181.mcf",
+          "186.crafty",
+          "197.parser",
+          "252.eon",
+          "253.perlbmk",
+          "254.gap",
+          "255.vortex",
+          "256.bzip2",
+          "300.twolf"
+        ],
+        "cfp2000": [
+          "168.wupwise",
+          "171.swim",
+          "172.mgrid",
+          "173.applu",
+          "177.mesa",
+          "178.galgel",
+          "179.art",
+          "183.equake",
+          "187.facerec",
+          "188.ammp",
+          "189.lucas",
+          "191.fma3d",
+          "200.sixtrack",
+          "301.apsi"
+        ]
+      },
+      "distinct_applications": [
+        "ammp",
+        "applu",
+        "apsi",
+        "art",
+        "bzip2",
+        "crafty",
+        "eon",
+        "equake",
+        "facerec",
+        "fma3d",
+        "galgel",
+        "gap",
+        "gcc",
+        "gzip",
+        "lucas",
+        "mcf",
+        "mesa",
+        "mgrid",
+        "parser",
+        "perl",
+        "sixtrack",
+        "swim",
+        "twolf",
+        "vortex",
+        "vpr",
+        "wupwise"
+      ],
+      "source_receipt": "https://www.spec.org/cpu2000/CINT2000/ & https://www.spec.org/cpu2000/CFP2000/ & Henning (2000)"
+    },
+    {
+      "suite": "CPU2006",
+      "official_name": "SPEC CPU2006 (CINT2006 / CFP2006)",
+      "release_year_month": "2006-08",
+      "months_since_previous_release": 80,
+      "years_since_previous_release": 6.67,
+      "benchmark_entry_count": 29,
+      "distinct_application_count": 29,
+      "carried_over_from_previous_count": 4,
+      "carried_over_from_previous_apps": [
+        "bzip2",
+        "gcc",
+        "mcf",
+        "perl"
+      ],
+      "carryover_fraction_of_previous": 0.1538,
+      "target_memory_footprint_rate_gb": 0.9,
+      "target_memory_footprint_speed_gb": 0.9,
+      "memory_footprint_note": "900 MB (~0.9 GB) target per 32-bit copy (~1-2 GB in 64-bit builds).",
+      "reference_machine": "Sun Ultra Enterprise 2 (296 MHz UltraSPARC II)",
+      "subsuites": {
+        "cint2006": [
+          "400.perlbench",
+          "401.bzip2",
+          "403.gcc",
+          "429.mcf",
+          "445.gobmk",
+          "456.hmmer",
+          "458.sjeng",
+          "462.libquantum",
+          "464.h264ref",
+          "471.omnetpp",
+          "473.astar",
+          "483.xalancbmk"
+        ],
+        "cfp2006": [
+          "410.bwaves",
+          "416.gamess",
+          "433.milc",
+          "434.zeusmp",
+          "435.gromacs",
+          "436.cactusADM",
+          "437.leslie3d",
+          "444.namd",
+          "447.dealII",
+          "450.soplex",
+          "453.povray",
+          "454.calculix",
+          "459.GemsFDTD",
+          "465.tonto",
+          "470.lbm",
+          "481.wrf",
+          "482.sphinx3"
+        ]
+      },
+      "distinct_applications": [
+        "astar",
+        "bwaves",
+        "bzip2",
+        "cactus",
+        "calculix",
+        "dealii",
+        "gamess",
+        "gcc",
+        "gemsfdtd",
+        "gobmk",
+        "gromacs",
+        "h264_x264",
+        "hmmer",
+        "lbm",
+        "leslie3d",
+        "libquantum",
+        "mcf",
+        "milc",
+        "namd",
+        "omnetpp",
+        "perl",
+        "povray",
+        "sjeng",
+        "soplex",
+        "sphinx3",
+        "tonto",
+        "wrf",
+        "xalancbmk",
+        "zeusmp"
+      ],
+      "source_receipt": "https://www.spec.org/cpu2006/CINT2006/ & https://www.spec.org/cpu2006/CFP2006/"
+    },
+    {
+      "suite": "CPU2017",
+      "official_name": "SPEC CPU2017 (SPECrate2017 / SPECspeed2017)",
+      "release_year_month": "2017-06",
+      "months_since_previous_release": 130,
+      "years_since_previous_release": 10.83,
+      "benchmark_entry_count": 43,
+      "distinct_application_count": 24,
+      "carried_over_from_previous_count": 13,
+      "carried_over_from_previous_apps": [
+        "bwaves",
+        "cactus",
+        "gcc",
+        "h264_x264",
+        "lbm",
+        "mcf",
+        "namd",
+        "omnetpp",
+        "perl",
+        "povray",
+        "sjeng",
+        "wrf",
+        "xalancbmk"
+      ],
+      "carryover_fraction_of_previous": 0.4483,
+      "target_memory_footprint_rate_gb": 2.0,
+      "target_memory_footprint_speed_gb": 16.0,
+      "memory_footprint_note": "2 GB per copy for SPECrate2017; 16 GB budget for multi-threaded SPECspeed2017.",
+      "reference_machine": "Sun Fire V490 (2.1 GHz UltraSPARC IV+)",
+      "subsuites": {
+        "intrate": [
+          "500.perlbench_r",
+          "502.gcc_r",
+          "505.mcf_r",
+          "520.omnetpp_r",
+          "523.xalancbmk_r",
+          "525.x264_r",
+          "531.deepsjeng_r",
+          "541.leela_r",
+          "548.exchange2_r",
+          "557.xz_r"
+        ],
+        "intspeed": [
+          "600.perlbench_s",
+          "602.gcc_s",
+          "605.mcf_s",
+          "620.omnetpp_s",
+          "623.xalancbmk_s",
+          "625.x264_s",
+          "631.deepsjeng_s",
+          "641.leela_s",
+          "648.exchange2_s",
+          "657.xz_s"
+        ],
+        "fprate": [
+          "503.bwaves_r",
+          "507.cactuBSSN_r",
+          "508.namd_r",
+          "510.parest_r",
+          "511.povray_r",
+          "519.lbm_r",
+          "521.wrf_r",
+          "526.blender_r",
+          "527.cam4_r",
+          "538.imagick_r",
+          "544.nab_r",
+          "549.fotonik3d_r",
+          "554.roms_r"
+        ],
+        "fpspeed": [
+          "603.bwaves_s",
+          "607.cactuBSSN_s",
+          "619.lbm_s",
+          "621.wrf_s",
+          "627.cam4_s",
+          "628.pop2_s",
+          "638.imagick_s",
+          "644.nab_s",
+          "649.fotonik3d_s",
+          "654.roms_s"
+        ]
+      },
+      "distinct_applications": [
+        "blender",
+        "bwaves",
+        "cactus",
+        "cam4",
+        "exchange2",
+        "fotonik3d",
+        "gcc",
+        "h264_x264",
+        "imagick",
+        "lbm",
+        "leela",
+        "mcf",
+        "nab",
+        "namd",
+        "omnetpp",
+        "parest",
+        "perl",
+        "pop2",
+        "povray",
+        "roms",
+        "sjeng",
+        "wrf",
+        "xalancbmk",
+        "xz"
+      ],
+      "source_receipt": "https://www.spec.org/cpu2017/Docs/overview.html"
+    },
+    {
+      "suite": "CPU2026",
+      "official_name": "SPEC CPU2026 (SPECrate2026 / SPECspeed2026)",
+      "release_year_month": "2026-05",
+      "months_since_previous_release": 107,
+      "years_since_previous_release": 8.92,
+      "benchmark_entry_count": 52,
+      "distinct_application_count": 38,
+      "carried_over_from_previous_count": 9,
+      "carried_over_from_previous_apps": [
+        "cactus",
+        "fotonik3d",
+        "gcc",
+        "lbm",
+        "nab",
+        "namd",
+        "omnetpp",
+        "roms",
+        "xz"
+      ],
+      "carryover_fraction_of_previous": 0.375,
+      "target_memory_footprint_rate_gb": 2.0,
+      "target_memory_footprint_speed_gb": 64.0,
+      "memory_footprint_note": "2 GB per copy for SPECrate2026; increased 4x from 16 GB to 64 GB for multi-threaded SPECspeed2026 (Madhav et al., ISCA 2026, Section II).",
+      "reference_machine": "Modern x86_64/Arm64 baseline (C18, C++17, Fortran 2018)",
+      "subsuites": {
+        "intrate": [
+          "706.stockfish_r",
+          "707.ntest_r",
+          "708.sqlite_r",
+          "710.omnetpp_r",
+          "714.cpython_r",
+          "721.gcc_r",
+          "723.llvm_r",
+          "727.cppcheck_r",
+          "729.abc_r",
+          "734.vpr_r",
+          "735.gem5_r",
+          "750.sealcrypto_r",
+          "753.ns3_r",
+          "777.zstd_r"
+        ],
+        "intspeed": [
+          "801.xz_s",
+          "807.ntest_s",
+          "817.flac_s",
+          "821.gcc_s",
+          "823.llvm_s",
+          "827.cppcheck_s",
+          "829.abc_s",
+          "834.vpr_s",
+          "835.gem5_s",
+          "838.diamond_s",
+          "846.minizinc_s",
+          "853.ns3_s",
+          "854.graph500_s"
+        ],
+        "fprate": [
+          "709.cactus_r",
+          "722.palm_r",
+          "731.astcenc_r",
+          "736.ocio_r",
+          "737.gmsh_r",
+          "748.flightdm_r",
+          "749.fotonik3d_r",
+          "765.roms_r",
+          "766.femflow_r",
+          "767.nest_r",
+          "772.marian_r",
+          "782.lbm_r"
+        ],
+        "fpspeed": [
+          "800.pot3d_s",
+          "803.sph_exa_s",
+          "809.cactus_s",
+          "811.tealeaf_s",
+          "816.nab_s",
+          "820.cloverleaf_s",
+          "822.palm_s",
+          "849.fotonik3d_s",
+          "857.namd_s",
+          "865.roms_s",
+          "867.nest_s",
+          "872.marian_s",
+          "881.neutron_s"
+        ]
+      },
+      "distinct_applications": [
+        "abc",
+        "astcenc",
+        "cactus",
+        "cloverleaf",
+        "cppcheck",
+        "cpython",
+        "diamond",
+        "femflow",
+        "flac",
+        "flightdm",
+        "fotonik3d",
+        "gcc",
+        "gem5",
+        "gmsh",
+        "graph500",
+        "lbm",
+        "llvm",
+        "marian",
+        "minizinc",
+        "nab",
+        "namd",
+        "nest",
+        "neutron",
+        "ns3",
+        "ntest",
+        "ocio",
+        "omnetpp",
+        "palm",
+        "pot3d",
+        "roms",
+        "sealcrypto",
+        "sph_exa",
+        "sqlite",
+        "stockfish",
+        "tealeaf",
+        "vpr",
+        "xz",
+        "zstd"
+      ],
+      "source_receipt": "Madhav et al., 'SPEC CPU: The Next Generation', ISCA 2026, Table I (local receipt: author copy of the ISCA 2026 paper PDF)"
+    }
+  ],
+  "multi_generation_application_survival": {
+    "gcc": [
+      "CPU89",
+      "CPU92",
+      "CPU95",
+      "CPU2000",
+      "CPU2006",
+      "CPU2017",
+      "CPU2026"
+    ],
+    "perl": [
+      "CPU95",
+      "CPU2000",
+      "CPU2006",
+      "CPU2017"
+    ],
+    "cactus": [
+      "CPU2006",
+      "CPU2017",
+      "CPU2026"
+    ],
+    "fpppp": [
+      "CPU89",
+      "CPU92",
+      "CPU95"
+    ],
+    "lbm": [
+      "CPU2006",
+      "CPU2017",
+      "CPU2026"
+    ],
+    "li": [
+      "CPU89",
+      "CPU92",
+      "CPU95"
+    ],
+    "mcf": [
+      "CPU2000",
+      "CPU2006",
+      "CPU2017"
+    ],
+    "namd": [
+      "CPU2006",
+      "CPU2017",
+      "CPU2026"
+    ],
+    "omnetpp": [
+      "CPU2006",
+      "CPU2017",
+      "CPU2026"
+    ],
+    "swim": [
+      "CPU92",
+      "CPU95",
+      "CPU2000"
+    ],
+    "tomcatv": [
+      "CPU89",
+      "CPU92",
+      "CPU95"
+    ],
+    "applu": [
+      "CPU95",
+      "CPU2000"
+    ],
+    "apsi": [
+      "CPU95",
+      "CPU2000"
+    ],
+    "bwaves": [
+      "CPU2006",
+      "CPU2017"
+    ],
+    "bzip2": [
+      "CPU2000",
+      "CPU2006"
+    ],
+    "compress": [
+      "CPU92",
+      "CPU95"
+    ],
+    "doduc": [
+      "CPU89",
+      "CPU92"
+    ],
+    "eqntott": [
+      "CPU89",
+      "CPU92"
+    ],
+    "espresso": [
+      "CPU89",
+      "CPU92"
+    ],
+    "fotonik3d": [
+      "CPU2017",
+      "CPU2026"
+    ],
+    "h264_x264": [
+      "CPU2006",
+      "CPU2017"
+    ],
+    "hydro2d": [
+      "CPU92",
+      "CPU95"
+    ],
+    "mgrid": [
+      "CPU95",
+      "CPU2000"
+    ],
+    "nab": [
+      "CPU2017",
+      "CPU2026"
+    ],
+    "nasa7": [
+      "CPU89",
+      "CPU92"
+    ],
+    "povray": [
+      "CPU2006",
+      "CPU2017"
+    ],
+    "roms": [
+      "CPU2017",
+      "CPU2026"
+    ],
+    "sjeng": [
+      "CPU2006",
+      "CPU2017"
+    ],
+    "spice2g6": [
+      "CPU89",
+      "CPU92"
+    ],
+    "su2cor": [
+      "CPU92",
+      "CPU95"
+    ],
+    "vortex": [
+      "CPU95",
+      "CPU2000"
+    ],
+    "vpr": [
+      "CPU2000",
+      "CPU2026"
+    ],
+    "wave5": [
+      "CPU92",
+      "CPU95"
+    ],
+    "wrf": [
+      "CPU2006",
+      "CPU2017"
+    ],
+    "xalancbmk": [
+      "CPU2006",
+      "CPU2017"
+    ],
+    "xz": [
+      "CPU2017",
+      "CPU2026"
+    ]
+  }
+}

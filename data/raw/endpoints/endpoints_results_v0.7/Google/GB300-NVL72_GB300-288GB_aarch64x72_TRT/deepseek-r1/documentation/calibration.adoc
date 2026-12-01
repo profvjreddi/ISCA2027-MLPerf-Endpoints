@@ -1,0 +1,47 @@
+= Calibration and Weight Transformation
+
+== Overview
+
+This submission uses the canonical DeepSeek-R1 model as the source model and applies a post-training weight transformation for TensorRT-LLM serving on GB300 NVL72.
+
+== Model Weights
+
+* Model: DeepSeek-R1
+* Source model ID: `deepseek-ai/DeepSeek-R1`
+* Quantized checkpoint: `nvidia/DeepSeek-R1-NVFP4-v2`
+* Serving framework: TensorRT-LLM
+* Target system: `GB300-NVL72_GB300-288GB_aarch64x72_TRT`
+
+== Quantization Method
+
+* Quantization recipe: `modelopt fp4-v2_2`
+* Weight precision: NVFP4
+* KV cache precision: FP8
+* Calibration dataset: ModelOpt default calibration set (bundled with the quantized checkpoint)
+* Serving configuration: disaggregated TensorRT-LLM
+
+No custom calibration was performed by the submitter. The pre-quantized checkpoint
+published by NVIDIA on Hugging Face was used as-is.
+
+== Speculative Decoding
+
+* Method: Multi-Token Prediction (MTP)
+* Number of next-token prediction layers: 3
+* The MTP head is part of the canonical DeepSeek-R1 architecture and was not fine-tuned or modified.
+
+== Training and fine-tuning
+
+No retraining, fine-tuning, LoRA, adapter training, RLHF, or gradient-based weight update was applied for this submission.
+
+== Calibration data
+
+The quantization/calibration procedure uses the calibration recipe associated with the submitted ModelOpt/TensorRT-LLM configuration. No benchmark performance or accuracy input data was manually encoded into the model weights, kernels, or serving configuration.
+
+== Accuracy validation
+
+Each submitted Pareto point includes an accuracy result under:
+
+`pareto/GB300-NVL72_GB300-288GB_aarch64x72_TRT/deepseek-r1/results/point_<concurrency>/accuracy/results.json`
+
+All submitted points meet the DeepSeek-R1 accuracy target used by the MLPerf Endpoints checker.
+

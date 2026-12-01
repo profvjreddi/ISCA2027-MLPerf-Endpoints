@@ -1,0 +1,2830 @@
+{
+ "manifest": {
+  "script": "artifact/analyses/findings-curves/analysis.py",
+  "script_sha256": "ce6b9313f51612bf95ab432310f659291e6a867c144731a7c8507d67642cf10e",
+  "code_git_sha": null,
+  "code_git_note": "folder is not a git repository; script_sha256 identifies the code",
+  "command": "/usr/local/bin/python3 analysis.py",
+  "run_utc": "2026-12-02T23:06:13+00:00",
+  "python": "3.14.3",
+  "pyyaml": "6.0.3",
+  "platform": "macOS-26.4-arm64-arm-64bit-Mach-O",
+  "seeds": "none (deterministic counts and ratios; no sampling)",
+  "inputs": {
+   "inference_rules": {
+    "path": "inference/inference_policies_inference_rules.adoc",
+    "sha256": "94c69f01f1e0be24dc057180af6db878d1f5339fd31d54cbe5c386f8e198ce08"
+   },
+   "endpoints_v1.0_public": {
+    "path": "endpoints/mlperf_endpoints_v1.0_public.csv",
+    "sha256": "7d2663ed8598a2589ecbc1640114d55308d6d2d1f37a2d57bf5a86dec833b358"
+   },
+   "workload_matrix": {
+    "path": "hardware_specs/master_workload_pruning_matrix.csv",
+    "sha256": "b201034369cb62ef2aa8cbd0bb49441f0a016154564192e5947c11ce235ed534"
+   },
+   "agentic_readme": {
+    "path": "endpoints/agentic_specs/endpoints_10_Agentic_Inference_README.md",
+    "sha256": "f1f1877f115031006d6b10cc3feb1f2c98c215fb1ad7f7137765ed828c273297"
+   }
+  },
+  "point_trees": {
+   "paths": [
+    "endpoints/endpoints_results_v0.7/",
+    "endpoints/endpoints_results_v1.0/"
+   ],
+   "files_read": 735,
+   "files_read_listing_sha256": "3143067a8dc9667a8ebc2743101816a3999e5475e5bf8409147b75bb5b6a55cc"
+  }
+ },
+ "results": {
+  "n_points_v07": {
+   "value": 100,
+   "kind": "count",
+   "source": "endpoints_results_v0.7/*/*/*/results/*/results_summary.json"
+  },
+  "n_points_v10": {
+   "value": 137,
+   "kind": "count",
+   "source": "endpoints_results_v1.0/*/*/*/results/*/*/*/result_summary.json"
+  },
+  "n_curves_v07": {
+   "value": 10,
+   "kind": "count"
+  },
+  "n_curves_v10": {
+   "value": 14,
+   "kind": "count"
+  },
+  "check_csv_vs_tree_tps_max_rel_err": {
+   "value": 1.9377853131363716e-07,
+   "kind": "derived",
+   "N": 137,
+   "note": "public CSV system_tps vs output_sequence_lengths.total / duration from the point tree"
+  },
+  "check_reported_vs_derived_tps_max_rel_err": {
+   "value": 0.0,
+   "kind": "derived",
+   "N": 137,
+   "note": "v1.0 result_summary 'tps' vs total output tokens / duration; v0.7 summaries carry no tps field"
+  },
+  "inference_bounds_ms": {
+   "value": {
+    "deepseek-r1": {
+     "rules_line": 270,
+     "Server": [
+      2000,
+      80
+     ],
+     "Interactive": [
+      1500,
+      15
+     ]
+    },
+    "gpt-oss-120b": {
+     "rules_line": 271,
+     "Server": [
+      3000,
+      80
+     ],
+     "Interactive": [
+      2000,
+      20
+     ]
+    }
+   },
+   "kind": "rule",
+   "source": "inference/inference_policies_inference_rules.adoc",
+   "note": "p99 TTFT / p99 TPOT in ms; Inference uses Poisson arrivals, Endpoints closed-loop concurrency"
+  },
+  "e1_curves": {
+   "value": [
+    {
+     "curve": "v0.7|CoreWeave|NVIDIA_GB200_NVL72|deepseek_r1-torch-fp4",
+     "release": "v0.7",
+     "submitter": "CoreWeave",
+     "model": "deepseek-r1",
+     "accelerators": 68,
+     "n_points": 10,
+     "c_min": 16,
+     "c_max": 16384,
+     "peak_c": 16384,
+     "peak_tps": 441740.2508887827,
+     "Server_n_pass": 2,
+     "Server_best_c": 48,
+     "Server_frac_of_peak": 0.02373715616920446,
+     "Interactive_n_pass": 2,
+     "Interactive_best_c": 48,
+     "Interactive_frac_of_peak": 0.02373715616920446
+    },
+    {
+     "curve": "v0.7|Google|GB300-NVL72_GB300-288GB_aarch64x72_TRT|deepseek-r1",
+     "release": "v0.7",
+     "submitter": "Google",
+     "model": "deepseek-r1",
+     "accelerators": 72,
+     "n_points": 9,
+     "c_min": 4,
+     "c_max": 8192,
+     "peak_c": 8192,
+     "peak_tps": 408369.4028943037,
+     "Server_n_pass": 4,
+     "Server_best_c": 1024,
+     "Server_frac_of_peak": 0.3243997335060502,
+     "Interactive_n_pass": 4,
+     "Interactive_best_c": 1024,
+     "Interactive_frac_of_peak": 0.3243997335060502
+    },
+    {
+     "curve": "v0.7|Intel|4x_Arc(TM)_Pro_B70|gpt-oss-120b",
+     "release": "v0.7",
+     "submitter": "Intel",
+     "model": "gpt-oss-120b",
+     "accelerators": 4,
+     "n_points": 7,
+     "c_min": 16,
+     "c_max": 384,
+     "peak_c": 384,
+     "peak_tps": 1546.8411426282762,
+     "Server_n_pass": 4,
+     "Server_best_c": 64,
+     "Server_frac_of_peak": 0.6062512952071675,
+     "Interactive_n_pass": 0,
+     "Interactive_best_c": null,
+     "Interactive_frac_of_peak": null
+    },
+    {
+     "curve": "v0.7|NVIDIA|GB200-NVL72_GB200-186GB_aarch64x72_TRT|deepseek-r1",
+     "release": "v0.7",
+     "submitter": "NVIDIA",
+     "model": "deepseek-r1",
+     "accelerators": 72,
+     "n_points": 11,
+     "c_min": 16,
+     "c_max": 16384,
+     "peak_c": 16384,
+     "peak_tps": 408585.4106239752,
+     "Server_n_pass": 4,
+     "Server_best_c": 128,
+     "Server_frac_of_peak": 0.06692067339187902,
+     "Interactive_n_pass": 4,
+     "Interactive_best_c": 128,
+     "Interactive_frac_of_peak": 0.06692067339187902
+    },
+    {
+     "curve": "v0.7|NVIDIA|GB300-NVL72_GB300-288GB_aarch64x72_TRT|deepseek-r1",
+     "release": "v0.7",
+     "submitter": "NVIDIA",
+     "model": "deepseek-r1",
+     "accelerators": 72,
+     "n_points": 14,
+     "c_min": 1,
+     "c_max": 28080,
+     "peak_c": 28080,
+     "peak_tps": 546980.1301525629,
+     "Server_n_pass": 8,
+     "Server_best_c": 1024,
+     "Server_frac_of_peak": 0.2383567311639142,
+     "Interactive_n_pass": 8,
+     "Interactive_best_c": 1024,
+     "Interactive_frac_of_peak": 0.2383567311639142
+    },
+    {
+     "curve": "v0.7|NVIDIA|GB300-NVL72_GB300-288GB_aarch64x72_TRT|gpt-oss-120b",
+     "release": "v0.7",
+     "submitter": "NVIDIA",
+     "model": "gpt-oss-120b",
+     "accelerators": 72,
+     "n_points": 14,
+     "c_min": 8,
+     "c_max": 22528,
+     "peak_c": 22528,
+     "peak_tps": 954230.2193958408,
+     "Server_n_pass": 10,
+     "Server_best_c": 3840,
+     "Server_frac_of_peak": 0.4623704888537665,
+     "Interactive_n_pass": 9,
+     "Interactive_best_c": 2048,
+     "Interactive_frac_of_peak": 0.31807396399445365
+    },
+    {
+     "curve": "v1.0|2026-11-C0|Google|1.0.0.deepseek-r1.deepseek_r1_eval.1",
+     "release": "v1.0",
+     "submitter": "Google",
+     "model": "deepseek-r1",
+     "accelerators": 72,
+     "n_points": 10,
+     "c_min": 32,
+     "c_max": 8192,
+     "peak_c": 8192,
+     "peak_tps": 395546.7426831631,
+     "Server_n_pass": 6,
+     "Server_best_c": 1024,
+     "Server_frac_of_peak": 0.332300629231467,
+     "Interactive_n_pass": 6,
+     "Interactive_best_c": 1024,
+     "Interactive_frac_of_peak": 0.332300629231467
+    },
+    {
+     "curve": "v1.0|2026-11-C0|Google|1.0.0.gpt-oss-120b.mlperf_gpt_oss_performance.1",
+     "release": "v1.0",
+     "submitter": "Google",
+     "model": "gpt-oss-120b",
+     "accelerators": 72,
+     "n_points": 8,
+     "c_min": 17,
+     "c_max": 22528,
+     "peak_c": 22528,
+     "peak_tps": 948368.8528692789,
+     "Server_n_pass": 7,
+     "Server_best_c": 3840,
+     "Server_frac_of_peak": 0.4699997463321865,
+     "Interactive_n_pass": 7,
+     "Interactive_best_c": 3840,
+     "Interactive_frac_of_peak": 0.4699997463321865
+    }
+   ],
+   "kind": "derived",
+   "N": 8,
+   "filter": "v0.7 + v1.0 curves whose model has Inference bounds (DeepSeek-R1, gpt-oss-120b)",
+   "note": "frac_of_peak = best passing point's sys_tps / the curve's max sys_tps"
+  },
+  "e1_interactive_implies_server": {
+   "value": true,
+   "kind": "derived",
+   "N": 83,
+   "note": "checked per point: no point passes Interactive while failing Server"
+  },
+  "e1_n_points": {
+   "value": 83,
+   "kind": "count"
+  },
+  "e1_curves_passing_both": {
+   "value": 7,
+   "kind": "count",
+   "N": 8
+  },
+  "e1_same_point_both_bounds": {
+   "value": 6,
+   "kind": "derived",
+   "N": 7
+  },
+  "e1_server_fail_breakdown": {
+   "value": {
+    "ttft_only": 35,
+    "tpot_only": 0,
+    "both": 3
+   },
+   "kind": "derived",
+   "N": 38,
+   "note": "points failing Server, by which p99 bound they exceed"
+  },
+  "e1_server_fail_by_curve": {
+   "value": [
+    {
+     "curve": "v0.7|CoreWeave|NVIDIA_GB200_NVL72|deepseek_r1-torch-fp4",
+     "release": "v0.7",
+     "model": "deepseek-r1",
+     "accelerators": 68,
+     "ttft_only": 8,
+     "tpot_only": 0,
+     "both": 0
+    },
+    {
+     "curve": "v0.7|Google|GB300-NVL72_GB300-288GB_aarch64x72_TRT|deepseek-r1",
+     "release": "v0.7",
+     "model": "deepseek-r1",
+     "accelerators": 72,
+     "ttft_only": 5,
+     "tpot_only": 0,
+     "both": 0
+    },
+    {
+     "curve": "v0.7|Intel|4x_Arc(TM)_Pro_B70|gpt-oss-120b",
+     "release": "v0.7",
+     "model": "gpt-oss-120b",
+     "accelerators": 4,
+     "ttft_only": 0,
+     "tpot_only": 0,
+     "both": 3
+    },
+    {
+     "curve": "v0.7|NVIDIA|GB200-NVL72_GB200-186GB_aarch64x72_TRT|deepseek-r1",
+     "release": "v0.7",
+     "model": "deepseek-r1",
+     "accelerators": 72,
+     "ttft_only": 7,
+     "tpot_only": 0,
+     "both": 0
+    },
+    {
+     "curve": "v0.7|NVIDIA|GB300-NVL72_GB300-288GB_aarch64x72_TRT|deepseek-r1",
+     "release": "v0.7",
+     "model": "deepseek-r1",
+     "accelerators": 72,
+     "ttft_only": 6,
+     "tpot_only": 0,
+     "both": 0
+    },
+    {
+     "curve": "v0.7|NVIDIA|GB300-NVL72_GB300-288GB_aarch64x72_TRT|gpt-oss-120b",
+     "release": "v0.7",
+     "model": "gpt-oss-120b",
+     "accelerators": 72,
+     "ttft_only": 4,
+     "tpot_only": 0,
+     "both": 0
+    },
+    {
+     "curve": "v1.0|2026-11-C0|Google|1.0.0.deepseek-r1.deepseek_r1_eval.1",
+     "release": "v1.0",
+     "model": "deepseek-r1",
+     "accelerators": 72,
+     "ttft_only": 4,
+     "tpot_only": 0,
+     "both": 0
+    },
+    {
+     "curve": "v1.0|2026-11-C0|Google|1.0.0.gpt-oss-120b.mlperf_gpt_oss_performance.1",
+     "release": "v1.0",
+     "model": "gpt-oss-120b",
+     "accelerators": 72,
+     "ttft_only": 1,
+     "tpot_only": 0,
+     "both": 0
+    }
+   ],
+   "kind": "derived",
+   "N": 38,
+   "rack_curves": {
+    "ttft_only": 35,
+    "tpot_only": 0,
+    "both": 0
+   },
+   "N_rack_curves": 7,
+   "small_curves": {
+    "ttft_only": 0,
+    "tpot_only": 0,
+    "both": 3
+   },
+   "N_small_curves": 1,
+   "filter": "same points as e1_server_fail_breakdown, split by curve; rack = >= 64 accelerators",
+   "note": "a Server failure means a p99 bound is exceeded: the slowest 1% of first tokens (TTFT) or of per-token gaps (TPOT) is above the bound, not every request"
+  },
+  "e1_same_point_next_fails_server": {
+   "value": 6,
+   "kind": "derived",
+   "N": 6,
+   "rows": [
+    {
+     "curve": "v0.7|CoreWeave|NVIDIA_GB200_NVL72|deepseek_r1-torch-fp4",
+     "best_c": 48,
+     "next_c": 256,
+     "next_fails_server": true,
+     "next_c_over_best_c": 5.333333333333333
+    },
+    {
+     "curve": "v0.7|Google|GB300-NVL72_GB300-288GB_aarch64x72_TRT|deepseek-r1",
+     "best_c": 1024,
+     "next_c": 2048,
+     "next_fails_server": true,
+     "next_c_over_best_c": 2.0
+    },
+    {
+     "curve": "v0.7|NVIDIA|GB200-NVL72_GB200-186GB_aarch64x72_TRT|deepseek-r1",
+     "best_c": 128,
+     "next_c": 256,
+     "next_fails_server": true,
+     "next_c_over_best_c": 2.0
+    },
+    {
+     "curve": "v0.7|NVIDIA|GB300-NVL72_GB300-288GB_aarch64x72_TRT|deepseek-r1",
+     "best_c": 1024,
+     "next_c": 2048,
+     "next_fails_server": true,
+     "next_c_over_best_c": 2.0
+    },
+    {
+     "curve": "v1.0|2026-11-C0|Google|1.0.0.deepseek-r1.deepseek_r1_eval.1",
+     "best_c": 1024,
+     "next_c": 2048,
+     "next_fails_server": true,
+     "next_c_over_best_c": 2.0
+    },
+    {
+     "curve": "v1.0|2026-11-C0|Google|1.0.0.gpt-oss-120b.mlperf_gpt_oss_performance.1",
+     "best_c": 3840,
+     "next_c": 22528,
+     "next_fails_server": true,
+     "next_c_over_best_c": 5.866666666666666
+    }
+   ],
+   "min_next_c_over_best_c": 2.0,
+   "filter": "curves where the Server and Interactive bounds select the same point (e1_same_point_both_bounds)",
+   "note": "next published point = the next-higher concurrency on the curve; fails Server = p99 TTFT or p99 TPOT above the Server bound. This is an observation about the published grid, not a test of why."
+  },
+  "e1_dsr1_server_frac_range": {
+   "value": [
+    0.02373715616920446,
+    0.332300629231467
+   ],
+   "kind": "derived",
+   "N": 5,
+   "filter": "DeepSeek-R1 curves (all rack-scale, 68 to 72 accelerators)"
+  },
+  "e1_dsr1_accelerators": {
+   "value": [
+    68,
+    72
+   ],
+   "kind": "count",
+   "N": 5
+  },
+  "e1_gptoss_rack_server_frac_range": {
+   "value": [
+    0.4623704888537665,
+    0.4699997463321865
+   ],
+   "kind": "derived",
+   "N": 2,
+   "filter": "gpt-oss-120b curves on >= 64 accelerators"
+  },
+  "e1_gptoss_small_server_frac": {
+   "value": [
+    0.6062512952071675
+   ],
+   "kind": "derived",
+   "N": 1,
+   "filter": "gpt-oss-120b curves on < 64 accelerators",
+   "accelerators": [
+    4
+   ],
+   "interactive_n_pass": [
+    0
+   ]
+  },
+  "e1_server_frac_all": {
+   "value": [
+    0.02373715616920446,
+    0.06692067339187902,
+    0.2383567311639142,
+    0.3243997335060502,
+    0.332300629231467,
+    0.4623704888537665,
+    0.4699997463321865,
+    0.6062512952071675
+   ],
+   "kind": "derived",
+   "N": 8
+  },
+  "e2_spec_points_v10": {
+   "value": 122,
+   "kind": "count",
+   "N": 137,
+   "filter": "point.yaml speculative_decoding is a non-empty mapping"
+  },
+  "e2_spec_curves_v10": {
+   "value": 12,
+   "kind": "count",
+   "N": 14
+  },
+  "e2_partition_lo_hi_differs_v07": {
+   "value": 4,
+   "kind": "count",
+   "N": 4,
+   "filter": "v0.7 curves whose lowest- and highest-load points both declare partitioning",
+   "n_curves_total": 10
+  },
+  "e2_partition_lo_hi_differs_v10": {
+   "value": 7,
+   "kind": "count",
+   "N": 14,
+   "filter": "v1.0 curves whose lowest- and highest-load points both declare partitioning",
+   "n_curves_total": 14
+  },
+  "e2_partition_lo_hi_table": {
+   "value": {
+    "v0.7": [
+     {
+      "curve": "v0.7|CoreWeave|NVIDIA_GB200_NVL72|deepseek_r1-torch-fp4",
+      "declared": false,
+      "partition_lo": null,
+      "partition_hi": null,
+      "differs": null,
+      "source": null,
+      "n_distinct_partitions": 0,
+      "drafter_lengths": []
+     },
+     {
+      "curve": "v0.7|Google|GB300-NVL72_GB300-288GB_aarch64x72_TRT|deepseek-r1",
+      "declared": true,
+      "partition_lo": "prefill 4x2 | decode 8x8 tep8",
+      "partition_hi": "prefill 4x2 | decode 4x16 dep16",
+      "differs": true,
+      "source": "points/<p>.yaml parallelism",
+      "n_distinct_partitions": 6,
+      "drafter_lengths": [
+       3
+      ]
+     },
+     {
+      "curve": "v0.7|Intel|1-node-2S-GNR_128C|Llama-3_1-8B-Instruct",
+      "declared": false,
+      "partition_lo": null,
+      "partition_hi": null,
+      "differs": null,
+      "source": null,
+      "n_distinct_partitions": 0,
+      "drafter_lengths": []
+     },
+     {
+      "curve": "v0.7|Intel|4x_Arc(TM)_Pro_B70|Llama-3_1-8B-Instruct",
+      "declared": false,
+      "partition_lo": null,
+      "partition_hi": null,
+      "differs": null,
+      "source": null,
+      "n_distinct_partitions": 0,
+      "drafter_lengths": []
+     },
+     {
+      "curve": "v0.7|Intel|4x_Arc(TM)_Pro_B70|gpt-oss-120b",
+      "declared": false,
+      "partition_lo": null,
+      "partition_hi": null,
+      "differs": null,
+      "source": null,
+      "n_distinct_partitions": 0,
+      "drafter_lengths": []
+     },
+     {
+      "curve": "v0.7|Krai|Dell_PowerEdge_XE9680-default|Llama-3_1-8B-Instruct",
+      "declared": false,
+      "partition_lo": null,
+      "partition_hi": null,
+      "differs": null,
+      "source": null,
+      "n_distinct_partitions": 0,
+      "drafter_lengths": []
+     },
+     {
+      "curve": "v0.7|Krai|Dell_PowerEdge_XE9680-optimized|Llama-3_1-8B-Instruct",
+      "declared": false,
+      "partition_lo": null,
+      "partition_hi": null,
+      "differs": null,
+      "source": null,
+      "n_distinct_partitions": 0,
+      "drafter_lengths": []
+     },
+     {
+      "curve": "v0.7|NVIDIA|GB200-NVL72_GB200-186GB_aarch64x72_TRT|deepseek-r1",
+      "declared": true,
+      "partition_lo": "prefill 2x4 | decode 4x16 tep16",
+      "partition_hi": "prefill 2x4 | decode 8x8 dep8",
+      "differs": true,
+      "source": "points/<p>.yaml parallelism",
+      "n_distinct_partitions": 5,
+      "drafter_lengths": [
+       0,
+       3
+      ]
+     },
+     {
+      "curve": "v0.7|NVIDIA|GB300-NVL72_GB300-288GB_aarch64x72_TRT|deepseek-r1",
+      "declared": true,
+      "partition_lo": "prefill 4x2 | decode 8x8 tep8",
+      "partition_hi": "prefill 2x4 | decode 4x16 dep16",
+      "differs": true,
+      "source": "points/<p>.yaml parallelism",
+      "n_distinct_partitions": 6,
+      "drafter_lengths": [
+       0,
+       3
+      ]
+     },
+     {
+      "curve": "v0.7|NVIDIA|GB300-NVL72_GB300-288GB_aarch64x72_TRT|gpt-oss-120b",
+      "declared": true,
+      "partition_lo": "prefill 8x1 | decode 8x8 tep8",
+      "partition_hi": "prefill 28x1 | decode 11x4 dep4",
+      "differs": true,
+      "source": "points/<p>.yaml parallelism",
+      "n_distinct_partitions": 9,
+      "drafter_lengths": []
+     }
+    ],
+    "v1.0": [
+     {
+      "curve": "v1.0|2026-11-C0|Google|1.0.0.deepseek-r1.deepseek_r1_eval.1",
+      "declared": true,
+      "partition_lo": "prefill 4\u00d7DEP2 | decode 1\u00d7DEP64",
+      "partition_hi": "prefill 4\u00d7DEP2 | decode 4\u00d7DEP16",
+      "differs": true,
+      "source": "src/*/README.md per-point table",
+      "n_distinct_partitions": 5,
+      "drafter_lengths": [
+       3
+      ]
+     },
+     {
+      "curve": "v1.0|2026-11-C0|Google|1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.2",
+      "declared": true,
+      "partition_lo": "4\u00d7TP1(DP4)",
+      "partition_hi": "4\u00d7TP1(DP4)",
+      "differs": false,
+      "source": "src/*/README.md per-point table",
+      "n_distinct_partitions": 1,
+      "drafter_lengths": [
+       5
+      ]
+     },
+     {
+      "curve": "v1.0|2026-11-C0|Google|1.0.0.gpt-oss-120b.mlperf_gpt_oss_performance.1",
+      "declared": true,
+      "partition_lo": "prefill 4x1 | decode 17x4",
+      "partition_hi": "prefill 28x1 | decode 11x4",
+      "differs": true,
+      "source": "src/*/<n>nodes/point_<C>/*.yaml recipe variables",
+      "n_distinct_partitions": 5,
+      "drafter_lengths": []
+     },
+     {
+      "curve": "v1.0|2026-11-C0|Google|1.0.0.kimi-k3.mlperf_agentic_inference_dataset.1",
+      "declared": true,
+      "partition_lo": "prefill 1\u00d78GPUTP8EP8 | decode 3\u00d78GPUHelixCP8EP8",
+      "partition_hi": "prefill 16\u00d71GPUDWDP16 | decode 1\u00d716GPUTP16EP16attention-DP",
+      "differs": true,
+      "source": "src/*/README.md per-point table",
+      "n_distinct_partitions": 2,
+      "drafter_lengths": [
+       3,
+       5
+      ]
+     },
+     {
+      "curve": "v1.0|2026-11-C0|Google|1.0.0.qwen3_6-35b-a3b.mlperf_agentic_inference_dataset.1",
+      "declared": true,
+      "partition_lo": "4\u00d7TP1",
+      "partition_hi": "4\u00d7TP1",
+      "differs": false,
+      "source": "src/*/README.md per-point table",
+      "n_distinct_partitions": 1,
+      "drafter_lengths": [
+       3
+      ]
+     },
+     {
+      "curve": "v1.0|2026-11-C0|Intel|1.0.0.qwen3_6-35b-a3b.agentic_combined.1",
+      "declared": true,
+      "partition_lo": "{\"batch\": null, \"cpu_topology\": {\"NUMA_NODES\": \"0 1 2 3 4 5\", \"REPLICA_COUNT\": \"3\", \"RUNTIME_DEVICE\": \"cpu\", \"TOPOLOGY_MODE\": \"replica\", \"TP_SIZE\": \"2\", \"WORKER_NUMA_GROUPS\": \"0,1 2,3 4,5\"}, \"data_parallel\": null, \"disaggregated\": null, \"expert_parallel\": null, \"pipeline_parallel\": null, \"tensor_parallel\": null}",
+      "partition_hi": "{\"batch\": null, \"cpu_topology\": {\"NUMA_NODES\": \"0 1 2 3 4 5\", \"REPLICA_COUNT\": \"3\", \"RUNTIME_DEVICE\": \"cpu\", \"TOPOLOGY_MODE\": \"replica\", \"TP_SIZE\": \"2\", \"WORKER_NUMA_GROUPS\": \"0,1 2,3 4,5\"}, \"data_parallel\": null, \"disaggregated\": null, \"expert_parallel\": null, \"pipeline_parallel\": null, \"tensor_parallel\": null}",
+      "differs": false,
+      "source": "system_desc.json config_summary (object)",
+      "n_distinct_partitions": 1,
+      "drafter_lengths": []
+     },
+     {
+      "curve": "v1.0|2026-11-C0|NVIDIA|1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.1",
+      "declared": true,
+      "partition_lo": "DEP4 (TP1, DP4, EP4) behind Dynamo",
+      "partition_hi": "DEP4 (TP1, DP4, EP4) behind Dynamo",
+      "differs": false,
+      "source": "system_desc.json config_summary",
+      "n_distinct_partitions": 1,
+      "drafter_lengths": [
+       5
+      ]
+     },
+     {
+      "curve": "v1.0|2026-11-C0|NVIDIA|1.0.0.kimi-k3.agentic_combined.1",
+      "declared": true,
+      "partition_lo": "prefill 1x8 | decode 5x8",
+      "partition_hi": "prefill 16x1 | decode 1x16",
+      "differs": true,
+      "source": "system_desc.json config_summary",
+      "n_distinct_partitions": 4,
+      "drafter_lengths": [
+       3,
+       5
+      ]
+     },
+     {
+      "curve": "v1.0|2026-11-C0|NVIDIA|1.0.0.kimi-k3.agentic_combined.2",
+      "declared": true,
+      "partition_lo": "prefill 1x8 | decode 5x8",
+      "partition_hi": "prefill 16x1 | decode 1x16",
+      "differs": true,
+      "source": "system_desc.json config_summary",
+      "n_distinct_partitions": 6,
+      "drafter_lengths": [
+       3,
+       5
+      ]
+     },
+     {
+      "curve": "v1.0|2026-11-C0|NVIDIA|1.0.0.qwen3_6-35b-a3b.agentic_coding.1",
+      "declared": true,
+      "partition_lo": "TP1 x DP4 behind Dynamo",
+      "partition_hi": "TP1 x DP4 behind Dynamo",
+      "differs": false,
+      "source": "system_desc.json config_summary",
+      "n_distinct_partitions": 1,
+      "drafter_lengths": [
+       3
+      ]
+     },
+     {
+      "curve": "v1.0|2026-11-C1|Krai|1.0.0.deepseek-v4_1-flash.agentic_combined.1",
+      "declared": true,
+      "partition_lo": "TP8 PP1 EP8 DP1",
+      "partition_hi": "TP2 PP1 EP8 DP4",
+      "differs": true,
+      "source": "system_desc.json config_summary",
+      "n_distinct_partitions": 2,
+      "drafter_lengths": [
+       5
+      ]
+     },
+     {
+      "curve": "v1.0|2026-11-C1|NVIDIA|1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.3",
+      "declared": true,
+      "partition_lo": "DEP4 (DP4 attention + EP4 MoE) vLLM workers behind a Dynamo frontend (round-robin, 3600 s session affinity)",
+      "partition_hi": "DEP4 (DP4 attention + EP4 MoE) vLLM workers behind a Dynamo frontend (round-robin, 3600 s session affinity)",
+      "differs": false,
+      "source": "system_desc.json config_summary",
+      "n_distinct_partitions": 1,
+      "drafter_lengths": [
+       5
+      ]
+     },
+     {
+      "curve": "v1.0|2026-11-C1|NVIDIA|1.0.0.qwen3_6-35b-a3b.agentic_coding.2",
+      "declared": true,
+      "partition_lo": "TP1 x DP4 behind Dynamo",
+      "partition_hi": "TP1 x DP4 behind Dynamo",
+      "differs": false,
+      "source": "system_desc.json config_summary",
+      "n_distinct_partitions": 1,
+      "drafter_lengths": [
+       4,
+       5
+      ]
+     },
+     {
+      "curve": "v1.0|2026-11-C1|org|1.0.1.kimi-k3.agentic_combined.2",
+      "declared": true,
+      "partition_lo": "prefill 1x8 | decode 5x8",
+      "partition_hi": "prefill 16x1 | decode 1x16",
+      "differs": true,
+      "source": "system_desc.json config_summary",
+      "n_distinct_partitions": 4,
+      "drafter_lengths": [
+       3,
+       5
+      ]
+     }
+    ]
+   },
+   "kind": "count",
+   "note": "declared configuration, not measured"
+  },
+  "e2_drafter_declaration_conflicts": {
+   "value": [
+    {
+     "curve": "v1.0|2026-11-C0|Google|1.0.0.kimi-k3.mlperf_agentic_inference_dataset.1",
+     "concurrency": 13,
+     "point_yaml_max_draft_len": 5,
+     "src_readme_table": 3,
+     "recipe_max_draft_len_values": [
+      5
+     ],
+     "recipe_files": [
+      "endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.kimi-k3.mlperf_agentic_inference_dataset.1/src/trtllm-dynamo-gke/8nodes/point_13/kimi_k3_gke_disagg_point13.yaml",
+      "endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.kimi-k3.mlperf_agentic_inference_dataset.1/src/trtllm-dynamo-gke/configs/GB300-NVL72_GB300-288GB_aarch64x48_TRTLLM-Dynamo/point_13.yaml",
+      "endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.kimi-k3.mlperf_agentic_inference_dataset.1/src/trtllm-dynamo-gke/swe_acc/8nodes/point_13/kimi_k3_gke_disagg_point13_swe_acc.yaml",
+      "endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.kimi-k3.mlperf_agentic_inference_dataset.1/src/trtllm-dynamo-gke/swe_both/8nodes/point_13/kimi_k3_gke_disagg_point13_swe_both.yaml",
+      "endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.kimi-k3.mlperf_agentic_inference_dataset.1/src/trtllm-dynamo-gke/with-pull-secret/8nodes/point_13/kimi_k3_gke_disagg_point13.yaml",
+      "endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.kimi-k3.mlperf_agentic_inference_dataset.1/src/trtllm-dynamo-gke/with-pull-secret/swe_acc/8nodes/point_13/kimi_k3_gke_disagg_point13_swe_acc.yaml",
+      "endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.kimi-k3.mlperf_agentic_inference_dataset.1/src/trtllm-dynamo-gke/with-pull-secret/swe_both/8nodes/point_13/kimi_k3_gke_disagg_point13_swe_both.yaml"
+     ]
+    }
+   ],
+   "kind": "metadata",
+   "N": 1,
+   "note": "Sub-B points where the src README per-point table and point.yaml declare different drafter lengths; recipe values are every max_draft_len found in that point's serving recipes"
+  },
+  "e2_drafter_len_varies_v10": {
+   "value": 5,
+   "kind": "count",
+   "N": 14,
+   "curves": [
+    "v1.0|2026-11-C0|Google|1.0.0.kimi-k3.mlperf_agentic_inference_dataset.1",
+    "v1.0|2026-11-C0|NVIDIA|1.0.0.kimi-k3.agentic_combined.1",
+    "v1.0|2026-11-C0|NVIDIA|1.0.0.kimi-k3.agentic_combined.2",
+    "v1.0|2026-11-C1|NVIDIA|1.0.0.qwen3_6-35b-a3b.agentic_coding.2",
+    "v1.0|2026-11-C1|org|1.0.1.kimi-k3.agentic_combined.2"
+   ],
+   "if_readme_taken_over_point_yaml": 4,
+   "curves_if_readme_taken": [
+    "v1.0|2026-11-C0|NVIDIA|1.0.0.kimi-k3.agentic_combined.1",
+    "v1.0|2026-11-C0|NVIDIA|1.0.0.kimi-k3.agentic_combined.2",
+    "v1.0|2026-11-C1|NVIDIA|1.0.0.qwen3_6-35b-a3b.agentic_coding.2",
+    "v1.0|2026-11-C1|org|1.0.1.kimi-k3.agentic_combined.2"
+   ],
+   "point_yaml_agrees_with_recipes": true,
+   "note": "point.yaml is treated as authoritative. On 1 Sub-B point(s) the src README table disagrees with point.yaml, and on every such point the per-point serving recipes agree with point.yaml; the README is a hand-written summary table. If the README is taken over point.yaml, the drafter length varies on 4 of 14 v1.0 curves instead of 5."
+  },
+  "e2_partition_lo_hi_differs_v10_accelerator": {
+   "value": 7,
+   "kind": "count",
+   "N": 13,
+   "excluded_curves": [
+    "v1.0|2026-11-C0|Intel|1.0.0.qwen3_6-35b-a3b.agentic_combined.1"
+   ],
+   "note": "same as e2_partition_lo_hi_differs_v10 but excluding curves whose config_summary object has every standard parallel field null (the CPU curve declares only a cpu_topology block)"
+  },
+  "e2_subB_src_cluster_run_status": {
+   "value": {
+    "v1.0|2026-11-C0|Google|1.0.0.deepseek-r1.deepseek_r1_eval.1": {
+     "partition_sources": [
+      "src/*/README.md per-point table"
+     ],
+     "readmes": [
+      {
+       "readme": "endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.deepseek-r1.deepseek_r1_eval.1/src/trtllm-gke/README.md",
+       "title": "DeepSeek-R1 \u2014 MLPerf Endpoints v1.0.3 on GKE (GB300 NVL72 / A4X-max)",
+       "cluster_runs_row": [
+        "| Cluster runs | In progress on v1.0.2 (`centml/DeepSeek-R1-NVFP4-v2-mlpinf@93947a0d`) with `ns_last_pid` MNNVL fix and Seed Set A (`9_315_206_023_656_308_754`). |"
+       ]
+      }
+     ]
+    },
+    "v1.0|2026-11-C0|Google|1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.2": {
+     "partition_sources": [
+      "src/*/README.md per-point table"
+     ],
+     "readmes": [
+      {
+       "readme": "endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.2/src/vllm-dynamo-gke/README.md",
+       "title": "DeepSeek-V4.1-Flash on GKE (MLPerf Endpoints v1.0.3)",
+       "cluster_runs_row": []
+      }
+     ]
+    },
+    "v1.0|2026-11-C0|Google|1.0.0.gpt-oss-120b.mlperf_gpt_oss_performance.1": {
+     "partition_sources": [
+      "src/*/<n>nodes/point_<C>/*.yaml recipe variables"
+     ],
+     "readmes": [
+      {
+       "readme": "endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.gpt-oss-120b.mlperf_gpt_oss_performance.1/src/trtllm-gke/README.md",
+       "title": "GPT-OSS-120B \u2014 MLPerf Endpoints v1.0.3 on GKE (GB300 NVL72 / A4X-max)",
+       "cluster_runs_row": [
+        "| Cluster runs | \u23f3 none yet for v1.0.2. C2048 validation is scheduled first |"
+       ]
+      }
+     ]
+    },
+    "v1.0|2026-11-C0|Google|1.0.0.kimi-k3.mlperf_agentic_inference_dataset.1": {
+     "partition_sources": [
+      "src/*/README.md per-point table"
+     ],
+     "readmes": [
+      {
+       "readme": "endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.kimi-k3.mlperf_agentic_inference_dataset.1/src/trtllm-dynamo-gke/README.md",
+       "title": "Kimi K3 on GKE (GB300 NVL72 / A4X-max) \u2014 NVIDIA drop v1.0.3",
+       "cluster_runs_row": []
+      }
+     ]
+    },
+    "v1.0|2026-11-C0|Google|1.0.0.qwen3_6-35b-a3b.mlperf_agentic_inference_dataset.1": {
+     "partition_sources": [
+      "src/*/README.md per-point table"
+     ],
+     "readmes": [
+      {
+       "readme": "endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.qwen3_6-35b-a3b.mlperf_agentic_inference_dataset.1/src/vllm-dynamo-gke/README.md",
+       "title": "Qwen3.6-35B-A3B on GKE (MLPerf Endpoints v1.0.3)",
+       "cluster_runs_row": []
+      }
+     ]
+    }
+   },
+   "kind": "metadata",
+   "note": "verbatim title and 'Cluster runs' table row of each Sub-B src README; these documents describe a GKE port of the submitter's recipe and do not show that the recipe produced the published points"
+  },
+  "e2_figb_curve": {
+   "value": {
+    "curve": "v1.0|2026-11-C0|NVIDIA|1.0.0.kimi-k3.agentic_combined.2",
+    "n_points": 13,
+    "nodes_used_values": [
+     8,
+     12
+    ],
+    "nodes_used_changes": 7,
+    "drafter_values": [
+     3,
+     5
+    ],
+    "drafter_changes": 7,
+    "partition_distinct": 6,
+    "partition_changes": 8,
+    "nodes_provisioned": 12,
+    "accelerators_provisioned": 48,
+    "hbm": "288 GB HBM4",
+    "interconnect": "NVLink 6 + NVLink Switch (NVL72)"
+   },
+   "kind": "count",
+   "note": "declared per point in point.yaml (nodes_used, speculative_decoding) and system_desc.json (config_summary)"
+  },
+  "e2_figb_curve_steps": {
+   "value": 12,
+   "kind": "count",
+   "n": 13,
+   "formula": "moves between neighboring load points of e2_figb_curve (n_points - 1)"
+  },
+  "e2_figb_steps_same_config": {
+   "value": 2,
+   "kind": "count",
+   "N": 12,
+   "steps_changed": 10,
+   "same_config_steps": [
+    "512->1024",
+    "1024->1536"
+   ],
+   "repeated_configs_concurrencies": [
+    [
+     15,
+     40
+    ],
+    [
+     18,
+     96
+    ],
+    [
+     48,
+     64
+    ],
+    [
+     512,
+     1024,
+     1536
+    ]
+   ],
+   "filter": "Fig. 6b curve, adjacent points (sorted by concurrency) whose prefill pool, decode pool, drafter length and trays in use are all declared and all equal"
+  },
+  "e2_curves_declared_config_varies": {
+   "value": 12,
+   "kind": "count",
+   "N": 18,
+   "N_curves": 24,
+   "constant_at_every_point": 6,
+   "excluding_src_doc_partition": {
+    "value": 9,
+    "N": 13
+   },
+   "excluding_src_doc_partition_and_no_accel_partition": {
+    "value": 9,
+    "N": 12,
+    "partition_varies": 8,
+    "split_declared": 7,
+    "split_declared_varies": 7,
+    "split_declared_curves": [
+     "v0.7|Google|GB300-NVL72_GB300-288GB_aarch64x72_TRT|deepseek-r1",
+     "v0.7|NVIDIA|GB200-NVL72_GB200-186GB_aarch64x72_TRT|deepseek-r1",
+     "v0.7|NVIDIA|GB300-NVL72_GB300-288GB_aarch64x72_TRT|deepseek-r1",
+     "v0.7|NVIDIA|GB300-NVL72_GB300-288GB_aarch64x72_TRT|gpt-oss-120b",
+     "v1.0|2026-11-C0|NVIDIA|1.0.0.kimi-k3.agentic_combined.1",
+     "v1.0|2026-11-C0|NVIDIA|1.0.0.kimi-k3.agentic_combined.2",
+     "v1.0|2026-11-C1|org|1.0.1.kimi-k3.agentic_combined.2"
+    ],
+    "excluded_curves": [
+     "v1.0|2026-11-C0|Intel|1.0.0.qwen3_6-35b-a3b.agentic_combined.1"
+    ],
+    "note": "also leaves out curves that declare no accelerator partitioning (the CPU curve: config_summary has every standard parallel field null and only a cpu_topology block)"
+   },
+   "per_point_files_only": {
+    "value": 10,
+    "N": 17,
+    "rows": [
+     {
+      "curve": "v0.7|CoreWeave|NVIDIA_GB200_NVL72|deepseek_r1-torch-fp4",
+      "declared_settings": [],
+      "varying_settings": []
+     },
+     {
+      "curve": "v0.7|Google|GB300-NVL72_GB300-288GB_aarch64x72_TRT|deepseek-r1",
+      "declared_settings": [
+       "drafter_len",
+       "partition"
+      ],
+      "varying_settings": [
+       "partition"
+      ]
+     },
+     {
+      "curve": "v0.7|Intel|1-node-2S-GNR_128C|Llama-3_1-8B-Instruct",
+      "declared_settings": [],
+      "varying_settings": []
+     },
+     {
+      "curve": "v0.7|Intel|4x_Arc(TM)_Pro_B70|Llama-3_1-8B-Instruct",
+      "declared_settings": [],
+      "varying_settings": []
+     },
+     {
+      "curve": "v0.7|Intel|4x_Arc(TM)_Pro_B70|gpt-oss-120b",
+      "declared_settings": [],
+      "varying_settings": []
+     },
+     {
+      "curve": "v0.7|Krai|Dell_PowerEdge_XE9680-default|Llama-3_1-8B-Instruct",
+      "declared_settings": [],
+      "varying_settings": []
+     },
+     {
+      "curve": "v0.7|Krai|Dell_PowerEdge_XE9680-optimized|Llama-3_1-8B-Instruct",
+      "declared_settings": [],
+      "varying_settings": []
+     },
+     {
+      "curve": "v0.7|NVIDIA|GB200-NVL72_GB200-186GB_aarch64x72_TRT|deepseek-r1",
+      "declared_settings": [
+       "drafter_len",
+       "partition"
+      ],
+      "varying_settings": [
+       "drafter_len",
+       "partition"
+      ]
+     },
+     {
+      "curve": "v0.7|NVIDIA|GB300-NVL72_GB300-288GB_aarch64x72_TRT|deepseek-r1",
+      "declared_settings": [
+       "drafter_len",
+       "partition"
+      ],
+      "varying_settings": [
+       "drafter_len",
+       "partition"
+      ]
+     },
+     {
+      "curve": "v0.7|NVIDIA|GB300-NVL72_GB300-288GB_aarch64x72_TRT|gpt-oss-120b",
+      "declared_settings": [
+       "partition"
+      ],
+      "varying_settings": [
+       "partition"
+      ]
+     },
+     {
+      "curve": "v1.0|2026-11-C0|Google|1.0.0.deepseek-r1.deepseek_r1_eval.1",
+      "declared_settings": [
+       "drafter_len"
+      ],
+      "varying_settings": []
+     },
+     {
+      "curve": "v1.0|2026-11-C0|Google|1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.2",
+      "declared_settings": [
+       "drafter_len"
+      ],
+      "varying_settings": []
+     },
+     {
+      "curve": "v1.0|2026-11-C0|Google|1.0.0.gpt-oss-120b.mlperf_gpt_oss_performance.1",
+      "declared_settings": [],
+      "varying_settings": []
+     },
+     {
+      "curve": "v1.0|2026-11-C0|Google|1.0.0.kimi-k3.mlperf_agentic_inference_dataset.1",
+      "declared_settings": [
+       "drafter_len",
+       "nodes_used"
+      ],
+      "varying_settings": [
+       "drafter_len"
+      ]
+     },
+     {
+      "curve": "v1.0|2026-11-C0|Google|1.0.0.qwen3_6-35b-a3b.mlperf_agentic_inference_dataset.1",
+      "declared_settings": [
+       "drafter_len"
+      ],
+      "varying_settings": []
+     },
+     {
+      "curve": "v1.0|2026-11-C0|Intel|1.0.0.qwen3_6-35b-a3b.agentic_combined.1",
+      "declared_settings": [
+       "partition"
+      ],
+      "varying_settings": []
+     },
+     {
+      "curve": "v1.0|2026-11-C0|NVIDIA|1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.1",
+      "declared_settings": [
+       "drafter_len",
+       "nodes_used",
+       "partition"
+      ],
+      "varying_settings": []
+     },
+     {
+      "curve": "v1.0|2026-11-C0|NVIDIA|1.0.0.kimi-k3.agentic_combined.1",
+      "declared_settings": [
+       "drafter_len",
+       "nodes_used",
+       "partition"
+      ],
+      "varying_settings": [
+       "drafter_len",
+       "nodes_used",
+       "partition"
+      ]
+     },
+     {
+      "curve": "v1.0|2026-11-C0|NVIDIA|1.0.0.kimi-k3.agentic_combined.2",
+      "declared_settings": [
+       "drafter_len",
+       "nodes_used",
+       "partition"
+      ],
+      "varying_settings": [
+       "drafter_len",
+       "nodes_used",
+       "partition"
+      ]
+     },
+     {
+      "curve": "v1.0|2026-11-C0|NVIDIA|1.0.0.qwen3_6-35b-a3b.agentic_coding.1",
+      "declared_settings": [
+       "drafter_len",
+       "nodes_used",
+       "partition"
+      ],
+      "varying_settings": []
+     },
+     {
+      "curve": "v1.0|2026-11-C1|Krai|1.0.0.deepseek-v4_1-flash.agentic_combined.1",
+      "declared_settings": [
+       "drafter_len",
+       "partition"
+      ],
+      "varying_settings": [
+       "partition"
+      ]
+     },
+     {
+      "curve": "v1.0|2026-11-C1|NVIDIA|1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.3",
+      "declared_settings": [
+       "drafter_len",
+       "nodes_used",
+       "partition"
+      ],
+      "varying_settings": []
+     },
+     {
+      "curve": "v1.0|2026-11-C1|NVIDIA|1.0.0.qwen3_6-35b-a3b.agentic_coding.2",
+      "declared_settings": [
+       "drafter_len",
+       "nodes_used",
+       "partition"
+      ],
+      "varying_settings": [
+       "drafter_len"
+      ]
+     },
+     {
+      "curve": "v1.0|2026-11-C1|org|1.0.1.kimi-k3.agentic_combined.2",
+      "declared_settings": [
+       "drafter_len",
+       "nodes_used",
+       "partition"
+      ],
+      "varying_settings": [
+       "drafter_len",
+       "nodes_used",
+       "partition"
+      ]
+     }
+    ],
+    "note": "partition values sourced from src README tables or recipe YAMLs ignored; curves kept"
+   },
+   "rows": [
+    {
+     "curve": "v0.7|CoreWeave|NVIDIA_GB200_NVL72|deepseek_r1-torch-fp4",
+     "declared_settings": [],
+     "varying_settings": [],
+     "src_doc_partition": false,
+     "no_accel_partition": false
+    },
+    {
+     "curve": "v0.7|Google|GB300-NVL72_GB300-288GB_aarch64x72_TRT|deepseek-r1",
+     "declared_settings": [
+      "drafter_len",
+      "partition"
+     ],
+     "varying_settings": [
+      "partition"
+     ],
+     "src_doc_partition": false,
+     "no_accel_partition": false
+    },
+    {
+     "curve": "v0.7|Intel|1-node-2S-GNR_128C|Llama-3_1-8B-Instruct",
+     "declared_settings": [],
+     "varying_settings": [],
+     "src_doc_partition": false,
+     "no_accel_partition": false
+    },
+    {
+     "curve": "v0.7|Intel|4x_Arc(TM)_Pro_B70|Llama-3_1-8B-Instruct",
+     "declared_settings": [],
+     "varying_settings": [],
+     "src_doc_partition": false,
+     "no_accel_partition": false
+    },
+    {
+     "curve": "v0.7|Intel|4x_Arc(TM)_Pro_B70|gpt-oss-120b",
+     "declared_settings": [],
+     "varying_settings": [],
+     "src_doc_partition": false,
+     "no_accel_partition": false
+    },
+    {
+     "curve": "v0.7|Krai|Dell_PowerEdge_XE9680-default|Llama-3_1-8B-Instruct",
+     "declared_settings": [],
+     "varying_settings": [],
+     "src_doc_partition": false,
+     "no_accel_partition": false
+    },
+    {
+     "curve": "v0.7|Krai|Dell_PowerEdge_XE9680-optimized|Llama-3_1-8B-Instruct",
+     "declared_settings": [],
+     "varying_settings": [],
+     "src_doc_partition": false,
+     "no_accel_partition": false
+    },
+    {
+     "curve": "v0.7|NVIDIA|GB200-NVL72_GB200-186GB_aarch64x72_TRT|deepseek-r1",
+     "declared_settings": [
+      "drafter_len",
+      "partition"
+     ],
+     "varying_settings": [
+      "drafter_len",
+      "partition"
+     ],
+     "src_doc_partition": false,
+     "no_accel_partition": false
+    },
+    {
+     "curve": "v0.7|NVIDIA|GB300-NVL72_GB300-288GB_aarch64x72_TRT|deepseek-r1",
+     "declared_settings": [
+      "drafter_len",
+      "partition"
+     ],
+     "varying_settings": [
+      "drafter_len",
+      "partition"
+     ],
+     "src_doc_partition": false,
+     "no_accel_partition": false
+    },
+    {
+     "curve": "v0.7|NVIDIA|GB300-NVL72_GB300-288GB_aarch64x72_TRT|gpt-oss-120b",
+     "declared_settings": [
+      "partition"
+     ],
+     "varying_settings": [
+      "partition"
+     ],
+     "src_doc_partition": false,
+     "no_accel_partition": false
+    },
+    {
+     "curve": "v1.0|2026-11-C0|Google|1.0.0.deepseek-r1.deepseek_r1_eval.1",
+     "declared_settings": [
+      "drafter_len",
+      "partition"
+     ],
+     "varying_settings": [
+      "partition"
+     ],
+     "src_doc_partition": true,
+     "no_accel_partition": false
+    },
+    {
+     "curve": "v1.0|2026-11-C0|Google|1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.2",
+     "declared_settings": [
+      "drafter_len",
+      "partition"
+     ],
+     "varying_settings": [],
+     "src_doc_partition": true,
+     "no_accel_partition": false
+    },
+    {
+     "curve": "v1.0|2026-11-C0|Google|1.0.0.gpt-oss-120b.mlperf_gpt_oss_performance.1",
+     "declared_settings": [
+      "partition"
+     ],
+     "varying_settings": [
+      "partition"
+     ],
+     "src_doc_partition": true,
+     "no_accel_partition": false
+    },
+    {
+     "curve": "v1.0|2026-11-C0|Google|1.0.0.kimi-k3.mlperf_agentic_inference_dataset.1",
+     "declared_settings": [
+      "drafter_len",
+      "nodes_used",
+      "partition"
+     ],
+     "varying_settings": [
+      "drafter_len",
+      "partition"
+     ],
+     "src_doc_partition": true,
+     "no_accel_partition": false
+    },
+    {
+     "curve": "v1.0|2026-11-C0|Google|1.0.0.qwen3_6-35b-a3b.mlperf_agentic_inference_dataset.1",
+     "declared_settings": [
+      "drafter_len",
+      "partition"
+     ],
+     "varying_settings": [],
+     "src_doc_partition": true,
+     "no_accel_partition": false
+    },
+    {
+     "curve": "v1.0|2026-11-C0|Intel|1.0.0.qwen3_6-35b-a3b.agentic_combined.1",
+     "declared_settings": [
+      "partition"
+     ],
+     "varying_settings": [],
+     "src_doc_partition": false,
+     "no_accel_partition": true
+    },
+    {
+     "curve": "v1.0|2026-11-C0|NVIDIA|1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.1",
+     "declared_settings": [
+      "drafter_len",
+      "nodes_used",
+      "partition"
+     ],
+     "varying_settings": [],
+     "src_doc_partition": false,
+     "no_accel_partition": false
+    },
+    {
+     "curve": "v1.0|2026-11-C0|NVIDIA|1.0.0.kimi-k3.agentic_combined.1",
+     "declared_settings": [
+      "drafter_len",
+      "nodes_used",
+      "partition"
+     ],
+     "varying_settings": [
+      "drafter_len",
+      "nodes_used",
+      "partition"
+     ],
+     "src_doc_partition": false,
+     "no_accel_partition": false
+    },
+    {
+     "curve": "v1.0|2026-11-C0|NVIDIA|1.0.0.kimi-k3.agentic_combined.2",
+     "declared_settings": [
+      "drafter_len",
+      "nodes_used",
+      "partition"
+     ],
+     "varying_settings": [
+      "drafter_len",
+      "nodes_used",
+      "partition"
+     ],
+     "src_doc_partition": false,
+     "no_accel_partition": false
+    },
+    {
+     "curve": "v1.0|2026-11-C0|NVIDIA|1.0.0.qwen3_6-35b-a3b.agentic_coding.1",
+     "declared_settings": [
+      "drafter_len",
+      "nodes_used",
+      "partition"
+     ],
+     "varying_settings": [],
+     "src_doc_partition": false,
+     "no_accel_partition": false
+    },
+    {
+     "curve": "v1.0|2026-11-C1|Krai|1.0.0.deepseek-v4_1-flash.agentic_combined.1",
+     "declared_settings": [
+      "drafter_len",
+      "partition"
+     ],
+     "varying_settings": [
+      "partition"
+     ],
+     "src_doc_partition": false,
+     "no_accel_partition": false
+    },
+    {
+     "curve": "v1.0|2026-11-C1|NVIDIA|1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.3",
+     "declared_settings": [
+      "drafter_len",
+      "nodes_used",
+      "partition"
+     ],
+     "varying_settings": [],
+     "src_doc_partition": false,
+     "no_accel_partition": false
+    },
+    {
+     "curve": "v1.0|2026-11-C1|NVIDIA|1.0.0.qwen3_6-35b-a3b.agentic_coding.2",
+     "declared_settings": [
+      "drafter_len",
+      "nodes_used",
+      "partition"
+     ],
+     "varying_settings": [
+      "drafter_len"
+     ],
+     "src_doc_partition": false,
+     "no_accel_partition": false
+    },
+    {
+     "curve": "v1.0|2026-11-C1|org|1.0.1.kimi-k3.agentic_combined.2",
+     "declared_settings": [
+      "drafter_len",
+      "nodes_used",
+      "partition"
+     ],
+     "varying_settings": [
+      "drafter_len",
+      "nodes_used",
+      "partition"
+     ],
+     "src_doc_partition": false,
+     "no_accel_partition": false
+    }
+   ],
+   "filter": "curves declaring at least one per-point setting (partitioning, drafter length, nodes in use); varies = some declared setting takes more than one value along the curve",
+   "note": "declared, not measured"
+  },
+  "e2_curves_config_repeated": {
+   "value": 15,
+   "kind": "count",
+   "N": 24,
+   "N_declaring_full_config": 15,
+   "excluding_src_doc_partition": {
+    "value": 11,
+    "N": 19
+   },
+   "rows": [
+    {
+     "curve": "v0.7|CoreWeave|NVIDIA_GB200_NVL72|deepseek_r1-torch-fp4",
+     "declares_full_config": false,
+     "repeated_at_concurrencies": [],
+     "src_doc_partition": false
+    },
+    {
+     "curve": "v0.7|Google|GB300-NVL72_GB300-288GB_aarch64x72_TRT|deepseek-r1",
+     "declares_full_config": true,
+     "repeated_at_concurrencies": [
+      [
+       48,
+       64,
+       512,
+       1024
+      ]
+     ],
+     "src_doc_partition": false
+    },
+    {
+     "curve": "v0.7|Intel|1-node-2S-GNR_128C|Llama-3_1-8B-Instruct",
+     "declares_full_config": false,
+     "repeated_at_concurrencies": [],
+     "src_doc_partition": false
+    },
+    {
+     "curve": "v0.7|Intel|4x_Arc(TM)_Pro_B70|Llama-3_1-8B-Instruct",
+     "declares_full_config": false,
+     "repeated_at_concurrencies": [],
+     "src_doc_partition": false
+    },
+    {
+     "curve": "v0.7|Intel|4x_Arc(TM)_Pro_B70|gpt-oss-120b",
+     "declares_full_config": false,
+     "repeated_at_concurrencies": [],
+     "src_doc_partition": false
+    },
+    {
+     "curve": "v0.7|Krai|Dell_PowerEdge_XE9680-default|Llama-3_1-8B-Instruct",
+     "declares_full_config": false,
+     "repeated_at_concurrencies": [],
+     "src_doc_partition": false
+    },
+    {
+     "curve": "v0.7|Krai|Dell_PowerEdge_XE9680-optimized|Llama-3_1-8B-Instruct",
+     "declares_full_config": false,
+     "repeated_at_concurrencies": [],
+     "src_doc_partition": false
+    },
+    {
+     "curve": "v0.7|NVIDIA|GB200-NVL72_GB200-186GB_aarch64x72_TRT|deepseek-r1",
+     "declares_full_config": true,
+     "repeated_at_concurrencies": [
+      [
+       32,
+       48,
+       256,
+       512,
+       1024,
+       2048
+      ]
+     ],
+     "src_doc_partition": false
+    },
+    {
+     "curve": "v0.7|NVIDIA|GB300-NVL72_GB300-288GB_aarch64x72_TRT|deepseek-r1",
+     "declares_full_config": true,
+     "repeated_at_concurrencies": [
+      [
+       1,
+       2,
+       4
+      ],
+      [
+       48,
+       64,
+       128,
+       512,
+       1024
+      ],
+      [
+       8192,
+       16384
+      ]
+     ],
+     "src_doc_partition": false
+    },
+    {
+     "curve": "v0.7|NVIDIA|GB300-NVL72_GB300-288GB_aarch64x72_TRT|gpt-oss-120b",
+     "declares_full_config": false,
+     "repeated_at_concurrencies": [],
+     "src_doc_partition": false
+    },
+    {
+     "curve": "v1.0|2026-11-C0|Google|1.0.0.deepseek-r1.deepseek_r1_eval.1",
+     "declares_full_config": true,
+     "repeated_at_concurrencies": [
+      [
+       32,
+       48,
+       64,
+       128,
+       512,
+       1024
+      ]
+     ],
+     "src_doc_partition": true
+    },
+    {
+     "curve": "v1.0|2026-11-C0|Google|1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.2",
+     "declares_full_config": true,
+     "repeated_at_concurrencies": [
+      [
+       16,
+       24,
+       32,
+       64,
+       128,
+       256,
+       512,
+       1024,
+       2048
+      ]
+     ],
+     "src_doc_partition": true
+    },
+    {
+     "curve": "v1.0|2026-11-C0|Google|1.0.0.gpt-oss-120b.mlperf_gpt_oss_performance.1",
+     "declares_full_config": false,
+     "repeated_at_concurrencies": [],
+     "src_doc_partition": true
+    },
+    {
+     "curve": "v1.0|2026-11-C0|Google|1.0.0.kimi-k3.mlperf_agentic_inference_dataset.1",
+     "declares_full_config": true,
+     "repeated_at_concurrencies": [
+      [
+       16,
+       24,
+       32,
+       48,
+       64,
+       80
+      ],
+      [
+       448,
+       640,
+       1024
+      ]
+     ],
+     "src_doc_partition": true
+    },
+    {
+     "curve": "v1.0|2026-11-C0|Google|1.0.0.qwen3_6-35b-a3b.mlperf_agentic_inference_dataset.1",
+     "declares_full_config": true,
+     "repeated_at_concurrencies": [
+      [
+       32,
+       36,
+       64,
+       128,
+       144,
+       192,
+       256,
+       512,
+       768
+      ]
+     ],
+     "src_doc_partition": true
+    },
+    {
+     "curve": "v1.0|2026-11-C0|Intel|1.0.0.qwen3_6-35b-a3b.agentic_combined.1",
+     "declares_full_config": false,
+     "repeated_at_concurrencies": [],
+     "src_doc_partition": false
+    },
+    {
+     "curve": "v1.0|2026-11-C0|NVIDIA|1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.1",
+     "declares_full_config": true,
+     "repeated_at_concurrencies": [
+      [
+       16,
+       24,
+       32,
+       64,
+       128,
+       256,
+       512,
+       1024,
+       2048
+      ]
+     ],
+     "src_doc_partition": false
+    },
+    {
+     "curve": "v1.0|2026-11-C0|NVIDIA|1.0.0.kimi-k3.agentic_combined.1",
+     "declares_full_config": true,
+     "repeated_at_concurrencies": [
+      [
+       16,
+       24,
+       32,
+       48,
+       64,
+       80
+      ],
+      [
+       192,
+       288,
+       384
+      ],
+      [
+       448,
+       512,
+       576,
+       640,
+       1024
+      ]
+     ],
+     "src_doc_partition": false
+    },
+    {
+     "curve": "v1.0|2026-11-C0|NVIDIA|1.0.0.kimi-k3.agentic_combined.2",
+     "declares_full_config": true,
+     "repeated_at_concurrencies": [
+      [
+       15,
+       40
+      ],
+      [
+       18,
+       96
+      ],
+      [
+       48,
+       64
+      ],
+      [
+       512,
+       1024,
+       1536
+      ]
+     ],
+     "src_doc_partition": false
+    },
+    {
+     "curve": "v1.0|2026-11-C0|NVIDIA|1.0.0.qwen3_6-35b-a3b.agentic_coding.1",
+     "declares_full_config": true,
+     "repeated_at_concurrencies": [
+      [
+       32,
+       36,
+       64,
+       128,
+       144,
+       192,
+       256,
+       512,
+       768
+      ]
+     ],
+     "src_doc_partition": false
+    },
+    {
+     "curve": "v1.0|2026-11-C1|Krai|1.0.0.deepseek-v4_1-flash.agentic_combined.1",
+     "declares_full_config": true,
+     "repeated_at_concurrencies": [
+      [
+       32,
+       40,
+       64
+      ],
+      [
+       128,
+       256,
+       384,
+       512,
+       768,
+       1024
+      ]
+     ],
+     "src_doc_partition": false
+    },
+    {
+     "curve": "v1.0|2026-11-C1|NVIDIA|1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.3",
+     "declares_full_config": true,
+     "repeated_at_concurrencies": [
+      [
+       16,
+       24,
+       32,
+       64,
+       128,
+       256,
+       512,
+       1024,
+       2048,
+       3072
+      ]
+     ],
+     "src_doc_partition": false
+    },
+    {
+     "curve": "v1.0|2026-11-C1|NVIDIA|1.0.0.qwen3_6-35b-a3b.agentic_coding.2",
+     "declares_full_config": true,
+     "repeated_at_concurrencies": [
+      [
+       32,
+       36,
+       64,
+       128,
+       144,
+       192,
+       256,
+       320
+      ],
+      [
+       384,
+       512,
+       1024
+      ]
+     ],
+     "src_doc_partition": false
+    },
+    {
+     "curve": "v1.0|2026-11-C1|org|1.0.1.kimi-k3.agentic_combined.2",
+     "declares_full_config": true,
+     "repeated_at_concurrencies": [
+      [
+       16,
+       32,
+       80
+      ],
+      [
+       512,
+       1024
+      ]
+     ],
+     "src_doc_partition": false
+    }
+   ],
+   "filter": "curves on which one full declared configuration (partitioning, drafter length, trays in use where declared) appears at two or more concurrencies; points lacking a declared partitioning or drafter length are skipped",
+   "note": "declared, not measured; shows the record does contain same-configuration points at different loads"
+  },
+  "e2_nodes_used_below_provisioned": {
+   "value": 26,
+   "kind": "count",
+   "N": 85,
+   "filter": "v1.0 points declaring nodes_used"
+  },
+  "e2_curves_nodes_used_varies": {
+   "value": 3,
+   "kind": "count",
+   "N": 8,
+   "curves": [
+    "v1.0|2026-11-C0|NVIDIA|1.0.0.kimi-k3.agentic_combined.1",
+    "v1.0|2026-11-C0|NVIDIA|1.0.0.kimi-k3.agentic_combined.2",
+    "v1.0|2026-11-C1|org|1.0.1.kimi-k3.agentic_combined.2"
+   ]
+  },
+  "e2_ttft_drops": {
+   "value": [
+    {
+     "curve": "v0.7|CoreWeave|NVIDIA_GB200_NVL72|deepseek_r1-torch-fp4",
+     "c_from": 16,
+     "c_to": 32,
+     "partition_source": [],
+     "ttft_p99_from_ms": 24302.681747,
+     "ttft_p99_to_ms": 336.023308,
+     "ratio": 0.0138265937684626,
+     "partition_declared": false,
+     "partition_changed": null,
+     "partition_from": null,
+     "partition_to": null,
+     "drafter_changed": null,
+     "nodes_used_changed": null,
+     "any_declared_change": false
+    },
+    {
+     "curve": "v0.7|CoreWeave|NVIDIA_GB200_NVL72|deepseek_r1-torch-fp4",
+     "c_from": 8192,
+     "c_to": 16384,
+     "partition_source": [],
+     "ttft_p99_from_ms": 45355.455145,
+     "ttft_p99_to_ms": 33413.143342,
+     "ratio": 0.73669513921047,
+     "partition_declared": false,
+     "partition_changed": null,
+     "partition_from": null,
+     "partition_to": null,
+     "drafter_changed": null,
+     "nodes_used_changed": null,
+     "any_declared_change": false
+    },
+    {
+     "curve": "v0.7|Google|GB300-NVL72_GB300-288GB_aarch64x72_TRT|deepseek-r1",
+     "c_from": 4,
+     "c_to": 48,
+     "partition_source": [
+      "points/<p>.yaml parallelism"
+     ],
+     "ttft_p99_from_ms": 2136.217954,
+     "ttft_p99_to_ms": 337.290282,
+     "ratio": 0.15789132441679682,
+     "partition_declared": true,
+     "partition_changed": true,
+     "partition_from": "prefill 4x2 | decode 8x8 tep8",
+     "partition_to": "prefill 4x2 | decode 1x64 dep64",
+     "drafter_changed": false,
+     "nodes_used_changed": null,
+     "any_declared_change": true
+    },
+    {
+     "curve": "v0.7|Google|GB300-NVL72_GB300-288GB_aarch64x72_TRT|deepseek-r1",
+     "c_from": 256,
+     "c_to": 512,
+     "partition_source": [
+      "points/<p>.yaml parallelism"
+     ],
+     "ttft_p99_from_ms": 3977.748038,
+     "ttft_p99_to_ms": 327.699342,
+     "ratio": 0.08238313208112756,
+     "partition_declared": true,
+     "partition_changed": true,
+     "partition_from": "prefill 2x4 | decode 2x32 dep32",
+     "partition_to": "prefill 4x2 | decode 1x64 dep64",
+     "drafter_changed": false,
+     "nodes_used_changed": null,
+     "any_declared_change": true
+    },
+    {
+     "curve": "v0.7|NVIDIA|GB200-NVL72_GB200-186GB_aarch64x72_TRT|deepseek-r1",
+     "c_from": 16,
+     "c_to": 32,
+     "partition_source": [
+      "points/<p>.yaml parallelism"
+     ],
+     "ttft_p99_from_ms": 419.524246,
+     "ttft_p99_to_ms": 285.492597,
+     "ratio": 0.6805151304651889,
+     "partition_declared": true,
+     "partition_changed": true,
+     "partition_from": "prefill 2x4 | decode 4x16 tep16",
+     "partition_to": "prefill 2x4 | decode 2x32 dep32",
+     "drafter_changed": false,
+     "nodes_used_changed": null,
+     "any_declared_change": true
+    },
+    {
+     "curve": "v0.7|NVIDIA|GB300-NVL72_GB300-288GB_aarch64x72_TRT|deepseek-r1",
+     "c_from": 4,
+     "c_to": 48,
+     "partition_source": [
+      "points/<p>.yaml parallelism"
+     ],
+     "ttft_p99_from_ms": 1284.077773,
+     "ttft_p99_to_ms": 534.203732,
+     "ratio": 0.4160213214748948,
+     "partition_declared": true,
+     "partition_changed": true,
+     "partition_from": "prefill 4x2 | decode 8x8 tep8",
+     "partition_to": "prefill 4x2 | decode 1x64 dep64",
+     "drafter_changed": false,
+     "nodes_used_changed": null,
+     "any_declared_change": true
+    },
+    {
+     "curve": "v0.7|NVIDIA|GB300-NVL72_GB300-288GB_aarch64x72_TRT|deepseek-r1",
+     "c_from": 256,
+     "c_to": 512,
+     "partition_source": [
+      "points/<p>.yaml parallelism"
+     ],
+     "ttft_p99_from_ms": 3902.882561,
+     "ttft_p99_to_ms": 599.449586,
+     "ratio": 0.15359149977764344,
+     "partition_declared": true,
+     "partition_changed": true,
+     "partition_from": "prefill 2x4 | decode 2x32 dep32",
+     "partition_to": "prefill 4x2 | decode 1x64 dep64",
+     "drafter_changed": false,
+     "nodes_used_changed": null,
+     "any_declared_change": true
+    },
+    {
+     "curve": "v0.7|NVIDIA|GB300-NVL72_GB300-288GB_aarch64x72_TRT|gpt-oss-120b",
+     "c_from": 8,
+     "c_to": 17,
+     "partition_source": [
+      "points/<p>.yaml parallelism"
+     ],
+     "ttft_p99_from_ms": 1929.688038,
+     "ttft_p99_to_ms": 1003.919635,
+     "ratio": 0.5202497062895718,
+     "partition_declared": true,
+     "partition_changed": true,
+     "partition_from": "prefill 8x1 | decode 8x8 tep8",
+     "partition_to": "prefill 4x1 | decode 17x4 tep4",
+     "drafter_changed": null,
+     "nodes_used_changed": null,
+     "any_declared_change": true
+    },
+    {
+     "curve": "v0.7|NVIDIA|GB300-NVL72_GB300-288GB_aarch64x72_TRT|gpt-oss-120b",
+     "c_from": 35,
+     "c_to": 70,
+     "partition_source": [
+      "points/<p>.yaml parallelism"
+     ],
+     "ttft_p99_from_ms": 1039.941093,
+     "ttft_p99_to_ms": 197.434242,
+     "ratio": 0.18985137074490047,
+     "partition_declared": true,
+     "partition_changed": false,
+     "partition_from": "prefill 2x1 | decode 35x2 tep2",
+     "partition_to": "prefill 2x1 | decode 35x2 tep2",
+     "drafter_changed": null,
+     "nodes_used_changed": null,
+     "any_declared_change": false
+    },
+    {
+     "curve": "v0.7|NVIDIA|GB300-NVL72_GB300-288GB_aarch64x72_TRT|gpt-oss-120b",
+     "c_from": 272,
+     "c_to": 544,
+     "partition_source": [
+      "points/<p>.yaml parallelism"
+     ],
+     "ttft_p99_from_ms": 1568.378665,
+     "ttft_p99_to_ms": 893.137119,
+     "ratio": 0.5694652311532177,
+     "partition_declared": true,
+     "partition_changed": false,
+     "partition_from": "prefill 4x1 | decode 17x4 tep4",
+     "partition_to": "prefill 4x1 | decode 17x4 tep4",
+     "drafter_changed": null,
+     "nodes_used_changed": null,
+     "any_declared_change": false
+    },
+    {
+     "curve": "v1.0|2026-11-C0|Google|1.0.0.deepseek-r1.deepseek_r1_eval.1",
+     "c_from": 256,
+     "c_to": 512,
+     "partition_source": [
+      "src/*/README.md per-point table"
+     ],
+     "ttft_p99_from_ms": 2934.957198,
+     "ttft_p99_to_ms": 442.261894,
+     "ratio": 0.1506876809997009,
+     "partition_declared": true,
+     "partition_changed": true,
+     "partition_from": "prefill 2\u00d7DEP4 | decode 2\u00d7DEP32",
+     "partition_to": "prefill 4\u00d7DEP2 | decode 1\u00d7DEP64",
+     "drafter_changed": false,
+     "nodes_used_changed": null,
+     "any_declared_change": true
+    },
+    {
+     "curve": "v1.0|2026-11-C0|Google|1.0.0.gpt-oss-120b.mlperf_gpt_oss_performance.1",
+     "c_from": 17,
+     "c_to": 35,
+     "partition_source": [
+      "src/*/<n>nodes/point_<C>/*.yaml recipe variables"
+     ],
+     "ttft_p99_from_ms": 1033.947358,
+     "ttft_p99_to_ms": 130.509626,
+     "ratio": 0.12622463318872373,
+     "partition_declared": true,
+     "partition_changed": false,
+     "partition_from": "prefill 4x1 | decode 17x4",
+     "partition_to": "prefill 4x1 | decode 17x4",
+     "drafter_changed": null,
+     "nodes_used_changed": null,
+     "any_declared_change": false
+    },
+    {
+     "curve": "v1.0|2026-11-C0|Google|1.0.0.gpt-oss-120b.mlperf_gpt_oss_performance.1",
+     "c_from": 272,
+     "c_to": 1024,
+     "partition_source": [
+      "src/*/<n>nodes/point_<C>/*.yaml recipe variables"
+     ],
+     "ttft_p99_from_ms": 1812.296552,
+     "ttft_p99_to_ms": 1196.947071,
+     "ratio": 0.6604587255209875,
+     "partition_declared": true,
+     "partition_changed": true,
+     "partition_from": "prefill 4x1 | decode 17x4",
+     "partition_to": "prefill 8x1 | decode 16x4",
+     "drafter_changed": null,
+     "nodes_used_changed": null,
+     "any_declared_change": true
+    },
+    {
+     "curve": "v1.0|2026-11-C1|Krai|1.0.0.deepseek-v4_1-flash.agentic_combined.1",
+     "c_from": 384,
+     "c_to": 512,
+     "partition_source": [
+      "system_desc.json config_summary"
+     ],
+     "ttft_p99_from_ms": 24217.232104,
+     "ttft_p99_to_ms": 15531.652246,
+     "ratio": 0.6413471275040805,
+     "partition_declared": true,
+     "partition_changed": false,
+     "partition_from": "TP2 PP1 EP8 DP4",
+     "partition_to": "TP2 PP1 EP8 DP4",
+     "drafter_changed": false,
+     "nodes_used_changed": null,
+     "any_declared_change": false
+    },
+    {
+     "curve": "v1.0|2026-11-C1|NVIDIA|1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.3",
+     "c_from": 32,
+     "c_to": 64,
+     "partition_source": [
+      "system_desc.json config_summary"
+     ],
+     "ttft_p99_from_ms": 284.101123,
+     "ttft_p99_to_ms": 188.546932,
+     "ratio": 0.6636613400503877,
+     "partition_declared": true,
+     "partition_changed": false,
+     "partition_from": "DEP4 (DP4 attention + EP4 MoE) vLLM workers behind a Dynamo frontend (round-robin, 3600 s session affinity)",
+     "partition_to": "DEP4 (DP4 attention + EP4 MoE) vLLM workers behind a Dynamo frontend (round-robin, 3600 s session affinity)",
+     "drafter_changed": false,
+     "nodes_used_changed": false,
+     "any_declared_change": false
+    }
+   ],
+   "kind": "derived",
+   "N": 15,
+   "filter": "adjacent points on one curve (sorted by concurrency) with p99 TTFT(next) < 0.75 x p99 TTFT(current); all 24 curves"
+  },
+  "e2_drops_total": {
+   "value": 15,
+   "kind": "count",
+   "N_curves_with_drop": 9,
+   "N_curves": 24
+  },
+  "e2_drops_partition_declared": {
+   "value": 13,
+   "kind": "count",
+   "N": 15
+  },
+  "e2_drops_partition_changed": {
+   "value": 8,
+   "kind": "count",
+   "N": 13,
+   "excluding_recipe_sourced": {
+    "value": 7,
+    "N": 11
+   },
+   "excluding_readme_or_recipe_sourced": {
+    "value": 6,
+    "N": 10
+   },
+   "drops_with_src_doc_partition": [
+    "v1.0|2026-11-C0|Google|1.0.0.deepseek-r1.deepseek_r1_eval.1 256->512",
+    "v1.0|2026-11-C0|Google|1.0.0.gpt-oss-120b.mlperf_gpt_oss_performance.1 17->35",
+    "v1.0|2026-11-C0|Google|1.0.0.gpt-oss-120b.mlperf_gpt_oss_performance.1 272->1024"
+   ],
+   "excluding_only_changed_recipe_sourced": {
+    "value": 7,
+    "N": 12,
+    "note": "the auditor's variant: drop only the recipe-sourced drop that coincides with a partition change"
+   },
+   "note": "Sub-B partitioning (DeepSeek-R1 from a src README table, gpt-oss from per-point recipe variables) comes from documents describing a GKE port of the submitter's recipe. The gpt-oss README states that no cluster runs exist yet for v1.0.2 and the DeepSeek-R1 README says cluster runs are in progress (e2_subB_src_cluster_run_status), so these recipes are not shown to be the configuration that produced the published points. Excluding drops whose partitioning comes from recipe variables, or from a README table or recipe, gives the two alternative counts recorded here."
+  },
+  "e2_drops_any_declared_change": {
+   "value": 8,
+   "kind": "count",
+   "N": 13,
+   "note": "partition, drafter length, or nodes in use differs between the two points"
+  },
+  "e2_drops_partition_unchanged": {
+   "value": 5,
+   "kind": "count",
+   "N": 13,
+   "no_declared_change_at_all": 5,
+   "excluding_readme_or_recipe_sourced": {
+    "value": 4,
+    "N": 10
+   },
+   "drops": [
+    "v0.7|NVIDIA|GB300-NVL72_GB300-288GB_aarch64x72_TRT|gpt-oss-120b 35->70",
+    "v0.7|NVIDIA|GB300-NVL72_GB300-288GB_aarch64x72_TRT|gpt-oss-120b 272->544",
+    "v1.0|2026-11-C0|Google|1.0.0.gpt-oss-120b.mlperf_gpt_oss_performance.1 17->35",
+    "v1.0|2026-11-C1|Krai|1.0.0.deepseek-v4_1-flash.agentic_combined.1 384->512",
+    "v1.0|2026-11-C1|NVIDIA|1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.3 32->64"
+   ],
+   "note": "drops with the same declared partitioning at both ends; no_declared_change_at_all also requires the same drafter length and nodes in use where declared. Each is one run per point with no variance estimate, and undeclared settings may differ, so these show only that the declared settings do not account for every drop; they do not show what caused it."
+  },
+  "e2_nodes_are_4acc_trays": {
+   "value": [
+    4
+   ],
+   "kind": "count",
+   "N": 85,
+   "note": "accelerators per provisioned node on every v1.0 point declaring nodes_used (system_desc.json node_types)"
+  },
+  "e2_drops_by_model": {
+   "value": {
+    "deepseek-r1": {
+     "declared_drops": 6,
+     "partition_changed": 6
+    },
+    "gpt-oss-120b": {
+     "declared_drops": 5,
+     "partition_changed": 2
+    },
+    "other": {
+     "declared_drops": 2,
+     "partition_changed": 0
+    }
+   },
+   "kind": "count",
+   "N": 13,
+   "note": "model family 'other' = agentic models without Inference bounds"
+  },
+  "e2_drops_undeclared_curves": {
+   "value": [
+    "v0.7|CoreWeave|NVIDIA_GB200_NVL72|deepseek_r1-torch-fp4"
+   ],
+   "kind": "metadata"
+  },
+  "e5_multitray_points": {
+   "value": 64,
+   "kind": "count",
+   "N": 137,
+   "filter": "public CSV nodes > 1 (node = accelerator tray)"
+  },
+  "e5_multitray_disaggregated": {
+   "value": 64,
+   "kind": "count",
+   "N": 64,
+   "filter": "system_desc.json disaggregated == true"
+  },
+  "e5_multitray_within_one_domain": {
+   "value": 64,
+   "kind": "count",
+   "N": 64,
+   "filter": "CSV total_accelerators <= scale-up domain size parsed from system_desc accelerator_interconnect"
+  },
+  "e5_scaleup_domain_sizes": {
+   "value": [
+    72
+   ],
+   "kind": "count"
+  },
+  "e5_singletray_points": {
+   "value": 73,
+   "kind": "count",
+   "N": 137
+  },
+  "e5_singletray_disaggregated": {
+   "value": 0,
+   "kind": "count",
+   "N": 73
+  },
+  "e5_multitray_curves": {
+   "value": 6,
+   "kind": "count",
+   "N": 14
+  },
+  "label_models": {
+   "value": {
+    "deepseek-r1": "671B MoE",
+    "gpt-oss-120b": "120B MoE",
+    "kimi-k3": "largest MoE in the suite"
+   },
+   "kind": "metadata",
+   "source": "hardware_specs/master_workload_pruning_matrix.csv (Model_Size); endpoints/agentic_specs/endpoints_10_Agentic_Inference_README.md (largest by total parameters)",
+   "note": "Kimi parameter count deliberately not printed (memo section 5)"
+  },
+  "label_submitters": {
+   "value": "Sub-A..Sub-E by curve count then cohort then name (matches analysis/endpoints)",
+   "kind": "metadata"
+  },
+  "fig6a_series": {
+   "value": [
+    {
+     "curve": "v1.0|2026-11-C0|Google|1.0.0.deepseek-r1.deepseek_r1_eval.1",
+     "release": "v1.0",
+     "model_label": "671B MoE",
+     "accelerators": 72,
+     "memory_label": "288 GB HBM3e",
+     "server_bound_ms": [
+      2000,
+      80
+     ],
+     "interactive_bound_ms": [
+      1500,
+      15
+     ],
+     "server_best_c": 1024,
+     "server_frac_of_peak": 0.332300629231467,
+     "interactive_best_c": 1024,
+     "interactive_frac_of_peak": 0.332300629231467,
+     "peak_c": 8192,
+     "server_best_user_tps": 117.15987850031458,
+     "server_best_sys_tps": 131440.43148407227,
+     "points": [
+      {
+       "concurrency": 32,
+       "user_tps": 191.20856621628477,
+       "sys_tps": 6794.4980396475385,
+       "ttft_p99_ms": 474.296059,
+       "tpot_p99_ms": 5.554703364285714,
+       "slo_class": "Interactive"
+      },
+      {
+       "concurrency": 48,
+       "user_tps": 192.83754306680794,
+       "sys_tps": 10334.770840349049,
+       "ttft_p99_ms": 461.007849,
+       "tpot_p99_ms": 5.554049640243903,
+       "slo_class": "Interactive"
+      },
+      {
+       "concurrency": 64,
+       "user_tps": 190.85961991320863,
+       "sys_tps": 13605.453542051418,
+       "ttft_p99_ms": 474.645502,
+       "tpot_p99_ms": 5.583632302325581,
+       "slo_class": "Interactive"
+      },
+      {
+       "concurrency": 128,
+       "user_tps": 191.966649608368,
+       "sys_tps": 27256.034427098006,
+       "ttft_p99_ms": 450.856276,
+       "tpot_p99_ms": 5.510527092724679,
+       "slo_class": "Interactive"
+      },
+      {
+       "concurrency": 256,
+       "user_tps": 168.36434253580666,
+       "sys_tps": 45933.106493163,
+       "ttft_p99_ms": 2934.957198,
+       "tpot_p99_ms": 6.274229779863481,
+       "slo_class": "neither"
+      },
+      {
+       "concurrency": 512,
+       "user_tps": 146.8767138328346,
+       "sys_tps": 82685.74975742966,
+       "ttft_p99_ms": 442.261894,
+       "tpot_p99_ms": 7.213855622222223,
+       "slo_class": "Interactive"
+      },
+      {
+       "concurrency": 1024,
+       "user_tps": 117.15987850031458,
+       "sys_tps": 131440.43148407227,
+       "ttft_p99_ms": 544.661727,
+       "tpot_p99_ms": 9.02174986989796,
+       "slo_class": "Interactive"
+      },
+      {
+       "concurrency": 2048,
+       "user_tps": 88.45387127780457,
+       "sys_tps": 198873.02323058437,
+       "ttft_p99_ms": 2698.179215,
+       "tpot_p99_ms": 11.938900271157168,
+       "slo_class": "neither"
+      },
+      {
+       "concurrency": 4096,
+       "user_tps": 69.57917036661802,
+       "sys_tps": 308595.02943421336,
+       "ttft_p99_ms": 9077.550815,
+       "tpot_p99_ms": 15.182133823284824,
+       "slo_class": "neither"
+      },
+      {
+       "concurrency": 8192,
+       "user_tps": 46.087041566633886,
+       "sys_tps": 395546.7426831631,
+       "ttft_p99_ms": 26000.074282,
+       "tpot_p99_ms": 25.489950333333333,
+       "slo_class": "neither"
+      }
+     ]
+    },
+    {
+     "curve": "v0.7|NVIDIA|GB300-NVL72_GB300-288GB_aarch64x72_TRT|deepseek-r1",
+     "release": "v0.7",
+     "model_label": "671B MoE",
+     "accelerators": 72,
+     "memory_label": "288 GB per accelerator",
+     "server_bound_ms": [
+      2000,
+      80
+     ],
+     "interactive_bound_ms": [
+      1500,
+      15
+     ],
+     "server_best_c": 1024,
+     "server_frac_of_peak": 0.2383567311639142,
+     "interactive_best_c": 1024,
+     "interactive_frac_of_peak": 0.2383567311639142,
+     "peak_c": 28080,
+     "server_best_user_tps": 116.82073784130395,
+     "server_best_sys_tps": 130376.39583477723,
+     "points": [
+      {
+       "concurrency": 1,
+       "user_tps": 310.6910187098315,
+       "sys_tps": 338.849004195593,
+       "ttft_p99_ms": 1312.297528,
+       "tpot_p99_ms": 3.387998071167883,
+       "slo_class": "Interactive"
+      },
+      {
+       "concurrency": 2,
+       "user_tps": 282.1829476675219,
+       "sys_tps": 640.9234597853282,
+       "ttft_p99_ms": 1269.879527,
+       "tpot_p99_ms": 3.796623911392405,
+       "slo_class": "Interactive"
+      },
+      {
+       "concurrency": 4,
+       "user_tps": 263.41503133828917,
+       "sys_tps": 1225.1494331159531,
+       "ttft_p99_ms": 1284.077773,
+       "tpot_p99_ms": 4.245135936054422,
+       "slo_class": "Interactive"
+      },
+      {
+       "concurrency": 48,
+       "user_tps": 199.844983369616,
+       "sys_tps": 10556.473891841588,
+       "ttft_p99_ms": 534.203732,
+       "tpot_p99_ms": 5.895010541366907,
+       "slo_class": "Interactive"
+      },
+      {
+       "concurrency": 64,
+       "user_tps": 200.50522532575133,
+       "sys_tps": 14160.95010005679,
+       "ttft_p99_ms": 522.016756,
+       "tpot_p99_ms": 5.692455028978944,
+       "slo_class": "Interactive"
+      },
+      {
+       "concurrency": 128,
+       "user_tps": 194.90010318522394,
+       "sys_tps": 27256.570910879796,
+       "ttft_p99_ms": 579.396084,
+       "tpot_p99_ms": 5.8254037345649,
+       "slo_class": "Interactive"
+      },
+      {
+       "concurrency": 256,
+       "user_tps": 169.05727372884098,
+       "sys_tps": 45293.670231538046,
+       "ttft_p99_ms": 3902.882561,
+       "tpot_p99_ms": 6.241033905454545,
+       "slo_class": "neither"
+      },
+      {
+       "concurrency": 512,
+       "user_tps": 145.55877900163878,
+       "sys_tps": 81627.84107212063,
+       "ttft_p99_ms": 599.449586,
+       "tpot_p99_ms": 7.495604166071429,
+       "slo_class": "Interactive"
+      },
+      {
+       "concurrency": 1024,
+       "user_tps": 116.82073784130395,
+       "sys_tps": 130376.39583477723,
+       "ttft_p99_ms": 726.391109,
+       "tpot_p99_ms": 9.226229828326181,
+       "slo_class": "Interactive"
+      },
+      {
+       "concurrency": 2048,
+       "user_tps": 88.75226101903783,
+       "sys_tps": 198881.94334922696,
+       "ttft_p99_ms": 2272.285663,
+       "tpot_p99_ms": 11.899236679900746,
+       "slo_class": "neither"
+      },
+      {
+       "concurrency": 4096,
+       "user_tps": 69.34804864354263,
+       "sys_tps": 306707.0953779224,
+       "ttft_p99_ms": 8526.020876,
+       "tpot_p99_ms": 15.223066972402597,
+       "slo_class": "neither"
+      },
+      {
+       "concurrency": 8192,
+       "user_tps": 46.42826389467571,
+       "sys_tps": 395958.10213411896,
+       "ttft_p99_ms": 18515.961002,
+       "tpot_p99_ms": 22.832758486223664,
+       "slo_class": "neither"
+      },
+      {
+       "concurrency": 16384,
+       "user_tps": 27.406586944600736,
+       "sys_tps": 469668.6113353471,
+       "ttft_p99_ms": 46294.987516,
+       "tpot_p99_ms": 38.79143602966625,
+       "slo_class": "neither"
+      },
+      {
+       "concurrency": 28080,
+       "user_tps": 20.873437350064712,
+       "sys_tps": 546980.1301525629,
+       "ttft_p99_ms": 82744.399736,
+       "tpot_p99_ms": 48.483920346153845,
+       "slo_class": "neither"
+      }
+     ]
+    },
+    {
+     "curve": "v0.7|NVIDIA|GB300-NVL72_GB300-288GB_aarch64x72_TRT|gpt-oss-120b",
+     "release": "v0.7",
+     "model_label": "120B MoE",
+     "accelerators": 72,
+     "memory_label": "288 GB per accelerator",
+     "server_bound_ms": [
+      3000,
+      80
+     ],
+     "interactive_bound_ms": [
+      2000,
+      20
+     ],
+     "server_best_c": 3840,
+     "server_frac_of_peak": 0.4623704888537665,
+     "interactive_best_c": 2048,
+     "interactive_frac_of_peak": 0.31807396399445365,
+     "peak_c": 22528,
+     "server_best_user_tps": 119.51019412517648,
+     "server_best_sys_tps": 441207.89302109176,
+     "points": [
+      {
+       "concurrency": 8,
+       "user_tps": 412.27890753449327,
+       "sys_tps": 3226.5943378347038,
+       "ttft_p99_ms": 1929.688038,
+       "tpot_p99_ms": 2.4647313251729646,
+       "slo_class": "Interactive"
+      },
+      {
+       "concurrency": 17,
+       "user_tps": 394.8228127116986,
+       "sys_tps": 6684.719438056332,
+       "ttft_p99_ms": 1003.919635,
+       "tpot_p99_ms": 2.6089206710875334,
+       "slo_class": "Interactive"
+      },
+      {
+       "concurrency": 35,
+       "user_tps": 366.46979178907395,
+       "sys_tps": 12934.193827169061,
+       "ttft_p99_ms": 1039.941093,
+       "tpot_p99_ms": 2.8427894189085317,
+       "slo_class": "Interactive"
+      },
+      {
+       "concurrency": 70,
+       "user_tps": 322.9216990873953,
+       "sys_tps": 23078.103958071126,
+       "ttft_p99_ms": 197.434242,
+       "tpot_p99_ms": 3.241473939495798,
+       "slo_class": "Interactive"
+      },
+      {
+       "concurrency": 140,
+       "user_tps": 290.8823307987962,
+       "sys_tps": 41092.689273437085,
+       "ttft_p99_ms": 293.605469,
+       "tpot_p99_ms": 3.5538111193045565,
+       "slo_class": "Interactive"
+      },
+      {
+       "concurrency": 272,
+       "user_tps": 268.362770142623,
+       "sys_tps": 71693.10629063142,
+       "ttft_p99_ms": 1568.378665,
+       "tpot_p99_ms": 3.765274178318136,
+       "slo_class": "Interactive"
+      },
+      {
+       "concurrency": 544,
+       "user_tps": 239.78282487651398,
+       "sys_tps": 125323.55260225384,
+       "ttft_p99_ms": 893.137119,
+       "tpot_p99_ms": 4.242163554455445,
+       "slo_class": "Interactive"
+      },
+      {
+       "concurrency": 1024,
+       "user_tps": 198.45490939351126,
+       "sys_tps": 192455.57258074754,
+       "ttft_p99_ms": 1282.943345,
+       "tpot_p99_ms": 5.080293391642371,
+       "slo_class": "Interactive"
+      },
+      {
+       "concurrency": 2048,
+       "user_tps": 155.14895906362804,
+       "sys_tps": 303515.7884465323,
+       "ttft_p99_ms": 1198.45468,
+       "tpot_p99_ms": 6.5553764295302015,
+       "slo_class": "Interactive"
+      },
+      {
+       "concurrency": 3840,
+       "user_tps": 119.51019412517648,
+       "sys_tps": 441207.89302109176,
+       "ttft_p99_ms": 2897.467585,
+       "tpot_p99_ms": 8.446112177272727,
+       "slo_class": "Server"
+      },
+      {
+       "concurrency": 7168,
+       "user_tps": 102.19288747235393,
+       "sys_tps": 628875.1724811861,
+       "ttft_p99_ms": 9945.793053,
+       "tpot_p99_ms": 9.945595598240468,
+       "slo_class": "neither"
+      },
+      {
+       "concurrency": 12288,
+       "user_tps": 65.6135887318082,
+       "sys_tps": 778099.6848867096,
+       "ttft_p99_ms": 9441.617844,
+       "tpot_p99_ms": 15.358682378490176,
+       "slo_class": "neither"
+      },
+      {
+       "concurrency": 12800,
+       "user_tps": 64.95955354697665,
+       "sys_tps": 797819.5116682815,
+       "ttft_p99_ms": 10023.108987,
+       "tpot_p99_ms": 15.491096278132991,
+       "slo_class": "neither"
+      },
+      {
+       "concurrency": 22528,
+       "user_tps": 43.464743626470735,
+       "sys_tps": 954230.2193958408,
+       "ttft_p99_ms": 15715.358642,
+       "tpot_p99_ms": 23.33709234746761,
+       "slo_class": "neither"
+      }
+     ]
+    }
+   ],
+   "kind": "derived",
+   "note": "x = 1000 / p90 TPOT (per-user tokens/s, measured percentile, derived rate); y = total output tokens / duration (system tokens/s, derived); marker = which Inference bound the point's p99 TTFT and p99 TPOT meet"
+  },
+  "fig6a_671b_overlap": {
+   "value": {
+    "shared_concurrencies": [
+     48,
+     64,
+     128,
+     256,
+     512,
+     1024,
+     2048,
+     4096,
+     8192
+    ],
+    "user_tps_rel_gap": [
+     0.03506437932368657,
+     0.04810650394208897,
+     0.015051062205278241,
+     0.0040987955013739984,
+     0.009054313592318536,
+     0.002903086089657579,
+     0.0033620522768344915,
+     0.003332779041316409,
+     0.0073494526699490435
+    ],
+    "sys_tps_rel_gap": [
+     0.02100161983670314,
+     0.039227350854314814,
+     1.9682732048162725e-05,
+     0.014117563411315606,
+     0.012960145354993926,
+     0.008161259885136446,
+     4.485132482303473e-05,
+     0.006155495209410299,
+     0.0010388964103493442
+    ],
+    "max_user_tps_rel_gap": 0.04810650394208897,
+    "max_sys_tps_rel_gap": 0.039227350854314814,
+    "max_sys_tps_rel_gap_rel_v10": 0.040828962907297164,
+    "max_sys_tps_rel_gap_either_denominator": 0.040828962907297164,
+    "selected_server_points_user_tps": [
+     117.15987850031458,
+     116.82073784130395
+    ],
+    "selected_server_points_sys_tps": [
+     131440.43148407227,
+     130376.39583477723
+    ]
+   },
+   "kind": "derived",
+   "N": 9,
+   "note": "v1.0 Sub-B 671B curve vs v0.7 671B curve on the 288 GB rack; max_*_rel_gap use the v0.7 value as denominator (|v1.0 - v0.7| / v0.7), max_sys_tps_rel_gap_rel_v10 uses v1.0, and max_sys_tps_rel_gap_either_denominator takes the smaller of the two values as denominator (the larger gap)"
+  },
+  "fig6a_v07_frac_if_peak_capped_at_v10_cmax": {
+   "value": 0.3292681602727152,
+   "kind": "derived",
+   "v10_cmax": 8192,
+   "v10_peak_c": 8192,
+   "v07_peak_c": 28080,
+   "v10_server_frac_of_peak": 0.332300629231467,
+   "v07_server_frac_of_peak": 0.2383567311639142,
+   "note": "v0.7 671B best Server sys_tps / max sys_tps over v0.7 points with concurrency <= the v1.0 curve's highest published concurrency"
+  },
+  "fig6b_series": {
+   "value": {
+    "curve": "v1.0|2026-11-C0|NVIDIA|1.0.0.kimi-k3.agentic_combined.2",
+    "submitter_label": "Sub-A",
+    "model_label": "largest MoE in the suite",
+    "accelerators_provisioned": 48,
+    "hbm": "288 GB HBM4",
+    "points": [
+     {
+      "concurrency": 15,
+      "sys_tps": 1564.2610302714024,
+      "ttft_p99_ms": 1444.477885,
+      "partition": "prefill 1x8 | decode 5x8",
+      "drafter_len": 5,
+      "nodes_used": 12
+     },
+     {
+      "concurrency": 18,
+      "sys_tps": 1718.921565690757,
+      "ttft_p99_ms": 1608.729363,
+      "partition": "prefill 1x8 | decode 3x8",
+      "drafter_len": 5,
+      "nodes_used": 8
+     },
+     {
+      "concurrency": 40,
+      "sys_tps": 3589.5204067568843,
+      "ttft_p99_ms": 1922.412613,
+      "partition": "prefill 1x8 | decode 5x8",
+      "drafter_len": 5,
+      "nodes_used": 12
+     },
+     {
+      "concurrency": 48,
+      "sys_tps": 3607.4666178999214,
+      "ttft_p99_ms": 2283.775031,
+      "partition": "prefill 1x8 | decode 3x8",
+      "drafter_len": 3,
+      "nodes_used": 8
+     },
+     {
+      "concurrency": 56,
+      "sys_tps": 4482.63466532978,
+      "ttft_p99_ms": 2329.39183,
+      "partition": "prefill 2x8 | decode 4x8",
+      "drafter_len": 5,
+      "nodes_used": 12
+     },
+     {
+      "concurrency": 64,
+      "sys_tps": 4412.590495028011,
+      "ttft_p99_ms": 2781.202284,
+      "partition": "prefill 1x8 | decode 3x8",
+      "drafter_len": 3,
+      "nodes_used": 8
+     },
+     {
+      "concurrency": 96,
+      "sys_tps": 5569.614194819815,
+      "ttft_p99_ms": 4096.515632,
+      "partition": "prefill 1x8 | decode 3x8",
+      "drafter_len": 5,
+      "nodes_used": 8
+     },
+     {
+      "concurrency": 192,
+      "sys_tps": 9939.962546426532,
+      "ttft_p99_ms": 3725.356215,
+      "partition": "prefill 2x8 | decode 2x16",
+      "drafter_len": 3,
+      "nodes_used": 12
+     },
+     {
+      "concurrency": 193,
+      "sys_tps": 9382.886561093937,
+      "ttft_p99_ms": 4247.343586,
+      "partition": "prefill 2x8 | decode 1x16",
+      "drafter_len": 5,
+      "nodes_used": 8
+     },
+     {
+      "concurrency": 256,
+      "sys_tps": 11259.669687438587,
+      "ttft_p99_ms": 5151.804141,
+      "partition": "prefill 2x8 | decode 1x16",
+      "drafter_len": 3,
+      "nodes_used": 8
+     },
+     {
+      "concurrency": 512,
+      "sys_tps": 16172.399654510598,
+      "ttft_p99_ms": 9816.577542,
+      "partition": "prefill 16x1 | decode 1x16",
+      "drafter_len": 3,
+      "nodes_used": 8
+     },
+     {
+      "concurrency": 1024,
+      "sys_tps": 23260.78995870751,
+      "ttft_p99_ms": 34673.449035,
+      "partition": "prefill 16x1 | decode 1x16",
+      "drafter_len": 3,
+      "nodes_used": 8
+     },
+     {
+      "concurrency": 1536,
+      "sys_tps": 25495.409136966493,
+      "ttft_p99_ms": 62113.20106,
+      "partition": "prefill 16x1 | decode 1x16",
+      "drafter_len": 3,
+      "nodes_used": 8
+     }
+    ]
+   },
+   "kind": "derived",
+   "note": "partition / drafter / nodes_used are declared; sys_tps derived from measured totals"
+  }
+ }
+}

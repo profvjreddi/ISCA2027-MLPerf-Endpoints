@@ -1,0 +1,1434 @@
+{
+ "manifest": {
+  "generated_utc": "2026-12-02T23:08:25+00:00",
+  "script": "artifact/analyses/suites_state/analysis.py",
+  "script_sha256": "23724f9ba017ad80c8ec0722dd19ad019f9b62dba220bf44371ae08bdf67a894",
+  "prereg": "artifact/analyses/suites_state/PREREG.md",
+  "prereg_sha256": "66004062168caecd3351a2d4c3c822cc7156a34d95348877194863fafda239a9",
+  "code_sha": "04641ef9cdcfb1f8430c9d63ca01e98bb53ccb81",
+  "dirty": true,
+  "command": "cd artifact/analyses/suites_state && /usr/local/bin/python3 analysis.py",
+  "python": "3.14.3",
+  "pandas": "3.0.5",
+  "platform": "macOS-26.4-arm64-arm-64bit-Mach-O",
+  "inputs": {
+   "inference": {
+    "path": "data/raw/inference/mlperf_inference_all_14_rounds_public.csv.gz",
+    "sha256": "0e78368a20df560353c3ecdd3c0c135d1f4fe91dd39cca17aa0c50ed905a162e"
+   },
+   "inference_rules": {
+    "path": "data/raw/inference/inference_policies_inference_rules.adoc",
+    "sha256": "94c69f01f1e0be24dc057180af6db878d1f5339fd31d54cbe5c386f8e198ce08"
+   },
+   "inference_readme": {
+    "path": "data/raw/inference/inference_README.md",
+    "sha256": "45395059630616f2f414679a4bc44307c09be80aa090cd6d12acab6070dd20b4"
+   },
+   "training": {
+    "path": "data/raw/training/mlperf_training_all_versions.csv",
+    "sha256": "d2f9a771f8294f8d1961838c67863a340a0c638c6a9691de961db14d4754cf04"
+   },
+   "training_post_readme": {
+    "path": "data/raw/training/training_llm_post_training_README.md",
+    "sha256": "6676a9a089c740d6a001ddcfb59b60182dd96d328a6aec68c53b825fc8e8ebec"
+   },
+   "storage": {
+    "path": "data/raw/storage/mlperf_storage_all_versions.csv",
+    "sha256": "fd08f2829384044514476ea83d80c0525fa17044cd3bdc0eaa8a61d7ccdcdc81"
+   },
+   "storage_kv_readme": {
+    "path": "data/raw/storage/storage_kv_cache_benchmark_README.md",
+    "sha256": "12c3ce1ed4e08ff4ede12ab4e2c20104d66ff5a95132e8623168979ef2896698"
+   },
+   "storage_vdb_readme": {
+    "path": "data/raw/storage/storage_vdb_benchmark_README.md",
+    "sha256": "be5664d4f185c1ba630161111d2a0ee4934204e12b458c90fd0eb0cdc23eaa0d"
+   },
+   "edge_agentic_readme": {
+    "path": "data/raw/endpoints/agentic_specs/endpoints_11_Edge_Agentic_Example_README.md",
+    "sha256": "977596c0952940f4a6ffeacd836f7f9f407e23c6890cc28007f6636be6613b39"
+   }
+  },
+  "derived_inputs": {
+   "artifact/analyses/corpus/results.json": "8b56b3cef11bcdc1430b1cf3fb80cf7930a05e169adf3f728265dc3234bc325c",
+   "artifact/analyses/lesson1/results.json": "4ffef97c1b45dd4e21ced1febb4fd39aaa4da14b584095f254b5ec04db46ba19",
+   "artifact/analyses/endpoints/results.json": "d40fcbfc09549ced94450271bd892b84a71eb1254c3c68f89287922d9573df93",
+   "artifact/analyses/session_workload/results.json": "869a65bc08fc287c00ee0621a8d5f4b8e0d87f5aac951eee7bd2a2e7e40e0a13",
+   "artifact/analyses/findings-work/results.json": "5a28e408b0d050658a6ec4fa580cf028bfe412c603aaad3b7c49de5cec4b2cea"
+  }
+ },
+ "results": {
+  "closed_results_by_type": {
+   "value": {
+    "inference_all_tracks": {
+     "v0.5": {
+      "predictive": 100,
+      "generative": 0,
+      "stateful": 0
+     },
+     "v0.7": {
+      "predictive": 707,
+      "generative": 0,
+      "stateful": 0
+     },
+     "v1.0": {
+      "predictive": 997,
+      "generative": 0,
+      "stateful": 0
+     },
+     "v1.1": {
+      "predictive": 1230,
+      "generative": 0,
+      "stateful": 0
+     },
+     "v2.0": {
+      "predictive": 1634,
+      "generative": 0,
+      "stateful": 0
+     },
+     "v2.1": {
+      "predictive": 1092,
+      "generative": 0,
+      "stateful": 0
+     },
+     "v3.0": {
+      "predictive": 1351,
+      "generative": 0,
+      "stateful": 0
+     },
+     "v3.1": {
+      "predictive": 1220,
+      "generative": 110,
+      "stateful": 0
+     },
+     "v4.0": {
+      "predictive": 628,
+      "generative": 240,
+      "stateful": 0
+     },
+     "v4.1": {
+      "predictive": 479,
+      "generative": 380,
+      "stateful": 0
+     },
+     "v5.0": {
+      "predictive": 348,
+      "generative": 568,
+      "stateful": 0
+     },
+     "v5.1": {
+      "predictive": 185,
+      "generative": 424,
+      "stateful": 0
+     },
+     "v6.0": {
+      "predictive": 102,
+      "generative": 402,
+      "stateful": 0
+     },
+     "v6.1": {
+      "predictive": 48,
+      "generative": 421,
+      "stateful": 7
+     }
+    },
+    "inference_dc": {
+     "v0.5": {
+      "predictive": 0,
+      "generative": 0,
+      "stateful": 0
+     },
+     "v0.7": {
+      "predictive": 509,
+      "generative": 0,
+      "stateful": 0
+     },
+     "v1.0": {
+      "predictive": 643,
+      "generative": 0,
+      "stateful": 0
+     },
+     "v1.1": {
+      "predictive": 770,
+      "generative": 0,
+      "stateful": 0
+     },
+     "v2.0": {
+      "predictive": 958,
+      "generative": 0,
+      "stateful": 0
+     },
+     "v2.1": {
+      "predictive": 665,
+      "generative": 0,
+      "stateful": 0
+     },
+     "v3.0": {
+      "predictive": 937,
+      "generative": 0,
+      "stateful": 0
+     },
+     "v3.1": {
+      "predictive": 693,
+      "generative": 104,
+      "stateful": 0
+     },
+     "v4.0": {
+      "predictive": 457,
+      "generative": 212,
+      "stateful": 0
+     },
+     "v4.1": {
+      "predictive": 447,
+      "generative": 372,
+      "stateful": 0
+     },
+     "v5.0": {
+      "predictive": 291,
+      "generative": 566,
+      "stateful": 0
+     },
+     "v5.1": {
+      "predictive": 134,
+      "generative": 420,
+      "stateful": 0
+     },
+     "v6.0": {
+      "predictive": 49,
+      "generative": 402,
+      "stateful": 0
+     },
+     "v6.1": {
+      "predictive": 34,
+      "generative": 421,
+      "stateful": 2
+     }
+    },
+    "training": {
+     "v0.5": {
+      "predictive": 47,
+      "generative": 0,
+      "stateful": 0
+     },
+     "v0.6": {
+      "predictive": 62,
+      "generative": 0,
+      "stateful": 0
+     },
+     "v0.7": {
+      "predictive": 133,
+      "generative": 0,
+      "stateful": 0
+     },
+     "v1.0": {
+      "predictive": 144,
+      "generative": 0,
+      "stateful": 0
+     },
+     "v1.1": {
+      "predictive": 180,
+      "generative": 0,
+      "stateful": 0
+     },
+     "v2.0": {
+      "predictive": 257,
+      "generative": 0,
+      "stateful": 0
+     },
+     "v2.1": {
+      "predictive": 194,
+      "generative": 0,
+      "stateful": 0
+     },
+     "v3.0": {
+      "predictive": 251,
+      "generative": 7,
+      "stateful": 0
+     },
+     "v3.1": {
+      "predictive": 191,
+      "generative": 16,
+      "stateful": 0
+     },
+     "v4.0": {
+      "predictive": 151,
+      "generative": 54,
+      "stateful": 0
+     },
+     "v4.1": {
+      "predictive": 85,
+      "generative": 68,
+      "stateful": 0
+     },
+     "v5.0": {
+      "predictive": 105,
+      "generative": 96,
+      "stateful": 0
+     },
+     "v5.1": {
+      "predictive": 59,
+      "generative": 126,
+      "stateful": 0
+     },
+     "v6.0": {
+      "predictive": 19,
+      "generative": 208,
+      "stateful": 0
+     },
+     "v6.1": {
+      "predictive": 20,
+      "generative": 201,
+      "stateful": 29
+     }
+    },
+    "storage": {
+     "v0.5": {
+      "predictive": 41,
+      "generative": 0,
+      "stateful": 0
+     },
+     "v1.0": {
+      "predictive": 109,
+      "generative": 0,
+      "stateful": 0
+     },
+     "v2.0": {
+      "predictive": 150,
+      "generative": 70,
+      "stateful": 0
+     },
+     "v3.0": {
+      "predictive": 58,
+      "generative": 59,
+      "stateful": 21
+     }
+    },
+    "endpoints": {
+     "v0.7": {
+      "predictive": 0,
+      "generative": 10,
+      "stateful": 0
+     },
+     "v1.0": {
+      "predictive": 0,
+      "generative": 2,
+      "stateful": 12
+     }
+    }
+   },
+   "kind": "count",
+   "filter": "Closed division, reference implementations excluded; distinct corpus RESULT_KEYS per suite; Inference all tracks and datacenter only; Endpoints curves (v1.0 split by session_workload n_multiturn_curves)",
+   "source": "inference, training (Tableau master export), storage; corpus ep_by_release",
+   "note": "per round, the three types sum to corpus closed_results_by_lane_round (asserted)"
+  },
+  "round_dates": {
+   "value": {
+    "inference": {
+     "v0.5": "2019-11-06",
+     "v0.7": "2020-10-21",
+     "v1.0": "2021-04-21",
+     "v1.1": "2021-09-22",
+     "v2.0": "2022-04-06",
+     "v2.1": "2022-09-08",
+     "v3.0": "2023-04-05",
+     "v3.1": "2023-09-11",
+     "v4.0": "2024-03-27",
+     "v4.1": "2024-08-28",
+     "v5.0": "2025-04-02",
+     "v5.1": "2025-09-09",
+     "v6.0": "2026-04-01",
+     "v6.1": "2026-09-16"
+    },
+    "training": {
+     "v0.5": "2018-12-12",
+     "v0.6": "2019-07-10",
+     "v0.7": "2020-07-29",
+     "v1.0": "2021-06-23",
+     "v1.1": "2021-12-01",
+     "v2.0": "2022-06-29",
+     "v2.1": "2022-11-09",
+     "v3.0": "2023-06-27",
+     "v3.1": "2023-11-08",
+     "v4.0": "2024-06-12",
+     "v4.1": "2024-11-13",
+     "v5.0": "2025-06-04",
+     "v5.1": "2025-11-05",
+     "v6.0": "2026-05-20",
+     "v6.1": "2026-11-11"
+    },
+    "storage": {
+     "v0.5": "2023-09-11",
+     "v1.0": "2024-08-14",
+     "v2.0": "2025-08-06",
+     "v3.0": "2026-09-01"
+    },
+    "endpoints_cohort": {
+     "v0.7": "2026-07",
+     "v1.0": "2026-11"
+    }
+   },
+   "kind": "declared",
+   "source": "release_date columns; Endpoints cohort labels (corpus ep_by_release)"
+  },
+  "inference_public_names": {
+   "value": {
+    "3d-unet": "3D-UNet",
+    "bert": "BERT",
+    "dlrm-v1": "DLRM",
+    "resnet50": "ResNet-50",
+    "rnnt": "RNN-T",
+    "ssd-resnet34": "SSD-Large",
+    "retinanet": "RetinaNet",
+    "dlrm-v2": "DLRM v2",
+    "gptj": "GPT-J",
+    "llama2-70b": "Llama 2 70B",
+    "sdxl": "Stable Diffusion XL",
+    "mixtral-8x7b": "Mixtral 8x7B",
+    "llama3.1-405b": "Llama 3.1 405B",
+    "rgat": "R-GAT",
+    "deepseek-r1": "DeepSeek-R1",
+    "llama3.1-8b": "Llama 3.1 8B",
+    "whisper": "Whisper",
+    "dlrm-v3": "DLRM v3",
+    "gpt-oss-120b": "GPT-OSS-120B",
+    "qwen3-vl-235b": "Qwen3-VL-235B",
+    "wan2.2-t2v": "Wan 2.2",
+    "e2e-rag-db": "E2E RAG vector DB",
+    "e2e-rag-qna": "E2E RAG QnA",
+    "agentic-edge": "Qwen3.6-27B agentic edge"
+   },
+   "kind": "declared",
+   "source": "lesson1 family_public_names",
+   "note": "copied for the table script; agentic-edge named from the Inference README model row"
+  },
+  "entrants_by_suite": {
+   "value": {
+    "inference": [
+     {
+      "benchmark": "gptj",
+      "type": "generative",
+      "entry_round": "v3.1",
+      "results_in_entry_round": 110,
+      "results_all_rounds": 528,
+      "last_round": "v5.0",
+      "public_name": "GPT-J"
+     },
+     {
+      "benchmark": "llama2-70b",
+      "type": "generative",
+      "entry_round": "v4.0",
+      "results_in_entry_round": 44,
+      "results_all_rounds": 945,
+      "last_round": "v6.1",
+      "public_name": "Llama 2 70B"
+     },
+     {
+      "benchmark": "sdxl",
+      "type": "generative",
+      "entry_round": "v4.0",
+      "results_in_entry_round": 76,
+      "results_all_rounds": 246,
+      "last_round": "v5.1",
+      "public_name": "Stable Diffusion XL"
+     },
+     {
+      "benchmark": "mixtral-8x7b",
+      "type": "generative",
+      "entry_round": "v4.1",
+      "results_in_entry_round": 30,
+      "results_all_rounds": 116,
+      "last_round": "v6.0",
+      "public_name": "Mixtral 8x7B"
+     },
+     {
+      "benchmark": "llama3.1-405b",
+      "type": "generative",
+      "entry_round": "v5.0",
+      "results_in_entry_round": 30,
+      "results_all_rounds": 105,
+      "last_round": "v6.0",
+      "public_name": "Llama 3.1 405B"
+     },
+     {
+      "benchmark": "deepseek-r1",
+      "type": "generative",
+      "entry_round": "v5.1",
+      "results_in_entry_round": 16,
+      "results_all_rounds": 125,
+      "last_round": "v6.1",
+      "public_name": "DeepSeek-R1"
+     },
+     {
+      "benchmark": "llama3.1-8b",
+      "type": "generative",
+      "entry_round": "v5.1",
+      "results_in_entry_round": 58,
+      "results_all_rounds": 202,
+      "last_round": "v6.1",
+      "public_name": "Llama 3.1 8B"
+     },
+     {
+      "benchmark": "gpt-oss-120b",
+      "type": "generative",
+      "entry_round": "v6.0",
+      "results_in_entry_round": 60,
+      "results_all_rounds": 172,
+      "last_round": "v6.1",
+      "public_name": "GPT-OSS-120B"
+     },
+     {
+      "benchmark": "qwen3-vl-235b",
+      "type": "generative",
+      "entry_round": "v6.0",
+      "results_in_entry_round": 16,
+      "results_all_rounds": 62,
+      "last_round": "v6.1",
+      "public_name": "Qwen3-VL-235B"
+     },
+     {
+      "benchmark": "wan2.2-t2v",
+      "type": "generative",
+      "entry_round": "v6.0",
+      "results_in_entry_round": 14,
+      "results_all_rounds": 44,
+      "last_round": "v6.1",
+      "public_name": "Wan 2.2"
+     },
+     {
+      "benchmark": "agentic-edge",
+      "type": "stateful",
+      "entry_round": "v6.1",
+      "results_in_entry_round": 5,
+      "results_all_rounds": 5,
+      "last_round": "v6.1",
+      "public_name": "Qwen3.6-27B agentic edge"
+     },
+     {
+      "benchmark": "e2e-rag-db",
+      "type": "stateful",
+      "entry_round": "v6.1",
+      "results_in_entry_round": 1,
+      "results_all_rounds": 1,
+      "last_round": "v6.1",
+      "public_name": "E2E RAG vector DB"
+     },
+     {
+      "benchmark": "e2e-rag-qna",
+      "type": "stateful",
+      "entry_round": "v6.1",
+      "results_in_entry_round": 1,
+      "results_all_rounds": 1,
+      "last_round": "v6.1",
+      "public_name": "E2E RAG QnA"
+     }
+    ],
+    "training": [
+     {
+      "benchmark": "gpt3_175b",
+      "type": "generative",
+      "entry_round": "v3.0",
+      "results_in_entry_round": 7,
+      "results_all_rounds": 42,
+      "last_round": "v4.1",
+      "public_name": "GPT-3 175B"
+     },
+     {
+      "benchmark": "stable_diffusion",
+      "type": "generative",
+      "entry_round": "v3.1",
+      "results_in_entry_round": 5,
+      "results_all_rounds": 73,
+      "last_round": "v5.0",
+      "public_name": "Stable Diffusion"
+     },
+     {
+      "benchmark": "llama2_70b_lora",
+      "type": "generative",
+      "entry_round": "v4.0",
+      "results_in_entry_round": 31,
+      "results_all_rounds": 298,
+      "last_round": "v6.1",
+      "public_name": "Llama 2 70B LoRA"
+     },
+     {
+      "benchmark": "llama31_405b",
+      "type": "generative",
+      "entry_round": "v5.0",
+      "results_in_entry_round": 14,
+      "results_all_rounds": 29,
+      "last_round": "v6.0",
+      "public_name": "Llama 3.1 405B"
+     },
+     {
+      "benchmark": "flux1",
+      "type": "generative",
+      "entry_round": "v5.1",
+      "results_in_entry_round": 16,
+      "results_all_rounds": 60,
+      "last_round": "v6.1",
+      "public_name": "FLUX.1"
+     },
+     {
+      "benchmark": "llama31_8b",
+      "type": "generative",
+      "entry_round": "v5.1",
+      "results_in_entry_round": 39,
+      "results_all_rounds": 163,
+      "last_round": "v6.1",
+      "public_name": "Llama 3.1 8B"
+     },
+     {
+      "benchmark": "deepseek_v3_671b",
+      "type": "generative",
+      "entry_round": "v6.0",
+      "results_in_entry_round": 10,
+      "results_all_rounds": 30,
+      "last_round": "v6.1",
+      "public_name": "DeepSeek-V3 671B"
+     },
+     {
+      "benchmark": "gpt_oss_20b",
+      "type": "generative",
+      "entry_round": "v6.0",
+      "results_in_entry_round": 41,
+      "results_all_rounds": 81,
+      "last_round": "v6.1",
+      "public_name": "GPT-OSS-20B"
+     },
+     {
+      "benchmark": "qwen3_5_397b_grpo",
+      "type": "stateful",
+      "entry_round": "v6.1",
+      "results_in_entry_round": 29,
+      "results_all_rounds": 29,
+      "last_round": "v6.1",
+      "public_name": "Qwen3.5-397B GRPO post-training"
+     }
+    ],
+    "storage": [
+     {
+      "benchmark": "checkpointing:llama3_1t",
+      "type": "generative",
+      "entry_round": "v2.0",
+      "results_in_entry_round": 8,
+      "results_all_rounds": 8,
+      "last_round": "v2.0"
+     },
+     {
+      "benchmark": "checkpointing:llama3_405b",
+      "type": "generative",
+      "entry_round": "v2.0",
+      "results_in_entry_round": 16,
+      "results_all_rounds": 16,
+      "last_round": "v2.0"
+     },
+     {
+      "benchmark": "checkpointing:llama3_70b",
+      "type": "generative",
+      "entry_round": "v2.0",
+      "results_in_entry_round": 21,
+      "results_all_rounds": 21,
+      "last_round": "v2.0"
+     },
+     {
+      "benchmark": "checkpointing:llama3_8b",
+      "type": "generative",
+      "entry_round": "v2.0",
+      "results_in_entry_round": 25,
+      "results_all_rounds": 25,
+      "last_round": "v2.0"
+     },
+     {
+      "benchmark": "checkpointing:llama3-1t",
+      "type": "generative",
+      "entry_round": "v3.0",
+      "results_in_entry_round": 10,
+      "results_all_rounds": 10,
+      "last_round": "v3.0"
+     },
+     {
+      "benchmark": "checkpointing:llama3-405b",
+      "type": "generative",
+      "entry_round": "v3.0",
+      "results_in_entry_round": 12,
+      "results_all_rounds": 12,
+      "last_round": "v3.0"
+     },
+     {
+      "benchmark": "checkpointing:llama3-70b",
+      "type": "generative",
+      "entry_round": "v3.0",
+      "results_in_entry_round": 20,
+      "results_all_rounds": 20,
+      "last_round": "v3.0"
+     },
+     {
+      "benchmark": "checkpointing:llama3-8b",
+      "type": "generative",
+      "entry_round": "v3.0",
+      "results_in_entry_round": 17,
+      "results_all_rounds": 17,
+      "last_round": "v3.0"
+     },
+     {
+      "benchmark": "kv_cache:llama3.1-8b",
+      "type": "stateful",
+      "entry_round": "v3.0",
+      "results_in_entry_round": 20,
+      "results_all_rounds": 20,
+      "last_round": "v3.0"
+     },
+     {
+      "benchmark": "vector_database:milvus",
+      "type": "stateful",
+      "entry_round": "v3.0",
+      "results_in_entry_round": 1,
+      "results_all_rounds": 1,
+      "last_round": "v3.0"
+     }
+    ]
+   },
+   "kind": "derived",
+   "filter": "Closed, as closed_results_by_type; Inference all tracks; predictive benchmarks omitted",
+   "source": "inference, training, storage",
+   "note": "Storage benchmark = category:workload as spelled in the round (v2.0 and v3.0 spell the Llama 3 sizes differently)"
+  },
+  "first_entry_by_suite": {
+   "value": {
+    "inference": {
+     "generative": {
+      "round": "v3.1",
+      "date": "2023-09-11",
+      "results_in_round": 110,
+      "benchmarks": [
+       "gptj"
+      ]
+     },
+     "stateful": {
+      "round": "v6.1",
+      "date": "2026-09-16",
+      "results_in_round": 7,
+      "benchmarks": [
+       "agentic-edge",
+       "e2e-rag-db",
+       "e2e-rag-qna"
+      ]
+     }
+    },
+    "training": {
+     "generative": {
+      "round": "v3.0",
+      "date": "2023-06-27",
+      "results_in_round": 7,
+      "benchmarks": [
+       "gpt3_175b"
+      ]
+     },
+     "stateful": {
+      "round": "v6.1",
+      "date": "2026-11-11",
+      "results_in_round": 29,
+      "benchmarks": [
+       "qwen3_5_397b_grpo"
+      ]
+     }
+    },
+    "storage": {
+     "generative": {
+      "round": "v2.0",
+      "date": "2025-08-06",
+      "results_in_round": 70,
+      "benchmarks": [
+       "checkpointing:llama3_1t",
+       "checkpointing:llama3_405b",
+       "checkpointing:llama3_70b",
+       "checkpointing:llama3_8b"
+      ]
+     },
+     "stateful": {
+      "round": "v3.0",
+      "date": "2026-09-01",
+      "results_in_round": 21,
+      "benchmarks": [
+       "kv_cache:llama3.1-8b",
+       "vector_database:milvus"
+      ]
+     }
+    },
+    "endpoints": {
+     "generative": {
+      "round": "v0.7",
+      "date": "2026-07",
+      "results_in_round": 10
+     },
+     "stateful": {
+      "round": "v1.0",
+      "date": "2026-11",
+      "results_in_round": 12
+     }
+    }
+   },
+   "kind": "derived",
+   "source": "closed_results_by_type, entrants_by_suite",
+   "note": "Endpoints dates are cohort months (corpus ep_by_release); Endpoints v0.7 has no multi-turn file (endpoints v07_files_with_multiturn_marker)"
+  },
+  "era_boundaries": {
+   "value": {
+    "generative_era_start": {
+     "round": "v3.1",
+     "date": "2023-09-11",
+     "suite": "inference",
+     "benchmarks": [
+      "gptj"
+     ]
+    },
+    "stateful_era_start": {
+     "suite": "storage",
+     "round": "v3.0",
+     "date": "2026-09-01",
+     "results_in_round": 21
+    },
+    "stateful_entries_by_suite": [
+     {
+      "suite": "storage",
+      "round": "v3.0",
+      "date": "2026-09-01",
+      "results_in_round": 21
+     },
+     {
+      "suite": "inference",
+      "round": "v6.1",
+      "date": "2026-09-16",
+      "results_in_round": 7
+     },
+     {
+      "suite": "endpoints",
+      "round": "v1.0",
+      "date": "2026-11",
+      "results_in_round": 12
+     },
+     {
+      "suite": "training",
+      "round": "v6.1",
+      "date": "2026-11-11",
+      "results_in_round": 29
+     }
+    ],
+    "suites_with_stateful_workload": 4,
+    "stateful_entry_years": [
+     "2026"
+    ],
+    "first_generative_by_suite": {
+     "inference": "v3.1",
+     "training": "v3.0",
+     "storage": "v2.0",
+     "endpoints": "v0.7"
+    },
+    "first_generative_dates_by_suite": {
+     "inference": "2023-09-11",
+     "training": "2023-06-27",
+     "storage": "2025-08-06",
+     "endpoints": "2026-07"
+    }
+   },
+   "kind": "derived",
+   "source": "first_entry_by_suite; lesson1 llm_first_entry",
+   "note": "generative era: first Inference round with a Closed LLM result; stateful era: earliest round in any suite with a Closed stateful result (Endpoints: first multi-turn release)"
+  },
+  "predictive_after_generative_era": {
+   "value": {
+    "inference_all_tracks": {
+     "rounds_from_generative_era": [
+      "v3.1",
+      "v4.0",
+      "v4.1",
+      "v5.0",
+      "v5.1",
+      "v6.0",
+      "v6.1"
+     ],
+     "predictive_results": {
+      "v3.1": 1220,
+      "v4.0": 628,
+      "v4.1": 479,
+      "v5.0": 348,
+      "v5.1": 185,
+      "v6.0": 102,
+      "v6.1": 48
+     },
+     "predictive_share_pct": {
+      "v3.1": 91.72932330827068,
+      "v4.0": 72.35023041474655,
+      "v4.1": 55.76251455180442,
+      "v5.0": 37.99126637554585,
+      "v5.1": 30.37766830870279,
+      "v6.0": 20.238095238095237,
+      "v6.1": 10.084033613445378
+     }
+    },
+    "training": {
+     "rounds_from_generative_era": [
+      "v3.1",
+      "v4.0",
+      "v4.1",
+      "v5.0",
+      "v5.1",
+      "v6.0",
+      "v6.1"
+     ],
+     "predictive_results": {
+      "v3.1": 191,
+      "v4.0": 151,
+      "v4.1": 85,
+      "v5.0": 105,
+      "v5.1": 59,
+      "v6.0": 19,
+      "v6.1": 20
+     },
+     "predictive_share_pct": {
+      "v3.1": 92.27053140096618,
+      "v4.0": 73.65853658536585,
+      "v4.1": 55.55555555555556,
+      "v5.0": 52.23880597014925,
+      "v5.1": 31.89189189189189,
+      "v6.0": 8.370044052863436,
+      "v6.1": 8.0
+     }
+    }
+   },
+   "kind": "derived",
+   "source": "closed_results_by_type",
+   "note": "rounds dated on or after the generative era start"
+  },
+  "sens_type_rules": {
+   "value": {
+    "s1": {
+     "inference_first_generative": "v3.1",
+     "inference_first_stateful": "v6.1",
+     "training_first_generative": "v3.0",
+     "training_first_stateful": "v6.1",
+     "changed": [],
+     "predictive_share_pct": {
+      "v3.1": 91.72932330827068,
+      "v4.0": 72.35023041474655,
+      "v4.1": 55.76251455180442,
+      "v5.0": 37.99126637554585,
+      "v5.1": 24.302134646962234,
+      "v6.0": 12.896825396825397,
+      "v6.1": 4.831932773109243
+     }
+    },
+    "s2": {
+     "inference_first_generative": "v0.5",
+     "inference_first_stateful": "v6.1",
+     "training_first_generative": "v0.5",
+     "training_first_stateful": "v6.1",
+     "changed": [
+      "inference_first_generative",
+      "training_first_generative"
+     ]
+    },
+    "s3": {
+     "inference_first_generative": "v3.1",
+     "inference_first_stateful": "v6.1",
+     "training_first_generative": "v3.0",
+     "training_first_stateful": "v6.1",
+     "changed": []
+    },
+    "s4": {
+     "inference_first_generative": "v3.1",
+     "inference_first_stateful": "v6.1",
+     "training_first_generative": "v3.0",
+     "training_first_stateful": "v6.1",
+     "changed": []
+    },
+    "s5": {
+     "inference_first_generative": "v3.1",
+     "inference_first_stateful": "v6.1",
+     "training_first_generative": "v3.0",
+     "training_first_stateful": "v6.1",
+     "changed": []
+    },
+    "s4_and_s5": {
+     "inference_first_stateful": null
+    }
+   },
+   "kind": "derived",
+   "note": "s1 Whisper generative; s2 translation (Inference NMT, Training GNMT and Transformer) generative; s3 DLRM v3 and DLRM-v4 HSTU generative; s4 RAG not stateful; s5 agentic edge not stateful"
+  },
+  "state_predictive": {
+   "value": {
+    "inference_input_per_sample": {
+     "resnet50": {
+      "model_in_rules": "Resnet50-v1.5",
+      "dataset": "ImageNet (224x224)",
+      "input_size": 150528,
+      "unit": "values (times the data type size in bytes)",
+      "max_seq_len_tokens": null,
+      "image_pixels": [
+       224,
+       224
+      ],
+      "type": "predictive",
+      "source": {
+       "file": "data/raw/inference/inference_policies_inference_rules.adoc",
+       "line": 1174,
+       "quote": "__3*224*224*dtype_size__"
+      },
+      "inference_entry_round": "v0.7"
+     },
+     "retinanet": {
+      "model_in_rules": "Retinanet",
+      "dataset": "OpenImages (800x800)",
+      "input_size": 1920000,
+      "unit": "values (times the data type size in bytes)",
+      "max_seq_len_tokens": null,
+      "image_pixels": [
+       800,
+       800
+      ],
+      "type": "predictive",
+      "source": {
+       "file": "data/raw/inference/inference_policies_inference_rules.adoc",
+       "line": 1175,
+       "quote": "__3*800*800*dtype_size__"
+      },
+      "inference_entry_round": "v2.1"
+     },
+     "3d-unet": {
+      "model_in_rules": "3D UNET",
+      "dataset": "KiTS 2019",
+      "input_size": 32944795,
+      "unit": "values (times the data type size in bytes)",
+      "max_seq_len_tokens": null,
+      "image_pixels": null,
+      "type": "predictive",
+      "source": {
+       "file": "data/raw/inference/inference_policies_inference_rules.adoc",
+       "line": 1176,
+       "quote": "__32944795*dtype_size__"
+      },
+      "inference_entry_round": "v0.7"
+     },
+     "bert": {
+      "model_in_rules": "BERT",
+      "dataset": "SQuAD v1.1 (max_seq_len=384)",
+      "input_size": 1152,
+      "unit": "values (times the data type size in bytes)",
+      "max_seq_len_tokens": 384,
+      "image_pixels": null,
+      "type": "predictive",
+      "source": {
+       "file": "data/raw/inference/inference_policies_inference_rules.adoc",
+       "line": 1177,
+       "quote": "__3*384*dtype_size__"
+      },
+      "inference_entry_round": "v0.7"
+     },
+     "dlrm-v3": {
+      "model_in_rules": "DLRMv3",
+      "dataset": "Synthetic Streaming 100B Dataset",
+      "input_size": 98368,
+      "unit": "bytes",
+      "max_seq_len_tokens": null,
+      "image_pixels": null,
+      "type": "predictive",
+      "source": {
+       "file": "data/raw/inference/inference_policies_inference_rules.adoc",
+       "line": 1185,
+       "quote": "__98368__footnote:[DLRMv3: (2 + 6*1 + 6*2048) * 8 = 98368 bytes per sample.]"
+      },
+      "inference_entry_round": "v6.0"
+     }
+    },
+    "input_values_min": "bert",
+    "kept_between_requests": "none"
+   },
+   "kind": "declared",
+   "source": "inference/inference_policies_inference_rules.adoc",
+   "note": "numeric input size per sample from the ingress table; values multiply by a data type size the table leaves open, so bytes are not stated (DLRM v3 is stated in bytes)"
+  },
+  "storage_v05_sample_sizes": {
+   "value": {
+    "3D U-Net": {
+     "size": 146.0,
+     "unit": "MB per sample",
+     "label": "3D U-Net (146 MB/sample)"
+    },
+    "BERT": {
+     "size": 2.5,
+     "unit": "KB per sample",
+     "label": "BERT (2.5 KB/sample)"
+    }
+   },
+   "kind": "declared",
+   "source": "storage/mlperf_storage_all_versions.csv",
+   "note": "Storage v0.5 workload labels; bytes per training sample of the emulated dataset, not an Inference query"
+  },
+  "state_generative": {
+   "value": {
+    "llm_max_input_tokens": {
+     "llama3.1-8b": {
+      "max_input_tokens": 2048,
+      "inference_entry_round": "v5.1",
+      "dataset": "CNN Dailymail (v3.0.0, max_seq_len=2048)",
+      "source": {
+       "file": "data/raw/inference/inference_policies_inference_rules.adoc",
+       "line": 1178,
+       "quote": "__2048*dtype_size__"
+      }
+     },
+     "llama2-70b": {
+      "max_input_tokens": 1024,
+      "inference_entry_round": "v4.0",
+      "dataset": "OpenOrca (max_seq_len=1024)",
+      "source": {
+       "file": "data/raw/inference/inference_policies_inference_rules.adoc",
+       "line": 1179,
+       "quote": "__1024*dtype_size__"
+      }
+     },
+     "llama3.1-405b": {
+      "max_input_tokens": 20000,
+      "inference_entry_round": "v5.0",
+      "dataset": "Subset of LongBench, LongDataCollections, Ruler, GovReport",
+      "source": {
+       "file": "data/raw/inference/inference_policies_inference_rules.adoc",
+       "line": 1180,
+       "quote": "__20000*dtype_size__"
+      }
+     },
+     "mixtral-8x7b": {
+      "max_input_tokens": 2048,
+      "inference_entry_round": "v4.1",
+      "dataset": "OpenOrca (5k samples, max_seq_len=2048), GSM8K (5k samples of the train split, max_seq_len=2048), MBXP (5k samples, max_seq_len=2048)",
+      "source": {
+       "file": "data/raw/inference/inference_policies_inference_rules.adoc",
+       "line": 1181,
+       "quote": "__2048*dtype_size__"
+      }
+     },
+     "deepseek-r1": {
+      "max_input_tokens": 3136,
+      "inference_entry_round": "v5.1",
+      "dataset": "mlperf_deepseek_r1",
+      "source": {
+       "file": "data/raw/inference/inference_policies_inference_rules.adoc",
+       "line": 1182,
+       "quote": "__3136*dtype_size__"
+      }
+     },
+     "gpt-oss-120b": {
+      "max_input_tokens": 15330,
+      "inference_entry_round": "v6.0",
+      "dataset": "AIME25, GPQA Diamond, LiveCodeBench v6",
+      "source": {
+       "file": "data/raw/inference/inference_policies_inference_rules.adoc",
+       "line": 1183,
+       "quote": "__15330*dtype_size__"
+      }
+     }
+    },
+    "llm_max_new_tokens": {
+     "llama3.1-8b": [
+      {
+       "setting": "max_new_tokens",
+       "tokens": 128,
+       "source": {
+        "file": "data/raw/inference/inference_policies_inference_rules.adoc",
+        "line": 374,
+        "quote": "max_new_tokens |128"
+       }
+      }
+     ],
+     "llama2-70b": [
+      {
+       "setting": "max_new_tokens",
+       "tokens": 1024,
+       "source": {
+        "file": "data/raw/inference/inference_policies_inference_rules.adoc",
+        "line": 375,
+        "quote": "max_new_tokens |1024"
+       }
+      }
+     ],
+     "llama3.1-405b": [
+      {
+       "setting": "max_new_tokens",
+       "tokens": 20000,
+       "source": {
+        "file": "data/raw/inference/inference_policies_inference_rules.adoc",
+        "line": 377,
+        "quote": "max_new_tokens |20000"
+       }
+      }
+     ],
+     "mixtral-8x7b": [
+      {
+       "setting": "max_new_tokens",
+       "tokens": 1024,
+       "source": {
+        "file": "data/raw/inference/inference_policies_inference_rules.adoc",
+        "line": 379,
+        "quote": "max_new_tokens |1024"
+       }
+      }
+     ],
+     "deepseek-r1": [
+      {
+       "setting": "max_new_tokens",
+       "tokens": 20000,
+       "source": {
+        "file": "data/raw/inference/inference_policies_inference_rules.adoc",
+        "line": 381,
+        "quote": "max_new_tokens |20000"
+       }
+      }
+     ],
+     "gpt-oss-120b": [
+      {
+       "setting": "max_new_tokens (accuracy)",
+       "tokens": 32768,
+       "source": {
+        "file": "data/raw/inference/inference_policies_inference_rules.adoc",
+        "line": 383,
+        "quote": "max_new_tokens (accuracy) |32768"
+       }
+      },
+      {
+       "setting": "max_new_tokens (performance)",
+       "tokens": 10000,
+       "source": {
+        "file": "data/raw/inference/inference_policies_inference_rules.adoc",
+        "line": 384,
+        "quote": "max_new_tokens (performance) |10000"
+       }
+      }
+     ]
+    },
+    "llm_reference_tokens_per_sample": {
+     "llama2-70b": {
+      "tokens_per_sample": 294.45,
+      "source": {
+       "file": "data/raw/inference/inference_policies_inference_rules.adoc",
+       "line": 267,
+       "quote": "tokens_per_sample=294.45"
+      }
+     },
+     "llama3.1-405b": {
+      "tokens_per_sample": 684.68,
+      "source": {
+       "file": "data/raw/inference/inference_policies_inference_rules.adoc",
+       "line": 268,
+       "quote": "tokens_per_sample=684.68"
+      }
+     },
+     "mixtral-8x7b": {
+      "tokens_per_sample": 144.84,
+      "source": {
+       "file": "data/raw/inference/inference_policies_inference_rules.adoc",
+       "line": 269,
+       "quote": "tokens_per_sample=144.84"
+      }
+     }
+    },
+    "max_input_tokens_range": [
+     1024,
+     20000
+    ],
+    "first_llm_with_input_size": "llama2-70b",
+    "kept_between_requests": "none (KV cache within one request only)"
+   },
+   "kind": "declared",
+   "source": "inference/inference_policies_inference_rules.adoc",
+   "note": "ingress max_seq_len per sample (tokens) and max_new_tokens; both are caps, not means. GPT-J is not in the ingress table, so the first LLM listed there is the earliest-entered one that is"
+  },
+  "endpoints_model_public_names": {
+   "value": {
+    "35B MoE (3B active)": "Qwen3.6-35B-A3B",
+    "552B MoE": "DeepSeek-V4.1-Flash",
+    "largest MoE": "Kimi K3"
+   },
+   "kind": "declared",
+   "source": "endpoints display_names",
+   "note": "maps the session_workload model labels to public model names"
+  },
+  "state_stateful": {
+   "value": {
+    "endpoints_sessions": {
+     "assistant_turns_per_session_mean": 33.28384991843393,
+     "context_tokens_at_turn_median_of_point_medians": {
+      "552B MoE": 51671.0,
+      "35B MoE (3B active)": 58870.0
+     },
+     "context_tokens_per_turn_point_mean_range": [
+      60513.7,
+      80250.5
+     ],
+     "context_tokens_single_turn_range": [
+      1105.0,
+      253695.0
+     ],
+     "input_over_output_per_turn_range": [
+      66.57900705814123,
+      207.4225645595622
+     ],
+     "output_tokens_per_turn_median_of_point_medians": {
+      "552B MoE": 169.0,
+      "largest MoE": 120.0,
+      "35B MoE (3B active)": 104.0
+     },
+     "curves_measuring_context": 2,
+     "points_measuring_context": 16,
+     "multiturn_curves": 12,
+     "keys": [
+      "session_workload mean_assistant_turns_per_session",
+      "session_workload input_tokens_per_turn_windowed",
+      "session_workload output_tokens_per_turn_full_run",
+      "endpoints agentic_isl_mean_range_tokens",
+      "findings-work e4_input_over_output_range"
+     ]
+    },
+    "context_over_gen2_max_input": {
+     "552B MoE": {
+      "over_llama2_70b_max_input": 50.4599609375,
+      "over_largest_llm_max_input": 2.58355
+     },
+     "35B MoE (3B active)": {
+      "over_llama2_70b_max_input": 57.490234375,
+      "over_largest_llm_max_input": 2.9435
+     }
+    },
+    "training_multiturn_rollout": {
+     "max_agent_turns": 30,
+     "benchmark_context_tokens": 65536,
+     "sources": [
+      {
+       "file": "data/raw/training/training_llm_post_training_README.md",
+       "line": 538,
+       "quote": "Maximum agent turns"
+      },
+      {
+       "file": "data/raw/training/training_llm_post_training_README.md",
+       "line": 598,
+       "quote": "Benchmark context length"
+      },
+      {
+       "file": "data/raw/training/training_llm_post_training_README.md",
+       "line": 32,
+       "quote": "multi-turn software-engineering rollouts"
+      }
+     ]
+    },
+    "edge_agentic_replay": {
+     "conversations": 20,
+     "generated_turns": 1007,
+     "peak_input_tokens_k": 23.5,
+     "sources": [
+      {
+       "file": "data/raw/endpoints/agentic_specs/endpoints_11_Edge_Agentic_Example_README.md",
+       "line": 301,
+       "quote": "| performance | `agentic_coding_2.5h.jsonl` | 20            | 1007            | ~23.5K (< 32K) | inline IoU 0.6335 |"
+      },
+      {
+       "file": "data/raw/endpoints/agentic_specs/endpoints_11_Edge_Agentic_Example_README.md",
+       "line": 276,
+       "quote": "replays recorded multi-turn agentic-coding"
+      },
+      {
+       "file": "data/raw/inference/inference_README.md",
+       "line": 44,
+       "quote": "recorded agentic-coding replay (performance)"
+      }
+     ],
+     "note": "the Inference v6.1 agentic edge row names a recorded agentic-coding replay; the Endpoints edge example README describes that replay. That they are the same replay is assumed from the matching description"
+    },
+    "storage_kv_cache": {
+     "users_per_workload": [
+      200,
+      100,
+      70
+     ],
+     "sources": [
+      {
+       "file": "data/raw/storage/storage_kv_cache_benchmark_README.md",
+       "line": 4,
+       "quote": "This cache grows with conversation length"
+      },
+      {
+       "file": "data/raw/storage/storage_kv_cache_benchmark_README.md",
+       "line": 15,
+       "quote": "'num-users':"
+      },
+      {
+       "file": "data/raw/storage/storage_kv_cache_benchmark_README.md",
+       "line": 24,
+       "quote": "'num-users':"
+      },
+      {
+       "file": "data/raw/storage/storage_kv_cache_benchmark_README.md",
+       "line": 33,
+       "quote": "'num-users':"
+      }
+     ]
+    },
+    "kept_between_requests": "conversation context across turns"
+   },
+   "kind": "measured/declared",
+   "note": "Endpoints values are measured (copied from audited keys: 2 of 12 multi-turn curves record context length); the rest are stated caps or settings in data/raw READMEs"
+  },
+  "inference_llm_caps_by_entry": {
+   "value": [
+    {
+     "benchmark": "llama2-70b",
+     "entry_round": "v4.0",
+     "max_input_tokens": 1024,
+     "max_new_tokens": 1024
+    },
+    {
+     "benchmark": "mixtral-8x7b",
+     "entry_round": "v4.1",
+     "max_input_tokens": 2048,
+     "max_new_tokens": 1024
+    },
+    {
+     "benchmark": "llama3.1-405b",
+     "entry_round": "v5.0",
+     "max_input_tokens": 20000,
+     "max_new_tokens": 20000
+    },
+    {
+     "benchmark": "llama3.1-8b",
+     "entry_round": "v5.1",
+     "max_input_tokens": 2048,
+     "max_new_tokens": 128
+    },
+    {
+     "benchmark": "deepseek-r1",
+     "entry_round": "v5.1",
+     "max_input_tokens": 3136,
+     "max_new_tokens": 20000
+    },
+    {
+     "benchmark": "gpt-oss-120b",
+     "entry_round": "v6.0",
+     "max_input_tokens": 15330,
+     "max_new_tokens": 10000
+    }
+   ],
+   "kind": "declared",
+   "source": "inference/inference_policies_inference_rules.adoc",
+   "note": "max_new_tokens in performance mode where the rules give two settings (GPT-OSS-120B)"
+  },
+  "not_stated": {
+   "value": {
+    "kv_cache_bytes_per_request": "no file states KV bytes per token for a benchmark model with its precision",
+    "gen1_input_bytes": "the ingress table gives values times a data type size it leaves open",
+    "gpt_j_max_input_tokens": "GPT-J is not in the current rules ingress table (retired before the rules version in data/raw)",
+    "endpoints_context_on_10_of_12_curves": "input length is not reported on 103 of 119 multi-turn points (findings-work e4)",
+    "endpoints_context_growth_within_session": "per-trajectory files are not in data/raw (session_workload METHOD)"
+   },
+   "kind": "check"
+  }
+ }
+}

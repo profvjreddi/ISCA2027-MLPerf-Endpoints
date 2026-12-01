@@ -1,0 +1,1143 @@
+{
+  "summary": {
+    "total_training_rounds": 15,
+    "distinct_training_benchmarks_2018_2026": 24,
+    "cross_suite_genealogy_lineages": 27,
+    "training_v40_benchmark_count": 9,
+    "training_v60_benchmark_count": 7,
+    "training_v40_v60_common_benchmarks": [
+      "dlrm2",
+      "lora70b"
+    ],
+    "training_v40_v60_common_count": 2,
+    "cluster_scale_progression": {
+      "v05_reference_node_accelerators": 8,
+      "v60_frontier_median_winning_accelerators": 6912,
+      "v60_max_submitted_accelerators_deepseekv3": 8192,
+      "v60_max_submitted_accelerators_llama405b": 5120,
+      "median_winning_cluster_expansion_ratio": 864.0,
+      "max_cluster_expansion_ratio": 1024.0
+    }
+  },
+  "eras": [
+    {
+      "era_id": "Era I",
+      "name": "Bounded Perception, Sensing & Classical Prediction",
+      "n_lineages": 9,
+      "lineages": [
+        "ResNet-50 v1.5 (ImageNet)",
+        "Mask R-CNN (COCO Heavy OD)",
+        "SSD-ResNet34 / MobileNet (COCO)",
+        "RetinaNet / YOLOv11 (OpenImages/COCO)",
+        "3D U-Net (BraTS19 -> KiTS19 Medical)",
+        "GNMT / NMT / DeepSpeech2 -> RNN-T",
+        "NCF -> DLRM -> DLRM-DCNv2 (RecSys)",
+        "R-GAT (IGBH-Full Graph)",
+        "Tiny (AD / KWS / VWW / IC / SWW)"
+      ]
+    },
+    {
+      "era_id": "Era II",
+      "name": "Dense Foundation Models & Multimodal Generation",
+      "n_lineages": 9,
+      "lineages": [
+        "BERT-Large (Wiki / SQuAD v1.1)",
+        "GPT-J 6B (CNN-DailyMail)",
+        "GPT-3 175B (C4 Pretraining)",
+        "Llama 2 70B (OpenOrca Inference)",
+        "Llama 3.1 405B (Pretraining & Inf)",
+        "Llama 3.1 8B (Pretraining & Summarization)",
+        "Whisper Large v3 (LibriSpeech ASR)",
+        "Stable Diffusion v2 / SDXL",
+        "FLUX.1 (11.9B) / Wan2.2-T2V-A14B"
+      ]
+    },
+    {
+      "era_id": "Era III",
+      "name": "Sparse Mixture-of-Experts (MoE), LoRA & Long-Horizon Reasoning",
+      "n_lineages": 5,
+      "lineages": [
+        "Llama 2 70B LoRA (SCROLLS Fine-Tune)",
+        "Mixtral 8x7B / GPT-OSS 20B & 120B (MoE)",
+        "DeepSeek-V3 / R1 671B (37B Active MoE)",
+        "Qwen3-VL-235B-A22B (Vision-Language MoE)",
+        "DLRM-v4 HSTU (Generative RecSys)"
+      ]
+    },
+    {
+      "era_id": "Era IV",
+      "name": "Stateful Multi-Concurrency Endpoints, RAG & Agentic Loops",
+      "n_lineages": 4,
+      "lineages": [
+        "MLPerf Endpoints v0.7 (Multi-Point Load Curves)",
+        "E2E-RAG (FRAMES + VectorDB Retrieval)",
+        "Edge Agentic Coding (Qwen3.6-27B SWE)",
+        "Qwen3.5-397B GRPO (RL Post-Training SWE)"
+      ]
+    }
+  ],
+  "comparability_events": [
+    {
+      "type": "continuous_comparable",
+      "benchmark": "BERT-Large",
+      "suite": "Training (v0.7-v3.1) & Inference (v0.7-v4.1)",
+      "rounds_count": 7,
+      "detail": "Maintained fixed Wikipedia masked-LM pretraining formulation across 7 Training rounds (0.712 in v0.7, 0.720 in v1.0-v3.1) and SQuAD 90.874 F1 in Inference."
+    },
+    {
+      "type": "quality_target_tightened",
+      "symbol": "\u25b2",
+      "benchmark": "ResNet-50 v1.5",
+      "transition": "Training v0.5 -> v0.6",
+      "old_target": "74.90% top-1 accuracy",
+      "new_target": "75.90% top-1 accuracy",
+      "detail": "Required additional training epochs in v0.6, breaking naive wall-clock speedup ratios against v0.5."
+    },
+    {
+      "type": "quality_target_tightened",
+      "symbol": "\u25b2",
+      "benchmark": "SSD-ResNet34",
+      "transition": "Training v0.6 -> v0.7",
+      "old_target": "21.2% mAP",
+      "new_target": "23.0% mAP",
+      "detail": "Quality threshold raised on COCO object detection."
+    },
+    {
+      "type": "capability_replacement",
+      "symbol": "\u25c6",
+      "benchmark": "Recommendation (NCF -> DLRM -> DLRM-DCNv2 -> DLRM-v4 HSTU)",
+      "transition": "v0.7 (DLRM 0.8025 AUC), v3.0 (DLRM-DCNv2 0.8038 AUC), v6.1 (DLRM-v4 HSTU)",
+      "detail": "Replaced MovieLens-20M NCF with Criteo 1TB DLRM, then multi-hot DCNv2 cross-networks, and generative HSTU recommendation."
+    },
+    {
+      "type": "capability_replacement",
+      "symbol": "\u25c6",
+      "benchmark": "Text-to-Image (Stable Diffusion v2 -> FLUX.1)",
+      "transition": "Training v5.0 -> v5.1/v6.0",
+      "old_target": "Stable Diffusion v2 (0.16 FID / >=0.15 CLIP)",
+      "new_target": "FLUX.1 11.9B (<=0.483 validation loss)",
+      "detail": "Replaced U-Net diffusion with 11.9B rectified-flow transformer evaluated by validation loss."
+    },
+    {
+      "type": "capability_replacement",
+      "symbol": "\u25c6",
+      "benchmark": "Frontier LLM Pretraining (GPT-3 175B -> Llama 3.1 405B -> DeepSeek-V3 671B)",
+      "transition": "v3.0 (GPT-3 175B, 2.69 log ppl) -> v5.0 (Llama 3.1 405B, 1.85 log ppl) -> v6.0 (DeepSeek-V3 671B, 3.794 val ppl)",
+      "detail": "Shifted from dense 175B and 405B transformers to sparse 671B MoE (37B active parameters per token) and RL post-training (Qwen3.5-397B GRPO in v6.1)."
+    }
+  ],
+  "training_rounds_v05_to_v61": [
+    {
+      "version": "v0.5",
+      "date": "2018-11",
+      "commit_ref": "ae9f1e02",
+      "n_benchmarks": 7,
+      "benchmarks": [
+        {
+          "name": "ResNet-50 v1.5",
+          "dataset": "ImageNet",
+          "quality_target": "74.90% top-1 accuracy"
+        },
+        {
+          "name": "SSD-ResNet34",
+          "dataset": "COCO",
+          "quality_target": "21.2% mAP"
+        },
+        {
+          "name": "Mask R-CNN",
+          "dataset": "COCO",
+          "quality_target": "0.377 Box mAP / 0.339 Mask mAP"
+        },
+        {
+          "name": "GNMT",
+          "dataset": "WMT16 EN-DE",
+          "quality_target": "21.8 SacreBLEU"
+        },
+        {
+          "name": "Transformer",
+          "dataset": "WMT17 EN-DE",
+          "quality_target": "25.00 BLEU"
+        },
+        {
+          "name": "NCF",
+          "dataset": "MovieLens-20M",
+          "quality_target": "0.635 HR@10"
+        },
+        {
+          "name": "MiniGo (9x9)",
+          "dataset": "Self-play Go",
+          "quality_target": "40.00% pro move prediction"
+        }
+      ],
+      "reference_node_accelerators": 8,
+      "median_winning_accelerators": 8,
+      "max_submitted_accelerators": 1024
+    },
+    {
+      "version": "v0.6",
+      "date": "2019-06",
+      "commit_ref": "28c67ac3",
+      "n_benchmarks": 7,
+      "benchmarks": [
+        {
+          "name": "ResNet-50 v1.5",
+          "dataset": "ImageNet",
+          "quality_target": "75.90% top-1 accuracy (tightened from 74.90%)"
+        },
+        {
+          "name": "SSD-ResNet34",
+          "dataset": "COCO",
+          "quality_target": "21.2% mAP"
+        },
+        {
+          "name": "Mask R-CNN",
+          "dataset": "COCO",
+          "quality_target": "0.377 Box mAP / 0.339 Mask mAP"
+        },
+        {
+          "name": "GNMT",
+          "dataset": "WMT16 EN-DE",
+          "quality_target": "21.8 SacreBLEU"
+        },
+        {
+          "name": "Transformer",
+          "dataset": "WMT17 EN-DE",
+          "quality_target": "25.00 BLEU"
+        },
+        {
+          "name": "NCF",
+          "dataset": "MovieLens-20M",
+          "quality_target": "0.635 HR@10"
+        },
+        {
+          "name": "MiniGo (9x9)",
+          "dataset": "Self-play Go",
+          "quality_target": "40.00% pro move prediction"
+        }
+      ]
+    },
+    {
+      "version": "v0.7",
+      "date": "2020-07",
+      "commit_ref": "e382b31d",
+      "n_benchmarks": 8,
+      "benchmarks": [
+        {
+          "name": "ResNet-50 v1.5",
+          "dataset": "ImageNet",
+          "quality_target": "75.90% top-1 accuracy"
+        },
+        {
+          "name": "SSD-ResNet34",
+          "dataset": "COCO",
+          "quality_target": "23.0% mAP (tightened from 21.2%)"
+        },
+        {
+          "name": "Mask R-CNN",
+          "dataset": "COCO",
+          "quality_target": "0.377 Box mAP / 0.339 Mask mAP"
+        },
+        {
+          "name": "GNMT",
+          "dataset": "WMT16 EN-DE",
+          "quality_target": "24.0 SacreBLEU (tightened from 21.8)"
+        },
+        {
+          "name": "Transformer",
+          "dataset": "WMT17 EN-DE",
+          "quality_target": "25.00 BLEU"
+        },
+        {
+          "name": "BERT-Large",
+          "dataset": "Wikipedia 2020/01/01",
+          "quality_target": "0.712 Mask-LM accuracy"
+        },
+        {
+          "name": "DLRM",
+          "dataset": "Criteo 1TB Click Logs",
+          "quality_target": "0.8025 AUC (replaces NCF)"
+        },
+        {
+          "name": "MiniGo (19x19)",
+          "dataset": "Self-play Go",
+          "quality_target": "50.0% win rate vs checkpoint"
+        }
+      ]
+    },
+    {
+      "version": "v1.0",
+      "date": "2021-06",
+      "commit_ref": "47ef1fdc",
+      "n_benchmarks": 8,
+      "benchmarks": [
+        {
+          "name": "ResNet-50 v1.5",
+          "dataset": "ImageNet",
+          "quality_target": "75.90% top-1 accuracy"
+        },
+        {
+          "name": "3D U-Net",
+          "dataset": "KiTS19",
+          "quality_target": "0.908 Mean DICE score"
+        },
+        {
+          "name": "SSD-ResNet34",
+          "dataset": "COCO",
+          "quality_target": "23.0% mAP"
+        },
+        {
+          "name": "Mask R-CNN",
+          "dataset": "COCO",
+          "quality_target": "0.377 Box mAP / 0.339 Mask mAP"
+        },
+        {
+          "name": "RNN-T",
+          "dataset": "LibriSpeech",
+          "quality_target": "0.058 Word Error Rate"
+        },
+        {
+          "name": "BERT-Large",
+          "dataset": "Wikipedia 2020/01/01",
+          "quality_target": "0.720 Mask-LM accuracy"
+        },
+        {
+          "name": "DLRM",
+          "dataset": "Criteo 1TB Click Logs",
+          "quality_target": "0.8025 AUC"
+        },
+        {
+          "name": "MiniGo (19x19)",
+          "dataset": "Self-play Go",
+          "quality_target": "50.0% win rate vs checkpoint"
+        }
+      ]
+    },
+    {
+      "version": "v1.1",
+      "date": "2021-11",
+      "commit_ref": "ebfe13f4",
+      "n_benchmarks": 8,
+      "benchmarks": [
+        {
+          "name": "ResNet-50 v1.5",
+          "dataset": "ImageNet",
+          "quality_target": "75.90% top-1 accuracy"
+        },
+        {
+          "name": "3D U-Net",
+          "dataset": "KiTS19",
+          "quality_target": "0.908 Mean DICE score"
+        },
+        {
+          "name": "SSD-ResNet34",
+          "dataset": "COCO",
+          "quality_target": "23.0% mAP"
+        },
+        {
+          "name": "Mask R-CNN",
+          "dataset": "COCO",
+          "quality_target": "0.377 Box mAP / 0.339 Mask mAP"
+        },
+        {
+          "name": "RNN-T",
+          "dataset": "LibriSpeech",
+          "quality_target": "0.058 Word Error Rate"
+        },
+        {
+          "name": "BERT-Large",
+          "dataset": "Wikipedia 2020/01/01",
+          "quality_target": "0.720 Mask-LM accuracy"
+        },
+        {
+          "name": "DLRM",
+          "dataset": "Criteo 1TB Click Logs",
+          "quality_target": "0.8025 AUC"
+        },
+        {
+          "name": "MiniGo (19x19)",
+          "dataset": "Self-play Go",
+          "quality_target": "50.0% win rate vs checkpoint"
+        }
+      ]
+    },
+    {
+      "version": "v2.0",
+      "date": "2022-06",
+      "commit_ref": "d7d9e424",
+      "n_benchmarks": 8,
+      "benchmarks": [
+        {
+          "name": "ResNet-50 v1.5",
+          "dataset": "ImageNet",
+          "quality_target": "75.90% top-1 accuracy"
+        },
+        {
+          "name": "3D U-Net",
+          "dataset": "KiTS19",
+          "quality_target": "0.908 Mean DICE score"
+        },
+        {
+          "name": "RetinaNet (SSD)",
+          "dataset": "OpenImages subset",
+          "quality_target": "34.0% mAP (replaces SSD-ResNet34 on COCO)"
+        },
+        {
+          "name": "Mask R-CNN",
+          "dataset": "COCO",
+          "quality_target": "0.377 Box mAP / 0.339 Mask mAP"
+        },
+        {
+          "name": "RNN-T",
+          "dataset": "LibriSpeech",
+          "quality_target": "0.058 Word Error Rate"
+        },
+        {
+          "name": "BERT-Large",
+          "dataset": "Wikipedia 2020/01/01",
+          "quality_target": "0.720 Mask-LM accuracy"
+        },
+        {
+          "name": "DLRM",
+          "dataset": "Criteo 1TB Click Logs",
+          "quality_target": "0.8025 AUC"
+        },
+        {
+          "name": "MiniGo (19x19)",
+          "dataset": "Self-play Go",
+          "quality_target": "50.0% win rate vs checkpoint"
+        }
+      ]
+    },
+    {
+      "version": "v2.1",
+      "date": "2022-11",
+      "commit_ref": "a72e96ce",
+      "n_benchmarks": 7,
+      "benchmarks": [
+        {
+          "name": "ResNet-50 v1.5",
+          "dataset": "ImageNet",
+          "quality_target": "75.90% top-1 accuracy"
+        },
+        {
+          "name": "3D U-Net",
+          "dataset": "KiTS19",
+          "quality_target": "0.908 Mean DICE score"
+        },
+        {
+          "name": "RetinaNet (SSD)",
+          "dataset": "OpenImages subset",
+          "quality_target": "34.0% mAP"
+        },
+        {
+          "name": "Mask R-CNN",
+          "dataset": "COCO",
+          "quality_target": "0.377 Box mAP / 0.339 Mask mAP"
+        },
+        {
+          "name": "RNN-T",
+          "dataset": "LibriSpeech",
+          "quality_target": "0.058 Word Error Rate"
+        },
+        {
+          "name": "BERT-Large",
+          "dataset": "Wikipedia 2020/01/01",
+          "quality_target": "0.720 Mask-LM accuracy"
+        },
+        {
+          "name": "DLRM",
+          "dataset": "Criteo 1TB Click Logs",
+          "quality_target": "0.8025 AUC"
+        }
+      ]
+    },
+    {
+      "version": "v3.0",
+      "date": "2023-06",
+      "commit_ref": "a2285a6d",
+      "n_benchmarks": 8,
+      "benchmarks": [
+        {
+          "name": "ResNet-50 v1.5",
+          "dataset": "ImageNet",
+          "quality_target": "75.90% top-1 accuracy"
+        },
+        {
+          "name": "3D U-Net",
+          "dataset": "KiTS19",
+          "quality_target": "0.908 Mean DICE score"
+        },
+        {
+          "name": "RetinaNet",
+          "dataset": "OpenImages subset",
+          "quality_target": "34.0% mAP"
+        },
+        {
+          "name": "Mask R-CNN",
+          "dataset": "COCO",
+          "quality_target": "0.377 Box mAP / 0.339 Mask mAP"
+        },
+        {
+          "name": "RNN-T",
+          "dataset": "LibriSpeech",
+          "quality_target": "0.058 Word Error Rate"
+        },
+        {
+          "name": "BERT-Large",
+          "dataset": "Wikipedia 2020/01/01",
+          "quality_target": "0.720 Mask-LM accuracy"
+        },
+        {
+          "name": "GPT-3 175B",
+          "dataset": "C4/en/3.0.1",
+          "quality_target": "2.69 log perplexity"
+        },
+        {
+          "name": "DLRM-DCNv2",
+          "dataset": "Criteo 1TB multi-hot",
+          "quality_target": "0.80275 / 0.8038 AUC (replaces DLRM v1)"
+        }
+      ]
+    },
+    {
+      "version": "v3.1",
+      "date": "2023-11",
+      "commit_ref": "f9531cd6",
+      "n_benchmarks": 9,
+      "benchmarks": [
+        {
+          "name": "ResNet-50 v1.5",
+          "dataset": "ImageNet",
+          "quality_target": "75.90% top-1 accuracy"
+        },
+        {
+          "name": "3D U-Net",
+          "dataset": "KiTS19",
+          "quality_target": "0.908 Mean DICE score"
+        },
+        {
+          "name": "RetinaNet",
+          "dataset": "OpenImages subset",
+          "quality_target": "34.0% mAP"
+        },
+        {
+          "name": "Mask R-CNN",
+          "dataset": "COCO",
+          "quality_target": "0.377 Box mAP / 0.339 Mask mAP"
+        },
+        {
+          "name": "Stable Diffusion v2",
+          "dataset": "LAION-400M subset",
+          "quality_target": "0.16 FID / >=0.15 CLIP"
+        },
+        {
+          "name": "RNN-T",
+          "dataset": "LibriSpeech",
+          "quality_target": "0.058 Word Error Rate"
+        },
+        {
+          "name": "BERT-Large",
+          "dataset": "Wikipedia 2020/01/01",
+          "quality_target": "0.720 Mask-LM accuracy"
+        },
+        {
+          "name": "GPT-3 175B",
+          "dataset": "C4/en/3.0.1",
+          "quality_target": "2.69 log perplexity"
+        },
+        {
+          "name": "DLRM-DCNv2",
+          "dataset": "Criteo 1TB multi-hot",
+          "quality_target": "0.80275 / 0.8038 AUC"
+        }
+      ]
+    },
+    {
+      "version": "v4.0",
+      "date": "2024-06",
+      "commit_ref": "training_README.md",
+      "n_benchmarks": 9,
+      "benchmarks": [
+        {
+          "name": "resnet50v1.5",
+          "reference_implementation": "[vision/classification_and_detection](https://github.com/mlcommons/training/tree/master/image_classification)",
+          "framework": "tensorflow2",
+          "dataset": "Imagenet",
+          "parameter_count": ""
+        },
+        {
+          "name": "RetinaNet",
+          "reference_implementation": "[vision/object detection](https://github.com/mlcommons/training/tree/master/single_stage_detector)",
+          "framework": "pytorch",
+          "dataset": "OpenImages",
+          "parameter_count": ""
+        },
+        {
+          "name": "3DUnet",
+          "reference_implementation": "[vision/image segmentation](https://github.com/mlcommons/training/tree/master/image_segmentation/pytorch)",
+          "framework": "pytorch",
+          "dataset": "KiTS19",
+          "parameter_count": ""
+        },
+        {
+          "name": "Stable Diffusionv2",
+          "reference_implementation": "[image generation](https://github.com/mlcommons/training/tree/master/stable_diffusion)",
+          "framework": "pytorch",
+          "dataset": "LAION-400M-filtered",
+          "parameter_count": ""
+        },
+        {
+          "name": "BERT-large",
+          "reference_implementation": "[language/nlp](https://github.com/mlcommons/training/tree/master/language_model/tensorflow/bert)",
+          "framework": "tensorflow",
+          "dataset": "Wikipedia 2020/01/01",
+          "parameter_count": ""
+        },
+        {
+          "name": "GPT3",
+          "reference_implementation": "[language/llm](https://github.com/mlcommons/training/tree/master/large_language_model)",
+          "framework": "paxml,megatron-lm",
+          "dataset": "C4",
+          "parameter_count": ""
+        },
+        {
+          "name": "LLama2 70B-LoRA",
+          "reference_implementation": "[language/LLM fine-tuning](https://github.com/mlcommons/training/tree/master/llama2_70b_lora)",
+          "framework": "pytorch",
+          "dataset": "SCROLLS GovReport",
+          "parameter_count": ""
+        },
+        {
+          "name": "DLRMv2",
+          "reference_implementation": "[recommendation](https://github.com/mlcommons/training/tree/master/retired_benchmarks/recommendation_v2/torchrec_dlrm)",
+          "framework": "torchrec",
+          "dataset": "Criteo 3.5TB multi-hot",
+          "parameter_count": ""
+        },
+        {
+          "name": "RGAT",
+          "reference_implementation": "[GNN](https://github.com/mlcommons/training/tree/master/graph_neural_network)",
+          "framework": "pytorch",
+          "dataset": "IGBFull",
+          "parameter_count": ""
+        }
+      ]
+    },
+    {
+      "version": "v4.1",
+      "date": "2024-11",
+      "commit_ref": "training_README.md",
+      "n_benchmarks": 7,
+      "benchmarks": [
+        {
+          "name": "RetinaNet",
+          "reference_implementation": "[vision/object detection](https://github.com/mlcommons/training/tree/master/single_stage_detector)",
+          "framework": "pytorch",
+          "dataset": "OpenImages",
+          "parameter_count": "37M"
+        },
+        {
+          "name": "Stable Diffusionv2",
+          "reference_implementation": "[image generation](https://github.com/mlcommons/training/tree/master/stable_diffusion)",
+          "framework": "pytorch",
+          "dataset": "LAION-400M-filtered",
+          "parameter_count": "865M"
+        },
+        {
+          "name": "BERT-large",
+          "reference_implementation": "[language/nlp](https://github.com/mlcommons/training/tree/master/language_model/tensorflow/bert)",
+          "framework": "tensorflow",
+          "dataset": "Wikipedia 2020/01/01",
+          "parameter_count": "340M"
+        },
+        {
+          "name": "GPT3",
+          "reference_implementation": "[language/llm](https://github.com/mlcommons/training/tree/master/large_language_model)",
+          "framework": "paxml,megatron-lm",
+          "dataset": "C4",
+          "parameter_count": "175B"
+        },
+        {
+          "name": "LLama2 70B-LoRA",
+          "reference_implementation": "[language/LLM fine-tuning](https://github.com/mlcommons/training/tree/master/llama2_70b_lora)",
+          "framework": "pytorch",
+          "dataset": "SCROLLS GovReport",
+          "parameter_count": "70B"
+        },
+        {
+          "name": "DLRMv2",
+          "reference_implementation": "[recommendation](https://github.com/mlcommons/training/tree/master/retired_benchmarks/recommendation_v2/torchrec_dlrm)",
+          "framework": "torchrec",
+          "dataset": "Criteo 3.5TB multi-hot",
+          "parameter_count": "167M"
+        },
+        {
+          "name": "RGAT",
+          "reference_implementation": "[GNN](https://github.com/mlcommons/training/tree/master/graph_neural_network)",
+          "framework": "pytorch",
+          "dataset": "IGBH-Full",
+          "parameter_count": "25M"
+        }
+      ]
+    },
+    {
+      "version": "v5.0",
+      "date": "2025-06",
+      "commit_ref": "training_README.md",
+      "n_benchmarks": 7,
+      "benchmarks": [
+        {
+          "name": "retinanet",
+          "reference_implementation": "[single_stage_detector](https://github.com/mlcommons/training/tree/master/single_stage_detector)",
+          "framework": "pytorch",
+          "dataset": "OpenImages",
+          "parameter_count": "37M"
+        },
+        {
+          "name": "Stable Diffusionv2",
+          "reference_implementation": "[image generation](https://github.com/mlcommons/training/tree/master/stable_diffusion)",
+          "framework": "pytorch",
+          "dataset": "LAION-400M-filtered",
+          "parameter_count": "865M"
+        },
+        {
+          "name": "bert",
+          "reference_implementation": "[language_model](https://github.com/mlcommons/training/tree/master/language_model/tensorflow/bert)",
+          "framework": "tensorflow",
+          "dataset": "Wikipedia 2020/01/01",
+          "parameter_count": "340M"
+        },
+        {
+          "name": "llama3.1_405b",
+          "reference_implementation": "[large_language_model_pretraining](https://github.com/mlcommons/training/tree/master/retired_benchmarks/large_language_model_pretraining)",
+          "framework": "NeMo",
+          "dataset": "C4",
+          "parameter_count": "405B"
+        },
+        {
+          "name": "llama2_70b_lora",
+          "reference_implementation": "[llama2_70b_lora](https://github.com/mlcommons/training/tree/master/llama2_70b_lora)",
+          "framework": "pytorch",
+          "dataset": "SCROLLS GovReport",
+          "parameter_count": "70B"
+        },
+        {
+          "name": "dlrm_dcnv2",
+          "reference_implementation": "[recommendation_v2](https://github.com/mlcommons/training/tree/master/retired_benchmarks/recommendation_v2/torchrec_dlrm)",
+          "framework": "torchrec",
+          "dataset": "Criteo 3.5TB multi-hot",
+          "parameter_count": "167M"
+        },
+        {
+          "name": "rgat",
+          "reference_implementation": "[graph_neural_network](https://github.com/mlcommons/training/tree/master/graph_neural_network)",
+          "framework": "GLT",
+          "dataset": "IGBH-Full",
+          "parameter_count": "25M"
+        }
+      ]
+    },
+    {
+      "version": "v5.1",
+      "date": "2025-11",
+      "commit_ref": "training_README.md",
+      "n_benchmarks": 7,
+      "benchmarks": [
+        {
+          "name": "retinanet",
+          "reference_implementation": "[single_stage_detector](https://github.com/mlcommons/training/tree/master/single_stage_detector)",
+          "framework": "pytorch",
+          "dataset": "OpenImages",
+          "parameter_count": "37M"
+        },
+        {
+          "name": "flux.1",
+          "reference_implementation": "[text_to_image](https://github.com/mlcommons/training/tree/master/text_to_image)",
+          "framework": "torchtitan",
+          "dataset": "CC12M subset",
+          "parameter_count": "11.9B"
+        },
+        {
+          "name": "llama3.1_8b",
+          "reference_implementation": "[small_llm_pretraining](https://github.com/mlcommons/training/tree/master/small_llm_pretraining)",
+          "framework": "NeMo",
+          "dataset": "C4",
+          "parameter_count": "8b"
+        },
+        {
+          "name": "llama2_70b_lora",
+          "reference_implementation": "[llama2_70b_lora](https://github.com/mlcommons/training/tree/master/llama2_70b_lora)",
+          "framework": "pytorch",
+          "dataset": "SCROLLS GovReport",
+          "parameter_count": "70B"
+        },
+        {
+          "name": "llama3.1_405b",
+          "reference_implementation": "[large_language_model_pretraining](https://github.com/mlcommons/training/tree/master/retired_benchmarks/large_language_model_pretraining)",
+          "framework": "NeMo",
+          "dataset": "C4",
+          "parameter_count": "405B"
+        },
+        {
+          "name": "dlrm_dcnv2",
+          "reference_implementation": "[recommendation_v2](https://github.com/mlcommons/training/tree/master/retired_benchmarks/recommendation_v2/torchrec_dlrm)",
+          "framework": "torchrec",
+          "dataset": "Criteo 3.5TB multi-hot",
+          "parameter_count": "167M"
+        },
+        {
+          "name": "rgat",
+          "reference_implementation": "[graph_neural_network](https://github.com/mlcommons/training/tree/master/graph_neural_network)",
+          "framework": "GLT",
+          "dataset": "IGBH-Full",
+          "parameter_count": "25M"
+        }
+      ]
+    },
+    {
+      "version": "v6.0",
+      "date": "2026-05",
+      "commit_ref": "training_README.md",
+      "n_benchmarks": 7,
+      "benchmarks": [
+        {
+          "name": "flux.1",
+          "reference_implementation": "[text_to_image](https://github.com/mlcommons/training/tree/master/text_to_image)",
+          "framework": "torchtitan",
+          "dataset": "CC12M subset",
+          "parameter_count": "11.9B"
+        },
+        {
+          "name": "llama3.1_8b",
+          "reference_implementation": "[small_llm_pretraining](https://github.com/mlcommons/training/tree/master/small_llm_pretraining)",
+          "framework": "NeMo",
+          "dataset": "C4",
+          "parameter_count": "8b"
+        },
+        {
+          "name": "llama2_70b_lora",
+          "reference_implementation": "[llama2_70b_lora](https://github.com/mlcommons/training/tree/master/llama2_70b_lora)",
+          "framework": "pytorch",
+          "dataset": "SCROLLS GovReport",
+          "parameter_count": "70B"
+        },
+        {
+          "name": "llama3.1_405b",
+          "reference_implementation": "[large_language_model_pretraining](https://github.com/mlcommons/training/tree/master/retired_benchmarks/large_language_model_pretraining)",
+          "framework": "NeMo",
+          "dataset": "C4",
+          "parameter_count": "405B"
+        },
+        {
+          "name": "dlrm_dcnv2",
+          "reference_implementation": "[recommendation_v2](https://github.com/mlcommons/training/tree/master/retired_benchmarks/recommendation_v2/torchrec_dlrm)",
+          "framework": "torchrec",
+          "dataset": "Criteo 3.5TB multi-hot",
+          "parameter_count": "167M"
+        },
+        {
+          "name": "gpt_oss_20b",
+          "reference_implementation": "[small_llm_moe_pretraining](https://github.com/mlcommons/training/tree/master/small_llm_moe_pretraining/primus)",
+          "framework": "Primus",
+          "dataset": "C4",
+          "parameter_count": "20B"
+        },
+        {
+          "name": "deepseekv3",
+          "reference_implementation": "[llm_moe_pretraining](https://github.com/mlcommons/training/tree/master/llm_moe_pretraining/nemo)",
+          "framework": "NeMo",
+          "dataset": "C4",
+          "parameter_count": "671B"
+        }
+      ],
+      "median_winning_accelerators_frontier": 6912,
+      "max_submitted_accelerators": 8192,
+      "per_benchmark_fastest_and_max": {
+        "deepseekv3_671b": {
+          "n_runs": 10,
+          "n_with_scaling_json": 3,
+          "min_accelerators": 256,
+          "max_effective_accelerators": 8192,
+          "max_raw_accelerators": 8192,
+          "fastest_system": "CoreWeave/CoreWeave_GB300_2048x4",
+          "fastest_minutes": 1.96465,
+          "fastest_effective_accelerators": 8192,
+          "fastest_raw_accelerators": 8192
+        },
+        "dlrm_dcnv2": {
+          "n_runs": 12,
+          "n_with_scaling_json": 8,
+          "min_accelerators": 8,
+          "max_effective_accelerators": 64,
+          "max_raw_accelerators": 64,
+          "fastest_system": "GigaComputing/DLB2-CB3_hugectr",
+          "fastest_minutes": 0.622767,
+          "fastest_effective_accelerators": 64,
+          "fastest_raw_accelerators": 64
+        },
+        "flux1": {
+          "n_runs": 13,
+          "n_with_scaling_json": 2,
+          "min_accelerators": 16,
+          "max_effective_accelerators": 512,
+          "max_raw_accelerators": 512,
+          "fastest_system": "NVIDIA/theia_ngpu512_ngc25.09_nemo",
+          "fastest_minutes": 16.791167,
+          "fastest_effective_accelerators": 512,
+          "fastest_raw_accelerators": 512
+        },
+        "gpt_oss_20b": {
+          "n_runs": 23,
+          "n_with_scaling_json": 15,
+          "min_accelerators": 4,
+          "max_effective_accelerators": 512,
+          "max_raw_accelerators": 512,
+          "fastest_system": "NVIDIA/theia_ngpu512_ngc26.04_nemo",
+          "fastest_minutes": 7.160067,
+          "fastest_effective_accelerators": 512,
+          "fastest_raw_accelerators": 512
+        },
+        "llama2_70b_lora": {
+          "n_runs": 35,
+          "n_with_scaling_json": 28,
+          "min_accelerators": 4,
+          "max_effective_accelerators": 512,
+          "max_raw_accelerators": 512,
+          "fastest_system": "NVIDIA/theia_ngpu512_ngc26.04_nemo",
+          "fastest_minutes": 0.52075,
+          "fastest_effective_accelerators": 512,
+          "fastest_raw_accelerators": 512
+        },
+        "llama31_405b": {
+          "n_runs": 6,
+          "n_with_scaling_json": 0,
+          "min_accelerators": 512,
+          "max_effective_accelerators": 5120,
+          "max_raw_accelerators": 8192,
+          "fastest_system": "Azure/2048xAzure_GB200",
+          "fastest_minutes": 7.211517,
+          "fastest_effective_accelerators": 2048,
+          "fastest_raw_accelerators": 8192
+        },
+        "llama31_8b": {
+          "n_runs": 42,
+          "n_with_scaling_json": 4,
+          "min_accelerators": 4,
+          "max_effective_accelerators": 1024,
+          "max_raw_accelerators": 1024,
+          "fastest_system": "NVIDIA/tyche-hsg_ngpu1024_ngc26.04_nemo",
+          "fastest_minutes": 4.328083,
+          "fastest_effective_accelerators": 1024,
+          "fastest_raw_accelerators": 1024
+        }
+      }
+    },
+    {
+      "version": "v6.1",
+      "date": "2026-10",
+      "commit_ref": "training_README.md",
+      "n_benchmarks": 7,
+      "benchmarks": [
+        {
+          "name": "flux.1",
+          "reference_implementation": "[text_to_image](https://github.com/mlcommons/training/tree/master/text_to_image)",
+          "framework": "torchtitan",
+          "dataset": "CC12M subset",
+          "parameter_count": "11.9B"
+        },
+        {
+          "name": "llama3.1_8b",
+          "reference_implementation": "[small_llm_pretraining](https://github.com/mlcommons/training/tree/master/small_llm_pretraining)",
+          "framework": "NeMo",
+          "dataset": "C4",
+          "parameter_count": "8b"
+        },
+        {
+          "name": "llama2_70b_lora",
+          "reference_implementation": "[llama2_70b_lora](https://github.com/mlcommons/training/tree/master/llama2_70b_lora)",
+          "framework": "pytorch",
+          "dataset": "SCROLLS GovReport",
+          "parameter_count": "70B"
+        },
+        {
+          "name": "gpt_oss_20b",
+          "reference_implementation": "[small_llm_moe_pretraining](https://github.com/mlcommons/training/tree/master/small_llm_moe_pretraining/primus)",
+          "framework": "Primus",
+          "dataset": "C4",
+          "parameter_count": "20B"
+        },
+        {
+          "name": "deepseekv3",
+          "reference_implementation": "[llm_moe_pretraining](https://github.com/mlcommons/training/tree/master/llm_moe_pretraining/nemo)",
+          "framework": "NeMo",
+          "dataset": "C4",
+          "parameter_count": "671B"
+        },
+        {
+          "name": "qwen35_397b_grpo",
+          "reference_implementation": "[llm_post_training](https://github.com/mlcommons/training/tree/master/llm_post_training)",
+          "framework": "NeMo-RL / NeMo-Gym",
+          "dataset": "SWE tasks",
+          "parameter_count": "397B"
+        },
+        {
+          "name": "dlrm_v4_hstu",
+          "reference_implementation": "[recommendation](https://github.com/mlcommons/training/tree/master/recommendation)",
+          "framework": "pytorch",
+          "dataset": "Yambda-5b",
+          "parameter_count": "HSTU"
+        }
+      ]
+    }
+  ],
+  "training_models_normalized_v40_to_v61": {
+    "6.1": [
+      "flux.1",
+      "llama3.1_8b",
+      "lora70b",
+      "gpt_oss_20b",
+      "deepseekv3",
+      "qwen35_397b_grpo",
+      "dlrm_v4_hstu"
+    ],
+    "6.0": [
+      "flux.1",
+      "llama3.1_8b",
+      "lora70b",
+      "llama3.1_405b",
+      "dlrm2",
+      "gpt_oss_20b",
+      "deepseekv3"
+    ],
+    "5.1": [
+      "retinanet",
+      "flux.1",
+      "llama3.1_8b",
+      "lora70b",
+      "llama3.1_405b",
+      "dlrm2",
+      "rgat"
+    ],
+    "5.0": [
+      "retinanet",
+      "sd2",
+      "bert",
+      "llama3.1_405b",
+      "lora70b",
+      "dlrm2",
+      "rgat"
+    ],
+    "4.1": [
+      "retinanet",
+      "sd2",
+      "bert",
+      "gpt3",
+      "lora70b",
+      "dlrm2",
+      "rgat"
+    ],
+    "4.0": [
+      "resnet50",
+      "retinanet",
+      "3dunet",
+      "sd2",
+      "bert",
+      "gpt3",
+      "lora70b",
+      "dlrm2",
+      "rgat"
+    ]
+  },
+  "other_suites": {
+    "inference": {
+      "versions": [
+        "v0.5",
+        "v0.7",
+        "v1.0",
+        "v1.1",
+        "v2.0",
+        "v2.1",
+        "v3.0",
+        "v3.1",
+        "v4.0",
+        "v4.1",
+        "v5.0",
+        "v5.1",
+        "v6.0",
+        "v6.1"
+      ],
+      "v61_datacenter_models": [
+        "llama3.1-8b",
+        "llama2-70b-99.9",
+        "gpt-oss-120b",
+        "deepseek-r1",
+        "VLM (qwen3-vl-235b-a22b)",
+        "whisper",
+        "text_to_video (wan-2.2-t2v-a14b)",
+        "dlrm-v3",
+        "e2e-rag",
+        "vector-database"
+      ],
+      "v61_edge_models": [
+        "resnet",
+        "retinanet",
+        "yolo (yolov11)",
+        "3d-unet-99.9",
+        "llama3.1-8b-edge",
+        "pointpainting",
+        "agentic (qwen3.6-27b)"
+      ]
+    },
+    "tiny": {
+      "versions": [
+        "v0.5",
+        "v0.7",
+        "v1.0",
+        "v1.1",
+        "v1.2",
+        "v1.3",
+        "v1.4"
+      ],
+      "v14_workloads": [
+        "ad (Deep Autoencoder)",
+        "ic (ResNet-8)",
+        "ic2 (MobileNetV2)",
+        "kws (DS-CNN)",
+        "vww (MobileNetV1 0.25x)",
+        "sww (Streaming Wake Word)"
+      ],
+      "readme_excerpt_bytes": 3076
+    },
+    "mobile": {
+      "versions": [
+        "v1.0",
+        "v1.1",
+        "v2.0",
+        "v3.0",
+        "v3.1",
+        "v4.0",
+        "v4.1",
+        "v5.0",
+        "v6.0"
+      ],
+      "audited_snapshots": [
+        "v2.0",
+        "v4.0",
+        "v6.0"
+      ]
+    },
+    "endpoints": {
+      "versions": [
+        "v0.5",
+        "v0.7"
+      ],
+      "v07_models": [
+        "deepseek-r1",
+        "gpt-oss-120b"
+      ],
+      "v07_operating_points_per_system": 10,
+      "v07_audited_systems": 10,
+      "v07_total_operating_points": 100
+    }
+  }
+}

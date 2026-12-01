@@ -1,0 +1,52 @@
+concurrency: 28080
+region: high_throughput
+is_pareto_optimal: true
+dataset: dsr1-perf
+result_status: completed
+source:
+  source_repo: REDACTED
+  log_dir: /work/build/runs/dsr1_gb300x72_c28080_numa
+parallelism:
+  tp: null
+  gen_type: dep16-mtp0
+  num_gen_workers: 4
+  num_ctx_workers: 2
+  num_frontends: 4
+  gpus_per_gen: 16
+  gpus_per_ctx: 4
+  total_gpus: 72
+runtime_settings:
+  load_pattern: concurrency
+  target_concurrency: 28080
+  stream_all_chunks: true
+  min_duration_ms: 1000
+  n_samples_to_issue: 658200
+  runtime:
+    scheduler_random_seed: 42
+    dataloader_random_seed: 42
+warmup:
+  duration_s: 0
+  requests_issued: 0
+  requests_completed: 0
+  data_source: n/a
+  concurrency: 1
+  initialization_steps: []
+metrics:
+  tps_per_gpu: 7596.946252
+  tps_per_user_sys: 19.479349
+  tps_per_user_tpot: 21.133533
+  system_tps_derived: 546980.130153
+  osl_mean: 3767.442402
+  ttft_p50_ms: 356.354123
+  ttft_p95_ms: 36763.232244
+  ttft_p99_ms: 82744.399736
+  tpot_p50_ms: 47.318166
+  tpot_p95_ms: 48.106578
+  throughput_req_per_s: 145.186063
+  output_tps: 546980.130153
+  duration_s: 4533.492996
+  n_samples_completed: 658200
+accuracy:
+  exact_match: 81.4266
+  livecodebench: 86.8195
+  status: pass

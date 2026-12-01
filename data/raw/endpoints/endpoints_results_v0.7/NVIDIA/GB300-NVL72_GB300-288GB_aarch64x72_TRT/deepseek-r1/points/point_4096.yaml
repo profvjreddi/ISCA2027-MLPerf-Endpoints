@@ -1,0 +1,55 @@
+concurrency: 4096
+region: high_throughput
+runtime_settings:
+  load_pattern: concurrency
+  target_concurrency: 4096
+  stream_all_chunks: true
+  min_duration_ms: 1000
+  n_samples_to_issue: 285220
+  runtime:
+    scheduler_random_seed: 42
+    dataloader_random_seed: 42
+dataset: dsr1-perf
+run_id: '2169609'
+is_pareto_optimal: true
+result_status: completed
+parallelism:
+  tp: null
+  gen_type: dep16-mtp3
+  num_gen_workers: 4
+  num_ctx_workers: 2
+  num_frontends: 4
+  gpus_per_gen: 16
+  gpus_per_ctx: 4
+  total_gpus: 72
+metrics:
+  tps_per_gpu: 4259.820769
+  tps_per_user_sys: 74.879662
+  tps_per_user_tpot: 77.821284
+  system_tps_derived: 306707.095378
+  osl_mean: 3771.992567
+  ttft_p50_ms: 430.941851
+  ttft_p95_ms: 4550.52766
+  ttft_p99_ms: 8526.020876
+  tpot_p50_ms: 12.849955
+  tpot_p95_ms: 14.705178
+  throughput_req_per_s: 81.311691
+  output_tps: 306707.095378
+  duration_s: 3507.736652
+  n_samples_completed: 285220
+source:
+  cluster: theia
+  source_repo: REDACTED
+  log_dir: recalibrated dep32->dep16 (GB200 gen_type), build/runs/dsr1_gb300x72_c4096_gb200,
+    job 2169609
+accuracy:
+  exact_match: 80.9936
+  livecodebench: 88.2521
+  status: pass
+warmup:
+  duration_s: 0
+  requests_issued: 0
+  requests_completed: 0
+  data_source: n/a
+  concurrency: 1
+  initialization_steps: []

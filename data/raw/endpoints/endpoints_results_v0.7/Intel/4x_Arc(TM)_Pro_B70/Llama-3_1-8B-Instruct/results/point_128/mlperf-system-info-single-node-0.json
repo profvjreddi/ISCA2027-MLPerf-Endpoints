@@ -1,0 +1,43 @@
+{
+  "hardware_ensemble": {
+    "processor": {
+      "host_processor_model_name": "Intel(R) Xeon(R) 698X",
+      "host_processors_per_node": 1,
+      "host_processor_core_count": 86,
+      "host_processor_vcpu_count": 172
+    },
+    "host_memory": {
+      "host_memory_capacity": "134G",
+      "host_memory_configuration": "8 x 16GB DDR5-6400"
+    },
+    "accelerator": {
+      "accelerator_model_name": "Intel(R) Arc(TM) Pro B70 Graphics",
+      "accelerators_per_node": 4,
+      "accelerator_memory_capacity": "32GiB",
+      "accelerator_memory_type": "GDDR6",
+      "accelerator_interconnect": "Not available",
+      "accelerator_host_interconnect": "PCIe 5.0 x16"
+    },
+    "networking": {
+      "host_network_card_count": "3x Ethernet",
+      "host_networking": "Ethernet"
+    },
+    "storage": {
+      "host_storage_capacity": "1.8 TB NVMe SSD",
+      "host_storage_type": "NVMe SSD"
+    },
+    "other_hardware": null,
+    "hw_notes": null,
+    "cooling": null
+  },
+  "software_ensemble": {
+    "serving_framework": null,
+    "inference_backend": "Not detected: CUDA/ROCm/XPU runtime not found",
+    "driver": "Not available",
+    "operating_system": "linux debian ubuntu 24.04",
+    "filesystem": "ext4 vfat",
+    "container_link": null,
+    "other_software_stack": null,
+    "sw_notes": null
+  }
+}

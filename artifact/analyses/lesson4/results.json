@@ -1,0 +1,2391 @@
+{
+ "manifest": {
+  "script": "artifact/analyses/lesson4/analysis.py",
+  "script_sha256": "964d7a8c00434d70dc0617d8e93f76ad75467c4723ef1e075ec5ad437aed76a5",
+  "code_git_sha": null,
+  "code_git_note": "folder is not a git repository; script_sha256 identifies the code",
+  "command": "/usr/local/bin/python3 analysis.py",
+  "run_utc": "2026-12-02T23:08:14+00:00",
+  "python": "3.14.3",
+  "pandas": "3.0.5",
+  "numpy": "2.5.3",
+  "platform": "macOS-26.4-arm64-arm-64bit-Mach-O",
+  "seeds": "none (deterministic counts, order statistics and Theil-Sen; no sampling)",
+  "inputs": {
+   "inference_public": {
+    "path": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+    "sha256": "0e78368a20df560353c3ecdd3c0c135d1f4fe91dd39cca17aa0c50ed905a162e"
+   },
+   "inference_v6.0_summary": {
+    "path": "inference/inference_v6.0_summary_results.json",
+    "sha256": "52fa813a27834e8de38eca9fd381688df1cf9cd95020d2bd9e951f6cc16384ae"
+   },
+   "inference_v6.1_csv": {
+    "path": "inference/inference_v6.1.csv",
+    "sha256": "87980a2dfba85139ca806b63634305bcbc4ad6803bf2d520351e022ba905065a"
+   },
+   "training": {
+    "path": "training/mlperf_training_all_versions.csv",
+    "sha256": "d2f9a771f8294f8d1961838c67863a340a0c638c6a9691de961db14d4754cf04"
+   },
+   "endpoints_v1.0_public": {
+    "path": "endpoints/mlperf_endpoints_v1.0_public.csv",
+    "sha256": "7d2663ed8598a2589ecbc1640114d55308d6d2d1f37a2d57bf5a86dec833b358"
+   },
+   "endpoints_v1.0_system_power": {
+    "path": "endpoints/endpoints_v1.0_system_power.json",
+    "sha256": "6f626c35cc13bce078e732e4dca0b06cb2437d684c0fc3ff196ce543f7deed13"
+   }
+  }
+ },
+ "results": {
+  "inf_release_dates": {
+   "value": {
+    "v0.7": "2020-10-21",
+    "v1.0": "2021-04-21",
+    "v1.1": "2021-09-22",
+    "v2.0": "2022-04-06",
+    "v2.1": "2022-09-08",
+    "v3.0": "2023-04-05",
+    "v3.1": "2023-09-11",
+    "v4.0": "2024-03-27",
+    "v4.1": "2024-08-28",
+    "v5.0": "2025-04-02",
+    "v5.1": "2025-09-09",
+    "v6.0": "2026-04-01",
+    "v6.1": "2026-09-16"
+   },
+   "kind": "metadata",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "cdc_power_by_round": {
+   "value": {
+    "v0.7": {
+     "rows": 509,
+     "power_rows": 0,
+     "share": 0.0,
+     "power_orgs": 0,
+     "power_org_names": []
+    },
+    "v1.0": {
+     "rows": 643,
+     "power_rows": 60,
+     "share": 0.09331259720062209,
+     "power_orgs": 3,
+     "power_org_names": [
+      "Dell EMC",
+      "NVIDIA",
+      "Qualcomm"
+     ]
+    },
+    "v1.1": {
+     "rows": 770,
+     "power_rows": 100,
+     "share": 0.12987012987012986,
+     "power_orgs": 3,
+     "power_org_names": [
+      "Dell",
+      "NVIDIA",
+      "Qualcomm"
+     ]
+    },
+    "v2.0": {
+     "rows": 958,
+     "power_rows": 146,
+     "share": 0.1524008350730689,
+     "power_orgs": 6,
+     "power_org_names": [
+      "Dell",
+      "Fujitsu",
+      "GIGABYTE",
+      "Krai",
+      "NVIDIA",
+      "Qualcomm"
+     ]
+    },
+    "v2.1": {
+     "rows": 665,
+     "power_rows": 88,
+     "share": 0.13233082706766916,
+     "power_orgs": 6,
+     "power_org_names": [
+      "Dell",
+      "Fujitsu",
+      "H3C",
+      "Krai",
+      "NVIDIA",
+      "Qualcomm"
+     ]
+    },
+    "v3.0": {
+     "rows": 937,
+     "power_rows": 63,
+     "share": 0.0672358591248666,
+     "power_orgs": 4,
+     "power_org_names": [
+      "Dell",
+      "NVIDIA",
+      "Neuchips",
+      "Qualcomm"
+     ]
+    },
+    "v3.1": {
+     "rows": 797,
+     "power_rows": 48,
+     "share": 0.060225846925972396,
+     "power_orgs": 2,
+     "power_org_names": [
+      "NVIDIA",
+      "Qualcomm"
+     ]
+    },
+    "v4.0": {
+     "rows": 669,
+     "power_rows": 46,
+     "share": 0.0687593423019432,
+     "power_orgs": 4,
+     "power_org_names": [
+      "Dell",
+      "Fujitsu",
+      "NVIDIA",
+      "Qualcomm"
+     ]
+    },
+    "v4.1": {
+     "rows": 819,
+     "power_rows": 28,
+     "share": 0.03418803418803419,
+     "power_orgs": 2,
+     "power_org_names": [
+      "NVIDIA",
+      "UntetherAI"
+     ]
+    },
+    "v5.0": {
+     "rows": 857,
+     "power_rows": 19,
+     "share": 0.022170361726954493,
+     "power_orgs": 1,
+     "power_org_names": [
+      "Fujitsu"
+     ]
+    },
+    "v5.1": {
+     "rows": 554,
+     "power_rows": 12,
+     "share": 0.021660649819494584,
+     "power_orgs": 1,
+     "power_org_names": [
+      "Lenovo"
+     ]
+    },
+    "v6.0": {
+     "rows": 451,
+     "power_rows": 0,
+     "share": 0.0,
+     "power_orgs": 0,
+     "power_org_names": []
+    },
+    "v6.1": {
+     "rows": 457,
+     "power_rows": 0,
+     "share": 0.0,
+     "power_orgs": 0,
+     "power_org_names": []
+    }
+   },
+   "kind": "count",
+   "filter": "division=='closed' and track=='datacenter' (exact; the 12 v5.0 'datacenter,edge' rows are excluded); power row = has_power is True; share = power_rows/rows; power_orgs = distinct organization strings among power rows in the round (names as published)",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "note": "power_org_names kept for audit; the paper names no organization"
+  },
+  "cdc_power_share_pct_by_round": {
+   "value": {
+    "v0.7": 0.0,
+    "v1.0": 9.3,
+    "v1.1": 13.0,
+    "v2.0": 15.2,
+    "v2.1": 13.2,
+    "v3.0": 6.7,
+    "v3.1": 6.0,
+    "v4.0": 6.9,
+    "v4.1": 3.4,
+    "v5.0": 2.2,
+    "v5.1": 2.2,
+    "v6.0": 0.0,
+    "v6.1": 0.0
+   },
+   "kind": "derived",
+   "filter": "division=='closed' and track=='datacenter' (exact; the 12 v5.0 'datacenter,edge' rows are excluded)",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "cdc_power_orgs_by_round": {
+   "value": {
+    "v0.7": 0,
+    "v1.0": 3,
+    "v1.1": 3,
+    "v2.0": 6,
+    "v2.1": 6,
+    "v3.0": 4,
+    "v3.1": 2,
+    "v4.0": 4,
+    "v4.1": 2,
+    "v5.0": 1,
+    "v5.1": 1,
+    "v6.0": 0,
+    "v6.1": 0
+   },
+   "kind": "count",
+   "filter": "division=='closed' and track=='datacenter' (exact; the 12 v5.0 'datacenter,edge' rows are excluded)",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "note": "not monotonic; write 'fell from a peak of N to 0', never 'fewer each round'"
+  },
+  "cdc_power_share_peak": {
+   "value": {
+    "round": "v2.0",
+    "pct": 15.2,
+    "date": "2022-04-06"
+   },
+   "kind": "derived",
+   "filter": "division=='closed' and track=='datacenter' (exact; the 12 v5.0 'datacenter,edge' rows are excluded)",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "cdc_power_orgs_peak": {
+   "value": {
+    "value": 6,
+    "rounds": [
+     "v2.0",
+     "v2.1"
+    ]
+   },
+   "kind": "count",
+   "filter": "division=='closed' and track=='datacenter' (exact; the 12 v5.0 'datacenter,edge' rows are excluded)",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "cdc_power_first_last_round": {
+   "value": {
+    "first": "v1.0",
+    "first_date": "2021-04-21",
+    "last": "v5.1",
+    "last_date": "2025-09-09",
+    "zero_after": [
+     "v6.0",
+     "v6.1"
+    ]
+   },
+   "kind": "count",
+   "filter": "division=='closed' and track=='datacenter' (exact; the 12 v5.0 'datacenter,edge' rows are excluded)",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "cdc_plotted_rounds": {
+   "value": {
+    "first": "v1.0",
+    "last": "v6.1",
+    "n_rounds": 12,
+    "rows": 8577,
+    "power_rows": 610,
+    "omitted_rounds": [
+     "v0.7"
+    ],
+    "omitted_rows": 509
+   },
+   "kind": "count",
+   "filter": "division=='closed' and track=='datacenter' (exact; the 12 v5.0 'datacenter,edge' rows are excluded); rounds drawn in Fig. 5a top = first round with a power row through the last round",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "note": "cite this key, not the full-corpus 9,086/13, in the Fig. 5 caption"
+  },
+  "cdc_power_total": {
+   "value": {
+    "power_rows": 610,
+    "rows": 9086,
+    "pct": 6.7
+   },
+   "kind": "count",
+   "filter": "division=='closed' and track=='datacenter' (exact; the 12 v5.0 'datacenter,edge' rows are excluded)",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "closed_anytrack_power_orgs_by_round": {
+   "value": {
+    "v0.5": 0,
+    "v0.7": 0,
+    "v1.0": 4,
+    "v1.1": 5,
+    "v2.0": 7,
+    "v2.1": 8,
+    "v3.0": 9,
+    "v3.1": 8,
+    "v4.0": 6,
+    "v4.1": 2,
+    "v5.0": 1,
+    "v5.1": 1,
+    "v6.0": 0,
+    "v6.1": 0
+   },
+   "kind": "count",
+   "filter": "division=='closed', any track; distinct organization strings among has_power rows",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "v60_official_power_rows": {
+   "value": {
+    "rows": 520,
+    "has_power": 0
+   },
+   "kind": "count",
+   "filter": "all rows in the official v6.0 summary file",
+   "source": "inference/inference_v6.0_summary_results.json"
+  },
+  "v61_official_power_rows": {
+   "value": {
+    "rows": 492,
+    "has_power": 0,
+    "design_power_watts_nonempty": 0
+   },
+   "kind": "count",
+   "filter": "all rows in the official v6.1 csv",
+   "source": "inference/inference_v6.1.csv"
+  },
+  "scale_by_round": {
+   "value": {
+    "v0.7": {
+     "max_system_acc": 21.0,
+     "max_metered_acc": null,
+     "max_metered_nodes": null,
+     "max_nodes": 1
+    },
+    "v1.0": {
+     "max_system_acc": 10.0,
+     "max_metered_acc": 8.0,
+     "max_metered_nodes": 1,
+     "max_nodes": 1
+    },
+    "v1.1": {
+     "max_system_acc": 16.0,
+     "max_metered_acc": 16.0,
+     "max_metered_nodes": 1,
+     "max_nodes": 1
+    },
+    "v2.0": {
+     "max_system_acc": 18.0,
+     "max_metered_acc": 18.0,
+     "max_metered_nodes": 1,
+     "max_nodes": 1
+    },
+    "v2.1": {
+     "max_system_acc": 24.0,
+     "max_metered_acc": 18.0,
+     "max_metered_nodes": 1,
+     "max_nodes": 1
+    },
+    "v3.0": {
+     "max_system_acc": 18.0,
+     "max_metered_acc": 18.0,
+     "max_metered_nodes": 1,
+     "max_nodes": 1
+    },
+    "v3.1": {
+     "max_system_acc": 16.0,
+     "max_metered_acc": 16.0,
+     "max_metered_nodes": 1,
+     "max_nodes": 1
+    },
+    "v4.0": {
+     "max_system_acc": 16.0,
+     "max_metered_acc": 16.0,
+     "max_metered_nodes": 1,
+     "max_nodes": 1
+    },
+    "v4.1": {
+     "max_system_acc": 32.0,
+     "max_metered_acc": 8.0,
+     "max_metered_nodes": 1,
+     "max_nodes": 4
+    },
+    "v5.0": {
+     "max_system_acc": 72.0,
+     "max_metered_acc": 8.0,
+     "max_metered_nodes": 1,
+     "max_nodes": 18
+    },
+    "v5.1": {
+     "max_system_acc": 72.0,
+     "max_metered_acc": 8.0,
+     "max_metered_nodes": 1,
+     "max_nodes": 18
+    },
+    "v6.0": {
+     "max_system_acc": 288.0,
+     "max_metered_acc": null,
+     "max_metered_nodes": null,
+     "max_nodes": 72
+    },
+    "v6.1": {
+     "max_system_acc": 512.0,
+     "max_metered_acc": null,
+     "max_metered_nodes": null,
+     "max_nodes": 72
+    }
+   },
+   "kind": "count",
+   "filter": "division=='closed' and track=='datacenter' (exact; the 12 v5.0 'datacenter,edge' rows are excluded); max_system_acc = largest total_accelerators among all rows of the round; max_metered_acc = largest total_accelerators among has_power rows",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "note": "total_accelerators is the system total (checked in lesson3: equals nodes x accelerators_per_node in every row where all three exist)"
+  },
+  "max_metered_acc_range": {
+   "value": [
+    8.0,
+    18.0
+   ],
+   "kind": "count",
+   "filter": "division=='closed' and track=='datacenter' (exact; the 12 v5.0 'datacenter,edge' rows are excluded); rounds with at least one power row (v1.0 to v5.1)",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "cdc_metered_acc_counts": {
+   "value": {
+    "1": 24,
+    "2": 16,
+    "3": 12,
+    "4": 126,
+    "5": 12,
+    "6": 2,
+    "8": 360,
+    "16": 40,
+    "18": 18
+   },
+   "kind": "count",
+   "n": 610,
+   "filter": "division=='closed' and track=='datacenter' (exact; the 12 v5.0 'datacenter,edge' rows are excluded); has_power rows; rows per total_accelerators value",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "note": "metered sizes span this whole range; max_metered_acc_range is the per-round MAXIMUM, never the size of every metered result"
+  },
+  "max_metered_nodes_cdc": {
+   "value": 1,
+   "kind": "count",
+   "filter": "division=='closed' and track=='datacenter' (exact; the 12 v5.0 'datacenter,edge' rows are excluded); has_power rows",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "multinode_power_rows_any_division": {
+   "value": 0,
+   "kind": "count",
+   "n": 10314,
+   "filter": "MLPerf Inference only; all divisions and tracks; has_power rows with nodes > 1",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "note": "0 power rows have no numeric nodes value. Inference only: Training metered multi-node runs (trn_max_metered), so never state this without the word Inference"
+  },
+  "max_nodes_power_rows_any_division": {
+   "value": 1,
+   "kind": "count",
+   "n": 10314,
+   "filter": "all divisions and tracks; has_power rows",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "max_system_acc_v61": {
+   "value": 512.0,
+   "kind": "count",
+   "filter": "division=='closed' and track=='datacenter' (exact; the 12 v5.0 'datacenter,edge' rows are excluded); v6.1",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "trn_power_rows": {
+   "value": {
+    "raw": 35,
+    "unique": 30,
+    "orgs": 4,
+    "rounds": [
+     "v4.0",
+     "v4.1",
+     "v5.0",
+     "v6.1"
+    ]
+   },
+   "kind": "count",
+   "filter": "source=='mlcommons_tableau_master_2026_11'; has_power True; unique = drop rows identical in round, submitter, system, canonical_benchmark, avg_power_watts, energy_kj, minutes",
+   "source": "training/mlperf_training_all_versions.csv",
+   "note": "'unique' counts records, not runs: one run metered at both the AC and the DC boundary is published under two system names (suffix -AC-Power / -DC-Power) and counts twice here; see trn_power_runs"
+  },
+  "trn_power_runs": {
+   "value": {
+    "runs": 19,
+    "records": 30,
+    "systems_with_ac_dc_suffix": 24
+   },
+   "kind": "count",
+   "n": 30,
+   "filter": "unique Training power records (trn_power_rows); system name with a trailing -AC-Power or -DC-Power removed; then drop records identical in round, submitter, system base name, canonical_benchmark, minutes, accelerator_count",
+   "source": "training/mlperf_training_all_versions.csv",
+   "note": "a run = one timed result; its AC and DC power records are merged. Reproduces the audit's 19"
+  },
+  "trn_max_metered": {
+   "value": {
+    "accelerators": 512.0,
+    "nodes": 64.0,
+    "round": "v4.0",
+    "date": "2024-06-12"
+   },
+   "kind": "count",
+   "filter": "unique Training power rows; largest accelerator_count",
+   "source": "training/mlperf_training_all_versions.csv"
+  },
+  "trn_max_metered_kw_ac": {
+   "value": {
+    "gpt3_175b": 498.0,
+    "llama2_70b_lora": 385.0
+   },
+   "kind": "measured",
+   "n": 2,
+   "filter": "512-accelerator rows on the system whose name marks AC metering; avg_power_watts / 1000",
+   "source": "training/mlperf_training_all_versions.csv",
+   "note": "the Training power rule lets interconnect power be estimated rather than metered (training/training_policies_power_measurement.adoc, 'Measure or Estimate Interconnects'); the same runs also appear under a DC-metered system name; never quote a median of the two benchmarks"
+  },
+  "trn_metered_systems_in_max_round": {
+   "value": 2,
+   "kind": "count",
+   "source": "training/mlperf_training_all_versions.csv",
+   "note": "AC- and DC-metered system names for the same runs"
+  },
+  "trn_max_system_in_round_of_max_metered": {
+   "value": 11616.0,
+   "kind": "count",
+   "filter": "source=='mlcommons_tableau_master_2026_11'; round v4.0; all rows",
+   "source": "training/mlperf_training_all_versions.csv"
+  },
+  "so_pairs_counts": {
+   "value": {
+    "dup_key_rows_dropped": 6,
+    "pairs_before_twin_dedup": 273,
+    "twins_dropped": 22,
+    "pairs": 251,
+    "organizations": 11,
+    "systems_org_name": 43,
+    "tracks": {
+     "datacenter": 251
+    },
+    "rounds": [
+     "v1.0",
+     "v1.1",
+     "v2.0",
+     "v2.1",
+     "v3.0",
+     "v3.1",
+     "v4.0",
+     "v4.1",
+     "v5.0",
+     "v5.1"
+    ]
+   },
+   "kind": "count",
+   "filter": "division=='closed', has_power True, power_unit=='watts', scenario Server or Offline; pair key (release, organization, system_name, public_id, canonical_model); rows whose key+scenario repeats are dropped; pairs whose four measured values repeat within (release, organization, system_name) are -99/-99.9 accuracy-target twins of one run and kept once",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "so_all": {
+   "value": {
+    "n": 251,
+    "thr_median": 0.898,
+    "pw_median": 0.997,
+    "thr_q25": 0.842,
+    "thr_q75": 0.954,
+    "pw_q25": 0.968,
+    "pw_q75": 1.012,
+    "thr_p10": 0.732,
+    "thr_p90": 0.974,
+    "pw_p10": 0.908,
+    "pw_p90": 1.036
+   },
+   "kind": "derived",
+   "n": 251,
+   "filter": "division=='closed', has_power True, power_unit=='watts', scenario Server or Offline; pair key (release, organization, system_name, public_id, canonical_model); rows whose key+scenario repeats are dropped; pairs whose four measured values repeat within (release, organization, system_name) are -99/-99.9 accuracy-target twins of one run and kept once",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "note": "ratios = Server / Offline of published throughput (result) and published average wall power (power_result); both inputs measured, ratios derived"
+  },
+  "so_outlier": {
+   "value": [
+    {
+     "release": "v3.0",
+     "organization": "NVIDIA",
+     "canonical_model": "dlrm-99.0",
+     "thr": 0.0012886357424792317,
+     "pw": 0.957
+    }
+   ],
+   "kind": "derived",
+   "n": 1,
+   "filter": "pairs with throughput ratio < 0.01",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "note": "three orders of magnitude below every other pair while power ratio is ordinary; treated as a likely unit error (open question for the authors) and excluded from the plotted set"
+  },
+  "so_plot": {
+   "value": {
+    "n": 250,
+    "thr_median": 0.898,
+    "pw_median": 0.997,
+    "thr_q25": 0.843,
+    "thr_q75": 0.954,
+    "pw_q25": 0.969,
+    "pw_q75": 1.012,
+    "thr_p10": 0.736,
+    "thr_p90": 0.974,
+    "pw_p10": 0.908,
+    "pw_p90": 1.036
+   },
+   "kind": "derived",
+   "n": 250,
+   "filter": "division=='closed', has_power True, power_unit=='watts', scenario Server or Offline; pair key (release, organization, system_name, public_id, canonical_model); rows whose key+scenario repeats are dropped; pairs whose four measured values repeat within (release, organization, system_name) are -99/-99.9 accuracy-target twins of one run and kept once; throughput ratio >= 0.01",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "so_era_2021to2023": {
+   "value": {
+    "n": 210,
+    "thr_median": 0.903,
+    "pw_median": 0.996,
+    "thr_q25": 0.843,
+    "thr_q75": 0.957,
+    "pw_q25": 0.968,
+    "pw_q75": 1.014,
+    "thr_p10": 0.699,
+    "thr_p90": 0.975,
+    "pw_p10": 0.905,
+    "pw_p90": 1.036,
+    "organizations": 9
+   },
+   "kind": "derived",
+   "n": 210,
+   "filter": "division=='closed', has_power True, power_unit=='watts', scenario Server or Offline; pair key (release, organization, system_name, public_id, canonical_model); rows whose key+scenario repeats are dropped; pairs whose four measured values repeat within (release, organization, system_name) are -99/-99.9 accuracy-target twins of one run and kept once; throughput ratio >= 0.01; release year < 2024",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "so_era_2024on": {
+   "value": {
+    "n": 40,
+    "thr_median": 0.882,
+    "pw_median": 1.003,
+    "thr_q25": 0.843,
+    "thr_q75": 0.923,
+    "pw_q25": 0.98,
+    "pw_q75": 1.012,
+    "thr_p10": 0.769,
+    "thr_p90": 0.964,
+    "pw_p10": 0.946,
+    "pw_p90": 1.03,
+    "organizations": 6
+   },
+   "kind": "derived",
+   "n": 40,
+   "filter": "division=='closed', has_power True, power_unit=='watts', scenario Server or Offline; pair key (release, organization, system_name, public_id, canonical_model); rows whose key+scenario repeats are dropped; pairs whose four measured values repeat within (release, organization, system_name) are -99/-99.9 accuracy-target twins of one run and kept once; throughput ratio >= 0.01; release year >= 2024",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "so_share_thr_below": {
+   "value": {
+    "0.5": 0.016,
+    "0.75": 0.112,
+    "n_below_0.5": 4,
+    "n_below_0.75": 28
+   },
+   "kind": "derived",
+   "n": 250,
+   "filter": "division=='closed', has_power True, power_unit=='watts', scenario Server or Offline; pair key (release, organization, system_name, public_id, canonical_model); rows whose key+scenario repeats are dropped; pairs whose four measured values repeat within (release, organization, system_name) are -99/-99.9 accuracy-target twins of one run and kept once; throughput ratio >= 0.01",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "so_min_thr_plot": {
+   "value": 0.362,
+   "kind": "derived",
+   "n": 250,
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "so_share_pw_above_thr": {
+   "value": 0.968,
+   "kind": "derived",
+   "n": 250,
+   "filter": "share of plotted pairs whose power ratio exceeds their throughput ratio",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "note": "not 'power fell less than throughput': in so_pw_not_below_1 pairs power did not fall at all"
+  },
+  "so_pw_not_below_1": {
+   "value": {
+    "n_pw_ge_1": 110,
+    "share": 0.44
+   },
+   "kind": "derived",
+   "n": 250,
+   "filter": "plotted pairs whose Server/Offline power ratio is at least 1",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "so_low_load_pw_median": {
+   "value": {
+    "n": 28,
+    "thr_median": 0.648,
+    "pw_median": 0.931
+   },
+   "kind": "derived",
+   "n": 28,
+   "filter": "plotted pairs with throughput ratio < 0.75",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "so_points": {
+   "value": [
+    {
+     "thr": 0.7366020404585774,
+     "pw": 1.0066023196823657,
+     "era": "2021to2023",
+     "release": "v1.0"
+    },
+    {
+     "thr": 0.7844150004496537,
+     "pw": 0.949938174562329,
+     "era": "2021to2023",
+     "release": "v1.0"
+    },
+    {
+     "thr": 0.8351240315557013,
+     "pw": 0.9964535295753099,
+     "era": "2021to2023",
+     "release": "v1.0"
+    },
+    {
+     "thr": 0.8591412442081764,
+     "pw": 0.9976957855537726,
+     "era": "2021to2023",
+     "release": "v1.0"
+    },
+    {
+     "thr": 0.8660340170131883,
+     "pw": 1.0229033871932693,
+     "era": "2021to2023",
+     "release": "v1.0"
+    },
+    {
+     "thr": 0.867966299308775,
+     "pw": 0.984078617941799,
+     "era": "2021to2023",
+     "release": "v1.0"
+    },
+    {
+     "thr": 0.875989223301517,
+     "pw": 0.9159549746374964,
+     "era": "2021to2023",
+     "release": "v1.0"
+    },
+    {
+     "thr": 0.8865374243644396,
+     "pw": 0.9979790507086854,
+     "era": "2021to2023",
+     "release": "v1.0"
+    },
+    {
+     "thr": 0.898662394572714,
+     "pw": 1.0205199445557769,
+     "era": "2021to2023",
+     "release": "v1.0"
+    },
+    {
+     "thr": 0.8986947333675378,
+     "pw": 0.997442057875005,
+     "era": "2021to2023",
+     "release": "v1.0"
+    },
+    {
+     "thr": 0.9083444896080058,
+     "pw": 1.0203751894619755,
+     "era": "2021to2023",
+     "release": "v1.0"
+    },
+    {
+     "thr": 0.9135650455431159,
+     "pw": 1.04987968887345,
+     "era": "2021to2023",
+     "release": "v1.0"
+    },
+    {
+     "thr": 0.9165886042438806,
+     "pw": 0.9875673730872513,
+     "era": "2021to2023",
+     "release": "v1.0"
+    },
+    {
+     "thr": 0.9181883783480655,
+     "pw": 1.0051484795888264,
+     "era": "2021to2023",
+     "release": "v1.0"
+    },
+    {
+     "thr": 0.9182289708445843,
+     "pw": 1.030608100250049,
+     "era": "2021to2023",
+     "release": "v1.0"
+    },
+    {
+     "thr": 0.9193996102797898,
+     "pw": 1.011117921786331,
+     "era": "2021to2023",
+     "release": "v1.0"
+    },
+    {
+     "thr": 0.9305856460725976,
+     "pw": 0.997771749370142,
+     "era": "2021to2023",
+     "release": "v1.0"
+    },
+    {
+     "thr": 0.9359563278077359,
+     "pw": 1.0069654521096483,
+     "era": "2021to2023",
+     "release": "v1.0"
+    },
+    {
+     "thr": 0.9362333424590638,
+     "pw": 1.0077641488742612,
+     "era": "2021to2023",
+     "release": "v1.0"
+    },
+    {
+     "thr": 0.9379605386596619,
+     "pw": 0.998864769664002,
+     "era": "2021to2023",
+     "release": "v1.0"
+    },
+    {
+     "thr": 0.9461187646210922,
+     "pw": 1.0181361351709084,
+     "era": "2021to2023",
+     "release": "v1.0"
+    },
+    {
+     "thr": 0.9790770910889184,
+     "pw": 1.0069439955801511,
+     "era": "2021to2023",
+     "release": "v1.0"
+    },
+    {
+     "thr": 0.9887889969429673,
+     "pw": 1.0082448203011312,
+     "era": "2021to2023",
+     "release": "v1.0"
+    },
+    {
+     "thr": 0.9907770674418904,
+     "pw": 0.993531088474592,
+     "era": "2021to2023",
+     "release": "v1.0"
+    },
+    {
+     "thr": 1.0342136179383032,
+     "pw": 1.0235187530819672,
+     "era": "2021to2023",
+     "release": "v1.0"
+    },
+    {
+     "thr": 0.36213266540406397,
+     "pw": 0.9168901247242642,
+     "era": "2021to2023",
+     "release": "v1.1"
+    },
+    {
+     "thr": 0.639543059787427,
+     "pw": 0.988080988978822,
+     "era": "2021to2023",
+     "release": "v1.1"
+    },
+    {
+     "thr": 0.7463993950068161,
+     "pw": 0.8617568857095386,
+     "era": "2021to2023",
+     "release": "v1.1"
+    },
+    {
+     "thr": 0.7901341410644743,
+     "pw": 1.010089360929941,
+     "era": "2021to2023",
+     "release": "v1.1"
+    },
+    {
+     "thr": 0.8244434003478489,
+     "pw": 0.957460175910124,
+     "era": "2021to2023",
+     "release": "v1.1"
+    },
+    {
+     "thr": 0.8319952653474882,
+     "pw": 1.0160954526173727,
+     "era": "2021to2023",
+     "release": "v1.1"
+    },
+    {
+     "thr": 0.8446140217856419,
+     "pw": 0.9078626204293402,
+     "era": "2021to2023",
+     "release": "v1.1"
+    },
+    {
+     "thr": 0.8478546901575688,
+     "pw": 0.9792604379002421,
+     "era": "2021to2023",
+     "release": "v1.1"
+    },
+    {
+     "thr": 0.8539865627455963,
+     "pw": 0.9472222819508674,
+     "era": "2021to2023",
+     "release": "v1.1"
+    },
+    {
+     "thr": 0.8545180145649675,
+     "pw": 1.000310149694584,
+     "era": "2021to2023",
+     "release": "v1.1"
+    },
+    {
+     "thr": 0.8576365401017617,
+     "pw": 0.8792001784106309,
+     "era": "2021to2023",
+     "release": "v1.1"
+    },
+    {
+     "thr": 0.8677499519710463,
+     "pw": 0.8675549143610416,
+     "era": "2021to2023",
+     "release": "v1.1"
+    },
+    {
+     "thr": 0.8714801151335793,
+     "pw": 0.9734236320428976,
+     "era": "2021to2023",
+     "release": "v1.1"
+    },
+    {
+     "thr": 0.8751300629977866,
+     "pw": 1.1171812542255612,
+     "era": "2021to2023",
+     "release": "v1.1"
+    },
+    {
+     "thr": 0.8786949757481468,
+     "pw": 1.0105628536001638,
+     "era": "2021to2023",
+     "release": "v1.1"
+    },
+    {
+     "thr": 0.8826207841399041,
+     "pw": 0.9219803278508546,
+     "era": "2021to2023",
+     "release": "v1.1"
+    },
+    {
+     "thr": 0.8853332987124574,
+     "pw": 1.0280982146024549,
+     "era": "2021to2023",
+     "release": "v1.1"
+    },
+    {
+     "thr": 0.8977637215979185,
+     "pw": 0.891944942960207,
+     "era": "2021to2023",
+     "release": "v1.1"
+    },
+    {
+     "thr": 0.901914389319936,
+     "pw": 1.0555342695335101,
+     "era": "2021to2023",
+     "release": "v1.1"
+    },
+    {
+     "thr": 0.904047720494248,
+     "pw": 1.0358212234293904,
+     "era": "2021to2023",
+     "release": "v1.1"
+    },
+    {
+     "thr": 0.9065907236901737,
+     "pw": 0.9709933940939786,
+     "era": "2021to2023",
+     "release": "v1.1"
+    },
+    {
+     "thr": 0.9114681628292314,
+     "pw": 0.9107894584815025,
+     "era": "2021to2023",
+     "release": "v1.1"
+    },
+    {
+     "thr": 0.916700423543662,
+     "pw": 1.007565126260191,
+     "era": "2021to2023",
+     "release": "v1.1"
+    },
+    {
+     "thr": 0.9263312298944893,
+     "pw": 0.9670555969678785,
+     "era": "2021to2023",
+     "release": "v1.1"
+    },
+    {
+     "thr": 0.9354623358337583,
+     "pw": 0.9936154149596207,
+     "era": "2021to2023",
+     "release": "v1.1"
+    },
+    {
+     "thr": 0.9423280952088073,
+     "pw": 0.9856696432553466,
+     "era": "2021to2023",
+     "release": "v1.1"
+    },
+    {
+     "thr": 0.9488789017612876,
+     "pw": 0.9952094411339266,
+     "era": "2021to2023",
+     "release": "v1.1"
+    },
+    {
+     "thr": 0.9500769055866893,
+     "pw": 0.995020536999481,
+     "era": "2021to2023",
+     "release": "v1.1"
+    },
+    {
+     "thr": 0.9574282899582031,
+     "pw": 1.0177161277962052,
+     "era": "2021to2023",
+     "release": "v1.1"
+    },
+    {
+     "thr": 0.9609248252129818,
+     "pw": 0.9335412948493249,
+     "era": "2021to2023",
+     "release": "v1.1"
+    },
+    {
+     "thr": 0.9649582430885928,
+     "pw": 1.0248997781986864,
+     "era": "2021to2023",
+     "release": "v1.1"
+    },
+    {
+     "thr": 0.971835237080146,
+     "pw": 1.0117960512513637,
+     "era": "2021to2023",
+     "release": "v1.1"
+    },
+    {
+     "thr": 0.9721443139287688,
+     "pw": 0.9973488085386126,
+     "era": "2021to2023",
+     "release": "v1.1"
+    },
+    {
+     "thr": 0.9721480233943648,
+     "pw": 1.0066890567590407,
+     "era": "2021to2023",
+     "release": "v1.1"
+    },
+    {
+     "thr": 0.9741829496917338,
+     "pw": 0.9919495648803675,
+     "era": "2021to2023",
+     "release": "v1.1"
+    },
+    {
+     "thr": 0.9746565492675645,
+     "pw": 0.9737323194070013,
+     "era": "2021to2023",
+     "release": "v1.1"
+    },
+    {
+     "thr": 0.9752955634182856,
+     "pw": 1.0624721078527606,
+     "era": "2021to2023",
+     "release": "v1.1"
+    },
+    {
+     "thr": 0.9755297798174621,
+     "pw": 1.0961404071378558,
+     "era": "2021to2023",
+     "release": "v1.1"
+    },
+    {
+     "thr": 0.9870142748127806,
+     "pw": 0.994758049747388,
+     "era": "2021to2023",
+     "release": "v1.1"
+    },
+    {
+     "thr": 0.9895270227419742,
+     "pw": 1.0040679162162554,
+     "era": "2021to2023",
+     "release": "v1.1"
+    },
+    {
+     "thr": 0.9955887153350755,
+     "pw": 0.9924046856936196,
+     "era": "2021to2023",
+     "release": "v1.1"
+    },
+    {
+     "thr": 0.4064532206511729,
+     "pw": 0.9009625249950498,
+     "era": "2021to2023",
+     "release": "v2.0"
+    },
+    {
+     "thr": 0.5017612671757002,
+     "pw": 0.7586584622002371,
+     "era": "2021to2023",
+     "release": "v2.0"
+    },
+    {
+     "thr": 0.5243738132359772,
+     "pw": 0.9857894655617767,
+     "era": "2021to2023",
+     "release": "v2.0"
+    },
+    {
+     "thr": 0.544127724654979,
+     "pw": 0.7497620400291353,
+     "era": "2021to2023",
+     "release": "v2.0"
+    },
+    {
+     "thr": 0.6131097149724292,
+     "pw": 0.9223726205552829,
+     "era": "2021to2023",
+     "release": "v2.0"
+    },
+    {
+     "thr": 0.6484050481963629,
+     "pw": 0.9968404149575674,
+     "era": "2021to2023",
+     "release": "v2.0"
+    },
+    {
+     "thr": 0.6594522843451983,
+     "pw": 0.9390688859387194,
+     "era": "2021to2023",
+     "release": "v2.0"
+    },
+    {
+     "thr": 0.6899946858144722,
+     "pw": 0.9865521531463494,
+     "era": "2021to2023",
+     "release": "v2.0"
+    },
+    {
+     "thr": 0.6938274202235087,
+     "pw": 0.9935168361142538,
+     "era": "2021to2023",
+     "release": "v2.0"
+    },
+    {
+     "thr": 0.7503428902090579,
+     "pw": 0.903713813564285,
+     "era": "2021to2023",
+     "release": "v2.0"
+    },
+    {
+     "thr": 0.7774598706833601,
+     "pw": 0.8188981926524386,
+     "era": "2021to2023",
+     "release": "v2.0"
+    },
+    {
+     "thr": 0.8009481046922367,
+     "pw": 0.9887285026534479,
+     "era": "2021to2023",
+     "release": "v2.0"
+    },
+    {
+     "thr": 0.809129516081711,
+     "pw": 0.8743943807232079,
+     "era": "2021to2023",
+     "release": "v2.0"
+    },
+    {
+     "thr": 0.821193343689632,
+     "pw": 1.0141222172168276,
+     "era": "2021to2023",
+     "release": "v2.0"
+    },
+    {
+     "thr": 0.824548305375474,
+     "pw": 0.9970274887823168,
+     "era": "2021to2023",
+     "release": "v2.0"
+    },
+    {
+     "thr": 0.8316169898573815,
+     "pw": 0.9994368572185954,
+     "era": "2021to2023",
+     "release": "v2.0"
+    },
+    {
+     "thr": 0.8447331413647626,
+     "pw": 0.9924559712210169,
+     "era": "2021to2023",
+     "release": "v2.0"
+    },
+    {
+     "thr": 0.8497978343748898,
+     "pw": 0.8801753865015217,
+     "era": "2021to2023",
+     "release": "v2.0"
+    },
+    {
+     "thr": 0.8567991000588537,
+     "pw": 1.0022713464748503,
+     "era": "2021to2023",
+     "release": "v2.0"
+    },
+    {
+     "thr": 0.8648740571794409,
+     "pw": 0.9049437242669321,
+     "era": "2021to2023",
+     "release": "v2.0"
+    },
+    {
+     "thr": 0.866821006949346,
+     "pw": 0.9531857748291943,
+     "era": "2021to2023",
+     "release": "v2.0"
+    },
+    {
+     "thr": 0.8694848203314652,
+     "pw": 1.0677415446219423,
+     "era": "2021to2023",
+     "release": "v2.0"
+    },
+    {
+     "thr": 0.8724622404650048,
+     "pw": 1.00201707478119,
+     "era": "2021to2023",
+     "release": "v2.0"
+    },
+    {
+     "thr": 0.8729473841081192,
+     "pw": 1.0048077941431721,
+     "era": "2021to2023",
+     "release": "v2.0"
+    },
+    {
+     "thr": 0.8765309264918391,
+     "pw": 1.1209938758303393,
+     "era": "2021to2023",
+     "release": "v2.0"
+    },
+    {
+     "thr": 0.8765355877503771,
+     "pw": 1.019444512989989,
+     "era": "2021to2023",
+     "release": "v2.0"
+    },
+    {
+     "thr": 0.8818148017503551,
+     "pw": 0.9881471783868999,
+     "era": "2021to2023",
+     "release": "v2.0"
+    },
+    {
+     "thr": 0.8922045920504957,
+     "pw": 1.1504071178004318,
+     "era": "2021to2023",
+     "release": "v2.0"
+    },
+    {
+     "thr": 0.893902081501026,
+     "pw": 0.9483777325782022,
+     "era": "2021to2023",
+     "release": "v2.0"
+    },
+    {
+     "thr": 0.8974477541893271,
+     "pw": 0.9748251541209878,
+     "era": "2021to2023",
+     "release": "v2.0"
+    },
+    {
+     "thr": 0.8985257785370826,
+     "pw": 0.9593653741330063,
+     "era": "2021to2023",
+     "release": "v2.0"
+    },
+    {
+     "thr": 0.9063108588012169,
+     "pw": 0.9665674086849037,
+     "era": "2021to2023",
+     "release": "v2.0"
+    },
+    {
+     "thr": 0.9130721914752701,
+     "pw": 1.0113777955759218,
+     "era": "2021to2023",
+     "release": "v2.0"
+    },
+    {
+     "thr": 0.9151781075918511,
+     "pw": 1.0086900313986837,
+     "era": "2021to2023",
+     "release": "v2.0"
+    },
+    {
+     "thr": 0.9177835725392521,
+     "pw": 0.9777867740178802,
+     "era": "2021to2023",
+     "release": "v2.0"
+    },
+    {
+     "thr": 0.9270789588368131,
+     "pw": 1.020327479671647,
+     "era": "2021to2023",
+     "release": "v2.0"
+    },
+    {
+     "thr": 0.9302453611105611,
+     "pw": 0.9685219841458338,
+     "era": "2021to2023",
+     "release": "v2.0"
+    },
+    {
+     "thr": 0.9305956588650403,
+     "pw": 0.9925807106491672,
+     "era": "2021to2023",
+     "release": "v2.0"
+    },
+    {
+     "thr": 0.935273342240743,
+     "pw": 1.018085182112582,
+     "era": "2021to2023",
+     "release": "v2.0"
+    },
+    {
+     "thr": 0.9415388309613306,
+     "pw": 1.0148904795637397,
+     "era": "2021to2023",
+     "release": "v2.0"
+    },
+    {
+     "thr": 0.9437611743429357,
+     "pw": 1.0170141486278312,
+     "era": "2021to2023",
+     "release": "v2.0"
+    },
+    {
+     "thr": 0.9496528917623562,
+     "pw": 0.9866589320198252,
+     "era": "2021to2023",
+     "release": "v2.0"
+    },
+    {
+     "thr": 0.9547038635720351,
+     "pw": 1.0329176476926365,
+     "era": "2021to2023",
+     "release": "v2.0"
+    },
+    {
+     "thr": 0.9551235342133031,
+     "pw": 0.9930599501298129,
+     "era": "2021to2023",
+     "release": "v2.0"
+    },
+    {
+     "thr": 0.9576777909908486,
+     "pw": 1.00593277207513,
+     "era": "2021to2023",
+     "release": "v2.0"
+    },
+    {
+     "thr": 0.9593710891061535,
+     "pw": 0.99536195924641,
+     "era": "2021to2023",
+     "release": "v2.0"
+    },
+    {
+     "thr": 0.9593723252496434,
+     "pw": 0.9738646874666748,
+     "era": "2021to2023",
+     "release": "v2.0"
+    },
+    {
+     "thr": 0.9607548376088314,
+     "pw": 1.0095087275997052,
+     "era": "2021to2023",
+     "release": "v2.0"
+    },
+    {
+     "thr": 0.9637715174937143,
+     "pw": 0.9815890098278591,
+     "era": "2021to2023",
+     "release": "v2.0"
+    },
+    {
+     "thr": 0.96491349019259,
+     "pw": 1.0897983648902725,
+     "era": "2021to2023",
+     "release": "v2.0"
+    },
+    {
+     "thr": 0.965778843765048,
+     "pw": 0.9992223047598281,
+     "era": "2021to2023",
+     "release": "v2.0"
+    },
+    {
+     "thr": 0.9694275203677429,
+     "pw": 0.9790927126942762,
+     "era": "2021to2023",
+     "release": "v2.0"
+    },
+    {
+     "thr": 0.9698181417392263,
+     "pw": 1.0638241361779075,
+     "era": "2021to2023",
+     "release": "v2.0"
+    },
+    {
+     "thr": 0.9740544442427914,
+     "pw": 0.9858521390858321,
+     "era": "2021to2023",
+     "release": "v2.0"
+    },
+    {
+     "thr": 0.9776652447593152,
+     "pw": 0.9953789077427946,
+     "era": "2021to2023",
+     "release": "v2.0"
+    },
+    {
+     "thr": 0.9822197915038954,
+     "pw": 1.0058371209833925,
+     "era": "2021to2023",
+     "release": "v2.0"
+    },
+    {
+     "thr": 0.9858989668241523,
+     "pw": 0.996695433812583,
+     "era": "2021to2023",
+     "release": "v2.0"
+    },
+    {
+     "thr": 0.9873695941050525,
+     "pw": 0.9910560858127577,
+     "era": "2021to2023",
+     "release": "v2.0"
+    },
+    {
+     "thr": 0.994859952620787,
+     "pw": 1.0026486008681479,
+     "era": "2021to2023",
+     "release": "v2.0"
+    },
+    {
+     "thr": 1.0137979996039774,
+     "pw": 1.1551676122443983,
+     "era": "2021to2023",
+     "release": "v2.0"
+    },
+    {
+     "thr": 0.5064175872511039,
+     "pw": 0.7513023580912629,
+     "era": "2021to2023",
+     "release": "v2.1"
+    },
+    {
+     "thr": 0.5852569906041402,
+     "pw": 0.8548195921190956,
+     "era": "2021to2023",
+     "release": "v2.1"
+    },
+    {
+     "thr": 0.6034762359088388,
+     "pw": 0.8686550861256063,
+     "era": "2021to2023",
+     "release": "v2.1"
+    },
+    {
+     "thr": 0.6257319234176971,
+     "pw": 1.007445258237498,
+     "era": "2021to2023",
+     "release": "v2.1"
+    },
+    {
+     "thr": 0.6716416171501806,
+     "pw": 0.8494847925012889,
+     "era": "2021to2023",
+     "release": "v2.1"
+    },
+    {
+     "thr": 0.6996896921264624,
+     "pw": 0.8365518040403326,
+     "era": "2021to2023",
+     "release": "v2.1"
+    },
+    {
+     "thr": 0.7322185334815864,
+     "pw": 1.0259679332551648,
+     "era": "2021to2023",
+     "release": "v2.1"
+    },
+    {
+     "thr": 0.7568589114230213,
+     "pw": 1.0033800753573345,
+     "era": "2021to2023",
+     "release": "v2.1"
+    },
+    {
+     "thr": 0.7830699334592579,
+     "pw": 0.8494215968380975,
+     "era": "2021to2023",
+     "release": "v2.1"
+    },
+    {
+     "thr": 0.793310775006667,
+     "pw": 0.9415453900688575,
+     "era": "2021to2023",
+     "release": "v2.1"
+    },
+    {
+     "thr": 0.7940537855423929,
+     "pw": 1.0067709259075428,
+     "era": "2021to2023",
+     "release": "v2.1"
+    },
+    {
+     "thr": 0.8573911692050975,
+     "pw": 0.9299808133021549,
+     "era": "2021to2023",
+     "release": "v2.1"
+    },
+    {
+     "thr": 0.867963080537454,
+     "pw": 1.0007873747011218,
+     "era": "2021to2023",
+     "release": "v2.1"
+    },
+    {
+     "thr": 0.8757020254033643,
+     "pw": 0.955784651119409,
+     "era": "2021to2023",
+     "release": "v2.1"
+    },
+    {
+     "thr": 0.8894264336682397,
+     "pw": 0.9883696001653531,
+     "era": "2021to2023",
+     "release": "v2.1"
+    },
+    {
+     "thr": 0.8900813295615276,
+     "pw": 0.9248646148289631,
+     "era": "2021to2023",
+     "release": "v2.1"
+    },
+    {
+     "thr": 0.8957063889094619,
+     "pw": 0.9802389202335211,
+     "era": "2021to2023",
+     "release": "v2.1"
+    },
+    {
+     "thr": 0.8962356865523085,
+     "pw": 1.0214138297010416,
+     "era": "2021to2023",
+     "release": "v2.1"
+    },
+    {
+     "thr": 0.901412135070652,
+     "pw": 0.9644276304185551,
+     "era": "2021to2023",
+     "release": "v2.1"
+    },
+    {
+     "thr": 0.9052190338189252,
+     "pw": 1.018536418543538,
+     "era": "2021to2023",
+     "release": "v2.1"
+    },
+    {
+     "thr": 0.9056806031280017,
+     "pw": 1.0169619410728918,
+     "era": "2021to2023",
+     "release": "v2.1"
+    },
+    {
+     "thr": 0.9075853505040992,
+     "pw": 1.0125386207723877,
+     "era": "2021to2023",
+     "release": "v2.1"
+    },
+    {
+     "thr": 0.9162405421881163,
+     "pw": 1.0018020110771524,
+     "era": "2021to2023",
+     "release": "v2.1"
+    },
+    {
+     "thr": 0.9406414147583654,
+     "pw": 1.018450414089063,
+     "era": "2021to2023",
+     "release": "v2.1"
+    },
+    {
+     "thr": 0.942923794045378,
+     "pw": 1.0203797032303783,
+     "era": "2021to2023",
+     "release": "v2.1"
+    },
+    {
+     "thr": 0.9452944173520634,
+     "pw": 1.0026058291344488,
+     "era": "2021to2023",
+     "release": "v2.1"
+    },
+    {
+     "thr": 0.946171750932031,
+     "pw": 0.9715888438173161,
+     "era": "2021to2023",
+     "release": "v2.1"
+    },
+    {
+     "thr": 0.9523210276623626,
+     "pw": 1.0928132410722504,
+     "era": "2021to2023",
+     "release": "v2.1"
+    },
+    {
+     "thr": 0.9672568828114156,
+     "pw": 1.1239374328737584,
+     "era": "2021to2023",
+     "release": "v2.1"
+    },
+    {
+     "thr": 0.9746125270241467,
+     "pw": 1.0526469768301532,
+     "era": "2021to2023",
+     "release": "v2.1"
+    },
+    {
+     "thr": 0.9865052090831888,
+     "pw": 0.9958391899235176,
+     "era": "2021to2023",
+     "release": "v2.1"
+    },
+    {
+     "thr": 0.9888459311717628,
+     "pw": 1.0201758348786136,
+     "era": "2021to2023",
+     "release": "v2.1"
+    },
+    {
+     "thr": 1.0413606791325771,
+     "pw": 1.1374011238165658,
+     "era": "2021to2023",
+     "release": "v2.1"
+    },
+    {
+     "thr": 1.0543961547924503,
+     "pw": 1.0592152874609164,
+     "era": "2021to2023",
+     "release": "v2.1"
+    },
+    {
+     "thr": 0.4311634922260339,
+     "pw": 0.7913202803389973,
+     "era": "2021to2023",
+     "release": "v3.0"
+    },
+    {
+     "thr": 0.492667909468046,
+     "pw": 0.8643693786719271,
+     "era": "2021to2023",
+     "release": "v3.0"
+    },
+    {
+     "thr": 0.6658333777044175,
+     "pw": 0.8513294327219686,
+     "era": "2021to2023",
+     "release": "v3.0"
+    },
+    {
+     "thr": 0.6794910993341486,
+     "pw": 0.9972470367743401,
+     "era": "2021to2023",
+     "release": "v3.0"
+    },
+    {
+     "thr": 0.7467656580377727,
+     "pw": 0.943136280500951,
+     "era": "2021to2023",
+     "release": "v3.0"
+    },
+    {
+     "thr": 0.7723950403407644,
+     "pw": 0.8575453039778675,
+     "era": "2021to2023",
+     "release": "v3.0"
+    },
+    {
+     "thr": 0.7947110897638656,
+     "pw": 1.0172698509244462,
+     "era": "2021to2023",
+     "release": "v3.0"
+    },
+    {
+     "thr": 0.8420080466778751,
+     "pw": 1.021037762888598,
+     "era": "2021to2023",
+     "release": "v3.0"
+    },
+    {
+     "thr": 0.8604873387482083,
+     "pw": 0.9147609089585793,
+     "era": "2021to2023",
+     "release": "v3.0"
+    },
+    {
+     "thr": 0.8793012496740903,
+     "pw": 0.9376555568183175,
+     "era": "2021to2023",
+     "release": "v3.0"
+    },
+    {
+     "thr": 0.8870041064491613,
+     "pw": 1.0117171834338323,
+     "era": "2021to2023",
+     "release": "v3.0"
+    },
+    {
+     "thr": 0.8904536244198967,
+     "pw": 0.961652389730886,
+     "era": "2021to2023",
+     "release": "v3.0"
+    },
+    {
+     "thr": 0.9233081392221206,
+     "pw": 0.9289201371465824,
+     "era": "2021to2023",
+     "release": "v3.0"
+    },
+    {
+     "thr": 0.9376227980037688,
+     "pw": 1.0256217497278564,
+     "era": "2021to2023",
+     "release": "v3.0"
+    },
+    {
+     "thr": 0.942277571914276,
+     "pw": 0.9665595069330262,
+     "era": "2021to2023",
+     "release": "v3.0"
+    },
+    {
+     "thr": 0.9454269797863439,
+     "pw": 0.9784678363580862,
+     "era": "2021to2023",
+     "release": "v3.0"
+    },
+    {
+     "thr": 0.95084452885014,
+     "pw": 1.088819184273785,
+     "era": "2021to2023",
+     "release": "v3.0"
+    },
+    {
+     "thr": 0.9524562469741139,
+     "pw": 0.9680304647512854,
+     "era": "2021to2023",
+     "release": "v3.0"
+    },
+    {
+     "thr": 0.954610470633478,
+     "pw": 0.9573741022509233,
+     "era": "2021to2023",
+     "release": "v3.0"
+    },
+    {
+     "thr": 0.958700586740347,
+     "pw": 0.9950099079089304,
+     "era": "2021to2023",
+     "release": "v3.0"
+    },
+    {
+     "thr": 0.9655845550805902,
+     "pw": 0.9866613355000158,
+     "era": "2021to2023",
+     "release": "v3.0"
+    },
+    {
+     "thr": 0.9668760638232738,
+     "pw": 0.9882253993728451,
+     "era": "2021to2023",
+     "release": "v3.0"
+    },
+    {
+     "thr": 0.970108425345668,
+     "pw": 0.9955394633493054,
+     "era": "2021to2023",
+     "release": "v3.0"
+    },
+    {
+     "thr": 0.9718449451160492,
+     "pw": 0.9818675404982418,
+     "era": "2021to2023",
+     "release": "v3.0"
+    },
+    {
+     "thr": 0.9725311643532843,
+     "pw": 0.9924769819884274,
+     "era": "2021to2023",
+     "release": "v3.0"
+    },
+    {
+     "thr": 0.9737003002081533,
+     "pw": 0.9749304689100966,
+     "era": "2021to2023",
+     "release": "v3.0"
+    },
+    {
+     "thr": 0.9952134367715062,
+     "pw": 1.008886833776035,
+     "era": "2021to2023",
+     "release": "v3.0"
+    },
+    {
+     "thr": 1.0551139387726942,
+     "pw": 1.0285914182082017,
+     "era": "2021to2023",
+     "release": "v3.0"
+    },
+    {
+     "thr": 0.6885923137830922,
+     "pw": 1.0019478057680382,
+     "era": "2021to2023",
+     "release": "v3.1"
+    },
+    {
+     "thr": 0.7592891159837285,
+     "pw": 1.0066810522406087,
+     "era": "2021to2023",
+     "release": "v3.1"
+    },
+    {
+     "thr": 0.7688116705779021,
+     "pw": 0.9881868254101129,
+     "era": "2021to2023",
+     "release": "v3.1"
+    },
+    {
+     "thr": 0.7847523510507805,
+     "pw": 1.0368524903818062,
+     "era": "2021to2023",
+     "release": "v3.1"
+    },
+    {
+     "thr": 0.7911859326092415,
+     "pw": 0.9963408236629356,
+     "era": "2021to2023",
+     "release": "v3.1"
+    },
+    {
+     "thr": 0.8135518021210123,
+     "pw": 1.0320046307941635,
+     "era": "2021to2023",
+     "release": "v3.1"
+    },
+    {
+     "thr": 0.8294908084866223,
+     "pw": 0.9415332892233073,
+     "era": "2021to2023",
+     "release": "v3.1"
+    },
+    {
+     "thr": 0.8326376084889361,
+     "pw": 1.0986750649731791,
+     "era": "2021to2023",
+     "release": "v3.1"
+    },
+    {
+     "thr": 0.842571006783209,
+     "pw": 1.0176515965564983,
+     "era": "2021to2023",
+     "release": "v3.1"
+    },
+    {
+     "thr": 0.8702898049180814,
+     "pw": 0.9981206915691038,
+     "era": "2021to2023",
+     "release": "v3.1"
+    },
+    {
+     "thr": 0.8708529202383964,
+     "pw": 0.9199744318884732,
+     "era": "2021to2023",
+     "release": "v3.1"
+    },
+    {
+     "thr": 0.8919628797198347,
+     "pw": 1.0056148604394688,
+     "era": "2021to2023",
+     "release": "v3.1"
+    },
+    {
+     "thr": 0.8921349629104257,
+     "pw": 1.0293144922984034,
+     "era": "2021to2023",
+     "release": "v3.1"
+    },
+    {
+     "thr": 0.892699176754676,
+     "pw": 1.0477381384288236,
+     "era": "2021to2023",
+     "release": "v3.1"
+    },
+    {
+     "thr": 0.9381100219972556,
+     "pw": 1.0410644835658536,
+     "era": "2021to2023",
+     "release": "v3.1"
+    },
+    {
+     "thr": 0.953105922379378,
+     "pw": 0.9713009889963811,
+     "era": "2021to2023",
+     "release": "v3.1"
+    },
+    {
+     "thr": 0.9548497243322959,
+     "pw": 0.9905434287935122,
+     "era": "2021to2023",
+     "release": "v3.1"
+    },
+    {
+     "thr": 0.9587545976455757,
+     "pw": 0.9762360344914212,
+     "era": "2021to2023",
+     "release": "v3.1"
+    },
+    {
+     "thr": 0.9623367224547428,
+     "pw": 0.9705742107365237,
+     "era": "2021to2023",
+     "release": "v3.1"
+    },
+    {
+     "thr": 0.9632302866589536,
+     "pw": 0.9972196659741448,
+     "era": "2021to2023",
+     "release": "v3.1"
+    },
+    {
+     "thr": 0.9711080431457458,
+     "pw": 0.9932637533230537,
+     "era": "2021to2023",
+     "release": "v3.1"
+    },
+    {
+     "thr": 0.9713179189724549,
+     "pw": 0.9943701853532361,
+     "era": "2021to2023",
+     "release": "v3.1"
+    },
+    {
+     "thr": 0.6477893349702373,
+     "pw": 1.079760819833727,
+     "era": "2024on",
+     "release": "v4.0"
+    },
+    {
+     "thr": 0.768383239638502,
+     "pw": 0.9936722983742429,
+     "era": "2024on",
+     "release": "v4.0"
+    },
+    {
+     "thr": 0.7889232395690055,
+     "pw": 1.0447666888436602,
+     "era": "2024on",
+     "release": "v4.0"
+    },
+    {
+     "thr": 0.8272570191524716,
+     "pw": 0.9001229235195957,
+     "era": "2024on",
+     "release": "v4.0"
+    },
+    {
+     "thr": 0.837928181736875,
+     "pw": 1.009009328704815,
+     "era": "2024on",
+     "release": "v4.0"
+    },
+    {
+     "thr": 0.8404038927163628,
+     "pw": 1.003294147252751,
+     "era": "2024on",
+     "release": "v4.0"
+    },
+    {
+     "thr": 0.8444157834410232,
+     "pw": 1.014875759946737,
+     "era": "2024on",
+     "release": "v4.0"
+    },
+    {
+     "thr": 0.855217733632124,
+     "pw": 0.8921992726189443,
+     "era": "2024on",
+     "release": "v4.0"
+    },
+    {
+     "thr": 0.8617434694628403,
+     "pw": 0.9965653621981682,
+     "era": "2024on",
+     "release": "v4.0"
+    },
+    {
+     "thr": 0.8702025549431521,
+     "pw": 0.9984142590522098,
+     "era": "2024on",
+     "release": "v4.0"
+    },
+    {
+     "thr": 0.8726527460253748,
+     "pw": 1.046689320303102,
+     "era": "2024on",
+     "release": "v4.0"
+    },
+    {
+     "thr": 0.8761561627333954,
+     "pw": 0.9644129876497961,
+     "era": "2024on",
+     "release": "v4.0"
+    },
+    {
+     "thr": 0.8818934493440234,
+     "pw": 1.0034934334659718,
+     "era": "2024on",
+     "release": "v4.0"
+    },
+    {
+     "thr": 0.8825202683347656,
+     "pw": 0.9056128494911261,
+     "era": "2024on",
+     "release": "v4.0"
+    },
+    {
+     "thr": 0.8859709299832783,
+     "pw": 1.029057826767957,
+     "era": "2024on",
+     "release": "v4.0"
+    },
+    {
+     "thr": 0.902299498791036,
+     "pw": 1.0357438920692073,
+     "era": "2024on",
+     "release": "v4.0"
+    },
+    {
+     "thr": 0.9096998736561062,
+     "pw": 0.9449130604977712,
+     "era": "2024on",
+     "release": "v4.0"
+    },
+    {
+     "thr": 0.9486035246385333,
+     "pw": 0.9723159850897115,
+     "era": "2024on",
+     "release": "v4.0"
+    },
+    {
+     "thr": 0.9730100996749883,
+     "pw": 0.9823271904879196,
+     "era": "2024on",
+     "release": "v4.0"
+    },
+    {
+     "thr": 0.7694587075866764,
+     "pw": 0.9465550307887298,
+     "era": "2024on",
+     "release": "v4.1"
+    },
+    {
+     "thr": 0.8340106289419299,
+     "pw": 1.0118869612115275,
+     "era": "2024on",
+     "release": "v4.1"
+    },
+    {
+     "thr": 0.8553699827655122,
+     "pw": 1.001861080315211,
+     "era": "2024on",
+     "release": "v4.1"
+    },
+    {
+     "thr": 0.8631816825292953,
+     "pw": 1.0120628258889852,
+     "era": "2024on",
+     "release": "v4.1"
+    },
+    {
+     "thr": 0.8889562601249711,
+     "pw": 0.9936066318983419,
+     "era": "2024on",
+     "release": "v4.1"
+    },
+    {
+     "thr": 0.8934227204007146,
+     "pw": 0.9889620517737554,
+     "era": "2024on",
+     "release": "v4.1"
+    },
+    {
+     "thr": 0.9149334378377095,
+     "pw": 1.0206776997965865,
+     "era": "2024on",
+     "release": "v4.1"
+    },
+    {
+     "thr": 0.9175094930591732,
+     "pw": 1.0048904623879018,
+     "era": "2024on",
+     "release": "v4.1"
+    },
+    {
+     "thr": 0.9261201571478972,
+     "pw": 0.9649096545755713,
+     "era": "2024on",
+     "release": "v4.1"
+    },
+    {
+     "thr": 0.9287395458878621,
+     "pw": 1.0032645686966344,
+     "era": "2024on",
+     "release": "v4.1"
+    },
+    {
+     "thr": 0.9625814270565066,
+     "pw": 0.9845587925346724,
+     "era": "2024on",
+     "release": "v4.1"
+    },
+    {
+     "thr": 0.7099136517652203,
+     "pw": 1.0218093857235193,
+     "era": "2024on",
+     "release": "v5.0"
+    },
+    {
+     "thr": 0.9215033044605715,
+     "pw": 1.0003186286484147,
+     "era": "2024on",
+     "release": "v5.0"
+    },
+    {
+     "thr": 0.9316391022344607,
+     "pw": 1.0085247044631005,
+     "era": "2024on",
+     "release": "v5.0"
+    },
+    {
+     "thr": 1.0052133760333657,
+     "pw": 1.0075899133670718,
+     "era": "2024on",
+     "release": "v5.0"
+    },
+    {
+     "thr": 1.0058573034661236,
+     "pw": 1.0213981303204356,
+     "era": "2024on",
+     "release": "v5.0"
+    },
+    {
+     "thr": 0.7629542303205038,
+     "pw": 0.9670855424578035,
+     "era": "2024on",
+     "release": "v5.1"
+    },
+    {
+     "thr": 0.8756736526946107,
+     "pw": 0.9549614331870799,
+     "era": "2024on",
+     "release": "v5.1"
+    },
+    {
+     "thr": 0.8955467599642583,
+     "pw": 0.99192874352862,
+     "era": "2024on",
+     "release": "v5.1"
+    },
+    {
+     "thr": 0.963562953677521,
+     "pw": 1.0039670094570579,
+     "era": "2024on",
+     "release": "v5.1"
+    },
+    {
+     "thr": 0.963996346286525,
+     "pw": 1.0032408018297596,
+     "era": "2024on",
+     "release": "v5.1"
+    }
+   ],
+   "kind": "derived",
+   "n": 250,
+   "filter": "division=='closed', has_power True, power_unit=='watts', scenario Server or Offline; pair key (release, organization, system_name, public_id, canonical_model); rows whose key+scenario repeats are dropped; pairs whose four measured values repeat within (release, organization, system_name) are -99/-99.9 accuracy-target twins of one run and kept once; throughput ratio >= 0.01",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "note": "plotted values for Fig. 5b; names withheld"
+  },
+  "so_sens_no_interactive_models": {
+   "value": {
+    "n": 249,
+    "thr_median": 0.899,
+    "pw_median": 0.997,
+    "thr_q25": 0.844,
+    "thr_q75": 0.955,
+    "pw_q25": 0.969,
+    "pw_q75": 1.012,
+    "thr_p10": 0.744,
+    "thr_p90": 0.974,
+    "pw_p10": 0.907,
+    "pw_p90": 1.036
+   },
+   "kind": "derived",
+   "n": 249,
+   "filter": "plotted pairs without 'interactive' in canonical_model",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "so_slope_power_on_throughput": {
+   "value": {
+    "pooled_thr_ge_0.3": {
+     "n": 250,
+     "theil_sen_slope": 0.159,
+     "ci95": [
+      0.089,
+      0.235
+     ],
+     "ols_slope": 0.27
+    },
+    "2021to2023": {
+     "n": 210,
+     "theil_sen_slope": 0.194,
+     "ci95": [
+      0.118,
+      0.284
+     ],
+     "ols_slope": 0.293
+    },
+    "2024on": {
+     "n": 40,
+     "theil_sen_slope": -0.017,
+     "ci95": [
+      -0.164,
+      0.134
+     ],
+     "ols_slope": -0.057
+    }
+   },
+   "kind": "modeled",
+   "filter": "slope of power ratio on throughput ratio, pairs with throughput ratio >= 0.3",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "note": "MODELED. Not drawn in Fig. 5b. A slope near 0 means power did not fall with Server load; the range of throughput ratios is narrow, so the slope is weakly identified"
+  },
+  "maxq_pairs": {
+   "value": {
+    "pairs": 363,
+    "nonmaxq_side_with_power": 0,
+    "pairs_dedup": 309,
+    "ratio_median_dedup": 0.833,
+    "organizations": 4
+   },
+   "kind": "derived",
+   "n": 309,
+   "filter": "division=='closed' and track=='datacenter' (exact; the 12 v5.0 'datacenter,edge' rows are excluded); Offline/Server; MaxQ = system_name contains 'MaxQ' and has_power; MaxP = best result of non-MaxQ rows with the same (release, organization, accelerator, total_accelerators, canonical_model, scenario); dedup drops pairs repeating (release, org, accelerator, total, scenario, MaxQ value, MaxP value)",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "note": "unit = one MaxQ match key (its best metered MaxQ result), not one MaxQ row; nonmaxq_side_with_power = matched MaxP configurations that also carry power; the row-level reading is maxq_pairs_per_row"
+  },
+  "maxq_pairs_per_row": {
+   "value": {
+    "pairs": 379,
+    "nonmaxq_side_with_power": 0,
+    "pairs_dedup": 321,
+    "ratio_median_dedup": 0.833,
+    "organizations": 4
+   },
+   "kind": "derived",
+   "n": 321,
+   "filter": "division=='closed' and track=='datacenter' (exact; the 12 v5.0 'datacenter,edge' rows are excluded); Offline/Server; every metered MaxQ row (not one per key) matched to the best non-MaxQ row with the same (release, organization, accelerator, total_accelerators, canonical_model, scenario); missing accelerator/model strings kept as their own value; same dedup as maxq_pairs",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "note": "the two readings differ in N only; the median and the zero metered non-MaxQ sides agree. The paper quotes no MaxQ pair count"
+  },
+  "maxq_hw_keys_metered_both": {
+   "value": {
+    "maxq_metered_hw_keys": 28,
+    "nonmaxq_metered_hw_keys": 26,
+    "metered_in_both": 0
+   },
+   "kind": "count",
+   "filter": "division=='closed' and track=='datacenter' (exact; the 12 v5.0 'datacenter,edge' rows are excluded); Offline/Server; hardware key (release, organization, accelerator, total_accelerators); counts keys with a metered MaxQ-named row, a metered non-MaxQ row, and both",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "ep_power_descriptors": {
+   "value": {
+    "files": 14,
+    "distinct_systems": 8,
+    "methods": {
+     "component_sum": 8,
+     "node_scaling": 6
+    },
+    "measured": 0
+   },
+   "kind": "count",
+   "filter": "one entry per system_power.json in the v1.0 harvest",
+   "source": "endpoints/endpoints_v1.0_system_power.json"
+  },
+  "ep_largest_system": {
+   "value": {
+    "accelerators": 72,
+    "methods": [
+     "component_sum"
+    ],
+    "descriptor_files": 2
+   },
+   "kind": "rated",
+   "filter": "accelerators = sum over node sets of nodes_provisioned x accelerator count_per_node",
+   "source": "endpoints/endpoints_v1.0_system_power.json",
+   "note": "power for this system is a provisioned (rated) value from the component-sum rule; nothing is metered"
+  },
+  "ep_curves": {
+   "value": {
+    "curves": 14,
+    "points": 137,
+    "points_per_curve_min": 7,
+    "points_per_curve_max": 16,
+    "concurrency_span_min": 24.0,
+    "concurrency_span_max": 1325.176,
+    "curves_with_one_power_method": 14
+   },
+   "kind": "count",
+   "filter": "curve = (submission_package, system); span = max/min concurrency on a curve",
+   "source": "endpoints/mlperf_endpoints_v1.0_public.csv"
+  },
+  "ep_point_power_columns": {
+   "value": [
+    "power_method"
+   ],
+   "kind": "count",
+   "source": "endpoints/mlperf_endpoints_v1.0_public.csv",
+   "note": "the only power-related column is the method label; no per-point watts or energy field"
+  },
+  "ep_power_files": {
+   "value": {
+    "power_files_total": 15,
+    "system_level_under_results": 14,
+    "inside_point_directories": 0
+   },
+   "kind": "count",
+   "filter": "files whose name contains 'power'; point directories are results/<system>/<model>/<point>/",
+   "source": "endpoints/endpoints_results_v1.0/ (file tree)",
+   "note": "one extra file sits under src/ (a copy shipped with submission code)"
+  },
+  "ep_cohort_month": {
+   "value": [
+    "2026-11-C0",
+    "2026-11-C1"
+   ],
+   "kind": "metadata",
+   "source": "endpoints/mlperf_endpoints_v1.0_public.csv",
+   "note": "Endpoints v1.0 cohorts carry a year-month only; Fig. 5a places the point at the first of that month"
+  }
+ }
+}

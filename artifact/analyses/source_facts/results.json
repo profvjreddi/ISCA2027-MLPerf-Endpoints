@@ -1,0 +1,545 @@
+{
+  "manifest": {
+    "generated_utc": "2026-12-02T23:08:21+00:00",
+    "script": "artifact/analyses/source_facts/analysis.py",
+    "script_sha256": "852a29b94f8fc8a2132a309b6b23b527f787528e4da7750613cfc0c4efdbd2cc",
+    "code_sha": "04641ef9cdcfb1f8430c9d63ca01e98bb53ccb81",
+    "dirty": true,
+    "command": "cd artifact/analyses/source_facts && /usr/local/bin/python3 analysis.py",
+    "python": "3.14.3",
+    "platform": "macOS-26.4-arm64-arm-64bit-Mach-O",
+    "sources_manifest": {
+      "path": "artifact/sources/ENDPOINTS_REPOS_MANIFEST.json",
+      "sha256": "cc818cfb0bf529aec21d86580ea963cf09114cfab13d067062b0849f598eaf21"
+    },
+    "inputs": {
+      "artifact/sources/mlcommons_endpoints_page_2026-11-24.txt": {
+        "sha256": "1f548318864b35a314ff989a9ae7657d16f01d660d1ad8a77fccaf6095b6e5a5"
+      },
+      "artifact/sources/repo_cache/EP/docs/ENDPOINT_CLIENT.md": {
+        "sha256": "06bb1da21852480ac67191e2e026e81ad320888123ad9344c831b26155224a98"
+      },
+      "artifact/sources/repo_cache/EP/docs/load_generator/DESIGN.md": {
+        "sha256": "03b191eaeba85b552cc0c0ae768681a9d9f4f6d6506f78843f5bf546aab668e6"
+      },
+      "artifact/sources/repo_cache/EP/examples/10_Agentic_Inference/README.md": {
+        "sha256": "f1f1877f115031006d6b10cc3feb1f2c98c215fb1ad7f7137765ed828c273297"
+      },
+      "artifact/sources/repo_cache/POL/endpoints_rules.md": {
+        "sha256": "7feca1bb6e000455a0a36f42c4890dbe6bcd9e4c577aa5e8a1b3ca29938215a6"
+      },
+      "artifact/sources/repo_cache/POL/endpoints_submission_rules.md": {
+        "sha256": "8c9f16781c4fa051b6019185a4d36266a758a98c08236fb6304a9388985c8e54"
+      }
+    }
+  },
+  "results": {
+    "curve_points_min_max": {
+      "value": [
+        7.0,
+        32.0
+      ],
+      "kind": "sourced",
+      "unit": "points",
+      "source": {
+        "repo": "archived page",
+        "commit": null,
+        "file": "artifact/sources/mlcommons_endpoints_page_2026-11-24.txt",
+        "line": 1,
+        "quote": "A submission includes at least 7 and at most 32 points."
+      },
+      "paper": "at least 7 load points, at most 32 (Sec. IV-A)"
+    },
+    "curve_point_cap_rationale": {
+      "value": [
+        32.0
+      ],
+      "kind": "sourced",
+      "unit": "points",
+      "source": {
+        "repo": "https://github.com/mlcommons/endpoints_policies",
+        "commit": "44ae37718c90284000bd596e74b5d6f6a373f2ca",
+        "file": "endpoints_rules.md",
+        "line": 2226,
+        "quote": "The 32-point cap balances comprehensive characterization against review burden"
+      },
+      "paper": "a curve holds at most 32 points, a cap that balances ... (Sec. IV-A)"
+    },
+    "ultra_low_cmin_max": {
+      "value": [
+        1.0,
+        32.0
+      ],
+      "kind": "sourced",
+      "unit": "concurrency",
+      "source": {
+        "repo": "https://github.com/mlcommons/endpoints_policies",
+        "commit": "44ae37718c90284000bd596e74b5d6f6a373f2ca",
+        "file": "endpoints_rules.md",
+        "line": 2024,
+        "quote": "with $1 \\le C_{min} \\le 32$"
+      },
+      "paper": "C_min ... is at most 32 (Sec. IV-A)"
+    },
+    "duration_example_values_flag": {
+      "value": [],
+      "kind": "sourced",
+      "unit": "",
+      "source": {
+        "repo": "https://github.com/mlcommons/endpoints_policies",
+        "commit": "44ae37718c90284000bd596e74b5d6f6a373f2ca",
+        "file": "endpoints_rules.md",
+        "line": 2375,
+        "quote": "Example values — subject to ratification."
+      },
+      "paper": "example values that await ratification (Sec. IV-A)"
+    },
+    "agentic_table_header": {
+      "value": [],
+      "kind": "sourced",
+      "unit": "",
+      "source": {
+        "repo": "https://github.com/mlcommons/endpoints_policies",
+        "commit": "44ae37718c90284000bd596e74b5d6f6a373f2ca",
+        "file": "endpoints_rules.md",
+        "line": 2392,
+        "quote": "For all Agentic benchmarks:"
+      },
+      "paper": "the next two rows are the agentic table"
+    },
+    "agentic_min_duration_low_s": {
+      "value": [
+        1.0,
+        32.0,
+        600.0
+      ],
+      "kind": "sourced",
+      "unit": "s",
+      "source": {
+        "repo": "https://github.com/mlcommons/endpoints_policies",
+        "commit": "44ae37718c90284000bd596e74b5d6f6a373f2ca",
+        "file": "endpoints_rules.md",
+        "line": 2396,
+        "quote": "| 1–32 (inclusive) | 600 seconds |"
+      },
+      "paper": "600 seconds at concurrency 1 to 32 (Sec. IV-A)"
+    },
+    "agentic_min_duration_high_s": {
+      "value": [
+        32.0,
+        2400.0
+      ],
+      "kind": "sourced",
+      "unit": "s",
+      "source": {
+        "repo": "https://github.com/mlcommons/endpoints_policies",
+        "commit": "44ae37718c90284000bd596e74b5d6f6a373f2ca",
+        "file": "endpoints_rules.md",
+        "line": 2397,
+        "quote": "| Greater than 32 | 2400 seconds |"
+      },
+      "paper": "2,400 seconds above 32 (Sec. IV-A)"
+    },
+    "ttft_percentile_v07": {
+      "value": [
+        0.7,
+        95.0
+      ],
+      "kind": "sourced",
+      "unit": "percentile",
+      "source": {
+        "repo": "https://github.com/mlcommons/endpoints_policies",
+        "commit": "44ae37718c90284000bd596e74b5d6f6a373f2ca",
+        "file": "endpoints_rules.md",
+        "line": 1321,
+        "quote": "The historical v0.7 rules used **P95**"
+      },
+      "paper": "where the v0.7 rules used P95 (Sec. IV-A, VI-A)"
+    },
+    "ttft_percentile_v10": {
+      "value": [
+        1.0,
+        90.0
+      ],
+      "kind": "sourced",
+      "unit": "percentile",
+      "source": {
+        "repo": "https://github.com/mlcommons/endpoints_policies",
+        "commit": "44ae37718c90284000bd596e74b5d6f6a373f2ca",
+        "file": "endpoints_rules.md",
+        "line": 1322,
+        "quote": "These v1.0 rules use **P90**"
+      },
+      "paper": "reported at the 90th percentile (Sec. IV-A)"
+    },
+    "model_list_lead_weeks": {
+      "value": [
+        6.0
+      ],
+      "kind": "sourced",
+      "unit": "weeks",
+      "source": {
+        "repo": "https://github.com/mlcommons/endpoints_policies",
+        "commit": "44ae37718c90284000bd596e74b5d6f6a373f2ca",
+        "file": "endpoints_rules.md",
+        "line": 1260,
+        "quote": "at least 6 weeks before the submission round opens"
+      },
+      "paper": "published at least six weeks before a round opens (Sec. IV-B)"
+    },
+    "per_query_tag_min_bits": {
+      "value": [
+        64.0
+      ],
+      "kind": "sourced",
+      "unit": "bits",
+      "source": {
+        "repo": "https://github.com/mlcommons/endpoints_policies",
+        "commit": "44ae37718c90284000bd596e74b5d6f6a373f2ca",
+        "file": "endpoints_rules.md",
+        "line": 898,
+        "quote": "carry at least 64 bits of entropy per query"
+      },
+      "paper": "a per-query tag of at least 64 bits (Sec. IV-C)"
+    },
+    "swe_bench_runs_agentic": {
+      "value": [
+        4.0
+      ],
+      "kind": "sourced",
+      "unit": "runs",
+      "source": {
+        "repo": "https://github.com/mlcommons/endpoints_policies",
+        "commit": "44ae37718c90284000bd596e74b5d6f6a373f2ca",
+        "file": "endpoints_rules.md",
+        "line": 1362,
+        "quote": "| Agentic | **4** | One SWE-bench evaluation per concurrency region"
+      },
+      "paper": "runs SWE-bench exactly four times, once per mandatory concurrency region (Sec. IV-C)"
+    },
+    "drafter_lead_cohorts": {
+      "value": [],
+      "kind": "sourced",
+      "unit": "cohorts",
+      "source": {
+        "repo": "https://github.com/mlcommons/endpoints_policies",
+        "commit": "44ae37718c90284000bd596e74b5d6f6a373f2ca",
+        "file": "endpoints_rules.md",
+        "line": 738,
+        "quote": "submission is **at least two cohorts dates after** the cohort in which the drafter was approved"
+      },
+      "paper": "no earlier than two cohort dates after its approval (Sec. IV-F); 'two' is a word in the source"
+    },
+    "cohort_cadence": {
+      "value": [
+        1.0,
+        3.0
+      ],
+      "kind": "sourced",
+      "unit": "per month",
+      "source": {
+        "repo": "https://github.com/mlcommons/endpoints_policies",
+        "commit": "44ae37718c90284000bd596e74b5d6f6a373f2ca",
+        "file": "endpoints_submission_rules.md",
+        "line": 320,
+        "quote": "on the **1st and 3rd Wednesday of each month"
+      },
+      "paper": "publish twice a month on fixed Wednesdays (Sec. IV-F)"
+    },
+    "publication_modes": {
+      "value": [],
+      "kind": "sourced",
+      "unit": "modes",
+      "source": {
+        "repo": "https://github.com/mlcommons/endpoints_policies",
+        "commit": "44ae37718c90284000bd596e74b5d6f6a373f2ca",
+        "file": "endpoints_submission_rules.md",
+        "line": 621,
+        "quote": "Every submission declares one of three publication modes at submission time"
+      },
+      "paper": "one of three publication modes (Sec. IV-F); 'three' is a word in the source"
+    },
+    "embargo_max_days": {
+      "value": [
+        60.0
+      ],
+      "kind": "sourced",
+      "unit": "days",
+      "source": {
+        "repo": "https://github.com/mlcommons/endpoints_policies",
+        "commit": "44ae37718c90284000bd596e74b5d6f6a373f2ca",
+        "file": "endpoints_submission_rules.md",
+        "line": 645,
+        "quote": "may be up to **60 days after the completion of"
+      },
+      "paper": "embargoed up to 60 days after review (Sec. IV-F)"
+    },
+    "review_window_days": {
+      "value": [
+        21.0,
+        3.0
+      ],
+      "kind": "sourced",
+      "unit": "days",
+      "source": {
+        "repo": "https://github.com/mlcommons/endpoints_policies",
+        "commit": "44ae37718c90284000bd596e74b5d6f6a373f2ca",
+        "file": "endpoints_submission_rules.md",
+        "line": 689,
+        "quote": "21 days (3 weeks) after the review eligibility date"
+      },
+      "paper": "reviewers have 21 days to file objections (Sec. IV-F)"
+    },
+    "objection_resolution_days": {
+      "value": [
+        42.0,
+        6.0
+      ],
+      "kind": "sourced",
+      "unit": "days",
+      "source": {
+        "repo": "https://github.com/mlcommons/endpoints_policies",
+        "commit": "44ae37718c90284000bd596e74b5d6f6a373f2ca",
+        "file": "endpoints_submission_rules.md",
+        "line": 787,
+        "quote": "Unresolved objections at the end of 42 days (6 weeks)"
+      },
+      "paper": "resolved by day 42 or escalate (Sec. IV-F)"
+    },
+    "seed_set_refresh_and_adoptable": {
+      "value": [],
+      "kind": "sourced",
+      "unit": "cohorts",
+      "source": {
+        "repo": "https://github.com/mlcommons/endpoints_policies",
+        "commit": "44ae37718c90284000bd596e74b5d6f6a373f2ca",
+        "file": "endpoints_submission_rules.md",
+        "line": 452,
+        "quote": "the refresh occurs every two cohorts and each set remains adoptable for four"
+      },
+      "paper": "publishes every two cohorts and keeps adoptable for four (Sec. IV-F); words in the source"
+    },
+    "repro_margin_independent_pct": {
+      "value": [
+        10.0
+      ],
+      "kind": "sourced",
+      "unit": "%",
+      "source": {
+        "repo": "https://github.com/mlcommons/endpoints_policies",
+        "commit": "44ae37718c90284000bd596e74b5d6f6a373f2ca",
+        "file": "endpoints_submission_rules.md",
+        "line": 898,
+        "quote": "**Up to 10%** variability is expected and allowed when an independent party re-runs"
+      },
+      "paper": "10% on an independent rerun (Sec. VI-B)"
+    },
+    "repro_margin_same_system_pct": {
+      "value": [
+        5.0
+      ],
+      "kind": "sourced",
+      "unit": "%",
+      "source": {
+        "repo": "https://github.com/mlcommons/endpoints_policies",
+        "commit": "44ae37718c90284000bd596e74b5d6f6a373f2ca",
+        "file": "endpoints_submission_rules.md",
+        "line": 901,
+        "quote": "**Within 5%** when re-running on the **exact same system**"
+      },
+      "paper": "5% on the same system (Sec. VI-B)"
+    },
+    "repro_margin_pending_decision": {
+      "value": [
+        10.0,
+        5.0
+      ],
+      "kind": "sourced",
+      "unit": "%",
+      "source": {
+        "repo": "https://github.com/mlcommons/endpoints_policies",
+        "commit": "44ae37718c90284000bd596e74b5d6f6a373f2ca",
+        "file": "endpoints_submission_rules.md",
+        "line": 926,
+        "quote": "The 10% and 5% throughput margins are current proposals"
+      },
+      "paper": "a margin that still awaits a working-group decision (Sec. VI-B)"
+    },
+    "ttft_zmq_bias_us": {
+      "value": [
+        20.0,
+        100.0
+      ],
+      "kind": "sourced",
+      "unit": "microseconds",
+      "source": {
+        "repo": "https://github.com/mlcommons/endpoints",
+        "commit": "2282c2807b6f8bff53305eae2c47cf5c1817312d",
+        "file": "docs/load_generator/DESIGN.md",
+        "line": 968,
+        "quote": "This adds 20-100μs of systematic bias."
+      },
+      "paper": "a systematic bias ... 20 to 100 microseconds (Sec. IV-D)"
+    },
+    "client_offline_query_size_chars": {
+      "value": [
+        1.0,
+        1000.0
+      ],
+      "kind": "sourced",
+      "unit": "characters",
+      "source": {
+        "repo": "https://github.com/mlcommons/endpoints",
+        "commit": "2282c2807b6f8bff53305eae2c47cf5c1817312d",
+        "file": "docs/ENDPOINT_CLIENT.md",
+        "line": 1353,
+        "quote": "1 query = 1000 characters/tokens"
+      },
+      "paper": "non-streaming queries of 1,000 characters (Sec. IV-D)"
+    },
+    "client_offline_qps_k_and_workers": {
+      "value": [
+        300.0,
+        14.0
+      ],
+      "kind": "sourced",
+      "unit": "k queries/s; workers",
+      "source": {
+        "repo": "https://github.com/mlcommons/endpoints",
+        "commit": "2282c2807b6f8bff53305eae2c47cf5c1817312d",
+        "file": "docs/ENDPOINT_CLIENT.md",
+        "line": 1359,
+        "quote": "reaches ~300k QPS at ~14 workers on both x86 and ARM Grace"
+      },
+      "paper": "about 300k queries/s at 14 workers on two-socket x86 and Arm servers (Sec. IV-D)"
+    },
+    "client_test_machines_two_socket": {
+      "value": [
+        8570.0,
+        2.0
+      ],
+      "kind": "sourced",
+      "unit": "sockets",
+      "source": {
+        "repo": "https://github.com/mlcommons/endpoints",
+        "commit": "2282c2807b6f8bff53305eae2c47cf5c1817312d",
+        "file": "docs/ENDPOINT_CLIENT.md",
+        "line": 122,
+        "quote": "x86 = Intel Xeon Platinum 8570 × 2"
+      },
+      "paper": "two-socket x86 server (Sec. IV-D); the ARM line 123 reads 'NVIDIA Grace × 2'"
+    },
+    "client_test_machines_two_socket_arm": {
+      "value": [
+        2.0
+      ],
+      "kind": "sourced",
+      "unit": "sockets",
+      "source": {
+        "repo": "https://github.com/mlcommons/endpoints",
+        "commit": "2282c2807b6f8bff53305eae2c47cf5c1817312d",
+        "file": "docs/ENDPOINT_CLIENT.md",
+        "line": 123,
+        "quote": "ARM = NVIDIA Grace × 2"
+      },
+      "paper": "two-socket Arm server (Sec. IV-D)"
+    },
+    "client_per_request_overhead_us": {
+      "value": [
+        47.0
+      ],
+      "kind": "sourced",
+      "unit": "microseconds",
+      "source": {
+        "repo": "https://github.com/mlcommons/endpoints",
+        "commit": "2282c2807b6f8bff53305eae2c47cf5c1817312d",
+        "file": "docs/ENDPOINT_CLIENT.md",
+        "line": 119,
+        "quote": "~47µs pure client overhead"
+      },
+      "paper": "about 47 microseconds of client overhead per request (Sec. IV-D)"
+    },
+    "client_streaming_send_qps_k": {
+      "value": [
+        90.6,
+        96.0,
+        133.0,
+        132.0
+      ],
+      "kind": "sourced",
+      "unit": "k queries/s",
+      "source": {
+        "repo": "https://github.com/mlcommons/endpoints",
+        "commit": "2282c2807b6f8bff53305eae2c47cf5c1817312d",
+        "file": "docs/ENDPOINT_CLIENT.md",
+        "line": 1322,
+        "quote": "x86: ~90.6k QPS @ 96 workers; ARM Grace: ~133k QPS @ 132 workers"
+      },
+      "paper": "about 90.6k queries/s on x86 and 133k on Arm (Sec. IV-D)"
+    },
+    "client_streaming_one_char_per_event": {
+      "value": [
+        1.0,
+        1.0
+      ],
+      "kind": "sourced",
+      "unit": "characters per event",
+      "source": {
+        "repo": "https://github.com/mlcommons/endpoints",
+        "commit": "2282c2807b6f8bff53305eae2c47cf5c1817312d",
+        "file": "docs/ENDPOINT_CLIENT.md",
+        "line": 118,
+        "quote": "`stream_interval=1` (1 char per SSE chunk"
+      },
+      "paper": "streaming one character per event (Sec. IV-D)"
+    },
+    "client_streaming_recv_limited": {
+      "value": [],
+      "kind": "sourced",
+      "unit": "",
+      "source": {
+        "repo": "https://github.com/mlcommons/endpoints",
+        "commit": "2282c2807b6f8bff53305eae2c47cf5c1817312d",
+        "file": "docs/ENDPOINT_CLIENT.md",
+        "line": 1389,
+        "quote": "recv-limited (main process fan-in bottleneck)."
+      },
+      "paper": "limited by the main process's receive path (Sec. IV-D)"
+    },
+    "drain_tail_up_to_an_hour": {
+      "value": [],
+      "kind": "sourced",
+      "unit": "",
+      "source": {
+        "repo": "https://github.com/mlcommons/endpoints",
+        "commit": "2282c2807b6f8bff53305eae2c47cf5c1817312d",
+        "file": "examples/10_Agentic_Inference/README.md",
+        "line": 162,
+        "quote": "In large runs this tail can last up to an hour"
+      },
+      "paper": "this tail can last up to an hour (Sec. IV-A)"
+    },
+    "agentic_dataset_trajectories": {
+      "value": [
+        613.0
+      ],
+      "kind": "sourced",
+      "unit": "conversations",
+      "source": {
+        "repo": "https://github.com/mlcommons/endpoints",
+        "commit": "2282c2807b6f8bff53305eae2c47cf5c1817312d",
+        "file": "examples/10_Agentic_Inference/README.md",
+        "line": 381,
+        "quote": "contains 613 trajectories"
+      },
+      "paper": "a fixed dataset of 613 multi-turn conversations (Sec. IV-C); also session_workload dataset_trajectories"
+    },
+    "summary": {
+      "value": {
+        "n_facts": 33,
+        "n_files": 6
+      },
+      "kind": "count"
+    }
+  }
+}

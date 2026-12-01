@@ -1,0 +1,35 @@
+concurrency: 40
+dataset: cnn_dailymail::llama3_8b
+region: low_throughput
+runtime_settings:
+  load_pattern: concurrency
+  min_duration_ms: 600000
+  min_sample_count: 13368
+  runtime:
+    dataloader_random_seed: 42
+    max_duration_ms: 0
+    min_duration_ms: 600000
+    n_samples_to_issue: 13368
+    scheduler_random_seed: 42
+  stream_all_chunks: true
+  warmup:
+    concurrency: 256
+    data_source: From endpoint's tests/assets/datasets/dummy_1k.jsonl
+    drain: false
+    duration_s: 180.0
+    enabled: false
+    initialization_steps: &id001
+    - Start vLLM server
+    - Run inference-endpoints benchmark from-config -c warmup-8b.yaml
+    requests_completed: 256
+    requests_issued: 256
+    salt: false
+    warmup_random_seed: 42
+warmup:
+  concurrency: 256
+  data_source: From endpoint's tests/assets/datasets/dummy_1k.jsonl
+  duration_s: 180.0
+  enabled: false
+  initialization_steps: *id001
+  requests_completed: 256
+  requests_issued: 256

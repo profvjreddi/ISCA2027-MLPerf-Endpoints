@@ -1,0 +1,49 @@
+{
+  "config": {
+    "endpoint": [
+      "http://localhost:8086"
+    ],
+    "mode": "both",
+    "target_qps": null
+  },
+  "results": {
+    "total": 6396,
+    "successful": 6396,
+    "failed": 0,
+    "elapsed_time": 5556.145853088,
+    "qps": 1.1511576854025933
+  },
+  "accuracy_scores": {
+    "livecodebench::gptoss": {
+      "dataset_name": "livecodebench::gptoss",
+      "num_samples": 1055,
+      "extractor": "PythonCodeExtractor",
+      "ground_truth_column": null,
+      "score": 0.8458135860979463,
+      "n_repeats": 3,
+      "complete": true
+    },
+    "aime25::gptoss": {
+      "dataset_name": "aime25::gptoss",
+      "num_samples": 30,
+      "extractor": "BoxedMathExtractor",
+      "ground_truth_column": "answer",
+      "score": 0.7625,
+      "n_repeats": 8,
+      "complete": true
+    },
+    "gpqa::gptoss": {
+      "dataset_name": "gpqa::gptoss",
+      "num_samples": 198,
+      "extractor": "ABCDExtractor",
+      "ground_truth_column": "ground_truth",
+      "score": 0.7515151515151515,
+      "n_repeats": 5,
+      "complete": true
+    }
+  },
+  "responses": {
+    "cb3013b315fa46f9bc441e9c5a5699f2": "analysisNeed to provide summary.assistantfinal**Purpose**  \nThe study aimed to identify pre\u2011operative and intra\u2011operative factors that predict central neck (level\u202fVI) lymph\u2011node metastasis in patients with papillary thyroid carcinoma (PTC) who have no clinically evident neck disease (cN0). By defining high\u2011risk features, the authors hoped to guide selection of cN0 patients who might benefit from prophylactic central\u2011neck dissection (CND).\n\n**Methods**  \n- **Design:** Retrospective cohort analysis.  \n- **Population:** 916 consecutive PTC patients treated at Zhejiang Cancer Hospital (2005\u20112011). Patients with other thyroid cancers, clinically positive nodes, isthmus\u2011only tumors, prior neck surgery, or radiation exposure were excluded.  \n- **Surgery:** All patients underwent thyroidectomy (total or lobectomy) with ipsilateral CND; bilateral disease received total thyroidectomy with bilateral CND.  \n- **Data collected:** Gender, age, tumor size, number of nodules, tumor location within the thyroid lobe (upper pole, middle pole, lower pole, whole\u2011lobe), and presence of capsular/extracapsular invasion (based on intra\u2011op findings).  \n- **Pathology:** Central\u2011neck lymph\u2011node status was examined histologically.  \n- **Statistical analysis:** \u03c7\u00b2 test for univariate associations; multivariate logistic regression to identify independent predictors.  \n\n**Key Findings**  \n1. **Overall metastasis rate:** 52.4\u202f% of lesions (533/1017) had histologically proven central\u2011neck metastasis.  \n2. **Univariate associations (p\u202f<\u202f0.01):**  \n   - Male gender, younger age, larger tumor size, capsular invasion, and tumor location (upper\u2011pole, middle\u2011pole, whole\u2011lobe) were each linked to higher metastasis rates.  \n   - Number of nodules was not associated.  \n3. **Age effect:** Metastasis rates declined after age\u202f35; patients \u2264\u202f35\u202fyears had a three\u2011fold higher odds of nodal involvement (OR\u202f\u2248\u202f3.1).  \n4. **Tumor size effect:** A threshold of\u202f>\u202f1.5\u202fcm was identified; tumors >\u202f1.5\u202fcm carried nearly four times the odds of central\u2011node metastasis (OR\u202f\u2248\u202f3.7).  \n5. **Capsular invasion:** Presence of capsular or extracapsular spread independently raised metastasis risk (OR\u202f\u2248\u202f1.8).  \n6. **Tumor location:** Lesions situated in the upper pole, middle pole, or involving the entire lobe were about 2.5 times more likely to have nodal spread than lower\u2011pole tumors (OR\u202f\u2248\u202f2.5).  \n7. **Gender:** Although males showed higher metastasis rates in univariate analysis, gender was not an independent predictor after adjustment.  \n\n**Interpretation & Significance**  \n- More than half of clinically node\u2011negative PTCs harbor occult central\u2011neck metastases, emphasizing the limitation of pre\u2011operative ultrasound for detecting these nodes.  \n- The identified independent risk factors (age\u202f\u2264\u202f35\u202fy, tumor size\u202f>\u202f1.5\u202fcm, capsular/extracapsular invasion, and tumor location in the upper/middle pole or whole lobe) can be used to stratify cN0 patients.  \n- Patients presenting any of these high\u2011risk features may be considered for prophylactic CND to achieve complete tumor resection, potentially reducing recurrence and improving survival, as incomplete surgery has been linked to higher mortality even in early\u2011stage disease.  \n- The study supports a more selective, risk\u2011adapted approach to prophylactic central\u2011neck dissection rather than a blanket policy, balancing the benefits of disease control against the known morbidity of CND (hypoparathyroidism, recurrent\u2011laryngeal nerve injury).  \n\n**Conclusion**  \nIn cN0 papillary thyroid carcinoma, younger age (<\u202f35\u202fyears), tumor size >\u202f1.5\u202fcm, capsular or extracapsular invasion, and tumor location in the upper or middle pole (or involving the entire lobe) are independent predictors of occult central\u2011neck lymph\u2011node metastasis. These factors should guide clinicians in selecting patients for prophylactic central\u2011neck dissection to improve surgical completeness and possibly long\u2011term outcomes.",
+    "4d055eac3e614e3581a29225f2762a94": "analysisNeed to summarize.assistantfinal**Study Purpose**  \nTo evaluate whether a low\u2011dose, once\u2011weekly injection of teriparatide (28.2\u202f\u00b5g, equivalent to 100\u202fU) can prevent new vertebral fractures and increase lumbar bone\u2011mineral density (BMD) in men and post\u2011menopausal women with primary osteoporosis.\n\n**Design & Methods**  \n- **Type:** Randomized, double\u2011blind, placebo\u2011controlled trial.  \n- **Participants:** 316 adults (158 per arm) with primary osteoporosis, aged ~72\u202fy, who had 1\u20135 prevalent vertebral fractures and could walk unaided. Exclusions included secondary osteoporosis, recent bis\u2011phosphonate use, severe comorbidities, and vitamin\u2011D deficiency (not measured).  \n- **Intervention:** 28.2\u202f\u00b5g teriparatide once weekly versus placebo (1.4\u202f\u00b5g teriparatide, indistinguishable). Allocation balanced for age, baseline fracture count, and weight.  \n- **Duration:** Up to 78\u202fweeks of treatment; follow\u2011up continued until trial stopped (mean observation \u224848\u202fweeks).  \n- **Primary Endpoint:** Incidence of new vertebral fractures (\u226520\u202f% reduction in vertebral height on lateral X\u2011ray).  \n- **Secondary Endpoints:** Non\u2011vertebral fractures and change in lumbar spine BMD measured by DXA at baseline, 26, 52 and 78\u202fweeks.  \n- **Statistical Analysis:** Kaplan\u2013Meier with log\u2011rank test for fracture incidence; paired and unpaired t\u2011tests for BMD changes; safety summarized descriptively.\n\n**Key Results**  \n- **Vertebral Fractures:** 3.3\u202f% (teriparatide) vs 12.6\u202f% (placebo) experienced new fractures over 78\u202fweeks.  \n  - Kaplan\u2011Meier risk at 78\u202fweeks: 7.5\u202f% (teriparatide) vs 22.2\u202f% (placebo).  \n  - Relative risk reduction (RRR): **\u224866\u202f%** (p\u202f=\u202f0.008).  \n  - Significant benefit already evident at 26 and 52\u202fweeks.  \n- **Non\u2011Vertebral Fractures:** No significant difference (3.3\u202f% vs 5.6\u202f%).  \n- **Lumbar BMD:** Increased by **\u22484.4\u202f%** in the teriparatide group (significant versus baseline and versus placebo at all time points, p\u202f<\u202f0.05).  \n- **Safety:** Overall adverse\u2011event rates similar between groups (\u224886\u202f%).  \n  - Adverse\u2011drug\u2011related reactions (ADRs) were higher with teriparatide (24.1\u202f% vs 9.5\u202f%; p\u202f=\u202f0.001), most commonly nausea (5.7\u202f%) and vomiting (3.8\u202f%).  \n  - No osteosarcoma cases reported in participants; trial stopped early due to a separate pre\u2011clinical finding.\n\n**Interpretation & Significance**  \n- A low\u2011dose, once\u2011weekly teriparatide regimen (100\u202fU) markedly reduces the risk of new vertebral fractures and modestly raises lumbar BMD in an osteoporotic population.  \n- The effect size is smaller than that seen with higher weekly doses (200\u202fU) used in the larger TOR (once\u2011weekly) trial, suggesting a dose\u2011response relationship but also indicating that even the lower dose provides clinically meaningful fracture protection.  \n- Safety profile is acceptable, with mainly mild gastrointestinal ADRs; the overall incidence of adverse events does not differ from placebo.  \n- Findings support the use of weekly low\u2011dose teriparatide as an alternative to daily dosing, particularly for patients who may benefit from less frequent injections or lower cumulative exposure.\n\n**Limitations**  \n- Early termination of the trial reduced the planned observation period.  \n- Vitamin\u2011D status was not assessed, so some participants might have had secondary osteopenia.  \n- The study population was limited to Japanese men and post\u2011menopausal women; generalizability to other ethnic groups requires confirmation.  \n\n**Bottom Line**  \nWeekly administration of 28.2\u202f\u00b5g teriparatide safely reduces vertebral fracture incidence by about two\u2011thirds and improves lumbar BMD by ~4\u202f% over 1.5\u202fyears, offering a viable, lower\u2011dose therapeutic option for osteoporosis management."
+  }
+}

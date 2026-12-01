@@ -1,0 +1,50 @@
+% source: artifact/analyses/halflife/ results.json, artifact/analyses/lesson2/ rated_flops_ratio
+% source: artifact/analyses/halflife/ headline.inf_datacenter.ci95_workload_boot
+% source: artifact/analyses/lesson1/results.json, written by
+% source: artifact/analyses/lesson1/analysis.py from data/raw (N = 9,086 Closed datacenter Inference rows; 2,715 Closed Training rows).
+% source: artifact/analyses/halflife/results.json alongside artifact/analyses/lesson1/results.json. Keys used in artifact/analyses/halflife/ (under results.):
+% source: artifact/analyses/halflife/ headline.inf_datacenter.halflife_months, artifact/analyses/halflife/ inf_datacenter_summary.sensitivity.split_3dunet_dataset, artifact/analyses/halflife/ headline, artifact/analyses/lesson1/ retired_median_final_over_peak
+% source: artifact/analyses/halflife/ headline.trn.halflife_months, artifact/analyses/halflife/ headline.spec.halflife_months, artifact/analyses/halflife/ spec_spacing_matches_file
+% source: artifact/analyses/generations/ gen_definitions, artifact/analyses/generations/ turnover_24_months
+% source: artifact/analyses/generations/ turnover_24_months, artifact/analyses/lesson1/ inf_surv24_table
+% source: artifact/analyses/generations/ turnover_24_months, artifact/analyses/lesson1/ inf_surv24_fisher_p
+% source: artifact/analyses/lesson1/ coverage_mean_frac_after_v5_0
+% source: artifact/analyses/lesson1/ median_families_per_submitter_by_round, artifact/analyses/lesson1/ families_offered_by_round
+% source: artifact/analyses/halflife/ inf_datacenter_summary.sensitivity.split_3dunet_dataset
+\section{Four Lessons from MLPerf Results}
+\label{sec:lessons}
+
+\label{sec:corpus-measure}Closed datacenter Inference results from v0.7 to v6.1 show serving outgrowing each of these four assumptions. Each lesson examines one, beginning with the fixed suite, and closes with what Endpoints must provide as a result (Section~\ref{sec:endpoints-philosophy}).
+% source: artifact/analyses/corpus/ inf_rows_closed_dc
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.9\textwidth]{artifact/figures/fig03_bytes_per_token/fig3_bytes_per_token.pdf}
+  \caption{Large LLMs ran a median \val{bw-large-llm-median-ratio}$\times$ faster per accelerator on the part with more and faster HBM at matched rated compute, and 4-bit weights took over by v6.1. (a)~Throughput of the larger-memory part (\val{bw-ratio}$\times$ the HBM bandwidth, \val{capacity-ratio}$\times$ the capacity) over the smaller's, one mark per model, round, and scenario on single-node systems. Filled dots compare the best results across submitters, hollow dots one submitter's own, and bars mark medians. (b)~Share of Closed datacenter results by the lowest weight precision they name, with 4-bit in red. The public exports carry no precision through v4.1 (hatched).}
+% source: artifact/analyses/lesson2/ rated_bw_ratio, artifact/analyses/lesson2/ fp4_share_last_pct, artifact/analyses/lesson2/ early_rounds_without_precision, artifact/analyses/lesson2/ capacity_ratio, artifact/analyses/lesson2/ bvb_large_llm.median
+  \label{fig:bytes}
+\end{figure*}
+
+\subsection{Lesson 1. Model Half-Life and Suite Coverage}
+\label{sec:lesson1}
+
+Inference was designed around a fixed suite that changes only between rounds, when a model is added or retired. That design assumes models change slowly. In practice they turned over within each generation and again when a new generation arrived. To measure turnover, we define model half-life, a metric for any benchmark with a dated workload list. A snapshot is the list of workloads a suite measures on one date. For each snapshot we track the share of its workloads still measured after a given delay, average that share over snapshots, and define the half-life as the first delay at which the average halves. A workload still measured in the latest round has no known end, so it counts only at the delays observed so far. Workload here means an MLPerf model family or a SPEC or TPC benchmark.
+
+Closed datacenter Inference has a model half-life of \val{halflife-inference-months}~months, marked by the dot on its blue line in Figure~\ref{fig:lifecycle}c where the share first falls below one half, counting a model as measured until the round after its last result. A bootstrap over workloads puts its 95\% confidence interval at \val{halflife-inference-ci-low-months} to \val{halflife-inference-ci-high-months}~months, and either alternative count, splitting 3D-UNet at its dataset change or dating each exit at its last round, gives 24~months. MLPerf Training renews at a similar pace, with a half-life of \val{halflife-training-months}~months. SPEC CPU, which renews by replacing its whole suite, has a half-life of \val{halflife-spec-months}~months, the interval between its two latest releases, so its value reflects release cadence.
+% source: artifact/analyses/halflife/ inf_datacenter_summary, artifact/analyses/halflife/ headline, artifact/analyses/halflife/ spec_summary, artifact/analyses/generations/ turnover_24_months_by_type
+
+Benchmark families that renew one workload at a time take release cadence out of the comparison, and they too renew more slowly than MLPerf. SPEC's other benchmarks, from Java, storage, and HPC to power and cloud, have a half-life of \val{halflife-spec-family-months}~months (95\% interval \val{halflife-spec-family-ci-low-months} to \val{halflife-spec-family-ci-high-months}), and TPC's database benchmarks \val{halflife-tpc-months}~months, with a lower bound near \val{halflife-tpc-ci-low-months} and no upper bound within the follow-up. We dated \val{spec-family-workloads} SPEC and \val{tpc-workloads} TPC benchmarks from the approval and retirement months on the two consortia's websites, leaving out \val{spec-family-workloads-left-out} SPEC and \val{tpc-workloads-left-out} TPC benchmarks whose entry or retirement month we found no source for. Their dates are unknown, so the effect of leaving them out on either half-life is open.
+% source: artifact/analyses/halflife/ headline.spec_family, headline.tpc, tpc_summary.workloads_left_out_n; inputs artifact/sources/benchmark_renewal/ (curated, every month quoted from a saved TPC or SPEC page)
+
+Within MLPerf, the predictive and generative generations have so far renewed at a similar pace, and Gen~III is still too new to measure. Counting a model as measured until the round after its last result, \val{turnover-predictive-alive} of \val{turnover-predictive-followed} predictive workloads and \val{turnover-generative-alive} of \val{turnover-generative-followed} generative ones were still measured 24~months after entry (Fisher $p = \val{turnover-fisher-p-in-force}$), and dating each exit at its last round instead gives $p = \val{turnover-fisher-p}$, so with so few workloads the generations cannot yet be told apart. Most retired families, \val{retired-ge-half-peak} of \val{retired-families}, kept at least half their peak submitter count until their last round (the red number after each retired family's last cell in Figure~\ref{fig:lifecycle}a, its final over its peak submitter count), so most models left the suite while submitters still ran them, and the half-life measures how fast the suite replaced its workloads.
+% source: artifact/analyses/halflife/ headline.inf_datacenter.halflife_months, artifact/analyses/halflife/ inf_datacenter_summary.sensitivity.split_3dunet_dataset, artifact/analyses/halflife/ headline
+% source: artifact/analyses/halflife/ headline.inf_datacenter.ci95_workload_boot, artifact/analyses/halflife/ headline.spec.halflife_months (106.97 -> 107), artifact/analyses/halflife/ headline.trn.halflife_months (24.15, about two years)
+% source: artifact/analyses/generations/ turnover_24_months_by_type (predictive 6 of 8, generative 1 of 4, fisher_p_predictive_vs_generative 0.22)
+% source: artifact/analyses/generations/ turnover_24_months_by_type_in_force (predictive 7 of 8, generative 3 of 4, fisher_p 1.00)
+% source: artifact/analyses/lesson1/ retired_median_final_over_peak
+% source: artifact/analyses/generations/ turnover_24_months_by_type
+
+Submitters also ran a smaller share of the suite after v5.0. Mean coverage, the share of offered families that a Closed submitter ran, held at \val{coverage-min-through-v50} or more through v5.0, leaving out results filed as both datacenter and edge (red line in Figure~\ref{fig:lifecycle}b, right). It fell to \val{coverage-v51} in v5.1 while the number of families offered stayed level (gray bars, left). From v5.1 on, the median submitter ran \val{median-families-after-v50} of the \val{families-offered-after-v50-min} or more families offered.
+% source: artifact/analyses/lesson1/ coverage_mean_frac_min_through_v5_0, artifact/analyses/lesson1/ coverage_mean_frac_after_v5_0, artifact/analyses/lesson1/ median_families_per_submitter_by_round
+
+\textbf{Takeaway.} Models now turn over in two to two and a half years, a new model waits for the next round to enter a suite that changes only between rounds, and the median submitter runs only a few of the models offered. This means Endpoints must take results as they arrive and add models release by release (Section~\ref{sec:endpoints-cohorts}), and should report which models each submitter ran (Section~\ref{sec:discussion}).

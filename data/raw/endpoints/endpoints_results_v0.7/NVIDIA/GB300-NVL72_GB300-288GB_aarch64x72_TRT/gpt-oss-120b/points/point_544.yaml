@@ -1,0 +1,74 @@
+concurrency: 544
+region: med_throughput
+runtime_settings:
+  load_pattern: concurrency
+  target_concurrency: 544
+  stream_all_chunks: true
+  min_duration_ms: 900000
+  max_duration_ms: 7200000
+  min_sample_count: 191880
+  n_samples_to_issue: 91212
+  runtime:
+    scheduler_random_seed: 42
+    dataloader_random_seed: 42
+dataset: gpt-oss-120b-perf
+run_id: x72_tep4_sys544_ng17_nc4_g32_c4_fe1_fe1
+is_pareto_optimal: true
+result_status: ttft_pass
+parallelism:
+  tp: null
+  gen_type: tep4
+  num_gen_workers: 17
+  num_ctx_workers: 4
+  num_frontends: 1
+  gpus_per_gen: 4
+  gpus_per_ctx: 1
+  total_gpus: 72
+server_caps:
+  ctx:
+    max_batch_size: 4
+    max_num_tokens: 16384
+  gen:
+    max_batch_size: 32
+    max_num_tokens: 32
+metrics:
+  tps_per_gpu: 1740.604897
+  tps_per_user_sys: 230.374178
+  tps_per_user_tpot: 244.852766
+  system_tps_derived: 125323.552602
+  osl_mean: 1230.716583
+  ttft_p50_ms: 237.46972
+  ttft_p95_ms: 568.405817
+  ttft_p99_ms: 893.137119
+  tpot_p50_ms: 4.084087
+  tpot_p95_ms: 4.196613
+  throughput_req_per_s: 101.829742
+  output_tps: 125323.552602
+  duration_s: 895.730441
+  n_samples_completed: 91212
+predicted:
+  ctx_capacity_ratio: 1.0331338213119803
+  ctx_run_id: ctx_c4_mnt16384
+  gen_run_id: gen_tep4_c32_ctx8
+  matched_req_per_s: 106.14652198197274
+  tpot_p50_ms: 4.071664295597484
+  tps_per_gpu: 1813.3364171920343
+  tps_per_user: 245.59981555484745
+  ttft_p95_ms: 206.762679
+source:
+  study: rate_match_ctx_gen_20260519
+  log_dir: logs/studies/rate_match_ctx_gen_20260519/runs_x72/x72_tep4_sys544_ng17_nc4_g32_c4_fe1_fe1
+  job_id: '1962374'
+accuracy:
+  weighted: 0.8284
+  aime25: 0.8042
+  gpqa: 0.7374
+  livecodebench: 0.8461
+  status: pass
+warmup:
+  duration_s: 0
+  requests_issued: 0
+  requests_completed: 0
+  data_source: n/a
+  concurrency: 1
+  initialization_steps: []

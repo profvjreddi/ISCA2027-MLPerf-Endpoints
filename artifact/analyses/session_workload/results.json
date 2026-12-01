@@ -1,0 +1,1480 @@
+{
+ "manifest": {
+  "script": "artifact/analyses/session_workload/analysis.py",
+  "script_sha256": "eea325252f19b04a08b0899b20ef020a859c10f865caad222616b924ce40bcb0",
+  "code_git_sha": null,
+  "code_git_note": "folder is not a git repository; script_sha256 identifies the code",
+  "command": "/usr/local/bin/python3 analysis.py",
+  "run_utc": "2026-12-02T23:08:22+00:00",
+  "python": "3.14.3",
+  "pyyaml": "6.0.3",
+  "pandas": "3.0.5",
+  "platform": "macOS-26.4-arm64-arm-64bit-Mach-O",
+  "seeds": "none (deterministic counts and ratios; no sampling)",
+  "inputs": {
+   "endpoints_v1.0_public": {
+    "path": "endpoints/mlperf_endpoints_v1.0_public.csv",
+    "sha256": "7d2663ed8598a2589ecbc1640114d55308d6d2d1f37a2d57bf5a86dec833b358"
+   },
+   "endpoints_rules": {
+    "path": "endpoints/endpoints_policies_endpoints_rules.md",
+    "sha256": "47aec0ea8687ba6fd16f34f513f1375bd5de8859912040a8dac6069379e35845"
+   },
+   "agentic_readme": {
+    "path": "endpoints/agentic_specs/endpoints_10_Agentic_Inference_README.md",
+    "sha256": "f1f1877f115031006d6b10cc3feb1f2c98c215fb1ad7f7137765ed828c273297"
+   }
+  },
+  "cross_checked_against": {
+   "analysis/endpoints/results.json": "d40fcbfc09549ced94450271bd892b84a71eb1254c3c68f89287922d9573df93"
+  },
+  "point_trees": {
+   "paths": [
+    "endpoints/endpoints_results_v1.0/"
+   ],
+   "files_read": 435,
+   "files_read_listing_sha256": "b4c26357c2a644f76bff1bd165e1a9d79a64c1114ccc81b72426638a1e328451"
+  }
+ },
+ "results": {
+  "n_points": {
+   "value": 137,
+   "kind": "count",
+   "source": "endpoints/mlperf_endpoints_v1.0_public.csv"
+  },
+  "n_curves": {
+   "value": 14,
+   "kind": "count"
+  },
+  "n_multiturn_points": {
+   "value": 119,
+   "kind": "count",
+   "filter": "dataset not in ['deepseek_r1_eval', 'mlperf_gpt_oss_performance']"
+  },
+  "n_multiturn_curves": {
+   "value": 12,
+   "kind": "count"
+  },
+  "repro_single_server_c1024": {
+   "value": {
+    "curve_sub": "Sub-D",
+    "concurrency": 1024,
+    "total_accelerators": 8.0,
+    "nodes": 1,
+    "timed_turns": 129730,
+    "full_run_turns": 163224,
+    "drain_turns": 33494,
+    "drain_share": 0.20520266627456746,
+    "matches_endpoints_fig5_label_checks": true
+   },
+   "kind": "measured",
+   "note": "counts measured (result_summary.json); share derived. Paper prints 20.5%"
+  },
+  "single_turn_drain_turns": {
+   "value": {
+    "n_points": 18,
+    "n_points_full_eq_timed": 17,
+    "min": -2,
+    "max": 0
+   },
+   "kind": "measured",
+   "note": "single-turn points have no trajectory tail; full-run count equals timed count except where the full-run tokenizer pass counted fewer turns (negative drain)"
+  },
+  "drain_per_curve": {
+   "value": [
+    {
+     "curve": "2026-11-C0|Sub-A|1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.1|NVIDIA GB300 NVL72 (4-GPU SUT)",
+     "sub": "Sub-A",
+     "model": "552B MoE",
+     "multi_turn": true,
+     "total_accelerators": 4,
+     "nodes": 1,
+     "rack_scale": false,
+     "multi_node": false,
+     "n_points": 9,
+     "c_range": [
+      16,
+      2048
+     ],
+     "drain_min": 0.03749448610498456,
+     "drain_median": 0.08098073812674607,
+     "drain_max": 0.44613128788250095,
+     "c_at_max": 2048,
+     "drain_at_highest_c": 0.44613128788250095,
+     "pooled_drain_share": 0.2208084029874943,
+     "spearman_c_vs_drain": 0.9333333333333332,
+     "points": [
+      [
+       16,
+       0.037494
+      ],
+      [
+       24,
+       0.058374
+      ],
+      [
+       32,
+       0.071509
+      ],
+      [
+       64,
+       0.040166
+      ],
+      [
+       128,
+       0.089374
+      ],
+      [
+       256,
+       0.080981
+      ],
+      [
+       512,
+       0.092793
+      ],
+      [
+       1024,
+       0.220654
+      ],
+      [
+       2048,
+       0.446131
+      ]
+     ]
+    },
+    {
+     "curve": "2026-11-C0|Sub-A|1.0.0.kimi-k3.agentic_combined.1|NVIDIA GB300 NVL72 (TRT-LLM + Dynamo)",
+     "sub": "Sub-A",
+     "model": "largest MoE",
+     "multi_turn": true,
+     "total_accelerators": 48,
+     "nodes": 12,
+     "rack_scale": false,
+     "multi_node": true,
+     "n_points": 16,
+     "c_range": [
+      12,
+      1024
+     ],
+     "drain_min": 0.04170955251678675,
+     "drain_median": 0.1036666664004986,
+     "drain_max": 0.43263163054000076,
+     "c_at_max": 1024,
+     "drain_at_highest_c": 0.43263163054000076,
+     "pooled_drain_share": 0.17927980117235337,
+     "spearman_c_vs_drain": 0.9029411764705882,
+     "points": [
+      [
+       12,
+       0.04171
+      ],
+      [
+       13,
+       0.046856
+      ],
+      [
+       16,
+       0.053914
+      ],
+      [
+       24,
+       0.097388
+      ],
+      [
+       32,
+       0.114199
+      ],
+      [
+       48,
+       0.063937
+      ],
+      [
+       64,
+       0.057099
+      ],
+      [
+       80,
+       0.070169
+      ],
+      [
+       192,
+       0.109946
+      ],
+      [
+       288,
+       0.096867
+      ],
+      [
+       384,
+       0.158934
+      ],
+      [
+       448,
+       0.18435
+      ],
+      [
+       512,
+       0.178074
+      ],
+      [
+       576,
+       0.205515
+      ],
+      [
+       640,
+       0.223374
+      ],
+      [
+       1024,
+       0.432632
+      ]
+     ]
+    },
+    {
+     "curve": "2026-11-C0|Sub-A|1.0.0.kimi-k3.agentic_combined.2|NVIDIA Vera Rubin NVL72 (TRT-LLM + Dynamo)",
+     "sub": "Sub-A",
+     "model": "largest MoE",
+     "multi_turn": true,
+     "total_accelerators": 48,
+     "nodes": 12,
+     "rack_scale": false,
+     "multi_node": true,
+     "n_points": 13,
+     "c_range": [
+      15,
+      1536
+     ],
+     "drain_min": 0.04950252413860707,
+     "drain_median": 0.11586531392442288,
+     "drain_max": 0.3931691279874226,
+     "c_at_max": 1536,
+     "drain_at_highest_c": 0.3931691279874226,
+     "pooled_drain_share": 0.21316530189993732,
+     "spearman_c_vs_drain": 0.9725274725274725,
+     "points": [
+      [
+       15,
+       0.058472
+      ],
+      [
+       18,
+       0.061658
+      ],
+      [
+       40,
+       0.049503
+      ],
+      [
+       48,
+       0.060213
+      ],
+      [
+       56,
+       0.067686
+      ],
+      [
+       64,
+       0.07641
+      ],
+      [
+       96,
+       0.115865
+      ],
+      [
+       192,
+       0.117777
+      ],
+      [
+       193,
+       0.120803
+      ],
+      [
+       256,
+       0.12951
+      ],
+      [
+       512,
+       0.177236
+      ],
+      [
+       1024,
+       0.294682
+      ],
+      [
+       1536,
+       0.393169
+      ]
+     ]
+    },
+    {
+     "curve": "2026-11-C0|Sub-A|1.0.0.qwen3_6-35b-a3b.agentic_coding.1|NVIDIA GB300 NVL72 (4-GPU SUT)",
+     "sub": "Sub-A",
+     "model": "35B MoE (3B active)",
+     "multi_turn": true,
+     "total_accelerators": 4,
+     "nodes": 1,
+     "rack_scale": false,
+     "multi_node": false,
+     "n_points": 9,
+     "c_range": [
+      32,
+      768
+     ],
+     "drain_min": 0.00852815762387884,
+     "drain_median": 0.024270940547958635,
+     "drain_max": 0.12413533957424562,
+     "c_at_max": 768,
+     "drain_at_highest_c": 0.12413533957424562,
+     "pooled_drain_share": 0.052486544646862573,
+     "spearman_c_vs_drain": 1.0,
+     "points": [
+      [
+       32,
+       0.008528
+      ],
+      [
+       36,
+       0.010023
+      ],
+      [
+       64,
+       0.017734
+      ],
+      [
+       128,
+       0.02086
+      ],
+      [
+       144,
+       0.024271
+      ],
+      [
+       192,
+       0.032745
+      ],
+      [
+       256,
+       0.043287
+      ],
+      [
+       512,
+       0.08079
+      ],
+      [
+       768,
+       0.124135
+      ]
+     ]
+    },
+    {
+     "curve": "2026-11-C0|Sub-B|1.0.0.deepseek-r1.deepseek_r1_eval.1|GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM",
+     "sub": "Sub-B",
+     "model": "671B MoE, reasoning",
+     "multi_turn": false,
+     "total_accelerators": 72,
+     "nodes": 18,
+     "rack_scale": true,
+     "multi_node": true,
+     "n_points": 10,
+     "c_range": [
+      32,
+      8192
+     ],
+     "drain_min": -5.6973888866732375e-06,
+     "drain_median": 0.0,
+     "drain_max": 0.0,
+     "c_at_max": 32,
+     "drain_at_highest_c": -5.6973888866732375e-06,
+     "pooled_drain_share": -1.787409132588222e-06,
+     "spearman_c_vs_drain": null,
+     "points": [
+      [
+       32,
+       0.0
+      ],
+      [
+       48,
+       0.0
+      ],
+      [
+       64,
+       0.0
+      ],
+      [
+       128,
+       0.0
+      ],
+      [
+       256,
+       0.0
+      ],
+      [
+       512,
+       0.0
+      ],
+      [
+       1024,
+       0.0
+      ],
+      [
+       2048,
+       0.0
+      ],
+      [
+       4096,
+       0.0
+      ],
+      [
+       8192,
+       -6e-06
+      ]
+     ]
+    },
+    {
+     "curve": "2026-11-C0|Sub-B|1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.2|GB300-NVL72_GB300-288GB_aarch64x4_vLLM-Dynamo",
+     "sub": "Sub-B",
+     "model": "552B MoE",
+     "multi_turn": true,
+     "total_accelerators": 4,
+     "nodes": 1,
+     "rack_scale": false,
+     "multi_node": false,
+     "n_points": 9,
+     "c_range": [
+      16,
+      2048
+     ],
+     "drain_min": 0.03808263490663138,
+     "drain_median": 0.08420330343576925,
+     "drain_max": 0.4456329951477724,
+     "c_at_max": 2048,
+     "drain_at_highest_c": 0.4456329951477724,
+     "pooled_drain_share": 0.18379128642950923,
+     "spearman_c_vs_drain": 0.9333333333333332,
+     "points": [
+      [
+       16,
+       0.038083
+      ],
+      [
+       24,
+       0.055776
+      ],
+      [
+       32,
+       0.075969
+      ],
+      [
+       64,
+       0.046978
+      ],
+      [
+       128,
+       0.088712
+      ],
+      [
+       256,
+       0.084203
+      ],
+      [
+       512,
+       0.093663
+      ],
+      [
+       1024,
+       0.110204
+      ],
+      [
+       2048,
+       0.445633
+      ]
+     ]
+    },
+    {
+     "curve": "2026-11-C0|Sub-B|1.0.0.gpt-oss-120b.mlperf_gpt_oss_performance.1|GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM",
+     "sub": "Sub-B",
+     "model": "120B MoE",
+     "multi_turn": false,
+     "total_accelerators": 72,
+     "nodes": 18,
+     "rack_scale": true,
+     "multi_node": true,
+     "n_points": 8,
+     "c_range": [
+      17,
+      22528
+     ],
+     "drain_min": 0.0,
+     "drain_median": 0.0,
+     "drain_max": 0.0,
+     "c_at_max": 17,
+     "drain_at_highest_c": 0.0,
+     "pooled_drain_share": 0.0,
+     "spearman_c_vs_drain": null,
+     "points": [
+      [
+       17,
+       0.0
+      ],
+      [
+       35,
+       0.0
+      ],
+      [
+       70,
+       0.0
+      ],
+      [
+       140,
+       0.0
+      ],
+      [
+       272,
+       0.0
+      ],
+      [
+       1024,
+       0.0
+      ],
+      [
+       3840,
+       0.0
+      ],
+      [
+       22528,
+       0.0
+      ]
+     ]
+    },
+    {
+     "curve": "2026-11-C0|Sub-B|1.0.0.kimi-k3.mlperf_agentic_inference_dataset.1|GB300-NVL72_GB300-288GB_aarch64x32_TRTLLM-Dynamo",
+     "sub": "Sub-B",
+     "model": "largest MoE",
+     "multi_turn": true,
+     "total_accelerators": 32,
+     "nodes": 8,
+     "rack_scale": false,
+     "multi_node": true,
+     "n_points": 10,
+     "c_range": [
+      13,
+      1024
+     ],
+     "drain_min": 0.044111160123511246,
+     "drain_median": 0.08410527863549477,
+     "drain_max": 0.4283981326046734,
+     "c_at_max": 1024,
+     "drain_at_highest_c": 0.4283981326046734,
+     "pooled_drain_share": 0.19542993347142934,
+     "spearman_c_vs_drain": 0.7454545454545454,
+     "points": [
+      [
+       13,
+       0.044111
+      ],
+      [
+       16,
+       0.06004
+      ],
+      [
+       24,
+       0.095574
+      ],
+      [
+       32,
+       0.109739
+      ],
+      [
+       48,
+       0.067712
+      ],
+      [
+       64,
+       0.058815
+      ],
+      [
+       80,
+       0.072636
+      ],
+      [
+       448,
+       0.189402
+      ],
+      [
+       640,
+       0.166737
+      ],
+      [
+       1024,
+       0.428398
+      ]
+     ]
+    },
+    {
+     "curve": "2026-11-C0|Sub-B|1.0.0.qwen3_6-35b-a3b.mlperf_agentic_inference_dataset.1|GB300-NVL72_GB300-288GB_aarch64x4_vLLM-Dynamo",
+     "sub": "Sub-B",
+     "model": "35B MoE (3B active)",
+     "multi_turn": true,
+     "total_accelerators": 4,
+     "nodes": 1,
+     "rack_scale": false,
+     "multi_node": false,
+     "n_points": 9,
+     "c_range": [
+      32,
+      768
+     ],
+     "drain_min": 0.008099398365416427,
+     "drain_median": 0.02463363230897417,
+     "drain_max": 0.08224630831600395,
+     "c_at_max": 512,
+     "drain_at_highest_c": 0.07724966916629908,
+     "pooled_drain_share": 0.0473944942360866,
+     "spearman_c_vs_drain": 0.9833333333333333,
+     "points": [
+      [
+       32,
+       0.008099
+      ],
+      [
+       36,
+       0.008945
+      ],
+      [
+       64,
+       0.017007
+      ],
+      [
+       128,
+       0.019894
+      ],
+      [
+       144,
+       0.024634
+      ],
+      [
+       192,
+       0.031288
+      ],
+      [
+       256,
+       0.044543
+      ],
+      [
+       512,
+       0.082246
+      ],
+      [
+       768,
+       0.07725
+      ]
+     ]
+    },
+    {
+     "curve": "2026-11-C0|Sub-C|1.0.0.qwen3_6-35b-a3b.agentic_combined.1|1-node-2S-GNR_128C",
+     "sub": "Sub-C",
+     "model": "35B MoE (3B active)",
+     "multi_turn": true,
+     "total_accelerators": null,
+     "nodes": 1,
+     "rack_scale": false,
+     "multi_node": false,
+     "n_points": 7,
+     "c_range": [
+      8,
+      256
+     ],
+     "drain_min": 0.02793706807822379,
+     "drain_median": 0.12552075675145813,
+     "drain_max": 0.25151530003757616,
+     "c_at_max": 256,
+     "drain_at_highest_c": 0.25151530003757616,
+     "pooled_drain_share": 0.16200558741361565,
+     "spearman_c_vs_drain": 0.9642857142857145,
+     "points": [
+      [
+       8,
+       0.027937
+      ],
+      [
+       12,
+       0.040827
+      ],
+      [
+       16,
+       0.06004
+      ],
+      [
+       32,
+       0.125521
+      ],
+      [
+       64,
+       0.209822
+      ],
+      [
+       128,
+       0.200681
+      ],
+      [
+       256,
+       0.251515
+      ]
+     ]
+    },
+    {
+     "curve": "2026-11-C1|Sub-A|1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.3|NVIDIA Vera Rubin NVL72 (4-GPU SUT)",
+     "sub": "Sub-A",
+     "model": "552B MoE",
+     "multi_turn": true,
+     "total_accelerators": 4,
+     "nodes": 1,
+     "rack_scale": false,
+     "multi_node": false,
+     "n_points": 10,
+     "c_range": [
+      16,
+      3072
+     ],
+     "drain_min": 0.03548497769935794,
+     "drain_median": 0.0662075838520479,
+     "drain_max": 0.2361499125945531,
+     "c_at_max": 3072,
+     "drain_at_highest_c": 0.2361499125945531,
+     "pooled_drain_share": 0.15950530150794817,
+     "spearman_c_vs_drain": 0.8060606060606059,
+     "points": [
+      [
+       16,
+       0.038622
+      ],
+      [
+       24,
+       0.054845
+      ],
+      [
+       32,
+       0.067686
+      ],
+      [
+       64,
+       0.040484
+      ],
+      [
+       128,
+       0.035485
+      ],
+      [
+       256,
+       0.064729
+      ],
+      [
+       512,
+       0.089025
+      ],
+      [
+       1024,
+       0.135568
+      ],
+      [
+       2048,
+       0.19899
+      ],
+      [
+       3072,
+       0.23615
+      ]
+     ]
+    },
+    {
+     "curve": "2026-11-C1|Sub-A|1.0.0.qwen3_6-35b-a3b.agentic_coding.2|NVIDIA Vera Rubin NVL72 (4-GPU SUT)",
+     "sub": "Sub-A",
+     "model": "35B MoE (3B active)",
+     "multi_turn": true,
+     "total_accelerators": 4,
+     "nodes": 1,
+     "rack_scale": false,
+     "multi_node": false,
+     "n_points": 11,
+     "c_range": [
+      32,
+      1024
+     ],
+     "drain_min": 0.006016272116845562,
+     "drain_median": 0.024354707195465907,
+     "drain_max": 0.09220996912218792,
+     "c_at_max": 1024,
+     "drain_at_highest_c": 0.09220996912218792,
+     "pooled_drain_share": 0.04000264240765957,
+     "spearman_c_vs_drain": 1.0,
+     "points": [
+      [
+       32,
+       0.006016
+      ],
+      [
+       36,
+       0.006702
+      ],
+      [
+       64,
+       0.013838
+      ],
+      [
+       128,
+       0.015274
+      ],
+      [
+       144,
+       0.018291
+      ],
+      [
+       192,
+       0.024355
+      ],
+      [
+       256,
+       0.02759
+      ],
+      [
+       320,
+       0.031668
+      ],
+      [
+       384,
+       0.038434
+      ],
+      [
+       512,
+       0.046268
+      ],
+      [
+       1024,
+       0.09221
+      ]
+     ]
+    },
+    {
+     "curve": "2026-11-C1|Sub-D|1.0.0.deepseek-v4_1-flash.agentic_combined.1|HPE Cray XD670 (8x H200-SXM-141GB, vLLM)",
+     "sub": "Sub-D",
+     "model": "552B MoE",
+     "multi_turn": true,
+     "total_accelerators": 8,
+     "nodes": 1,
+     "rack_scale": false,
+     "multi_node": false,
+     "n_points": 9,
+     "c_range": [
+      32,
+      1024
+     ],
+     "drain_min": 0.08449737783659265,
+     "drain_median": 0.2035484977699358,
+     "drain_max": 0.3123070136744596,
+     "c_at_max": 384,
+     "drain_at_highest_c": 0.20520266627456746,
+     "pooled_drain_share": 0.20014213596039798,
+     "spearman_c_vs_drain": 0.65,
+     "points": [
+      [
+       32,
+       0.084497
+      ],
+      [
+       40,
+       0.09082
+      ],
+      [
+       64,
+       0.117532
+      ],
+      [
+       128,
+       0.210557
+      ],
+      [
+       256,
+       0.203548
+      ],
+      [
+       384,
+       0.312307
+      ],
+      [
+       512,
+       0.199003
+      ],
+      [
+       768,
+       0.205158
+      ],
+      [
+       1024,
+       0.205203
+      ]
+     ]
+    },
+    {
+     "curve": "2026-11-C1|Sub-E|1.0.1.kimi-k3.agentic_combined.2|Azure ND GB300-v6",
+     "sub": "Sub-E",
+     "model": "largest MoE",
+     "multi_turn": true,
+     "total_accelerators": 48,
+     "nodes": 12,
+     "rack_scale": false,
+     "multi_node": true,
+     "n_points": 7,
+     "c_range": [
+      12,
+      1024
+     ],
+     "drain_min": 0.036318188501690926,
+     "drain_median": 0.10577856197617998,
+     "drain_max": 0.4309415282066363,
+     "c_at_max": 1024,
+     "drain_at_highest_c": 0.4309415282066363,
+     "pooled_drain_share": 0.21657711298286378,
+     "spearman_c_vs_drain": 0.8928571428571429,
+     "points": [
+      [
+       12,
+       0.036318
+      ],
+      [
+       16,
+       0.054992
+      ],
+      [
+       32,
+       0.111895
+      ],
+      [
+       80,
+       0.073536
+      ],
+      [
+       192,
+       0.105779
+      ],
+      [
+       512,
+       0.180917
+      ],
+      [
+       1024,
+       0.430942
+      ]
+     ]
+    }
+   ],
+   "kind": "derived",
+   "note": "share = (full_run.n_turns_counted - n_samples_completed) / full_run.n_turns_counted; both counts measured. Numerator = turns ISSUED after STOP_PERFORMANCE_TRACKING (README Tail Management: turns issued before the event stay in the window even if they finish later)"
+  },
+  "accuracy_unit_samples": {
+   "value": {
+    "values": [
+     20403
+    ],
+    "n_points": 119
+   },
+   "kind": "declared",
+   "source": "accuracy_results.json accuracy_scores[performance].unit_samples"
+  },
+  "windowed_turns_ending_at_length_cap": {
+   "value": {
+    "n_points": 119,
+    "min": 0.0005604752830400179,
+    "median": 0.005130572702970371,
+    "max": 0.06797368285333275
+   },
+   "kind": "derived",
+   "note": "finish_reason_counts.length / all finish reasons, timed window; max_new_tokens 8192 on these points, so output percentiles are censored at the cap"
+  },
+  "rack_curves_v1": {
+   "value": {
+    "n": 2,
+    "multi_turn": 0,
+    "drain_max": 0.0,
+    "drain_min": -5.6973888866732375e-06
+   },
+   "kind": "derived",
+   "filter": "total accelerators >= 64 (analysis/rack_bound rule)",
+   "note": "every v1.0 rack-scale curve is single-turn; drain is a multi-turn mechanism"
+  },
+  "multinode_multiturn_curves_drain": {
+   "value": {
+    "n_curves": 4,
+    "n_points": 46,
+    "accelerators": [
+     32,
+     48
+    ],
+    "nodes": [
+     8,
+     12
+    ],
+    "per_curve_range": [
+     [
+      "Sub-A",
+      48,
+      12,
+      0.04170955251678675,
+      0.43263163054000076,
+      1024,
+      1024
+     ],
+     [
+      "Sub-A",
+      48,
+      12,
+      0.04950252413860707,
+      0.3931691279874226,
+      1536,
+      1536
+     ],
+     [
+      "Sub-B",
+      32,
+      8,
+      0.044111160123511246,
+      0.4283981326046734,
+      1024,
+      1024
+     ],
+     [
+      "Sub-E",
+      48,
+      12,
+      0.036318188501690926,
+      0.4309415282066363,
+      1024,
+      1024
+     ]
+    ],
+    "per_curve_range_columns": [
+     "sub",
+     "accelerators",
+     "nodes",
+     "drain_min",
+     "drain_max",
+     "c_at_max",
+     "c_highest"
+    ],
+    "max_at_highest_c": 4,
+    "overall_min": 0.036318188501690926,
+    "overall_max": 0.43263163054000076,
+    "per_curve_max_range": [
+     0.3931691279874226,
+     0.43263163054000076
+    ],
+    "points_ge_0p20": 7
+   },
+   "kind": "derived",
+   "filter": "multi-turn curves with CSV nodes > 1 (all on the largest MoE)"
+  },
+  "multiturn_drain_summary": {
+   "value": {
+    "n_curves": 12,
+    "n_points": 119,
+    "point_min": 0.006016272116845562,
+    "point_median": 0.07596922021271382,
+    "point_max": 0.44613128788250095,
+    "points_ge_0p20": 19,
+    "points_ge_0p40": 5,
+    "curves_max_ge_0p20": 9,
+    "curves_spearman_positive": 12,
+    "spearman_range": [
+     0.65,
+     1.0
+    ],
+    "single_server_c1024_rank_among_points": 16
+   },
+   "kind": "derived"
+  },
+  "dataset_trajectories": {
+   "value": 613,
+   "kind": "declared",
+   "source": "endpoints/agentic_specs/endpoints_10_Agentic_Inference_README.md (Dataset Size)"
+  },
+  "dataset_file_in_raw": {
+   "value": false,
+   "kind": "count",
+   "note": "the JSONL is an external download named in packages' docs/dataset.md; absent from data/raw"
+  },
+  "multiturn_dataset_basenames": {
+   "value": {
+    "mlperf_agentic_inference_dataset.jsonl": 53,
+    "agentic_combined_v6.jsonl": 46,
+    "${{ variables.DATASET_PATH }}": 20
+   },
+   "kind": "count",
+   "N": 119,
+   "note": "config.yaml datasets[type=performance].path basename; templated paths keep the template text"
+  },
+  "multiturn_curves_declaring_dataset_sha": {
+   "value": {
+    "n": 11,
+    "of": 12,
+    "per_curve": {
+     "2026-11-C0|Sub-A|1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.1|NVIDIA GB300 NVL72 (4-GPU SUT)": true,
+     "2026-11-C0|Sub-A|1.0.0.kimi-k3.agentic_combined.1|NVIDIA GB300 NVL72 (TRT-LLM + Dynamo)": true,
+     "2026-11-C0|Sub-A|1.0.0.kimi-k3.agentic_combined.2|NVIDIA Vera Rubin NVL72 (TRT-LLM + Dynamo)": true,
+     "2026-11-C0|Sub-A|1.0.0.qwen3_6-35b-a3b.agentic_coding.1|NVIDIA GB300 NVL72 (4-GPU SUT)": true,
+     "2026-11-C0|Sub-B|1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.2|GB300-NVL72_GB300-288GB_aarch64x4_vLLM-Dynamo": true,
+     "2026-11-C0|Sub-B|1.0.0.kimi-k3.mlperf_agentic_inference_dataset.1|GB300-NVL72_GB300-288GB_aarch64x32_TRTLLM-Dynamo": true,
+     "2026-11-C0|Sub-B|1.0.0.qwen3_6-35b-a3b.mlperf_agentic_inference_dataset.1|GB300-NVL72_GB300-288GB_aarch64x4_vLLM-Dynamo": true,
+     "2026-11-C0|Sub-C|1.0.0.qwen3_6-35b-a3b.agentic_combined.1|1-node-2S-GNR_128C": true,
+     "2026-11-C1|Sub-A|1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.3|NVIDIA Vera Rubin NVL72 (4-GPU SUT)": true,
+     "2026-11-C1|Sub-A|1.0.0.qwen3_6-35b-a3b.agentic_coding.2|NVIDIA Vera Rubin NVL72 (4-GPU SUT)": true,
+     "2026-11-C1|Sub-D|1.0.0.deepseek-v4_1-flash.agentic_combined.1|HPE Cray XD670 (8x H200-SXM-141GB, vLLM)": true,
+     "2026-11-C1|Sub-E|1.0.1.kimi-k3.agentic_combined.2|Azure ND GB300-v6": false
+    }
+   },
+   "kind": "declared",
+   "note": "package text contains the SHA-256 prefix 1beb24c8 anywhere (docs, src, point.yaml)"
+  },
+  "turns_per_pass": {
+   "value": {
+    "single_pass_points": 32,
+    "single_pass_full_run_turns_mode": 20403,
+    "single_pass_points_equal_mode": 32,
+    "all_points_turns_per_pass_min": 20402.5,
+    "all_points_turns_per_pass_max": 20403.0,
+    "all_points_within_0p01pct_of_mode": 119,
+    "n_points": 119
+   },
+   "kind": "measured",
+   "note": "full_run.n_turns_counted counts completed assistant turns; one dataset pass = 613 trajectories"
+  },
+  "curves_with_single_pass_turn_count": {
+   "value": {
+    "n": 12,
+    "of": 12,
+    "curves_without_sha_declaration_consistent": 1
+   },
+   "kind": "derived",
+   "note": "every multi-turn curve counts the same assistant turns per 613-trajectory pass, consistent with one dataset file across curves (a count match, not a hash match)"
+  },
+  "mean_assistant_turns_per_session": {
+   "value": 33.28384991843393,
+   "kind": "derived",
+   "note": "single-pass full-run turn count / 613 trajectories. Per-session distribution (median, p10, p90) is not stated in source: no per-trajectory turn counts are in data/raw"
+  },
+  "passes_issued_per_point": {
+   "value": {
+    "min": 1,
+    "median": 4.0,
+    "max": 25
+   },
+   "kind": "declared",
+   "N": 119,
+   "note": "config.yaml agentic_inference.num_trajectories_to_issue / 613"
+  },
+  "output_tokens_per_turn_full_run": {
+   "value": {
+    "552B MoE": {
+     "n_points": 37,
+     "median_of_point_medians": 169.0,
+     "point_median_range": [
+      148.0,
+      172.0
+     ],
+     "median_of_point_p90": 2337.0,
+     "point_p90_range": [
+      2089.0,
+      2424.0
+     ],
+     "median_of_point_means": 907.7435364897319
+    },
+    "largest MoE": {
+     "n_points": 46,
+     "median_of_point_medians": 120.0,
+     "point_median_range": [
+      119.0,
+      122.0
+     ],
+     "median_of_point_p90": 1117.0,
+     "point_p90_range": [
+      1085.0,
+      1171.0
+     ],
+     "median_of_point_means": 466.4552516786747
+    },
+    "35B MoE (3B active)": {
+     "n_points": 36,
+     "median_of_point_medians": 104.0,
+     "point_median_range": [
+      103.0,
+      106.0
+     ],
+     "median_of_point_p90": 923.0,
+     "point_p90_range": [
+      909.0,
+      983.0
+     ],
+     "median_of_point_means": 374.64613782286915
+    }
+   },
+   "kind": "measured",
+   "note": "result_summary output_sequence_lengths_full_run (all turns, drain included); generated tokens, so they describe model plus recipe, not the recorded dataset. Per-point median and p90 are the summary's own percentiles; the cross-point statistic is a median of those"
+  },
+  "input_tokens_per_turn_windowed": {
+   "value": {
+    "n_points": 16,
+    "of": 119,
+    "n_curves": 2,
+    "by_model": {
+     "552B MoE": {
+      "n_points": 9,
+      "n_curves": 1,
+      "median_of_point_medians": 51671.0,
+      "point_median_range": [
+       39970.0,
+       62022.0
+      ],
+      "median_of_point_p90": 141196.0,
+      "point_p90_range": [
+       122892.0,
+       155229.0
+      ],
+      "point_p10_range": [
+       17381.0,
+       22685.0
+      ],
+      "min_turn": 1116.0,
+      "max_turn": 253269.0
+     },
+     "35B MoE (3B active)": {
+      "n_points": 7,
+      "n_curves": 1,
+      "median_of_point_medians": 58870.0,
+      "point_median_range": [
+       42334.0,
+       67159.0
+      ],
+      "median_of_point_p90": 154631.0,
+      "point_p90_range": [
+       131571.0,
+       159795.0
+      ],
+      "point_p10_range": [
+       18935.0,
+       24170.0
+      ],
+      "min_turn": 1105.0,
+      "max_turn": 253695.0
+     }
+    }
+   },
+   "kind": "measured",
+   "note": "result_summary input_sequence_lengths: client-tokenized, timed-window turns only (drain excluded). Each turn's input includes the prior conversation, so this is context length at the turn"
+  },
+  "tool_delay_injected_points": {
+   "value": {
+    "true": 119,
+    "n": 119
+   },
+   "kind": "declared",
+   "note": "config.yaml inject_tool_delay; the per-row delay_seconds values live in the dataset file. Tool-delay distribution: not stated in source"
+  },
+  "salt_enabled_points": {
+   "value": {
+    "true": 119,
+    "n": 119
+   },
+   "kind": "declared"
+  },
+  "system_prompt_only_shared_prefix_rule": {
+   "value": true,
+   "kind": "declared",
+   "source": "endpoints/endpoints_policies_endpoints_rules.md",
+   "note": "rule text; the system prompt's token share of input is not stated in source"
+  },
+  "not_stated_in_source": {
+   "value": [
+    "sessions: turns per session median, p10, p90 (only the mean is derivable)",
+    "tool-delay distribution (delay_seconds values)",
+    "share of input tokens that is the shared system prompt",
+    "growth of context across turns within a session",
+    "input length on 103 of 119 multi-turn points (metrics_isl false)"
+   ],
+   "kind": "metadata",
+   "note": "each needs the dataset JSONL or per-turn logs (events.jsonl), neither of which is in data/raw"
+  },
+  "windowed_vs_full_output_mean_drift": {
+   "value": {
+    "ratio_full_over_windowed_mean_range": [
+     0.8272230601122244,
+     1.0460153969623192
+    ],
+    "points_full_gt_windowed": 50,
+    "n": 119,
+    "spearman_vs_drain_share": 0.011704214870515983
+   },
+   "kind": "derived",
+   "note": "ratio > 1 means drained turns generate more tokens per turn than timed turns; output side only, input not measured over the full run"
+  },
+  "nonloopback_points": {
+   "value": 75,
+   "kind": "count",
+   "N": 137
+  },
+  "nonloopback_split_points": {
+   "value": {
+    "templated (address set at launch)": 39,
+    "host address": 36
+   },
+   "kind": "count",
+   "N": 75,
+   "filter": "config.yaml endpoint_config.endpoints; rule as analysis/endpoints"
+  },
+  "nonloopback_split_curves": {
+   "value": {
+    "host address": 4,
+    "templated (address set at launch)": 4
+   },
+   "kind": "count",
+   "N": 8
+  },
+  "host_address_classes_points": {
+   "value": {
+    "private IPv4 (RFC 1918)": 36
+   },
+   "kind": "count",
+   "N": 36,
+   "note": "private = Python ipaddress is_private (RFC 1918 etc.); addresses themselves not printed"
+  },
+  "nonloopback_by_multiturn": {
+   "value": {
+    "multi-turn": {
+     "templated (address set at launch)": 39,
+     "host address": 18
+    },
+    "single-turn": {
+     "host address": 18
+    }
+   },
+   "kind": "count",
+   "N": 75
+  },
+  "nonloopback_by_nodes": {
+   "value": {
+    "nodes=1": {
+     "templated (address set at launch)": 39,
+     "host address": 18
+    },
+    "nodes=18": {
+     "host address": 18
+    }
+   },
+   "kind": "count",
+   "N": 75
+  },
+  "nonloopback_by_sub": {
+   "value": {
+    "Sub-A": {
+     "templated (address set at launch)": 39
+    },
+    "Sub-B": {
+     "host address": 36
+    }
+   },
+   "kind": "count",
+   "N": 75,
+   "note": "anonymized submitter labels, audit only"
+  },
+  "templated_declared_client_placement": {
+   "value": {
+    "same node (declared)": 25,
+    "second node (declared)": 14
+   },
+   "kind": "declared",
+   "N": 39,
+   "source": "each templated package's docs/software_disclosure.md, 'Client and server (rules s2.1.1)'",
+   "note": "same node = client on the server node via the host network stack, no switch hops; second node = client on another node of the same job/rack over the cluster network. Declared text, not measured."
+  },
+  "templated_declared_client_placement_by_package": {
+   "value": {
+    "2026-11-C0|1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.1": {
+     "same node (declared)": 9
+    },
+    "2026-11-C0|1.0.0.qwen3_6-35b-a3b.agentic_coding.1": {
+     "second node (declared)": 4,
+     "same node (declared)": 5
+    },
+    "2026-11-C1|1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.3": {
+     "same node (declared)": 10
+    },
+    "2026-11-C1|1.0.0.qwen3_6-35b-a3b.agentic_coding.2": {
+     "second node (declared)": 10,
+     "same node (declared)": 1
+    }
+   },
+   "kind": "declared"
+  },
+  "drain_bias_preconditions": {
+   "value": {
+    "P1_tps_eq_timed_tokens_over_timed_duration_max_rel_diff": 0.0,
+    "P1_holds": true,
+    "P2_points_with_snapshot": 37,
+    "P2_max_abs_diff_accuracy_vs_snapshot_total_duration_s": 0.0011143940000692965,
+    "P2_max_abs_diff_timed_vs_snapshot_tracked_duration_s": 0.0,
+    "P2_holds": true,
+    "P3_whole_run_duration_and_tokens_ge_timed": true,
+    "n_points": 119
+   },
+   "kind": "derived",
+   "source": "result_summary.json; accuracy_results.json (performance duration_s); metrics/final_snapshot.json",
+   "note": "PREREG_drain_bias.md preconditions; P2 decides whether the 119-point accuracy duration is used"
+  },
+  "drain_bias_throughput": {
+   "value": {
+    "n_points": 119,
+    "duration_source": "accuracy_results.json performance duration_s",
+    "points_W_below_1": 119,
+    "points_W_at_or_above_1": 0,
+    "W_min": 0.6883873607939732,
+    "W_median": 0.9519292139286416,
+    "W_max": 0.9920786800942473,
+    "H_E1_holds": true,
+    "spearman_W_vs_drain_share": -0.8242231314079151,
+    "spearman_W_vs_concurrency": -0.6778915241444597,
+    "untimed_time_share_min": 0.021935084973856545,
+    "untimed_time_share_median": 0.12707056543131845,
+    "untimed_time_share_max": 0.6225639571679862,
+    "W_at_repro_single_server_c1024": 0.9836091010371246
+   },
+   "kind": "derived",
+   "filter": "W = (full-run output tokens / whole-run duration) / published tps; untimed time share = 1 - timed duration / whole-run duration",
+   "source": "result_summary.json output_sequence_lengths_full_run.output_sequence_lengths.total, tps, duration_ns; accuracy_results.json performance duration_s",
+   "note": "tokens and durations measured; W derived. Whole-run = timed window plus the untimed drain."
+  },
+  "drain_bias_interactivity": {
+   "value": {
+    "points_with_any_whole_run_latency_field": 0,
+    "whole_run_latency_fields_seen": [],
+    "snapshot_sample_latency_count_equals_timed_turns": 37,
+    "snapshot_sample_latency_count_below_full_run_turns": 37,
+    "points_with_snapshot": 37,
+    "verdict": "not established: no published field carries turn latency for drain turns; the final_snapshot series cover the timed turns only"
+   },
+   "kind": "metadata",
+   "note": "E2: a whole-run interactivity needs summed turn latency over drain turns; this key records whether any published field carries it (verdict set below)"
+  },
+  "drain_bias_window_inside_run": {
+   "value": {
+    "points_with_legacy_window_duration": 37,
+    "steady_state_null_points": 137,
+    "n_points": 137,
+    "verdict": "not established: no steady-state block and no time series; the legacy window gives a duration without the tokens or latencies inside it"
+   },
+   "kind": "metadata",
+   "note": "E3 in PREREG_drain_bias.md"
+  },
+  "drain_bias_prereg_sha256": {
+   "value": "545b44eda9f9f0642d84d78073d92f61c210a2ed833cf1195ddf9bd156dc79ce",
+   "kind": "metadata",
+   "source": "analysis/session_workload/PREREG_drain_bias.md"
+  }
+ }
+}

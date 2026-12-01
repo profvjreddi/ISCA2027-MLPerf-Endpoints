@@ -1,0 +1,115 @@
+\documentclass[10pt,conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage[nointegrals]{wasysym} % \CIRCLE, \LEFTcircle in artifact/tables/tab04_related/table_related.tex
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage[switch,mathlines]{lineno}
+\usepackage[hyphens]{url}
+\usepackage[hidelinks]{hyperref}
+
+% Numbers from the analyses (artifact/numbers/README.md). \val{key} prints a number that
+% artifact/numbers/build_numbers.py wrote to artifact/numbers/numbers.tex from registry.yml and the
+% artifact/analyses/<unit>/results.json files, so no data-derived number is typed in the text.
+% An unknown key stops the build with an error that names it.
+\newcommand{\defval}[2]{\expandafter\def\csname paperval@#1\endcsname{#2}}
+\newcommand{\val}[1]{%
+  \ifcsname paperval@#1\endcsname
+    \csname paperval@#1\expandafter\endcsname
+  \else
+    \PackageError{numbers}{Unknown number key `#1' in \string\val}%
+      {The key is not defined in artifact/numbers/numbers.tex. Add it to artifact/numbers/registry.yml
+       and run artifact/numbers/build_numbers.py.}%
+  \fi}
+\input{artifact/numbers/numbers.tex}
+
+% Draft stamp for shared review copies. draft.sh defines \DraftStamp (label, commit, date) and builds
+% drafts/<name>.pdf; a plain build of main.tex (reproduce.sh, submission) defines nothing and prints no stamp.
+\ifdefined\DraftStamp
+  \AddToHook{shipout/foreground}{%
+    \put(0.5\paperwidth,-\dimexpr\paperheight-14pt\relax){%
+      \makebox[0pt]{\fontsize{7}{8}\selectfont\color{gray}\DraftStamp}}}
+\fi
+
+\renewcommand{\linenumberfont}{\normalfont\tiny\color{gray}}
+\setlength{\linenumbersep}{5pt}
+
+% Compact single-column shaded takeaway callout (exact \columnwidth, lineno-safe)
+\newcommand{\takeawaybox}[2]{%
+  \par\smallskip\noindent
+  {\setlength{\fboxsep}{0pt}%
+   \colorbox{black!5}{%
+     \textcolor{black!70}{\vrule width 2pt}%
+     \kern5pt%
+     \parbox{\dimexpr\columnwidth-12pt\relax}{%
+       \vspace{3.5pt}\footnotesize\linespread{1.05}\selectfont\textbf{#1.} #2\par\vspace{3.5pt}%
+     }%
+     \kern5pt%
+   }}%
+  \par\smallskip
+}
+
+% Standard ISCA two-column float packing tolerances (1 full-width float/page, raggedbottom)
+\renewcommand{\topfraction}{0.90}
+\renewcommand{\bottomfraction}{0.80}
+\renewcommand{\dbltopfraction}{0.90}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.80}
+\renewcommand{\dblfloatpagefraction}{0.80}
+\setcounter{topnumber}{2}
+\setcounter{dbltopnumber}{2}
+\raggedbottom
+
+\begin{document}
+\bstctlcite{IEEEexample:BSTcontrol}
+
+% ISCA 2026 template settings (iscaconf.org/isca2026/submit/ISCA2026_IEEE_template.zip, version 6/27/2024)
+\pdfpagewidth=8.5in
+\pdfpageheight=11in
+%%%%%%%%%%%---SETME-----%%%%%%%%%%%%%
+\newcommand{\iscasubmissionnumber}{TBD}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\pagenumbering{arabic}
+% Line numbers are off for submission; set to true for internal drafts.
+\newif\ifdraftlinenumbers
+\draftlinenumberstrue
+
+\title{From MLPerf Inference to MLPerf Endpoints: Lessons from Benchmarking AI Serving}
+
+\author{\normalsize{ISCA 2027 Industry Track. Internal review draft, please do not distribute.}}
+
+\maketitle
+\thispagestyle{plain}
+\pagestyle{plain}
+\ifdraftlinenumbers\linenumbers\fi
+
+\input{sections/abstract}
+\input{sections/sec1_intro}
+\input{sections/sec2_corpus}
+\input{sections/sec3_lesson1}
+\input{sections/sec3_lesson2}
+\input{sections/sec3_lesson3}
+\input{sections/sec3_lesson4}
+\input{sections/sec4_endpoints}
+\input{sections/sec5a_findings}
+\input{sections/sec5b_findings}
+\input{sections/sec6_discussion}
+\input{sections/sec7_related}
+\input{sections/sec8_conclusion}
+\input{sections/acknowledgements}
+\label{LastBodyPage}
+\clearpage
+\bibliographystyle{IEEEtranS}
+\bibliography{references}
+
+\end{document}

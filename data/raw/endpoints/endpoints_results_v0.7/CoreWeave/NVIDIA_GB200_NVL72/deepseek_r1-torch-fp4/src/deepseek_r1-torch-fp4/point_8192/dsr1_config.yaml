@@ -1,0 +1,43 @@
+variables:
+  NUM_CTX_SERVERS:
+    type: integer
+    value: 1
+  GPUS_PER_CTX_RANK:
+    type: integer
+    value: 4
+  NUM_GEN_SERVERS:
+    type: integer
+    value: 8
+  GPUS_PER_GEN_RANK:
+    type: integer
+    value: 8
+  TOTAL_GPUS:
+    description: "Aggregate GPU count: ctx + gen"
+    type: integer
+    value: ${{ variables.NUM_CTX_SERVERS * variables.GPUS_PER_CTX_RANK + variables.NUM_GEN_SERVERS * variables.GPUS_PER_GEN_RANK }}
+  NUM_FRONTEND_SERVERS:
+    type: integer
+    value: 4
+  BASE_PORT:
+    description: "Base port for ctx/gen trtllm-serve replicas"
+    type: integer
+    value: 30000
+  FRONTEND_PORT:
+    description: "Base port for frontend replicas"
+    type: integer
+    value: 8000
+
+  MODEL_PATH:
+    value: /home/mlperf_inference_storage/models/deepseek-r1/fp4-quantized-modelopt/deepseek_r1-torch-fp4
+  TRTLLM_YAML_CTX:
+    value: /work/NVIDIA/src/configs/GB200-NVL72_GB200-186GB_aarch64x72_TRT/deepseek-r1/point_8192/server-ctx.yaml
+  TRTLLM_ENV_YAML_CTX:
+    value: /work/NVIDIA/src/configs/GB200-NVL72_GB200-186GB_aarch64x72_TRT/deepseek-r1/point_8192/server-env.yaml
+  TRTLLM_YAML_GEN:
+    value: /work/NVIDIA/src/configs/GB200-NVL72_GB200-186GB_aarch64x72_TRT/deepseek-r1/point_8192/server-gen.yaml
+  TRTLLM_ENV_YAML_GEN:
+    value: /work/NVIDIA/src/configs/GB200-NVL72_GB200-186GB_aarch64x72_TRT/deepseek-r1/point_8192/server-env.yaml
+  ENDPOINT_CONFIG:
+    value: /work/NVIDIA/src/configs/GB200-NVL72_GB200-186GB_aarch64x72_TRT/deepseek-r1/point_8192/client.yaml
+  ENDPOINT_ENV_YAML:
+    value: /work/NVIDIA/src/configs/GB200-NVL72_GB200-186GB_aarch64x72_TRT/deepseek-r1/point_8192/endpoint_env.yaml

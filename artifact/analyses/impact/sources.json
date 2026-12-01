@@ -1,0 +1,52 @@
+{
+ "accessed": "2026-11-24",
+ "note": "Cited figures from fetched public sources. Not measurements. Quotes verbatim.",
+ "sources": [
+  {
+   "id": "tech_capex_2025",
+   "bib": "iea2026keyquestions",
+   "url": "https://www.iea.org/reports/key-questions-on-energy-and-ai/executive-summary",
+   "quote": "The largest technology companies are contributing to a surge in data centre investment, as their capital expenditure exceeded USD 400 billion in 2025 – and is expected to jump by another 75% in 2026.",
+   "extract": {
+    "capex_2025_usd_billion": "USD (\\d+) billion",
+    "capex_growth_2026_pct": "another (\\d+)%"
+   }
+  },
+  {
+   "id": "ai_dc_electricity_growth_2025",
+   "bib": "iea2026keyquestions",
+   "url": "https://www.iea.org/reports/key-questions-on-energy-and-ai/executive-summary",
+   "quote": "Electricity consumption from AI-focused data centres grew even faster, surging 50% in 2025.",
+   "extract": {
+    "ai_dc_electricity_growth_2025_pct": "surging (\\d+)%"
+   }
+  },
+  {
+   "id": "inference_share_2026_forecast",
+   "bib": "deloitte2025tmt",
+   "url": "https://www.deloitte.com/global/en/about/press-room/2026-tmt-predictions.html",
+   "quote": "Inference — the running of AI models — will make up two-thirds of AI compute by 2026.",
+   "extract": {}
+  },
+  {
+   "id": "tpcc",
+   "bib": "tpc2026tpcc",
+   "url": "https://www.tpc.org/tpcc/",
+   "accessed": "2026-11-25",
+   "quote": "Approved in July of 1992, TPC Benchmark C is an on-line transaction processing (OLTP) benchmark.",
+   "extract": {
+    "tpcc_approved_year": "Approved in July of (\\d{4})"
+   }
+  },
+  {
+   "id": "top500",
+   "bib": "top5002026intro",
+   "url": "https://www.top500.org/project/introduction/",
+   "accessed": "2026-11-25",
+   "quote": "Our list has been compiled twice a year since June 1993",
+   "extract": {
+    "top500_first_year": "since June (\\d{4})"
+   }
+  }
+ ]
+}

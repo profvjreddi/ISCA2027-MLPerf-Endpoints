@@ -1,0 +1,47 @@
+concurrency: 48
+region: low_throughput
+is_pareto_optimal: true
+parallelism:
+  tp: null
+  gen_type: dep64-mtp3
+  num_gen_workers: 1
+  num_ctx_workers: 4
+  num_frontends: 4
+  gpus_per_gen: 64
+  gpus_per_ctx: 2
+  total_gpus: 72
+runtime_settings:
+  load_pattern: concurrency
+  target_concurrency: 48
+  stream_all_chunks: true
+  min_duration_ms: 1000
+  n_samples_to_issue: 6582
+  runtime:
+    scheduler_random_seed: 42
+    dataloader_random_seed: 42
+warmup:
+  duration_s: 0
+  requests_issued: 0
+  requests_completed: 0
+  data_source: n/a
+  concurrency: 1
+  initialization_steps: []
+metrics:
+  tps_per_gpu: 150.897024
+  tps_per_user_sys: 226.345536
+  tps_per_user_tpot: 230.237135
+  system_tps_derived: 10864.585716
+  osl_mean: 3745.389091
+  ttft_p50_ms: 163.721407
+  ttft_p95_ms: 281.847684
+  ttft_p99_ms: 337.290282
+  tpot_p50_ms: 4.343348
+  tpot_p95_ms: 4.94943
+  throughput_req_per_s: 2.90079
+  output_tps: 10864.585716
+  duration_s: 2269.03737
+  n_samples_completed: 6582
+accuracy:
+  exact_match: 81.062
+  livecodebench: 87.3926
+  status: pass

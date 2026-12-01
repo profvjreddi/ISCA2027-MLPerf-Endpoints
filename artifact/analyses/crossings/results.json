@@ -1,0 +1,319 @@
+{
+ "manifest": {
+  "script": "artifact/analyses/crossings/analysis.py",
+  "script_sha256": "b9a0a98e823b1fe605dd791aeda4f5b86778b449f029cdc526acf3358ff4a8c2",
+  "code_git_note": "script_sha256 identifies the code",
+  "command": "/usr/local/bin/python3 analysis.py",
+  "run_utc": "2026-12-02T23:08:25+00:00",
+  "python": "3.14.3",
+  "inputs": {
+   "artifact/analyses/endpoints/results.json": "d40fcbfc09549ced94450271bd892b84a71eb1254c3c68f89287922d9573df93",
+   "artifact/analyses/interactivity/results.json": "342e8501828f25ee7135f4ffe2e83e7b35a9b16a40ef35bcfb7941bdb244f865"
+  }
+ },
+ "results": {
+  "pairs": {
+   "value": [
+    {
+     "model": "Qwen3.6-35B-A3B",
+     "a": "Sub-A | Acc-1 | 35B MoE (3B active) | C0",
+     "b": "Sub-B | Acc-1 | 35B MoE (3B active) | C0",
+     "same_accelerator_class": true,
+     "accelerators": [
+      4,
+      4
+     ],
+     "shared_range": [
+      61.002578207981664,
+      555.837720820927
+     ],
+     "crosses": true,
+     "flip_rates": [
+      86.93449253749291
+     ],
+     "n_grid": 15,
+     "rel_gap_min": -0.402726185297826,
+     "rel_gap_max": 0.10260033719839545,
+     "a_leads_at_low_rate": true,
+     "a_leads_at_high_rate": false
+    },
+    {
+     "model": "Qwen3.6-35B-A3B",
+     "a": "Sub-A | Acc-2 | 35B MoE (3B active) | C1",
+     "b": "Sub-B | Acc-1 | 35B MoE (3B active) | C0",
+     "same_accelerator_class": false,
+     "accelerators": [
+      4,
+      4
+     ],
+     "shared_range": [
+      89.93132582759016,
+      594.6682709411564
+     ],
+     "crosses": false,
+     "flip_rates": [],
+     "n_grid": 15,
+     "rel_gap_min": 1.1604530177122725,
+     "rel_gap_max": 3.973928990864633,
+     "a_leads_at_low_rate": true,
+     "a_leads_at_high_rate": true
+    },
+    {
+     "model": "DeepSeek-V4.1-Flash",
+     "a": "Sub-A | Acc-1 | 552B MoE | C0",
+     "b": "Sub-B | Acc-1 | 552B MoE | C0",
+     "same_accelerator_class": true,
+     "accelerators": [
+      4,
+      4
+     ],
+     "shared_range": [
+      30.65613348827022,
+      270.44620520277834
+     ],
+     "crosses": false,
+     "flip_rates": [],
+     "n_grid": 16,
+     "rel_gap_min": 0.007272319443080599,
+     "rel_gap_max": 0.7919650306393162,
+     "a_leads_at_low_rate": true,
+     "a_leads_at_high_rate": true
+    },
+    {
+     "model": "DeepSeek-V4.1-Flash",
+     "a": "Sub-A | Acc-1 | 552B MoE | C0",
+     "b": "Sub-D | Acc-3 | 552B MoE | C1",
+     "same_accelerator_class": false,
+     "accelerators": [
+      4,
+      8
+     ],
+     "shared_range": [
+      30.65613348827022,
+      83.97483389221095
+     ],
+     "crosses": false,
+     "flip_rates": [],
+     "n_grid": 7,
+     "rel_gap_min": 8.601186966638604,
+     "rel_gap_max": 18.47226935046348,
+     "a_leads_at_low_rate": true,
+     "a_leads_at_high_rate": true
+    },
+    {
+     "model": "DeepSeek-V4.1-Flash",
+     "a": "Sub-A | Acc-2 | 552B MoE | C1",
+     "b": "Sub-B | Acc-1 | 552B MoE | C0",
+     "same_accelerator_class": false,
+     "accelerators": [
+      4,
+      4
+     ],
+     "shared_range": [
+      38.55530065373129,
+      270.44620520277834
+     ],
+     "crosses": false,
+     "flip_rates": [],
+     "n_grid": 14,
+     "rel_gap_min": 0.5202113887324145,
+     "rel_gap_max": 4.072713112093054,
+     "a_leads_at_low_rate": true,
+     "a_leads_at_high_rate": true
+    },
+    {
+     "model": "DeepSeek-V4.1-Flash",
+     "a": "Sub-A | Acc-2 | 552B MoE | C1",
+     "b": "Sub-D | Acc-3 | 552B MoE | C1",
+     "same_accelerator_class": false,
+     "accelerators": [
+      4,
+      8
+     ],
+     "shared_range": [
+      38.55530065373129,
+      83.97483389221095
+     ],
+     "crosses": false,
+     "flip_rates": [],
+     "n_grid": 5,
+     "rel_gap_min": 28.388244926065873,
+     "rel_gap_max": 35.46138955421096,
+     "a_leads_at_low_rate": true,
+     "a_leads_at_high_rate": true
+    },
+    {
+     "model": "DeepSeek-V4.1-Flash",
+     "a": "Sub-B | Acc-1 | 552B MoE | C0",
+     "b": "Sub-D | Acc-3 | 552B MoE | C1",
+     "same_accelerator_class": false,
+     "accelerators": [
+      4,
+      8
+     ],
+     "shared_range": [
+      30.19936345388733,
+      83.97483389221095
+     ],
+     "crosses": false,
+     "flip_rates": [],
+     "n_grid": 7,
+     "rel_gap_min": 8.155305364251184,
+     "rel_gap_max": 18.331683175042148,
+     "a_leads_at_low_rate": true,
+     "a_leads_at_high_rate": true
+    },
+    {
+     "model": "Kimi K3",
+     "a": "Sub-A | Acc-1 | largest MoE | C0",
+     "b": "Sub-B | Acc-1 | largest MoE | C0",
+     "same_accelerator_class": true,
+     "accelerators": [
+      48,
+      32
+     ],
+     "shared_range": [
+      16.815957487630858,
+      92.6023766340281
+     ],
+     "crosses": false,
+     "flip_rates": [],
+     "n_grid": 23,
+     "rel_gap_min": 0.01742684165519548,
+     "rel_gap_max": 2.2148140700960286,
+     "a_leads_at_low_rate": true,
+     "a_leads_at_high_rate": true
+    },
+    {
+     "model": "Kimi K3",
+     "a": "Sub-A | Acc-1 | largest MoE | C0",
+     "b": "Sub-E | Acc-1 | largest MoE | C1",
+     "same_accelerator_class": true,
+     "accelerators": [
+      48,
+      48
+     ],
+     "shared_range": [
+      16.944787484735972,
+      111.99621693411063
+     ],
+     "crosses": true,
+     "flip_rates": [
+      22.236838655300105,
+      23.76047643183266,
+      23.888922713815298,
+      35.40316330056184,
+      44.077594522815495
+     ],
+     "n_grid": 20,
+     "rel_gap_min": -0.4912765980292543,
+     "rel_gap_max": 0.7988776554020991,
+     "a_leads_at_low_rate": false,
+     "a_leads_at_high_rate": true
+    },
+    {
+     "model": "Kimi K3",
+     "a": "Sub-A | Acc-2 | largest MoE | C0",
+     "b": "Sub-B | Acc-1 | largest MoE | C0",
+     "same_accelerator_class": false,
+     "accelerators": [
+      48,
+      32
+     ],
+     "shared_range": [
+      19.655862598238066,
+      92.6023766340281
+     ],
+     "crosses": false,
+     "flip_rates": [],
+     "n_grid": 15,
+     "rel_gap_min": 0.9700732964197252,
+     "rel_gap_max": 6.815810450261692,
+     "a_leads_at_low_rate": true,
+     "a_leads_at_high_rate": true
+    },
+    {
+     "model": "Kimi K3",
+     "a": "Sub-A | Acc-2 | largest MoE | C0",
+     "b": "Sub-E | Acc-1 | largest MoE | C1",
+     "same_accelerator_class": false,
+     "accelerators": [
+      48,
+      48
+     ],
+     "shared_range": [
+      19.655862598238066,
+      111.99621693411063
+     ],
+     "crosses": false,
+     "flip_rates": [],
+     "n_grid": 12,
+     "rel_gap_min": 1.1887977671618044,
+     "rel_gap_max": 8.46387681131981,
+     "a_leads_at_low_rate": true,
+     "a_leads_at_high_rate": true
+    },
+    {
+     "model": "Kimi K3",
+     "a": "Sub-B | Acc-1 | largest MoE | C0",
+     "b": "Sub-E | Acc-1 | largest MoE | C1",
+     "same_accelerator_class": true,
+     "accelerators": [
+      32,
+      48
+     ],
+     "shared_range": [
+      16.944787484735972,
+      92.6023766340281
+     ],
+     "crosses": true,
+     "flip_rates": [
+      20.723124206000808,
+      23.76047643183266,
+      24.16659017273093,
+      35.76810218784844,
+      47.95381005146632,
+      64.9834949392823,
+      72.55556034632951,
+      83.54920217742077
+     ],
+     "n_grid": 15,
+     "rel_gap_min": -0.5003661811427278,
+     "rel_gap_max": 0.5699951233062812,
+     "a_leads_at_low_rate": false,
+     "a_leads_at_high_rate": false
+    }
+   ],
+   "kind": "derived",
+   "N": 12,
+   "filter": "v1.0 multi-turn accelerator curves (interactivity fig_series, CPU excluded); pairs on the same model from different submitters",
+   "note": "rel_gap = f_a/f_b - 1 on the shared range; a and b are curve ids 'Sub | Acc | model label | cohort'"
+  },
+  "n_pairs": {
+   "value": 12,
+   "kind": "count"
+  },
+  "n_pairs_crossing": {
+   "value": 3,
+   "kind": "count",
+   "N": 12
+  },
+  "n_pairs_crossing_same_accelerator_class": {
+   "value": 3,
+   "kind": "count",
+   "N": 3
+  },
+  "n_pairs_crossing_same_class_and_size": {
+   "value": 2,
+   "kind": "count",
+   "N": 3
+  },
+  "crossing_models": {
+   "value": [
+    "Kimi K3",
+    "Qwen3.6-35B-A3B"
+   ],
+   "kind": "derived"
+  }
+ }
+}

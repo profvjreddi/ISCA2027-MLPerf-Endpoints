@@ -1,0 +1,130 @@
+# Self-contained sflow workflow: build a "client" enroot .sqsh starting from a
+# base Ubuntu image with the mlcommons/endpoints package pre-installed directly
+# from its Git repository (pinned to a specific commit).
+#
+# Mechanism:
+#   1. srun + pyxis pulls BASE_IMAGE (default ubuntu:24.04) as a writable container.
+#   2. uv is installed and used to pip-install endpoints from GitHub at a pinned ref.
+#   3. --container-save=PATH dumps the modified filesystem to PATH as a .sqsh.
+#
+# Output filename embeds the short Git ref so different builds don't collide:
+#   <DUMP_DIR>/<SQSH_NAME>_<first-8-chars-of-ref>.sqsh
+#
+# Usage:
+#   sflow run -f NVIDIA/src/sflow/tools/generate_client_sqsh.yaml \
+#     --set DUMP_DIR=<your-sqsh-dir> \
+#     --tui
+#
+# Override the pinned ref:
+#   --set ENDPOINTS_GIT_REF=<commit-sha-or-tag-or-branch>
+
+version: "0.1"
+
+variables:
+  # --- REQUIRED user inputs ---
+  DUMP_DIR:
+    description: "REQUIRED. Host directory where the .sqsh file is written. Set via --set DUMP_DIR=..."
+    value: ""
+
+  # --- Endpoints source (pinned by default; override with --set) ---
+  ENDPOINTS_GIT_URL:
+    description: "Endpoints Git repository URL"
+    value: "https://github.com/mlcommons/endpoints.git"
+  ENDPOINTS_GIT_REF:
+    description: "Commit SHA / tag / branch to install. Default pins the ref of the published prebuilt client image (see README Section 2.2)."
+    value: "bbc8697385c312691a2121582c124c4da5a6682d"
+
+  # --- Optional ---
+  BASE_IMAGE:
+    description: "Source Docker image used as the build base"
+    value: docker://ubuntu:24.04
+  SQSH_NAME:
+    description: "Prefix for the saved .sqsh; the first 8 chars of ENDPOINTS_GIT_REF are appended"
+    value: "endpoint_client"
+  SQSH_FILE:
+    description: "Computed full output path: <DUMP_DIR>/<SQSH_NAME>_<short-ref>.sqsh"
+    value: "${{ variables.DUMP_DIR }}/${{ variables.SQSH_NAME }}_${{ variables.ENDPOINTS_GIT_REF[:8] }}.sqsh"
+
+  # --- Slurm cluster fields ---
+  SLURM_ACCOUNT:
+    description: "Slurm account"
+    value: ""
+  SLURM_PARTITION:
+    description: "Slurm partition"
+    value: ""
+  SLURM_TIME:
+    description: "Slurm walltime (HH:MM:SS) — apt + uv pip install can take a few minutes"
+    value: "00:30:00"
+
+operators:
+  # Local bash, used to prepare the host-side output directory.
+  - name: host_bash
+    type: bash
+
+  - name: client_sqsh_build
+    type: srun
+    container_image: ${{ variables.BASE_IMAGE }}
+    # Writable container so apt + uv pip install can modify the rootfs that pyxis saves.
+    container_writable: true
+    container_remap_root: true
+    extra_args:
+      - "--container-save=${{ variables.SQSH_FILE }}"
+
+backends:
+  - name: slurm_cluster
+    type: slurm
+    default: true
+    account: ${{ variables.SLURM_ACCOUNT }}
+    partition: ${{ variables.SLURM_PARTITION }}
+    time: ${{ variables.SLURM_TIME }}
+    nodes: 1
+    gpus_per_node: 4
+    extra_args:
+      - "--exclusive"
+
+workflow:
+  name: generate_client_sqsh
+  tasks:
+    # Runs on the host (login node) so pyxis has somewhere on the host filesystem
+    # to write the saved .sqsh when the container exits.
+    - name: prep_dump_dir
+      operator:
+        name: host_bash
+      script:
+        - 'mkdir -p "${{ variables.DUMP_DIR }}"'
+        - 'echo "Prepared host directory ${{ variables.DUMP_DIR }}"'
+
+    - name: build_image
+      depends_on:
+        - prep_dump_dir
+      operator:
+        name: client_sqsh_build
+        ntasks: 1
+        ntasks_per_node: 1
+      resources:
+        nodes:
+          count: 1
+      script:
+        - 'echo "Base image ${{ variables.BASE_IMAGE }}"'
+        - 'echo "Endpoints source ${{ variables.ENDPOINTS_GIT_URL }}@${{ variables.ENDPOINTS_GIT_REF }}"'
+        - 'echo "Output sqsh ${{ variables.SQSH_FILE }}"'
+        - set -euo pipefail
+        - export DEBIAN_FRONTEND=noninteractive
+        # enroot bind-mounts the host's /etc/localtime read-only into the container
+        # (see /etc/enroot/mounts.d/30-localtime.fstab). tzdata is pulled in as a
+        # dependency of the python3 stack, and its postinst does
+        # `mv /etc/localtime.dpkg-new /etc/localtime`, which fails with
+        # "Device or resource busy" on the mount and cascades into the whole apt
+        # step exiting 100. We own this private mount namespace (remap_root), so
+        # detach the bind mount first; tzdata then writes /etc/localtime normally.
+        - umount /etc/localtime 2>/dev/null || true
+        - apt-get update
+        # build-essential + python3-dev are required to compile C-extension deps
+        # (e.g. hdrhistogram), which inference-endpoint pulls in transitively.
+        - apt-get install -y --no-install-recommends python3 python3-pip python3-venv python3-dev build-essential git curl ca-certificates
+        # Install uv into the container rootfs (not in $HOME, which doesn't persist).
+        - 'curl -LsSf https://astral.sh/uv/install.sh | UV_INSTALL_DIR=/usr/local/bin sh'
+        - 'uv pip install --system "inference-endpoint @ git+${{ variables.ENDPOINTS_GIT_URL }}@${{ variables.ENDPOINTS_GIT_REF }}" --break-system-packages'
+        - 'python3 -c "import inference_endpoint; print(inference_endpoint.__file__)"'
+        - 'echo done'
+

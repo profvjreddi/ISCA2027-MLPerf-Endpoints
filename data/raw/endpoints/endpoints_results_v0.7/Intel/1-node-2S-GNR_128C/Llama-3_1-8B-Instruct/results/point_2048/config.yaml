@@ -1,0 +1,80 @@
+name: llama-3.1-8b-concurrency
+version: '0.7'
+type: submission
+submission_ref:
+  model: llama3-1-8b
+  ruleset: mlperf-inference-v6.0
+benchmark_mode: online
+model_params:
+  name: meta-llama/Llama-3.1-8B-Instruct
+  temperature: 0.0
+  top_k: 1
+  top_p: 1.0
+  max_new_tokens: 128
+  streaming: 'on'
+datasets:
+- name: cnn_dailymail::llama3_8b
+  type: performance
+  samples: 13368
+  parser:
+    input: prompt
+settings:
+  runtime:
+    min_duration_ms: 600000
+    max_duration_ms: 0
+    n_samples_to_issue: 13368
+    scheduler_random_seed: 42
+    dataloader_random_seed: 42
+    enable_live_metrics: false
+  load_pattern:
+    type: concurrency
+    target_concurrency: 2048
+  client:
+    num_workers: 4
+    log_level: INFO
+    warmup_connections: 1
+    max_connections: -1
+    transport:
+      type: zmq
+      recv_buffer_size: 16777216
+      send_buffer_size: 16777216
+      io_threads: 4
+      worker_io_threads: 1
+      high_water_mark: 0
+      linger: -1
+      immediate: 1
+    stream_all_chunks: true
+    worker_initialization_timeout: 120.0
+    worker_graceful_shutdown_wait: 0.5
+    worker_force_kill_timeout: 0.5
+    insecure: false
+    max_idle_time: 4.0
+    min_required_connections: 4
+    worker_gc_mode: relaxed
+  drain:
+    warmup_timeout_s: 240.0
+    performance_timeout_s: 240.0
+    metrics_drain_timeout_s: 60.0
+    metrics_tokenizer_workers: 2
+  warmup:
+    enabled: false
+    salt: true
+    drain: false
+    warmup_random_seed: 42
+    duration_s: 180.0
+    requests_issued: 256
+    requests_completed: 256
+    data_source: From endpoint's tests/assets/datasets/dummy_1k.jsonl
+    concurrency: 256
+    initialization_steps:
+    - Start vLLM server
+    - Run inference-endpoints benchmark from-config -c warmup-8b.yaml
+  profiling: {}
+endpoint_config:
+  endpoints:
+  - http://localhost:8080
+  api_type: openai
+report_dir: llama3.1-8b-submission-logs/llama3.1-8b-concurrency-2048
+timeout: 1200000.0
+verbose: false
+enable_cpu_affinity: true

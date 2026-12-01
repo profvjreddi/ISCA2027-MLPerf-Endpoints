@@ -1,0 +1,346 @@
+{
+  "tiny_v14_stm32u3c5_specialization": {
+    "submitter": "STMicroelectronics",
+    "mcu_platform": "STM32U3C5 (Arm Cortex-M33 @ 96 MHz vs On-Die HSP Accelerator)",
+    "system_cpu": "NUCLEO_U3C5ZIT6_Q_CM33",
+    "system_hsp": "NUCLEO_U3C5ZIT6_Q_HSP",
+    "paired_tasks": [
+      {
+        "task": "ad",
+        "cm33_latency_ms": 5.461347,
+        "hsp_latency_ms": 3.727796,
+        "speedup_hsp_over_cm33": 1.465034,
+        "cm33_energy_uj": 36.0643,
+        "hsp_energy_uj": 39.2064,
+        "energy_ratio_hsp_over_cm33": 1.087125,
+        "energy_change_percent": 8.7125,
+        "cm33_power_mw": 6.6036,
+        "hsp_power_mw": 10.5173
+      },
+      {
+        "task": "ic",
+        "cm33_latency_ms": 182.681768,
+        "hsp_latency_ms": 49.9975,
+        "speedup_hsp_over_cm33": 3.653818,
+        "cm33_energy_uj": 1099.5843,
+        "hsp_energy_uj": 962.9441,
+        "energy_ratio_hsp_over_cm33": 0.875735,
+        "energy_change_percent": -12.4265,
+        "cm33_power_mw": 6.0191,
+        "hsp_power_mw": 19.2598
+      },
+      {
+        "task": "ic2",
+        "cm33_latency_ms": 1024.590164,
+        "hsp_latency_ms": 246.244767,
+        "speedup_hsp_over_cm33": 4.160861,
+        "cm33_energy_uj": 6261.7322,
+        "hsp_energy_uj": 4799.1583,
+        "energy_ratio_hsp_over_cm33": 0.766427,
+        "energy_change_percent": -23.3573,
+        "cm33_power_mw": 6.1115,
+        "hsp_power_mw": 19.4894
+      },
+      {
+        "task": "kws",
+        "cm33_latency_ms": 48.42146,
+        "hsp_latency_ms": 16.514186,
+        "speedup_hsp_over_cm33": 2.932113,
+        "cm33_energy_uj": 278.6651,
+        "hsp_energy_uj": 300.5804,
+        "energy_ratio_hsp_over_cm33": 1.078644,
+        "energy_change_percent": 7.8644,
+        "cm33_power_mw": 5.755,
+        "hsp_power_mw": 18.2013
+      },
+      {
+        "task": "vww",
+        "cm33_latency_ms": 98.970705,
+        "hsp_latency_ms": 37.08236,
+        "speedup_hsp_over_cm33": 2.668943,
+        "cm33_energy_uj": 588.6094,
+        "hsp_energy_uj": 650.4687,
+        "energy_ratio_hsp_over_cm33": 1.105094,
+        "energy_change_percent": 10.5094,
+        "cm33_power_mw": 5.9473,
+        "hsp_power_mw": 17.5412
+      }
+    ],
+    "tiny_v14_closed_coverage": {
+      "performance_groups": 85,
+      "with_energy": 44,
+      "with_accuracy": 80,
+      "energy_coverage_percent": 51.76
+    }
+  },
+  "inference_v51_b200x8_wall_plug_power": {
+    "repository": "mlcommons/inference_results_v5.1",
+    "commit_sha": "5ea4f62ef62536e6bf4d78a9b440fb9035ddfb4a",
+    "submitter": "Lenovo",
+    "systems": [
+      "SR680a_V3_B200SXMx8_TRT",
+      "SR780a_V3_B200SXMx8_TRT"
+    ],
+    "power_analyzer": "Yokogawa WT500 (SPEC PTD)",
+    "n_runs": 12,
+    "dynamic_range_ratios": {
+      "joules_per_sample_max_over_min": 417032.5,
+      "joules_per_sample_max_over_min_unrounded_logs": 417026.3,
+      "joules_per_sample_max_over_min_rounded_display": 419569.2,
+      "joules_per_token_405b_server_over_8b_offline": 119.28,
+      "joules_per_token_405b_offline_over_8b_offline": 94.1,
+      "joules_per_token_405b_server_over_8b_server": 109.38,
+      "server_vs_offline_joules_per_sample_penalty_percent": {
+        "llama3.1-8b": 9.91,
+        "llama2-70b-99.9": 4.46,
+        "stable-diffusion-xl": 10.78,
+        "llama3.1-405b": 27.46
+      },
+      "server_vs_offline_energy_penalty_percent": {
+        "llama3.1-8b": 9.05,
+        "llama2-70b-99.9": 4.07,
+        "stable-diffusion-xl": 10.78,
+        "llama3.1-405b": 26.76
+      }
+    },
+    "runs": [
+      {
+        "submitter": "Lenovo",
+        "system": "SR680a_V3_B200SXMx8_TRT",
+        "accelerator": "8x NVIDIA B200-SXM-180GB",
+        "power_meter": "Yokogawa WT500 (SPEC PTD)",
+        "model": "llama2-70b-99.9",
+        "scenario": "Offline",
+        "power_samples_count": 2677,
+        "avg_wall_plug_power_watts": 10401.0,
+        "samples_per_second": 376.512,
+        "joules_per_sample": 27.624615,
+        "samples_per_watt": 0.0362,
+        "tokens_per_second": 102909.0,
+        "joules_per_token": 0.10107,
+        "tokens_per_watt": 9.8941
+      },
+      {
+        "submitter": "Lenovo",
+        "system": "SR680a_V3_B200SXMx8_TRT",
+        "accelerator": "8x NVIDIA B200-SXM-180GB",
+        "power_meter": "Yokogawa WT500 (SPEC PTD)",
+        "model": "llama2-70b-99.9",
+        "scenario": "Server",
+        "power_samples_count": 2463,
+        "avg_wall_plug_power_watts": 10434.71,
+        "samples_per_second": 361.62,
+        "joules_per_sample": 28.855446,
+        "samples_per_watt": 0.034656,
+        "tokens_per_second": 99203.92,
+        "joules_per_token": 0.105184,
+        "tokens_per_watt": 9.5071
+      },
+      {
+        "submitter": "Lenovo",
+        "system": "SR680a_V3_B200SXMx8_TRT",
+        "accelerator": "8x NVIDIA B200-SXM-180GB",
+        "power_meter": "Yokogawa WT500 (SPEC PTD)",
+        "model": "llama2-70b-99",
+        "scenario": "Offline",
+        "power_samples_count": 2677,
+        "avg_wall_plug_power_watts": 10401.0,
+        "samples_per_second": 376.512,
+        "joules_per_sample": 27.624615,
+        "samples_per_watt": 0.0362,
+        "tokens_per_second": 102909.0,
+        "joules_per_token": 0.10107,
+        "tokens_per_watt": 9.8941
+      },
+      {
+        "submitter": "Lenovo",
+        "system": "SR680a_V3_B200SXMx8_TRT",
+        "accelerator": "8x NVIDIA B200-SXM-180GB",
+        "power_meter": "Yokogawa WT500 (SPEC PTD)",
+        "model": "llama2-70b-99",
+        "scenario": "Server",
+        "power_samples_count": 2464,
+        "avg_wall_plug_power_watts": 10442.26,
+        "samples_per_second": 361.47,
+        "joules_per_sample": 28.888316,
+        "samples_per_watt": 0.034616,
+        "tokens_per_second": 99159.27,
+        "joules_per_token": 0.105308,
+        "tokens_per_watt": 9.496
+      },
+      {
+        "submitter": "Lenovo",
+        "system": "SR680a_V3_B200SXMx8_TRT",
+        "accelerator": "8x NVIDIA B200-SXM-180GB",
+        "power_meter": "Yokogawa WT500 (SPEC PTD)",
+        "model": "whisper",
+        "scenario": "Offline",
+        "power_samples_count": 624,
+        "avg_wall_plug_power_watts": 7636.49,
+        "samples_per_second": 688.623,
+        "joules_per_sample": 11.089507,
+        "samples_per_watt": 0.090175,
+        "tokens_per_second": 43698.6,
+        "joules_per_token": 0.174754,
+        "tokens_per_watt": 5.7223
+      },
+      {
+        "submitter": "Lenovo",
+        "system": "SR780a_V3_B200SXMx8_TRT",
+        "accelerator": "8x NVIDIA B200-SXM-180GB",
+        "power_meter": "Yokogawa WT500 (SPEC PTD)",
+        "model": "llama3.1-405b",
+        "scenario": "Offline",
+        "power_samples_count": 3320,
+        "avg_wall_plug_power_watts": 9891.76,
+        "samples_per_second": 2.5042,
+        "joules_per_sample": 3950.038095,
+        "samples_per_watt": 0.000253,
+        "tokens_per_second": 1637.11,
+        "joules_per_token": 6.042211,
+        "tokens_per_watt": 0.1655
+      },
+      {
+        "submitter": "Lenovo",
+        "system": "SR780a_V3_B200SXMx8_TRT",
+        "accelerator": "8x NVIDIA B200-SXM-180GB",
+        "power_meter": "Yokogawa WT500 (SPEC PTD)",
+        "model": "llama3.1-405b",
+        "scenario": "Server",
+        "power_samples_count": 4422,
+        "avg_wall_plug_power_watts": 9566.18,
+        "samples_per_second": 1.9,
+        "joules_per_sample": 5034.83281,
+        "samples_per_watt": 0.000199,
+        "tokens_per_second": 1249.04,
+        "joules_per_token": 7.658828,
+        "tokens_per_watt": 0.1306
+      },
+      {
+        "submitter": "Lenovo",
+        "system": "SR780a_V3_B200SXMx8_TRT",
+        "accelerator": "8x NVIDIA B200-SXM-180GB",
+        "power_meter": "Yokogawa WT500 (SPEC PTD)",
+        "model": "llama3.1-8b",
+        "scenario": "Offline",
+        "power_samples_count": 640,
+        "avg_wall_plug_power_watts": 9436.05,
+        "samples_per_second": 1148.12,
+        "joules_per_sample": 8.218699,
+        "samples_per_watt": 0.121674,
+        "tokens_per_second": 146960.0,
+        "joules_per_token": 0.064208,
+        "tokens_per_watt": 15.5743
+      },
+      {
+        "submitter": "Lenovo",
+        "system": "SR780a_V3_B200SXMx8_TRT",
+        "accelerator": "8x NVIDIA B200-SXM-180GB",
+        "power_meter": "Yokogawa WT500 (SPEC PTD)",
+        "model": "llama3.1-8b",
+        "scenario": "Server",
+        "power_samples_count": 603,
+        "avg_wall_plug_power_watts": 9011.07,
+        "samples_per_second": 997.59,
+        "joules_per_sample": 9.032836,
+        "samples_per_watt": 0.110707,
+        "tokens_per_second": 128689.32,
+        "joules_per_token": 0.070022,
+        "tokens_per_watt": 14.2813
+      },
+      {
+        "submitter": "Lenovo",
+        "system": "SR780a_V3_B200SXMx8_TRT",
+        "accelerator": "8x NVIDIA B200-SXM-180GB",
+        "power_meter": "Yokogawa WT500 (SPEC PTD)",
+        "model": "rgat",
+        "scenario": "Offline",
+        "power_samples_count": 695,
+        "avg_wall_plug_power_watts": 7467.09,
+        "samples_per_second": 618486.0,
+        "joules_per_sample": 0.012073,
+        "samples_per_watt": 82.82823,
+        "tokens_per_second": null,
+        "joules_per_token": null,
+        "tokens_per_watt": null
+      },
+      {
+        "submitter": "Lenovo",
+        "system": "SR780a_V3_B200SXMx8_TRT",
+        "accelerator": "8x NVIDIA B200-SXM-180GB",
+        "power_meter": "Yokogawa WT500 (SPEC PTD)",
+        "model": "stable-diffusion-xl",
+        "scenario": "Offline",
+        "power_samples_count": 623,
+        "avg_wall_plug_power_watts": 9514.4,
+        "samples_per_second": 31.7836,
+        "joules_per_sample": 299.349426,
+        "samples_per_watt": 0.003341,
+        "tokens_per_second": null,
+        "joules_per_token": null,
+        "tokens_per_watt": null
+      },
+      {
+        "submitter": "Lenovo",
+        "system": "SR780a_V3_B200SXMx8_TRT",
+        "accelerator": "8x NVIDIA B200-SXM-180GB",
+        "power_meter": "Yokogawa WT500 (SPEC PTD)",
+        "model": "stable-diffusion-xl",
+        "scenario": "Server",
+        "power_samples_count": 607,
+        "avg_wall_plug_power_watts": 9437.61,
+        "samples_per_second": 28.46,
+        "joules_per_sample": 331.6096,
+        "samples_per_watt": 0.003016,
+        "tokens_per_second": null,
+        "joules_per_token": null,
+        "tokens_per_watt": null
+      }
+    ]
+  },
+  "observability_inversion_coverage_audit": [
+    {
+      "suite": "MLPerf Tiny v1.4 (Closed)",
+      "typical_power_scale_watts": "0.001 - 0.1 W",
+      "total_submissions": 85,
+      "with_power_telemetry": 44,
+      "power_coverage_percent": 51.76
+    },
+    {
+      "suite": "MLPerf Inference v5.1 (Datacenter & Edge)",
+      "typical_power_scale_watts": "300 - 10,400 W",
+      "total_submissions": 520,
+      "closed_run1_logs_in_tree": 877,
+      "with_power_telemetry": 12,
+      "power_coverage_percent": 2.31
+    },
+    {
+      "suite": "MLPerf Inference v6.0 (Datacenter & Edge)",
+      "typical_power_scale_watts": "500 - 150,000 W",
+      "total_submissions": 520,
+      "with_power_telemetry": 0,
+      "power_coverage_percent": 0.0
+    },
+    {
+      "suite": "MLPerf Inference v6.1 (Datacenter & Edge)",
+      "typical_power_scale_watts": "500 - 150,000 W",
+      "total_submissions": 492,
+      "with_power_telemetry": 0,
+      "power_coverage_percent": 0.0
+    },
+    {
+      "suite": "MLPerf Endpoints v0.7 (Multi-Concurrency)",
+      "typical_power_scale_watts": "10,000 - 150,000 W",
+      "total_submissions": 100,
+      "with_power_telemetry": 0,
+      "power_coverage_percent": 0.0
+    },
+    {
+      "suite": "MLPerf Training v6.0 (Pretraining & Fine-Tuning)",
+      "typical_power_scale_watts": "10,000 - 15,000,000 W",
+      "total_submissions": 141,
+      "with_power_telemetry": 0,
+      "power_coverage_percent": 0.0
+    }
+  ]
+}

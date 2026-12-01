@@ -1,0 +1,36 @@
+concurrency: 16
+dataset: perf-test
+region: low_latency
+runtime_settings:
+  load_pattern: concurrency
+  min_duration_ms: 600000
+  min_sample_count: 6396
+  runtime:
+    dataloader_random_seed: 42
+    max_duration_ms: 0
+    min_duration_ms: 600000
+    n_samples_to_issue: 6396
+    scheduler_random_seed: 42
+  stream_all_chunks: true
+  warmup:
+    concurrency: 16
+    data_source: Inference-endpoints tests/assets/datasets/dummy_1k.jsonl
+    drain: false
+    duration_s: 120.0
+    enabled: true
+    initialization_steps: &id001
+    - vLLM 0.1.dev11435+gfa77e1a63 server startup
+    - inference-endpoints benchmark from-config -c warmup-gptoss.yaml
+    n_requests: 64
+    requests_completed: 16
+    requests_issued: 16
+    salt: true
+    warmup_random_seed: 42
+warmup:
+  concurrency: 16
+  data_source: Inference-endpoints tests/assets/datasets/dummy_1k.jsonl
+  duration_s: 120.0
+  enabled: true
+  initialization_steps: *id001
+  requests_completed: 16
+  requests_issued: 16

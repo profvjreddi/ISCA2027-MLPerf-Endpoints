@@ -1,0 +1,2629 @@
+{
+ "manifest": {
+  "script": "artifact/analyses/lesson1/analysis.py",
+  "script_sha256": "e69f4cb76a99d464f13d22e59f280b69819521d98641ed2f7459ec4018c21e88",
+  "code_git_sha": "04641ef9cdcfb1f8430c9d63ca01e98bb53ccb81",
+  "code_git_note": null,
+  "command": "/usr/local/bin/python3 analysis.py",
+  "run_utc": "2026-12-02T23:08:11+00:00",
+  "python": "3.14.3",
+  "pandas": "3.0.5",
+  "numpy": "2.5.3",
+  "scipy": "1.17.1",
+  "platform": "macOS-26.4-arm64-arm-64bit-Mach-O",
+  "seeds": "none (deterministic counts; no sampling)",
+  "inputs": {
+   "inference": {
+    "path": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+    "sha256": "0e78368a20df560353c3ecdd3c0c135d1f4fe91dd39cca17aa0c50ed905a162e"
+   },
+   "training": {
+    "path": "training/mlperf_training_all_versions.csv",
+    "sha256": "d2f9a771f8294f8d1961838c67863a340a0c638c6a9691de961db14d4754cf04"
+   }
+  }
+ },
+ "results": {
+  "inf_cdc_rows": {
+   "value": 9086,
+   "kind": "count",
+   "filter": "division=='closed' and track=='datacenter' (excludes 12 v5.0 rows tagged 'datacenter,edge')",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "inf_cdc_unmapped_rows": {
+   "value": 0,
+   "kind": "count",
+   "filter": "division=='closed' and track=='datacenter' (excludes 12 v5.0 rows tagged 'datacenter,edge')",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "inf_cdc_inferred_rows": {
+   "value": 166,
+   "kind": "count",
+   "filter": "division=='closed' and track=='datacenter' (excludes 12 v5.0 rows tagged 'datacenter,edge') and inferred==True",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "note": "included in the primary analysis; see sens_excl_inferred. The column's origin is not documented in data/raw (README, manifests); the rules define 'inferred' only for edge scenario conversions, while these rows are all v6.0/v6.1 datacenter rows"
+  },
+  "alias_check_qwen3-vl-235b": {
+   "value": {
+    "canonical_models": [
+     "qwen3-vl-235b-a22b",
+     "vlm"
+    ],
+    "shared_model_raw": "qwen3-vl-235b-a22b"
+   },
+   "kind": "constructed",
+   "filter": "division=='closed' and track=='datacenter' (excludes 12 v5.0 rows tagged 'datacenter,edge')",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "note": "both canonical_model strings carry the same model_raw, so they are mapped to one family"
+  },
+  "alias_check_wan2.2-t2v": {
+   "value": {
+    "canonical_models": [
+     "wan-2.2-t2v-a14b",
+     "text-to-video"
+    ],
+    "shared_model_raw": "wan-2.2-t2v-a14b"
+   },
+   "kind": "constructed",
+   "filter": "division=='closed' and track=='datacenter' (excludes 12 v5.0 rows tagged 'datacenter,edge')",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "note": "both canonical_model strings carry the same model_raw, so they are mapped to one family"
+  },
+  "split_check_e2e": {
+   "value": {
+    "end-to-end-question-answering": [
+     "e2e-rag-qna"
+    ],
+    "end-to-end-vector-database": [
+     "e2e-rag-db"
+    ]
+   },
+   "kind": "constructed",
+   "filter": "division=='closed' and track=='datacenter' (excludes 12 v5.0 rows tagged 'datacenter,edge')",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "note": "the two canonical_model strings carry different model_raw strings, so they are two families"
+  },
+  "inf_rounds": {
+   "value": [
+    "v0.7",
+    "v1.0",
+    "v1.1",
+    "v2.0",
+    "v2.1",
+    "v3.0",
+    "v3.1",
+    "v4.0",
+    "v4.1",
+    "v5.0",
+    "v5.1",
+    "v6.0",
+    "v6.1"
+   ],
+   "kind": "count",
+   "filter": "division=='closed' and track=='datacenter' (excludes 12 v5.0 rows tagged 'datacenter,edge')",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "inf_round_dates": {
+   "value": {
+    "v0.7": "2020-10-21",
+    "v1.0": "2021-04-21",
+    "v1.1": "2021-09-22",
+    "v2.0": "2022-04-06",
+    "v2.1": "2022-09-08",
+    "v3.0": "2023-04-05",
+    "v3.1": "2023-09-11",
+    "v4.0": "2024-03-27",
+    "v4.1": "2024-08-28",
+    "v5.0": "2025-04-02",
+    "v5.1": "2025-09-09",
+    "v6.0": "2026-04-01",
+    "v6.1": "2026-09-16"
+   },
+   "kind": "count",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "inf_families": {
+   "value": 23,
+   "kind": "count",
+   "filter": "division=='closed' and track=='datacenter' (excludes 12 v5.0 rows tagged 'datacenter,edge')",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "submitters_matrix": {
+   "value": {
+    "3d-unet": {
+     "v0.7": 9,
+     "v1.0": 8,
+     "v1.1": 10,
+     "v2.0": 11,
+     "v2.1": 13,
+     "v3.0": 13,
+     "v3.1": 17,
+     "v4.0": 14,
+     "v4.1": 14,
+     "v5.0": 13,
+     "v5.1": 0,
+     "v6.0": 0,
+     "v6.1": 0
+    },
+    "bert": {
+     "v0.7": 8,
+     "v1.0": 9,
+     "v1.1": 11,
+     "v2.0": 13,
+     "v2.1": 15,
+     "v3.0": 18,
+     "v3.1": 19,
+     "v4.0": 15,
+     "v4.1": 13,
+     "v5.0": 0,
+     "v5.1": 0,
+     "v6.0": 0,
+     "v6.1": 0
+    },
+    "dlrm-v1": {
+     "v0.7": 9,
+     "v1.0": 10,
+     "v1.1": 11,
+     "v2.0": 10,
+     "v2.1": 9,
+     "v3.0": 12,
+     "v3.1": 0,
+     "v4.0": 0,
+     "v4.1": 0,
+     "v5.0": 0,
+     "v5.1": 0,
+     "v6.0": 0,
+     "v6.1": 0
+    },
+    "resnet50": {
+     "v0.7": 13,
+     "v1.0": 12,
+     "v1.1": 11,
+     "v2.0": 13,
+     "v2.1": 17,
+     "v3.0": 16,
+     "v3.1": 18,
+     "v4.0": 15,
+     "v4.1": 14,
+     "v5.0": 12,
+     "v5.1": 0,
+     "v6.0": 0,
+     "v6.1": 0
+    },
+    "rnnt": {
+     "v0.7": 7,
+     "v1.0": 8,
+     "v1.1": 10,
+     "v2.0": 11,
+     "v2.1": 12,
+     "v3.0": 15,
+     "v3.1": 16,
+     "v4.0": 13,
+     "v4.1": 0,
+     "v5.0": 0,
+     "v5.1": 0,
+     "v6.0": 0,
+     "v6.1": 0
+    },
+    "ssd-resnet34": {
+     "v0.7": 11,
+     "v1.0": 10,
+     "v1.1": 12,
+     "v2.0": 13,
+     "v2.1": 0,
+     "v3.0": 0,
+     "v3.1": 0,
+     "v4.0": 0,
+     "v4.1": 0,
+     "v5.0": 0,
+     "v5.1": 0,
+     "v6.0": 0,
+     "v6.1": 0
+    },
+    "retinanet": {
+     "v0.7": 0,
+     "v1.0": 0,
+     "v1.1": 0,
+     "v2.0": 0,
+     "v2.1": 11,
+     "v3.0": 14,
+     "v3.1": 19,
+     "v4.0": 15,
+     "v4.1": 13,
+     "v5.0": 15,
+     "v5.1": 11,
+     "v6.0": 0,
+     "v6.1": 0
+    },
+    "dlrm-v2": {
+     "v0.7": 0,
+     "v1.0": 0,
+     "v1.1": 0,
+     "v2.0": 0,
+     "v2.1": 0,
+     "v3.0": 0,
+     "v3.1": 9,
+     "v4.0": 9,
+     "v4.1": 12,
+     "v5.0": 12,
+     "v5.1": 9,
+     "v6.0": 0,
+     "v6.1": 0
+    },
+    "gptj": {
+     "v0.7": 0,
+     "v1.0": 0,
+     "v1.1": 0,
+     "v2.0": 0,
+     "v2.1": 0,
+     "v3.0": 0,
+     "v3.1": 11,
+     "v4.0": 14,
+     "v4.1": 13,
+     "v5.0": 16,
+     "v5.1": 0,
+     "v6.0": 0,
+     "v6.1": 0
+    },
+    "llama2-70b": {
+     "v0.7": 0,
+     "v1.0": 0,
+     "v1.1": 0,
+     "v2.0": 0,
+     "v2.1": 0,
+     "v3.0": 0,
+     "v3.1": 0,
+     "v4.0": 11,
+     "v4.1": 15,
+     "v5.0": 17,
+     "v5.1": 21,
+     "v6.0": 15,
+     "v6.1": 17
+    },
+    "sdxl": {
+     "v0.7": 0,
+     "v1.0": 0,
+     "v1.1": 0,
+     "v2.0": 0,
+     "v2.1": 0,
+     "v3.0": 0,
+     "v3.1": 0,
+     "v4.0": 12,
+     "v4.1": 11,
+     "v5.0": 11,
+     "v5.1": 14,
+     "v6.0": 0,
+     "v6.1": 0
+    },
+    "mixtral-8x7b": {
+     "v0.7": 0,
+     "v1.0": 0,
+     "v1.1": 0,
+     "v2.0": 0,
+     "v2.1": 0,
+     "v3.0": 0,
+     "v3.1": 0,
+     "v4.0": 0,
+     "v4.1": 8,
+     "v5.0": 12,
+     "v5.1": 8,
+     "v6.0": 1,
+     "v6.1": 0
+    },
+    "llama3.1-405b": {
+     "v0.7": 0,
+     "v1.0": 0,
+     "v1.1": 0,
+     "v2.0": 0,
+     "v2.1": 0,
+     "v3.0": 0,
+     "v3.1": 0,
+     "v4.0": 0,
+     "v4.1": 0,
+     "v5.0": 9,
+     "v5.1": 14,
+     "v6.0": 5,
+     "v6.1": 0
+    },
+    "rgat": {
+     "v0.7": 0,
+     "v1.0": 0,
+     "v1.1": 0,
+     "v2.0": 0,
+     "v2.1": 0,
+     "v3.0": 0,
+     "v3.1": 0,
+     "v4.0": 0,
+     "v4.1": 0,
+     "v5.0": 7,
+     "v5.1": 10,
+     "v6.0": 6,
+     "v6.1": 4
+    },
+    "deepseek-r1": {
+     "v0.7": 0,
+     "v1.0": 0,
+     "v1.1": 0,
+     "v2.0": 0,
+     "v2.1": 0,
+     "v3.0": 0,
+     "v3.1": 0,
+     "v4.0": 0,
+     "v4.1": 0,
+     "v5.0": 0,
+     "v5.1": 5,
+     "v6.0": 8,
+     "v6.1": 15
+    },
+    "llama3.1-8b": {
+     "v0.7": 0,
+     "v1.0": 0,
+     "v1.1": 0,
+     "v2.0": 0,
+     "v2.1": 0,
+     "v3.0": 0,
+     "v3.1": 0,
+     "v4.0": 0,
+     "v4.1": 0,
+     "v5.0": 0,
+     "v5.1": 13,
+     "v6.0": 11,
+     "v6.1": 13
+    },
+    "whisper": {
+     "v0.7": 0,
+     "v1.0": 0,
+     "v1.1": 0,
+     "v2.0": 0,
+     "v2.1": 0,
+     "v3.0": 0,
+     "v3.1": 0,
+     "v4.0": 0,
+     "v4.1": 0,
+     "v5.0": 0,
+     "v5.1": 15,
+     "v6.0": 13,
+     "v6.1": 9
+    },
+    "dlrm-v3": {
+     "v0.7": 0,
+     "v1.0": 0,
+     "v1.1": 0,
+     "v2.0": 0,
+     "v2.1": 0,
+     "v3.0": 0,
+     "v3.1": 0,
+     "v4.0": 0,
+     "v4.1": 0,
+     "v5.0": 0,
+     "v5.1": 0,
+     "v6.0": 3,
+     "v6.1": 2
+    },
+    "gpt-oss-120b": {
+     "v0.7": 0,
+     "v1.0": 0,
+     "v1.1": 0,
+     "v2.0": 0,
+     "v2.1": 0,
+     "v3.0": 0,
+     "v3.1": 0,
+     "v4.0": 0,
+     "v4.1": 0,
+     "v5.0": 0,
+     "v5.1": 0,
+     "v6.0": 14,
+     "v6.1": 23
+    },
+    "qwen3-vl-235b": {
+     "v0.7": 0,
+     "v1.0": 0,
+     "v1.1": 0,
+     "v2.0": 0,
+     "v2.1": 0,
+     "v3.0": 0,
+     "v3.1": 0,
+     "v4.0": 0,
+     "v4.1": 0,
+     "v5.0": 0,
+     "v5.1": 0,
+     "v6.0": 5,
+     "v6.1": 10
+    },
+    "wan2.2-t2v": {
+     "v0.7": 0,
+     "v1.0": 0,
+     "v1.1": 0,
+     "v2.0": 0,
+     "v2.1": 0,
+     "v3.0": 0,
+     "v3.1": 0,
+     "v4.0": 0,
+     "v4.1": 0,
+     "v5.0": 0,
+     "v5.1": 0,
+     "v6.0": 4,
+     "v6.1": 9
+    },
+    "e2e-rag-db": {
+     "v0.7": 0,
+     "v1.0": 0,
+     "v1.1": 0,
+     "v2.0": 0,
+     "v2.1": 0,
+     "v3.0": 0,
+     "v3.1": 0,
+     "v4.0": 0,
+     "v4.1": 0,
+     "v5.0": 0,
+     "v5.1": 0,
+     "v6.0": 0,
+     "v6.1": 1
+    },
+    "e2e-rag-qna": {
+     "v0.7": 0,
+     "v1.0": 0,
+     "v1.1": 0,
+     "v2.0": 0,
+     "v2.1": 0,
+     "v3.0": 0,
+     "v3.1": 0,
+     "v4.0": 0,
+     "v4.1": 0,
+     "v5.0": 0,
+     "v5.1": 0,
+     "v6.0": 0,
+     "v6.1": 1
+    }
+   },
+   "kind": "count",
+   "filter": "division=='closed' and track=='datacenter' (excludes 12 v5.0 rows tagged 'datacenter,edge'); cell = distinct normalized organizations with >=1 row of the family in the round",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "family_order": {
+   "value": [
+    "3d-unet",
+    "bert",
+    "dlrm-v1",
+    "resnet50",
+    "rnnt",
+    "ssd-resnet34",
+    "retinanet",
+    "dlrm-v2",
+    "gptj",
+    "llama2-70b",
+    "sdxl",
+    "mixtral-8x7b",
+    "llama3.1-405b",
+    "rgat",
+    "deepseek-r1",
+    "llama3.1-8b",
+    "whisper",
+    "dlrm-v3",
+    "gpt-oss-120b",
+    "qwen3-vl-235b",
+    "wan2.2-t2v",
+    "e2e-rag-db",
+    "e2e-rag-qna"
+   ],
+   "kind": "constructed",
+   "note": "sorted by entry round, then family id"
+  },
+  "family_labels": {
+   "value": {
+    "3d-unet": "3D medical segmenter",
+    "bert": "Language encoder",
+    "dlrm-v1": "Recommender v1",
+    "resnet50": "Image classifier",
+    "rnnt": "Speech recognizer v1",
+    "ssd-resnet34": "Object detector, large",
+    "retinanet": "Object detector",
+    "dlrm-v2": "Recommender v2",
+    "gptj": "Small LLM",
+    "llama2-70b": "70B LLM",
+    "sdxl": "Text-to-image",
+    "mixtral-8x7b": "8x7B MoE LLM",
+    "llama3.1-405b": "405B LLM",
+    "rgat": "Graph network",
+    "deepseek-r1": "Reasoning LLM",
+    "llama3.1-8b": "8B LLM",
+    "whisper": "Speech recognizer v2",
+    "dlrm-v3": "Recommender v3",
+    "gpt-oss-120b": "120B MoE LLM",
+    "qwen3-vl-235b": "235B vision-language",
+    "wan2.2-t2v": "Text-to-video",
+    "e2e-rag-db": "Retrieval vector DB",
+    "e2e-rag-qna": "Retrieval QA pipeline"
+   },
+   "kind": "constructed",
+   "note": "vendor-neutral labels; size tokens checked against raw model strings"
+  },
+  "families_with_gaps": {
+   "value": [],
+   "kind": "count",
+   "filter": "division=='closed' and track=='datacenter' (excludes 12 v5.0 rows tagged 'datacenter,edge')",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "lifecycle": {
+   "value": {
+    "3d-unet": {
+     "entry": "v0.7",
+     "exit": "v5.0",
+     "retired": true,
+     "peak": 17,
+     "peak_round": "v3.1",
+     "final": 13,
+     "final_over_peak": 0.764706,
+     "span_months": 53.36
+    },
+    "bert": {
+     "entry": "v0.7",
+     "exit": "v4.1",
+     "retired": true,
+     "peak": 19,
+     "peak_round": "v3.1",
+     "final": 13,
+     "final_over_peak": 0.684211,
+     "span_months": 46.23
+    },
+    "dlrm-v1": {
+     "entry": "v0.7",
+     "exit": "v3.0",
+     "retired": true,
+     "peak": 12,
+     "peak_round": "v3.0",
+     "final": 12,
+     "final_over_peak": 1.0,
+     "span_months": 29.44
+    },
+    "resnet50": {
+     "entry": "v0.7",
+     "exit": "v5.0",
+     "retired": true,
+     "peak": 18,
+     "peak_round": "v3.1",
+     "final": 12,
+     "final_over_peak": 0.666667,
+     "span_months": 53.36
+    },
+    "rnnt": {
+     "entry": "v0.7",
+     "exit": "v4.0",
+     "retired": true,
+     "peak": 16,
+     "peak_round": "v3.1",
+     "final": 13,
+     "final_over_peak": 0.8125,
+     "span_months": 41.17
+    },
+    "ssd-resnet34": {
+     "entry": "v0.7",
+     "exit": "v2.0",
+     "retired": true,
+     "peak": 13,
+     "peak_round": "v2.0",
+     "final": 13,
+     "final_over_peak": 1.0,
+     "span_months": 17.48
+    },
+    "retinanet": {
+     "entry": "v2.1",
+     "exit": "v5.1",
+     "retired": true,
+     "peak": 19,
+     "peak_round": "v3.1",
+     "final": 11,
+     "final_over_peak": 0.578947,
+     "span_months": 36.04
+    },
+    "dlrm-v2": {
+     "entry": "v3.1",
+     "exit": "v5.1",
+     "retired": true,
+     "peak": 12,
+     "peak_round": "v4.1",
+     "final": 9,
+     "final_over_peak": 0.75,
+     "span_months": 23.95
+    },
+    "gptj": {
+     "entry": "v3.1",
+     "exit": "v5.0",
+     "retired": true,
+     "peak": 16,
+     "peak_round": "v5.0",
+     "final": 16,
+     "final_over_peak": 1.0,
+     "span_months": 18.69
+    },
+    "llama2-70b": {
+     "entry": "v4.0",
+     "exit": "v6.1",
+     "retired": false,
+     "peak": 21,
+     "peak_round": "v5.1",
+     "final": 17,
+     "final_over_peak": 0.809524,
+     "span_months": 29.67
+    },
+    "sdxl": {
+     "entry": "v4.0",
+     "exit": "v5.1",
+     "retired": true,
+     "peak": 14,
+     "peak_round": "v5.1",
+     "final": 14,
+     "final_over_peak": 1.0,
+     "span_months": 17.45
+    },
+    "mixtral-8x7b": {
+     "entry": "v4.1",
+     "exit": "v6.0",
+     "retired": true,
+     "peak": 12,
+     "peak_round": "v5.0",
+     "final": 1,
+     "final_over_peak": 0.083333,
+     "span_months": 19.09
+    },
+    "llama3.1-405b": {
+     "entry": "v5.0",
+     "exit": "v6.0",
+     "retired": true,
+     "peak": 14,
+     "peak_round": "v5.1",
+     "final": 5,
+     "final_over_peak": 0.357143,
+     "span_months": 11.96
+    },
+    "rgat": {
+     "entry": "v5.0",
+     "exit": "v6.1",
+     "retired": false,
+     "peak": 10,
+     "peak_round": "v5.1",
+     "final": 4,
+     "final_over_peak": 0.4,
+     "span_months": 17.48
+    },
+    "deepseek-r1": {
+     "entry": "v5.1",
+     "exit": "v6.1",
+     "retired": false,
+     "peak": 15,
+     "peak_round": "v6.1",
+     "final": 15,
+     "final_over_peak": 1.0,
+     "span_months": 12.22
+    },
+    "llama3.1-8b": {
+     "entry": "v5.1",
+     "exit": "v6.1",
+     "retired": false,
+     "peak": 13,
+     "peak_round": "v5.1",
+     "final": 13,
+     "final_over_peak": 1.0,
+     "span_months": 12.22
+    },
+    "whisper": {
+     "entry": "v5.1",
+     "exit": "v6.1",
+     "retired": false,
+     "peak": 15,
+     "peak_round": "v5.1",
+     "final": 9,
+     "final_over_peak": 0.6,
+     "span_months": 12.22
+    },
+    "dlrm-v3": {
+     "entry": "v6.0",
+     "exit": "v6.1",
+     "retired": false,
+     "peak": 3,
+     "peak_round": "v6.0",
+     "final": 2,
+     "final_over_peak": 0.666667,
+     "span_months": 5.52
+    },
+    "gpt-oss-120b": {
+     "entry": "v6.0",
+     "exit": "v6.1",
+     "retired": false,
+     "peak": 23,
+     "peak_round": "v6.1",
+     "final": 23,
+     "final_over_peak": 1.0,
+     "span_months": 5.52
+    },
+    "qwen3-vl-235b": {
+     "entry": "v6.0",
+     "exit": "v6.1",
+     "retired": false,
+     "peak": 10,
+     "peak_round": "v6.1",
+     "final": 10,
+     "final_over_peak": 1.0,
+     "span_months": 5.52
+    },
+    "wan2.2-t2v": {
+     "entry": "v6.0",
+     "exit": "v6.1",
+     "retired": false,
+     "peak": 9,
+     "peak_round": "v6.1",
+     "final": 9,
+     "final_over_peak": 1.0,
+     "span_months": 5.52
+    },
+    "e2e-rag-db": {
+     "entry": "v6.1",
+     "exit": "v6.1",
+     "retired": false,
+     "peak": 1,
+     "peak_round": "v6.1",
+     "final": 1,
+     "final_over_peak": 1.0,
+     "span_months": 0.0
+    },
+    "e2e-rag-qna": {
+     "entry": "v6.1",
+     "exit": "v6.1",
+     "retired": false,
+     "peak": 1,
+     "peak_round": "v6.1",
+     "final": 1,
+     "final_over_peak": 1.0,
+     "span_months": 0.0
+    }
+   },
+   "kind": "derived",
+   "filter": "division=='closed' and track=='datacenter' (excludes 12 v5.0 rows tagged 'datacenter,edge')",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "note": "retired = absent from the final round (v6.1); final = submitters in exit round; final_over_peak unrounded to 6 decimals"
+  },
+  "retired_n": {
+   "value": 12,
+   "kind": "count",
+   "n": 23,
+   "filter": "division=='closed' and track=='datacenter' (excludes 12 v5.0 rows tagged 'datacenter,edge'); families absent from v6.1",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "retired_families": {
+   "value": [
+    "3d-unet",
+    "bert",
+    "dlrm-v1",
+    "resnet50",
+    "rnnt",
+    "ssd-resnet34",
+    "retinanet",
+    "dlrm-v2",
+    "gptj",
+    "sdxl",
+    "mixtral-8x7b",
+    "llama3.1-405b"
+   ],
+   "kind": "count",
+   "filter": "division=='closed' and track=='datacenter' (excludes 12 v5.0 rows tagged 'datacenter,edge')",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "retired_median_final_over_peak": {
+   "value": 0.757,
+   "kind": "derived",
+   "n": 12,
+   "filter": "division=='closed' and track=='datacenter' (excludes 12 v5.0 rows tagged 'datacenter,edge')",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "note": "median of unrounded per-family ratios; full precision 0.757353"
+  },
+  "retired_median_final_submitters": {
+   "value": 12.5,
+   "kind": "derived",
+   "n": 12,
+   "filter": "division=='closed' and track=='datacenter' (excludes 12 v5.0 rows tagged 'datacenter,edge')",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "retired_final_ge10_n": {
+   "value": 9,
+   "kind": "count",
+   "n": 12,
+   "filter": "division=='closed' and track=='datacenter' (excludes 12 v5.0 rows tagged 'datacenter,edge'); final-round submitters >= 10",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "retired_final_ge10_min": {
+   "value": 11,
+   "kind": "count",
+   "n": 9,
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "retired_final_ge10_max": {
+   "value": 16,
+   "kind": "count",
+   "n": 9,
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "retired_ge_half_peak_n": {
+   "value": 10,
+   "kind": "count",
+   "n": 12,
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "retired_at_peak": {
+   "value": {
+    "dlrm-v1": 12,
+    "ssd-resnet34": 13,
+    "gptj": 16,
+    "sdxl": 14
+   },
+   "kind": "count",
+   "n": 12,
+   "filter": "division=='closed' and track=='datacenter' (excludes 12 v5.0 rows tagged 'datacenter,edge'); final == peak",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "retired_at_peak_n": {
+   "value": 4,
+   "kind": "count",
+   "n": 12,
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "retired_final_over_peak_sorted": {
+   "value": [
+    [
+     "mixtral-8x7b",
+     0.083333
+    ],
+    [
+     "llama3.1-405b",
+     0.357143
+    ],
+    [
+     "retinanet",
+     0.578947
+    ],
+    [
+     "resnet50",
+     0.666667
+    ],
+    [
+     "bert",
+     0.684211
+    ],
+    [
+     "dlrm-v2",
+     0.75
+    ],
+    [
+     "3d-unet",
+     0.764706
+    ],
+    [
+     "rnnt",
+     0.8125
+    ],
+    [
+     "dlrm-v1",
+     1.0
+    ],
+    [
+     "ssd-resnet34",
+     1.0
+    ],
+    [
+     "gptj",
+     1.0
+    ],
+    [
+     "sdxl",
+     1.0
+    ]
+   ],
+   "kind": "derived",
+   "n": 12,
+   "filter": "division=='closed' and track=='datacenter' (excludes 12 v5.0 rows tagged 'datacenter,edge'); retired families, ascending final/peak",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "retired_exceptions": {
+   "value": {
+    "dlrm-v2": {
+     "label": "Recommender v2",
+     "final": 9,
+     "peak": 12,
+     "final_over_peak": 0.75
+    },
+    "mixtral-8x7b": {
+     "label": "8x7B MoE LLM",
+     "final": 1,
+     "peak": 12,
+     "final_over_peak": 0.083333
+    },
+    "llama3.1-405b": {
+     "label": "405B LLM",
+     "final": 5,
+     "peak": 14,
+     "final_over_peak": 0.357143
+    }
+   },
+   "kind": "count",
+   "n": 12,
+   "filter": "division=='closed' and track=='datacenter' (excludes 12 v5.0 rows tagged 'datacenter,edge'); final-round submitters < 10",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "coverage_by_round": {
+   "value": {
+    "v0.7": {
+     "families_offered": 6,
+     "submitters": 14,
+     "mean_coverage_frac": 0.678571,
+     "median_families_per_submitter": 4.5,
+     "single_family_submitters": 2,
+     "max_submitters_one_family": 13,
+     "max_family": "resnet50"
+    },
+    "v1.0": {
+     "families_offered": 6,
+     "submitters": 13,
+     "mean_coverage_frac": 0.730769,
+     "median_families_per_submitter": 6.0,
+     "single_family_submitters": 3,
+     "max_submitters_one_family": 12,
+     "max_family": "resnet50"
+    },
+    "v1.1": {
+     "families_offered": 6,
+     "submitters": 13,
+     "mean_coverage_frac": 0.833333,
+     "median_families_per_submitter": 6.0,
+     "single_family_submitters": 1,
+     "max_submitters_one_family": 12,
+     "max_family": "ssd-resnet34"
+    },
+    "v2.0": {
+     "families_offered": 6,
+     "submitters": 14,
+     "mean_coverage_frac": 0.845238,
+     "median_families_per_submitter": 6.0,
+     "single_family_submitters": 1,
+     "max_submitters_one_family": 13,
+     "max_family": "bert"
+    },
+    "v2.1": {
+     "families_offered": 6,
+     "submitters": 17,
+     "mean_coverage_frac": 0.754902,
+     "median_families_per_submitter": 5.0,
+     "single_family_submitters": 2,
+     "max_submitters_one_family": 17,
+     "max_family": "resnet50"
+    },
+    "v3.0": {
+     "families_offered": 6,
+     "submitters": 19,
+     "mean_coverage_frac": 0.77193,
+     "median_families_per_submitter": 6.0,
+     "single_family_submitters": 2,
+     "max_submitters_one_family": 18,
+     "max_family": "bert"
+    },
+    "v3.1": {
+     "families_offered": 7,
+     "submitters": 21,
+     "mean_coverage_frac": 0.741497,
+     "median_families_per_submitter": 5.0,
+     "single_family_submitters": 2,
+     "max_submitters_one_family": 19,
+     "max_family": "bert"
+    },
+    "v4.0": {
+     "families_offered": 9,
+     "submitters": 18,
+     "mean_coverage_frac": 0.728395,
+     "median_families_per_submitter": 7.0,
+     "single_family_submitters": 1,
+     "max_submitters_one_family": 15,
+     "max_family": "bert"
+    },
+    "v4.1": {
+     "families_offered": 9,
+     "submitters": 19,
+     "mean_coverage_frac": 0.660819,
+     "median_families_per_submitter": 7.0,
+     "single_family_submitters": 5,
+     "max_submitters_one_family": 15,
+     "max_family": "llama2-70b"
+    },
+    "v5.0": {
+     "families_offered": 10,
+     "submitters": 19,
+     "mean_coverage_frac": 0.652632,
+     "median_families_per_submitter": 7.0,
+     "single_family_submitters": 1,
+     "max_submitters_one_family": 17,
+     "max_family": "llama2-70b"
+    },
+    "v5.1": {
+     "families_offered": 10,
+     "submitters": 29,
+     "mean_coverage_frac": 0.413793,
+     "median_families_per_submitter": 3.0,
+     "single_family_submitters": 6,
+     "max_submitters_one_family": 21,
+     "max_family": "llama2-70b"
+    },
+    "v6.0": {
+     "families_offered": 11,
+     "submitters": 23,
+     "mean_coverage_frac": 0.335968,
+     "median_families_per_submitter": 3.0,
+     "single_family_submitters": 5,
+     "max_submitters_one_family": 15,
+     "max_family": "llama2-70b"
+    },
+    "v6.1": {
+     "families_offered": 11,
+     "submitters": 29,
+     "mean_coverage_frac": 0.326019,
+     "median_families_per_submitter": 3.0,
+     "single_family_submitters": 8,
+     "max_submitters_one_family": 23,
+     "max_family": "gpt-oss-120b"
+    }
+   },
+   "kind": "derived",
+   "filter": "division=='closed' and track=='datacenter' (excludes 12 v5.0 rows tagged 'datacenter,edge')",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "note": "mean_coverage_frac = mean over submitters of (families with >=1 row / families offered)"
+  },
+  "coverage_cohort_split": {
+   "value": {
+    "v1.0": {
+     "prev_round": "v0.7",
+     "submitters": 13,
+     "returning_n": 8,
+     "entrants_n": 5,
+     "entrants": [
+      "alibaba",
+      "hpe",
+      "qualcomm",
+      "supermicro",
+      "xilinx"
+     ],
+     "entrants_seen_before_prev": [],
+     "entrants_seen_before_prev_n": 0,
+     "leavers_n": 6,
+     "mean_cov": 0.730769,
+     "mean_cov_prev": 0.678571,
+     "returning_mean_cov": 0.854167,
+     "returning_mean_cov_prev": 0.75,
+     "entrants_mean_cov": 0.533333,
+     "returning_median_families": 6.0,
+     "returning_median_families_prev": 5.5,
+     "entrants_median_families": 2.0,
+     "delta_total": 0.052198,
+     "delta_leavers": 0.071429,
+     "delta_within": 0.104167,
+     "delta_entrants": -0.123397,
+     "entrants_share_of_delta": -2.364035,
+     "within_share_of_delta": 1.995614
+    },
+    "v1.1": {
+     "prev_round": "v1.0",
+     "submitters": 13,
+     "returning_n": 10,
+     "entrants_n": 3,
+     "entrants": [
+      "dell",
+      "ltechkorea",
+      "nettrix"
+     ],
+     "entrants_seen_before_prev": [
+      "nettrix"
+     ],
+     "entrants_seen_before_prev_n": 1,
+     "leavers_n": 3,
+     "mean_cov": 0.833333,
+     "mean_cov_prev": 0.730769,
+     "returning_mean_cov": 0.85,
+     "returning_mean_cov_prev": 0.816667,
+     "entrants_mean_cov": 0.777778,
+     "returning_median_families": 6.0,
+     "returning_median_families_prev": 6.0,
+     "entrants_median_families": 6.0,
+     "delta_total": 0.102564,
+     "delta_leavers": 0.085897,
+     "delta_within": 0.033333,
+     "delta_entrants": -0.016667,
+     "entrants_share_of_delta": -0.1625,
+     "within_share_of_delta": 0.325
+    },
+    "v2.0": {
+     "prev_round": "v1.1",
+     "submitters": 14,
+     "returning_n": 10,
+     "entrants_n": 4,
+     "entrants": [
+      "asustek",
+      "azure",
+      "h3c",
+      "krai"
+     ],
+     "entrants_seen_before_prev": [],
+     "entrants_seen_before_prev_n": 0,
+     "leavers_n": 3,
+     "mean_cov": 0.845238,
+     "mean_cov_prev": 0.833333,
+     "returning_mean_cov": 0.85,
+     "returning_mean_cov_prev": 0.866667,
+     "entrants_mean_cov": 0.833333,
+     "returning_median_families": 6.0,
+     "returning_median_families_prev": 6.0,
+     "entrants_median_families": 5.5,
+     "delta_total": 0.011905,
+     "delta_leavers": 0.033333,
+     "delta_within": -0.016667,
+     "delta_entrants": -0.004762,
+     "entrants_share_of_delta": -0.4,
+     "within_share_of_delta": -1.4
+    },
+    "v2.1": {
+     "prev_round": "v2.0",
+     "submitters": 17,
+     "returning_n": 13,
+     "entrants_n": 4,
+     "entrants": [
+      "biren",
+      "hpe",
+      "intel",
+      "sapeon"
+     ],
+     "entrants_seen_before_prev": [
+      "hpe",
+      "intel"
+     ],
+     "entrants_seen_before_prev_n": 2,
+     "leavers_n": 1,
+     "mean_cov": 0.754902,
+     "mean_cov_prev": 0.845238,
+     "returning_mean_cov": 0.833333,
+     "returning_mean_cov_prev": 0.897436,
+     "entrants_mean_cov": 0.5,
+     "returning_median_families": 6.0,
+     "returning_median_families_prev": 6.0,
+     "entrants_median_families": 3.0,
+     "delta_total": -0.090336,
+     "delta_leavers": 0.052198,
+     "delta_within": -0.064103,
+     "delta_entrants": -0.078431,
+     "entrants_share_of_delta": 0.868217,
+     "within_share_of_delta": 0.7096
+    },
+    "v3.0": {
+     "prev_round": "v2.1",
+     "submitters": 19,
+     "returning_n": 14,
+     "entrants_n": 5,
+     "entrants": [
+      "ctuning",
+      "neuchips",
+      "quantacloudtechnology",
+      "vmware",
+      "xfusion"
+     ],
+     "entrants_seen_before_prev": [
+      "neuchips",
+      "quantacloudtechnology"
+     ],
+     "entrants_seen_before_prev_n": 2,
+     "leavers_n": 3,
+     "mean_cov": 0.77193,
+     "mean_cov_prev": 0.754902,
+     "returning_mean_cov": 0.845238,
+     "returning_mean_cov_prev": 0.821429,
+     "entrants_mean_cov": 0.566667,
+     "returning_median_families": 6.0,
+     "returning_median_families_prev": 6.0,
+     "entrants_median_families": 4.0,
+     "delta_total": 0.017028,
+     "delta_leavers": 0.066527,
+     "delta_within": 0.02381,
+     "delta_entrants": -0.073308,
+     "entrants_share_of_delta": -4.305195,
+     "within_share_of_delta": 1.398268
+    },
+    "v3.1": {
+     "prev_round": "v3.0",
+     "submitters": 21,
+     "returning_n": 15,
+     "entrants_n": 6,
+     "entrants": [
+      "fujitsu",
+      "gigacomputing",
+      "google",
+      "nutanix",
+      "oracle",
+      "tta"
+     ],
+     "entrants_seen_before_prev": [
+      "fujitsu"
+     ],
+     "entrants_seen_before_prev_n": 1,
+     "leavers_n": 4,
+     "mean_cov": 0.741497,
+     "mean_cov_prev": 0.77193,
+     "returning_mean_cov": 0.761905,
+     "returning_mean_cov_prev": 0.788889,
+     "entrants_mean_cov": 0.690476,
+     "returning_median_families": 6.0,
+     "returning_median_families_prev": 6.0,
+     "entrants_median_families": 5.0,
+     "delta_total": -0.030433,
+     "delta_leavers": 0.016959,
+     "delta_within": -0.026984,
+     "delta_entrants": -0.020408,
+     "entrants_share_of_delta": 0.670588,
+     "within_share_of_delta": 0.886667
+    },
+    "v4.0": {
+     "prev_round": "v3.1",
+     "submitters": 18,
+     "returning_n": 16,
+     "entrants_n": 2,
+     "entrants": [
+      "cis",
+      "wiwynn"
+     ],
+     "entrants_seen_before_prev": [
+      "cis"
+     ],
+     "entrants_seen_before_prev_n": 1,
+     "leavers_n": 5,
+     "mean_cov": 0.728395,
+     "mean_cov_prev": 0.741497,
+     "returning_mean_cov": 0.743056,
+     "returning_mean_cov_prev": 0.741071,
+     "entrants_mean_cov": 0.611111,
+     "returning_median_families": 7.5,
+     "returning_median_families_prev": 6.0,
+     "entrants_median_families": 5.5,
+     "delta_total": -0.013102,
+     "delta_leavers": -0.000425,
+     "delta_within": 0.001984,
+     "delta_entrants": -0.01466,
+     "entrants_share_of_delta": 1.11899,
+     "within_share_of_delta": -0.151442
+    },
+    "v4.1": {
+     "prev_round": "v4.0",
+     "submitters": 19,
+     "returning_n": 13,
+     "entrants_n": 6,
+     "entrants": [
+      "amd",
+      "junipernetworks",
+      "neuralmagic",
+      "redhat",
+      "sustainablemetalcloud",
+      "untetherai"
+     ],
+     "entrants_seen_before_prev": [],
+     "entrants_seen_before_prev_n": 0,
+     "leavers_n": 5,
+     "mean_cov": 0.660819,
+     "mean_cov_prev": 0.728395,
+     "returning_mean_cov": 0.854701,
+     "returning_mean_cov_prev": 0.846154,
+     "entrants_mean_cov": 0.240741,
+     "returning_median_families": 8.0,
+     "returning_median_families_prev": 9.0,
+     "entrants_median_families": 1.0,
+     "delta_total": -0.067576,
+     "delta_leavers": 0.117759,
+     "delta_within": 0.008547,
+     "delta_entrants": -0.193882,
+     "entrants_share_of_delta": 2.869083,
+     "within_share_of_delta": -0.126479
+    },
+    "v5.0": {
+     "prev_round": "v4.1",
+     "submitters": 19,
+     "returning_n": 15,
+     "entrants_n": 4,
+     "entrants": [
+      "broadcomsupermicro",
+      "coreweave",
+      "lambda",
+      "mangoboost"
+     ],
+     "entrants_seen_before_prev": [],
+     "entrants_seen_before_prev_n": 0,
+     "leavers_n": 4,
+     "mean_cov": 0.652632,
+     "mean_cov_prev": 0.660819,
+     "returning_mean_cov": 0.766667,
+     "returning_mean_cov_prev": 0.807407,
+     "entrants_mean_cov": 0.225,
+     "returning_median_families": 8.0,
+     "returning_median_families_prev": 8.0,
+     "entrants_median_families": 2.5,
+     "delta_total": -0.008187,
+     "delta_leavers": 0.146589,
+     "delta_within": -0.040741,
+     "delta_entrants": -0.114035,
+     "entrants_share_of_delta": 13.928571,
+     "within_share_of_delta": 4.97619
+    },
+    "v5.1": {
+     "prev_round": "v5.0",
+     "submitters": 29,
+     "returning_n": 17,
+     "entrants_n": 12,
+     "entrants": [
+      "azure",
+      "dellbroadcom",
+      "dellmangoboost",
+      "gateoverflow",
+      "intelvmware",
+      "mitac",
+      "nebius",
+      "redhat",
+      "supermicromangoboost",
+      "thestage",
+      "universityofflorida",
+      "vultr"
+     ],
+     "entrants_seen_before_prev": [
+      "azure",
+      "redhat"
+     ],
+     "entrants_seen_before_prev_n": 2,
+     "leavers_n": 2,
+     "mean_cov": 0.413793,
+     "mean_cov_prev": 0.652632,
+     "returning_mean_cov": 0.564706,
+     "returning_mean_cov_prev": 0.652941,
+     "entrants_mean_cov": 0.2,
+     "returning_median_families": 7.0,
+     "returning_median_families_prev": 8.0,
+     "entrants_median_families": 2.0,
+     "delta_total": -0.238838,
+     "delta_leavers": 0.00031,
+     "delta_within": -0.088235,
+     "delta_entrants": -0.150913,
+     "entrants_share_of_delta": 0.631861,
+     "within_share_of_delta": 0.369435
+    },
+    "v6.0": {
+     "prev_round": "v5.1",
+     "submitters": 23,
+     "returning_n": 19,
+     "entrants_n": 4,
+     "entrants": [
+      "krai",
+      "lambdasit",
+      "netwebtechnologies",
+      "supermicroredhat"
+     ],
+     "entrants_seen_before_prev": [
+      "krai"
+     ],
+     "entrants_seen_before_prev_n": 1,
+     "leavers_n": 10,
+     "mean_cov": 0.335968,
+     "mean_cov_prev": 0.413793,
+     "returning_mean_cov": 0.37799,
+     "returning_mean_cov_prev": 0.505263,
+     "entrants_mean_cov": 0.136364,
+     "returning_median_families": 4.0,
+     "returning_median_families_prev": 6.0,
+     "entrants_median_families": 1.5,
+     "delta_total": -0.077825,
+     "delta_leavers": 0.09147,
+     "delta_within": -0.127273,
+     "delta_entrants": -0.042022,
+     "entrants_share_of_delta": 0.539958,
+     "within_share_of_delta": 1.635377
+    },
+    "v6.1": {
+     "prev_round": "v6.0",
+     "submitters": 29,
+     "returning_n": 17,
+     "entrants_n": 12,
+     "entrants": [
+      "azure",
+      "crusoe",
+      "dellamd",
+      "fujitsu",
+      "inventec",
+      "lambda",
+      "naeemkhoshnevis",
+      "redhatintel",
+      "redhatsupermicro",
+      "tta",
+      "vibehpc",
+      "wiwynn"
+     ],
+     "entrants_seen_before_prev": [
+      "azure",
+      "fujitsu",
+      "lambda",
+      "tta",
+      "wiwynn"
+     ],
+     "entrants_seen_before_prev_n": 5,
+     "leavers_n": 6,
+     "mean_cov": 0.326019,
+     "mean_cov_prev": 0.335968,
+     "returning_mean_cov": 0.406417,
+     "returning_mean_cov_prev": 0.379679,
+     "entrants_mean_cov": 0.212121,
+     "returning_median_families": 5.0,
+     "returning_median_families_prev": 4.0,
+     "entrants_median_families": 2.0,
+     "delta_total": -0.00995,
+     "delta_leavers": 0.043711,
+     "delta_within": 0.026738,
+     "delta_entrants": -0.080398,
+     "entrants_share_of_delta": 8.08058,
+     "within_share_of_delta": -2.687349
+    }
+   },
+   "kind": "derived",
+   "filter": "division=='closed' and track=='datacenter' (excludes 12 v5.0 rows tagged 'datacenter,edge')",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "note": "returning = submitter (normalized org) present in this round and the previous round; entrants = normalized organizations absent from the previous round, not first-time submitters; entrants_seen_before_prev = entrants with rows in any round before the previous one; joint submissions count as their own organizations (no merge map); delta_total = delta_leavers + delta_within + delta_entrants exactly"
+  },
+  "coverage_mean_frac_min_through_v5_0": {
+   "value": 0.653,
+   "kind": "derived",
+   "n": 10,
+   "filter": "division=='closed' and track=='datacenter' (excludes 12 v5.0 rows tagged 'datacenter,edge'); rounds v0.7..v5.0",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "coverage_mean_frac_max_through_v5_0": {
+   "value": 0.845,
+   "kind": "derived",
+   "n": 10,
+   "filter": "division=='closed' and track=='datacenter' (excludes 12 v5.0 rows tagged 'datacenter,edge'); rounds v0.7..v5.0",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "coverage_mean_frac_after_v5_0": {
+   "value": {
+    "v5.1": 0.414,
+    "v6.0": 0.336,
+    "v6.1": 0.326
+   },
+   "kind": "derived",
+   "filter": "division=='closed' and track=='datacenter' (excludes 12 v5.0 rows tagged 'datacenter,edge'); rounds v5.1..v6.1",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "median_families_per_submitter_by_round": {
+   "value": {
+    "v0.7": 4.5,
+    "v1.0": 6.0,
+    "v1.1": 6.0,
+    "v2.0": 6.0,
+    "v2.1": 5.0,
+    "v3.0": 6.0,
+    "v3.1": 5.0,
+    "v4.0": 7.0,
+    "v4.1": 7.0,
+    "v5.0": 7.0,
+    "v5.1": 3.0,
+    "v6.0": 3.0,
+    "v6.1": 3.0
+   },
+   "kind": "derived",
+   "filter": "division=='closed' and track=='datacenter' (excludes 12 v5.0 rows tagged 'datacenter,edge')",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "single_family_submitters_after_v5_0": {
+   "value": {
+    "v5.1": 6,
+    "v6.0": 5,
+    "v6.1": 8
+   },
+   "kind": "count",
+   "filter": "division=='closed' and track=='datacenter' (excludes 12 v5.0 rows tagged 'datacenter,edge')",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "submitters_by_round": {
+   "value": {
+    "v0.7": 14,
+    "v1.0": 13,
+    "v1.1": 13,
+    "v2.0": 14,
+    "v2.1": 17,
+    "v3.0": 19,
+    "v3.1": 21,
+    "v4.0": 18,
+    "v4.1": 19,
+    "v5.0": 19,
+    "v5.1": 29,
+    "v6.0": 23,
+    "v6.1": 29
+   },
+   "kind": "count",
+   "filter": "division=='closed' and track=='datacenter' (excludes 12 v5.0 rows tagged 'datacenter,edge')",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "families_offered_by_round": {
+   "value": {
+    "v0.7": 6,
+    "v1.0": 6,
+    "v1.1": 6,
+    "v2.0": 6,
+    "v2.1": 6,
+    "v3.0": 6,
+    "v3.1": 7,
+    "v4.0": 9,
+    "v4.1": 9,
+    "v5.0": 10,
+    "v5.1": 10,
+    "v6.0": 11,
+    "v6.1": 11
+   },
+   "kind": "count",
+   "filter": "division=='closed' and track=='datacenter' (excludes 12 v5.0 rows tagged 'datacenter,edge')",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "after_v5_0_ranges": {
+   "value": {
+    "median_families_per_submitter": {
+     "min": 3.0,
+     "max": 3.0
+    },
+    "families_offered": {
+     "min": 10,
+     "max": 11
+    }
+   },
+   "kind": "derived",
+   "n": 3,
+   "filter": "division=='closed' and track=='datacenter' (excludes 12 v5.0 rows tagged 'datacenter,edge'); rounds v5.1..v6.1",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "max_submitters_one_family_by_round": {
+   "value": {
+    "v0.7": [
+     13,
+     "resnet50"
+    ],
+    "v1.0": [
+     12,
+     "resnet50"
+    ],
+    "v1.1": [
+     12,
+     "ssd-resnet34"
+    ],
+    "v2.0": [
+     13,
+     "bert"
+    ],
+    "v2.1": [
+     17,
+     "resnet50"
+    ],
+    "v3.0": [
+     18,
+     "bert"
+    ],
+    "v3.1": [
+     19,
+     "bert"
+    ],
+    "v4.0": [
+     15,
+     "bert"
+    ],
+    "v4.1": [
+     15,
+     "llama2-70b"
+    ],
+    "v5.0": [
+     17,
+     "llama2-70b"
+    ],
+    "v5.1": [
+     21,
+     "llama2-70b"
+    ],
+    "v6.0": [
+     15,
+     "llama2-70b"
+    ],
+    "v6.1": [
+     23,
+     "gpt-oss-120b"
+    ]
+   },
+   "kind": "count",
+   "filter": "division=='closed' and track=='datacenter' (excludes 12 v5.0 rows tagged 'datacenter,edge')",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "note": "max_family is pandas idxmax, the first family in matrix order on a tie; ties are listed in max_submitters_families_by_round"
+  },
+  "llm_families": {
+   "value": [
+    "gptj",
+    "llama2-70b",
+    "mixtral-8x7b",
+    "llama3.1-405b",
+    "deepseek-r1",
+    "llama3.1-8b",
+    "gpt-oss-120b"
+   ],
+   "kind": "constructed",
+   "note": "decoder-only text-generation LLM families (author classification; no type field in data/raw); excludes bert (encoder) and qwen3-vl-235b (vision-language)"
+  },
+  "max_submitters_families_by_round": {
+   "value": {
+    "v0.7": [
+     13,
+     [
+      "resnet50"
+     ]
+    ],
+    "v1.0": [
+     12,
+     [
+      "resnet50"
+     ]
+    ],
+    "v1.1": [
+     12,
+     [
+      "ssd-resnet34"
+     ]
+    ],
+    "v2.0": [
+     13,
+     [
+      "bert",
+      "resnet50",
+      "ssd-resnet34"
+     ]
+    ],
+    "v2.1": [
+     17,
+     [
+      "resnet50"
+     ]
+    ],
+    "v3.0": [
+     18,
+     [
+      "bert"
+     ]
+    ],
+    "v3.1": [
+     19,
+     [
+      "bert",
+      "retinanet"
+     ]
+    ],
+    "v4.0": [
+     15,
+     [
+      "bert",
+      "resnet50",
+      "retinanet"
+     ]
+    ],
+    "v4.1": [
+     15,
+     [
+      "llama2-70b"
+     ]
+    ],
+    "v5.0": [
+     17,
+     [
+      "llama2-70b"
+     ]
+    ],
+    "v5.1": [
+     21,
+     [
+      "llama2-70b"
+     ]
+    ],
+    "v6.0": [
+     15,
+     [
+      "llama2-70b"
+     ]
+    ],
+    "v6.1": [
+     23,
+     [
+      "gpt-oss-120b"
+     ]
+    ]
+   },
+   "kind": "count",
+   "filter": "division=='closed' and track=='datacenter' (excludes 12 v5.0 rows tagged 'datacenter,edge')",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "note": "every family at the round's maximum (tie-aware)"
+  },
+  "chatgpt_release_date": {
+   "value": "2022-11-30",
+   "kind": "cited",
+   "source": "OpenAI, 'Introducing ChatGPT', openai.com/index/chatgpt, 2022-11-30 (bib entry, not data/raw)"
+  },
+  "llm_first_entry": {
+   "value": {
+    "round": "v3.1",
+    "date": "2023-09-11",
+    "families": [
+     "gptj"
+    ],
+    "submitters_in_entry_round": {
+     "gptj": 11
+    },
+    "months_after_chatgpt": 9.36,
+    "rounds_after_chatgpt_before_entry": [
+     "v3.0"
+    ],
+    "round_number_after_chatgpt": 2
+   },
+   "kind": "derived",
+   "filter": "division=='closed' and track=='datacenter' (excludes 12 v5.0 rows tagged 'datacenter,edge')",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "note": "round dates from release_date; months = days / 30.4375 from chatgpt_release_date (cited)"
+  },
+  "llm_first_most_submitted": {
+   "value": {
+    "round": "v4.1",
+    "date": "2024-08-28",
+    "families": [
+     "llama2-70b"
+    ],
+    "submitters": 15,
+    "runner_up": [
+     14,
+     "resnet50"
+    ],
+    "months_after_chatgpt": 20.93,
+    "months_after_llm_first_entry": 11.56,
+    "llm_led_every_round_since": true,
+    "leaders_since": {
+     "v4.1": [
+      "llama2-70b"
+     ],
+     "v5.0": [
+      "llama2-70b"
+     ],
+     "v5.1": [
+      "llama2-70b"
+     ],
+     "v6.0": [
+      "llama2-70b"
+     ],
+     "v6.1": [
+      "gpt-oss-120b"
+     ]
+    }
+   },
+   "kind": "derived",
+   "filter": "division=='closed' and track=='datacenter' (excludes 12 v5.0 rows tagged 'datacenter,edge')",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "note": "first round in which LLM families alone hold the most distinct Closed datacenter submitters"
+  },
+  "sens_llm_incl_vlm": {
+   "value": {
+    "first_entry_round": "v3.1",
+    "first_most_submitted_round": "v4.1",
+    "led_every_round_since": true,
+    "unchanged": true
+   },
+   "kind": "derived",
+   "filter": "division=='closed' and track=='datacenter' (excludes 12 v5.0 rows tagged 'datacenter,edge')",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "note": "same milestones with the vision-language family counted as an LLM"
+  },
+  "family_public_names": {
+   "value": {
+    "3d-unet": "3D-UNet",
+    "bert": "BERT",
+    "dlrm-v1": "DLRM",
+    "resnet50": "ResNet-50",
+    "rnnt": "RNN-T",
+    "ssd-resnet34": "SSD-Large",
+    "retinanet": "RetinaNet",
+    "dlrm-v2": "DLRM v2",
+    "gptj": "GPT-J",
+    "llama2-70b": "Llama 2 70B",
+    "sdxl": "Stable Diffusion XL",
+    "mixtral-8x7b": "Mixtral 8x7B",
+    "llama3.1-405b": "Llama 3.1 405B",
+    "rgat": "R-GAT",
+    "deepseek-r1": "DeepSeek-R1",
+    "llama3.1-8b": "Llama 3.1 8B",
+    "whisper": "Whisper",
+    "dlrm-v3": "DLRM v3",
+    "gpt-oss-120b": "GPT-OSS-120B",
+    "qwen3-vl-235b": "Qwen3-VL-235B",
+    "wan2.2-t2v": "Wan 2.2",
+    "e2e-rag-db": "E2E RAG vector DB",
+    "e2e-rag-qna": "E2E RAG QnA"
+   },
+   "kind": "constructed",
+   "note": "public model names; every word checked against the family's raw strings (family_public_names_check)"
+  },
+  "family_public_names_check": {
+   "value": {
+    "resnet50": {
+     "name": "ResNet-50",
+     "raw_strings": [
+      "resnet",
+      "resnet50"
+     ]
+    },
+    "ssd-resnet34": {
+     "name": "SSD-Large",
+     "raw_strings": [
+      "ssd-large"
+     ]
+    },
+    "bert": {
+     "name": "BERT",
+     "raw_strings": [
+      "bert",
+      "bert-99",
+      "bert-99.0",
+      "bert-99.9"
+     ]
+    },
+    "3d-unet": {
+     "name": "3D-UNet",
+     "raw_strings": [
+      "3d-u-net-99",
+      "3d-u-net-99.9",
+      "3d-unet",
+      "3d-unet-99",
+      "3d-unet-99.0",
+      "3d-unet-99.9"
+     ]
+    },
+    "dlrm-v1": {
+     "name": "DLRM",
+     "raw_strings": [
+      "dlrm",
+      "dlrm-99.0",
+      "dlrm-99.9"
+     ]
+    },
+    "rnnt": {
+     "name": "RNN-T",
+     "raw_strings": [
+      "rnn-t",
+      "rnnt"
+     ]
+    },
+    "retinanet": {
+     "name": "RetinaNet",
+     "raw_strings": [
+      "retinanet"
+     ]
+    },
+    "dlrm-v2": {
+     "name": "DLRM v2",
+     "raw_strings": [
+      "dlrm-v2-99",
+      "dlrm-v2-99.0",
+      "dlrm-v2-99.9"
+     ]
+    },
+    "gptj": {
+     "name": "GPT-J",
+     "raw_strings": [
+      "gptj-99",
+      "gptj-99.0",
+      "gptj-99.9"
+     ]
+    },
+    "llama2-70b": {
+     "name": "Llama 2 70B",
+     "raw_strings": [
+      "llama2-70b-99",
+      "llama2-70b-99.9",
+      "llama2-70b-interactive-99",
+      "llama2-70b-interactive-99.9"
+     ]
+    },
+    "sdxl": {
+     "name": "Stable Diffusion XL",
+     "raw_strings": [
+      "stable-diffusion-xl"
+     ]
+    },
+    "mixtral-8x7b": {
+     "name": "Mixtral 8x7B",
+     "raw_strings": [
+      "mixtral-8x7b"
+     ]
+    },
+    "llama3.1-405b": {
+     "name": "Llama 3.1 405B",
+     "raw_strings": [
+      "llama3.1-405b",
+      "llama3_1-405b"
+     ]
+    },
+    "rgat": {
+     "name": "R-GAT",
+     "raw_strings": [
+      "rgat"
+     ]
+    },
+    "deepseek-r1": {
+     "name": "DeepSeek-R1",
+     "raw_strings": [
+      "deepseek-r1"
+     ]
+    },
+    "llama3.1-8b": {
+     "name": "Llama 3.1 8B",
+     "raw_strings": [
+      "llama3.1-8b",
+      "llama3_1-8b"
+     ]
+    },
+    "whisper": {
+     "name": "Whisper",
+     "raw_strings": [
+      "whisper"
+     ]
+    },
+    "dlrm-v3": {
+     "name": "DLRM v3",
+     "raw_strings": [
+      "dlrm-v3"
+     ]
+    },
+    "gpt-oss-120b": {
+     "name": "GPT-OSS-120B",
+     "raw_strings": [
+      "gpt-oss-120b"
+     ]
+    },
+    "qwen3-vl-235b": {
+     "name": "Qwen3-VL-235B",
+     "raw_strings": [
+      "qwen3-vl-235b-a22b",
+      "vlm"
+     ]
+    },
+    "wan2.2-t2v": {
+     "name": "Wan 2.2",
+     "raw_strings": [
+      "text-to-video",
+      "wan-2.2-t2v-a14b"
+     ]
+    },
+    "e2e-rag-qna": {
+     "name": "E2E RAG QnA",
+     "raw_strings": [
+      "e2e-rag-qna",
+      "end-to-end-question-answering"
+     ]
+    },
+    "e2e-rag-db": {
+     "name": "E2E RAG vector DB",
+     "raw_strings": [
+      "e2e-rag-db",
+      "end-to-end-vector-database"
+     ]
+    }
+   },
+   "kind": "constructed",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "inf_surv24_table": {
+   "value": {
+    "entry<=2022": {
+     "alive": 6,
+     "gone": 1
+    },
+    "entry>=2023": {
+     "alive": 1,
+     "gone": 4
+    }
+   },
+   "kind": "derived",
+   "n": 12,
+   "filter": "division=='closed' and track=='datacenter' (excludes 12 v5.0 rows tagged 'datacenter,edge'); families with entry date >= 24 months before v6.1",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "note": "alive = present in the first round dated >= entry + 24 mean months (730.5 days)"
+  },
+  "inf_surv24_families": {
+   "value": {
+    "3d-unet": {
+     "entry": "v0.7",
+     "check_round": "v3.0",
+     "alive": true
+    },
+    "bert": {
+     "entry": "v0.7",
+     "check_round": "v3.0",
+     "alive": true
+    },
+    "dlrm-v1": {
+     "entry": "v0.7",
+     "check_round": "v3.0",
+     "alive": true
+    },
+    "resnet50": {
+     "entry": "v0.7",
+     "check_round": "v3.0",
+     "alive": true
+    },
+    "rnnt": {
+     "entry": "v0.7",
+     "check_round": "v3.0",
+     "alive": true
+    },
+    "ssd-resnet34": {
+     "entry": "v0.7",
+     "check_round": "v3.0",
+     "alive": false
+    },
+    "retinanet": {
+     "entry": "v2.1",
+     "check_round": "v5.0",
+     "alive": true
+    },
+    "dlrm-v2": {
+     "entry": "v3.1",
+     "check_round": "v6.0",
+     "alive": false
+    },
+    "gptj": {
+     "entry": "v3.1",
+     "check_round": "v6.0",
+     "alive": false
+    },
+    "llama2-70b": {
+     "entry": "v4.0",
+     "check_round": "v6.0",
+     "alive": true
+    },
+    "sdxl": {
+     "entry": "v4.0",
+     "check_round": "v6.0",
+     "alive": false
+    },
+    "mixtral-8x7b": {
+     "entry": "v4.1",
+     "check_round": "v6.1",
+     "alive": false
+    }
+   },
+   "kind": "derived",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "inf_surv24_fisher_p": {
+   "value": 0.072,
+   "kind": "derived",
+   "n": 12,
+   "note": "Fisher exact, two-sided, 2x2 alive/gone by era; full precision 0.071970"
+  },
+  "sens_surv24_month_convention": {
+   "value": {
+    "calendar": {
+     "table": [
+      [
+       6,
+       1
+      ],
+      [
+       1,
+       4
+      ]
+     ],
+     "p": 0.072
+    },
+    "days730": {
+     "table": [
+      [
+       6,
+       1
+      ],
+      [
+       1,
+       4
+      ]
+     ],
+     "p": 0.072
+    }
+   },
+   "kind": "derived",
+   "note": "same test with calendar-month and 730-day thresholds"
+  },
+  "inf_surv24_families_in_force": {
+   "value": {
+    "3d-unet": {
+     "entry": "v0.7",
+     "last_round": "v5.0",
+     "exit_round": "v5.1",
+     "due": "2022-10-21",
+     "alive": true
+    },
+    "bert": {
+     "entry": "v0.7",
+     "last_round": "v4.1",
+     "exit_round": "v5.0",
+     "due": "2022-10-21",
+     "alive": true
+    },
+    "dlrm-v1": {
+     "entry": "v0.7",
+     "last_round": "v3.0",
+     "exit_round": "v3.1",
+     "due": "2022-10-21",
+     "alive": true
+    },
+    "resnet50": {
+     "entry": "v0.7",
+     "last_round": "v5.0",
+     "exit_round": "v5.1",
+     "due": "2022-10-21",
+     "alive": true
+    },
+    "rnnt": {
+     "entry": "v0.7",
+     "last_round": "v4.0",
+     "exit_round": "v4.1",
+     "due": "2022-10-21",
+     "alive": true
+    },
+    "ssd-resnet34": {
+     "entry": "v0.7",
+     "last_round": "v2.0",
+     "exit_round": "v2.1",
+     "due": "2022-10-21",
+     "alive": false
+    },
+    "retinanet": {
+     "entry": "v2.1",
+     "last_round": "v5.1",
+     "exit_round": "v6.0",
+     "due": "2024-09-07",
+     "alive": true
+    },
+    "dlrm-v2": {
+     "entry": "v3.1",
+     "last_round": "v5.1",
+     "exit_round": "v6.0",
+     "due": "2025-09-10",
+     "alive": true
+    },
+    "gptj": {
+     "entry": "v3.1",
+     "last_round": "v5.0",
+     "exit_round": "v5.1",
+     "due": "2025-09-10",
+     "alive": false
+    },
+    "llama2-70b": {
+     "entry": "v4.0",
+     "last_round": "v6.1",
+     "exit_round": null,
+     "due": "2026-03-27",
+     "alive": true
+    },
+    "sdxl": {
+     "entry": "v4.0",
+     "last_round": "v5.1",
+     "exit_round": "v6.0",
+     "due": "2026-03-27",
+     "alive": true
+    },
+    "mixtral-8x7b": {
+     "entry": "v4.1",
+     "last_round": "v6.0",
+     "exit_round": "v6.1",
+     "due": "2026-08-28",
+     "alive": true
+    }
+   },
+   "kind": "derived",
+   "filter": "division=='closed' and track=='datacenter' (excludes 12 v5.0 rows tagged 'datacenter,edge'); families with entry date >= 24 months before v6.1",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "note": "alive = the round after the family's last result (its exit, halflife in_force convention) is dated on or after entry + 24 mean months (730.5 days), or the family is in the final round; inf_surv24_families (present in the first round dated on or after the due date) dates the exit at the last round instead"
+  },
+  "sens_surv24_in_force_month_convention": {
+   "value": {
+    "calendar": {
+     "3d-unet": true,
+     "bert": true,
+     "dlrm-v1": true,
+     "resnet50": true,
+     "rnnt": true,
+     "ssd-resnet34": false,
+     "retinanet": true,
+     "dlrm-v2": true,
+     "gptj": false,
+     "llama2-70b": true,
+     "sdxl": true,
+     "mixtral-8x7b": true
+    },
+    "days730": {
+     "3d-unet": true,
+     "bert": true,
+     "dlrm-v1": true,
+     "resnet50": true,
+     "rnnt": true,
+     "ssd-resnet34": false,
+     "retinanet": true,
+     "dlrm-v2": true,
+     "gptj": false,
+     "llama2-70b": true,
+     "sdxl": true,
+     "mixtral-8x7b": true
+    }
+   },
+   "kind": "derived",
+   "note": "inf_surv24_families_in_force alive flags with calendar-month and 730-day due dates"
+  },
+  "sens_excl_inferred": {
+   "value": {
+    "rows": 8920,
+    "retired_n": 13,
+    "retired_median_final_over_peak": 0.765,
+    "retired_final_ge10_n": 9,
+    "mean_coverage_frac_after_v5_0": {
+     "v5.1": 0.414,
+     "v6.0": 0.343,
+     "v6.1": 0.318
+    },
+    "abs_cov_change_after_v5_0_full": {
+     "v5.1": 0.0,
+     "v6.0": 0.007006827164929896,
+     "v6.1": 0.008161665920286776
+    },
+    "max_abs_cov_change_after_v5_0": 0.008,
+    "max_abs_cov_change_after_v5_0_full": 0.008161665920286776,
+    "max_abs_cov_change_after_v5_0_round": "v6.1",
+    "median_families_per_submitter_after_v5_0": {
+     "v5.1": 3.0,
+     "v6.0": 3.5,
+     "v6.1": 3.0
+    },
+    "surv24_table": [
+     [
+      6,
+      1
+     ],
+     [
+      1,
+      4
+     ]
+    ],
+    "surv24_p": 0.072,
+    "cells_changed_[with,without]": {
+     "llama3.1-8b": {
+      "v6.1": [
+       13,
+       12
+      ]
+     },
+     "qwen3-vl-235b": {
+      "v6.0": [
+       5,
+       4
+      ],
+      "v6.1": [
+       10,
+       0
+      ]
+     },
+     "wan2.2-t2v": {
+      "v6.0": [
+       4,
+       3
+      ],
+      "v6.1": [
+       9,
+       5
+      ]
+     }
+    }
+   },
+   "kind": "derived",
+   "filter": "division=='closed' and track=='datacenter' (excludes 12 v5.0 rows tagged 'datacenter,edge') and inferred!=True",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "sens_no_alias": {
+   "value": {
+    "retired_n": 14,
+    "retired_median_final_over_peak": 0.789,
+    "retired_final_ge10_n": 9
+   },
+   "kind": "derived",
+   "note": "if the v6.1 'vlm' and 'text-to-video' labels were treated as new families"
+  },
+  "trn_rows_dedup": {
+   "value": 2747,
+   "kind": "count",
+   "filter": "all divisions; dedup as in filter",
+   "source": "training/mlperf_training_all_versions.csv"
+  },
+  "trn_hist_rows_unmatched": {
+   "value": 0,
+   "kind": "count",
+   "n": 75,
+   "source": "training/mlperf_training_all_versions.csv"
+  },
+  "trn_closed_rows": {
+   "value": 2715,
+   "kind": "count",
+   "filter": "division=='closed'; rows = tableau master export plus historical-export rows not matched on (round, public_id, benchmark, minutes)",
+   "source": "training/mlperf_training_all_versions.csv"
+  },
+  "trn_families": {
+   "value": 24,
+   "kind": "count",
+   "filter": "division=='closed'; rows = tableau master export plus historical-export rows not matched on (round, public_id, benchmark, minutes)",
+   "source": "training/mlperf_training_all_versions.csv"
+  },
+  "trn_retired_n": {
+   "value": 17,
+   "kind": "count",
+   "n": 24,
+   "filter": "division=='closed'; rows = tableau master export plus historical-export rows not matched on (round, public_id, benchmark, minutes); families absent from v6.1",
+   "source": "training/mlperf_training_all_versions.csv"
+  },
+  "trn_retired_ge_half_peak_n": {
+   "value": 17,
+   "kind": "count",
+   "n": 17,
+   "source": "training/mlperf_training_all_versions.csv"
+  },
+  "trn_retired_min_final_over_peak": {
+   "value": 0.5,
+   "kind": "derived",
+   "n": 17,
+   "source": "training/mlperf_training_all_versions.csv"
+  },
+  "trn_retired_median_final_over_peak": {
+   "value": 0.833,
+   "kind": "derived",
+   "n": 17,
+   "filter": "division=='closed'; rows = tableau master export plus historical-export rows not matched on (round, public_id, benchmark, minutes)",
+   "source": "training/mlperf_training_all_versions.csv",
+   "note": "median of unrounded ratios; full precision 0.833333"
+  },
+  "trn_lifecycle": {
+   "value": {
+    "gnmt": {
+     "entry": "v0.5",
+     "exit": "v0.7",
+     "retired": true,
+     "peak": 4,
+     "final": 4,
+     "final_over_peak": 1.0
+    },
+    "maskrcnn": {
+     "entry": "v0.5",
+     "exit": "v3.1",
+     "retired": true,
+     "peak": 14,
+     "final": 9,
+     "final_over_peak": 0.642857
+    },
+    "minigo": {
+     "entry": "v0.5",
+     "exit": "v2.1",
+     "retired": true,
+     "peak": 8,
+     "final": 4,
+     "final_over_peak": 0.5
+    },
+    "ncf": {
+     "entry": "v0.5",
+     "exit": "v0.5",
+     "retired": true,
+     "peak": 3,
+     "final": 3,
+     "final_over_peak": 1.0
+    },
+    "resnet50": {
+     "entry": "v0.5",
+     "exit": "v4.0",
+     "retired": true,
+     "peak": 17,
+     "final": 13,
+     "final_over_peak": 0.764706
+    },
+    "ssd_resnet34": {
+     "entry": "v0.5",
+     "exit": "v1.1",
+     "retired": true,
+     "peak": 9,
+     "final": 9,
+     "final_over_peak": 1.0
+    },
+    "transformer": {
+     "entry": "v0.5",
+     "exit": "v0.7",
+     "retired": true,
+     "peak": 6,
+     "final": 6,
+     "final_over_peak": 1.0
+    },
+    "bert": {
+     "entry": "v0.7",
+     "exit": "v5.0",
+     "retired": true,
+     "peak": 16,
+     "final": 12,
+     "final_over_peak": 0.75
+    },
+    "dlrm": {
+     "entry": "v0.7",
+     "exit": "v2.1",
+     "retired": true,
+     "peak": 12,
+     "final": 10,
+     "final_over_peak": 0.833333
+    },
+    "rnnt": {
+     "entry": "v1.0",
+     "exit": "v3.1",
+     "retired": true,
+     "peak": 11,
+     "final": 8,
+     "final_over_peak": 0.727273
+    },
+    "unet3d": {
+     "entry": "v1.0",
+     "exit": "v4.0",
+     "retired": true,
+     "peak": 13,
+     "final": 11,
+     "final_over_peak": 0.846154
+    },
+    "retinanet": {
+     "entry": "v2.0",
+     "exit": "v5.1",
+     "retired": true,
+     "peak": 12,
+     "final": 8,
+     "final_over_peak": 0.666667
+    },
+    "dlrm_dcnv2": {
+     "entry": "v3.0",
+     "exit": "v6.0",
+     "retired": true,
+     "peak": 10,
+     "final": 8,
+     "final_over_peak": 0.8
+    },
+    "gpt3_175b": {
+     "entry": "v3.0",
+     "exit": "v4.1",
+     "retired": true,
+     "peak": 4,
+     "final": 3,
+     "final_over_peak": 0.75
+    },
+    "stable_diffusion": {
+     "entry": "v3.1",
+     "exit": "v5.0",
+     "retired": true,
+     "peak": 10,
+     "final": 10,
+     "final_over_peak": 1.0
+    },
+    "llama2_70b_lora": {
+     "entry": "v4.0",
+     "exit": "v6.1",
+     "retired": false,
+     "peak": 17,
+     "final": 16,
+     "final_over_peak": 0.941176
+    },
+    "rgat": {
+     "entry": "v4.0",
+     "exit": "v5.1",
+     "retired": true,
+     "peak": 8,
+     "final": 8,
+     "final_over_peak": 1.0
+    },
+    "llama31_405b": {
+     "entry": "v5.0",
+     "exit": "v6.0",
+     "retired": true,
+     "peak": 4,
+     "final": 4,
+     "final_over_peak": 1.0
+    },
+    "flux1": {
+     "entry": "v5.1",
+     "exit": "v6.1",
+     "retired": false,
+     "peak": 8,
+     "final": 8,
+     "final_over_peak": 1.0
+    },
+    "llama31_8b": {
+     "entry": "v5.1",
+     "exit": "v6.1",
+     "retired": false,
+     "peak": 19,
+     "final": 18,
+     "final_over_peak": 0.947368
+    },
+    "deepseek_v3_671b": {
+     "entry": "v6.0",
+     "exit": "v6.1",
+     "retired": false,
+     "peak": 7,
+     "final": 7,
+     "final_over_peak": 1.0
+    },
+    "gpt_oss_20b": {
+     "entry": "v6.0",
+     "exit": "v6.1",
+     "retired": false,
+     "peak": 14,
+     "final": 14,
+     "final_over_peak": 1.0
+    },
+    "dlrm_v4_hstu": {
+     "entry": "v6.1",
+     "exit": "v6.1",
+     "retired": false,
+     "peak": 8,
+     "final": 8,
+     "final_over_peak": 1.0
+    },
+    "qwen3_5_397b_grpo": {
+     "entry": "v6.1",
+     "exit": "v6.1",
+     "retired": false,
+     "peak": 7,
+     "final": 7,
+     "final_over_peak": 1.0
+    }
+   },
+   "kind": "derived",
+   "filter": "division=='closed'; rows = tableau master export plus historical-export rows not matched on (round, public_id, benchmark, minutes)",
+   "source": "training/mlperf_training_all_versions.csv"
+  },
+  "trn_surv24_table": {
+   "value": {
+    "entry<=2022": {
+     "alive": 9,
+     "gone": 3
+    },
+    "entry>=2023": {
+     "alive": 2,
+     "gone": 3
+    }
+   },
+   "kind": "derived",
+   "n": 17,
+   "filter": "division=='closed'; rows = tableau master export plus historical-export rows not matched on (round, public_id, benchmark, minutes); families with entry >= 24 months before v6.1",
+   "source": "training/mlperf_training_all_versions.csv"
+  },
+  "trn_surv24_fisher_p": {
+   "value": 0.28,
+   "kind": "derived",
+   "n": 17,
+   "note": "full precision 0.280058"
+  },
+  "sens_trn_excl_reference": {
+   "value": {
+    "retired_n": 17,
+    "retired_ge_half_peak_n": 17,
+    "retired_median_final_over_peak": 0.833
+   },
+   "kind": "derived",
+   "filter": "division=='closed'; rows = tableau master export plus historical-export rows not matched on (round, public_id, benchmark, minutes) and submitter != Reference",
+   "source": "training/mlperf_training_all_versions.csv"
+  }
+ }
+}

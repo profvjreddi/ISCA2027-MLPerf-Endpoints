@@ -1,0 +1,65 @@
+concurrency: 70
+region: med_throughput
+runtime_settings:
+  load_pattern: concurrency
+  target_concurrency: 70
+  stream_all_chunks: true
+  min_duration_ms: 900000
+  max_duration_ms: 13200000
+  min_sample_count: 38376
+  n_samples_to_issue: 15816
+  runtime:
+    scheduler_random_seed: 42
+    dataloader_random_seed: 42
+dataset: gpt-oss-120b-perf
+run_id: sil_tep2_sys70_ng35_nc2_g2_c1_fe1
+is_pareto_optimal: true
+result_status: ttft_pass
+parallelism:
+  tp: null
+  gen_type: tep2
+  num_gen_workers: 35
+  num_ctx_workers: 2
+  num_frontends: 1
+  gpus_per_gen: 2
+  gpus_per_ctx: 1
+  total_gpus: 72
+server_caps:
+  ctx:
+    max_batch_size: 1
+    max_num_tokens: 65536
+  gen:
+    max_batch_size: 8
+    max_num_tokens: 8
+metrics:
+  tps_per_gpu: 320.529222
+  tps_per_user_sys: 329.687199
+  tps_per_user_tpot: 339.143771
+  system_tps_derived: 23078.103958
+  osl_mean: 1230.996586
+  ttft_p50_ms: 66.594651
+  ttft_p95_ms: 128.125555
+  ttft_p99_ms: 197.434242
+  tpot_p50_ms: 2.948602
+  tpot_p95_ms: 3.143519
+  throughput_req_per_s: 18.747496
+  output_tps: 23078.103958
+  duration_s: 843.63265
+  n_samples_completed: 15816
+source:
+  study: silicon_x72_pareto_accuracy_20260619
+  log_dir: sflow_output/sil_tep2_sys70_ng35_nc2_g2_c1_fe1/2155915-trtllm_disagg_gptoss_acc-20260618-210659-b484cf
+  job_id: '2155915'
+accuracy:
+  weighted: 0.8421
+  aime25: 0.8125
+  gpqa: 0.7495
+  livecodebench: 0.8603
+  status: pass
+warmup:
+  duration_s: 0
+  requests_issued: 0
+  requests_completed: 0
+  data_source: n/a
+  concurrency: 1
+  initialization_steps: []

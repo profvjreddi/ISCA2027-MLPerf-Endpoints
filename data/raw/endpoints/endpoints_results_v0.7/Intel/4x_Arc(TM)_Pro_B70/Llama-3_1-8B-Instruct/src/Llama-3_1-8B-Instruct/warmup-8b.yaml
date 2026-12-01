@@ -1,0 +1,39 @@
+name: llama3.1-8b-warmup
+version: '1.0'
+type: online
+benchmark_mode: online
+model_params:
+  name: meta-llama/Llama-3.1-8B-Instruct
+  temperature: 0.0
+  top_p: 1.0
+  top_k: 1.0
+  max_new_tokens: 128
+datasets:
+  - name: bench_warmup
+    type: "performance"
+    path: "dummy_1k.jsonl"
+    parser:
+      prompt: text_input
+settings:
+  runtime:
+    min_duration_ms: 600000
+    max_duration_ms: 0
+    scheduler_random_seed: 42
+    dataloader_random_seed: 42
+    n_samples_to_issue: 256
+  load_pattern:
+    type: concurrency
+    target_concurrency: 256
+  client:
+    stream_all_chunks: true
+    num_workers: 4
+    max_connections: 1024
+    warmup_connections: 1
+    min_required_connections: 4
+    worker_initialization_timeout: 120
+endpoint_config:
+  endpoints:
+  - http://localhost:8086
+timeout: 1200000
+
+report_dir: submission-logs/warmup-llama-3.1-8b

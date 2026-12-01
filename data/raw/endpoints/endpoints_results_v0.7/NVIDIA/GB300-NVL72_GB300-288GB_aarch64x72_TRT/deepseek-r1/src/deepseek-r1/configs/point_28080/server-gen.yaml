@@ -1,0 +1,54 @@
+# DSR1 disagg GEN (decode) - point_28080: 4x DEP16 gen, MTP-0. Server sizing is INHERITED FROM c32768
+# (MBS=512, MNT=8192 - derived from c32768's per-worker C=8192) and intentionally NOT re-derived for
+# the lower concurrency: point_28080 IS the c32768 deployment, only measured at the concurrency it
+# actually drives (~28080). The single-process benchmark client's HTTP egress caps near the
+# ephemeral-port ceiling (~28k), so c32768 effectively ran at ~28080 anyway.
+backend: pytorch
+tensor_parallel_size: 16
+moe_expert_parallel_size: 16
+enable_attention_dp: true
+enable_lm_head_tp_in_adp: true
+pipeline_parallel_size: 1
+max_batch_size: 512
+max_num_tokens: 8192
+max_seq_len: 23140
+print_iter_log: true
+enable_iter_perf_stats: true
+enable_iter_req_stats: true
+stream_interval: 100
+num_postprocess_workers: 16   # EXPERIMENT (c28080): 4 -> 16 server-side detok/postproc workers
+kv_cache_config:
+  enable_block_reuse: false
+  free_gpu_memory_fraction: 0.9
+  dtype: fp8
+moe_config:
+  backend: CUTEDSL
+  use_low_precision_moe_combine: true
+nvfp4_gemm_config:
+  allowed_backends:
+  - cutlass
+  - cublaslt
+  - cutedsl
+  - cuda_core
+cache_transceiver_config:
+  max_tokens_in_buffer: 16384
+  backend: UCX
+cuda_graph_config:
+  enable_padding: true
+  batch_sizes:
+  - 1
+  - 2
+  - 4
+  - 8
+  - 16
+  - 32
+  - 64
+  - 128
+  - 256
+  - 320
+  - 384
+  - 448
+  - 512
+scheduler_config:
+  capacity_scheduler_policy: MAX_UTILIZATION
+  context_chunking_policy: FIRST_COME_FIRST_SERVED
