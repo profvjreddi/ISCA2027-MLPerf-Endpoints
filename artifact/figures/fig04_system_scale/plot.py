@@ -3,14 +3,12 @@
 
 (a) Stacked bars: share of distinct MLPerf Inference closed datacenter systems (with at least one
     accelerator) binned by total accelerators (<=8, 9-72, >72), one bar per round at its release date.
-    Line: share of distinct MLPerf Training closed systems above eight accelerators, using the per-era
-    system-total field. Each bar carries its round name and n (systems with at least one
-    accelerator) at 7 pt, rotated below the axis so no label sits in the Training line's band.
+    The v0.7 to v4.0 span, when every system was one node, is shaded and bracketed. Each bar carries its round name and n (systems with at least one
+    accelerator) at 7 pt, rotated below the axis.
     Bins read light, mid, dark in grayscale (>72 is drawn in INK).
 (b) Median and maximum accelerators per distinct Inference system on a log2 axis (CPU-only
     systems dropped), with reference lines at 8 and 72. The script asserts that no line label
-    covers a data marker in panel (b), and that no panel (a) text crosses a Training marker or
-    line segment.
+    covers a data marker in panel (b).
 
 Reads only artifact/analyses/lesson3/results.json (written by analysis.py). Writes
 artifact/figures/fig04_system_scale/fig4_system_scale.{pdf,png}. No data value is typed here; the reference lines at 8 and
@@ -41,7 +39,6 @@ dates = {k: date.fromisoformat(v) for k, v in res["inf_release_dates"]["value"].
 rounds = list(dates)
 bins = res["system_bins_by_round"]["value"]  # one count per distinct system
 sysr = res["systems_by_round"]["value"]
-trn = res["trn_systems_by_round"]["value"]
 early_acc_n = res["early_systems_v07_v40"]["value"]
 early_acc_single = res["early_systems_single_node"]["value"]
 last_early = [r for r in rounds if r <= "v4.0"][-1]
@@ -65,15 +62,6 @@ for k in ["le8", "9to72", "gt72"]:
     axa.bar(x, h, width=bw, bottom=bottom, color=cols[k], edgecolor=S.WHITE, lw=0.3, zorder=3,
             label=labs[k])
     bottom = [b + v for b, v in zip(bottom, h)]
-tr_rounds = [r for r in trn if trn[r]["share_gt8"] is not None]
-tx = [mdates.date2num(date.fromisoformat(trn[r]["date"])) for r in tr_rounds]
-ty = [100 * trn[r]["share_gt8"] for r in tr_rounds]
-axa.plot(tx, ty, color=S.TEAL, lw=1.2, marker="o", ms=2.6, mfc=S.WHITE, mec=S.TEAL, mew=0.8, zorder=6,  # not black, which marks >72 bars
-         label="Training >8 accel.")
-# name the first Training round at its marker; the axis is calendar time, so Training
-# rounds sit at their own release dates and the first one falls left of the first Inference bar
-lab_trn = S.halo_text(axa, tx[0] + 25, ty[0] - 30, f"Training\n{tr_rounds[0]}", color=S.TEAL, ha="center", va="top",
-                      fontsize=S.FONT_TICK, linespacing=1.0)
 S.style_axes(axa, grid_axis="y")
 # faint year lines in both panels show that the bars sit on the calendar axis of panel (b)
 for yr in range(2019, 2028):
@@ -85,7 +73,7 @@ axa.yaxis.set_major_locator(FixedLocator([0, 25, 50, 75, 100]))
 plt.setp(axa.get_xticklabels(), visible=False)
 # per-round label: round name, then n = Inference systems with at least one accelerator (the bar
 # denominator), so the prose's round references (v0.7, v4.0, v4.1, v6.1) can be read off the bars
-# labels sit below the axis (data x, axes y), out of the Training line's band
+# labels sit below the axis (data x, axes y)
 import matplotlib.transforms as mtransforms  # noqa: E402
 below = mtransforms.blended_transform_factory(axa.transData, axa.transAxes)
 # n moves out of the rotated round labels into its own row, as in Fig. bytes (b)
@@ -104,6 +92,7 @@ round_labels.append(axa.annotate("n =", xy=(x[0] - bw, -0.03), xycoords=below, x
 x0 = mdates.date2num(dates[rounds[0]]) - bw / 2
 x1 = mdates.date2num(dates[last_early]) + bw / 2
 yb = 103.5
+axa.axvspan(x0, x1, ymin=0, ymax=1, color=S.SLATE, alpha=0.14, lw=0, zorder=0.5)  # single-node era, behind the bars
 axa.plot([x0, x0, x1, x1], [yb - 2, yb, yb, yb - 2], color=S.SLATE, lw=S.LW_LEADER, clip_on=False, zorder=4)
 assert early_acc_single == early_acc_n, "bracket claims every plotted system is single-node"
 # the bracket says one node AND the largest such node, so the blue in v0.7 (single
@@ -115,7 +104,7 @@ assert early_max == res["early_gt8_max_accelerators_per_node"]["value"], "early 
 # second label right of the bracket marks where multi-node rows begin (first_multinode_round).
 lbl = (f"{rounds[0]} to {last_early}: every system one node\n"
        f"(blue = one server, 9 to {early_max:g} accel.)")
-lab_bracket = axa.text(x1, yb + 1.5, lbl, ha="right", va="bottom", fontsize=S.FONT_TICK, color=S.INK,
+lab_bracket = axa.text(x1, yb + 1.5, lbl, ha="right", va="bottom", fontsize=S.FONT_TICK, color=S.INK, fontweight="bold",
                        clip_on=False, linespacing=1.0)
 fmr = res["first_multinode_round"]["value"]
 xm = mdates.date2num(dates[fmr])
@@ -172,20 +161,8 @@ for name, t in [("largest system", lab_largest), ("median system", lab_median)]:
     print(f"overlap check {name!r}: {len(hits)} markers under label")
     assert not hits, name
 
-# overlap check for panel (a): no text bbox may intersect a Training marker or line segment
-import numpy as np  # noqa: E402
-tpts = np.array([axa.transData.transform((xi, yi)) for xi, yi in zip(tx, ty)])
-dense = np.vstack([np.linspace(tpts[i], tpts[i + 1], 200) for i in range(len(tpts) - 1)])
-mr_px = 2.6 / 72 * fig.dpi / 2 + 0.8 / 72 * fig.dpi  # marker radius + edge
-for name, t in [(f"round label {i}", t) for i, t in enumerate(round_labels)] + [("bracket", lab_bracket), ("multi-node label", lab_multi), ("Training label", lab_trn)]:
-    bb = t.get_window_extent(rend)
-    hit_line = ((dense[:, 0] >= bb.x0) & (dense[:, 0] <= bb.x1) & (dense[:, 1] >= bb.y0) & (dense[:, 1] <= bb.y1)).any()
-    hit_mark = ((tpts[:, 0] >= bb.x0 - mr_px) & (tpts[:, 0] <= bb.x1 + mr_px)
-                & (tpts[:, 1] >= bb.y0 - mr_px) & (tpts[:, 1] <= bb.y1 + mr_px)).any()
-    assert not (hit_line or hit_mark), name
 _bb1, _bb2 = lab_bracket.get_window_extent(rend), lab_multi.get_window_extent(rend)
 assert _bb1.x1 < _bb2.x0, "bracket label overlaps the multi-node label"
-print(f"overlap check panel (a): {len(round_labels) + 1} labels clear of the Training line and markers")
 # legend must sit below the rotated round labels and above panel (b)'s header
 lb = leg.get_window_extent(rend)
 assert all(lb.y1 < t.get_window_extent(rend).y0 for t in round_labels), "legend overlaps round labels"

@@ -392,6 +392,14 @@
   path: cdc_power_share_peak.value.pct
   format: {decimals: 1}
   what: peak share of Closed datacenter results with power (v2.0), percent
+- key: inf-dc-submitters-v20
+  unit: corpus
+  path: 'inf_closed_dc_submitters_by_round.value["v2.0"]'
+  what: Closed datacenter Inference submitters in v2.0 (the metered-share peak round)
+- key: power-orgs-peak
+  unit: lesson4
+  path: cdc_power_orgs_peak.value.value
+  what: most Closed datacenter Inference submitters with a metered result in one round (v2.0 and v2.1)
 - key: metered-max-accelerators
   unit: lesson4
   path: 'max_metered_acc_range.value[1]'
@@ -871,6 +879,16 @@
   what: median such share, as a fraction
 
 # ============================================================ sections/sec6_discussion.tex
+- key: swe-552b-median
+  unit: swebench_provenance
+  path: pooled_by_model.value.552B.median
+  format: {decimals: 3}
+  what: 'SWE-bench Verified gate runs, 552B model: median score over its 8 submitter-reported runs (both submitters pooled)'
+- key: swe-35b-median
+  unit: swebench_provenance
+  path: pooled_by_model.value.35B.median
+  format: {decimals: 2}
+  what: 'SWE-bench Verified gate runs, 35B model: median score over its 8 submitter-reported runs (both submitters pooled)'
 - key: steady-state-unset-points
   unit: endpoints
   path: single_turn_points_steady_state_setting_absent.value

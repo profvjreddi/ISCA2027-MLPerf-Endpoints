@@ -6,8 +6,8 @@ here and no data value is typed here.
 Layout: double column (table*), one column per workload generation, where a generation is a workload
 TYPE (Gen I Predictive, Gen II Generative, Gen III Stateful agentic; generations by-type keys) and an era is a span
 of time dated by the round a type first entered. The SPEC CPU column of earlier rounds is dropped (the SPEC contrast
-stays one sentence in the introduction). Rows fall in three groups separated by midrules: workloads, how serving
-works, systems. Caption is one line; details live in the notes and the text. Every number is formatted from a
+stays one sentence in the introduction). Rows fall in two groups separated by midrules: workloads, and how serving
+works with its headline metric. Caption is one line; details live in the notes and the text. Every number is formatted from a
 results key: counts as integers, shares with one decimal.
 Run after the generations analysis: /usr/local/bin/python3 table.py
 """
@@ -87,8 +87,8 @@ assert not PREC["gen1"]["recorded"] and len(p2["classes"]) == 1 and len(p3["clas
 
 # ---------------------------------------------------------------- generation = workload TYPE
 # Columns are the three workload types (generations unit by-type keys, from suites_state types and era
-# boundaries); Gen III counts Endpoints v1.0 multi-turn curves. Rows fall in three groups separated by midrules:
-# the workloads, how serving works, and the systems.
+# boundaries); Gen III counts Endpoints v1.0 multi-turn curves. Rows fall in two groups separated by midrules:
+# the workloads and how serving works.
 TD = V("type_definitions")["names"]
 ER = V("era_rounds")
 RT = V("representative_by_type")
@@ -139,26 +139,19 @@ groups = [
             "%d of %d eligible workloads" % (TT["predictive"]["alive"], TT["predictive"]["followed"]),
             "%d of %d eligible workloads" % (TT["generative"]["alive"], TT["generative"]["followed"]),
             "not yet measurable"]),
+        ("Results in this study", [
+            "%s Closed datacenter results" % n(ROWS_T["predictive"]),
+            "%s Closed datacenter results" % n(ROWS_T["generative"]),
+            "%d Endpoints v1.0 multi-turn curves" % G3["n"]]),
     ],
     [  # how serving works
         ("Unit of work", [DESC["unit_of_work"][g]["text"] for g in ("gen1", "gen2", "gen3")]),
+        ("Headline metric", [  # what each benchmark reports as its result (rules), authors' wording
+            "samples/s (Offline) or the highest query rate within a tail-latency bound (Server), at a fixed accuracy target",
+            "tokens/s within first-token and per-token latency limits, at a fixed accuracy target",
+            "a load curve of output tokens/s against the per-user token rate (Endpoints); a metric per completed task is not yet defined (Section~\\ref{sec:discussion})"]),
         ("State between requests", [DESC["state"][g]["text"] for g in ("gen1", "gen2", "gen3")]),
         ("Harness", [DESC["harness"][g]["text"] for g in ("gen1", "gen2", "gen3")]),
-    ],
-    [  # systems
-        ("Results on 72 or more accelerators", [
-            share(G72T["predictive"]["k"], G72T["predictive"]["n"], G72T["predictive"]["pct"]),
-            "%s; %s in %s" % (share(G72T["generative"]["k"], G72T["generative"]["n"], G72T["generative"]["pct"]),
-                               share(g2_late["k"], g2_late["n"], g2_late["pct"]), ER["stateful"]["closed_dc_rounds"][0]),
-            "%d of %d multi-turn curves (at most %d accelerators); %d of %d use part of a 72-way rack-scale domain"
-            % (G3["k"], G3["n"], G3["max_accelerators"], DOM["k"], DOM["n"])]),
-        ("Lowest weight precision (%s to %s)" % (PT["predictive"]["rounds_recorded"][0],
-                                                PT["predictive"]["rounds_recorded"][-1]), [
-            "8-bit, %s of %s results" % (pct(PT["predictive"]["share_pct_by_class"]["8-bit"]), n(PT["predictive"]["total"])),
-            "8-bit %s and 4-bit %s of %s results" % (pct(PT["generative"]["share_pct_by_class"]["8-bit"]),
-                                                     pct(PT["generative"]["share_pct_by_class"]["4-bit"]),
-                                                     n(PT["generative"]["total"])),
-            "%s, %d of %d curves" % (p3["classes"][0], p3["count"], p3["total"])]),
     ],
 ]
 assert PT["predictive"]["rounds_recorded"] == PT["generative"]["rounds_recorded"]
