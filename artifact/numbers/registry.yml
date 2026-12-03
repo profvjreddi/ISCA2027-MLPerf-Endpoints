@@ -871,6 +871,16 @@
   what: median such share, as a fraction
 
 # ============================================================ sections/sec6_discussion.tex
+- key: swe-552b-median
+  unit: swebench_provenance
+  path: pooled_by_model.value.552B.median
+  format: {decimals: 3}
+  what: 'SWE-bench Verified gate runs, 552B model: median score over its 8 submitter-reported runs (both submitters pooled)'
+- key: swe-35b-median
+  unit: swebench_provenance
+  path: pooled_by_model.value.35B.median
+  format: {decimals: 2}
+  what: 'SWE-bench Verified gate runs, 35B model: median score over its 8 submitter-reported runs (both submitters pooled)'
 - key: steady-state-unset-points
   unit: endpoints
   path: single_turn_points_steady_state_setting_absent.value
