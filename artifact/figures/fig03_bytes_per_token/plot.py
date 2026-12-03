@@ -94,8 +94,8 @@ for xi, c in enumerate(classes):
         axa.annotate(f"n={len(v)}", xy=(xi + dx, 0), xycoords=("data", "axes fraction"),
                      xytext=(0, -2), textcoords="offset points", ha="center", va="top",
                      fontsize=S.FONT_TICK, color=S.MUTED)
-for yref, txt, xt, ha, va, dy in [(fl, f"rated compute ratio {fl:.2f}", -0.5, "left", "top", -0.006),
-                                  (bw, f"rated bandwidth ratio {bw:.2f}", 2.55, "right", "bottom", 0.012)]:
+for yref, txt, xt, ha, va, dy in [(fl, f"spec compute ratio {fl:.2f}", -0.5, "left", "top", -0.006),
+                                  (bw, f"spec bandwidth ratio {bw:.2f}", 2.55, "right", "bottom", 0.012)]:
     axa.axhline(yref, color=S.CONTEXT, lw=S.LW_REF, ls=(0, (4, 2)), zorder=1)
     S.halo_text(axa, xt, yref + dy, txt, ha=ha, va=va, fontsize=S.FONT_TICK, color=S.MUTED)
 axa.set_xlim(-0.55, 2.6)
@@ -118,7 +118,7 @@ S.halo_text(axa, xo + 0.11, _ty, "best results from\ndifferent submitters", ha="
 axa.set_ylabel("Per-accelerator throughput,\nlarger-memory / smaller part", labelpad=3)
 S.style_axes(axa, grid_axis="y")
 leg = [Line2D([], [], ls="", marker="o", ms=4, mfc=S.INK, mec=S.INK, label="Best vs. best"),
-       Line2D([], [], ls="", marker="o", ms=4, mfc=S.WHITE, mec=S.INK, label="Same submitter"),
+       Line2D([], [], ls="", marker="o", ms=4, mfc=S.WHITE, mec=S.INK, label="Within one submitter"),
        Line2D([], [], color=S.INK, lw=1.0, label="Median")]
 axa.legend(handles=leg, loc="upper left", bbox_to_anchor=(0.0, 1.0), frameon=False, ncol=1,
            handlelength=1.2, handletextpad=0.4, borderaxespad=0.1, labelspacing=0.3)

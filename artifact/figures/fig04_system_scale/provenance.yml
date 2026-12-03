@@ -5,11 +5,11 @@ records:
 - paper_label: fig:scale
   script:
     path: artifact/figures/fig04_system_scale/plot.py
-    sha256: 71a0130818c767d214d4e5f34a14abfbc256d6cbc3fced1bc23395a3568ae990
+    sha256: 8b60159fa73cabe65e6b04cdf9627f293bf21ea53296b0247316bbcffd760225
   command: cd artifact/figures/fig04_system_scale && python3 plot.py
-  generated_utc: '2026-12-03T00:11:21+00:00'
+  generated_utc: '2026-12-03T15:03:15+00:00'
   git:
-    commit: 137d948809b2336a2d30149679ad2cd9d20087dd
+    commit: b05b9d6ee33d0b7e33bbdbf8ba1c083d6213eeed
     dirty: true
   python: 3.14.3
   packages:
@@ -22,7 +22,7 @@ records:
   results_read:
   - unit: lesson3
     path: artifact/analyses/lesson3/results.json
-    sha256: 8478b3af46fc5c29941cf879396853a6c6a0875a1a3361369e7d339bfe10ef8e
+    sha256: 97268ad84988260de82997a508c5ac3b0e1b7a20c59dc0a0f0df9ea84bc576e2
     keys_read:
     - early_gt8_max_accelerators_per_node
     - early_systems_single_node
@@ -32,12 +32,11 @@ records:
     - max_system_early_v07_v40
     - system_bins_by_round
     - systems_by_round
-    - trn_systems_by_round
   analysis_units:
   - unit: lesson3
     via: script reads artifact/analyses/lesson3/results.json
     ledger: artifact/analyses/lesson3/inputs.json
-    ledger_sha256: 382d7cdc9b3da28446271fe565dbcbe43f6ca9b011f747b6d182f06b9fd2f3b2
+    ledger_sha256: 6efe966570dd764a193f76b518e349bf2c879c9074f97792db5e98fb6dd8f591
   raw_inputs_count: 2
   raw_inputs:
   - path: data/raw/inference/mlperf_inference_all_14_rounds_public.csv.gz
@@ -50,7 +49,7 @@ records:
     - lesson3
   outputs:
   - path: artifact/figures/fig04_system_scale/fig4_system_scale.pdf
-    sha256: 0ab4047fe9d450f9d8db1d154edc11a113d36cb52b38470a0e179c6b243a70ea
+    sha256: 2ffe5a03625f7b063fe3a8fa8a08a3a8f66d943eb0747a6c4538153dbe0b799f
   - path: artifact/figures/fig04_system_scale/fig4_system_scale.png
-    sha256: e6ec194ee5c5dd35d2c8bcce86880c647030a2ea52abb3ca55cf832c898e66a4
+    sha256: 78e4bd35034800baecf2b988abddd5e88bc272a1a778bf23d2818e66865a6231
   drift: []

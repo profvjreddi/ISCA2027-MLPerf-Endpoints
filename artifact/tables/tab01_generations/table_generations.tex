@@ -16,13 +16,12 @@ Most-run workloads & ResNet-50, 3D-UNet, BERT & Llama 2 70B, GPT-J, Stable Diffu
 Input per request & one input, such as a 224$\times$224 image (ResNet-50) or a 384-token passage (BERT) & a prompt of at most 1{,}024 (Llama 2 70B) to 20{,}000 tokens (Llama 3.1 405B) & a median context of 51{,}671 to 58{,}870 tokens per turn (median of each curve's timed-window load-point medians), from the only 2 of 12 curves that record input tokens, about 33 turns per session \\
 What it stresses (our reading) & compute throughput and batching on small, stateless inputs & memory bandwidth and capacity within one request, per-token latency, models larger than one device & state kept across requests (KV capacity over turns and across memory tiers), routing each turn to its context, rack-scale service \\
 Still measured 24 months after entry & 7 of 8 eligible workloads & 3 of 4 eligible workloads & not yet measurable \\
+Results in this study & 6{,}587 Closed datacenter results & 2{,}497 Closed datacenter results & 12 Endpoints v1.0 multi-turn curves \\
 \midrule
 Unit of work & one query of samples, such as an image or a sentence & one sequence for LLMs, with first-token and mean per-token latency limits in the Server and Interactive scenarios from Llama 2 70B on (GPT-J kept a whole-query limit); a prompt, or a prompt pair for video, for diffusion & one turn of a multi-turn conversation \\
+Headline metric & samples/s (Offline) or the highest query rate within a tail-latency bound (Server), at a fixed accuracy target & tokens/s within first-token and per-token latency limits, at a fixed accuracy target & a load curve of output tokens/s against the per-user token rate (Endpoints); a metric per completed task is not yet defined (Section~\ref{sec:discussion}) \\
 State between requests & none kept across queries & KV cache within one LLM query only & conversation context reused across turns \\
 Harness & LoadGen issues queries from a trace held in DRAM & LoadGen issues queries from a trace held in DRAM & reference HTTP client, streaming responses \\
-\midrule
-Results on 72 or more accelerators & 2 of 6{,}587 ($<$0.1\%) & 127 of 2{,}497 (5.1\%); 70 of 421 (16.6\%) in v6.1 & 0 of 12 multi-turn curves (at most 48 accelerators); 10 of 12 use part of a 72-way rack-scale domain \\
-Lowest weight precision (v5.0 to v6.1) & 8-bit, 83.3\% of 508 results & 8-bit 50.7\% and 4-bit 46.4\% of 1{,}809 results & 4-bit, 6 of 12 curves \\
 \bottomrule
 \end{tabularx}
 \par\smallskip

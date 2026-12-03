@@ -26,7 +26,7 @@ Some keys are loaded only for asserts or not used in a printed cell (`gen_rounds
 
 ## Rows and keys
 
-Columns are the three workload types named by `type_definitions.names` (Gen I Predictive, Gen II Generative, Gen III Stateful agentic). Three row groups separated by `\midrule`. Keys are in generations `results.json` unless suites_state is named.
+Columns are the three workload types named by `type_definitions.names` (Gen I Predictive, Gen II Generative, Gen III Stateful agentic). Two row groups separated by `\midrule`. Keys are in generations `results.json` unless suites_state is named.
 
 | Group | Row | Keys |
 |---|---|---|
@@ -35,9 +35,9 @@ Columns are the three workload types named by `type_definitions.names` (Gen I Pr
 | | Input per request | suites_state `state_predictive.inference_input_per_sample` (ResNet-50 image pixels, BERT sequence length), `state_generative.llm_max_input_tokens`, `state_stateful.endpoints_sessions` (per-curve median context range, curves recording context, multi-turn curves, mean assistant turns per session); `inference_public_names` |
 | | What it stresses (our reading) | authors' characterization written in `table.py`; replaced the "Same type in other suites" row, whose facts stay in Section II-A |
 | | Still measured 24 months after entry | `turnover_24_months_by_type_in_force.<predictive, generative>.alive`, `followed` (a workload counts until the round after its last result; `turnover_24_months_by_type` is the last-result sensitivity); Gen III prints "not yet measurable" |
-| How serving works | Unit of work, State between requests, Harness | `descriptive_cells.<unit_of_work, state, harness>.<gen1, gen2, gen3>.text` (gen1 = predictive, gen2 = generative, gen3 = stateful) |
-| Systems | Results on 72 or more accelerators | `ge72_by_type.<predictive, generative>` (`k`, `n`, `pct`); `ge72_by_type_and_era.generative.stateful` with the round `era_rounds.stateful.closed_dc_rounds[0]`; `gen3_ge72_curves` (`k`, `n`, `max_accelerators`), `gen3_curves_on_72way_domain_hardware` (`k`, `n`) |
-| | Lowest weight precision (first to last recorded round) | `precision_by_type.<predictive, generative>.share_pct_by_class`, `total`, `rounds_recorded`; Gen III `dominant_lowest_weight_precision.gen3` (`classes`, `count`, `total`) |
+| | Results in this study | `closed_dc_rows_by_type.<predictive, generative>`; Gen III `gen3_ge72_curves.n` (multi-turn curves) |
+| How serving works | Headline metric | authors' wording of each benchmark's reported result, written in `table.py` |
+| | Unit of work, State between requests, Harness | `descriptive_cells.<unit_of_work, state, harness>.<gen1, gen2, gen3>.text` (gen1 = predictive, gen2 = generative, gen3 = stateful) |
 
 ## Display transforms
 

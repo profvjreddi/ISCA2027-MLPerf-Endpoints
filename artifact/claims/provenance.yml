@@ -4,11 +4,11 @@ meta:
   matching_rule: printed value p with d decimals matches f(v) within 0.5*10^-d, f in {v, 100v, v/1000, 1000v, 100(v-1), 100(1-v)}
     (each match names its transform); paragraph pointers first, then every key of the units the file cites
   claims: 72
-  numbers: 237
-  numbers_matched_in_paragraph_pointers: 19
+  numbers: 239
+  numbers_matched_in_paragraph_pointers: 18
   numbers_matched_in_file_units: 0
   numbers_unmatched_discriminating: 0
-  numbers_from_registry: 218
+  numbers_from_registry: 221
   numbers_from_registry_unit_not_in_paragraph_pointers: 2
   macros_undefined: 0
 units:
@@ -19087,10 +19087,10 @@ claims:
 - id: sec2_corpus:p5
   file: sections/sec2_corpus.tex
   line: 61
-  text: We group MLPerf's serving workloads by type into the three generations of the introduction (Table~). Each generation
-    changed the unit of work and the state a server keeps, and with them the part of the system that sets performance. Figure~a
-    places the 23 Inference model families, each a reference model and its variants across rounds, by type and round. An era
-    begins in the round the first workload
+  text: We study datacenter serving, the setting Endpoints measures, so the generations and the lessons draw on datacenter
+    results, and the edge and device suites appear only in Figure~. We group MLPerf's datacenter serving workloads by type
+    into the three generations of the introduction (Table~). Each generation changed the unit of work and the state a server
+    keeps, and with them the part of the system t
   numbers:
   - printed: '23'
     macro: inf-families
@@ -19377,8 +19377,8 @@ claims:
   line: 33
   text: Closed datacenter Inference has a model half-life of 29~months, marked by the dot on its blue line in Figure~c where
     the share first falls below one half, counting a model as measured until the round after its last result. A bootstrap
-    over workloads puts its 95\% confidence interval at 23 to 43~months, and either alternative count, splitting 3D-UNet at
-    its dataset change or dating each exit at its
+    over workloads puts its 95\% confidence interval at 23 to 43~months, and two alternative counting rules both give 24~months.
+    MLPerf Training renews at a similar pace
   numbers:
   - printed: '29'
     macro: halflife-inference-months
@@ -19412,21 +19412,6 @@ claims:
     transform: format {}
     match_scope: registry
     unit_in_paragraph_pointers: true
-  - printed: '107'
-    macro: halflife-spec-months
-    unit: halflife
-    key: headline.value.spec.halflife_months
-    value: 106.973306
-    transform: format {}
-    match_scope: registry
-    unit_in_paragraph_pointers: true
-  - printed: '3'
-    unit: halflife
-    key: inf_datacenter_summary.value.snapshot_labels[5](text)
-    value: 3.0
-    transform: none
-    match_scope: paragraph
-    non_discriminating: true
   - printed: '24'
     unit: halflife
     key: inf_datacenter_summary.value.halflife_km_pooled_residual_months
@@ -19443,11 +19428,19 @@ claims:
 - id: sec3_lesson1:p7
   file: sections/sec3_lesson1.tex
   line: 36
-  text: Benchmark families that renew one workload at a time take release cadence out of the comparison, and they too renew
-    more slowly than MLPerf. SPEC's other benchmarks, from Java, storage, and HPC to power and cloud, have a half-life of
-    58~months (95\% interval 48 to 76), and TPC's database benchmarks 220~months, with a lower bound near 54 and no upper
-    bound within the follow-up. We dated 40 SPEC and
+  text: To put this pace in perspective, we apply the same measure to SPEC and TPC, and each renews more slowly than MLPerf.
+    SPEC CPU, which renews by replacing its whole suite, has a half-life of 107~months, the interval between its two latest
+    releases. SPEC's other benchmarks, from Java, storage, and HPC to power and cloud, renew one workload at a time and have
+    a half-life of 58~months (95\% interval 48
   numbers:
+  - printed: '107'
+    macro: halflife-spec-months
+    unit: halflife
+    key: headline.value.spec.halflife_months
+    value: 106.973306
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
   - printed: '58'
     macro: halflife-spec-family-months
     unit: halflife
@@ -19625,10 +19618,9 @@ claims:
 - id: sec3_lesson1:p9
   file: sections/sec3_lesson1.tex
   line: 47
-  text: Submitters also ran a smaller share of the suite after v5.0. Mean coverage, the share of offered families that a Closed
-    submitter ran, held at 0.65 or more through v5.0, leaving out results filed as both datacenter and edge (red line in Figure~b,
-    right). It fell to 0.41 in v5.1 while the number of families offered stayed level (gray bars, left). From v5.1 on, the
-    median submitter ran 3 of the 10 o
+  text: The pace also spreads submitters thin. Mean coverage, the share of offered families that a Closed submitter ran (leaving
+    out results filed as both datacenter and edge), held at 0.65 or more through v5.0 and fell to 0.41 in v5.1 (Figure~b),
+    and from then on the median submitter ran 3 of the 10 or more families offered.
   numbers:
   - printed: '0.65'
     macro: coverage-min-through-v50
@@ -19954,11 +19946,38 @@ claims:
     transform: 'format {"decimals": 1}'
     match_scope: registry
     unit_in_paragraph_pointers: true
+  - printed: '14'
+    macro: inf-dc-submitters-v20
+    unit: corpus
+    key: inf_closed_dc_submitters_by_round.value["v2.0"]
+    value: 14
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '29'
+    macro: inf-dc-submitters-v61
+    unit: corpus
+    key: inf_closed_dc_submitters_by_round.value["v6.1"]
+    value: 29
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '6'
+    macro: power-orgs-peak
+    unit: lesson4
+    key: cdc_power_orgs_peak.value.value
+    value: 6
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
   citations:
   - mlcommons2026endpointsrules
   - tschand2025mlperfpower
   source_files: []
   evidence_pointers:
+  - corpus/inf_closed_dc_submitters_by_round
+  - lesson4/cdc_power_orgs_peak
+  - lesson4/cdc_power_orgs_by_round
   - lesson4/cdc_power_share_peak
   - lesson4/cdc_power_share_pct_by_round
   - suites_state/era_boundaries
@@ -19967,7 +19986,7 @@ claims:
   - lesson4/v61_official_power_rows
 - id: sec3_lesson4:p3
   file: sections/sec3_lesson4.tex
-  line: 14
+  line: 16
   text: Metered runs never left one node, and they sat near saturation, even as performance submissions grew past a rack (Section~).
     Metered Inference systems reached at most 18 accelerators on one node, and no multi-node Inference result in any division
     carried power. On those single nodes, Server ran at a median 90\% of Offline throughput at about the same wall power,
@@ -19997,7 +20016,7 @@ claims:
   - lesson4/so_all
 - id: sec3_lesson4:p4
   file: sections/sec3_lesson4.tex
-  line: 20
+  line: 22
   text: Energy tuning shows what one metered point per configuration hides. Configurations tuned for energy efficiency gave
     up a median 17\% of throughput against the same submitter's best throughput-tuned result on the same hardware, and whether
     they saved power went unmeasured, because none of the matched throughput-tuned results carried power.
