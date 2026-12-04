@@ -438,6 +438,27 @@
   unit: source_facts
   path: 'ultra_low_cmin_max.value[1]'
   what: largest allowed C_min (rules)
+# Section IV-B (one sampling procedure across system sizes). The two C_max keys index Table II's rows
+# (artifact/analyses/endpoints table2_rows, in table order): [11] is Sub-C's CPU-only curve and [8] is the
+# 72-accelerator single-turn curve with the largest C_max. TODO(analysis owner): replace with a
+# cmax_range_per_curve result so the paths do not depend on row order.
+- key: ep-cpu-cmax
+  unit: endpoints
+  path: 'table2_rows.value[11].cmax'
+  what: declared C_max of the CPU-only v1.0 curve
+- key: ep-max-cmax
+  unit: endpoints
+  path: 'table2_rows.value[8].cmax'
+  format: {sep: "{,}"}
+  what: largest declared C_max of any v1.0 curve (a 72-accelerator rack)
+- key: ep-cmin-lo
+  unit: endpoints
+  path: min_concurrency_per_curve.value.min
+  what: lowest concurrency at which any v1.0 curve starts
+- key: ep-cmin-hi
+  unit: endpoints
+  path: min_concurrency_per_curve.value.max
+  what: highest concurrency at which any v1.0 curve starts
 - key: rule-agentic-min-duration-low-s
   unit: source_facts
   path: 'agentic_min_duration_low_s.value[2]'
@@ -528,7 +549,21 @@
   path: 'multitray_scaleup_domain_sizes.value[0]'
   what: accelerators in the scale-up domain of every multi-tray point
 
-# Section IV-E
+# Section IV-F
+- key: ep-rated-kw-min
+  unit: endpoints
+  path: 'rated_kw_range.value[0]'
+  format: {decimals: 1}
+  what: smallest provisioned rating of a v1.0 curve, kW (the CPU-only server)
+- key: ep-rated-kw-max
+  unit: endpoints
+  path: 'rated_kw_range.value[1]'
+  format: {decimals: 0}
+  what: largest provisioned rating of a v1.0 curve, kW (a 72-accelerator rack)
+- key: curves-point-power-varies
+  unit: endpoints
+  path: curves_point_power_varies.value
+  what: v1.0 curves whose per-point rating changes along the curve because the declared nodes change
 - key: curves-stated-kw
   unit: endpoints
   path: curves_with_stated_kw.value
