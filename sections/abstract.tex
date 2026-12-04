@@ -13,5 +13,25 @@
 % source: artifact/analyses/interactivity/ gen_pairs.G1.peak_ratio, artifact/analyses/interactivity/ gen_pairs.G2.peak_ratio, artifact/analyses/interactivity/ gen_pairs.G3.peak_ratio, artifact/analyses/interactivity/ gen_pairs.G1.R_interp, artifact/analyses/interactivity/ gen_pairs.G3.R_interp
 % source: artifact/analyses/findings-curves/ e2_curves_declared_config_varies.excluding_src_doc_partition_and_no_accel_partition
 \begin{abstract}
-AI serving has changed faster than the benchmarks that guide its hardware. Since 2019 it has moved from one model answering stateless queries on one server, to large language models spread across racks, to agentic sessions that keep their context across many turns. MLPerf Inference has made serving results comparable throughout. In 2026 we built MLPerf Endpoints beside it to measure serving as a network service, and we drew its requirements from four lessons in MLPerf's published results, \val{corpus-results} results by \val{corpus-submitters} submitters. Models turn over in two to two and a half years, memory traffic and cached context shape LLM serving speed, systems grew from servers to racks, and power metering stopped after round v5.1. Endpoints therefore takes results continuously, replays multi-turn agentic sessions, times the service from a client outside it, records each deployment, and begins to report power with a provisioned power rating. Its first two releases show why a serving result must be a curve of measurements at rising load, because a comparison between platforms changes along it. On three models, one submitter's newer platform, which also runs different software, serves about \val{gen-peak-ratio-min-1d} times the tokens of its predecessor at peak throughput but \val{gen-fast-ratio-min} to \val{gen-fast-ratio-max} times as many at the fastest per-user rate both reach. These results point toward comparing AI services by the agentic work they deliver for the capacity and energy they use.
+AI serving has changed faster than the benchmarks that guide its hardware. Since
+2019 it has moved from a model answering stateless queries on a single server,
+to large language models spread across racks, to agentic sessions that maintain
+their context across multiple turns. MLPerf Inference has made serving results
+comparable throughout. In 2026 we built MLPerf Endpoints to measure serving as a
+network service, and we drew its requirements from 4 lessons in MLPerf's
+published results, \val{corpus-results} results by \val{corpus-submitters}
+submitters. Through the community submissions, we observed that 
+models turn over every 2 to 2.5 years, memory traffic and cached
+context shaped LLM serving speed, systems grew from servers to racks, and power
+metering stopped after round v5.1. Endpoints therefore takes results
+continuously, replays multi-turn agentic sessions, times the service from a
+client outside it, records each deployment, and begins to report power with a
+provisioned power rating. Its first two releases show why a serving result must
+be a curve of measurements at rising load, because a comparison between
+platforms changes along the depoloyed load. On 3 models, one submitter's newer platform, which
+also runs different software, serves about \val{gen-peak-ratio-min-1d} times the
+tokens of its predecessor at peak throughput but \val{gen-fast-ratio-min} to
+\val{gen-fast-ratio-max} times as many at the fastest per-user rate both reach.
+These results point toward comparing AI services by the agentic work they
+deliver for the capacity and energy they use.
 \end{abstract}
