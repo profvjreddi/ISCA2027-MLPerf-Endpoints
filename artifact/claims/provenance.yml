@@ -3,13 +3,13 @@ meta:
   generator_sha256: d67d09d2fa383130057e0210f2ad96456c03a2500af308148290b31e42c79b71
   matching_rule: printed value p with d decimals matches f(v) within 0.5*10^-d, f in {v, 100v, v/1000, 1000v, 100(v-1), 100(1-v)}
     (each match names its transform); paragraph pointers first, then every key of the units the file cites
-  claims: 72
-  numbers: 239
-  numbers_matched_in_paragraph_pointers: 18
-  numbers_matched_in_file_units: 0
+  claims: 73
+  numbers: 237
+  numbers_matched_in_paragraph_pointers: 17
+  numbers_matched_in_file_units: 1
   numbers_unmatched_discriminating: 0
-  numbers_from_registry: 221
-  numbers_from_registry_unit_not_in_paragraph_pointers: 2
+  numbers_from_registry: 219
+  numbers_from_registry_unit_not_in_paragraph_pointers: 0
   macros_undefined: 0
 units:
   corpus:
@@ -14466,6 +14466,297 @@ units:
       data/raw/inference/mlperf_inference_all_14_rounds_public.csv.gz: 0e78368a20df560353c3ecdd3c0c135d1f4fe91dd39cca17aa0c50ed905a162e
       data/raw/training/mlperf_training_all_versions.csv: d2f9a771f8294f8d1961838c67863a340a0c638c6a9691de961db14d4754cf04
     method: artifact/analyses/lesson4/METHOD.md
+  load_settings:
+    results: artifact/analyses/load_settings/results.json
+    results_values_sha256: 525d8eb0c800d79507a5c30a9f62155b6bbedf1a3173ba3959f60d085b890879
+    script: artifact/analyses/load_settings/analysis.py
+    script_sha256: fe2e6282664ce2a1d606e2afc3e2d11da7228ab76ba17e441fce24bdc7699c8e
+    raw_inputs:
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.deepseek-r1.deepseek_r1_eval.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/deepseek-r1/r1024/point.yaml
+      : 030bc7f0c1ad1e9779159138c5f138fe6c311574481c4ff80a8f3dfaa2055fde
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.deepseek-r1.deepseek_r1_eval.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/deepseek-r1/r128/point.yaml
+      : ecc7afa556c235aa9abbf9c69e722aa2eb758c50add72aca4f9d7d536e093167
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.deepseek-r1.deepseek_r1_eval.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/deepseek-r1/r2048/point.yaml
+      : c714b29c4faa2a5799b7eb1100cd8f61361572d8d7df58d030bac7855dd1c9c8
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.deepseek-r1.deepseek_r1_eval.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/deepseek-r1/r256/point.yaml
+      : 9180ec69504c2d7fbfd6eeeec4faf6bc83c1146d50548473d16dec11db12a199
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.deepseek-r1.deepseek_r1_eval.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/deepseek-r1/r32/point.yaml
+      : b8fce4e0511b2a6e7fc9db485fdfea0a18ed97e3cfbe81dcb2ad13ec90861d33
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.deepseek-r1.deepseek_r1_eval.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/deepseek-r1/r4096/point.yaml
+      : bcf5dd9ef4e3bbb86924d2cc1d0e2c114527c76ecc576c3d39a0798d8435739c
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.deepseek-r1.deepseek_r1_eval.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/deepseek-r1/r48/point.yaml
+      : 7e97a983b2511cce447c9a893900605547384396c4a2377283885d2ad64edd69
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.deepseek-r1.deepseek_r1_eval.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/deepseek-r1/r512/point.yaml
+      : 23d80afc199b8be1b9e3d16bcc520661d19ec221eb397fd1895fbe5eec299f67
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.deepseek-r1.deepseek_r1_eval.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/deepseek-r1/r64/point.yaml
+      : ea9ed4033f3725ab83230bca7be00634f4c66be4bc3414a08a9993949fac65bc
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.deepseek-r1.deepseek_r1_eval.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/deepseek-r1/r8192/point.yaml
+      : 7f772f578c70f7a5debec0f46bec3fb9f04a4e8bbc73a78ac663594b0ae5756a
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.2/results/GB300-NVL72_GB300-288GB_aarch64x4_vLLM-Dynamo/deepseek-v4_1-flash/r1024/point.yaml
+      : 0864ebc44bc5943bc328f437c2777471f3e807af7ba105230936b141df893540
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.2/results/GB300-NVL72_GB300-288GB_aarch64x4_vLLM-Dynamo/deepseek-v4_1-flash/r128/point.yaml
+      : 04aee4792fc2219727777bc349516c81d269cd55416c1ac33e9beedff31441ef
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.2/results/GB300-NVL72_GB300-288GB_aarch64x4_vLLM-Dynamo/deepseek-v4_1-flash/r16/point.yaml
+      : dd158ec098d3950003957fbcac8e8b6d3790cd838845c3edad65271c7293cef8
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.2/results/GB300-NVL72_GB300-288GB_aarch64x4_vLLM-Dynamo/deepseek-v4_1-flash/r2048/point.yaml
+      : 791888711c9460b14a2a4b1a8c727d29caf2f1813d22da12852dceb14103f7c1
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.2/results/GB300-NVL72_GB300-288GB_aarch64x4_vLLM-Dynamo/deepseek-v4_1-flash/r24/point.yaml
+      : 01855a9039bfe6143b1692c780cb5c14166ccd1b5b8774194d3f34fb541c067d
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.2/results/GB300-NVL72_GB300-288GB_aarch64x4_vLLM-Dynamo/deepseek-v4_1-flash/r256/point.yaml
+      : 50a5d392741c6237a4169714bda10a04c6af0233ff2a39313585024c88a4caab
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.2/results/GB300-NVL72_GB300-288GB_aarch64x4_vLLM-Dynamo/deepseek-v4_1-flash/r32/point.yaml
+      : c3317457577ee0623c68f6a38b6a4c8498d1499fd2191888f4d920530cd170f1
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.2/results/GB300-NVL72_GB300-288GB_aarch64x4_vLLM-Dynamo/deepseek-v4_1-flash/r512/point.yaml
+      : 16457443757c20cdd9194f3a54124b9af07f36420e28acf528e266971151745c
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.2/results/GB300-NVL72_GB300-288GB_aarch64x4_vLLM-Dynamo/deepseek-v4_1-flash/r64/point.yaml
+      : 44f3796bbd869f121630f3bacf9510bf429a64b1c6089d3e612bc9ae6ac20ef3
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.gpt-oss-120b.mlperf_gpt_oss_performance.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/gpt-oss-120b/r1024/point.yaml
+      : ae5dbcd7beb94982e011aaca601e66510979f780727754863981f1c9397577fc
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.gpt-oss-120b.mlperf_gpt_oss_performance.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/gpt-oss-120b/r140/point.yaml
+      : 80337ff964fb3d68fa3f998016fec80202823ab76f4ad32c4519a2350c36cf7c
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.gpt-oss-120b.mlperf_gpt_oss_performance.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/gpt-oss-120b/r17/point.yaml
+      : 44ce0a1f073139da10976cd4290b945ea939c0297f59c3c9320ad0f858eafb1f
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.gpt-oss-120b.mlperf_gpt_oss_performance.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/gpt-oss-120b/r22528/point.yaml
+      : fec90468af53a177efb044703fd0088c6d065786ce61f4a0344289a6992b5691
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.gpt-oss-120b.mlperf_gpt_oss_performance.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/gpt-oss-120b/r272/point.yaml
+      : 919367628b2c0098e4c2aaa4945618853c46701c01cd36cfb40a6a175f687a36
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.gpt-oss-120b.mlperf_gpt_oss_performance.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/gpt-oss-120b/r35/point.yaml
+      : 42776cedd9e7c9b3e9d306f22fef35b46e9437643d00e40bcbf09aabea27c301
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.gpt-oss-120b.mlperf_gpt_oss_performance.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/gpt-oss-120b/r3840/point.yaml
+      : cbc5b22d702248b1e5bb1e7cf92fda72e400823a92764aa7b6d48a7e005fa24a
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.gpt-oss-120b.mlperf_gpt_oss_performance.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/gpt-oss-120b/r70/point.yaml
+      : fe7da670fcc00f5570179e6ba37995b5f313e96faf69378412518e79c66671a1
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.kimi-k3.mlperf_agentic_inference_dataset.1/results/GB300-NVL72_GB300-288GB_aarch64x32_TRTLLM-Dynamo/kimi-k3/r1024/point.yaml
+      : 9253935e45680d4a77ec312f6c31d169de76fd65ab45aa8aa9c7809e2d1f7743
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.kimi-k3.mlperf_agentic_inference_dataset.1/results/GB300-NVL72_GB300-288GB_aarch64x32_TRTLLM-Dynamo/kimi-k3/r13/point.yaml
+      : 17cb7c551f0a71d19a1801b1f26d4261d0b62f26618177c17102a8af697e626b
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.kimi-k3.mlperf_agentic_inference_dataset.1/results/GB300-NVL72_GB300-288GB_aarch64x32_TRTLLM-Dynamo/kimi-k3/r16/point.yaml
+      : c179025251d8ac43221604db879051d2b487d3c8bc0818b771bac6311cca6600
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.kimi-k3.mlperf_agentic_inference_dataset.1/results/GB300-NVL72_GB300-288GB_aarch64x32_TRTLLM-Dynamo/kimi-k3/r24/point.yaml
+      : e4e6b3564e8c27b67bcdd39f437faa72ff8e64b8979f9bf971397c10a79349cb
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.kimi-k3.mlperf_agentic_inference_dataset.1/results/GB300-NVL72_GB300-288GB_aarch64x32_TRTLLM-Dynamo/kimi-k3/r32/point.yaml
+      : ee16ba9347da65bdb66ead53f6ff44af2fc859262f6ca2c9fe5290167d1ba45d
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.kimi-k3.mlperf_agentic_inference_dataset.1/results/GB300-NVL72_GB300-288GB_aarch64x32_TRTLLM-Dynamo/kimi-k3/r448/point.yaml
+      : 1ebd351be2b6ce1af731660d680a4ed527971bd6eb103aed132fef8b76796d81
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.kimi-k3.mlperf_agentic_inference_dataset.1/results/GB300-NVL72_GB300-288GB_aarch64x32_TRTLLM-Dynamo/kimi-k3/r48/point.yaml
+      : 60ed3535c0796ef402f191d269c6265b97e8402b9da026a32b76a632f0ed31c9
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.kimi-k3.mlperf_agentic_inference_dataset.1/results/GB300-NVL72_GB300-288GB_aarch64x32_TRTLLM-Dynamo/kimi-k3/r64/point.yaml
+      : d75fbb85efc66b3821e2e4bb3f2d2fb2dedcf9f95c2d35bd63ac711c11dca1fe
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.kimi-k3.mlperf_agentic_inference_dataset.1/results/GB300-NVL72_GB300-288GB_aarch64x32_TRTLLM-Dynamo/kimi-k3/r640/point.yaml
+      : e2d8220cb2c5b9873c6da688e2f398c7bbc329b87cabc43faeb09c8c0ff56e09
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.kimi-k3.mlperf_agentic_inference_dataset.1/results/GB300-NVL72_GB300-288GB_aarch64x32_TRTLLM-Dynamo/kimi-k3/r80/point.yaml
+      : 766be723e91b5460fe89fcc3b9f613c7e526a5013ff7c6a34fc0e3fd33e29142
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.kimi-k3.mlperf_agentic_inference_dataset.1/src/trtllm-dynamo-gke/8nodes/point_1024/kimi_k3_gke_disagg_point1024.yaml
+      : 588863e7948388019034aa8067f3053aa362ace580262c86dfc5ffc242e3421d
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.qwen3_6-35b-a3b.mlperf_agentic_inference_dataset.1/results/GB300-NVL72_GB300-288GB_aarch64x4_vLLM-Dynamo/qwen3_6-35b-a3b/r128/point.yaml
+      : 2ccfdf01efefed36c0dca61a5c76af7222ce7de87adc20ef2c9a8a1d637589b5
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.qwen3_6-35b-a3b.mlperf_agentic_inference_dataset.1/results/GB300-NVL72_GB300-288GB_aarch64x4_vLLM-Dynamo/qwen3_6-35b-a3b/r144/point.yaml
+      : a2c2a043fb449c0605b135e3aaa023898fe395afab9ba7c7128b937c7aba2ae8
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.qwen3_6-35b-a3b.mlperf_agentic_inference_dataset.1/results/GB300-NVL72_GB300-288GB_aarch64x4_vLLM-Dynamo/qwen3_6-35b-a3b/r192/point.yaml
+      : a1c2c73d2d1d87a52ad926fad6cc6da6ddb5a73b72c73658ff8767ce58942072
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.qwen3_6-35b-a3b.mlperf_agentic_inference_dataset.1/results/GB300-NVL72_GB300-288GB_aarch64x4_vLLM-Dynamo/qwen3_6-35b-a3b/r256/point.yaml
+      : 3052bee3ed766c61f40ba88b124e52e5646c44fef0223efb05919e9fe25cb9a7
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.qwen3_6-35b-a3b.mlperf_agentic_inference_dataset.1/results/GB300-NVL72_GB300-288GB_aarch64x4_vLLM-Dynamo/qwen3_6-35b-a3b/r32/point.yaml
+      : 59f1fa3c34723dbba087b61b81cb5d1f610e128075280a233038a95f97768484
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.qwen3_6-35b-a3b.mlperf_agentic_inference_dataset.1/results/GB300-NVL72_GB300-288GB_aarch64x4_vLLM-Dynamo/qwen3_6-35b-a3b/r36/point.yaml
+      : 9ebb28889baa158f11358f37fa1101bede1ef4f536c8d7520d3ceffa8bec864d
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.qwen3_6-35b-a3b.mlperf_agentic_inference_dataset.1/results/GB300-NVL72_GB300-288GB_aarch64x4_vLLM-Dynamo/qwen3_6-35b-a3b/r512/point.yaml
+      : e1984f4c9bb1794c9fecb3ea84a2f7772de2c4af57c0655d0171ec1176dcb915
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.qwen3_6-35b-a3b.mlperf_agentic_inference_dataset.1/results/GB300-NVL72_GB300-288GB_aarch64x4_vLLM-Dynamo/qwen3_6-35b-a3b/r64/point.yaml
+      : 596d83b04c6bdf10b1a16863eaa6b35f6bc85565ca0d83176091561392dbef26
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.qwen3_6-35b-a3b.mlperf_agentic_inference_dataset.1/results/GB300-NVL72_GB300-288GB_aarch64x4_vLLM-Dynamo/qwen3_6-35b-a3b/r768/point.yaml
+      : 190c04bb5b528d9d98d128c4d71db130b93da3a81d5cdcae6fd4cdabc9e6e54d
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Intel/1.0.0.qwen3_6-35b-a3b.agentic_combined.1/results/1-node-2S-GNR_128C/qwen3_6-35b-a3b/r12/point.yaml
+      : d7822b6c569eff6486702dc6c6e32b1733b94a219940307b6f6e799636cc6b21
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Intel/1.0.0.qwen3_6-35b-a3b.agentic_combined.1/results/1-node-2S-GNR_128C/qwen3_6-35b-a3b/r128/point.yaml
+      : 36373fd37adb7bc6d1666f1b9f0626f9f0b112c208a00f5e0c8c0bdeefb33ac1
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Intel/1.0.0.qwen3_6-35b-a3b.agentic_combined.1/results/1-node-2S-GNR_128C/qwen3_6-35b-a3b/r16/point.yaml
+      : b25662c1b4036e85dc2a725151340706dba00241be3913a2ad38b7ac57bc87c0
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Intel/1.0.0.qwen3_6-35b-a3b.agentic_combined.1/results/1-node-2S-GNR_128C/qwen3_6-35b-a3b/r256/point.yaml
+      : e3e41a557f0f9cdfac345abaf85c7ccf081808ef67c1b81ba9b0679c40e785cf
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Intel/1.0.0.qwen3_6-35b-a3b.agentic_combined.1/results/1-node-2S-GNR_128C/qwen3_6-35b-a3b/r32/point.yaml
+      : 24a097b7007277b80b02875d9cd90932460179134599abe5c43c8d45b130c09c
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Intel/1.0.0.qwen3_6-35b-a3b.agentic_combined.1/results/1-node-2S-GNR_128C/qwen3_6-35b-a3b/r64/point.yaml
+      : fee48eff7b88811c539d40e0990416f99a38a2bd1cbef65230171c81524b7ab9
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Intel/1.0.0.qwen3_6-35b-a3b.agentic_combined.1/results/1-node-2S-GNR_128C/qwen3_6-35b-a3b/r8/point.yaml
+      : 4ae39605d56816c68eb60831b9f14ee78d69a7a8cfeb61c7b50bfc89606b8b32
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.1/results/NVIDIA_GB300_NVL72_(4-GPU_SUT)/deepseek-v4_1-flash/r1024/point.yaml
+      : 81be7d24d801148d38611d3542fc1c1fcdbc8e4b26c825fbc9f2f0a48abb210b
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.1/results/NVIDIA_GB300_NVL72_(4-GPU_SUT)/deepseek-v4_1-flash/r128/point.yaml
+      : a7920ab50c276f5752964db564cf974afc34ab71f3bff60860471ebdd48950ac
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.1/results/NVIDIA_GB300_NVL72_(4-GPU_SUT)/deepseek-v4_1-flash/r16/point.yaml
+      : 54478dff8bbf8c216a737190652dd161cc196d7eefcd2b01e0a9f58bdcf57af3
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.1/results/NVIDIA_GB300_NVL72_(4-GPU_SUT)/deepseek-v4_1-flash/r2048/point.yaml
+      : 34f26ad6ee6908bc9cdcb4b8c921af2ea92dc11f81e7c3c1d8481433082f1779
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.1/results/NVIDIA_GB300_NVL72_(4-GPU_SUT)/deepseek-v4_1-flash/r24/point.yaml
+      : 9737002be2a892bb1e3598f51568915307bdb2110c3e55029e82a61409883080
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.1/results/NVIDIA_GB300_NVL72_(4-GPU_SUT)/deepseek-v4_1-flash/r256/point.yaml
+      : d8759ce49bbbcca1989d28ded0b3d7cc1611c982901b61d8a08ebd17c10df80d
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.1/results/NVIDIA_GB300_NVL72_(4-GPU_SUT)/deepseek-v4_1-flash/r32/point.yaml
+      : af5562cb81d9c361c09c75701150aa847a7d134b23e72f76d5a9d98f114ef88a
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.1/results/NVIDIA_GB300_NVL72_(4-GPU_SUT)/deepseek-v4_1-flash/r512/point.yaml
+      : 2d5ceacaa21f25ed341af5e942fe0948908d4e0f7588df68fdc411ab38dd19fd
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.1/results/NVIDIA_GB300_NVL72_(4-GPU_SUT)/deepseek-v4_1-flash/r64/point.yaml
+      : 426464579e8565a5b84f15c8f8e14c48c55a03c56879149cedb14b8adeb2d33a
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.kimi-k3.agentic_combined.1/results/NVIDIA_GB300_NVL72_(TRT-LLM_+_Dynamo)/kimi-k3/r1024/point.yaml
+      : b6652d838ca354241caf2424c727f7c369e38027d30dbceedff040eacb6dc390
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.kimi-k3.agentic_combined.1/results/NVIDIA_GB300_NVL72_(TRT-LLM_+_Dynamo)/kimi-k3/r12/point.yaml
+      : 9dd6fa573afc243614d197f66760ba0151ea8118a5e0b2a335fd6c24d26ad8ef
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.kimi-k3.agentic_combined.1/results/NVIDIA_GB300_NVL72_(TRT-LLM_+_Dynamo)/kimi-k3/r13/point.yaml
+      : 5839874befa788394d41184b9ae2740eeba6ea51a550735e1dee37f095e52802
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.kimi-k3.agentic_combined.1/results/NVIDIA_GB300_NVL72_(TRT-LLM_+_Dynamo)/kimi-k3/r16/point.yaml
+      : 2574b3eec6dafd5926718086d57b1df90af9df9af1d1eaf044b7c95f400f1301
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.kimi-k3.agentic_combined.1/results/NVIDIA_GB300_NVL72_(TRT-LLM_+_Dynamo)/kimi-k3/r192/point.yaml
+      : c8986d1643744b17236f8137211d5f6e60bda46df21232362ae0eb288f352700
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.kimi-k3.agentic_combined.1/results/NVIDIA_GB300_NVL72_(TRT-LLM_+_Dynamo)/kimi-k3/r24/point.yaml
+      : 36f1ae89671884008609fe5890e255d1c678a0b975b06f6ede44b72edf3974c1
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.kimi-k3.agentic_combined.1/results/NVIDIA_GB300_NVL72_(TRT-LLM_+_Dynamo)/kimi-k3/r288/point.yaml
+      : 3a48ec434d35335a43dd7966d2cdd2582e8b5f7bd7890c0974f4a093e812e651
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.kimi-k3.agentic_combined.1/results/NVIDIA_GB300_NVL72_(TRT-LLM_+_Dynamo)/kimi-k3/r32/point.yaml
+      : 0a66e2ffc43e331453c6b73116c6e6aa00b5c02bfb59cc4903d8adf720d5f136
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.kimi-k3.agentic_combined.1/results/NVIDIA_GB300_NVL72_(TRT-LLM_+_Dynamo)/kimi-k3/r384/point.yaml
+      : 0a089940b323d90ecddbf7166a54fea6e4c5deb9eee69700f229150a498a2726
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.kimi-k3.agentic_combined.1/results/NVIDIA_GB300_NVL72_(TRT-LLM_+_Dynamo)/kimi-k3/r448/point.yaml
+      : 0e151bb9926aa0549ff64dab6a280545cf8e70da1e473d5510ebcfced26c60ce
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.kimi-k3.agentic_combined.1/results/NVIDIA_GB300_NVL72_(TRT-LLM_+_Dynamo)/kimi-k3/r48/point.yaml
+      : 7695f044a596eb8eec6b5cb31828a7d74a89be12dc567940ffcb654bd085422b
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.kimi-k3.agentic_combined.1/results/NVIDIA_GB300_NVL72_(TRT-LLM_+_Dynamo)/kimi-k3/r512/point.yaml
+      : 1109c6de372a49d3e1bf2949880bdddbec57dd0a6041bd4436583268521eaf94
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.kimi-k3.agentic_combined.1/results/NVIDIA_GB300_NVL72_(TRT-LLM_+_Dynamo)/kimi-k3/r576/point.yaml
+      : 032e1d0333553566e4fb4b00baa9433429e197952681adc0da075f5f396de7a0
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.kimi-k3.agentic_combined.1/results/NVIDIA_GB300_NVL72_(TRT-LLM_+_Dynamo)/kimi-k3/r64/point.yaml
+      : ad6b12cfecb77f1d539f5635e2cebac18ec7f4311925fd11ef003adb083d88fe
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.kimi-k3.agentic_combined.1/results/NVIDIA_GB300_NVL72_(TRT-LLM_+_Dynamo)/kimi-k3/r640/point.yaml
+      : 3021ad1e82f21c2ea0b62ffe1e798ef32c1cef2f316432ed6f4d5fb17eec2d37
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.kimi-k3.agentic_combined.1/results/NVIDIA_GB300_NVL72_(TRT-LLM_+_Dynamo)/kimi-k3/r80/point.yaml
+      : f5c01f24c41f5bab4185706c11c09432b33f8456fa10cd185a389ed90a5051f2
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.kimi-k3.agentic_combined.1/src/kimi-k3/configs/GB300-NVL72_GB300-288GB_aarch64x48_TRTLLM-Dynamo/point_1024.yaml
+      : 860a980abf2a4501728aa0f7c97ac58a20444c199c0c8a6b2651aba89d7d690d
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.kimi-k3.agentic_combined.2/results/NVIDIA_Vera_Rubin_NVL72_(TRT-LLM_+_Dynamo)/kimi-k3/r1024/point.yaml
+      : 83f7d6a002e0b9bb726ab89c74b974a8c11bfcc5a176e39e670d9f42280b162f
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.kimi-k3.agentic_combined.2/results/NVIDIA_Vera_Rubin_NVL72_(TRT-LLM_+_Dynamo)/kimi-k3/r15/point.yaml
+      : ae90b0dd01ced5099436b754ec31299e31fdc6bcccb8d6fa8e316f677e4b3aa1
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.kimi-k3.agentic_combined.2/results/NVIDIA_Vera_Rubin_NVL72_(TRT-LLM_+_Dynamo)/kimi-k3/r1536/point.yaml
+      : b2535afe2aec01d04538e42ef2e5365a71553a2daaacb324c08bf14831a7ecca
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.kimi-k3.agentic_combined.2/results/NVIDIA_Vera_Rubin_NVL72_(TRT-LLM_+_Dynamo)/kimi-k3/r18/point.yaml
+      : ae6490a1e1077ef525ef5db5e239c6fa282775b6f5d11fecedb85c68bbdada24
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.kimi-k3.agentic_combined.2/results/NVIDIA_Vera_Rubin_NVL72_(TRT-LLM_+_Dynamo)/kimi-k3/r192/point.yaml
+      : 231677aa83fac234815fa0c25e0d339fc2c809a1b280c8dcd81c2e9cd2c6132c
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.kimi-k3.agentic_combined.2/results/NVIDIA_Vera_Rubin_NVL72_(TRT-LLM_+_Dynamo)/kimi-k3/r193/point.yaml
+      : a0ddef7cb9bf1eceecfa4b2377a92167c58d1a15429e24e1df8fa5c1430ec3ef
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.kimi-k3.agentic_combined.2/results/NVIDIA_Vera_Rubin_NVL72_(TRT-LLM_+_Dynamo)/kimi-k3/r256/point.yaml
+      : 14bd72461e600fb4855d21b87bef9f969c3eb4a17e6be1c24e6f4ff930bf4449
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.kimi-k3.agentic_combined.2/results/NVIDIA_Vera_Rubin_NVL72_(TRT-LLM_+_Dynamo)/kimi-k3/r40/point.yaml
+      : d2a4270815abf69b5e2bda7450a3dfdcce1a11692eb4ba63230db85e6b47a1cc
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.kimi-k3.agentic_combined.2/results/NVIDIA_Vera_Rubin_NVL72_(TRT-LLM_+_Dynamo)/kimi-k3/r48/point.yaml
+      : 856cfedfdf130ce54fc1e02a0aea53d7ae229336054b714f04e7390d09e75635
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.kimi-k3.agentic_combined.2/results/NVIDIA_Vera_Rubin_NVL72_(TRT-LLM_+_Dynamo)/kimi-k3/r512/point.yaml
+      : 11598acc44e817172f71ce733f73ecd152620cb96a7d56adc032e1d1a7696e77
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.kimi-k3.agentic_combined.2/results/NVIDIA_Vera_Rubin_NVL72_(TRT-LLM_+_Dynamo)/kimi-k3/r56/point.yaml
+      : 28188ee0c4b74a006c381619d65987d01441bb6e497bfc7efe71da289db8797f
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.kimi-k3.agentic_combined.2/results/NVIDIA_Vera_Rubin_NVL72_(TRT-LLM_+_Dynamo)/kimi-k3/r64/point.yaml
+      : 7e49fec1c10bdf2394a988c4023cedd6d230d9d09744ccde89820782b4e2b6dc
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.kimi-k3.agentic_combined.2/results/NVIDIA_Vera_Rubin_NVL72_(TRT-LLM_+_Dynamo)/kimi-k3/r96/point.yaml
+      : d532bd9b55fdc48d87c46b88edc983cbbb3232cdaabe3af3aaa56fd3d25abb36
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.kimi-k3.agentic_combined.2/src/kimi-k3/configs/VR-NVL72_VR-288GB_aarch64x48_TRTLLM-Dynamo/point_1536.yaml
+      : 1d6353fe686d06ac3fd07507847203e12b8904864c4cd9b72163651a445866b9
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.qwen3_6-35b-a3b.agentic_coding.1/results/NVIDIA_GB300_NVL72_(4-GPU_SUT)/qwen3_6-35b-a3b/r128/point.yaml
+      : 79b6e7237753187ae1365f55af3295774098fff69901bf879b0ed4baee62cda0
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.qwen3_6-35b-a3b.agentic_coding.1/results/NVIDIA_GB300_NVL72_(4-GPU_SUT)/qwen3_6-35b-a3b/r144/point.yaml
+      : b495a78d2015db49f7e4e05200cb455bfbb5659d267d9b69c1eb4aa7c5a760b4
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.qwen3_6-35b-a3b.agentic_coding.1/results/NVIDIA_GB300_NVL72_(4-GPU_SUT)/qwen3_6-35b-a3b/r192/point.yaml
+      : d4b68699952a9d011fadb3e42cfdda3abd0bb5460a97a329493af3f5c37e01d1
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.qwen3_6-35b-a3b.agentic_coding.1/results/NVIDIA_GB300_NVL72_(4-GPU_SUT)/qwen3_6-35b-a3b/r256/point.yaml
+      : c3f12de0470102dba648c3b316b4205728642ca877332af35359907979cdd233
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.qwen3_6-35b-a3b.agentic_coding.1/results/NVIDIA_GB300_NVL72_(4-GPU_SUT)/qwen3_6-35b-a3b/r32/point.yaml
+      : 3805af86600fb0ed47d30fed1919e564226d730c48f541d315b9f9992a6b23a0
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.qwen3_6-35b-a3b.agentic_coding.1/results/NVIDIA_GB300_NVL72_(4-GPU_SUT)/qwen3_6-35b-a3b/r36/point.yaml
+      : 08b94f2b0fd819b943acf9da3f0f122f0b46d63b7a6cb3e82ca50ebb84f4aa71
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.qwen3_6-35b-a3b.agentic_coding.1/results/NVIDIA_GB300_NVL72_(4-GPU_SUT)/qwen3_6-35b-a3b/r512/point.yaml
+      : d37855d6437391f134a1e20adcf7aa0f555de1d813a1629aafd9e8c1bbd4bc64
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.qwen3_6-35b-a3b.agentic_coding.1/results/NVIDIA_GB300_NVL72_(4-GPU_SUT)/qwen3_6-35b-a3b/r64/point.yaml
+      : 9e9ddbae4f84d5f1c331ae935181330379088f0fb370c56c7667f6f959c51dde
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.qwen3_6-35b-a3b.agentic_coding.1/results/NVIDIA_GB300_NVL72_(4-GPU_SUT)/qwen3_6-35b-a3b/r768/point.yaml
+      : 9bc51c5d20b6c0f72cc1ed3b40842262e7e5295b738d698749d75a79e8622246
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.1/results/HPE_Cray_XD670_(8x_H200-SXM-141GB,_vLLM)/deepseek-v4_1-flash/r1024/point.yaml
+      : eeab1e5fbc4bca7e9675dc21d6c615831f33e291d6761d70c9f037d9239a8d46
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.1/results/HPE_Cray_XD670_(8x_H200-SXM-141GB,_vLLM)/deepseek-v4_1-flash/r128/point.yaml
+      : 285cea39f5560d35c6a0402bc26608dc632c722e844cea1bc5b476790b347a4a
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.1/results/HPE_Cray_XD670_(8x_H200-SXM-141GB,_vLLM)/deepseek-v4_1-flash/r256/point.yaml
+      : 85266e487787b4873d9f236febe86b7982b84ac061305d9abe1cdf84cb060cd6
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.1/results/HPE_Cray_XD670_(8x_H200-SXM-141GB,_vLLM)/deepseek-v4_1-flash/r32/point.yaml
+      : efd47d79aacb9971778cc171756e1be27a6a5bec0da67e011f69492db7e9f4af
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.1/results/HPE_Cray_XD670_(8x_H200-SXM-141GB,_vLLM)/deepseek-v4_1-flash/r384/point.yaml
+      : e524686e7718bb0b750bf747c6057126543a40a80460f1bc093d6142929e644f
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.1/results/HPE_Cray_XD670_(8x_H200-SXM-141GB,_vLLM)/deepseek-v4_1-flash/r40/point.yaml
+      : 9d2da11ec1f3e59ed1d48663bd920bfd7568ab59c141bcea207950fe1e70ffce
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.1/results/HPE_Cray_XD670_(8x_H200-SXM-141GB,_vLLM)/deepseek-v4_1-flash/r512/point.yaml
+      : 959dea65ecfdca99d8051400d9a2f8e1df04b2e8fef816991c073fb6e1bb216e
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.1/results/HPE_Cray_XD670_(8x_H200-SXM-141GB,_vLLM)/deepseek-v4_1-flash/r64/point.yaml
+      : 5e437a63e2c739254fdb78ba4460b87f57fe046516a34141dc0f7cba9dad65fc
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.1/results/HPE_Cray_XD670_(8x_H200-SXM-141GB,_vLLM)/deepseek-v4_1-flash/r768/point.yaml
+      : fa2da412f3e3f69d643befd62462af0773547d2852d7288b848851e7d9e39a03
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/NVIDIA/1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.3/results/NVIDIA_Vera_Rubin_NVL72_(4-GPU_SUT)/deepseek-v4_1-flash/r1024/point.yaml
+      : 72c6b4b19315108315d2f350a75952f101c5628a844ef87e90cc6e20eaad86d3
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/NVIDIA/1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.3/results/NVIDIA_Vera_Rubin_NVL72_(4-GPU_SUT)/deepseek-v4_1-flash/r128/point.yaml
+      : 86a8a2fa95301b55a2f93bba5d414bdf2d62621c89014ac96c1476c360913cfe
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/NVIDIA/1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.3/results/NVIDIA_Vera_Rubin_NVL72_(4-GPU_SUT)/deepseek-v4_1-flash/r16/point.yaml
+      : 4008409335301edfe48ed7b4f45acfca6ffe314c5dba2ad0d2bb96cac319265f
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/NVIDIA/1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.3/results/NVIDIA_Vera_Rubin_NVL72_(4-GPU_SUT)/deepseek-v4_1-flash/r2048/point.yaml
+      : 0405f78464bd9e23a070b6a0b33479bd9a3c0de77a377b457b9bf318e252135a
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/NVIDIA/1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.3/results/NVIDIA_Vera_Rubin_NVL72_(4-GPU_SUT)/deepseek-v4_1-flash/r24/point.yaml
+      : ef736c5c9c9d55708654b89a166844f47e3e51a0c2915c2c6168bfba89ae63c3
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/NVIDIA/1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.3/results/NVIDIA_Vera_Rubin_NVL72_(4-GPU_SUT)/deepseek-v4_1-flash/r256/point.yaml
+      : e125a4c8d0e1049ed2ab0ea630ec779339c554eee3fe0bb6a3b5ff7b52d5bec6
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/NVIDIA/1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.3/results/NVIDIA_Vera_Rubin_NVL72_(4-GPU_SUT)/deepseek-v4_1-flash/r3072/point.yaml
+      : aa8c20feb896f10b878af5e3e2fb3d3c97208504efdcb5a094deff0f378cef88
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/NVIDIA/1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.3/results/NVIDIA_Vera_Rubin_NVL72_(4-GPU_SUT)/deepseek-v4_1-flash/r32/point.yaml
+      : 5e652d7226177d6de1d1c9ff5eef988185a5cc48c70b768ab84968160d3907f7
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/NVIDIA/1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.3/results/NVIDIA_Vera_Rubin_NVL72_(4-GPU_SUT)/deepseek-v4_1-flash/r512/point.yaml
+      : d76fe59b92cd5b2a8152a923871bf02ca13c6ac2d4fdd4800475ba7a10f9073a
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/NVIDIA/1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.3/results/NVIDIA_Vera_Rubin_NVL72_(4-GPU_SUT)/deepseek-v4_1-flash/r64/point.yaml
+      : 2fdcfcfe565c67d1416feaff8828816cb07f5af9ee24b667ccc5aed8d3aacef0
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/NVIDIA/1.0.0.qwen3_6-35b-a3b.agentic_coding.2/results/NVIDIA_Vera_Rubin_NVL72_(4-GPU_SUT)/qwen3_6-35b-a3b/r1024/point.yaml
+      : ad307cd5b72a6bc36957bb4bc89f64edee541ad3c3bb75f8b4d26ccde2c5b712
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/NVIDIA/1.0.0.qwen3_6-35b-a3b.agentic_coding.2/results/NVIDIA_Vera_Rubin_NVL72_(4-GPU_SUT)/qwen3_6-35b-a3b/r128/point.yaml
+      : bcd14bb8ed66b051e3670b80b21416dd839150004e5d50565e967a6a9d514605
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/NVIDIA/1.0.0.qwen3_6-35b-a3b.agentic_coding.2/results/NVIDIA_Vera_Rubin_NVL72_(4-GPU_SUT)/qwen3_6-35b-a3b/r144/point.yaml
+      : e3d5ffd20729b91779513107a94f65824b74248cee53502b920bf4ffa39ed076
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/NVIDIA/1.0.0.qwen3_6-35b-a3b.agentic_coding.2/results/NVIDIA_Vera_Rubin_NVL72_(4-GPU_SUT)/qwen3_6-35b-a3b/r192/point.yaml
+      : 7316de54304c552c1739805d81b5a99cd1d923604b4dbe7230a58db13258b414
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/NVIDIA/1.0.0.qwen3_6-35b-a3b.agentic_coding.2/results/NVIDIA_Vera_Rubin_NVL72_(4-GPU_SUT)/qwen3_6-35b-a3b/r256/point.yaml
+      : 023ee23cebfff99dd5170096847d0316bc796684d57ba31a2b6134879c78b975
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/NVIDIA/1.0.0.qwen3_6-35b-a3b.agentic_coding.2/results/NVIDIA_Vera_Rubin_NVL72_(4-GPU_SUT)/qwen3_6-35b-a3b/r32/point.yaml
+      : 83041760854bf6b26a99886aba3fa3fa8ac4231530a93e3b3f155d10840418ce
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/NVIDIA/1.0.0.qwen3_6-35b-a3b.agentic_coding.2/results/NVIDIA_Vera_Rubin_NVL72_(4-GPU_SUT)/qwen3_6-35b-a3b/r320/point.yaml
+      : 256d1ea13a2928dc4844e122b4afe00ef6a3c0f51de6b2552d40e6b7cbff2028
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/NVIDIA/1.0.0.qwen3_6-35b-a3b.agentic_coding.2/results/NVIDIA_Vera_Rubin_NVL72_(4-GPU_SUT)/qwen3_6-35b-a3b/r36/point.yaml
+      : 787eabc15c61f155d2241da3a5ab373a528bd328563b7cf6cdd98a749db88674
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/NVIDIA/1.0.0.qwen3_6-35b-a3b.agentic_coding.2/results/NVIDIA_Vera_Rubin_NVL72_(4-GPU_SUT)/qwen3_6-35b-a3b/r384/point.yaml
+      : 21ec3b92519980b4e196937765f6aa1ab2275632706c43fc3e51e91170ecc81a
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/NVIDIA/1.0.0.qwen3_6-35b-a3b.agentic_coding.2/results/NVIDIA_Vera_Rubin_NVL72_(4-GPU_SUT)/qwen3_6-35b-a3b/r512/point.yaml
+      : fdccb5bf5842bf1d7dd21809e7afcbdc5baf603f34adb0b97b4c2c156aa4a3e4
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/NVIDIA/1.0.0.qwen3_6-35b-a3b.agentic_coding.2/results/NVIDIA_Vera_Rubin_NVL72_(4-GPU_SUT)/qwen3_6-35b-a3b/r64/point.yaml
+      : 36f2e359249a4f6c3776a0c25ed5c6a18da94f7e75241fceb848de3b0344b966
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/org/1.0.1.kimi-k3.agentic_combined.2/results/Azure_ND_GB300-v6/kimi-k3/r1024/point.yaml
+      : ade003879f38e21c96670ed7b5668aeb642dfbcfcdb450379a132554bcdc7fad
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/org/1.0.1.kimi-k3.agentic_combined.2/results/Azure_ND_GB300-v6/kimi-k3/r12/point.yaml
+      : 62595b8b2c6b60f3fa69e2a9dc1a188975c8399b29d1e50abf1f251d803f2cd9
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/org/1.0.1.kimi-k3.agentic_combined.2/results/Azure_ND_GB300-v6/kimi-k3/r16/point.yaml
+      : 3ae890058ba5ca9da00d9ade9b499e337f4990eb87f20313270d16ff4c4005a0
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/org/1.0.1.kimi-k3.agentic_combined.2/results/Azure_ND_GB300-v6/kimi-k3/r192/point.yaml
+      : 383894d2c6a548a8561a5fac31bc77ffeb3d9fefcd0e7d1f2725f29f652ebcf8
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/org/1.0.1.kimi-k3.agentic_combined.2/results/Azure_ND_GB300-v6/kimi-k3/r32/point.yaml
+      : 2a2c6225d4bf93145c9adcf436bb91bcdf5e3b976f403ccf2503b7ab5959bd66
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/org/1.0.1.kimi-k3.agentic_combined.2/results/Azure_ND_GB300-v6/kimi-k3/r512/point.yaml
+      : 9163af62a0bec45251ea4dab412de79e706d115804c91d4846172a3d2867d8db
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/org/1.0.1.kimi-k3.agentic_combined.2/results/Azure_ND_GB300-v6/kimi-k3/r80/point.yaml
+      : dad6d6d647f0cba72f06095420f8872e90389940cd4a593de519406ccf40e21f
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/org/1.0.1.kimi-k3.agentic_combined.2/src/kimi-k3/configs/GB300-NVL72_GB300-288GB_aarch64x48_TRTLLM-Dynamo/point_1024.yaml
+      : d5b0179668803b2cbe630cf38569baf7a786e0f15883f9edbe781e1565c9b554
+    upstream_inputs:
+      artifact/analyses/endpoints/results.json: results:6dc1bde8fe8f02094d9dda5361b99e6db66772f9da6368b6a56cd35c53d9e132
+      artifact/analyses/findings-curves/results.json: results:d82165c744190092b30fca0a73e4c3d0cedacfbe2273c0f1de84b98e6cc284f2
   pools_inuse:
     results: artifact/analyses/pools_inuse/results.json
     results_values_sha256: 39eaaada83bafe3b28f71168116db5bbceb3302a29e7fe5cb721952ed73ce407
@@ -19662,18 +19953,26 @@ claims:
   - lesson1/median_families_per_submitter_by_round
 - id: sec3_lesson2:p3
   file: sections/sec3_lesson2.tex
-  line: 9
-  text: Two same-generation accelerators in MLPerf's results form a natural experiment. They share rated dense compute and
-    thermal design power, but the larger-memory part has 1.43$\times$ the HBM bandwidth and 1.76$\times$ the capacity. On
-    the large LLMs (Llama 2 70B, Llama 3.1 405B, and Mixtral 8x7B), across 14 comparisons in which both parts ran the same
-    model, round, and scenario on one node, the best
+  line: 8
+  text: Two same-generation accelerators in MLPerf's results form a natural experiment. The larger-memory part has 141~GB
+    of HBM against 80~GB on the smaller part, or 1.76$\times$ the capacity. On the large LLMs (Llama 2 70B, Llama 3.1 405B,
+    and Mixtral 8x7B), across 14 comparisons in which both parts ran the same model, round, and scenario on one node, the
+    best per-accelerator result on the larger-memory
   numbers:
-  - printed: '1.43'
-    macro: bw-ratio
+  - printed: '141'
+    macro: hbm-large-gb
     unit: lesson2
-    key: rated_bw_ratio.value
-    value: 1.4328358208955223
-    transform: 'format {"decimals": 2}'
+    key: capacity_gb_hi.value
+    value: 141
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '80'
+    macro: hbm-small-gb
+    unit: lesson2
+    key: capacity_gb_lo.value
+    value: 80
+    transform: format {}
     match_scope: registry
     unit_in_paragraph_pointers: true
   - printed: '1.76'
@@ -19708,50 +20007,31 @@ claims:
     transform: 'format {"decimals": 2}'
     match_scope: registry
     unit_in_paragraph_pointers: true
-  - printed: '1.04'
-    macro: bw-non-llm-median-ratio
-    unit: lesson2
-    key: bvb_non_llm.value.median
-    value: 1.0424127552244307
-    transform: 'format {"decimals": 2}'
-    match_scope: registry
-    unit_in_paragraph_pointers: true
   - printed: '2'
     unit: lesson2
-    key: capacity_ratio.value
-    value: 1.7625
+    key: points_bvb.value[0].model(text)
+    value: 2.0
     transform: none
     match_scope: paragraph
     non_discriminating: true
   - printed: '3.1'
     unit: lesson2
-    key: bvb_small_llm_cells_org.value[6].model(text)
+    key: points_bvb.value[8].model(text)
     value: 3.1
     transform: none
     match_scope: paragraph
   citations: []
   source_files: []
   evidence_pointers:
-  - lesson2/rated_flops_ratio
-  - lesson2/rated_tdp_ratio
-  - lesson2/rated_bw_ratio
-  - lesson2/capacity_ratio
-  - lesson2/rated_flops_ratio
-  - lesson2/bvb_large_llm.median
-  - lesson2/class_tick_models
-  - lesson2/bvb_large_llm.n
-  - lesson2/ss_large_llm.median
-  - lesson2/bvb_non_llm.median
-  - lesson2/ss_large_llm.median
-  - lesson2/bvb_non_llm.median
-  - lesson2/bvb_small_llm_cells_org
+  - lesson2/capacity_gb_hi
+  - lesson2/points_bvb
 - id: sec3_lesson2:p4
   file: sections/sec3_lesson2.tex
-  line: 22
-  text: Lower weight precision cuts memory traffic from the model side, since 4-bit weights read half the bytes of 8-bit weights
-    for each token. The share of Closed datacenter results naming 4-bit as their lowest weight precision rose from 6.1\% in
-    v5.0 to 70.9\% in v6.1 (Figure~b). Even on Llama 2 70B, whose sole Closed target in v6.1 is 99.9\% of reference quality,
-    nearly every result named 4-bit weight
+  line: 11
+  text: Lower weight precision cuts memory traffic from the model side, since 4-bit weights require half the bytes of 8-bit
+    weights. The share of Closed datacenter results naming 4-bit as their lowest weight precision rose from 6.1\% in v5.0
+    to 70.9\% in v6.1 (Figure~b). Even on Llama 2 70B, whose sole Closed target in v6.1 is 99.9\% of reference quality, nearly
+    every result named 4-bit weights and all cl
   numbers:
   - printed: '6.1'
     macro: fp4-share-v50-pct
@@ -19778,42 +20058,46 @@ claims:
     match_scope: registry
     unit_in_paragraph_pointers: true
   - printed: '2'
-    unit: lesson2
-    key: rules_v61_dc_accuracy_targets.value.llama2-70b(key)
+    unit: endpoints
+    key: model_size_sources.DeepSeek-V4.1-Flash.architecture(text)
     value: 2.0
     transform: none
-    match_scope: paragraph
+    match_scope: file
     non_discriminating: true
   citations: []
   source_files: []
   evidence_pointers:
   - lesson2/fp4_share_first_pct
-  - lesson2/fp4_share_last_pct
-  - lesson2/rules_v61_dc_accuracy_targets
-  - lesson2/acc70b_v61_rows
-  - lesson2/fp4_share_last_pct
-  - lesson2/rules_v61_dc_accuracy_targets
-  - lesson2/acc70b_v61_rows
 - id: sec3_lesson2:p5
   file: sections/sec3_lesson2.tex
-  line: 29
-  text: \textbf{Takeaway.} With Gen II LLMs, the bytes each token moves strongly affect how fast a system serves, and multi-turn
-    serving adds reads of context cached by earlier turns. Inference neither exercises that reuse nor records a system's memory
-    footprint, and its free-text weight-precision field holds 23 different entries in v6.1. This means Endpoints must replay
-    multi-turn sessions, so that reach
+  line: 14
+  text: Traditional MLPerf Inference required each query to be computed in full, so retaining its KV cache could not benefit
+    the next query~. In agentic serving, a session can pause for a tool call and then resume with the same long context. Offloading
+    its KV state to host DRAM frees HBM for other active sessions, at the cost of coordinating its return over the CPU--GPU
+    link when the session resumes. This
   numbers:
-  - printed: '23'
-    macro: weight-precision-strings-v61
-    unit: lesson2
-    key: wdt_distinct_strings.value["v6.1"]
-    value: 23
-    transform: format {}
+  - printed: 1{,}024
+    macro: kimi-lowest-cmax
+    unit: load_settings
+    key: e2_kimi_highest_load_range.value[0]
+    value: 1024
+    transform: 'format {"sep": "{,}"}'
     match_scope: registry
     unit_in_paragraph_pointers: true
-  citations: []
+  - printed: 1{,}536
+    macro: kimi-highest-cmax
+    unit: load_settings
+    key: e2_kimi_highest_load_range.value[1]
+    value: 1536
+    transform: 'format {"sep": "{,}"}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  citations:
+  - mlcommons2026inferencerules
   source_files: []
   evidence_pointers:
-  - lesson2/wdt_distinct_strings
+  - endpoints/curves_declaring_host_kv_tier
+  - load_settings/e2_kimi_highest_load_range
 - id: sec3_lesson3:p2
   file: sections/sec3_lesson3.tex
   line: 11
@@ -20035,59 +20319,48 @@ claims:
   - lesson4/maxq_pairs
   - lesson4/maxq_pairs.ratio_median_dedup
   - lesson4/maxq_pairs.nonmaxq_side_with_power
-- id: sec4_endpoints:p5
+- id: sec4_endpoints:p7
   file: sections/sec4_endpoints.tex
-  line: 30
-  text: A result is a load curve because a serving system has no single operating point. Where Inference measures one point
-    per scenario, Endpoints, like the open InferenceX benchmark~, reports a curve across concurrency levels, here a Pareto
-    curve of throughput against per-user rate~. In the words of the submission documentation, real serving systems ``have
-    a tradeoff between total throughput and per-use
+  line: 33
+  text: The x-axis reflects how the workload uses a reply. For single-turn requests, it measures how quickly tokens stream
+    once the reply begins, using the inverse of the 90th-percentile time per output token. In an agentic session, the next
+    turn must wait for the entire reply. The x-axis therefore uses \textit{E2E average interactivity}, computed by dividing
+    total output tokens by summed response time ac
   numbers: []
   citations:
-  - chen2025inferencemax
-  - mlcommons2026endpointsdocs
   - mlcommons2026endpointsrules
   source_files: []
-  evidence_pointers:
-  - source_facts/curve_point_cap_rationale
-- id: sec4_endpoints:p6
+  evidence_pointers: []
+- id: sec4_endpoints:p8
   file: sections/sec4_endpoints.tex
-  line: 32
-  text: 'The rules also fix where a curve is sampled. Each multi-turn curve holds at least 7 load points and each single-turn
-    curve at least 8, or one fewer when its highest-concurrency point also serves as its Offline result. The points spread
-    over four concurrency regions that single out the low-concurrency end, where interactive applications such as chatbots
-    and coding assistants run, and a curve holds '
+  line: 36
+  text: The performance window must capture enough requests to characterize the system at the target load while keeping each
+    run short enough to repeat across the curve. For single-turn workloads, the v1.0 methodology removes the initial ramp-up,
+    groups requests in issue order, and checks for stable latency across at least four consecutive blocks. Each block normally
+    contains one dataset pass, and the win
   numbers:
-  - printed: '7'
-    macro: rule-min-points-multiturn
-    unit: endpoints
-    key: min_points.value.agentic
-    value: 7
-    transform: format {}
-    match_scope: registry
-    unit_in_paragraph_pointers: false
-  - printed: '8'
-    macro: rule-min-points-single-turn
-    unit: endpoints
-    key: min_points.value.single_turn
-    value: 8
-    transform: format {}
-    match_scope: registry
-    unit_in_paragraph_pointers: false
-  - printed: '32'
-    macro: rule-curve-max-points
+  - printed: '40'
+    macro: agentic-minutes-high
     unit: source_facts
-    key: curve_point_cap_rationale.value[0]
+    key: agentic_min_duration_high_s.value[1]
+    value: 2400.0
+    transform: 'format {"scale": 0.016666666666666666}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '32'
+    macro: rule-agentic-high-conc-above
+    unit: source_facts
+    key: agentic_min_duration_high_s.value[0]
     value: 32.0
     transform: format {}
     match_scope: registry
     unit_in_paragraph_pointers: true
-  - printed: '600'
-    macro: rule-agentic-min-duration-low-s
+  - printed: '10'
+    macro: agentic-minutes-low
     unit: source_facts
     key: agentic_min_duration_low_s.value[2]
     value: 600.0
-    transform: format {}
+    transform: 'format {"scale": 0.016666666666666666}'
     match_scope: registry
     unit_in_paragraph_pointers: true
   - printed: '1'
@@ -20106,19 +20379,112 @@ claims:
     transform: format {}
     match_scope: registry
     unit_in_paragraph_pointers: true
-  - printed: 2,400
-    macro: rule-agentic-min-duration-high-s
+  citations:
+  - mlcommons2026endpointsclient
+  - mlcommons2026endpointsrules
+  source_files: []
+  evidence_pointers:
+  - source_facts/agentic_min_duration_low_s
+- id: sec4_endpoints:p10
+  file: sections/sec4_endpoints.tex
+  line: 42
+  text: A result is a load curve because a serving system has no single operating point. Where Inference measures one point
+    per scenario, Endpoints, like the open InferenceX benchmark~, reports a curve across concurrency levels, here a Pareto
+    curve of throughput against per-user rate~. In the words of the submission documentation, real serving systems ``have
+    a tradeoff between total throughput and per-use
+  numbers: []
+  citations:
+  - chen2025inferencemax
+  - mlcommons2026endpointsdocs
+  - mlcommons2026endpointsrules
+  source_files: []
+  evidence_pointers:
+  - source_facts/curve_point_cap_rationale
+- id: sec4_endpoints:p11
+  file: sections/sec4_endpoints.tex
+  line: 47
+  text: The same rules must admit any system that can serve a model, from one CPU server to a deployment that spans racks,
+    so we tied the sampling to each system instead of fixing load levels. A fixed set of concurrencies would overload a small
+    system at its top and leave most of a large system's range unmeasured, and a fixed latency bound, as in Inference's Server
+    scenario, would exclude a system that mi
+  numbers:
+  - printed: '1'
+    macro: rule-ultralow-cmin-low
     unit: source_facts
-    key: agentic_min_duration_high_s.value[1]
-    value: 2400.0
-    transform: 'format {"sep": ","}'
+    key: ultra_low_cmin_max.value[0]
+    value: 1.0
+    transform: format {}
     match_scope: registry
     unit_in_paragraph_pointers: true
   - printed: '32'
-    macro: rule-agentic-high-conc-above
+    macro: rule-cmin-max
     unit: source_facts
-    key: agentic_min_duration_high_s.value[0]
+    key: ultra_low_cmin_max.value[1]
     value: 32.0
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '7'
+    macro: rule-min-points-multiturn
+    unit: endpoints
+    key: min_points.value.agentic
+    value: 7
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '8'
+    macro: rule-min-points-single-turn
+    unit: endpoints
+    key: min_points.value.single_turn
+    value: 8
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '32'
+    macro: rule-curve-max-points
+    unit: source_facts
+    key: curve_point_cap_rationale.value[0]
+    value: 32.0
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '256'
+    macro: ep-cpu-cmax
+    unit: endpoints
+    key: table2_rows.value[11].cmax
+    value: 256
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '72'
+    macro: multitray-domain-accelerators
+    unit: endpoints
+    key: multitray_scaleup_domain_sizes.value[0]
+    value: 72
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: 22{,}528
+    macro: ep-max-cmax
+    unit: endpoints
+    key: table2_rows.value[8].cmax
+    value: 22528
+    transform: 'format {"sep": "{,}"}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '8'
+    macro: ep-cmin-lo
+    unit: endpoints
+    key: min_concurrency_per_curve.value.min
+    value: 8
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '32'
+    macro: ep-cmin-hi
+    unit: endpoints
+    key: min_concurrency_per_curve.value.max
+    value: 32
     transform: format {}
     match_scope: registry
     unit_in_paragraph_pointers: true
@@ -20128,71 +20494,23 @@ claims:
   source_files: []
   evidence_pointers:
   - source_facts/curve_points_min_max
-  - source_facts/ultra_low_cmin_max
-  - source_facts/agentic_min_duration_low_s
-  - source_facts/agentic_min_duration_high_s
-- id: sec4_endpoints:p7
+  - endpoints/table2_rows
+- id: sec4_endpoints:p12
   file: sections/sec4_endpoints.tex
-  line: 35
-  text: Within each load point except a dedicated Offline run, load is closed loop. Each simulated user sends its next turn
-    only after the reply and the dataset's tool delay, so concurrency sets the offered load, and a dedicated Offline run,
-    or a single-turn curve's highest-concurrency point, measures saturation~. A closed loop matches use within a session,
-    while production sessions also arrive regardless
+  line: 49
+  text: The official curve is a step function through the measured points, with no interpolation, fitting, or smoothing, and
+    a chart that overlays a smooth line must label it as not official~. A smooth line would suggest operating points that
+    were never measured, and the gaps between points are where memory pressure and latency spikes tend to appear~. Each point
+    may run its own configuration (Section~), s
   numbers: []
   citations:
+  - mlcommons2026endpointsdocs
   - mlcommons2026endpointsrules
-  - schroeder2006openclosed
   source_files: []
   evidence_pointers: []
-- id: sec4_endpoints:p8
+- id: sec4_endpoints:p14
   file: sections/sec4_endpoints.tex
-  line: 39
-  text: System throughput (\texttt{system\_tps}) is the output tokens of the turns counted in a run, over all users, divided
-    by the timed window defined below. The \textit{whole-turn per-user rate}, which the rules call E2E average interactivity,
-    is output tokens over summed turn time across completed turns, pooled over all users, so long turns weigh more and each
-    turn's time includes its time to first to
-  numbers:
-  - printed: '137'
-    macro: e2e-rate-matches-client-points
-    unit: endpoints
-    key: e2e_interactivity_equals_osl_over_client_latency_points.value
-    value: 137
-    transform: format {}
-    match_scope: registry
-    unit_in_paragraph_pointers: true
-  citations:
-  - mlcommons2026endpointsclient
-  - mlcommons2026endpointsrules
-  source_files: []
-  evidence_pointers:
-  - endpoints/e2e_interactivity_equals_osl_over_client_latency_points
-  - source_facts/ttft_percentile_v07
-- id: sec4_endpoints:p9
-  file: sections/sec4_endpoints.tex
-  line: 42
-  text: Every multi-turn throughput and per-user rate in this paper covers the timed window of its run. The \textit{timed
-    window} ends when the first simulated user finishes its last assigned conversation, and turns issued before that moment
-    count even if they finish later. The remaining turns form the drain. They still run, so their accuracy is scored, but
-    they are not timed, because in large runs this t
-  numbers:
-  - printed: '18'
-    macro: single-turn-points
-    unit: endpoints
-    key: n_single_turn_points.value
-    value: 18
-    transform: format {}
-    match_scope: registry
-    unit_in_paragraph_pointers: true
-  citations:
-  - mlcommons2026endpointsclient
-  - mlcommons2026endpointsrules
-  source_files: []
-  evidence_pointers:
-  - source_facts/drain_tail_up_to_an_hour
-  - endpoints/n_single_turn_points
-- id: sec4_endpoints:p11
-  file: sections/sec4_endpoints.tex
-  line: 50
+  line: 56
   text: Lesson~1 found that serving workloads turn over within a few years (Section~), so we built Endpoints to take results
     more often. Endpoints v0.7 was a single round of single-turn requests whose submissions closed on June 26, 2026. Endpoints
     v1.0 opened on October 12, 2026. Within a release, submissions arrive on any day and are published twice a month, in cohorts
@@ -20222,9 +20540,9 @@ claims:
   - rules_changelog/rules_dates_mentioned
   - endpoints/rules_v1_open_date
   - source_facts/model_list_lead_weeks
-- id: sec4_endpoints:p13
+- id: sec4_endpoints:p16
   file: sections/sec4_endpoints.tex
-  line: 58
+  line: 64
   text: Lesson~2 found large-LLM serving faster on parts with more memory bandwidth and capacity. In a Gen III multi-turn
     tool-use session, the KV cache holds the context of earlier turns, so the time a turn takes depends on whether it reaches
     the worker that holds its context and on which memory tier holds it. We therefore built Endpoints to run multi-turn tool-use
@@ -20248,13 +20566,13 @@ claims:
   - corpus/ep_by_release
   - lesson2/ep_v10_submissions_no_precision
   - source_facts/agentic_dataset_trajectories
-- id: sec4_endpoints:p14
+- id: sec4_endpoints:p17
   file: sections/sec4_endpoints.tex
-  line: 60
+  line: 67
   text: A conversation holds a mean of 33 model turns, by our count of the run files, and each multi-turn point runs one or
     more passes over the dataset. Each conversation is a fixed sequence of turns whose prompts are built from the dataset
-    history, so the model's reply sets only when the next turn is sent. Between turns, the client waits out the tool-call
-    delay that the dataset gives, which official run
+    history, so the model's reply sets only when the next turn is sent. Across the 16 of 119 multi-turn load points that reported
+    input length, all from 2 curves, mean in
   numbers:
   - printed: '33'
     macro: mean-turns-per-conversation
@@ -20264,15 +20582,57 @@ claims:
     transform: format {}
     match_scope: registry
     unit_in_paragraph_pointers: true
+  - printed: '16'
+    macro: input-length-points
+    unit: findings-work
+    key: e4_points_with_input_length.value
+    value: 16
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '119'
+    macro: multiturn-points
+    unit: endpoints
+    key: n_agentic_points.value
+    value: 119
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '2'
+    macro: input-length-curves
+    unit: findings-work
+    key: e4_curves_with_input_length.value
+    value: 2
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '67'
+    macro: input-over-output-min
+    unit: findings-work
+    key: e4_input_over_output_range.value[0]
+    value: 66.57900705814123
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '207'
+    macro: input-over-output-max
+    unit: findings-work
+    key: e4_input_over_output_range.value[1]
+    value: 207.4225645595622
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
   citations:
   - mlcommons2026endpointsclient
   source_files: []
   evidence_pointers:
+  - findings-work/e4_points_with_input_length
+  - endpoints/n_agentic_points
   - session_workload/mean_assistant_turns_per_session
   - source_facts/agentic_dataset_trajectories
-- id: sec4_endpoints:p15
+- id: sec4_endpoints:p18
   file: sections/sec4_endpoints.tex
-  line: 64
+  line: 71
   text: Endpoints allows KV reuse across queries, a deliberate departure from Inference, which prohibits it. The rules explain
     that Endpoints targets agentic-style workloads in which a shared system prompt across queries is the norm, and that prohibiting
     reuse would force submitters to cripple production-style serving stacks~. Per-query tags bound that reuse. In agentic
@@ -20285,9 +20645,9 @@ claims:
   source_files: []
   evidence_pointers:
   - source_facts/per_query_tag_min_bits
-- id: sec4_endpoints:p16
+- id: sec4_endpoints:p19
   file: sections/sec4_endpoints.tex
-  line: 67
+  line: 74
   text: Accuracy is checked twice, inline on the timed run and in separate SWE-bench Verified runs~. The inline score matches
     each completed turn to the dataset's expected assistant turn, by an intent code in workflow turns and by normalized executable
     names in coding turns, and every agentic point must pass it~. Each curve also runs SWE-bench, separately from its load
@@ -20301,9 +20661,9 @@ claims:
   source_files: []
   evidence_pointers:
   - source_facts/swe_bench_runs_agentic
-- id: sec4_endpoints:p17
+- id: sec4_endpoints:p20
   file: sections/sec4_endpoints.tex
-  line: 72
+  line: 79
   text: \begin{figure*}[t] \centering \includegraphics[width=0.93\textwidth]{artifact/figures/fig06_endpoints_modelview/fig_endpoints_modelview.pdf}
     \caption{A newer system's advantage is larger when each user needs faster replies. Sub-A's newer HBM4 platform serves
     1.83 to 1.88$\times$ the throughput of its older HBM3e platform at peak, and 2.8 to 4.7$\times$ at the fastest preset
@@ -20362,9 +20722,9 @@ claims:
   - interactivity/targets_tok_s_user
   - interactivity/fig_series
   - findings-curves/e2_nodes_are_4acc_trays
-- id: sec4_endpoints:p19
+- id: sec4_endpoints:p22
   file: sections/sec4_endpoints.tex
-  line: 86
+  line: 93
   text: Lesson~3 showed serving outgrowing one server, so we time the service where a user sits. The clock starts when a client
     issues a request and stops as tokens arrive back at that client, so routing, queueing, cache lookup, and the network hop
     all fall inside the measurement. The client sends each turn over HTTP with a session-ID header~, and the submitter configures
@@ -20375,9 +20735,9 @@ claims:
   - mlcommons2026endpointsrules
   source_files: []
   evidence_pointers: []
-- id: sec4_endpoints:p20
+- id: sec4_endpoints:p23
   file: sections/sec4_endpoints.tex
-  line: 89
+  line: 96
   text: A client outside the service must never become the bottleneck. The reference client spreads requests from one load-generating
     process over worker processes pinned to CPU cores and takes every timestamp in the load-generating process, so TTFT carries
     a small fixed bias that its documentation gives as 20 to 100 microseconds. Against a test server with no compute, the
@@ -20409,9 +20769,9 @@ claims:
   - source_facts/client_per_request_overhead_us
   - source_facts/client_streaming_send_qps_k
   - source_facts/ttft_zmq_bias_us
-- id: sec4_endpoints:p21
+- id: sec4_endpoints:p24
   file: sections/sec4_endpoints.tex
-  line: 93
+  line: 100
   text: 'The rules define two client scenarios, and both include network latency in every timing~. In Client on Prem (CoP),
     the submitter runs the reference client and the server, co-located or joined by a local network, and documents the topology
     and baseline latency~. In Client over Network (CoN), MLCommons runs the client and reaches the endpoint across the public
@@ -20424,9 +20784,9 @@ claims:
   evidence_pointers:
   - corpus/network_division_summary.rows
   - endpoints/rules_system_desc_fields_scenario
-- id: sec4_endpoints:p22
+- id: sec4_endpoints:p25
   file: sections/sec4_endpoints.tex
-  line: 96
+  line: 103
   text: A timer outside the service measures the whole deployment but cannot see how it is built, so every v1.0 accelerator
     load point declares its serving setup. Each states whether it uses disaggregated serving and which scale-up interconnect
     joins its accelerators. In the published results, every multi-tray point runs disaggregated within one 72-accelerator
@@ -20446,28 +20806,28 @@ claims:
   - endpoints/accelerator_points_disaggregated_field_stated
   - endpoints/multitray_scaleup_domain_sizes
   - endpoints/multitray_within_one_domain
-- id: sec4_endpoints:p24
+- id: sec4_endpoints:p27
   file: sections/sec4_endpoints.tex
-  line: 103
-  text: Lesson~4 showed metering confined to single nodes near full load, so we set power at every load point as a goal, and
-    v1.0 takes the first step. Every v1.0 curve has a provisioned rating at Tier~3, built from published rack or component
-    ratings, stated by the submitter for 7 curves and computed from the declared components for the other 7. Tier~2, a power-supply
-    nameplate under validated capping, i
+  line: 111
+  text: A CPU server and a rack cannot be compared on raw throughput, since the larger system would trivially win, so Endpoints
+    divides each point's throughput by the power provisioned for the hardware that point engages~. The v1.0 ratings run from
+    1.5~kW for the CPU server to 152~kW for a full rack. Measured energy per unit of work would be the ideal denominator,
+    but Lesson~4 found metering abandoned, so
   numbers:
-  - printed: '7'
-    macro: curves-stated-kw
+  - printed: '1.5'
+    macro: ep-rated-kw-min
     unit: endpoints
-    key: curves_with_stated_kw.value
-    value: 7
-    transform: format {}
+    key: rated_kw_range.value[0]
+    value: 1.5
+    transform: 'format {"decimals": 1}'
     match_scope: registry
     unit_in_paragraph_pointers: true
-  - printed: '7'
-    macro: curves-computed-kw
+  - printed: '152'
+    macro: ep-rated-kw-max
     unit: endpoints
-    key: curves_without_stated_kw.value
-    value: 7
-    transform: format {}
+    key: rated_kw_range.value[1]
+    value: 151.82
+    transform: 'format {"decimals": 0}'
     match_scope: registry
     unit_in_paragraph_pointers: true
   - printed: '30'
@@ -20486,19 +20846,73 @@ claims:
     transform: format {}
     match_scope: registry
     unit_in_paragraph_pointers: true
+  - printed: '7'
+    macro: curves-stated-kw
+    unit: endpoints
+    key: curves_with_stated_kw.value
+    value: 7
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '7'
+    macro: curves-computed-kw
+    unit: endpoints
+    key: curves_without_stated_kw.value
+    value: 7
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
   citations:
   - mlcommons2026endpointsguide
   - mlcommons2026endpointsrules
   source_files: []
   evidence_pointers:
-  - endpoints/overhead_percent
+  - endpoints/rated_kw_range
+- id: sec4_endpoints:p28
+  file: sections/sec4_endpoints.tex
+  line: 115
+  text: Three rules keep the compromise honest. Every value must cite a public, verifiable source, because a self-declared
+    figure counts as no value. A missing value takes a conservative MLCommons default and the result is tagged as estimated,
+    so disclosure can only lower a rating. A submitter that finds its rating materially wrong in either direction must report
+    it~. The rating is also set per load point
+  numbers:
+  - printed: '85'
+    macro: trays-in-use-points
+    unit: pools_inuse
+    key: all_v10_nodes_used_declared_points.value
+    value: 85
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '137'
+    macro: v10-points
+    unit: endpoints
+    key: n_points.value
+    value: 137
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '3'
+    macro: curves-point-power-varies
+    unit: endpoints
+    key: curves_point_power_varies.value
+    value: 3
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  citations:
+  - mlcommons2026endpointsrules
+  source_files: []
+  evidence_pointers:
+  - pools_inuse/all_v10_nodes_used_declared_points
+  - endpoints/n_points
   - endpoints/curves_without_stated_kw
   - endpoints/n_curves
   - endpoints/overhead_percent
   - endpoints/overhead_fraction
-- id: sec4_endpoints:p26
+- id: sec4_endpoints:p30
   file: sections/sec4_endpoints.tex
-  line: 112
+  line: 124
   text: Endpoints keeps what made Inference comparable. It inherits fixed models, per-model accuracy targets, published for
     the agentic models and carried over from Inference for the single-turn ones, and peer review, which the cross-submitter
     spread of Section~ makes necessary. Every multi-turn point cleared its per-model inline accuracy threshold (Section~)~.
@@ -20511,9 +20925,9 @@ claims:
   - spread/spread_all.ratio_median
   - endpoints/agentic_points_inline_meets_threshold
   - spread/spread_all
-- id: sec4_endpoints:p27
+- id: sec4_endpoints:p31
   file: sections/sec4_endpoints.tex
-  line: 116
+  line: 128
   text: Endpoints defines each result by division, client scenario, workload type, and model. Standardized plays the role
     of Inference's Closed division and requires what the rules call model equivalence, full software disclosure, and whitebox
     transparency. Serviced, not yet open in v1.0, is defined for commercial API services reached over the public Internet
@@ -20524,9 +20938,9 @@ claims:
   source_files: []
   evidence_pointers:
   - endpoints/point_division_by_release
-- id: sec4_endpoints:p28
+- id: sec4_endpoints:p32
   file: sections/sec4_endpoints.tex
-  line: 119
+  line: 131
   text: The review process and measurement rules keep results comparable across submitters~. After an automated compliance
     check, reviewers from competing submitters have 21 days to file typed objections, such as methodology or reproducibility.
     A result cannot be edited during review, and an unanswered objection withdraws the submission~. The Standardized rules
@@ -20568,8 +20982,8 @@ claims:
   line: 12
   text: Measuring serving this way changes what a result says about a system. The 24 load curves of Section~ hold 237 load
     points in two releases, v0.7 and v1.0. Table~ lists the 14 v1.0 curves, and Figure~ draws 11 of the 12 multi-turn ones,
-    all but the CPU curve. The 10 v0.7 curves, all single-turn, enter only the counts of Section~. Read along the per-user
-    axis, the v1.0 curves show that a comparison a
+    all but the CPU curve. The 10 v0.7 curves, all single-turn, contribute to the configuration comparisons in Section~. Read
+    along the per-user axis, the v1.0 curves sh
   numbers:
   - printed: '24'
     macro: ep-curves
@@ -21043,273 +21457,108 @@ claims:
   - findings-curves/e2_nodes_are_4acc_trays
 - id: sec5b_findings:p3
   file: sections/sec5b_findings.tex
-  line: 19
-  text: Most curves that record their setup change it as load rises. The benchmark lets submitters change settings at every
-    load point, for example by shifting accelerators from prefill to decode~. Of the 24 curves across both releases, 18 record
-    at least one setting per load point, and 12 of those change it along the curve, counting settings from README and recipe
-    documents (10 of 17 from per-point files
-  numbers:
-  - printed: '24'
-    macro: config-curves-total
-    unit: findings-curves
-    key: e2_curves_declared_config_varies.N_curves
-    value: 24
-    transform: format {}
-    match_scope: registry
-    unit_in_paragraph_pointers: true
-  - printed: '18'
-    macro: config-recorded-curves
-    unit: findings-curves
-    key: e2_curves_declared_config_varies.N
-    value: 18
-    transform: format {}
-    match_scope: registry
-    unit_in_paragraph_pointers: true
-  - printed: '12'
-    macro: config-varies-curves
-    unit: findings-curves
-    key: e2_curves_declared_config_varies.value
-    value: 12
-    transform: format {}
-    match_scope: registry
-    unit_in_paragraph_pointers: true
-  - printed: '10'
-    macro: config-varies-curves-point-files
-    unit: findings-curves
-    key: e2_curves_declared_config_varies.per_point_files_only.value
-    value: 10
-    transform: format {}
-    match_scope: registry
-    unit_in_paragraph_pointers: true
-  - printed: '17'
-    macro: config-recorded-curves-point-files
-    unit: findings-curves
-    key: e2_curves_declared_config_varies.per_point_files_only.N
-    value: 17
-    transform: format {}
-    match_scope: registry
-    unit_in_paragraph_pointers: true
-  - printed: '12'
-    macro: split-recorded-curves
-    unit: findings-curves
-    key: e2_curves_declared_config_varies.excluding_src_doc_partition_and_no_accel_partition.N
-    value: 12
-    transform: format {}
-    match_scope: registry
-    unit_in_paragraph_pointers: true
-  - printed: '9'
-    macro: config-varies-split-curves
-    unit: findings-curves
-    key: e2_curves_declared_config_varies.excluding_src_doc_partition_and_no_accel_partition.value
-    value: 9
-    transform: format {}
-    match_scope: registry
-    unit_in_paragraph_pointers: true
-  - printed: '8'
-    macro: split-varies-curves
-    unit: findings-curves
-    key: e2_curves_declared_config_varies.excluding_src_doc_partition_and_no_accel_partition.partition_varies
-    value: 8
-    transform: format {}
-    match_scope: registry
-    unit_in_paragraph_pointers: true
-  - printed: '7'
-    macro: split-declared-varies-curves
-    unit: findings-curves
-    key: e2_curves_declared_config_varies.excluding_src_doc_partition_and_no_accel_partition.split_declared_varies
-    value: 7
-    transform: format {}
-    match_scope: registry
-    unit_in_paragraph_pointers: true
-  - printed: '13'
-    macro: fig8-points
-    unit: findings-curves
-    key: e2_figb_curve.value.n_points
-    value: 13
-    transform: format {}
-    match_scope: registry
-    unit_in_paragraph_pointers: true
-  - printed: '8'
-    macro: fig8-partition-changes
-    unit: findings-curves
-    key: e2_figb_curve.value.partition_changes
-    value: 8
-    transform: format {}
-    match_scope: registry
-    unit_in_paragraph_pointers: true
-  - printed: '12'
-    macro: fig8-steps
-    unit: findings-curves
-    key: e2_figb_curve_steps.value
-    value: 12
-    transform: format {}
-    match_scope: registry
-    unit_in_paragraph_pointers: true
+  line: 18
+  text: An Endpoints v1.0 load curve measures the same model and dataset on the same provisioned system. The endpoint, software
+    stack, and benchmark seed set stay fixed. At each load point, the submitter can change how the system divides work among
+    accelerators, including how many workers serve prefill and decode. The provisioned hardware and its power rating stay
+    fixed, but the number of nodes engaged ca
+  numbers: []
   citations:
-  - mlcommons2026endpointspage
+  - mlcommons2026endpointsrules
   source_files: []
-  evidence_pointers:
-  - findings-curves/e2_curves_declared_config_varies.excluding_src_doc_partition_and_no_accel_partition
-  - findings-curves/e2_curves_declared_config_varies.per_point_files_only
-  - findings-curves/e2_curves_declared_config_varies.excluding_src_doc_partition_and_no_accel_partition.split_declared
-  - findings-curves/e2_curves_declared_config_varies.excluding_src_doc_partition_and_no_accel_partition.partition_varies
-  - findings-curves/e2_curves_declared_config_varies
-  - findings-curves/e2_figb_curve
-  - corpus/ep_curves_total
+  evidence_pointers: []
 - id: sec5b_findings:p4
   file: sections/sec5b_findings.tex
-  line: 24
-  text: The records also show how much of the provisioned system each point puts to work. Nine of the 13 points in Figure~,
-    including the three with the highest throughput, each run one prefill and decode deployment on 32 of the 48 provisioned
-    accelerators (bottom row). The rules count only the engaged trays in each point's rating, 8 of 12 here, so these points
-    are compared on the capacity they use. Acros
+  line: 21
+  text: 'Several submissions devoted more accelerators to prefill at the high end of the curve. With more requests in flight,
+    more prompts can be ready for prefill at once. Giving prefill more capacity can keep those prompts from queuing while
+    decode workers batch requests that are already generating tokens. On each of the four v1.0 Kimi K3 curves, eight accelerators
+    served prefill at the lowest submitted '
   numbers:
-  - printed: '13'
-    macro: fig8-points
-    unit: findings-curves
-    key: e2_figb_curve.value.n_points
-    value: 13
+  - printed: '28'
+    macro: gpt-oss-prefill-high
+    unit: load_settings
+    key: e2_pool_endpoints.value["v1.0|2026-11-C0|Google|1.0.0.gpt-oss-120b.mlperf_gpt_oss_performance.1"].high.prefill
+    value: 28
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '72'
+    macro: gpt-oss-provisioned
+    unit: load_settings
+    key: e2_pool_endpoints.value["v1.0|2026-11-C0|Google|1.0.0.gpt-oss-120b.mlperf_gpt_oss_performance.1"].high.provisioned
+    value: 72
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '64'
+    macro: r1-decode-total
+    unit: load_settings
+    key: e2_pool_endpoints.value["v1.0|2026-11-C0|Google|1.0.0.deepseek-r1.deepseek_r1_eval.1"].high.decode
+    value: 64
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '64'
+    macro: r1-decode-low-width
+    unit: load_settings
+    key: e2_pool_endpoints.value["v1.0|2026-11-C0|Google|1.0.0.deepseek-r1.deepseek_r1_eval.1"].low.decode_width
+    value: 64
     transform: format {}
     match_scope: registry
     unit_in_paragraph_pointers: true
   - printed: '32'
-    macro: fig8-accelerators-in-use
-    unit: pools_inuse
-    key: fig7_min_in_pools.value
+    macro: r1-decode-low-load
+    unit: load_settings
+    key: e2_pool_endpoints.value["v1.0|2026-11-C0|Google|1.0.0.deepseek-r1.deepseek_r1_eval.1"].low.concurrency
     value: 32
     transform: format {}
     match_scope: registry
     unit_in_paragraph_pointers: true
-  - printed: '48'
-    macro: fig8-provisioned-accelerators
-    unit: findings-curves
-    key: e2_figb_curve.value.accelerators_provisioned
-    value: 48
+  - printed: '16'
+    macro: r1-decode-high-width
+    unit: load_settings
+    key: e2_pool_endpoints.value["v1.0|2026-11-C0|Google|1.0.0.deepseek-r1.deepseek_r1_eval.1"].high.decode_width
+    value: 16
     transform: format {}
     match_scope: registry
     unit_in_paragraph_pointers: true
-  - printed: '8'
-    macro: fig8-trays-in-use
-    unit: findings-curves
-    key: e2_figb_curve.value.nodes_used_values[0]
-    value: 8
-    transform: format {}
+  - printed: 8{,}192
+    macro: r1-decode-high-load
+    unit: load_settings
+    key: e2_pool_endpoints.value["v1.0|2026-11-C0|Google|1.0.0.deepseek-r1.deepseek_r1_eval.1"].high.concurrency
+    value: 8192
+    transform: 'format {"sep": "{,}"}'
     match_scope: registry
     unit_in_paragraph_pointers: true
+  citations: []
+  source_files: []
+  evidence_pointers:
+  - load_settings/e2_pool_endpoints
+- id: sec5b_findings:p5
+  file: sections/sec5b_findings.tex
+  line: 24
+  text: Some systems also used shorter speculative drafts at higher load. At low concurrency, accepting several drafted tokens
+    in one target-model step can shorten the wait for an individual reply. At higher concurrency, the target model can already
+    batch work from many requests, and verifying longer drafts adds work for each request. Of the 12 curves in the first two
+    v1.0 cohorts that reported a draft le
+  numbers:
   - printed: '12'
-    macro: fig8-trays-provisioned
-    unit: findings-curves
-    key: e2_figb_curve.value.nodes_provisioned
+    macro: curves-reporting-draft-length
+    unit: load_settings
+    key: e2_shorter_draft_at_highest_load.N
     value: 12
     transform: format {}
     match_scope: registry
     unit_in_paragraph_pointers: true
-  - printed: '26'
-    macro: below-provisioned-points
-    unit: pools_inuse
-    key: all_v10_nodes_used_below_provisioned_points.value
-    value: 26
-    transform: format {}
-    match_scope: registry
-    unit_in_paragraph_pointers: true
-  - printed: '85'
-    macro: trays-in-use-points
-    unit: pools_inuse
-    key: all_v10_nodes_used_declared_points.value
-    value: 85
-    transform: format {}
-    match_scope: registry
-    unit_in_paragraph_pointers: true
-  - printed: '137'
-    macro: v10-points
-    unit: endpoints
-    key: n_points.value
-    value: 137
-    transform: format {}
-    match_scope: registry
-    unit_in_paragraph_pointers: true
   citations: []
   source_files: []
   evidence_pointers:
-  - pools_inuse/fig7_points_below_provisioned
-  - findings-curves/e2_figb_curve
-  - endpoints/n_points
-  - pools_inuse/all_v10_nodes_used_declared_points
-  - pools_inuse/fig7_points_below_provisioned
-  - pools_inuse/fig7_top3_throughput_points_in_pools
-  - pools_inuse/fig7_min_in_pools
-  - pools_inuse/fig7_provisioned_accelerators
-  - pools_inuse/all_v10_nodes_used_below_provisioned_points
-  - pools_inuse/all_v10_nodes_used_declared_points
-- id: sec5b_findings:p6
+  - load_settings/e2_shorter_draft_at_highest_load
+  - findings-curves/e2_drafter_declaration_conflicts
+- id: sec5b_findings:p7
   file: sections/sec5b_findings.tex
-  line: 33
-  text: 'Turns of multi-turn sessions carry far more context than they produce, and the Kimi K3 configurations reserve room
-    for it outside HBM. In Gen III stateful agentic serving, each turn carries the context of the turns before it, and decode
-    reads the model weights and the cached context for every output token, adding to the memory traffic that Lesson~2 ties
-    to serving speed (Section~). Sixteen of the '
-  numbers:
-  - printed: '119'
-    macro: multiturn-points
-    unit: endpoints
-    key: n_agentic_points.value
-    value: 119
-    transform: format {}
-    match_scope: registry
-    unit_in_paragraph_pointers: true
-  - printed: '2'
-    macro: input-length-curves
-    unit: findings-work
-    key: e4_curves_with_input_length.value
-    value: 2
-    transform: format {}
-    match_scope: registry
-    unit_in_paragraph_pointers: true
-  - printed: '67'
-    macro: input-over-output-min
-    unit: findings-work
-    key: e4_input_over_output_range.value[0]
-    value: 66.57900705814123
-    transform: format {}
-    match_scope: registry
-    unit_in_paragraph_pointers: true
-  - printed: '207'
-    macro: input-over-output-max
-    unit: findings-work
-    key: e4_input_over_output_range.value[1]
-    value: 207.4225645595622
-    transform: format {}
-    match_scope: registry
-    unit_in_paragraph_pointers: true
-  - printed: '19'
-    macro: kimi-worker-configs
-    unit: findings-work
-    key: e6_distinct_configs_with_host_kv.N
-    value: 19
-    transform: format {}
-    match_scope: registry
-    unit_in_paragraph_pointers: true
-  - printed: '18'
-    macro: kimi-host-kv-configs
-    unit: findings-work
-    key: e6_distinct_configs_with_host_kv.value
-    value: 18
-    transform: format {}
-    match_scope: registry
-    unit_in_paragraph_pointers: true
-  citations: []
-  source_files: []
-  evidence_pointers:
-  - findings-work/e4_points_with_input_length
-  - findings-work/e6_distinct_configs_with_host_kv
-  - endpoints/n_agentic_points
-  - endpoints/agentic_isl_measured_points
-  - findings-work/e4_input_over_output_range
-  - findings-work/e6_distinct_worker_configs
-  - findings-curves/e1_server_fail_breakdown
-- id: sec5b_findings:p8
-  file: sections/sec5b_findings.tex
-  line: 47
+  line: 35
   text: Every result comes from the one setup v1.0 opens~, and every client ran inside the submitter's site, 62 of 137 points
     through a loopback address on the server host. The multi-turn curves used at most 48 accelerators, and 10 of the 12 ran
     on hardware built around a 72-accelerator rack-scale domain.
@@ -21373,9 +21622,9 @@ claims:
   - session_workload/nonloopback_split_points
   - session_workload/templated_declared_client_placement
   - endpoints/multitray_scaleup_domain_sizes
-- id: sec5b_findings:p9
+- id: sec5b_findings:p8
   file: sections/sec5b_findings.tex
-  line: 51
+  line: 39
   text: 'The evidence is concentrated. Across v1.0, 13 of the 14 curves run on one accelerator vendor, and all three platform
     pairs come from Sub-A. Each point is one run with a configuration and dataset the submitter declares, and 11 of the 12
     multi-turn curves carry the official dataset hash. On the HBM3e platform, the three pairs of different submitters'' curves
@@ -21444,9 +21693,9 @@ claims:
   - findings-work/e8_curves_top_vendor
   - interactivity/overlays
   - endpoints/n_curves
-- id: sec5b_findings:p10
+- id: sec5b_findings:p9
   file: sections/sec5b_findings.tex
-  line: 55
+  line: 43
   text: Each number also has a defined coverage. Power is a provisioned Tier~3 rating, and the two rating paths of Section~,
     a rack rating scaled by trays and summed component ratings, differ by 12.5\% for the same tray. Every published multi-turn
     throughput and per-user rate covers the timed window of Section~. Counting the drain as well would lower multi-turn throughput
@@ -21549,8 +21798,8 @@ claims:
   line: 12
   text: Dividing by the capacity behind a result already changes the evidence. Per rated kilowatt, Sub-A's newer platform
     keeps an advantage of about 1.1 times at peak instead of about 1.8 (Section~). The rating covers the trays a point engages,
-    and 26 of the 85 v1.0 points that report trays in use run on fewer trays than provisioned (Section~). Reporting both provisioned
-    and engaged trays at each load po
+    and 26 of the 85 v1.0 points that report trays in use run on fewer trays than provisioned. Reporting both provisioned
+    and engaged trays at each load point, in str
   numbers:
   - printed: '1.1'
     macro: gen-per-kw-peak-ratio-min

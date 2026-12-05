@@ -988,3 +988,69 @@
   unit: source_facts
   path: 'repro_margin_same_system_pct.value[0]'
   what: reproducibility margin on the same system, percent (policies)
+
+- key: hbm-large-gb
+  unit: lesson2
+  path: 'capacity_gb_hi.value'
+  what: HBM capacity in GB for the within-generation comparison.
+- key: hbm-small-gb
+  unit: lesson2
+  path: 'capacity_gb_lo.value'
+  what: HBM capacity in GB for the within-generation comparison.
+- key: kimi-lowest-cmax
+  unit: load_settings
+  path: 'e2_kimi_highest_load_range.value[0]'
+  format: {sep: "{,}"}
+  what: Endpoint of the range of maximum submitted Kimi K3 concurrency.
+- key: kimi-highest-cmax
+  unit: load_settings
+  path: 'e2_kimi_highest_load_range.value[1]'
+  format: {sep: "{,}"}
+  what: Endpoint of the range of maximum submitted Kimi K3 concurrency.
+- key: agentic-minutes-low
+  unit: source_facts
+  path: 'agentic_min_duration_low_s.value[2]'
+  format: {scale: 0.016666666666666666}
+  what: Proposed agentic minimum runtime in minutes.
+- key: agentic-minutes-high
+  unit: source_facts
+  path: 'agentic_min_duration_high_s.value[1]'
+  format: {scale: 0.016666666666666666}
+  what: Proposed agentic minimum runtime in minutes.
+- key: input-length-points
+  unit: findings-work
+  path: 'e4_points_with_input_length.value'
+  what: Multi-turn load points reporting input length.
+- key: gpt-oss-prefill-high
+  unit: load_settings
+  path: 'e2_pool_endpoints.value["v1.0|2026-11-C0|Google|1.0.0.gpt-oss-120b.mlperf_gpt_oss_performance.1"].high.prefill'
+  what: gpt-oss v1.0 high.prefill from the per-point worker layout and concurrency.
+- key: gpt-oss-provisioned
+  unit: load_settings
+  path: 'e2_pool_endpoints.value["v1.0|2026-11-C0|Google|1.0.0.gpt-oss-120b.mlperf_gpt_oss_performance.1"].high.provisioned'
+  what: gpt-oss v1.0 high.provisioned from the per-point worker layout and concurrency.
+- key: r1-decode-total
+  unit: load_settings
+  path: 'e2_pool_endpoints.value["v1.0|2026-11-C0|Google|1.0.0.deepseek-r1.deepseek_r1_eval.1"].high.decode'
+  what: deepseek-r1 v1.0 high.decode from the per-point worker layout and concurrency.
+- key: r1-decode-low-width
+  unit: load_settings
+  path: 'e2_pool_endpoints.value["v1.0|2026-11-C0|Google|1.0.0.deepseek-r1.deepseek_r1_eval.1"].low.decode_width'
+  what: deepseek-r1 v1.0 low.decode_width from the per-point worker layout and concurrency.
+- key: r1-decode-low-load
+  unit: load_settings
+  path: 'e2_pool_endpoints.value["v1.0|2026-11-C0|Google|1.0.0.deepseek-r1.deepseek_r1_eval.1"].low.concurrency'
+  what: deepseek-r1 v1.0 low.concurrency from the per-point worker layout and concurrency.
+- key: r1-decode-high-width
+  unit: load_settings
+  path: 'e2_pool_endpoints.value["v1.0|2026-11-C0|Google|1.0.0.deepseek-r1.deepseek_r1_eval.1"].high.decode_width'
+  what: deepseek-r1 v1.0 high.decode_width from the per-point worker layout and concurrency.
+- key: r1-decode-high-load
+  unit: load_settings
+  path: 'e2_pool_endpoints.value["v1.0|2026-11-C0|Google|1.0.0.deepseek-r1.deepseek_r1_eval.1"].high.concurrency'
+  format: {sep: "{,}"}
+  what: deepseek-r1 v1.0 high.concurrency from the per-point worker layout and concurrency.
+- key: curves-reporting-draft-length
+  unit: load_settings
+  path: 'e2_shorter_draft_at_highest_load.N'
+  what: Curves reporting a numeric draft length at every point in v1.0.

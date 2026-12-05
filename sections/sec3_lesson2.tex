@@ -1,31 +1,16 @@
-% source: artifact/analyses/lesson2/METHOD.md (Workload classes: 70B, 405B dense + 8x7B MoE large; GPT-J and 8B small). Prefill sentence split. No new numbers.
-% source: artifact/analyses/lesson2/results.json, written by artifact/analyses/lesson2/analysis.py
-\subsection{Lesson 2. Memory Traffic in LLM Serving}
+\subsection{Lesson 2. Memory Bandwidth and Capacity in LLM Serving}
 \label{sec:lesson2}
 
-With the LLMs of Gen II, memory traffic came to strongly affect serving speed. Inference's clock covers the memory traffic inside each query, but its second assumption, that queries carry no state between them, leaves out the traffic that grows once a conversation spans many turns, reading context cached by earlier turns and routing each turn to the worker that holds it.
-Because decode speed follows HBM bandwidth and capacity (Section~\ref{sec:corpus-evolution}), system builders adopt larger, faster HBM and cut the bytes per token with lower weight precision.
+With the LLMs of Gen II, memory traffic came to strongly affect serving speed. Each decode step reads model weights and cached keys and values from HBM and writes the new keys and values back. At small batch sizes, HBM bandwidth can limit how quickly the system generates tokens. Gen III adds pressure on memory capacity. A tool-using session can accumulate a long context over many turns, and a system serving many such sessions must hold their growing KV caches alongside the model weights.
 
-Two same-generation accelerators in MLPerf's results form a natural experiment. They share rated dense compute and thermal design power, but the larger-memory part has \val{bw-ratio}$\times$ the HBM bandwidth and \val{capacity-ratio}$\times$ the capacity.
-% source: artifact/analyses/lesson2/ rated_flops_ratio, artifact/analyses/lesson2/ rated_tdp_ratio
-% source: artifact/analyses/lesson2/ rated_bw_ratio, artifact/analyses/lesson2/ capacity_ratio, artifact/analyses/lesson2/ rated_flops_ratio, artifact/analyses/lesson2/ bvb_large_llm.median
-% source: artifact/analyses/lesson2/ class_tick_models
-On the large LLMs (Llama 2 70B, Llama 3.1 405B, and Mixtral 8x7B), across \val{bw-large-llm-comparisons} comparisons in which both parts ran the same model, round, and scenario on one node, the best per-accelerator result on the larger-memory part was a median \val{bw-large-llm-median-ratio}$\times$ the best on the smaller part, and no comparison fell below parity (Figure~\ref{fig:bytes}a).
-% source: artifact/analyses/lesson2/ bvb_large_llm.n, artifact/analyses/lesson2/ ss_large_llm.median, artifact/analyses/lesson2/ bvb_non_llm.median
-Within one submitter, which removes most software difference, the median is \val{bw-large-llm-same-submitter-median-ratio}.
-% source: artifact/analyses/lesson2/ ss_large_llm.median
-Non-LLM workloads stay near parity, at a median \val{bw-non-llm-median-ratio} best against best, as compute-bound workloads would.
-% source: artifact/analyses/lesson2/ bvb_non_llm.median
-% source: artifact/analyses/lesson2/ bvb_small_llm_cells_org
-Software and batch size can differ within a comparison, and bandwidth and capacity rise together, so these comparisons show that submitted systems on the part with more bandwidth and capacity ran faster, without separating the two or ruling out other differences.
+% source: artifact/analyses/lesson2/ capacity_gb_hi, capacity_gb_lo, capacity_ratio, bvb_large_llm, ss_large_llm, class_tick_models
+% source: artifact/analyses/lesson2/ points_bvb
+Two same-generation accelerators in MLPerf's results form a natural experiment. The larger-memory part has \val{hbm-large-gb}~GB of HBM against \val{hbm-small-gb}~GB on the smaller part, or \val{capacity-ratio}$\times$ the capacity. On the large LLMs (Llama 2 70B, Llama 3.1 405B, and Mixtral 8x7B), across \val{bw-large-llm-comparisons} comparisons in which both parts ran the same model, round, and scenario on one node, the best per-accelerator result on the larger-memory part was a median \val{bw-large-llm-median-ratio}$\times$ the best on the smaller part, and no comparison fell below parity (Figure~\ref{fig:bytes}a). Within one submitter, the median is \val{bw-large-llm-same-submitter-median-ratio}$\times$. Non-LLM workloads stay near parity. Software and batch size can differ within a comparison, and bandwidth and capacity rise together, so these comparisons show that submitted systems on the part with more bandwidth and capacity ran faster, without separating the two or ruling out other differences.
 
-Lower weight precision cuts memory traffic from the model side, since 4-bit weights read half the bytes of 8-bit weights for each token.
-The share of Closed datacenter results naming 4-bit as their lowest weight precision rose from \val{fp4-share-v50-pct}\% in v5.0 to \val{fp4-share-v61-pct}\% in v6.1 (Figure~\ref{fig:bytes}b).
-% source: artifact/analyses/lesson2/ fp4_share_first_pct, artifact/analyses/lesson2/ fp4_share_last_pct, artifact/analyses/lesson2/ rules_v61_dc_accuracy_targets, artifact/analyses/lesson2/ acc70b_v61_rows
-% source: artifact/analyses/lesson2/ fp4_share_last_pct
-Even on Llama 2 70B, whose sole Closed target in v6.1 is \val{llama2-70b-v61-target-pct}\% of reference quality, nearly every result named 4-bit weights and all cleared the target, so at that accuracy target, the bytes each token moves became the submitter's choice.
-% source: artifact/analyses/lesson2/ rules_v61_dc_accuracy_targets, artifact/analyses/lesson2/ acc70b_v61_rows
+% source: artifact/analyses/lesson2/ fp4_share_first_pct, fp4_share_last_pct, rules_v61_dc_accuracy_targets_pct
+Lower weight precision cuts memory traffic from the model side, since 4-bit weights require half the bytes of 8-bit weights. The share of Closed datacenter results naming 4-bit as their lowest weight precision rose from \val{fp4-share-v50-pct}\% in v5.0 to \val{fp4-share-v61-pct}\% in v6.1 (Figure~\ref{fig:bytes}b). Even on Llama 2 70B, whose sole Closed target in v6.1 is \val{llama2-70b-v61-target-pct}\% of reference quality, nearly every result named 4-bit weights and all cleared the target, so at that accuracy target, the bytes used to represent each weight became the submitter's choice.
 
-\textbf{Takeaway.} With Gen II LLMs, the bytes each token moves strongly affect how fast a system serves, and multi-turn serving adds reads of context cached by earlier turns. Inference neither exercises that reuse nor records a system's memory footprint, and its free-text weight-precision field holds \val{weight-precision-strings-v61} different entries in v6.1.
-% source: artifact/analyses/lesson2/ wdt_distinct_strings
-This means Endpoints must replay multi-turn sessions, so that reaching cached context falls inside each timed turn (Section~\ref{sec:endpoints-sessions}), and should record memory use and precision in structured fields (Section~\ref{sec:discussion}).
+% source: artifact/analyses/endpoints/ curves_declaring_host_kv_tier; artifact/analyses/load_settings/ e2_kimi_highest_load_range; published Kimi prefill configs at maximum concurrency
+Traditional MLPerf Inference required each query to be computed in full, so retaining its KV cache could not benefit the next query~\cite{mlcommons2026inferencerules}. In agentic serving, a session can pause for a tool call and then resume with the same long context. Offloading its KV state to host DRAM frees HBM for other active sessions, at the cost of coordinating its return over the CPU--GPU link when the session resumes. This use of host memory appears at high concurrency in the first Endpoints results. Multiple Kimi K3 submissions configured a host KV cache for prefill at their highest published load, ranging from \val{kimi-lowest-cmax} to \val{kimi-highest-cmax} concurrent sessions.
+
+\textbf{Takeaway.} With Gen II LLMs, the bytes moved during decode strongly affect serving speed. Gen III also makes the capacity to retain context between turns, and the cost of reaching it again, part of serving performance. Endpoints must therefore replay multi-turn sessions so that reaching cached context falls inside each timed turn (Section~\ref{sec:endpoints-sessions}).

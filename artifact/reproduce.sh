@@ -197,6 +197,7 @@ step stepcost/analysis          artifact/analyses/stepcost/analysis.py          
 step suites_state/analysis      artifact/analyses/suites_state/analysis.py      # corpus, lesson1, endpoints, session_workload, findings-work results.json (read)
 step crossings/analysis         artifact/analyses/crossings/analysis.py         # interactivity, endpoints results.json (read)
 step curve_cost/analysis        artifact/analyses/curve_cost/analysis.py        # endpoints results.json + data/raw result_summary.json
+step load_settings/analysis artifact/analyses/load_settings/analysis.py  # published layouts, point settings, host KV at highest load
 step pools_inuse/analysis       artifact/analyses/pools_inuse/analysis.py       # findings-curves, endpoints results.json
 step generations/analysis       artifact/analyses/generations/analysis.py       # lesson1, lesson2, halflife, endpoints, corpus, suites_state results.json (read), by type
 # 2d. Per-unit raw-input ledgers from the file trace (read by the provenance writer in stage 3).
