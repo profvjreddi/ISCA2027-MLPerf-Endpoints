@@ -886,6 +886,11 @@
   path: H3_counts.value.q_max_552B
   format: {scale: 100}
   what: pre-registered H3 bound, whole-turn rate as a percent of the per-token rate on DeepSeek-V4.1-Flash curves
+- key: h3-ctrl-min-pct
+  unit: interactivity
+  path: H3_counts.value.q_min_controls
+  format: {scale: 100}
+  what: pre-registered H3 lower bound for the control curves, percent
 - key: h3-552-curves
   unit: interactivity
   path: H3_counts.value.curves_552B

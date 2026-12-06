@@ -737,6 +737,7 @@ put("H3", {"holds": bool(h3),
 put("H3_counts", {"curves_552B": len(q552),
                   "curves_552B_below_max": int(sum(v["Q"][1] < H3_552_MAX for v in q552)),
                   "q_max_552B": H3_552_MAX,
+                  "q_min_controls": H3_CTRL_MIN,
                   "controls_hold": bool(all(v["Q"][1] >= H3_CTRL_MIN for v in ctrl))},
     "count", note="counts behind H3 for the prose (2026-12-05 audit, finding H15); the thresholds are the PREREG constants")
 # ---- post-hoc (NOT pre-registered; added after seeing H3 and the S values): decomposition Q = (1 - S) x D
