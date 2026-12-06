@@ -4,11 +4,11 @@ meta:
   matching_rule: printed value p with d decimals matches f(v) within 0.5*10^-d, f in {v, 100v, v/1000, 1000v, 100(v-1), 100(1-v)}
     (each match names its transform); paragraph pointers first, then every key of the units the file cites
   claims: 73
-  numbers: 260
+  numbers: 261
   numbers_matched_in_paragraph_pointers: 18
   numbers_matched_in_file_units: 0
   numbers_unmatched_discriminating: 0
-  numbers_from_registry: 242
+  numbers_from_registry: 243
   numbers_from_registry_unit_not_in_paragraph_pointers: 5
   macros_undefined: 0
 units:
@@ -8805,9 +8805,9 @@ units:
     method: artifact/analyses/impact/METHOD.md
   interactivity:
     results: artifact/analyses/interactivity/results.json
-    results_values_sha256: 0d7a789809afb703e7e007109ab0cc22b93f5e26ca535572db19ebdce1740a8f
+    results_values_sha256: 6904183c0eefe3cfa19efc1a13ad9b0292820d5af9ee4af7c7355c2656d1abc8
     script: artifact/analyses/interactivity/analysis.py
-    script_sha256: 4511ae87992d734d52dc2bfb27173b09c12ceb2f728e92b1e6ee0b0e17fdfc03
+    script_sha256: bbb59a219db3ea068645378916197e366e085c42735b415f79b24edd8ed33b89
     raw_inputs:
       data/raw/endpoints/agentic_specs/dsv4_agentic_benchmark.yaml: c8789562699577f4684f86d386a56a04d20b5dc29547d298d846722060dd2126
       data/raw/endpoints/agentic_specs/endpoints_10_Agentic_Inference_README.md: f1f1877f115031006d6b10cc3feb1f2c98c215fb1ad7f7137765ed828c273297
@@ -18351,7 +18351,7 @@ units:
       data/raw/endpoints/mlperf_endpoints_v1.0_public.csv: 7d2663ed8598a2589ecbc1640114d55308d6d2d1f37a2d57bf5a86dec833b358
     upstream_inputs:
       artifact/analyses/findings-curves/analysis.py: ce6b9313f51612bf95ab432310f659291e6a867c144731a7c8507d67642cf10e
-      artifact/analyses/interactivity/results.json: results:0d7a789809afb703e7e007109ab0cc22b93f5e26ca535572db19ebdce1740a8f
+      artifact/analyses/interactivity/results.json: results:6904183c0eefe3cfa19efc1a13ad9b0292820d5af9ee4af7c7355c2656d1abc8
       artifact/analyses/stepcost/PREREG.md: 78812afc6e2fee52ff5d6fea66942e8f865c463225d6e6f14a937596ba50f8c7
     method: artifact/analyses/stepcost/METHOD.md
   suites_state:
@@ -19466,10 +19466,10 @@ claims:
 - id: sec2_corpus:p12
   file: sections/sec2_corpus.tex
   line: 95
-  text: 'Hardware alone does not set a result, since the same accelerator gives different results in different hands. Among
-    single-node Closed datacenter Inference results, across submitters running the same accelerator in the same count on the
-    same benchmark and scenario, reported in the same unit in one round, best results differ by a median of 4.1\%, whereas
-    a submitter''s own results in the same group, '
+  text: Hardware alone does not set a result, since the same accelerator gives different results in different hands. Among
+    single-node Closed datacenter Inference results, across submitters in one round that ran the same accelerator in the same
+    count on the same benchmark and scenario and reported in the same unit, best results differ by a median of 4.1\%, whereas
+    a submitter's own results in the same gro
   numbers:
   - printed: '4.1'
     macro: spread-cross-submitter-pct
@@ -19810,10 +19810,10 @@ claims:
 - id: sec3_lesson1:p9
   file: sections/sec3_lesson1.tex
   line: 47
-  text: Coverage fell as submitters joined the suite. Mean coverage, the share of offered families that a Closed submitter
+  text: Coverage fell as the mix of submitters changed. Mean coverage, the share of offered families that a Closed submitter
     ran (leaving out results filed as both datacenter and edge), held at 0.65 or more through v5.0 and fell to 0.41 in v5.1
     (Figure~b), though the suite offered 10 families in v5.0 and 10 in v5.1. Most of the drop came from the 12 submitters
-    absent from v5.0, whose mean coverage was 0.20,
+    absent from v5.0, whose mean coverage was 0.2
   numbers:
   - printed: '0.65'
     macro: coverage-min-through-v50
@@ -21806,6 +21806,14 @@ claims:
     transform: format {}
     match_scope: registry
     unit_in_paragraph_pointers: true
+  - printed: '85'
+    macro: h3-ctrl-min-pct
+    unit: interactivity
+    key: H3_counts.value.q_min_controls
+    value: 0.85
+    transform: 'format {"scale": 100}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
   citations:
   - mlcommons2026endpointsclient
   source_files: []
@@ -21819,9 +21827,9 @@ claims:
   file: sections/sec6_discussion.tex
   line: 7
   text: A token counts the same whether a small or a large model produced it, even when the two resolve different shares of
-    tasks. The separate SWE-bench Verified qualification runs (Section~) attempt the first 200 tasks of a pinned revision,
-    and in the per-task lists one submitter published, 178 of those tasks come from one repository. The submitted runs have
-    median resolved fractions of 0.98 for DeepSee
+    tasks. The separate SWE-bench Verified qualification runs (Section~) are specified to attempt the first 200 tasks of a
+    pinned revision, and one submitter's per-task lists show 178 of those tasks coming from one repository. The submitted
+    runs have median resolved fractions of 0.98 for
   numbers:
   - printed: '200'
     macro: swe-tasks
