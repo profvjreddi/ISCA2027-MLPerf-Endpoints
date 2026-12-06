@@ -18,12 +18,22 @@
     "storage_results_v3.0": "802035fe65807570121b78b2ced45582326bb63d",
     "automotive_results_v0.5": "6117c36f4e0e62eab8621afe332877093925c2c8",
     "tiny_results_v1.2": "cadb362343f559d459e7cdb8748685ba76b9eb23",
-    "training_results_v6.0": "154a24d3632f85d38ab68b38ff2328562e60731e",
+    "tiny_results_v1.4": "467349483deb933f9259775b47d6c534a0d25da5",
+    "training_results_v6.0": "eabf23a07b2a0c60a289ff871dc3a46fff0d0421",
     "training_results_v6.1": "d5458b9f8c3c4a767e6f2c894b008cb95200e6f7",
     "inference_results_v5.0": "50f1fbb1ce6a6d2e73f798ee772380ebcd9cea92",
     "inference_results_v5.1": "029742c79b1ec561e2f5a25d7daa585d2beebde1",
     "inference_results_v6.0": "ab33b2144a9f822f69d24f78569f993d195ee7e5",
     "inference_results_v6.1": "4bb63cd28eb136be221bc801a9e38c66c8a7553f"
+  },
+  "pin_corrections": {
+    "date_utc": "2026-12-05",
+    "reason": "The harvest recorded commit SHAs that do not exist upstream (GitHub API: No commit found). Each was replaced by the upstream commit whose tree matches every local file by git blob SHA-1.",
+    "replaced": {
+      "training_results_v6.0": {"recorded": "154a24d3632f85d38ab68b38ff2328562e60731e", "verified": "eabf23a07b2a0c60a289ff871dc3a46fff0d0421", "local_files_matched": "371 of 371"},
+      "tiny_results_v1.4": {"recorded_in_data_manifest": "152eb358deff9fa32d275ca95e72da2669f738a3", "verified": "467349483deb933f9259775b47d6c534a0d25da5", "local_files_matched": "86 of 86"}
+    },
+    "check": "artifact/repro/repull_check.py verifies every pin exists upstream"
   },
   "pinned_upstream_urls": {
     "tableau_master_all_suites": "https://public.tableau.com/workbooks/MLCommons-InferenceDatacenter.twb?showVizHome=no",
