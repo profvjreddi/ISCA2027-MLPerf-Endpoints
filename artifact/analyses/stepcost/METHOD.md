@@ -98,3 +98,11 @@ May not say:
 3. Any comparison of a or b with vendor specifications.
 4. That a power-law fit explains the gap: R2 was a robustness variant, it failed on G2, and choosing it
    after seeing the outcome would be post hoc.
+
+## Post-hoc comparison: matched configurations [`matched_config_ratios`]
+
+Not pre-registered (added after the PREREG tests, 2026-11; marked post hoc in the paper since 2026-12-05).
+For the DeepSeek-V4.1-Flash and Kimi K3 pairs, it pairs load points at the same concurrency whose
+per-point declarations give the same worker layout, drafter length, and trays on both platforms, and
+reports the newer platform's throughput over the older one's at those points. Other settings (for example
+decode routing) can still differ, and the pairs are at equal concurrency, not at equal per-user rate.

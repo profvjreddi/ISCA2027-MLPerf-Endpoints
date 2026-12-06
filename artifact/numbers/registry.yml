@@ -133,6 +133,10 @@
   path: 'coverage_mean_frac_after_v5_0.value["v5.1"]'
   format: {decimals: 2}
   what: mean suite coverage in v5.1
+- key: families-offered-v50
+  unit: lesson1
+  path: 'families_offered_by_round.value["v5.0"]'
+  what: Closed datacenter families offered in v5.0
 - key: families-offered-v51
   unit: lesson1
   path: 'families_offered_by_round.value["v5.1"]'
@@ -140,7 +144,7 @@
 - key: coverage-v51-entrants
   unit: lesson1
   path: 'coverage_cohort_split.value["v5.1"].entrants_n'
-  what: Closed datacenter submitters new in v5.1
+  what: Closed datacenter submitters in v5.1 that were absent from v5.0 (not all first-time submitters)
 - key: coverage-v51-entrants-mean
   unit: lesson1
   path: 'coverage_cohort_split.value["v5.1"].entrants_mean_cov'
