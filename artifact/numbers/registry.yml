@@ -966,6 +966,10 @@
   unit: swebench_provenance
   path: all_runs_duration_and_workers.value.n_workers_set
   what: of those, runs whose point configuration declares the SWE-bench agent count (workers)
+- key: swe-runs-workers-equal
+  unit: swebench_provenance
+  path: all_runs_duration_and_workers.value.n_workers_equal_target
+  what: of the runs that declare workers, those whose workers equal the point's target concurrency
 - key: swe-tasks
   unit: swebench_provenance
   path: 'swe_entry_field_counts.value.unit_samples_values[0]'
