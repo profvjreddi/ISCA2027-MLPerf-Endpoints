@@ -734,6 +734,11 @@ put("H3", {"holds": bool(h3),
            "scratch_control_range_in_[0.85,1.05]": (H3S_CTRL[0] <= min(v["Q"][0] for v in ctrl) and max(v["Q"][2] for v in ctrl) <= H3S_CTRL[1])},
     "derived", formula="holds when every 552B multi-turn curve has median Q < %.2f and every control curve (single-turn; 35B multi-turn on "
                        "accelerators) has median Q >= %.2f" % (H3_552_MAX, H3_CTRL_MIN))
+put("H3_counts", {"curves_552B": len(q552),
+                  "curves_552B_below_max": int(sum(v["Q"][1] < H3_552_MAX for v in q552)),
+                  "q_max_552B": H3_552_MAX,
+                  "controls_hold": bool(all(v["Q"][1] >= H3_CTRL_MIN for v in ctrl))},
+    "count", note="counts behind H3 for the prose (2026-12-05 audit, finding H15); the thresholds are the PREREG constants")
 # ---- post-hoc (NOT pre-registered; added after seeing H3 and the S values): decomposition Q = (1 - S) x D
 allp = [p for c in C for p in c["points"]]
 put("x_vs_client_token_rate_max_abs_rel_diff", float(max(abs(p["x"] - p["client_rate"]) / p["x"] for p in allp)), "derived",

@@ -1,10 +1,10 @@
 {
  "manifest": {
   "script": "artifact/analyses/interactivity/analysis.py",
-  "script_sha256": "7a14d0035e3bcf8282e0e38ea9a70d404998e7eb8c55b25ba2f5514c1865f8f9",
+  "script_sha256": "4511ae87992d734d52dc2bfb27173b09c12ceb2f728e92b1e6ee0b0e17fdfc03",
   "command": "/usr/local/bin/python3 analysis.py",
   "cwd": "artifact/analyses/interactivity",
-  "run_utc": "2026-12-06T02:24:39+00:00",
+  "run_utc": "2026-12-06T14:38:46+00:00",
   "python": "3.14.3",
   "platform": "macOS-26.4-arm64-arm-64bit-Mach-O",
   "numpy": "2.5.3",
@@ -19,7 +19,7 @@
    "tree_C1": "a1c1cb5ebd0c833e65de7ef26a581794e696c7c5720053b09c69ac2605c16e70",
    "raw_manifest": "d9d41a3cc7de1ceb4631f3446af4cbeb7c0070f01de79b72f132875f06f2c800"
   },
-  "upstream_labels_sha256": "e8e1e49ad2bdede59fa21820b28b05ce3cccf9c8f6c9b5058255b4fe9901ac9d",
+  "upstream_labels_sha256": "cdd98e40a0e00a3f86a17a9e6c96c42bc41238da159f7ba02628796ec7d7f618",
   "point_files_sha256_of_sorted_listing": "3b6dc7f2a585338e16b42b7d0b050e0da3d1cee1d2f62ea1d7624bdaa164ffd6",
   "prereg_sha256": "25f2e17d1adbf95cdbc6ab4cd14b8f1e6595fe5813a3c07f8dba04f806249226",
   "seeds": "none (nothing sampled)"
@@ -2673,6 +2673,16 @@
    },
    "kind": "derived",
    "formula": "holds when every 552B multi-turn curve has median Q < 0.80 and every control curve (single-turn; 35B multi-turn on accelerators) has median Q >= 0.85"
+  },
+  "H3_counts": {
+   "value": {
+    "curves_552B": 4,
+    "curves_552B_below_max": 3,
+    "q_max_552B": 0.8,
+    "controls_hold": true
+   },
+   "kind": "count",
+   "note": "counts behind H3 for the prose (2026-12-05 audit, finding H15); the thresholds are the PREREG constants"
   },
   "x_vs_client_token_rate_max_abs_rel_diff": {
    "value": 0.0,

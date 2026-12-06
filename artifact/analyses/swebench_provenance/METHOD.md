@@ -32,6 +32,14 @@ Every path below is relative to `data/raw/`. Line numbers are found by regex at 
 | 4 Task-level bootstrap | run (Sub-B only) | `bootstrap_task_level` |
 | 5 Run-to-run agreement | run (Sub-B only) | `run_agreement` |
 
+### All v1.0 curves [`pooled_all_curves_by_model`]
+
+Added 2026-12-05 after the audit (finding H8): `pooled_by_model` covers only the four E3 curves (8 runs per
+model, cohort C0). Every v1.0 curve with SWE-bench runs gives 16 runs on 4 curves for each of DeepSeek-V4.1-Flash,
+Kimi K3, and Qwen3.6-35B-A3B, from 3 submitters over cohorts C0 and C1. Pooled medians: 0.9825, 0.94, 0.7025.
+The paper prints these medians (Section VI). The analysis asserts that every model has the same run and curve counts,
+since the paper prints one count for all three.
+
 ### 1. What "first 200 pinned tasks" means
 
 - README:247 says the ARM64 image builder covers "the first 200 pinned SWE-bench Verified tasks". README:270-271 says the builder pins "the SWE-bench Verified dataset revision" and validates "the ordered first 200 instance IDs". README:401 makes `num_instances` = 200 mandatory. The example YAML `dsv4_agentic_benchmark.yaml`:43-45 sets `subset: verified`, `split: test`, `num_instances: 200`.

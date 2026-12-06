@@ -126,6 +126,27 @@ for m in ("35B", "552B"):
                         scores_sorted=sorted(v), n_points_on_curves=sum(1 for p in pts if p["model"] == m))
 put("pooled_by_model", per_model, "submitter-reported (median derived)",
     note="both submitters pooled, every point carrying a swe_bench entry")
+# Every v1.0 curve, not only the four E3 curves above: each run that carries a swe_bench score,
+# grouped by the model directory in its path (2026-12-05 audit, finding H8).
+_all = {}
+for acc_p in sorted(glob.glob(V10 + "*/*/*/results/*/*/r*/accuracy_results.json")):
+    _parts = os.path.relpath(acc_p, V10).split(os.sep)
+    _cohort, _org, _pkg, _model = _parts[0], _parts[1], _parts[2], _parts[5]
+    _swe = [s for s in jload(acc_p).get("accuracy_scores", []) if s["dataset_name"] == "swe_bench"]
+    assert len(_swe) <= 1
+    if _swe:
+        _all.setdefault(_model, {}).setdefault((_cohort, _org, _pkg), []).append(_swe[0]["score"])
+_all_out = {}
+for _model, _curves in sorted(_all.items()):
+    _v = [x for c in _curves.values() for x in c]
+    _all_out[_model] = dict(n_runs=len(_v), n_curves=len(_curves), n_cohorts=len({k[0] for k in _curves}),
+                           n_submitters=len({k[1] for k in _curves}), median=st.median(_v), min=min(_v), max=max(_v),
+                           runs_per_curve=sorted({len(c) for c in _curves.values()}))
+# The paper prints one run count and one curve count for all models; fail if they ever differ.
+assert len({v["n_runs"] for v in _all_out.values()}) == 1 and len({v["n_curves"] for v in _all_out.values()}) == 1, _all_out
+put("pooled_all_curves_by_model", _all_out, "submitter-reported (median derived)",
+    note="every v1.0 run carrying a swe_bench score, all curves and cohorts pooled, keyed by the model directory")
+
 t1 = abs(per_model["552B"]["median"] - 0.975) < 1e-9 and round(per_model["35B"]["median"], 2) == 0.70
 put("test1_median_reproduced", t1, "check", note="pre-registered: 552B median == 0.975, 35B median rounds to 0.70")
 
