@@ -13,10 +13,14 @@ import json
 import os
 import platform
 import re
+import sys
 from datetime import datetime, timezone
 
 import numpy as np
 import pandas as pd
+
+sys.path.insert(0, os.path.join(_PAPER_ROOT, "artifact", "common"))
+from inference_rows import load_inference  # noqa: E402
 
 ROOT = (_PAPER_ROOT + "/")
 RAW = ROOT + "data/raw/"
@@ -89,7 +93,8 @@ def norm_l1(x):
 
 
 # ------------------------------------------------------------------ load (same universe as hwclass / corpus)
-d = pd.read_csv(RAW + INPUTS["inference"], low_memory=False)
+# Same Inference rows as corpus (v0.5 from the Tableau export): artifact/common/inference_rows.py
+d, _v05 = load_inference(RAW)
 
 t = pd.read_csv(RAW + INPUTS["training"], low_memory=False)
 tab = t[t.source.str.startswith("mlcommons")].copy()

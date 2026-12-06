@@ -1,9 +1,9 @@
 {
  "manifest": {
   "script": "artifact/analyses/corpus/analysis.py",
-  "script_sha256": "414e17adfa0b86af7d9529334d1d396751ffe8290126174e2b3bc747ba2510c6",
+  "script_sha256": "01a97e9b69d64798921830551f9e513187b85a6ea9cd686024bb454a222b3ff6",
   "command": "/usr/local/bin/python3 analysis.py",
-  "run_utc": "2026-12-06T00:11:30+00:00",
+  "run_utc": "2026-12-06T02:07:32+00:00",
   "python": "Python 3.14.3",
   "pandas": "3.0.5",
   "platform": "macOS-26.4-arm64-arm-64bit-Mach-O",
@@ -111,12 +111,12 @@
    "note": "release_date column"
   },
   "inf_rows_all": {
-   "value": 63763,
+   "value": 64248,
    "kind": "count",
    "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
   },
   "inf_rows_closed": {
-   "value": 12705,
+   "value": 12771,
    "kind": "count",
    "filter": "division==closed",
    "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
@@ -128,7 +128,7 @@
    "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
   },
   "inf_rows_closed_edge": {
-   "value": 3619,
+   "value": 3685,
    "kind": "count",
    "filter": "division==closed & track contains 'edge'",
    "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
@@ -147,8 +147,8 @@
   },
   "inf_rows_by_division": {
    "value": {
-    "open": 51010,
-    "closed": 12705,
+    "open": 51429,
+    "closed": 12771,
     "network": 48
    },
    "kind": "count",
@@ -162,7 +162,7 @@
   },
   "inf_closed_submitters_by_round": {
    "value": {
-    "v0.5": 9,
+    "v0.5": 13,
     "v0.7": 18,
     "v1.0": 17,
     "v1.1": 19,
@@ -204,7 +204,7 @@
   },
   "inf_closed_edge_submitters_by_round": {
    "value": {
-    "v0.5": 9,
+    "v0.5": 13,
     "v0.7": 8,
     "v1.0": 11,
     "v1.1": 11,
@@ -245,7 +245,7 @@
   },
   "inf_closed_edge_rows_by_round": {
    "value": {
-    "v0.5": 100,
+    "v0.5": 166,
     "v0.7": 198,
     "v1.0": 354,
     "v1.1": 460,
@@ -306,7 +306,7 @@
   },
   "sens_inf_closed_edge_submitters_by_round_no_inferred": {
    "value": {
-    "v0.5": 9,
+    "v0.5": 13,
     "v0.7": 8,
     "v1.0": 11,
     "v1.1": 11,
@@ -325,7 +325,7 @@
    "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
   },
   "inf_closed_orgs_distinct": {
-   "value": 79,
+   "value": 82,
    "kind": "count",
    "filter": "normalized org, closed, all tracks",
    "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
@@ -333,8 +333,8 @@
   },
   "inf_closed_orgs_one_round": {
    "value": {
-    "n": 35,
-    "share": 0.443
+    "n": 37,
+    "share": 0.451
    },
    "kind": "derived",
    "field_kinds": {
@@ -353,7 +353,7 @@
    "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
   },
   "inf_closed_edge_orgs_distinct": {
-   "value": 38,
+   "value": 41,
    "kind": "count",
    "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
   },
@@ -381,9 +381,9 @@
   },
   "sens_inf_joint_drop_closed_orgs": {
    "value": {
-    "distinct": 68,
-    "one_round": 26,
-    "one_round_share": 0.382
+    "distinct": 71,
+    "one_round": 28,
+    "one_round_share": 0.394
    },
    "kind": "derived",
    "field_kinds": {
@@ -418,9 +418,9 @@
   },
   "sens_inf_joint_split_closed_orgs": {
    "value": {
-    "distinct": 71,
-    "one_round": 26,
-    "one_round_share": 0.366
+    "distinct": 74,
+    "one_round": 28,
+    "one_round_share": 0.378
    },
    "kind": "derived",
    "field_kinds": {
@@ -457,7 +457,7 @@
    "value": 28,
    "kind": "count",
    "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
-   "note": "251 rows have canonical_model outside the family map"
+   "note": "246 rows have canonical_model outside the family map"
   },
   "inf_families_closed_dc": {
    "value": 22,
@@ -489,8 +489,8 @@
   },
   "inf_open_bulk4_rows": {
    "value": {
-    "rows": 50521,
-    "of": 63763,
+    "rows": 50891,
+    "of": 64248,
     "share": 0.792
    },
    "kind": "derived",
@@ -507,9 +507,9 @@
   "inf_open_top_org_share_by_round": {
    "value": {
     "v0.5": {
-     "rows": 8,
-     "of": 110,
-     "share": 0.073
+     "rows": 370,
+     "of": 595,
+     "share": 0.622
     },
     "v0.7": {
      "rows": 221,
@@ -599,18 +599,52 @@
     ]
    },
    "kind": "count",
-   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+   "note": "the normalized public file's v0.5 rows, replaced in every count by the Tableau rows (inf_v05_replacement)"
   },
   "inf_v05_tableau_rows": {
    "value": 654,
    "kind": "count",
    "source": "inference/inference_v0.5_tableau.csv"
   },
+  "inf_v05_replacement": {
+   "value": {
+    "public_rows": 110,
+    "public_scenarios": [
+     "offline",
+     "server"
+    ],
+    "public_tracks": [
+     "edge"
+    ],
+    "tableau_rows": 654,
+    "tableau_metric_label_rows": 59,
+    "rows_used": 595,
+    "rows_used_by_division": {
+     "open": 429,
+     "closed": 166
+    },
+    "scenarios_used": {
+     "single_stream": 470,
+     "offline": 72,
+     "server": 33,
+     "multi_stream": 20
+    }
+   },
+   "kind": "count",
+   "field_kinds": {
+    "public_scenarios": "declared"
+   },
+   "source": "inference/inference_v0.5_tableau.csv",
+   "note": "v0.5 rows used in every Inference count: the Tableau export minus rows whose model label is an accuracy metric (Top-1, mAP, BLEU)"
+  },
   "inf_scenarios_by_round": {
    "value": {
     "v0.5": [
+     "multi_stream",
      "offline",
-     "server"
+     "server",
+     "single_stream"
     ],
     "v0.7": [
      "offline",
@@ -1956,7 +1990,7 @@
      "v6.1": 457
     },
     "inference_edge": {
-     "v0.5": 100,
+     "v0.5": 166,
      "v0.7": 198,
      "v1.0": 354,
      "v1.1": 460,
@@ -1972,7 +2006,7 @@
      "v6.1": 19
     },
     "inference_all_tracks": {
-     "v0.5": 100,
+     "v0.5": 166,
      "v0.7": 707,
      "v1.0": 997,
      "v1.1": 1230,
@@ -2046,8 +2080,8 @@
    "kind": "count",
    "N": {
     "inference_dc": 9086,
-    "inference_edge": 3587,
-    "inference_all_tracks": 12673,
+    "inference_edge": 3653,
+    "inference_all_tracks": 12739,
     "training": 2703,
     "hpc": 72,
     "storage": 508,
@@ -2078,7 +2112,7 @@
      "v6.1": 468
     },
     "inference_edge": {
-     "v0.5": 110,
+     "v0.5": 595,
      "v0.7": 422,
      "v1.0": 2134,
      "v1.1": 1032,
@@ -2094,7 +2128,7 @@
      "v6.1": 24
     },
     "inference_all_tracks": {
-     "v0.5": 110,
+     "v0.5": 595,
      "v0.7": 953,
      "v1.0": 2790,
      "v1.1": 1814,
@@ -2168,8 +2202,8 @@
    "kind": "count",
    "N": {
     "inference_dc": 9540,
-    "inference_edge": 54191,
-    "inference_all_tracks": 63731,
+    "inference_edge": 54676,
+    "inference_all_tracks": 64216,
     "training": 2735,
     "hpc": 78,
     "storage": 519,
@@ -2200,7 +2234,7 @@
      "v6.1": 457
     },
     "inference_edge": {
-     "v0.5": 100,
+     "v0.5": 166,
      "v0.7": 198,
      "v1.0": 354,
      "v1.1": 460,
@@ -2274,10 +2308,10 @@
   "results_by_suite_division": {
    "value": {
     "inference_closed_dc": 9086,
-    "inference_closed_edge": 3587,
-    "inference_closed": 12673,
-    "inference_open": 51010,
-    "inference_open_excl_bulk4": 489,
+    "inference_closed_edge": 3653,
+    "inference_closed": 12739,
+    "inference_open": 51429,
+    "inference_open_excl_bulk4": 538,
     "inference_network": 48,
     "training_closed": 2703,
     "training_open": 32,
@@ -2299,8 +2333,8 @@
   },
   "corpus_results_total": {
    "value": {
-    "all_divisions": 67762,
-    "closed_only": 16605,
+    "all_divisions": 68247,
+    "closed_only": 16671,
     "parts": [
      "inference_closed_dc",
      "inference_closed_edge",
@@ -2539,9 +2573,9 @@
       "round": "v0.5",
       "date": "2019-11-06",
       "dated": true,
-      "closed_submitters": 9,
-      "closed_results": 100,
-      "all_results": 110
+      "closed_submitters": 13,
+      "closed_results": 166,
+      "all_results": 595
      }
     ],
     "inference_dc": [
@@ -3024,11 +3058,11 @@
   },
   "div_orgs": {
    "value": {
-    "overall_raw_distinct": 200,
-    "overall_normalized": 185,
-    "overall_normalized_incl_endpoints": 186,
+    "overall_raw_distinct": 203,
+    "overall_normalized": 188,
+    "overall_normalized_incl_endpoints": 189,
     "by_suite_raw_distinct": {
-     "inference": 95,
+     "inference": 99,
      "training": 67,
      "hpc": 12,
      "storage": 47,
@@ -3038,7 +3072,7 @@
      "algoperf": 7
     },
     "by_suite_normalized": {
-     "inference": 89,
+     "inference": 93,
      "training": 65,
      "hpc": 12,
      "storage": 46,
@@ -3050,7 +3084,7 @@
     "endpoints_raw_distinct": 6,
     "endpoints_normalized": 6,
     "endpoints_not_in_other_suites": 1,
-    "in_2_or_more_suites": 50,
+    "in_2_or_more_suites": 51,
     "in_3_or_more_suites": 18,
     "max_suites_one_org": 5,
     "algoperf_rows_without_organization": 2
@@ -3063,8 +3097,8 @@
   "div_orgs_joint": {
    "value": {
     "joint_strings_in_corpus": 29,
-    "overall_normalized_joint_dropped": 158,
-    "overall_normalized_joint_split": 174
+    "overall_normalized_joint_dropped": 161,
+    "overall_normalized_joint_split": 177
    },
    "kind": "count",
    "filter": "raw organization strings in the authors' joint list (JOINT, TRN_JOINT, DIV_JOINT_EXTRA in analysis.py)",
@@ -3073,11 +3107,11 @@
   },
   "div_systems": {
    "value": {
-    "overall_names": 2270,
-    "overall_org_name_pairs": 2373,
-    "overall_org_name_pairs_incl_endpoints": 2388,
+    "overall_names": 2277,
+    "overall_org_name_pairs": 2380,
+    "overall_org_name_pairs_incl_endpoints": 2395,
     "by_suite_names": {
-     "inference": 1114,
+     "inference": 1121,
      "training": 789,
      "hpc": 54,
      "storage": 214,
@@ -3086,7 +3120,7 @@
      "automotive": 3
     },
     "by_suite_org_name_pairs": {
-     "inference": 1189,
+     "inference": 1196,
      "training": 799,
      "hpc": 56,
      "storage": 214,
@@ -3105,12 +3139,12 @@
   },
   "div_accelerators": {
    "value": {
-    "overall_l1": 269,
-    "overall_l2": 175,
-    "overall_l1_excl_mobile_tiny": 228,
-    "overall_l2_excl_mobile_tiny": 141,
+    "overall_l1": 273,
+    "overall_l2": 179,
+    "overall_l1_excl_mobile_tiny": 232,
+    "overall_l2_excl_mobile_tiny": 145,
     "by_suite_l1": {
-     "inference": 177,
+     "inference": 181,
      "training": 77,
      "hpc": 12,
      "mobile": 16,
@@ -3118,7 +3152,7 @@
      "automotive": 2
     },
     "by_suite_l2": {
-     "inference": 120,
+     "inference": 124,
      "training": 39,
      "hpc": 5,
      "mobile": 14,
@@ -3127,8 +3161,8 @@
     },
     "row_coverage": {
      "inference": {
-      "with_accelerator_string": 13972,
-      "rows": 63763
+      "with_accelerator_string": 14130,
+      "rows": 64248
      },
      "training": {
       "with_accelerator_string": 2655,
@@ -3159,10 +3193,10 @@
   },
   "div_host_processors": {
    "value": {
-    "overall_l1": 464,
-    "overall_l2": 372,
+    "overall_l1": 471,
+    "overall_l2": 379,
     "by_suite_l1": {
-     "inference": 340,
+     "inference": 347,
      "training": 128,
      "hpc": 17,
      "mobile": 28,
@@ -3170,7 +3204,7 @@
      "automotive": 3
     },
     "by_suite_l2": {
-     "inference": 276,
+     "inference": 283,
      "training": 106,
      "hpc": 14,
      "mobile": 28,
@@ -3191,9 +3225,9 @@
      "inference": {
       "min": 1,
       "max": 512,
-      "rows_gt0": 13960,
+      "rows_gt0": 14118,
       "rows_zero": 8842,
-      "rows_missing": 40961
+      "rows_missing": 41288
      },
      "training_accelerator_count": {
       "min": 2,
@@ -3239,7 +3273,7 @@
     "vendors_as_named": 20,
     "vendors_owner_merged": 18,
     "vendors_inference_training_hpc_automotive": 17,
-    "accelerator_strings": 280,
+    "accelerator_strings": 284,
     "strings_unattributed": 28,
     "strings_multi_vendor": 5,
     "product_words_rejected_no_cooccurrence": 6
@@ -3260,10 +3294,10 @@
   },
   "div_software": {
    "value": {
-    "overall_l1": 732,
-    "overall_l2": 395,
+    "overall_l1": 741,
+    "overall_l2": 402,
     "by_suite_l1": {
-     "inference": 370,
+     "inference": 379,
      "training": 294,
      "hpc": 21,
      "mobile": 21,
@@ -3272,7 +3306,7 @@
      "algoperf": 2
     },
     "by_suite_l2": {
-     "inference": 184,
+     "inference": 191,
      "training": 165,
      "hpc": 10,
      "mobile": 19,

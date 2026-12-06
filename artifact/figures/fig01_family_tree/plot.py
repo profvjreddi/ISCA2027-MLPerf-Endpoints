@@ -205,7 +205,7 @@ ax.scatter(dt(tr["date"]), Y_TRUNK, s=K_AREA * tr[SIZE], facecolor=INK, edgecolo
            alpha=0.8, linewidth=0.9, zorder=5)
 # Trunk label in the empty space below it, between the edge and Mobile lanes, left of both lanes' first rounds.
 halo_text(ax, dt(L["inference_edge"][0]["date"]) - 38, Y["inference_edge"] - 0.5,
-          f"Inference v0.5\n{tr[SIZE]} Closed results\n(Offline, Server only)",
+          f"Inference v0.5\n{tr[SIZE]} Closed results\n(before the track split)",
           fontsize=FS, color=MUTED, va="center", ha="right", linespacing=1.0)
 
 # ---------------- feature ticks (values from results.json)

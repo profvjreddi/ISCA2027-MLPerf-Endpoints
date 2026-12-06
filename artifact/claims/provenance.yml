@@ -14,9 +14,9 @@ meta:
 units:
   corpus:
     results: artifact/analyses/corpus/results.json
-    results_values_sha256: d812bd592f8cfb694359b76fb3988129f17595962057e5ebec16fadbdaeafe33
+    results_values_sha256: 8a30c243868ef84d43cf4e549c715ab31b8db929affe6d2706d97a2f89e0a540
     script: artifact/analyses/corpus/analysis.py
-    script_sha256: 414e17adfa0b86af7d9529334d1d396751ffe8290126174e2b3bc747ba2510c6
+    script_sha256: 01a97e9b69d64798921830551f9e513187b85a6ea9cd686024bb454a222b3ff6
     raw_inputs:
       data/raw/automotive_and_algoperf/mlperf_algoperf_v0.5.csv: d69eeb9ed0a0db13709d5da2b4620617165a27f3ba33e1116d8a555877a0e8bd
       data/raw/automotive_and_algoperf/mlperf_automotive_v0.5.csv: aff797978e27549761fc26c5d29a69aa4dc6da4125996a656f9cb37cc4af7f73
@@ -8770,13 +8770,13 @@ units:
       data/raw/inference/inference_v6.1.csv: 87980a2dfba85139ca806b63634305bcbc4ad6803bf2d520351e022ba905065a
       data/raw/inference/mlperf_inference_all_14_rounds_public.csv.gz: 0e78368a20df560353c3ecdd3c0c135d1f4fe91dd39cca17aa0c50ed905a162e
     upstream_inputs:
-      artifact/analyses/corpus/results.json: results:d812bd592f8cfb694359b76fb3988129f17595962057e5ebec16fadbdaeafe33
+      artifact/analyses/corpus/results.json: results:8a30c243868ef84d43cf4e549c715ab31b8db929affe6d2706d97a2f89e0a540
       artifact/analyses/endpoints/results.json: results:6dc1bde8fe8f02094d9dda5361b99e6db66772f9da6368b6a56cd35c53d9e132
       artifact/analyses/generations/PREREG.md: fa6e9a5519acc04daef060cbb5188c4b7f5a42086871e6b8bd668e01feca9f0e
       artifact/analyses/halflife/results.json: results:8820707727f0afb0218de071b75dc0f96f6343d3831b01d740647d1f348afc1a
       artifact/analyses/lesson1/results.json: results:4c6a1c19bad10de9ddfbb02dc352801e96768b331a1d6aa9f849f64fef17585b
       artifact/analyses/lesson2/results.json: results:d6efef2f0873aa9c469b33827e4d88648c90db3637ff5df57f68975e02cbcf74
-      artifact/analyses/suites_state/results.json: results:d8840e88f64da759176da73e3dcc87dbc928e0e53933b053c004a747a09115a0
+      artifact/analyses/suites_state/results.json: results:ebd564060ec8b9dae6887bb52d63f8adb4ba76713f8ca4111e96cab334feb9df
     method: artifact/analyses/generations/METHOD.md
   halflife:
     results: artifact/analyses/halflife/results.json
@@ -14478,20 +14478,21 @@ units:
     method: artifact/analyses/pools_inuse/METHOD.md
   range:
     results: artifact/analyses/range/results.json
-    results_values_sha256: b793eb2d60e2fbc0646abe5c39b3ebc937494f0dc0b79b50c577b4c4c7335b28
+    results_values_sha256: 82839518dabb1f7af0d0a54eb1688d451a176cf3f8a00e8fc7cb0d3a958d1f72
     script: artifact/analyses/range/analysis.py
-    script_sha256: ec18743b8b774f324c10eff7ad860d82f2400abe902a8afe26f5d4ba2883160f
+    script_sha256: 836e61a6878636194f2a171e254dcc0a34232e45244f00f97101793cd2fc356b
     raw_inputs:
       data/raw/hpc/mlperf_hpc_all_versions.csv: a8d3ab5f1398da354c9b731f82c3be7436ddb67b685a48c52c5c45767a6fa58c
+      data/raw/inference/inference_v0.5_tableau.csv: 45d6ffecef54c1bb86ca37f265613afdc39918522ff0072d451e1a4486897682
       data/raw/inference/mlperf_inference_all_14_rounds_public.csv.gz: 0e78368a20df560353c3ecdd3c0c135d1f4fe91dd39cca17aa0c50ed905a162e
       data/raw/mobile/mlperf_mobile_public.csv: df59b39abfa29c5602d331d4f57899c0ff8c66113baf372c06161b7f75a70200
       data/raw/storage/mlperf_storage_all_versions.csv: fd08f2829384044514476ea83d80c0525fa17044cd3bdc0eaa8a61d7ccdcdc81
       data/raw/tiny/mlperf_tiny_public.csv: 92d210e7b56a396d848dad28c4510f174b66ed75a9bf09eb1292e210c9fcd1a2
       data/raw/training/mlperf_training_all_versions.csv: d2f9a771f8294f8d1961838c67863a340a0c638c6a9691de961db14d4754cf04
     upstream_inputs:
-      artifact/analyses/corpus/results.json: results:d812bd592f8cfb694359b76fb3988129f17595962057e5ebec16fadbdaeafe33
-      artifact/analyses/hwclass/hwclass_map.csv: d55246a7ed294b849fd485e493237f1b8c98e874e7e7df477dbb72ffb2181744
-      artifact/analyses/hwclass/results.json: results:064180a7acdad6ded520a2b472bd684ef2ff760eadbfc266ec0da243e4b22ceb
+      artifact/analyses/corpus/results.json: results:8a30c243868ef84d43cf4e549c715ab31b8db929affe6d2706d97a2f89e0a540
+      artifact/analyses/hwclass/hwclass_map.csv: 2c7711dc2925b436af3020a959ad83ea4415fc574e64f4cb429caceaa1986b02
+      artifact/analyses/hwclass/results.json: results:3a7c21ebb0435190d1552a3cc6a035be96d882ba25f394303eb33ebdbf37e096
     method: artifact/analyses/range/METHOD.md
   rules_changelog:
     results: artifact/analyses/rules_changelog/results.json
@@ -18352,13 +18353,14 @@ units:
     method: artifact/analyses/stepcost/METHOD.md
   suites_state:
     results: artifact/analyses/suites_state/results.json
-    results_values_sha256: d8840e88f64da759176da73e3dcc87dbc928e0e53933b053c004a747a09115a0
+    results_values_sha256: ebd564060ec8b9dae6887bb52d63f8adb4ba76713f8ca4111e96cab334feb9df
     script: artifact/analyses/suites_state/analysis.py
-    script_sha256: 23724f9ba017ad80c8ec0722dd19ad019f9b62dba220bf44371ae08bdf67a894
+    script_sha256: 45dbfeef0c752aa3494979ef42ea268d2805c81c618b4ed52f2b917f53ec4a94
     raw_inputs:
       data/raw/endpoints/agentic_specs/endpoints_11_Edge_Agentic_Example_README.md: 977596c0952940f4a6ffeacd836f7f9f407e23c6890cc28007f6636be6613b39
       data/raw/inference/inference_README.md: 45395059630616f2f414679a4bc44307c09be80aa090cd6d12acab6070dd20b4
       data/raw/inference/inference_policies_inference_rules.adoc: 94c69f01f1e0be24dc057180af6db878d1f5339fd31d54cbe5c386f8e198ce08
+      data/raw/inference/inference_v0.5_tableau.csv: 45d6ffecef54c1bb86ca37f265613afdc39918522ff0072d451e1a4486897682
       data/raw/inference/mlperf_inference_all_14_rounds_public.csv.gz: 0e78368a20df560353c3ecdd3c0c135d1f4fe91dd39cca17aa0c50ed905a162e
       data/raw/storage/mlperf_storage_all_versions.csv: fd08f2829384044514476ea83d80c0525fa17044cd3bdc0eaa8a61d7ccdcdc81
       data/raw/storage/storage_kv_cache_benchmark_README.md: 12c3ce1ed4e08ff4ede12ab4e2c20104d66ff5a95132e8623168979ef2896698
@@ -18366,7 +18368,7 @@ units:
       data/raw/training/mlperf_training_all_versions.csv: d2f9a771f8294f8d1961838c67863a340a0c638c6a9691de961db14d4754cf04
       data/raw/training/training_llm_post_training_README.md: 6676a9a089c740d6a001ddcfb59b60182dd96d328a6aec68c53b825fc8e8ebec
     upstream_inputs:
-      artifact/analyses/corpus/results.json: results:d812bd592f8cfb694359b76fb3988129f17595962057e5ebec16fadbdaeafe33
+      artifact/analyses/corpus/results.json: results:8a30c243868ef84d43cf4e549c715ab31b8db929affe6d2706d97a2f89e0a540
       artifact/analyses/endpoints/results.json: results:6dc1bde8fe8f02094d9dda5361b99e6db66772f9da6368b6a56cd35c53d9e132
       artifact/analyses/findings-work/results.json: results:c52307bb373ed1b402e3b8faa839837155f5c6561c7d837b95d7896affdf6c04
       artifact/analyses/lesson1/results.json: results:4c6a1c19bad10de9ddfbb02dc352801e96768b331a1d6aa9f849f64fef17585b
@@ -18645,19 +18647,19 @@ claims:
     that keep their context across many turns. MLPerf Inference has made serving results comparable throughout. In 2026 we
     built MLPerf Endpoints beside it to measu
   numbers:
-  - printed: 67{,}762
+  - printed: 68{,}247
     macro: corpus-results
     unit: corpus
     key: corpus_results_total.value.all_divisions
-    value: 67762
+    value: 68247
     transform: 'format {"sep": "{,}"}'
     match_scope: registry
     unit_in_paragraph_pointers: true
-  - printed: '185'
+  - printed: '188'
     macro: corpus-submitters
     unit: corpus
     key: div_orgs.value.overall_normalized
-    value: 185
+    value: 188
     transform: format {}
     match_scope: registry
     unit_in_paragraph_pointers: true
@@ -19197,24 +19199,24 @@ claims:
 - id: sec2_corpus:p11
   file: sections/sec2_corpus.tex
   line: 88
-  text: Nearly eight years of MLPerf results stand behind this family of suites, 67{,}762 results by 185 submitters from more
+  text: Nearly eight years of MLPerf results stand behind this family of suites, 68{,}247 results by 188 submitters from more
     than 2{,}200 distinct system names. Closed datacenter Inference grew from 14 submitters in v0.7 to 29 in v6.1, so its
     trends rest on many competing builders. Across all suites, the submitted systems span six hardware classes, from milliwatt
     microcontrollers through CPUs and GPUs to
   numbers:
-  - printed: 67{,}762
+  - printed: 68{,}247
     macro: corpus-results
     unit: corpus
     key: corpus_results_total.value.all_divisions
-    value: 67762
+    value: 68247
     transform: 'format {"sep": "{,}"}'
     match_scope: registry
     unit_in_paragraph_pointers: true
-  - printed: '185'
+  - printed: '188'
     macro: corpus-submitters
     unit: corpus
     key: div_orgs.value.overall_normalized
-    value: 185
+    value: 188
     transform: format {}
     match_scope: registry
     unit_in_paragraph_pointers: true
@@ -19222,7 +19224,7 @@ claims:
     macro: corpus-system-names-floor
     unit: corpus
     key: div_systems.value.overall_names
-    value: 2270
+    value: 2277
     transform: 'format {"floor_to": 100, "sep": "{,}"}'
     match_scope: registry
     unit_in_paragraph_pointers: true
