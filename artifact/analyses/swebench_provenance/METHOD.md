@@ -112,3 +112,10 @@ Wording rules:
 **Conclusion.** Keep the point if the Conclusion argues that multi-turn benchmarks need per-task outcome logs tied to the timed run: the record supports that (one submitter has lists with no timing, the other has only scores). Do not cite 0.975 in the Conclusion as evidence that the 552B model "does more work per task". The score was not measured on the performance run, and the task set covers two repositories, so that claim goes beyond the source.
 
 Kinds: scores **submitter-reported**; medians, means, gate margins **derived** from them; per-task agreement and bootstrap **derived** from submitter-reported lists; thresholds and run procedure **metadata** from rule documents; nothing here is modeled or assumed.
+
+### All v1.0 runs: duration and agent count [`all_runs_duration_and_workers`]
+
+Added 2026-12-06 (review of the Section VI sentence). Over all 48 v1.0 runs that carry a SWE-bench score, every
+`swe_bench` entry has `duration_s` 0.0; 44 of the 48 point configurations carry a `swe_bench` block that sets
+`workers` explicitly (the other 4, one Kimi K3 curve in cohort C0, have no `swe_bench` block in `config.yaml`), and in 3 of
+those 44 the declared `workers` equals the point's `target_concurrency`. The paper prints 48 and 44.

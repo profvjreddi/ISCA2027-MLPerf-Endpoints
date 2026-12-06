@@ -958,6 +958,14 @@
   unit: swebench_provenance
   path: 'pooled_all_curves_by_model.value["deepseek-v4_1-flash"].n_curves'
   what: v1.0 curves carrying SWE-bench runs, per model (4 for each of the three models)
+- key: swe-runs-all
+  unit: swebench_provenance
+  path: all_runs_duration_and_workers.value.n_runs
+  what: v1.0 runs carrying a SWE-bench score, all models and curves
+- key: swe-runs-workers-set
+  unit: swebench_provenance
+  path: all_runs_duration_and_workers.value.n_workers_set
+  what: of those, runs whose point configuration declares the SWE-bench agent count (workers)
 - key: swe-tasks
   unit: swebench_provenance
   path: 'swe_entry_field_counts.value.unit_samples_values[0]'
