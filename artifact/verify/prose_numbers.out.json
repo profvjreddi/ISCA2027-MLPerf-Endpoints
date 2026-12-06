@@ -405,6 +405,30 @@
   [
    "sections/sec3_lesson1.tex",
    47,
+   "families-offered-v50",
+   "10"
+  ],
+  [
+   "sections/sec3_lesson1.tex",
+   47,
+   "families-offered-v51",
+   "10"
+  ],
+  [
+   "sections/sec3_lesson1.tex",
+   47,
+   "coverage-v51-entrants",
+   "12"
+  ],
+  [
+   "sections/sec3_lesson1.tex",
+   47,
+   "coverage-v51-entrants-mean",
+   "0.20"
+  ],
+  [
+   "sections/sec3_lesson1.tex",
+   47,
    "median-families-after-v50",
    "3"
   ],
@@ -759,6 +783,36 @@
   [
    "sections/sec5a_findings.tex",
    27,
+   "gen-target-1-tok-s",
+   "10"
+  ],
+  [
+   "sections/sec5a_findings.tex",
+   27,
+   "gen-target-2-tok-s",
+   "25"
+  ],
+  [
+   "sections/sec5a_findings.tex",
+   27,
+   "gen-target-3-tok-s",
+   "50"
+  ],
+  [
+   "sections/sec5a_findings.tex",
+   27,
+   "gen-target-4-tok-s",
+   "100"
+  ],
+  [
+   "sections/sec5a_findings.tex",
+   27,
+   "gen-target-top-tok-s",
+   "200"
+  ],
+  [
+   "sections/sec5a_findings.tex",
+   27,
    "qwen-frac-peak-interp-min",
    "0.83"
   ],
@@ -905,6 +959,12 @@
    42,
    "matched-config-ratio-max",
    "1.69"
+  ],
+  [
+   "sections/sec5a_findings.tex",
+   42,
+   "stepcost-threshold-pct",
+   "25"
   ],
   [
    "sections/sec5a_findings.tex",
@@ -1249,16 +1309,88 @@
    "98"
   ],
   [
-   "sections/sec6_discussion.tex",
-   7,
-   "swe-552b-median",
-   "0.975"
+   "sections/sec5b_findings.tex",
+   55,
+   "h3-q-max-pct",
+   "80"
+  ],
+  [
+   "sections/sec5b_findings.tex",
+   55,
+   "h3-552-curves-below",
+   "3"
+  ],
+  [
+   "sections/sec5b_findings.tex",
+   55,
+   "h3-552-curves",
+   "4"
+  ],
+  [
+   "sections/sec5b_findings.tex",
+   55,
+   "h3-ctrl-min-pct",
+   "85"
   ],
   [
    "sections/sec6_discussion.tex",
    7,
-   "swe-35b-median",
+   "swe-tasks",
+   "200"
+  ],
+  [
+   "sections/sec6_discussion.tex",
+   7,
+   "swe-tasks-top-repo",
+   "178"
+  ],
+  [
+   "sections/sec6_discussion.tex",
+   7,
+   "swe-deepseek-median",
+   "0.98"
+  ],
+  [
+   "sections/sec6_discussion.tex",
+   7,
+   "swe-kimi-median",
+   "0.94"
+  ],
+  [
+   "sections/sec6_discussion.tex",
+   7,
+   "swe-qwen-median",
    "0.70"
+  ],
+  [
+   "sections/sec6_discussion.tex",
+   7,
+   "swe-runs-per-model",
+   "16"
+  ],
+  [
+   "sections/sec6_discussion.tex",
+   7,
+   "swe-curves-per-model",
+   "4"
+  ],
+  [
+   "sections/sec6_discussion.tex",
+   7,
+   "swe-runs-all",
+   "48"
+  ],
+  [
+   "sections/sec6_discussion.tex",
+   7,
+   "swe-runs-workers-set",
+   "44"
+  ],
+  [
+   "sections/sec6_discussion.tex",
+   7,
+   "swe-runs-workers-equal",
+   "3"
   ],
   [
    "sections/sec6_discussion.tex",
@@ -1325,6 +1457,24 @@
    35,
    "rating-paths-gap-pct",
    "12.5"
+  ],
+  [
+   "sections/sec8_conclusion.tex",
+   17,
+   "gen-peak-ratio-min-1d",
+   "1.8"
+  ],
+  [
+   "sections/sec8_conclusion.tex",
+   17,
+   "gen-fast-ratio-min",
+   "2.8"
+  ],
+  [
+   "sections/sec8_conclusion.tex",
+   17,
+   "gen-fast-ratio-max",
+   "4.7"
   ]
  ],
  "macros_undefined": [],
@@ -1357,7 +1507,7 @@
    "sections/sec3_lesson1.tex",
    39,
    "24",
-   "Within MLPerf, the predictive and generative generations have so far renewed at a similar pace, and Gen~III is still too new to measure. Cou"
+   "In Closed datacenter Inference, the predictive and generative generations show no statistically distinguishable difference in renewal pace i"
   ],
   [
    "sections/sec3_lesson2.tex",
@@ -1393,7 +1543,7 @@
    "sections/sec5a_findings.tex",
    27,
    "100",
-   "Fast replies cost some models far more throughput than others. Interpolated on log-log axes at 100 tokens per second per user (dotted lines)"
+   "Fast replies cost some models far more throughput than others. At 100 tokens per second per user (dotted lines), one of the per-user targets"
   ],
   [
    "artifact/tables/tab01_generations/table_generations.tex",
@@ -1966,12 +2116,6 @@
   ],
   [
    "sections/sec1_intro.tex",
-   59,
-   "one",
-   "First, we characterize nearly eight years of MLPerf's published results (Section~\\ref{sec:corpus}) and draw four lessons, each testing an as"
-  ],
-  [
-   "sections/sec1_intro.tex",
    70,
    "Third",
    "Third, we report the first two releases of Endpoints results, \\val{ep-curves} load curves with \\val{ep-points} load points, and measure how "
@@ -2176,6 +2320,12 @@
   ],
   [
    "sections/sec2_corpus.tex",
+   95,
+   "one",
+   "\\label{sec:corpus-contents}Hardware alone does not set a result, since the same accelerator gives different results in different hands. We g"
+  ],
+  [
+   "sections/sec2_corpus.tex",
    98,
    "one",
    "Alongside those disclosures, Inference makes results comparable with one measurement design, set in 2019. The Closed division fixes the refe"
@@ -2340,29 +2490,29 @@
    "sections/sec3_lesson1.tex",
    39,
    "half",
-   "Within MLPerf, the predictive and generative generations have so far renewed at a similar pace, and Gen~III is still too new to measure. Cou"
+   "In Closed datacenter Inference, the predictive and generative generations show no statistically distinguishable difference in renewal pace i"
   ],
   [
    "sections/sec3_lesson1.tex",
    39,
    "half",
-   "Within MLPerf, the predictive and generative generations have so far renewed at a similar pace, and Gen~III is still too new to measure. Cou"
+   "In Closed datacenter Inference, the predictive and generative generations show no statistically distinguishable difference in renewal pace i"
   ],
   [
    "sections/sec3_lesson1.tex",
-   50,
+   51,
    "two",
    "\\textbf{Takeaway.} Models now turn over in two to two and a half years, faster than any SPEC or TPC benchmark family, so the workloads a sys"
   ],
   [
    "sections/sec3_lesson1.tex",
-   50,
+   51,
    "two",
    "\\textbf{Takeaway.} Models now turn over in two to two and a half years, faster than any SPEC or TPC benchmark family, so the workloads a sys"
   ],
   [
    "sections/sec3_lesson1.tex",
-   50,
+   51,
    "half",
    "\\textbf{Takeaway.} Models now turn over in two to two and a half years, faster than any SPEC or TPC benchmark family, so the workloads a sys"
   ],
@@ -2407,12 +2557,6 @@
    14,
    "eight",
    "\\caption{The median Inference system never grew past one eight-accelerator server, while the largest reached \\val{inf-max-system-accelerator"
-  ],
-  [
-   "sections/sec3_lesson3.tex",
-   21,
-   "one",
-   "\\caption{Endpoints times the whole service from a client outside it, where Inference timed the work inside one server. Left, LoadGen runs in"
   ],
   [
    "sections/sec3_lesson3.tex",
@@ -2670,19 +2814,13 @@
    "sections/sec5a_findings.tex",
    27,
    "one",
-   "Fast replies cost some models far more throughput than others. Interpolated on log-log axes at 100 tokens per second per user (dotted lines)"
-  ],
-  [
-   "sections/sec5a_findings.tex",
-   27,
-   "five",
-   "Fast replies cost some models far more throughput than others. Interpolated on log-log axes at 100 tokens per second per user (dotted lines)"
+   "Fast replies cost some models far more throughput than others. At 100 tokens per second per user (dotted lines), one of the per-user targets"
   ],
   [
    "sections/sec5a_findings.tex",
    27,
    "one",
-   "Fast replies cost some models far more throughput than others. Interpolated on log-log axes at 100 tokens per second per user (dotted lines)"
+   "Fast replies cost some models far more throughput than others. At 100 tokens per second per user (dotted lines), one of the per-user targets"
   ],
   [
    "sections/sec5a_findings.tex",
@@ -2759,26 +2897,20 @@
   [
    "sections/sec5a_findings.tex",
    42,
-   "three",
-   "Holding concurrency and three declared settings fixed locates the gain. At \\val{matched-config-points} matched load points where both curves"
+   "one",
+   "A comparison we added after the planned tests pairs load points at equal concurrency instead of equal per-user rate. At the \\val{matched-con"
+  ],
+  [
+   "sections/sec5a_findings.tex",
+   42,
+   "half",
+   "A comparison we added after the planned tests pairs load points at equal concurrency instead of equal per-user rate. At the \\val{matched-con"
   ],
   [
    "sections/sec5a_findings.tex",
    42,
    "one",
-   "Holding concurrency and three declared settings fixed locates the gain. At \\val{matched-config-points} matched load points where both curves"
-  ],
-  [
-   "sections/sec5a_findings.tex",
-   42,
-   "two",
-   "Holding concurrency and three declared settings fixed locates the gain. At \\val{matched-config-points} matched load points where both curves"
-  ],
-  [
-   "sections/sec5a_findings.tex",
-   42,
-   "one",
-   "Holding concurrency and three declared settings fixed locates the gain. At \\val{matched-config-points} matched load points where both curves"
+   "A comparison we added after the planned tests pairs load points at equal concurrency instead of equal per-user rate. At the \\val{matched-con"
   ],
   [
    "sections/sec5b_findings.tex",
@@ -2892,7 +3024,19 @@
    "sections/sec6_discussion.tex",
    7,
    "two",
-   "A token counts the same whether a small or a large model produced it, even when the two resolve different shares of tasks. For the separate "
+   "A token counts the same whether a small or a large model produced it, even when the two resolve different shares of tasks. The separate SWE-"
+  ],
+  [
+   "sections/sec6_discussion.tex",
+   7,
+   "one",
+   "A token counts the same whether a small or a large model produced it, even when the two resolve different shares of tasks. The separate SWE-"
+  ],
+  [
+   "sections/sec6_discussion.tex",
+   7,
+   "one",
+   "A token counts the same whether a small or a large model produced it, even when the two resolve different shares of tasks. The separate SWE-"
   ],
   [
    "sections/sec6_discussion.tex",
@@ -3005,6 +3149,18 @@
   [
    "sections/sec8_conclusion.tex",
    15,
+   "two",
+   "Each generation of AI serving has moved the work that sets performance farther from the accelerator, from a batch of independent queries, to"
+  ],
+  [
+   "sections/sec8_conclusion.tex",
+   15,
+   "one",
+   "Each generation of AI serving has moved the work that sets performance farther from the accelerator, from a batch of independent queries, to"
+  ],
+  [
+   "sections/sec8_conclusion.tex",
+   15,
    "one",
    "Each generation of AI serving has moved the work that sets performance farther from the accelerator, from a batch of independent queries, to"
   ],
@@ -3012,25 +3168,13 @@
    "sections/sec8_conclusion.tex",
    17,
    "two",
-   "The first two Endpoints releases show what a result timed at the client and reported as a curve reveals. One submitter's newer platform, whi"
+   "The first two Endpoints releases show what a result timed at the client and reported as a curve reveals. In v1.0, one submitter's newer plat"
   ],
   [
    "sections/sec8_conclusion.tex",
    17,
-   "One",
-   "The first two Endpoints releases show what a result timed at the client and reported as a curve reveals. One submitter's newer platform, whi"
-  ],
-  [
-   "sections/sec8_conclusion.tex",
-   17,
-   "three",
-   "The first two Endpoints releases show what a result timed at the client and reported as a curve reveals. One submitter's newer platform, whi"
-  ],
-  [
-   "sections/sec8_conclusion.tex",
-   17,
-   "five",
-   "The first two Endpoints releases show what a result timed at the client and reported as a curve reveals. One submitter's newer platform, whi"
+   "one",
+   "The first two Endpoints releases show what a result timed at the client and reported as a curve reveals. In v1.0, one submitter's newer plat"
   ],
   [
    "artifact/tables/tab01_generations/table_generations.tex",
@@ -3314,37 +3458,37 @@
    "sections/sec5a_findings.tex",
    27,
    "35B",
-   "Fast replies cost some models far more throughput than others. Interpolated on log-log axes at 100 tokens per second per user (dotted lines)"
+   "Fast replies cost some models far more throughput than others. At 100 tokens per second per user (dotted lines), one of the per-user targets"
   ],
   [
    "sections/sec5a_findings.tex",
    42,
    "3B",
-   "Holding concurrency and three declared settings fixed locates the gain. At \\val{matched-config-points} matched load points where both curves"
+   "A comparison we added after the planned tests pairs load points at equal concurrency instead of equal per-user rate. At the \\val{matched-con"
   ],
   [
    "sections/sec5a_findings.tex",
    42,
    "35B",
-   "Holding concurrency and three declared settings fixed locates the gain. At \\val{matched-config-points} matched load points where both curves"
+   "A comparison we added after the planned tests pairs load points at equal concurrency instead of equal per-user rate. At the \\val{matched-con"
   ],
   [
    "sections/sec5a_findings.tex",
    42,
    "104B",
-   "Holding concurrency and three declared settings fixed locates the gain. At \\val{matched-config-points} matched load points where both curves"
+   "A comparison we added after the planned tests pairs load points at equal concurrency instead of equal per-user rate. At the \\val{matched-con"
   ],
   [
-   "sections/sec6_discussion.tex",
-   7,
-   "552B",
-   "A token counts the same whether a small or a large model produced it, even when the two resolve different shares of tasks. For the separate "
+   "sections/sec5a_findings.tex",
+   42,
+   "35B",
+   "A comparison we added after the planned tests pairs load points at equal concurrency instead of equal per-user rate. At the \\val{matched-con"
   ],
   [
    "sections/sec6_discussion.tex",
    7,
    "35B",
-   "A token counts the same whether a small or a large model produced it, even when the two resolve different shares of tasks. For the separate "
+   "A token counts the same whether a small or a large model produced it, even when the two resolve different shares of tasks. The separate SWE-"
   ],
   [
    "sections/sec7_related.tex",
@@ -3453,6 +3597,16 @@
   [
    "sections/sec1_intro.tex",
    59,
+   "v2"
+  ],
+  [
+   "sections/sec1_intro.tex",
+   59,
+   "v4"
+  ],
+  [
+   "sections/sec1_intro.tex",
+   59,
    "v5"
   ],
   [
@@ -3464,6 +3618,11 @@
    "sections/sec1_intro.tex",
    64,
    "v0"
+  ],
+  [
+   "sections/sec1_intro.tex",
+   64,
+   "v1"
   ],
   [
    "sections/sec1_intro.tex",
@@ -3629,6 +3788,26 @@
    "sections/sec3_lesson1.tex",
    47,
    "b"
+  ],
+  [
+   "sections/sec3_lesson1.tex",
+   47,
+   "v5"
+  ],
+  [
+   "sections/sec3_lesson1.tex",
+   47,
+   "v5"
+  ],
+  [
+   "sections/sec3_lesson1.tex",
+   47,
+   "v5"
+  ],
+  [
+   "sections/sec3_lesson1.tex",
+   47,
+   "v5"
   ],
   [
    "sections/sec3_lesson2.tex",
@@ -4249,6 +4428,11 @@
    "sections/sec8_conclusion.tex",
    15,
    "v5"
+  ],
+  [
+   "sections/sec8_conclusion.tex",
+   17,
+   "v1"
   ],
   [
    "artifact/tables/tab01_generations/table_generations.tex",

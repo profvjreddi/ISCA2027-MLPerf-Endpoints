@@ -137,6 +137,8 @@ It holds for the three 552B curves on Acc-1 and Acc-2. H3-scratch: the control r
 [0.85, 1.05] (held); the 552B range does not lie in [0.35, 0.80] (not held, 0.831). Q90 exceeds 1
 on 112 of 137 points [`Q90_above_1_points`] (p90 TPOT is slower than the whole-turn average), so `tps_per_user` and
 `e2e_avg_interactivity` disagree in both directions.
+`H3_counts` (added 2026-12-05, audit finding H15) holds the counts the paper prints: 3 of the 4 552B
+multi-turn curves below the 0.80 bound, controls held.
 
 Post-hoc, not pre-registered [`Q_decomposition_post_hoc`, `x_vs_client_token_rate_max_abs_rel_diff`]:
 the published scalar equals total output tokens over summed `latency.total` exactly (relative
