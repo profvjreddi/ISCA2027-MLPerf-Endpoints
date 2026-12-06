@@ -7,9 +7,9 @@ records:
     path: artifact/figures/fig07_endpoints_config/plot.py
     sha256: 945fc491ebb0e49f07cd8753caf5e4122528ca269f37ae42f2708fde5d0bebd0
   command: cd artifact/figures/fig07_endpoints_config && python3 plot.py
-  generated_utc: '2026-12-06T16:23:32+00:00'
+  generated_utc: '2026-12-06T16:26:32+00:00'
   git:
-    commit: 08528373c8a8c642f6a02b1ac900fe1f061b9c7d
+    commit: f49826e79e9abc622b48d074090b43b35c60f5ed
     dirty: true
   python: 3.14.3
   packages:
@@ -22,34 +22,34 @@ records:
   results_read:
   - unit: endpoints
     path: artifact/analyses/endpoints/results.json
-    sha256: 1408f76c0426cb30da15dfc9afc976d90d17a85bd724e82b07eeb4c0d246c4ff
+    sha256: 7ffede595567c988a2ebb31b3be771be268966b463d4ec95e5d51e6a0181b574
     keys_read:
     - display_names
     - table2_rows
   - unit: findings-curves
     path: artifact/analyses/findings-curves/results.json
-    sha256: 17109dba4fb8b3caa609b18776e492ddb81a433fa262cc05fa9580a750fb231a
+    sha256: d55eeda09118ad9b91c7f00d71feebdcbfb6a79f63cb24c7a421ca7b01056b38
     keys_read:
     - e2_figb_curve
     - fig6b_series
   - unit: pools_inuse
     path: artifact/analyses/pools_inuse/results.json
-    sha256: 1223e6afab9929d70e81e0a7f88f8c6df76738274f398cb0e7544f4916726e51
+    sha256: a18ade810a98b21bfd7e5bf80d0b47b3bf2ac196bd3d5b81dd5d2120a9357b72
     keys_read:
     - fig7_curve_points
   analysis_units:
   - unit: endpoints
     via: script reads artifact/analyses/endpoints/results.json
     ledger: artifact/analyses/endpoints/inputs.json
-    ledger_sha256: bc385f9518cf2ac2804ac4d2ca4d642e3c997d2cfce38bb02fa9a422b46dc6eb
+    ledger_sha256: 65e12a2f6d20a9aa8a35e9436dcdba55cbe1f2c7f04bfd8f3a4e6d3fba1d4463
   - unit: findings-curves
     via: script reads artifact/analyses/findings-curves/results.json
     ledger: artifact/analyses/findings-curves/inputs.json
-    ledger_sha256: 67746cf831225c7dbe46b63941d4f826f6c87b7e89e74010dc9a2c97a43478fe
+    ledger_sha256: 0daa489ef1f6e6ca6b0fac976f2984a8230e8eafd03567e399e28d02e15b05f2
   - unit: pools_inuse
     via: script reads artifact/analyses/pools_inuse/results.json
     ledger: artifact/analyses/pools_inuse/inputs.json
-    ledger_sha256: 668c73260186530bfee8b5cbb856d49f7592f3beb0bd3d30d1fefd72eaea0ac0
+    ledger_sha256: e45dc21876988a86ca6bfb64d209bdd5d13b4ad13712c7c43f37ca1e50a87aa1
   raw_inputs_count: 2655
   raw_inputs:
   - path: data/raw/endpoints/agentic_specs/endpoints_10_Agentic_Inference_README.md
