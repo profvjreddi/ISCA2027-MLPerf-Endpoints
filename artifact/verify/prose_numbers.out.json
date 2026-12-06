@@ -1376,6 +1376,18 @@
   ],
   [
    "sections/sec6_discussion.tex",
+   7,
+   "swe-runs-all",
+   "48"
+  ],
+  [
+   "sections/sec6_discussion.tex",
+   7,
+   "swe-runs-workers-set",
+   "44"
+  ],
+  [
+   "sections/sec6_discussion.tex",
    12,
    "gen-per-kw-peak-ratio-min",
    "1.1"
@@ -1489,7 +1501,7 @@
    "sections/sec3_lesson1.tex",
    39,
    "24",
-   "In Closed datacenter Inference, the predictive and generative generations show no measurable difference in renewal pace so far, and Gen~III "
+   "In Closed datacenter Inference, the predictive and generative generations show no statistically distinguishable difference in renewal pace i"
   ],
   [
    "sections/sec3_lesson2.tex",
@@ -1525,7 +1537,7 @@
    "sections/sec5a_findings.tex",
    27,
    "100",
-   "Fast replies cost some models far more throughput than others. Interpolated on log-log axes at 100 tokens per second per user (dotted lines)"
+   "Fast replies cost some models far more throughput than others. At 100 tokens per second per user (dotted lines), one of the per-user targets"
   ],
   [
    "artifact/tables/tab01_generations/table_generations.tex",
@@ -2304,7 +2316,7 @@
    "sections/sec2_corpus.tex",
    95,
    "one",
-   "\\label{sec:corpus-contents}Hardware alone does not set a result, since the same accelerator gives different results in different hands. Amon"
+   "\\label{sec:corpus-contents}Hardware alone does not set a result, since the same accelerator gives different results in different hands. We g"
   ],
   [
    "sections/sec2_corpus.tex",
@@ -2472,13 +2484,13 @@
    "sections/sec3_lesson1.tex",
    39,
    "half",
-   "In Closed datacenter Inference, the predictive and generative generations show no measurable difference in renewal pace so far, and Gen~III "
+   "In Closed datacenter Inference, the predictive and generative generations show no statistically distinguishable difference in renewal pace i"
   ],
   [
    "sections/sec3_lesson1.tex",
    39,
    "half",
-   "In Closed datacenter Inference, the predictive and generative generations show no measurable difference in renewal pace so far, and Gen~III "
+   "In Closed datacenter Inference, the predictive and generative generations show no statistically distinguishable difference in renewal pace i"
   ],
   [
    "sections/sec3_lesson1.tex",
@@ -2796,13 +2808,13 @@
    "sections/sec5a_findings.tex",
    27,
    "one",
-   "Fast replies cost some models far more throughput than others. Interpolated on log-log axes at 100 tokens per second per user (dotted lines)"
+   "Fast replies cost some models far more throughput than others. At 100 tokens per second per user (dotted lines), one of the per-user targets"
   ],
   [
    "sections/sec5a_findings.tex",
    27,
    "one",
-   "Fast replies cost some models far more throughput than others. Interpolated on log-log axes at 100 tokens per second per user (dotted lines)"
+   "Fast replies cost some models far more throughput than others. At 100 tokens per second per user (dotted lines), one of the per-user targets"
   ],
   [
    "sections/sec5a_findings.tex",
@@ -2879,32 +2891,20 @@
   [
    "sections/sec5a_findings.tex",
    42,
-   "three",
-   "A comparison we added after the planned tests shows that holding concurrency and three declared settings fixed shrinks the gain. At \\val{mat"
-  ],
-  [
-   "sections/sec5a_findings.tex",
-   42,
    "one",
-   "A comparison we added after the planned tests shows that holding concurrency and three declared settings fixed shrinks the gain. At \\val{mat"
-  ],
-  [
-   "sections/sec5a_findings.tex",
-   42,
-   "two",
-   "A comparison we added after the planned tests shows that holding concurrency and three declared settings fixed shrinks the gain. At \\val{mat"
+   "A comparison we added after the planned tests pairs load points at equal concurrency instead of equal per-user rate. At the \\val{matched-con"
   ],
   [
    "sections/sec5a_findings.tex",
    42,
    "half",
-   "A comparison we added after the planned tests shows that holding concurrency and three declared settings fixed shrinks the gain. At \\val{mat"
+   "A comparison we added after the planned tests pairs load points at equal concurrency instead of equal per-user rate. At the \\val{matched-con"
   ],
   [
    "sections/sec5a_findings.tex",
    42,
    "one",
-   "A comparison we added after the planned tests shows that holding concurrency and three declared settings fixed shrinks the gain. At \\val{mat"
+   "A comparison we added after the planned tests pairs load points at equal concurrency instead of equal per-user rate. At the \\val{matched-con"
   ],
   [
    "sections/sec5b_findings.tex",
@@ -3452,31 +3452,31 @@
    "sections/sec5a_findings.tex",
    27,
    "35B",
-   "Fast replies cost some models far more throughput than others. Interpolated on log-log axes at 100 tokens per second per user (dotted lines)"
+   "Fast replies cost some models far more throughput than others. At 100 tokens per second per user (dotted lines), one of the per-user targets"
   ],
   [
    "sections/sec5a_findings.tex",
    42,
    "3B",
-   "A comparison we added after the planned tests shows that holding concurrency and three declared settings fixed shrinks the gain. At \\val{mat"
+   "A comparison we added after the planned tests pairs load points at equal concurrency instead of equal per-user rate. At the \\val{matched-con"
   ],
   [
    "sections/sec5a_findings.tex",
    42,
    "35B",
-   "A comparison we added after the planned tests shows that holding concurrency and three declared settings fixed shrinks the gain. At \\val{mat"
+   "A comparison we added after the planned tests pairs load points at equal concurrency instead of equal per-user rate. At the \\val{matched-con"
   ],
   [
    "sections/sec5a_findings.tex",
    42,
    "104B",
-   "A comparison we added after the planned tests shows that holding concurrency and three declared settings fixed shrinks the gain. At \\val{mat"
+   "A comparison we added after the planned tests pairs load points at equal concurrency instead of equal per-user rate. At the \\val{matched-con"
   ],
   [
    "sections/sec5a_findings.tex",
    42,
    "35B",
-   "A comparison we added after the planned tests shows that holding concurrency and three declared settings fixed shrinks the gain. At \\val{mat"
+   "A comparison we added after the planned tests pairs load points at equal concurrency instead of equal per-user rate. At the \\val{matched-con"
   ],
   [
    "sections/sec6_discussion.tex",
@@ -3587,6 +3587,16 @@
    "sections/sec1_intro.tex",
    54,
    "Gen III"
+  ],
+  [
+   "sections/sec1_intro.tex",
+   59,
+   "v2"
+  ],
+  [
+   "sections/sec1_intro.tex",
+   59,
+   "v4"
   ],
   [
    "sections/sec1_intro.tex",
@@ -3772,6 +3782,11 @@
    "sections/sec3_lesson1.tex",
    47,
    "b"
+  ],
+  [
+   "sections/sec3_lesson1.tex",
+   47,
+   "v5"
   ],
   [
    "sections/sec3_lesson1.tex",

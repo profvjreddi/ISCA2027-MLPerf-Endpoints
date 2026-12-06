@@ -4,11 +4,11 @@ meta:
   matching_rule: printed value p with d decimals matches f(v) within 0.5*10^-d, f in {v, 100v, v/1000, 1000v, 100(v-1), 100(1-v)}
     (each match names its transform); paragraph pointers first, then every key of the units the file cites
   claims: 73
-  numbers: 261
+  numbers: 263
   numbers_matched_in_paragraph_pointers: 18
   numbers_matched_in_file_units: 0
   numbers_unmatched_discriminating: 0
-  numbers_from_registry: 243
+  numbers_from_registry: 245
   numbers_from_registry_unit_not_in_paragraph_pointers: 5
   macros_undefined: 0
 units:
@@ -18381,9 +18381,9 @@ units:
     method: artifact/analyses/suites_state/METHOD.md
   swebench_provenance:
     results: artifact/analyses/swebench_provenance/results.json
-    results_values_sha256: 7220e8afd25a574f712ee7306898b5c95db278460b59d7ca1c4fe79495ad38db
+    results_values_sha256: 743125cded94a917732527701e4232285eaffcbca4d747c62afc3e54dd6d3a0d
     script: artifact/analyses/swebench_provenance/analysis.py
-    script_sha256: aeab537d32457565505ccb073f3431df24641398f1d98b57b22f34c6befdde68
+    script_sha256: af9a2933f65d430377b3ffd743ee9174dc7dc80a68d55555ab19d53a43ef71b4
     raw_inputs:
       data/raw/client/MLPerf_Client_Rules.md: 3c99c2a6fa80e2ba3a3a927138a9c485ad7f4de4e41a2cdce7861ca0b2b096d5
       data/raw/client/da_agent_scenario.json: 57488913c53387c0b90ab17f636fb915ecf1cdf8f2ba9bc6393528cb0a27b7f4
@@ -18485,16 +18485,24 @@ units:
       : 15485a7eaf56ad0f7a8da5744ea9f2e5464869425ea82752022e54b078d1b24d
       ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.kimi-k3.mlperf_agentic_inference_dataset.1/results/GB300-NVL72_GB300-288GB_aarch64x32_TRTLLM-Dynamo/kimi-k3/r13/accuracy_results.json
       : 95bf5c755b0675f4b330eb7888a395a5b6ea7411afb17aa696ab64e76d8c70f3
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.kimi-k3.mlperf_agentic_inference_dataset.1/results/GB300-NVL72_GB300-288GB_aarch64x32_TRTLLM-Dynamo/kimi-k3/r13/config.yaml
+      : 0ca04c304108d054c66d320a2d71e5d684129960470a3d3764ba81c2c872f2cb
       ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.kimi-k3.mlperf_agentic_inference_dataset.1/results/GB300-NVL72_GB300-288GB_aarch64x32_TRTLLM-Dynamo/kimi-k3/r16/accuracy_results.json
       : 60c85c3d08a4b153b79cbdff066852027ed613e24429f06e330edee7d8867a3f
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.kimi-k3.mlperf_agentic_inference_dataset.1/results/GB300-NVL72_GB300-288GB_aarch64x32_TRTLLM-Dynamo/kimi-k3/r16/config.yaml
+      : 526ab6ae525fd7a93cb7c40df666f7db24215181a2404ad7892701c97d341904
       ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.kimi-k3.mlperf_agentic_inference_dataset.1/results/GB300-NVL72_GB300-288GB_aarch64x32_TRTLLM-Dynamo/kimi-k3/r24/accuracy_results.json
       : 8091e9eeb38a5141886ac69a6d411df8ec727ade34c46db8fc534a4829f8a0a0
       ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.kimi-k3.mlperf_agentic_inference_dataset.1/results/GB300-NVL72_GB300-288GB_aarch64x32_TRTLLM-Dynamo/kimi-k3/r32/accuracy_results.json
       : 9889c931fe71d1ea13399e1b88d752dd1effd27a0fab94dd936203bdd92b3a89
       ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.kimi-k3.mlperf_agentic_inference_dataset.1/results/GB300-NVL72_GB300-288GB_aarch64x32_TRTLLM-Dynamo/kimi-k3/r448/accuracy_results.json
       : 38a46de87e943f89ca77aa8730f6eabedd8a317892f050fae98229d56ad35311
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.kimi-k3.mlperf_agentic_inference_dataset.1/results/GB300-NVL72_GB300-288GB_aarch64x32_TRTLLM-Dynamo/kimi-k3/r448/config.yaml
+      : 6100a9a625b736e5ae5cd9849c3ac7067434042bfb253d1fb02647f806f36f12
       ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.kimi-k3.mlperf_agentic_inference_dataset.1/results/GB300-NVL72_GB300-288GB_aarch64x32_TRTLLM-Dynamo/kimi-k3/r48/accuracy_results.json
       : 3306002f51a6506d29a06c233b3a70e163e7c9f0314551cb9f0cf6794b008a4e
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.kimi-k3.mlperf_agentic_inference_dataset.1/results/GB300-NVL72_GB300-288GB_aarch64x32_TRTLLM-Dynamo/kimi-k3/r48/config.yaml
+      : bd76d551d10b8bfd342f341293ac4c956ace521a8648e3a83d6bd18097280af5
       ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.kimi-k3.mlperf_agentic_inference_dataset.1/results/GB300-NVL72_GB300-288GB_aarch64x32_TRTLLM-Dynamo/kimi-k3/r64/accuracy_results.json
       : fe0250b9bf174b9908a561ebb6ceca0abfc493fe3c699686ac85b50cfbf7df70
       ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.kimi-k3.mlperf_agentic_inference_dataset.1/results/GB300-NVL72_GB300-288GB_aarch64x32_TRTLLM-Dynamo/kimi-k3/r640/accuracy_results.json
@@ -18567,18 +18575,26 @@ units:
       : 190c04bb5b528d9d98d128c4d71db130b93da3a81d5cdcae6fd4cdabc9e6e54d
       ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Intel/1.0.0.qwen3_6-35b-a3b.agentic_combined.1/results/1-node-2S-GNR_128C/qwen3_6-35b-a3b/r12/accuracy_results.json
       : 44a31aa1b0caf0e9184c9ca18f987ecd0995bec89574edf533e9c4fdad514c3c
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Intel/1.0.0.qwen3_6-35b-a3b.agentic_combined.1/results/1-node-2S-GNR_128C/qwen3_6-35b-a3b/r12/config.yaml
+      : cadd08534f8e6eaca622dabf4688b6746caff14d238d5a95537ce5fe1915837c
       ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Intel/1.0.0.qwen3_6-35b-a3b.agentic_combined.1/results/1-node-2S-GNR_128C/qwen3_6-35b-a3b/r128/accuracy_results.json
       : f8135d904d6c9394d6e775fa722a158a028d601f6e56c3853b0ebb0e483c059a
       ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Intel/1.0.0.qwen3_6-35b-a3b.agentic_combined.1/results/1-node-2S-GNR_128C/qwen3_6-35b-a3b/r16/accuracy_results.json
       : 568c6a5ec284ba6c9880c1113cb2e4b03f7cdbce8dad8943694cfc3f88272f5a
       ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Intel/1.0.0.qwen3_6-35b-a3b.agentic_combined.1/results/1-node-2S-GNR_128C/qwen3_6-35b-a3b/r256/accuracy_results.json
       : 3c05d9d1ce8c7e9c188a7d79689b4ed083bee42ee649d13b067e7efea20e4937
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Intel/1.0.0.qwen3_6-35b-a3b.agentic_combined.1/results/1-node-2S-GNR_128C/qwen3_6-35b-a3b/r256/config.yaml
+      : ad77a5c3af6e1b4d7f2a3ae819fcea1b1191393cef7926e7bee9d2be12c52b39
       ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Intel/1.0.0.qwen3_6-35b-a3b.agentic_combined.1/results/1-node-2S-GNR_128C/qwen3_6-35b-a3b/r32/accuracy_results.json
       : 75302f557f4327cf7bf162d28a9d9495656cb14882131e304e97487488f8b7ff
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Intel/1.0.0.qwen3_6-35b-a3b.agentic_combined.1/results/1-node-2S-GNR_128C/qwen3_6-35b-a3b/r32/config.yaml
+      : d9999ed2a323bdd17d4e3021ee53f2d9c9ef7eb5e2b99ecbdf6f96b0fa18b7fc
       ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Intel/1.0.0.qwen3_6-35b-a3b.agentic_combined.1/results/1-node-2S-GNR_128C/qwen3_6-35b-a3b/r64/accuracy_results.json
       : 5b02bd3c3b976b2449ac28a32910ed1681b15b61bfea76d4f93ffd4b64f2b6eb
       ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Intel/1.0.0.qwen3_6-35b-a3b.agentic_combined.1/results/1-node-2S-GNR_128C/qwen3_6-35b-a3b/r8/accuracy_results.json
       : 189437b7d99936aca302f01cb4006deed8588d234def4f56a21e0e3d9305fcce
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Intel/1.0.0.qwen3_6-35b-a3b.agentic_combined.1/results/1-node-2S-GNR_128C/qwen3_6-35b-a3b/r8/config.yaml
+      : 4188bfaddd5be3ceb02f1e8bcc37a747c4e419418e77fae15f2f667ead70f612
       ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.1/docs/dataset.md
       : 2b1d5aae8e786a8ae1fc8d3eefb9e75ace5b734533d209b85f7e56bd55613e26
       ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.1/results/NVIDIA_GB300_NVL72_(4-GPU_SUT)/deepseek-v4_1-flash/r1024/accuracy_results.json
@@ -18639,12 +18655,18 @@ units:
       : d7f3d067f414f0727e2343031fcb4ac7c0b36447da029ee987ef23261c22c515
       ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.kimi-k3.agentic_combined.1/results/NVIDIA_GB300_NVL72_(TRT-LLM_+_Dynamo)/kimi-k3/r1024/accuracy_results.json
       : c5f24d2f2c16f6f586688eb17a65155a3b3ccd02d7c470107c8764f2e7aadf8a
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.kimi-k3.agentic_combined.1/results/NVIDIA_GB300_NVL72_(TRT-LLM_+_Dynamo)/kimi-k3/r1024/config.yaml
+      : 0f2aed5495929acafcd131844cbacaa178254a5f55813dd01fac6d2ac71b3527
       ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.kimi-k3.agentic_combined.1/results/NVIDIA_GB300_NVL72_(TRT-LLM_+_Dynamo)/kimi-k3/r12/accuracy_results.json
       : 29e6782a9e9995198eddc317e9c228b34e54552e43bc573582c911b8b7835851
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.kimi-k3.agentic_combined.1/results/NVIDIA_GB300_NVL72_(TRT-LLM_+_Dynamo)/kimi-k3/r12/config.yaml
+      : 005a116ac6af0ee67b70df31f2a4b77ebbdf4ef7fb536fb07cc7edb5542ec515
       ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.kimi-k3.agentic_combined.1/results/NVIDIA_GB300_NVL72_(TRT-LLM_+_Dynamo)/kimi-k3/r13/accuracy_results.json
       : 998ec421ea05fa07b1fea653e9c4bd61e91147c982c45af159cbc147e6f5401d
       ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.kimi-k3.agentic_combined.1/results/NVIDIA_GB300_NVL72_(TRT-LLM_+_Dynamo)/kimi-k3/r16/accuracy_results.json
       : 0df2a1f4438ef55ab51923a80ff862bdb5f248af41a9a228fed8112cb44c4686
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.kimi-k3.agentic_combined.1/results/NVIDIA_GB300_NVL72_(TRT-LLM_+_Dynamo)/kimi-k3/r16/config.yaml
+      : e79333b8759bb7b1d3cf5e959a8227fcff87e338dc8f98d0fc20c96246410414
       ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.kimi-k3.agentic_combined.1/results/NVIDIA_GB300_NVL72_(TRT-LLM_+_Dynamo)/kimi-k3/r192/accuracy_results.json
       : bddd9eb92eeab63f354c23245959789acc060ce0a4429398761dfa0b828ed8bc
       ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.kimi-k3.agentic_combined.1/results/NVIDIA_GB300_NVL72_(TRT-LLM_+_Dynamo)/kimi-k3/r24/accuracy_results.json
@@ -18653,6 +18675,8 @@ units:
       : a15f04fd23a68aef7aad5b7e229263830c69a3b06be175b0bb3dbf6b1e7efc86
       ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.kimi-k3.agentic_combined.1/results/NVIDIA_GB300_NVL72_(TRT-LLM_+_Dynamo)/kimi-k3/r32/accuracy_results.json
       : 816cc96d735c8974da639feb3d8c63413815db5ca3c93d5f4d785008a9f41deb
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.kimi-k3.agentic_combined.1/results/NVIDIA_GB300_NVL72_(TRT-LLM_+_Dynamo)/kimi-k3/r32/config.yaml
+      : 0dab1838b886f73cb1cbaaed041167f8455c9e5c96be3fbea8f1f06c0aa43f46
       ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.kimi-k3.agentic_combined.1/results/NVIDIA_GB300_NVL72_(TRT-LLM_+_Dynamo)/kimi-k3/r384/accuracy_results.json
       : d51ffa8bf03304d634a3b035a87b824993da123d4305c74a8f00815b088f0206
       ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.kimi-k3.agentic_combined.1/results/NVIDIA_GB300_NVL72_(TRT-LLM_+_Dynamo)/kimi-k3/r448/accuracy_results.json
@@ -18673,12 +18697,18 @@ units:
       : 7f45e21ab6b3e2e4f54032f9b3ccbbd3112f20753f334762993f5125a80f17a5
       ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.kimi-k3.agentic_combined.2/results/NVIDIA_Vera_Rubin_NVL72_(TRT-LLM_+_Dynamo)/kimi-k3/r15/accuracy_results.json
       : 9ba0fa64cfc19049b7a34ec0b5533352730ef8083d2d26a71781bd78b5da0221
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.kimi-k3.agentic_combined.2/results/NVIDIA_Vera_Rubin_NVL72_(TRT-LLM_+_Dynamo)/kimi-k3/r15/config.yaml
+      : daa175e924bd5ce46ae236ad8a6938f9c0f39d4b1c67ce125beeb986f1d759c2
       ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.kimi-k3.agentic_combined.2/results/NVIDIA_Vera_Rubin_NVL72_(TRT-LLM_+_Dynamo)/kimi-k3/r1536/accuracy_results.json
       : bd2f75659d37219ad16b59099bd962aad18cc77019dcad1f57440974eaa039e8
       ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.kimi-k3.agentic_combined.2/results/NVIDIA_Vera_Rubin_NVL72_(TRT-LLM_+_Dynamo)/kimi-k3/r18/accuracy_results.json
       : 1478d781cc75a1db4f139e2163c0c47a36eeb72ed1f0033cde4c135d50d40623
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.kimi-k3.agentic_combined.2/results/NVIDIA_Vera_Rubin_NVL72_(TRT-LLM_+_Dynamo)/kimi-k3/r18/config.yaml
+      : a36a1aeeacce8ccb2e5521e8928b146115534b48363a80c2ae2402de5233d3d3
       ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.kimi-k3.agentic_combined.2/results/NVIDIA_Vera_Rubin_NVL72_(TRT-LLM_+_Dynamo)/kimi-k3/r192/accuracy_results.json
       : 464f3ff45fdcda7b791e2304f1db0a1d065182c52492b34a263dc97448d19f93
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.kimi-k3.agentic_combined.2/results/NVIDIA_Vera_Rubin_NVL72_(TRT-LLM_+_Dynamo)/kimi-k3/r192/config.yaml
+      : d1e0e87a85d48cddfcbc9991c7ac2d0601df0eea4af092ed28733a54bb48cced
       ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.kimi-k3.agentic_combined.2/results/NVIDIA_Vera_Rubin_NVL72_(TRT-LLM_+_Dynamo)/kimi-k3/r193/accuracy_results.json
       : de291c10000740ace7ed64d62e380a72f1ddfd956cfebde27e363c36db4eaebd
       ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.kimi-k3.agentic_combined.2/results/NVIDIA_Vera_Rubin_NVL72_(TRT-LLM_+_Dynamo)/kimi-k3/r256/accuracy_results.json
@@ -18695,6 +18725,8 @@ units:
       : d1392a7162d16be6c693d54a023dbb466e648f45d9e8b7af404358ddcac01521
       ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.kimi-k3.agentic_combined.2/results/NVIDIA_Vera_Rubin_NVL72_(TRT-LLM_+_Dynamo)/kimi-k3/r96/accuracy_results.json
       : 0ea70b47517afd61705efe9f051cf5a2ea711e6b30f91b2a81a4990871d158b6
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.kimi-k3.agentic_combined.2/results/NVIDIA_Vera_Rubin_NVL72_(TRT-LLM_+_Dynamo)/kimi-k3/r96/config.yaml
+      : ce34b81e4322309fb2b30fd4970382537df30e5209d86d17926a2713161a81a5
       ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.qwen3_6-35b-a3b.agentic_coding.1/docs/software_disclosure.md
       : 7fbaf93ea348d6c372858e6707104c8e461cfe0c1f5ca752bfd81fab5f396fae
       ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.qwen3_6-35b-a3b.agentic_coding.1/results/NVIDIA_GB300_NVL72_(4-GPU_SUT)/qwen3_6-35b-a3b/r128/accuracy_results.json
@@ -18761,30 +18793,46 @@ units:
       : 07a3b97b0cd1759295e4359646855c643466b8a411582e86b12df283231d7d01
       ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.1/results/HPE_Cray_XD670_(8x_H200-SXM-141GB,_vLLM)/deepseek-v4_1-flash/r32/accuracy_results.json
       : db3cb0d504088b467adba660ee3065e429dbcfcda8378fb5b60a57ce8c158e2c
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.1/results/HPE_Cray_XD670_(8x_H200-SXM-141GB,_vLLM)/deepseek-v4_1-flash/r32/config.yaml
+      : 3fa3560e11bf9c5eb6b6da5c8c5ab5a6549fa1c2c93a78ff5b2b11c7030e11ee
       ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.1/results/HPE_Cray_XD670_(8x_H200-SXM-141GB,_vLLM)/deepseek-v4_1-flash/r384/accuracy_results.json
       : fe562e1ea09522aab7bb2332e27f72eb5dbbed1c48b1bbe2d64b937fe8fba695
       ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.1/results/HPE_Cray_XD670_(8x_H200-SXM-141GB,_vLLM)/deepseek-v4_1-flash/r40/accuracy_results.json
       : bdbc562da068b88c28c82b831ba40912b6a9edbca97c2b9b99d8b04ea87c2323
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.1/results/HPE_Cray_XD670_(8x_H200-SXM-141GB,_vLLM)/deepseek-v4_1-flash/r40/config.yaml
+      : a9050f547f6dc7b4f03fdb69fbe13d2b91f643870b94fd6df0ac690f4278d156
       ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.1/results/HPE_Cray_XD670_(8x_H200-SXM-141GB,_vLLM)/deepseek-v4_1-flash/r512/accuracy_results.json
       : 7aa7f96526418faa0691e591c907678228051bc3f44e495ff2a7a5e4d0d53796
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.1/results/HPE_Cray_XD670_(8x_H200-SXM-141GB,_vLLM)/deepseek-v4_1-flash/r512/config.yaml
+      : a992ebd25247d5a201f90c41b745d84b6e44c34244cd1a85df7f8374c0e72831
       ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.1/results/HPE_Cray_XD670_(8x_H200-SXM-141GB,_vLLM)/deepseek-v4_1-flash/r64/accuracy_results.json
       : 86e27f7d448358004311ed94a1dc6b47a0a4a51fc23607f401d2271eb8c6bd04
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.1/results/HPE_Cray_XD670_(8x_H200-SXM-141GB,_vLLM)/deepseek-v4_1-flash/r64/config.yaml
+      : bed4d9ede2b2c019437295da456d7f3a717cfa9c7248a16c7f60dcbc72b9d432
       ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.1/results/HPE_Cray_XD670_(8x_H200-SXM-141GB,_vLLM)/deepseek-v4_1-flash/r768/accuracy_results.json
       : 64eabcc01cb96695349ac20d8e2c60c8f1523920bb4acf32a5db483b4eafe44c
       ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/NVIDIA/1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.3/results/NVIDIA_Vera_Rubin_NVL72_(4-GPU_SUT)/deepseek-v4_1-flash/r1024/accuracy_results.json
       : 195f99b5cc001dc8c70eeee0f15cca14538c2197d741fa9d8413dcfd9d235c9f
       ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/NVIDIA/1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.3/results/NVIDIA_Vera_Rubin_NVL72_(4-GPU_SUT)/deepseek-v4_1-flash/r128/accuracy_results.json
       : c2b60fff1c26a2309085cc354a43e54fa4298ea89239f4c6d27e41ff92e2cd10
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/NVIDIA/1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.3/results/NVIDIA_Vera_Rubin_NVL72_(4-GPU_SUT)/deepseek-v4_1-flash/r128/config.yaml
+      : c93cc096700590cbf873aaad6fda8f665d7b126185df94a800e438a552c71e8f
       ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/NVIDIA/1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.3/results/NVIDIA_Vera_Rubin_NVL72_(4-GPU_SUT)/deepseek-v4_1-flash/r16/accuracy_results.json
       : 424a019ef27c95c052c7879e9b99a51d3f7fc087410c3d8066148c3656a92254
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/NVIDIA/1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.3/results/NVIDIA_Vera_Rubin_NVL72_(4-GPU_SUT)/deepseek-v4_1-flash/r16/config.yaml
+      : ae3f38c540479b3778cd737fa7d2727e6f2888be20a2ecc846c49475ad3daeb6
       ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/NVIDIA/1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.3/results/NVIDIA_Vera_Rubin_NVL72_(4-GPU_SUT)/deepseek-v4_1-flash/r2048/accuracy_results.json
       : ba68af799335b9c59f02068626757e9848218993fea78a49617d14bc60e20447
       ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/NVIDIA/1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.3/results/NVIDIA_Vera_Rubin_NVL72_(4-GPU_SUT)/deepseek-v4_1-flash/r24/accuracy_results.json
       : 6aa4233c8db7614c5d06ff1822defea5846a97646ecb919c2a963c24e5e336e1
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/NVIDIA/1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.3/results/NVIDIA_Vera_Rubin_NVL72_(4-GPU_SUT)/deepseek-v4_1-flash/r24/config.yaml
+      : 5a48a2d6ea10c0377a2063eac74b535166a29c0610f5c6f7d177d753d9cab578
       ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/NVIDIA/1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.3/results/NVIDIA_Vera_Rubin_NVL72_(4-GPU_SUT)/deepseek-v4_1-flash/r256/accuracy_results.json
       : f1c7b6cfbff61235087a1dc595ddb312f35ebe3b5589080c7154e8f24f1194dd
       ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/NVIDIA/1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.3/results/NVIDIA_Vera_Rubin_NVL72_(4-GPU_SUT)/deepseek-v4_1-flash/r3072/accuracy_results.json
       : 89fd6b9dd8a56d4a2f0aaabe1c5259e25298afab42dbde1462c9d2a596e6fd53
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/NVIDIA/1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.3/results/NVIDIA_Vera_Rubin_NVL72_(4-GPU_SUT)/deepseek-v4_1-flash/r3072/config.yaml
+      : 5522b5d093ff5f7a45bd33b975ed1973f2d073866a038f8d1e38792a3d75cd8c
       ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/NVIDIA/1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.3/results/NVIDIA_Vera_Rubin_NVL72_(4-GPU_SUT)/deepseek-v4_1-flash/r32/accuracy_results.json
       : eea3a1775ea7350cd4bf978765a1ca1b2b343aa501cd23505711feaf8c051827
       ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/NVIDIA/1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.3/results/NVIDIA_Vera_Rubin_NVL72_(4-GPU_SUT)/deepseek-v4_1-flash/r512/accuracy_results.json
@@ -18799,30 +18847,46 @@ units:
       : 09a0944859b5fc8682ebdd07884c0e231636600f0230cbabb5a3f3967c6dc901
       ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/NVIDIA/1.0.0.qwen3_6-35b-a3b.agentic_coding.2/results/NVIDIA_Vera_Rubin_NVL72_(4-GPU_SUT)/qwen3_6-35b-a3b/r192/accuracy_results.json
       : f8941f5cd10547dc4f0def1f91f96ef2c0d226a9b4cd6edacdf62e8badceed9c
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/NVIDIA/1.0.0.qwen3_6-35b-a3b.agentic_coding.2/results/NVIDIA_Vera_Rubin_NVL72_(4-GPU_SUT)/qwen3_6-35b-a3b/r192/config.yaml
+      : 5b1c59bcc56a5e3744fa3bfc8eb2ba948b58c21d8bf46178c3753a0ab527f480
       ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/NVIDIA/1.0.0.qwen3_6-35b-a3b.agentic_coding.2/results/NVIDIA_Vera_Rubin_NVL72_(4-GPU_SUT)/qwen3_6-35b-a3b/r256/accuracy_results.json
       : e9563b250e9bd1ba8cf1aea482e469daf081fa9b4780e38a0b49c2451cae3774
       ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/NVIDIA/1.0.0.qwen3_6-35b-a3b.agentic_coding.2/results/NVIDIA_Vera_Rubin_NVL72_(4-GPU_SUT)/qwen3_6-35b-a3b/r32/accuracy_results.json
       : be38f9ee2c78270e0f4862d4c06f27d1bec1905085aea8eb919427c3c005d0d3
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/NVIDIA/1.0.0.qwen3_6-35b-a3b.agentic_coding.2/results/NVIDIA_Vera_Rubin_NVL72_(4-GPU_SUT)/qwen3_6-35b-a3b/r32/config.yaml
+      : ab06be2217de78258693d0e1d590e80a9a029faacf2b0aaaf8ea9f614177b2d7
       ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/NVIDIA/1.0.0.qwen3_6-35b-a3b.agentic_coding.2/results/NVIDIA_Vera_Rubin_NVL72_(4-GPU_SUT)/qwen3_6-35b-a3b/r320/accuracy_results.json
       : db2a502b0206e9ba1ad7da7bbe0b373ae52967b6de4bf7bc8e37618f179c54e8
       ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/NVIDIA/1.0.0.qwen3_6-35b-a3b.agentic_coding.2/results/NVIDIA_Vera_Rubin_NVL72_(4-GPU_SUT)/qwen3_6-35b-a3b/r36/accuracy_results.json
       : 51569b2929779f2a025fb119ac8be117b4c63ce3abed0db04a4bc629bd53d351
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/NVIDIA/1.0.0.qwen3_6-35b-a3b.agentic_coding.2/results/NVIDIA_Vera_Rubin_NVL72_(4-GPU_SUT)/qwen3_6-35b-a3b/r36/config.yaml
+      : 1b158a65517d0951c7aa16811a9d2664a7e63f1d06b8895d952f3cf2812bcab2
       ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/NVIDIA/1.0.0.qwen3_6-35b-a3b.agentic_coding.2/results/NVIDIA_Vera_Rubin_NVL72_(4-GPU_SUT)/qwen3_6-35b-a3b/r384/accuracy_results.json
       : abaef24ceff31bc6a302ac15c324b438b5ab74cc5dc8a52677db8a8995045f6a
       ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/NVIDIA/1.0.0.qwen3_6-35b-a3b.agentic_coding.2/results/NVIDIA_Vera_Rubin_NVL72_(4-GPU_SUT)/qwen3_6-35b-a3b/r512/accuracy_results.json
       : 315bcd9aef3875cee190748c5478777d714a2ea7c28d6cb9b58a7441225af463
       ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/NVIDIA/1.0.0.qwen3_6-35b-a3b.agentic_coding.2/results/NVIDIA_Vera_Rubin_NVL72_(4-GPU_SUT)/qwen3_6-35b-a3b/r64/accuracy_results.json
       : b57586088c0fd2033fe97c4807afe9726a516142ffde4ae98604d35acac8f10c
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/NVIDIA/1.0.0.qwen3_6-35b-a3b.agentic_coding.2/results/NVIDIA_Vera_Rubin_NVL72_(4-GPU_SUT)/qwen3_6-35b-a3b/r64/config.yaml
+      : 97e0b75fa20dfb25391e0fb5fc31fb538971845dd5cfc33ce089c05e91d65134
       ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/org/1.0.1.kimi-k3.agentic_combined.2/results/Azure_ND_GB300-v6/kimi-k3/r1024/accuracy_results.json
       : 2a7b7c5304514119b916df29c8bd05ebbcdf3ccd1962bc2bca59fd76756caed0
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/org/1.0.1.kimi-k3.agentic_combined.2/results/Azure_ND_GB300-v6/kimi-k3/r1024/config.yaml
+      : c4902222a096cc05c17ad67d859ab9f788a4adc76558daea18abf7318bea7fdf
       ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/org/1.0.1.kimi-k3.agentic_combined.2/results/Azure_ND_GB300-v6/kimi-k3/r12/accuracy_results.json
       : 49f350c72f6e53e6a4bb39a985c6cbfebe4ed3de2f934c7cf958cf5a85202b8d
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/org/1.0.1.kimi-k3.agentic_combined.2/results/Azure_ND_GB300-v6/kimi-k3/r12/config.yaml
+      : da09573ce80c706b803c1fbb2f08a88d451d4800c7dac1252951d8368fb6e2f4
       ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/org/1.0.1.kimi-k3.agentic_combined.2/results/Azure_ND_GB300-v6/kimi-k3/r16/accuracy_results.json
       : b2124f32307556eb3d3b15986e6924ad389eda0bc2eee98a595b653d6837e13f
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/org/1.0.1.kimi-k3.agentic_combined.2/results/Azure_ND_GB300-v6/kimi-k3/r16/config.yaml
+      : 5566c90dd119990f04baf50128f5b7316a6404856b8f04639d9ffea9a97e02bb
       ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/org/1.0.1.kimi-k3.agentic_combined.2/results/Azure_ND_GB300-v6/kimi-k3/r192/accuracy_results.json
       : 3b66cbe87c61ca88911abfe44b3ac6f9c8a731306ad53816505df4ea56f2f86e
       ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/org/1.0.1.kimi-k3.agentic_combined.2/results/Azure_ND_GB300-v6/kimi-k3/r32/accuracy_results.json
       : d66b47fb08a400e41a990eab9bb6a0bf812f5b65185059f4f320265bba32b4f6
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/org/1.0.1.kimi-k3.agentic_combined.2/results/Azure_ND_GB300-v6/kimi-k3/r32/config.yaml
+      : 2ae55ed5bf0b9e6200997e24f5ca73cf7851cbf7524e30f4e8eb2f75be5f4755
       ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/org/1.0.1.kimi-k3.agentic_combined.2/results/Azure_ND_GB300-v6/kimi-k3/r512/accuracy_results.json
       : 929fa15a386e4a67db62556675a2f7176c6547649ce2e1a9c96fbe07e30cae19
       ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/org/1.0.1.kimi-k3.agentic_combined.2/results/Azure_ND_GB300-v6/kimi-k3/r80/accuracy_results.json
@@ -19280,9 +19344,9 @@ claims:
   file: sections/sec2_corpus.tex
   line: 61
   text: We study datacenter serving, the setting Endpoints measures, so the generations and the lessons draw on datacenter
-    results, and the edge and device suites appear only in Figure~ and Section~. We group MLPerf's datacenter serving workloads
-    by type into the three generations of the introduction (Table~). Each generation changed the unit of work and the state
-    a server keeps, and with them the part of
+    results, and the edge and device suites appear only in Figure~, Section~, and the share of predictive results below. We
+    group MLPerf's datacenter serving workloads by type into the three generations of the introduction (Table~). Each generation
+    changed the unit of work and the state a
   numbers:
   - printed: '23'
     macro: inf-families
@@ -19466,10 +19530,10 @@ claims:
 - id: sec2_corpus:p12
   file: sections/sec2_corpus.tex
   line: 95
-  text: Hardware alone does not set a result, since the same accelerator gives different results in different hands. Among
-    single-node Closed datacenter Inference results, across submitters in one round that ran the same accelerator in the same
-    count on the same benchmark and scenario and reported in the same unit, best results differ by a median of 4.1\%, whereas
-    a submitter's own results in the same gro
+  text: Hardware alone does not set a result, since the same accelerator gives different results in different hands. We group
+    single-node Closed datacenter Inference results by round, benchmark, scenario, unit, accelerator, and accelerator count.
+    Within a group, the best results of different submitters span a median of 4.1\% from highest to lowest, whereas one submitter's
+    own results, setting aside power-
   numbers:
   - printed: '4.1'
     macro: spread-cross-submitter-pct
@@ -19719,10 +19783,10 @@ claims:
 - id: sec3_lesson1:p8
   file: sections/sec3_lesson1.tex
   line: 39
-  text: In Closed datacenter Inference, the predictive and generative generations show no measurable difference in renewal
-    pace so far, and Gen~III is still too new to measure. Counting a model as measured until the round after its last result,
-    7 of 8 predictive workloads and 3 of 4 generative ones were still measured 24~months after entry (Fisher $p = 1.00$),
-    and dating each exit at its last round instea
+  text: In Closed datacenter Inference, the predictive and generative generations show no statistically distinguishable difference
+    in renewal pace in the small samples so far, and Gen~III is still too new to measure. Counting a model as measured until
+    the round after its last result, 7 of 8 predictive workloads and 3 of 4 generative ones were still measured 24~months
+    after entry (Fisher $p = 1.00$), and d
   numbers:
   - printed: '7'
     macro: turnover-predictive-alive
@@ -19813,7 +19877,7 @@ claims:
   text: Coverage fell as the mix of submitters changed. Mean coverage, the share of offered families that a Closed submitter
     ran (leaving out results filed as both datacenter and edge), held at 0.65 or more through v5.0 and fell to 0.41 in v5.1
     (Figure~b), though the suite offered 10 families in v5.0 and 10 in v5.1. Most of the drop came from the 12 submitters
-    absent from v5.0, whose mean coverage was 0.2
+    absent from v5.0, some of them joint submissi
   numbers:
   - printed: '0.65'
     macro: coverage-min-through-v50
@@ -20890,10 +20954,10 @@ claims:
 - id: sec5a_findings:p6
   file: sections/sec5a_findings.tex
   line: 27
-  text: Fast replies cost some models far more throughput than others. Interpolated on log-log axes at 100 tokens per second
-    per user (dotted lines), one of the per-user targets 10, 25, 50, 100, and 200 fixed with the test of Section~, the Qwen3.6-35B-A3B
-    curves keep 0.83 to 0.98 of their peak. Among the curves that reach that rate, the DeepSeek-V4.1-Flash curves keep 0.38
-    to 0.65 of peak, and the Kimi K3
+  text: 'Fast replies cost some models far more throughput than others. At 100 tokens per second per user (dotted lines),
+    one of the per-user targets 10, 25, 50, 100, and 200 fixed with the test of Section~, interpolation on log-log axes shows
+    that the Qwen3.6-35B-A3B curves reaching that rate keep 0.83 to 0.98 of their peak. Among the curves that reach it, the
+    DeepSeek-V4.1-Flash curves keep 0.38 to 0.65 '
   numbers:
   - printed: '10'
     macro: gen-target-1-tok-s
@@ -21155,10 +21219,10 @@ claims:
 - id: sec5a_findings:p10
   file: sections/sec5a_findings.tex
   line: 42
-  text: A comparison we added after the planned tests shows that holding concurrency and three declared settings fixed shrinks
-    the gain. At 13 matched load points where both curves of the DeepSeek-V4.1-Flash or Kimi K3 pair declare the same worker
-    layout, drafter length, and trays, the newer platform serves 1.23 to 1.69 times the throughput of the older one. That
-    is below the ratio of peaks, so with those
+  text: A comparison we added after the planned tests pairs load points at equal concurrency instead of equal per-user rate.
+    At the 13 such points where both curves of the DeepSeek-V4.1-Flash or Kimi K3 pair declare the same worker layout, drafter
+    length, and trays, the newer platform serves 1.23 to 1.69 times the throughput of the older one. That is below the ratio
+    of peaks, though other settings, such a
   numbers:
   - printed: '13'
     macro: matched-config-points
@@ -21828,8 +21892,8 @@ claims:
   line: 7
   text: A token counts the same whether a small or a large model produced it, even when the two resolve different shares of
     tasks. The separate SWE-bench Verified qualification runs (Section~) are specified to attempt the first 200 tasks of a
-    pinned revision, and one submitter's per-task lists show 178 of those tasks coming from one repository. The submitted
-    runs have median resolved fractions of 0.98 for
+    pinned revision, and one submitter's per-task lists show 178 of those tasks coming from one repository. The submitter-reported
+    resolved fractions have medians of 0.9
   numbers:
   - printed: '200'
     macro: swe-tasks
@@ -21884,6 +21948,22 @@ claims:
     unit: swebench_provenance
     key: pooled_all_curves_by_model.value["deepseek-v4_1-flash"].n_curves
     value: 4
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '48'
+    macro: swe-runs-all
+    unit: swebench_provenance
+    key: all_runs_duration_and_workers.value.n_runs
+    value: 48
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '44'
+    macro: swe-runs-workers-set
+    unit: swebench_provenance
+    key: all_runs_duration_and_workers.value.n_workers_set
+    value: 44
     transform: format {}
     match_scope: registry
     unit_in_paragraph_pointers: true
