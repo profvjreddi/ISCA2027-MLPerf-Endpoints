@@ -35,6 +35,8 @@ units:
       data/raw/tiny/mlperf_tiny_public.csv: 92d210e7b56a396d848dad28c4510f174b66ed75a9bf09eb1292e210c9fcd1a2
       data/raw/tiny/tiny_v1.2_summary.csv: 455e52f12e54e2f6b05f567c8bb6b0bf0ba2bc55ae6284118cdb675b3919dbda
       data/raw/training/mlperf_training_all_versions.csv: d2f9a771f8294f8d1961838c67863a340a0c638c6a9691de961db14d4754cf04
+    upstream_inputs:
+      artifact/common/inference_rows.py: cc4a7241a305c580bd0eb4f6ca3009f4927c72e6a62dec452e3e793a1e375ddf
     method: artifact/analyses/corpus/METHOD.md
   endpoints:
     results: artifact/analyses/endpoints/results.json
@@ -14493,6 +14495,7 @@ units:
       artifact/analyses/corpus/results.json: results:8a30c243868ef84d43cf4e549c715ab31b8db929affe6d2706d97a2f89e0a540
       artifact/analyses/hwclass/hwclass_map.csv: 2c7711dc2925b436af3020a959ad83ea4415fc574e64f4cb429caceaa1986b02
       artifact/analyses/hwclass/results.json: results:3a7c21ebb0435190d1552a3cc6a035be96d882ba25f394303eb33ebdbf37e096
+      artifact/common/inference_rows.py: cc4a7241a305c580bd0eb4f6ca3009f4927c72e6a62dec452e3e793a1e375ddf
     method: artifact/analyses/range/METHOD.md
   rules_changelog:
     results: artifact/analyses/rules_changelog/results.json
@@ -18374,6 +18377,7 @@ units:
       artifact/analyses/lesson1/results.json: results:4c6a1c19bad10de9ddfbb02dc352801e96768b331a1d6aa9f849f64fef17585b
       artifact/analyses/session_workload/results.json: results:82bf78e5bab3945460447ef25ebbb4167d7cc84b42babb264bef6399326052a1
       artifact/analyses/suites_state/PREREG.md: 66004062168caecd3351a2d4c3c822cc7156a34d95348877194863fafda239a9
+      artifact/common/inference_rows.py: cc4a7241a305c580bd0eb4f6ca3009f4927c72e6a62dec452e3e793a1e375ddf
     method: artifact/analyses/suites_state/METHOD.md
   swebench_provenance:
     results: artifact/analyses/swebench_provenance/results.json
