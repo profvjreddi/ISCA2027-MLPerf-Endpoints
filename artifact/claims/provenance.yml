@@ -4,11 +4,11 @@ meta:
   matching_rule: printed value p with d decimals matches f(v) within 0.5*10^-d, f in {v, 100v, v/1000, 1000v, 100(v-1), 100(1-v)}
     (each match names its transform); paragraph pointers first, then every key of the units the file cites
   claims: 73
-  numbers: 259
+  numbers: 260
   numbers_matched_in_paragraph_pointers: 18
   numbers_matched_in_file_units: 0
   numbers_unmatched_discriminating: 0
-  numbers_from_registry: 241
+  numbers_from_registry: 242
   numbers_from_registry_unit_not_in_paragraph_pointers: 5
   macros_undefined: 0
 units:
@@ -19466,10 +19466,10 @@ claims:
 - id: sec2_corpus:p12
   file: sections/sec2_corpus.tex
   line: 95
-  text: Hardware alone does not set a result, since the same accelerator gives different results in different hands. Among
+  text: 'Hardware alone does not set a result, since the same accelerator gives different results in different hands. Among
     single-node Closed datacenter Inference results, across submitters running the same accelerator in the same count on the
-    same benchmark and scenario in one round, best results differ by a median of 4.1\%, whereas a submitter's own results
-    in the same group, setting aside power-measure
+    same benchmark and scenario, reported in the same unit in one round, best results differ by a median of 4.1\%, whereas
+    a submitter''s own results in the same group, '
   numbers:
   - printed: '4.1'
     macro: spread-cross-submitter-pct
@@ -19810,10 +19810,10 @@ claims:
 - id: sec3_lesson1:p9
   file: sections/sec3_lesson1.tex
   line: 47
-  text: Coverage fell as the suite drew in new submitters. Mean coverage, the share of offered families that a Closed submitter
+  text: Coverage fell as submitters joined the suite. Mean coverage, the share of offered families that a Closed submitter
     ran (leaving out results filed as both datacenter and edge), held at 0.65 or more through v5.0 and fell to 0.41 in v5.1
-    (Figure~b), though the suite offered 10 families in both rounds. Most of the drop came from the 12 submitters new in v5.1,
-    whose mean coverage was 0.20, and ret
+    (Figure~b), though the suite offered 10 families in v5.0 and 10 in v5.1. Most of the drop came from the 12 submitters
+    absent from v5.0, whose mean coverage was 0.20,
   numbers:
   - printed: '0.65'
     macro: coverage-min-through-v50
@@ -19829,6 +19829,14 @@ claims:
     key: coverage_mean_frac_after_v5_0.value["v5.1"]
     value: 0.414
     transform: 'format {"decimals": 2}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '10'
+    macro: families-offered-v50
+    unit: lesson1
+    key: families_offered_by_round.value["v5.0"]
+    value: 10
+    transform: format {}
     match_scope: registry
     unit_in_paragraph_pointers: true
   - printed: '10'
@@ -21147,10 +21155,10 @@ claims:
 - id: sec5a_findings:p10
   file: sections/sec5a_findings.tex
   line: 42
-  text: Holding concurrency and three declared settings fixed, in a comparison we added after the planned tests, shrinks the
-    gain. At 13 matched load points where both curves of the DeepSeek-V4.1-Flash or Kimi K3 pair declare the same worker layout,
-    drafter length, and trays, the newer platform serves 1.23 to 1.69 times the throughput of the older one. That is below
-    the ratio of peaks, so with those setti
+  text: A comparison we added after the planned tests shows that holding concurrency and three declared settings fixed shrinks
+    the gain. At 13 matched load points where both curves of the DeepSeek-V4.1-Flash or Kimi K3 pair declare the same worker
+    layout, drafter length, and trays, the newer platform serves 1.23 to 1.69 times the throughput of the older one. That
+    is below the ratio of peaks, so with those
   numbers:
   - printed: '13'
     macro: matched-config-points
@@ -21811,9 +21819,9 @@ claims:
   file: sections/sec6_discussion.tex
   line: 7
   text: A token counts the same whether a small or a large model produced it, even when the two resolve different shares of
-    tasks. For the separate SWE-bench Verified qualification runs (Section~), which attempt the first 200 tasks of a pinned
-    revision, 178 of them from one repository, submitters report median resolved fractions of 0.98 for DeepSeek-V4.1-Flash,
-    0.94 for Kimi K3, and 0.70 for Qwen3.6-35B-A
+    tasks. The separate SWE-bench Verified qualification runs (Section~) attempt the first 200 tasks of a pinned revision,
+    and in the per-task lists one submitter published, 178 of those tasks come from one repository. The submitted runs have
+    median resolved fractions of 0.98 for DeepSee
   numbers:
   - printed: '200'
     macro: swe-tasks
@@ -22112,10 +22120,10 @@ claims:
 - id: sec8_conclusion:p3
   file: sections/sec8_conclusion.tex
   line: 17
-  text: 'The first two Endpoints releases show what a result timed at the client and reported as a curve reveals. One submitter''s
-    newer platform, which also runs different software, serves about 1.8 times the throughput of its predecessor at peak and
-    2.8 to 4.7 times as much at the fastest preset per-user rate both reach. Most curves that record their setup also change
-    it as load rises. A single operating '
+  text: The first two Endpoints releases show what a result timed at the client and reported as a curve reveals. In v1.0,
+    one submitter's newer platform, which also runs different software, serves about 1.8 times the throughput of its predecessor
+    at peak and 2.8 to 4.7 times as much at the fastest preset per-user rate both reach. Most curves that record their setup
+    also change it as load rises. A single o
   numbers:
   - printed: '1.8'
     macro: gen-peak-ratio-min-1d

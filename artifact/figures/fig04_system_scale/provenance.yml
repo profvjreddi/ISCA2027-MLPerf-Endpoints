@@ -7,9 +7,9 @@ records:
     path: artifact/figures/fig04_system_scale/plot.py
     sha256: 8b60159fa73cabe65e6b04cdf9627f293bf21ea53296b0247316bbcffd760225
   command: cd artifact/figures/fig04_system_scale && python3 plot.py
-  generated_utc: '2026-12-06T14:42:17+00:00'
+  generated_utc: '2026-12-06T16:23:28+00:00'
   git:
-    commit: 255c74e80017ae05dcfa52a84ffb89115f9099e3
+    commit: 08528373c8a8c642f6a02b1ac900fe1f061b9c7d
     dirty: true
   python: 3.14.3
   packages:
@@ -22,7 +22,7 @@ records:
   results_read:
   - unit: lesson3
     path: artifact/analyses/lesson3/results.json
-    sha256: 2ff06c9d39b14e98fa2c79ee2cf930cb44914b7e85ec683e17f6394ac3157215
+    sha256: f710e56d4c4e638bb97c3a96c524059b07e254c005555010ab40ba98f6b446de
     keys_read:
     - early_gt8_max_accelerators_per_node
     - early_systems_single_node
@@ -36,7 +36,7 @@ records:
   - unit: lesson3
     via: script reads artifact/analyses/lesson3/results.json
     ledger: artifact/analyses/lesson3/inputs.json
-    ledger_sha256: 7611970e8defd7459f852725bbc3a66abe3505d28cf4458946fb4143dade34a5
+    ledger_sha256: 5346bbf12502c3bc34b5ca85425182418e406e5a28ef2e5cde054dd5976b66bd
   raw_inputs_count: 2
   raw_inputs:
   - path: data/raw/inference/mlperf_inference_all_14_rounds_public.csv.gz
