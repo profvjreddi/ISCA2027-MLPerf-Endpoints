@@ -4,11 +4,11 @@ meta:
   matching_rule: printed value p with d decimals matches f(v) within 0.5*10^-d, f in {v, 100v, v/1000, 1000v, 100(v-1), 100(1-v)}
     (each match names its transform); paragraph pointers first, then every key of the units the file cites
   claims: 73
-  numbers: 263
+  numbers: 264
   numbers_matched_in_paragraph_pointers: 18
   numbers_matched_in_file_units: 0
   numbers_unmatched_discriminating: 0
-  numbers_from_registry: 245
+  numbers_from_registry: 246
   numbers_from_registry_unit_not_in_paragraph_pointers: 5
   macros_undefined: 0
 units:
@@ -19344,9 +19344,9 @@ claims:
   file: sections/sec2_corpus.tex
   line: 61
   text: We study datacenter serving, the setting Endpoints measures, so the generations and the lessons draw on datacenter
-    results, and the edge and device suites appear only in Figure~, Section~, and the share of predictive results below. We
-    group MLPerf's datacenter serving workloads by type into the three generations of the introduction (Table~). Each generation
-    changed the unit of work and the state a
+    results, and the edge and device suites appear only in Figure~ and Section~, while edge results also enter the share of
+    predictive results below. We group MLPerf's datacenter serving workloads by type into the three generations of the introduction
+    (Table~). Each generation changed the
   numbers:
   - printed: '23'
     macro: inf-families
@@ -19531,9 +19531,9 @@ claims:
   file: sections/sec2_corpus.tex
   line: 95
   text: Hardware alone does not set a result, since the same accelerator gives different results in different hands. We group
-    single-node Closed datacenter Inference results by round, benchmark, scenario, unit, accelerator, and accelerator count.
-    Within a group, the best results of different submitters span a median of 4.1\% from highest to lowest, whereas one submitter's
-    own results, setting aside power-
+    single-node Closed datacenter Inference results, leaving out those a submitter derived from another scenario, by round,
+    benchmark, scenario, unit, accelerator, and accelerator count. Within a group, the best results of different submitters
+    span a median of 4.1\% from highest to low
   numbers:
   - printed: '4.1'
     macro: spread-cross-submitter-pct
@@ -21964,6 +21964,14 @@ claims:
     unit: swebench_provenance
     key: all_runs_duration_and_workers.value.n_workers_set
     value: 44
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '3'
+    macro: swe-runs-workers-equal
+    unit: swebench_provenance
+    key: all_runs_duration_and_workers.value.n_workers_equal_target
+    value: 3
     transform: format {}
     match_scope: registry
     unit_in_paragraph_pointers: true
