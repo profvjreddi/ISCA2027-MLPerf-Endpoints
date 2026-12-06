@@ -20,9 +20,13 @@ import os
 import platform
 import re
 import subprocess
+import sys
 from datetime import datetime, timezone
 
 import pandas as pd
+
+sys.path.insert(0, os.path.join(_PAPER_ROOT, "artifact", "common"))
+from inference_rows import load_inference  # noqa: E402
 
 ROOT = _PAPER_ROOT + "/"
 RAW = ROOT + "data/raw/"
@@ -32,6 +36,7 @@ PREREG = os.path.join(HERE, "PREREG.md")
 PREREG_SHA256 = "66004062168caecd3351a2d4c3c822cc7156a34d95348877194863fafda239a9"
 INPUTS = {
     "inference": "inference/mlperf_inference_all_14_rounds_public.csv.gz",
+    "inference_v05_tableau": "inference/inference_v0.5_tableau.csv",
     "inference_rules": "inference/inference_policies_inference_rules.adoc",
     "inference_readme": "inference/inference_README.md",
     "training": "training/mlperf_training_all_versions.csv",
@@ -102,8 +107,9 @@ def norm_org(s):
 # exist), then the type of each family.
 INF_FAMILY = [
     (r"^(resnet-50-v1\.5|resnet50|resnet|closed-model:-resnet-50-v1\.5)$", "resnet50"),
-    (r"^mobilenet-v1$", "mobilenet-v1"), (r"^(ssd-w/-mobilenet-v1|ssd-small)$", "ssd-mobilenet"),
-    (r"^(ssd-w/-resnet-34|ssd-large)$", "ssd-resnet34"), (r"^(nmt|closed-model:-nmt)$", "gnmt"),
+    (r"^(mobilenet-v1|closed-model:-mobilenet-v1)$", "mobilenet-v1"),
+    (r"^(ssd-w/-mobilenet-v1|ssd-small|closed-model:-ssd-w/-mobilenet-v1)$", "ssd-mobilenet"),
+    (r"^(ssd-w/-resnet-34|ssd-large|closed-model:-ssd-w/-resnet-34)$", "ssd-resnet34"), (r"^(nmt|closed-model:-nmt)$", "gnmt"),
     (r"^bert", "bert"), (r"^3d-u", "3d-unet"), (r"^dlrm-99", "dlrm-v1"), (r"^dlrm-v2", "dlrm-v2"),
     (r"^dlrm-v3", "dlrm-v3"), (r"^rnn-t$", "rnnt"), (r"^retinanet$", "retinanet"), (r"^gptj", "gptj"),
     (r"^llama2-70b", "llama2-70b"), (r"^stable-diffusion-xl$", "sdxl"), (r"^mixtral", "mixtral-8x7b"),
@@ -163,7 +169,8 @@ STO_TYPE = {"training": "predictive", "checkpointing": "generative", "kv_cache":
             "vector_database": "stateful"}
 
 # ============================================================ data
-d = pd.read_csv(RAW + INPUTS["inference"], low_memory=False)
+# Same rows as corpus (v0.5 from the Tableau export): artifact/common/inference_rows.py
+d, _v05 = load_inference(RAW)
 closed = d[d.division == "closed"].copy()
 closed["family"] = closed.canonical_model.map(inf_family)
 INF_KEY = ["release", "track", "public_id", "system_name", "model_raw", "scenario", "accuracy"]

@@ -1,8 +1,8 @@
 {
   "manifest": {
-    "generated_utc": "2026-12-03T15:03:05+00:00",
+    "generated_utc": "2026-12-06T02:09:45+00:00",
     "script": "artifact/analyses/range/analysis.py",
-    "script_sha256": "ec18743b8b774f324c10eff7ad860d82f2400abe902a8afe26f5d4ba2883160f",
+    "script_sha256": "836e61a6878636194f2a171e254dcc0a34232e45244f00f97101793cd2fc356b",
     "python": "3.14.3",
     "pandas": "3.0.5",
     "numpy": "2.5.3",
@@ -33,16 +33,16 @@
       }
     },
     "derived_inputs": {
-      "artifact/analyses/hwclass/hwclass_map.csv": "d55246a7ed294b849fd485e493237f1b8c98e874e7e7df477dbb72ffb2181744",
-      "artifact/analyses/corpus/results.json": "b617902e6c1b78848654b23f947ac9a5a32ea4921184ba445004e1773fe1b7e3",
-      "artifact/analyses/hwclass/results.json": "65ba920f73dad7467ee14a3c56d29c5f4692a7d8a9b9962101efcd03f878e137"
+      "artifact/analyses/hwclass/hwclass_map.csv": "2c7711dc2925b436af3020a959ad83ea4415fc574e64f4cb429caceaa1986b02",
+      "artifact/analyses/corpus/results.json": "b1030ce9b809dc52b503eb9fd65bcb0156ef1691cacaec5ee4501ceb7d29920d",
+      "artifact/analyses/hwclass/results.json": "385990cb705218b54bc272c3cd9259edfaab6d172dd8646fc7d180b0c18e8f28"
     }
   },
   "results": {
     "results_closed": {
       "value": {
         "inference_dc": 9086,
-        "inference_edge": 3587,
+        "inference_edge": 3653,
         "training": 2703,
         "hpc": 102,
         "storage": 508,
@@ -56,7 +56,7 @@
     "results_all_divisions": {
       "value": {
         "inference_dc": 9540,
-        "inference_edge": 54191,
+        "inference_edge": 54676,
         "training": 2735,
         "hpc": 115,
         "storage": 519,
@@ -75,8 +75,8 @@
           "equal": true
         },
         "inference_edge": {
-          "this_unit": 3587,
-          "corpus": 3587,
+          "this_unit": 3653,
+          "corpus": 3653,
           "equal": true
         },
         "training": {
@@ -121,14 +121,14 @@
           "N_results": 9086
         },
         "inference_edge": {
-          "N_entries": 381,
+          "N_entries": 386,
           "min": 1.0,
           "p25": 1.0,
           "median": 1.0,
           "p75": 1.0,
           "max": 128.0,
-          "results_missing_or_zero": 369,
-          "N_results": 3587
+          "results_missing_or_zero": 390,
+          "N_results": 3653
         },
         "training": {
           "N_entries": 1268,
@@ -199,14 +199,14 @@
           "N_results": 9540
         },
         "inference_edge": {
-          "N_entries": 1053,
+          "N_entries": 1173,
           "min": 1.0,
           "p25": 1.0,
           "median": 1.0,
           "p75": 1.0,
           "max": 128.0,
-          "results_missing_or_zero": 49098,
-          "N_results": 54191
+          "results_missing_or_zero": 49425,
+          "N_results": 54676
         },
         "training": {
           "N_entries": 1295,
@@ -344,11 +344,11 @@
           "other/unknown": 0
         },
         "inference_edge": {
-          "GPU": 2709,
-          "ASIC": 493,
-          "FPGA": 16,
-          "NPU/DSP": 6,
-          "CPU-only": 363,
+          "GPU": 2738,
+          "ASIC": 505,
+          "FPGA": 18,
+          "NPU/DSP": 8,
+          "CPU-only": 384,
           "microcontroller": 0,
           "other/unknown": 0
         },
@@ -392,7 +392,7 @@
       "kind": "count",
       "N": {
         "inference_dc": 9086,
-        "inference_edge": 3587,
+        "inference_edge": 3653,
         "training": 2703,
         "hpc": 102,
         "mobile": 215,
@@ -472,7 +472,7 @@
         {
           "lane": "inference_edge",
           "class": "NPU/DSP",
-          "results": 6
+          "results": 8
         },
         {
           "lane": "mobile",

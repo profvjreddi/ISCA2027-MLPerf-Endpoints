@@ -4,7 +4,7 @@ Paper label `fig:family`, printed as Figure 1 on page 2 of the compiled `main.pd
 
 ## Caption (as compiled)
 
-> Caption: see `\caption` of `fig:family` in `sections/sec1_intro.tex`. Dots are sized by Closed results; the Inference v0.5 dot counts only the Offline and Server results of the public extract.
+> Caption: see `\caption` of `fig:family` in `sections/sec1_intro.tex`. Dots are sized by Closed results; the Inference v0.5 dot counts all 166 Closed v0.5 results, taken from the Tableau export because the public extract keeps only Offline and Server rows.
 
 ## Files
 
@@ -21,7 +21,7 @@ Paper label `fig:family`, printed as Figure 1 on page 2 of the compiled `main.pd
 - Nine horizontal lanes, top to bottom: Training, Storage, HPC, Endpoints (this paper), Inference datacenter, Inference edge, Mobile, Tiny, Client. Datacenter lanes are blue and device lanes slate gray; labeled brackets in the left margin ("datacenter", "devices"), drawn in the group color, repeat the split so it survives grayscale.
 - A filled dot is a published round, placed at its date. Dot area is proportional to the round's distinct Closed results (`K_AREA` = 0.22 points squared per result; key row 1, with 10, 100, and 1,000 reference dots).
 - An open ring around a dot marks a round whose files carry no date; it is placed at its release month. The ring has a fixed minimum size and is a marker, not a quantity (key: "no date in result files").
-- The Inference v0.5 trunk is a dark dot halfway between the datacenter and edge lanes, labeled with its Closed Offline and Server result count (the public extract lacks the v0.5 SingleStream and MultiStream rows; see corpus METHOD.md).
+- The Inference v0.5 trunk is a dark dot halfway between the datacenter and edge lanes, labeled with its Closed result count and "before the track split" (v0.5 rows come from the Tableau export, since the public extract lacks the v0.5 SingleStream and MultiStream rows; see corpus METHOD.md and artifact/common/inference_rows.py).
 - The Endpoints lane has a bold label, a light blue band with a blue outline that starts in the year Endpoints began, and a thicker, darker lifeline. Each release is a blue square with a dark edge on its own area scale (curves, not results; key row 2 with 10 and 20 reference squares). A blue note left of the band names the first and last releases and says they sit at their months.
 - Client releases are short vertical ticks, with the note "releases, no central results".
 - Dashed gray connectors are parentage between suites assigned by the authors (`AUTHOR_EDGES` in `plot.py`); the data do not record lineage. The connector into Endpoints is dashed but blue and slightly thicker.
