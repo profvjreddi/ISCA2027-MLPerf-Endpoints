@@ -66,6 +66,9 @@ export REPRO_TRACE_LOG="$TRACE"
 export REPRO_ROOT="$ROOT"
 export PYTHONPATH="$ART/repro/trace${PYTHONPATH:+:$PYTHONPATH}"
 export PYTHONDONTWRITEBYTECODE=1
+# Look for bytecode only in an empty per-run folder, so a __pycache__ left in the tree by a manual run is never
+# read: every imported module is compiled from its source file, which the trace then records as an input.
+export PYTHONPYCACHEPREFIX="$WORK/pycache-unused"
 export MPLBACKEND=Agg
 
 die() {
