@@ -4,11 +4,11 @@ meta:
   matching_rule: printed value p with d decimals matches f(v) within 0.5*10^-d, f in {v, 100v, v/1000, 1000v, 100(v-1), 100(1-v)}
     (each match names its transform); paragraph pointers first, then every key of the units the file cites
   claims: 73
-  numbers: 268
+  numbers: 267
   numbers_matched_in_paragraph_pointers: 17
   numbers_matched_in_file_units: 0
   numbers_unmatched_discriminating: 0
-  numbers_from_registry: 251
+  numbers_from_registry: 250
   numbers_from_registry_unit_not_in_paragraph_pointers: 5
   macros_undefined: 0
 units:
@@ -5142,7 +5142,7 @@ units:
     results: artifact/analyses/findings-curves/results.json
     results_values_sha256: 748fa5932f3ffd216a680937f3b722ff3a6b83791288a7108fc3ab430763e8ef
     script: artifact/analyses/findings-curves/analysis.py
-    script_sha256: 144846cf5c5c49205ba2ae41b86b35b767fb0c269a1741ad8bfc7993302094c4
+    script_sha256: 1870bcd91be4327476aaacf921f90c5a77bcd3d2e5d6d1ffc3b12f03bca47021
     raw_inputs:
       data/raw/endpoints/agentic_specs/endpoints_10_Agentic_Inference_README.md: f1f1877f115031006d6b10cc3feb1f2c98c215fb1ad7f7137765ed828c273297
       data/raw/endpoints/endpoints_results_v0.7/CoreWeave/NVIDIA_GB200_NVL72/deepseek_r1-torch-fp4/points/point_1024.yaml: f728632ada935cb02c2897d15dbd09d988ae4d27d127e64d5f376f43baef3f0d
@@ -18350,7 +18350,7 @@ units:
       : f7f82b62704e56771e688b04a6ab0ad3bf6854fc46783aa086ed2bf457750e29
       data/raw/endpoints/mlperf_endpoints_v1.0_public.csv: 7d2663ed8598a2589ecbc1640114d55308d6d2d1f37a2d57bf5a86dec833b358
     upstream_inputs:
-      artifact/analyses/findings-curves/analysis.py: 144846cf5c5c49205ba2ae41b86b35b767fb0c269a1741ad8bfc7993302094c4
+      artifact/analyses/findings-curves/analysis.py: 1870bcd91be4327476aaacf921f90c5a77bcd3d2e5d6d1ffc3b12f03bca47021
       artifact/analyses/interactivity/results.json: results:6904183c0eefe3cfa19efc1a13ad9b0292820d5af9ee4af7c7355c2656d1abc8
       artifact/analyses/stepcost/PREREG.md: 78812afc6e2fee52ff5d6fea66942e8f865c463225d6e6f14a937596ba50f8c7
     method: artifact/analyses/stepcost/METHOD.md
@@ -21160,14 +21160,6 @@ claims:
     transform: format {}
     match_scope: registry
     unit_in_paragraph_pointers: true
-  - printed: '1'
-    macro: dsr1-decode-lo-workers
-    unit: findings-curves
-    key: e2_dsr1_decode_lo_hi.value.lo_workers
-    value: 1
-    transform: format {}
-    match_scope: registry
-    unit_in_paragraph_pointers: true
   - printed: '64'
     macro: dsr1-decode-lo-size
     unit: findings-curves
@@ -21200,12 +21192,12 @@ claims:
     transform: format {}
     match_scope: registry
     unit_in_paragraph_pointers: true
-  - printed: '8192'
+  - printed: 8{,}192
     macro: dsr1-decode-hi-conc
     unit: findings-curves
     key: e2_dsr1_decode_lo_hi.value.hi_concurrency
     value: 8192
-    transform: format {}
+    transform: 'format {"sep": "{,}"}'
     match_scope: registry
     unit_in_paragraph_pointers: true
   - printed: '12'

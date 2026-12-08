@@ -1215,12 +1215,6 @@
   [
    "sections/sec5b_findings.tex",
    24,
-   "dsr1-decode-lo-workers",
-   "1"
-  ],
-  [
-   "sections/sec5b_findings.tex",
-   24,
    "dsr1-decode-lo-size",
    "64"
   ],
@@ -1246,7 +1240,7 @@
    "sections/sec5b_findings.tex",
    24,
    "dsr1-decode-hi-conc",
-   "8192"
+   "8{,}192"
   ],
   [
    "sections/sec5b_findings.tex",
@@ -3025,6 +3019,12 @@
    21,
    "one",
    "Most curves that record their setup change it as load rises. The benchmark lets submitters change settings at every load point, for example "
+  ],
+  [
+   "sections/sec5b_findings.tex",
+   24,
+   "one",
+   "The changes follow load in a consistent direction. With more requests in flight, more prompts wait for prefill at once, and on \\val{prefill-"
   ],
   [
    "sections/sec5b_findings.tex",
