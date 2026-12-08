@@ -97,6 +97,11 @@
 \defval{rule-min-points-single-turn}{8}% endpoints: min_points.value.single_turn = 8
 \defval{rule-ultralow-cmin-low}{1}% source_facts: ultra_low_cmin_max.value[0] = 1.0
 \defval{rule-cmin-max}{32}% source_facts: ultra_low_cmin_max.value[1] = 32.0
+\defval{ep-cpu-cmax}{256}% endpoints: cmax_range_per_curve.value.cpu_only_cmax = 256
+\defval{ep-max-cmax}{22{,}528}% endpoints: cmax_range_per_curve.value.max_cmax = 22528
+\defval{ep-max-cmax-accelerators}{72}% endpoints: cmax_range_per_curve.value.max_cmax_accelerators = 72
+\defval{ep-cmin-lo}{8}% endpoints: min_concurrency_per_curve.value.min = 8
+\defval{ep-cmin-hi}{32}% endpoints: min_concurrency_per_curve.value.max = 32
 \defval{rule-agentic-min-duration-low-s}{600}% source_facts: agentic_min_duration_low_s.value[2] = 600.0
 \defval{rule-agentic-low-conc-from}{1}% source_facts: agentic_min_duration_low_s.value[0] = 1.0
 \defval{rule-agentic-low-conc-to}{32}% source_facts: agentic_min_duration_low_s.value[1] = 32.0
@@ -117,6 +122,9 @@
 \defval{client-streaming-kqps-x86}{90.6}% source_facts: client_streaming_send_qps_k.value[0] = 90.6
 \defval{client-streaming-kqps-arm}{133}% source_facts: client_streaming_send_qps_k.value[2] = 133.0
 \defval{multitray-domain-accelerators}{72}% endpoints: multitray_scaleup_domain_sizes.value[0] = 72
+\defval{ep-rated-kw-min}{1.5}% endpoints: rated_kw_range.value[0] = 1.5
+\defval{ep-rated-kw-max}{152}% endpoints: rated_kw_range.value[1] = 151.82
+\defval{curves-point-power-varies}{3}% endpoints: curves_point_power_varies.value = 3
 \defval{curves-stated-kw}{7}% endpoints: curves_with_stated_kw.value = 7
 \defval{curves-computed-kw}{7}% endpoints: curves_without_stated_kw.value = 7
 \defval{rule-overhead-liquid-pct}{30}% endpoints: overhead_percent.value.liquid = 30

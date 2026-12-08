@@ -665,6 +665,15 @@ put("fig5_label_checks", fig_checks, "derived", source="figures/fig5_endpoints_a
 T = T.sort_values(["sub", "cohort", "model", "accel_class"]).reset_index(drop=True)
 put("table2_rows", T.drop(columns=["submitter_raw", "rated_kw_unrounded"]).to_dict(orient="records"), "mixed",
     n=int(len(T)), note="rated_kw is rated (Tier-3 rule); points/flags are counts of published declarations")
+# Highest concurrency per curve at the two ends of system size (Sec. IV-B): the CPU-only curve, and the curve
+# with the largest highest concurrency, with its accelerator count (replaces row-index keys into table2_rows).
+_cpu = T[T.accel_class.str.startswith("CPU")]
+assert len(_cpu) == 1, len(_cpu)
+_top = T.loc[T.cmax.idxmax()]
+assert (T.cmax == _top.cmax).sum() == 1
+put("cmax_range_per_curve", {"cpu_only_cmax": int(_cpu.cmax.iloc[0]), "max_cmax": int(_top.cmax),
+                             "max_cmax_accelerators": int(_top.accelerators)}, "measured",
+    note="cmax is the highest concurrency among a curve's published points (table2_rows cmax)")
 put("table2_submitter_raw_for_audit", dict(zip(T.package + "|" + T.cohort, T.submitter_raw)), "metadata",
     note="audit only; never printed")
 
