@@ -242,7 +242,7 @@ fig.text(0.62 / W, (D_Y + D_H / 2) / H, "Drafter", ha="right", va="center",
 TA = A_Y + A_H + 0.06
 fig.text(0.08 / W, TA / H, "a", fontsize=S.FONT_PANEL_LETTER,
          fontweight="bold", color=S.INK, ha="left", va="bottom")
-fig.text(0.24 / W, TA / H, "Throughput · %s · %s · %s" % (Bv["submitter_label"], ACC_TXT, MODEL_TXT),
+fig.text(0.24 / W, TA / H, "Throughput at each load point",
          fontsize=S.FONT_PANEL_TITLE, fontweight="bold", color=S.INK, ha="left", va="bottom")
 TB = B_Y + B_H + 0.20
 fig.text(0.08 / W, TB / H, "b", fontsize=S.FONT_PANEL_LETTER,
