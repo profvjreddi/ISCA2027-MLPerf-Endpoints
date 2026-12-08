@@ -779,6 +779,38 @@
   unit: findings-curves
   path: e2_curves_declared_config_varies.N
   what: curves that record at least one setting per load point
+- key: prefill-curves
+  unit: findings-curves
+  path: e2_prefill_lo_hi.value.n
+  what: curves (v0.7 and v1.0) declaring a prefill pool at their lowest and highest load points
+- key: prefill-grew-curves
+  unit: findings-curves
+  path: e2_prefill_lo_hi.value.grew
+  what: of those, curves with more prefill accelerators at the highest load than at the lowest
+- key: kimi-prefill-curves
+  unit: findings-curves
+  path: e2_prefill_lo_hi.value.kimi_v10_curves
+  what: v1.0 Kimi K3 curves declaring prefill at both ends
+- key: kimi-prefill-lo
+  unit: findings-curves
+  path: e2_prefill_lo_hi.value.kimi_lo
+  what: prefill accelerators at the lowest load on the v1.0 Kimi K3 curves
+- key: kimi-prefill-hi
+  unit: findings-curves
+  path: e2_prefill_lo_hi.value.kimi_hi
+  what: prefill accelerators at the highest load on the v1.0 Kimi K3 curves
+- key: gptoss-prefill-hi
+  unit: findings-curves
+  path: 'e2_prefill_lo_hi.value.gptoss_hi[0]'
+  what: prefill accelerators at the highest load on the GPT-OSS-120B curves
+- key: drafter-curves
+  unit: findings-curves
+  path: e2_drafter_lo_hi_v10.value.n
+  what: v1.0 curves declaring a drafter length at every point
+- key: drafter-shorter-curves
+  unit: findings-curves
+  path: e2_drafter_lo_hi_v10.value.shorter_at_hi
+  what: of those, curves drafting fewer tokens at their highest load than at their lowest
 - key: config-varies-curves
   unit: findings-curves
   path: e2_curves_declared_config_varies.value
