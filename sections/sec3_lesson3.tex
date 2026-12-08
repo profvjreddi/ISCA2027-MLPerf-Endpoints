@@ -18,7 +18,7 @@
 \begin{figure}[t]
   \centering
   \includegraphics[width=\columnwidth]{artifact/figures/fig05_endpoints_architecture/fig5_endpoints_architecture.pdf}
-  \caption{Endpoints times the whole service from a client outside it, where Inference timed the work from a load generator inside the system under test. (a)~LoadGen runs inside the system under test and issues queries from host memory, except in the Network division (v2.1 to v4.0), where a separate LoadGen node timed requests over the network. (b)~The Endpoints client sends each turn over HTTP and receives streamed tokens, so the router, the KV cache tiers, and any network hop fall inside the timed path. Dashed boxes mark where each timer runs, and shaded regions mark what it times.}
+  \caption{Endpoints times the whole service from a client outside it, where Inference timed the work from a load generator inside the system under test. (a)~LoadGen runs inside the system under test and issues queries from host memory, except in the Network division (v2.1 to v4.0), where a separate LoadGen node timed requests over the network. (b)~The Endpoints client sends each turn over HTTP and receives streamed tokens, so the router, the KV cache tiers, and any network hop fall inside the timed path. Blue dashed boxes mark where each timer runs, and shaded regions mark what it times.}
   \label{fig:endpoints-arch}
 \end{figure}
 
