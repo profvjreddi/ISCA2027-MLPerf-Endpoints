@@ -4,11 +4,11 @@ meta:
   matching_rule: printed value p with d decimals matches f(v) within 0.5*10^-d, f in {v, 100v, v/1000, 1000v, 100(v-1), 100(1-v)}
     (each match names its transform); paragraph pointers first, then every key of the units the file cites
   claims: 73
-  numbers: 261
+  numbers: 268
   numbers_matched_in_paragraph_pointers: 17
   numbers_matched_in_file_units: 0
   numbers_unmatched_discriminating: 0
-  numbers_from_registry: 244
+  numbers_from_registry: 251
   numbers_from_registry_unit_not_in_paragraph_pointers: 5
   macros_undefined: 0
 units:
@@ -5140,9 +5140,9 @@ units:
     method: artifact/analyses/endpoints/METHOD.md
   findings-curves:
     results: artifact/analyses/findings-curves/results.json
-    results_values_sha256: 838d67b3a2c32586fd606e61f6f847845f9d78695b680bfffdfc54173e01bcde
+    results_values_sha256: 748fa5932f3ffd216a680937f3b722ff3a6b83791288a7108fc3ab430763e8ef
     script: artifact/analyses/findings-curves/analysis.py
-    script_sha256: a5de73a6152f282ecf2a8eab765e39dda87d0e955089e30d36c26662de5eb4b9
+    script_sha256: 144846cf5c5c49205ba2ae41b86b35b767fb0c269a1741ad8bfc7993302094c4
     raw_inputs:
       data/raw/endpoints/agentic_specs/endpoints_10_Agentic_Inference_README.md: f1f1877f115031006d6b10cc3feb1f2c98c215fb1ad7f7137765ed828c273297
       data/raw/endpoints/endpoints_results_v0.7/CoreWeave/NVIDIA_GB200_NVL72/deepseek_r1-torch-fp4/points/point_1024.yaml: f728632ada935cb02c2897d15dbd09d988ae4d27d127e64d5f376f43baef3f0d
@@ -14476,7 +14476,7 @@ units:
     raw_inputs: {}
     upstream_inputs:
       artifact/analyses/endpoints/results.json: results:94809a07f74fe09bf0b186af780a334e0e9f1be867c631a222b696e1f2714bec
-      artifact/analyses/findings-curves/results.json: results:838d67b3a2c32586fd606e61f6f847845f9d78695b680bfffdfc54173e01bcde
+      artifact/analyses/findings-curves/results.json: results:748fa5932f3ffd216a680937f3b722ff3a6b83791288a7108fc3ab430763e8ef
     method: artifact/analyses/pools_inuse/METHOD.md
   range:
     results: artifact/analyses/range/results.json
@@ -18350,7 +18350,7 @@ units:
       : f7f82b62704e56771e688b04a6ab0ad3bf6854fc46783aa086ed2bf457750e29
       data/raw/endpoints/mlperf_endpoints_v1.0_public.csv: 7d2663ed8598a2589ecbc1640114d55308d6d2d1f37a2d57bf5a86dec833b358
     upstream_inputs:
-      artifact/analyses/findings-curves/analysis.py: a5de73a6152f282ecf2a8eab765e39dda87d0e955089e30d36c26662de5eb4b9
+      artifact/analyses/findings-curves/analysis.py: 144846cf5c5c49205ba2ae41b86b35b767fb0c269a1741ad8bfc7993302094c4
       artifact/analyses/interactivity/results.json: results:6904183c0eefe3cfa19efc1a13ad9b0292820d5af9ee4af7c7355c2656d1abc8
       artifact/analyses/stepcost/PREREG.md: 78812afc6e2fee52ff5d6fea66942e8f865c463225d6e6f14a937596ba50f8c7
     method: artifact/analyses/stepcost/METHOD.md
@@ -18383,10 +18383,10 @@ claims:
 - id: abstract:p1
   file: sections/abstract.tex
   line: 15
-  text: \begin{abstract} AI serving has changed faster than the benchmarks that guide its hardware. Since 2019 it has moved
-    from a model answering stateless queries on a single server, to large language models spread across racks, to agentic
-    sessions that maintain their context across many turns. MLPerf Inference has made serving results comparable throughout.
-    In 2026 we built MLPerf Endpoints beside it t
+  text: '\begin{abstract} AI serving has changed faster than the benchmarks that guide its hardware. Since 2019 it has moved
+    from a model answering stateless queries on a single server to large language models spread across racks to agentic sessions
+    that maintain their context across many turns. MLPerf Inference has made serving results comparable throughout. In 2026
+    we built MLPerf Endpoints beside it to '
   numbers:
   - printed: 68{,}247
     macro: corpus-results
@@ -19514,9 +19514,9 @@ claims:
   file: sections/sec3_lesson2.tex
   line: 29
   text: \textbf{Takeaway.} With Gen II LLMs, the bytes each token moves strongly affect how fast a system serves, and Gen
-    III adds the capacity to keep context between turns and the cost of reaching it again. The first Endpoints results already
-    show this, since 18 of 19 Kimi K3 worker configurations reserve a host-DRAM KV tier (Section~). Inference neither exercises
-    that reuse nor records a system's memor
+    III adds the capacity to keep context between turns and the cost of reaching it again. Moving a paused session's KV state
+    to host DRAM frees accelerator memory for active sessions, at the cost of bringing it back when the session resumes, and
+    18 of 19 Kimi K3 worker configurations in t
   numbers:
   - printed: '18'
     macro: kimi-host-kv-configs
@@ -19802,10 +19802,10 @@ claims:
 - id: sec4_endpoints:p6
   file: sections/sec4_endpoints.tex
   line: 34
-  text: We read a load curve as a Pareto curve. Its vertical axis is system throughput (\texttt{system\_tps}), the output
+  text: We read a load curve as a Pareto frontier. Its vertical axis is system throughput (\texttt{system\_tps}), the output
     tokens of the counted turns over all users divided by the timed window defined below, and dividing it by the provisioned
     power of a point gives throughput per kilowatt (Section~). Its horizontal axis is a per-user rate that follows how a workload
-    uses a reply. A single-turn reply is re
+    uses a reply. A single-turn reply is
   numbers:
   - printed: '137'
     macro: e2e-rate-matches-client-points
@@ -19848,8 +19848,8 @@ claims:
   line: 43
   text: A result is a load curve because a serving system has no single operating point. Where Inference measures one point
     per scenario, Endpoints, like the open InferenceX benchmark~, reports a curve across concurrency levels, here a Pareto
-    curve of throughput against per-user rate~. In the words of the submission documentation, real serving systems ``have
-    a tradeoff between total throughput and per-use
+    frontier of throughput against per-user rate~. In the words of the submission documentation, real serving systems ``have
+    a tradeoff between total throughput and per-
   numbers: []
   citations:
   - chen2025inferencemax
@@ -19861,10 +19861,10 @@ claims:
 - id: sec4_endpoints:p10
   file: sections/sec4_endpoints.tex
   line: 48
-  text: The same rules must admit any system that can serve a model, from one CPU server to a deployment that spans racks,
-    so we tied the sampling to each system instead of fixing load levels. A fixed set of concurrencies would overload a small
-    system at its top and leave most of a large system's range unmeasured, and a fixed latency bound, as in Inference's Server
-    scenario, would exclude a system that mi
+  text: 'The same rules must admit any system that can serve a model, from one CPU server to a deployment that spans racks,
+    and they tie the sampling to each system instead of fixing load levels. A fixed set of concurrencies would overload a
+    small system at its top and leave most of a large system''s range unmeasured, and a fixed latency bound, as in Inference''s
+    Server scenario, would exclude a system that '
   numbers:
   - printed: '1'
     macro: rule-ultralow-cmin-low
@@ -20327,10 +20327,10 @@ claims:
 - id: sec4_endpoints:p27
   file: sections/sec4_endpoints.tex
   line: 115
-  text: Three rules keep the compromise honest. Every value must cite a public, verifiable source, because a self-declared
-    figure counts as no value. A missing value takes a conservative MLCommons default and the result is tagged as estimated,
-    so disclosure can only lower a rating. A submitter that finds its rating materially wrong in either direction must report
-    it~. The rating is also set per load point
+  text: Three rules govern the inputs. Every submitter-supplied value must cite a public, verifiable source, because a self-declared
+    figure counts as no value. A missing value takes an MLCommons default and the result is tagged as estimated. A submitter
+    that finds its rating materially wrong in either direction must report it~. The rating is also set per load point. A point
+    that declares the nodes it enga
   numbers:
   - printed: '85'
     macro: trays-in-use-points
@@ -21102,7 +21102,7 @@ claims:
   text: The changes follow load in a consistent direction. With more requests in flight, more prompts wait for prefill at
     once, and on 6 of the 10 curves that declare a prefill pool at both ends, prefill held more accelerators at the highest
     load than at the lowest, and on none fewer. All 4 v1.0 Kimi K3 curves grew it from 8 to 16 accelerators, and the GPT-OSS-120B
-    curves grew it to 28. Speculative drafts
+    curves grew it to 28. Other curves rearr
   numbers:
   - printed: '6'
     macro: prefill-grew-curves
@@ -21149,6 +21149,62 @@ claims:
     unit: findings-curves
     key: e2_prefill_lo_hi.value.gptoss_hi[0]
     value: 28
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '64'
+    macro: dsr1-decode-acc
+    unit: findings-curves
+    key: e2_dsr1_decode_lo_hi.value.decode_accelerators
+    value: 64
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '1'
+    macro: dsr1-decode-lo-workers
+    unit: findings-curves
+    key: e2_dsr1_decode_lo_hi.value.lo_workers
+    value: 1
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '64'
+    macro: dsr1-decode-lo-size
+    unit: findings-curves
+    key: e2_dsr1_decode_lo_hi.value.lo_worker_size
+    value: 64
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '32'
+    macro: dsr1-decode-lo-conc
+    unit: findings-curves
+    key: e2_dsr1_decode_lo_hi.value.lo_concurrency
+    value: 32
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '4'
+    macro: dsr1-decode-hi-workers
+    unit: findings-curves
+    key: e2_dsr1_decode_lo_hi.value.hi_workers
+    value: 4
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '16'
+    macro: dsr1-decode-hi-size
+    unit: findings-curves
+    key: e2_dsr1_decode_lo_hi.value.hi_worker_size
+    value: 16
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '8192'
+    macro: dsr1-decode-hi-conc
+    unit: findings-curves
+    key: e2_dsr1_decode_lo_hi.value.hi_concurrency
+    value: 8192
     transform: format {}
     match_scope: registry
     unit_in_paragraph_pointers: true

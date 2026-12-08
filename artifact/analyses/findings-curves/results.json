@@ -1,11 +1,11 @@
 {
  "manifest": {
   "script": "artifact/analyses/findings-curves/analysis.py",
-  "script_sha256": "a5de73a6152f282ecf2a8eab765e39dda87d0e955089e30d36c26662de5eb4b9",
+  "script_sha256": "144846cf5c5c49205ba2ae41b86b35b767fb0c269a1741ad8bfc7993302094c4",
   "code_git_sha": null,
   "code_git_note": "folder is not a git repository; script_sha256 identifies the code",
   "command": "/usr/local/bin/python3 analysis.py",
-  "run_utc": "2026-12-08T15:44:52+00:00",
+  "run_utc": "2026-12-08T16:06:15+00:00",
   "python": "3.14.3",
   "pyyaml": "6.0.3",
   "platform": "macOS-26.4-arm64-arm-64bit-Mach-O",
@@ -869,6 +869,20 @@
    },
    "kind": "count",
    "note": "declared prefill accelerators (workers x accelerators per worker) at the lowest- and highest-concurrency point of each curve declaring a prefill pool at both ends, v0.7 and v1.0"
+  },
+  "e2_dsr1_decode_lo_hi": {
+   "value": {
+    "curve": "v1.0|2026-11-C0|Google|1.0.0.deepseek-r1.deepseek_r1_eval.1",
+    "decode_accelerators": 64,
+    "lo_concurrency": 32,
+    "lo_workers": 1,
+    "lo_worker_size": 64,
+    "hi_concurrency": 8192,
+    "hi_workers": 4,
+    "hi_worker_size": 16
+   },
+   "kind": "count",
+   "note": "declared decode partition at the lowest- and highest-concurrency points of the v1.0 DeepSeek-R1 curve"
   },
   "e2_drafter_lo_hi_v10": {
    "value": {
