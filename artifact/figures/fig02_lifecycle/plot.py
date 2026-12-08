@@ -518,8 +518,8 @@ def render(d):
                        style="bullet")
     _panel_heading(fig, W, H, 0.04, b_title_y, "b", _coverage_title(d))
     # title span: Training and datacenter Inference half-lives in years, each rounded to the nearest half year
-_hl_yr = sorted(round(hd[k]["halflife_months"] / 12 * 2) / 2 for k in ("trn", "inf_datacenter"))
-_panel_heading(fig, W, H, 3.92, b_title_y, "c", f"MLPerf turns over in {_hl_yr[0]:g}–{_hl_yr[1]:g} yr")
+    _hl_yr = sorted(round(hd[k]["halflife_months"] / 12 * 2) / 2 for k in ("trn", "inf_datacenter"))
+    _panel_heading(fig, W, H, 3.92, b_title_y, "c", f"MLPerf turns over in {_hl_yr[0]:g}–{_hl_yr[1]:g} yr")
     axsurv = fig.add_axes([4.40 / W, 0.40 / H, 2.52 / W, (0.56 + DY) / H])
     handles = _survival_plot(axsurv, d, marker_size=3.3)
     top = axsurv.twiny()
