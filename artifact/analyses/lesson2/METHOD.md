@@ -78,13 +78,14 @@ its own. The data cannot attribute the gain between the two. A ratio above the b
 row flagged `inferred` [`sens_noinferred_*`]. Five rows in the filter are inferred
 [`pair_rows_inferred`], none of them in a compared cell, so the summaries do not change.
 
-**Plotted values, panel (a).** Each filled dot is one best-vs-best cell ratio; each hollow dot is
-one same-submitter ratio. Dots in a class column are spread sideways by a deterministic
-collision rule (each dot, in value order, takes the first sideways slot where it does not cover an
-already placed dot by more than 15% of its diameter); horizontal position carries no data. The
-black bar is the median of the plotted values; it is drawn behind the dots and wider than the
-swarm so that no dot is hidden. The dashed lines sit at `rated_flops_ratio` and `rated_bw_ratio`.
-The x-tick size labels come from one hand-written map of model names to sizes (`SIZE_LABEL` in
+**Plotted values, panel (a).** Each class is a horizontal row on the ratio axis with two lanes:
+each filled dot in the upper lane is one best-vs-best cell ratio, and each hollow dot in the lower
+lane is one same-submitter ratio. Dots in a lane are spread vertically by a deterministic
+collision rule (each dot, in value order, takes the first vertical slot where its center is at
+least one marker ellipse from every placed dot); vertical position carries no data. A short black
+vertical tick spanning the lane marks the median of the plotted values, and a Med./n column at
+the right prints each lane's median and count. The dashed lines sit at `rated_flops_ratio` and
+`rated_bw_ratio`, with the span between them shaded. The row labels come from one hand-written map of model names to sizes (`SIZE_LABEL` in
 `analysis.py`, GPT-J size from `gptj_params_b`) and are written to [`class_tick_models`]; the
 script asserts that the listed models are exactly those in the compared cells.
 
@@ -138,7 +139,7 @@ naming both vendors dropped, give the same per-round counts for the second accel
 every round. The script counts its non-empty values per round
 [`tableau_weight_dtype_nonempty_by_round`]: zero for v0.5 to v4.1 (and for v5.0, whose values
 come only from its own summary file) [`early_rounds_without_precision`]. Those with closed
-datacenter rows (v0.7 to v4.1) are the hatched bars; v0.5 has none [`cdc_rows_by_round`]. The claim this supports is that the public results files
+datacenter rows (v0.7 to v4.1) are drawn as one dashed bar; v0.5 has none [`cdc_rows_by_round`]. The claim this supports is that the public results files
 carry no precision value before v5.0. Whether submitters' system-description files in earlier
 results repositories carry one is not tested, because those files are not in `data/raw`.
 
@@ -168,21 +169,18 @@ among those rows and its margin above the floor [`acc70b_v61_4bit_min_rouge1`,
 `acc70b_v61_4bit_min_margin_rouge1_pct`]. The ROUGE values are measured by the submitter's
 accuracy run; the floors and margin are derived.
 
-**Plotted values, panel (b).** For v5.0 to v6.1 each bar stacks `prec_shares_pct` from 4-bit at
-the bottom up to 32-bit and unstated; the number inside the 4-bit segment is the 4-bit share.
-For a round in `early_rounds_without_precision` that has closed datacenter rows
-(`cdc_rows_by_round` > 0, v0.7 to v4.1) the bar is a full-height hatched bar meaning "not
-recorded"; its height carries no data. A round with `cdc_rows_by_round` = 0 (v0.5) gets no bar,
-only a "no closed datacenter rows" label, so it is not mistaken for a round whose rows lack a
-precision value. N under each bar is `prec_totals` for v5.0 to v6.1 and `cdc_rows_by_round` for
-the earlier rounds (the two agree on v5.0 to v6.1). The 4-bit and 8-bit fills differ by only
-about 0.08 in luma, so the 8-bit segments and their legend key carry a white dot hatch (`....`);
-`artifact/figures/fig03_bytes_per_token/plot.py` prints the 4-bit minus 8-bit luma gap with the hatch on every run. When the 4-bit share
-label sits above a short 4-bit segment, it has a stroke in the 8-bit color so it stays legible over
-the dots. Every plotted segment has a legend key,
-including `unstated` (light fill, gray edge). The 16-bit and 32-bit fills are a light blue tint and
-a near-black gray so they separate in grayscale; `artifact/figures/fig03_bytes_per_token/plot.py` prints the luma of each fill (Rec. 601
-weights) and the 16-bit minus 32-bit gap on every run.
+**Plotted values, panel (b).** For v5.0 to v6.1 each round is one horizontal 100% bar that
+stacks `prec_shares_pct` from 4-bit at the left through 8-bit, 16-bit, 32-bit, and unstated. The
+row label at the left gives the round with N (`prec_totals`) and, beneath it in red, the 4-bit
+share. The rounds in `early_rounds_without_precision` that have closed datacenter rows
+(`cdc_rows_by_round` > 0, v0.7 to v4.1) collapse into one full-width light gray bar with a dashed
+edge, reading "precision not in public exports", at the top; its length carries no data, and its
+label gives the first and last such round and how many rounds it stands for. A round with
+`cdc_rows_by_round` = 0 (v0.5) is dropped from the panel, and the script names it on stdout. The
+fills are vermilion (4-bit), a pale blue with a blue edge (8-bit), light gray (16-bit), near
+black (32-bit), and the lightest gray with a gray edge (unstated), so neighboring segments differ
+in lightness and the 8-bit edge separates it from its neighbors. Every plotted segment has a
+legend key, including `unstated`.
 
 ## Part C. Endpoints v1.0 precision and KV-cache fields (takeaway box)
 

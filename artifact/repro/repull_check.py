@@ -26,8 +26,10 @@ folder inside data/raw, opens data/raw files read-only, and never modifies them.
 
 Exit status: 0 = local files equal the pinned commits and no cohort branch moved; 1 = a local file
 differs from, or is missing in, the pinned commit (the snapshot no longer matches its pin);
-3 = local matches the pin but upstream has moved (a re-pull would change the data); 2 = usage or
-network error.
+3 = local matches the pin but upstream has moved (a re-pull would change the data), or a cohort
+branch newer than the pinned ones exists upstream (`unpinned_cohorts`); 2 = usage or network error.
+Every other commit in `pinned_upstream_commits` (training, inference, tiny, storage, automotive) is
+also checked to exist upstream; a pin that does not resolve exits 1.
 Hand-written content: the snapshot-to-folder map below (paths and branch names). It prints counts
 and paths only; it computes no paper number.
 """
@@ -36,6 +38,7 @@ import base64
 import hashlib
 import json
 import os
+import re
 import subprocess
 import sys
 from datetime import datetime, timezone
@@ -173,6 +176,40 @@ def main():
                         fh.write(d.stdout)
                 r["fetched_blobs"] = len(todo)
             report["snapshots"][key] = r
+
+        # Every other pin in raw_manifest.json must name a commit that exists upstream. A pin whose
+        # key is not a mlcommons repository name (the Endpoints cohort keys) is checked above.
+        report["pins"] = {}
+        for key, sha in sorted(pins.items()):
+            if key in SNAPSHOTS:
+                continue
+            repo = "mlcommons/" + key
+            for attempt in range(3):  # retry transient server errors; "No commit found" is final
+                try:
+                    c = gh("repos/%s/commits/%s" % (repo, sha))
+                    report["pins"][key] = {"repo": repo, "pinned": sha, "exists": c.get("sha") == sha,
+                                           "commit_date": c["commit"]["committer"]["date"]}
+                    break
+                except RuntimeError as e:
+                    missing = "No commit found" in str(e) or "Not Found" in str(e)
+                    report["pins"][key] = {"repo": repo, "pinned": sha, "exists": False if missing else None,
+                                           "error": str(e)[:200]}
+                    if missing:
+                        break
+            if report["pins"][key]["exists"] is False:
+                status = 1
+            elif report["pins"][key]["exists"] is None:
+                raise RuntimeError("could not check pin %s: %s" % (key, report["pins"][key]["error"]))
+
+        # A cohort published upstream after the freeze shows up as a new branch, not as a moved one.
+        pinned_cohorts = {b for _, (repo, _, _, b) in SNAPSHOTS.items() if repo == "mlcommons/endpoints_results"}
+        ep_branches = gh("repos/mlcommons/endpoints_results/branches?per_page=100", paginate=True)
+        cohort_re = re.compile(r"^\d{4}-\d{2}-C\d+$")
+        report["unpinned_cohorts"] = sorted(
+            b["name"] for b in ep_branches if cohort_re.match(b["name"]) and b["name"] not in pinned_cohorts
+            and b["name"] >= min(pinned_cohorts))
+        if report["unpinned_cohorts"] and status == 0:
+            status = 3
     except (RuntimeError, subprocess.TimeoutExpired, KeyError, json.JSONDecodeError) as e:
         report["error"] = str(e)
         save(out, "report.json", report)
@@ -189,6 +226,11 @@ def main():
                   len(r["blob_sha1_mismatch"]), len(r["local_only"]), r["upstream_only_count"],
                   len(r["listing_only_fetched"]), len(r["listing_only_saved"]), r["cohort_branch"],
                   "MOVED to %s" % r["cohort_branch_head"][:10] if r["cohort_branch_moved"] else "at pin"))
+    for key, p in report["pins"].items():
+        if p["exists"] is False:
+            print("%-30s PIN NOT FOUND upstream: %s@%s" % (key, p["repo"], p["pinned"][:10]))
+    if report["unpinned_cohorts"]:
+        print("cohorts published after the freeze, not in data/raw:", ", ".join(report["unpinned_cohorts"]))
     print("exit", status, "| report:", path)
     return status
 

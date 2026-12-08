@@ -1,9 +1,9 @@
 {
  "manifest": {
   "script": "artifact/analyses/hwclass/analysis.py",
-  "script_sha256": "b559733130da2f8c1a5492ed43d350932213ab68615116d2c1498001108fb298",
+  "script_sha256": "aaf9de2a547b2cd7c1e8cb4a9e8751dfd671b7746703ef03b49f28db3d3d5c4b",
   "command": "/usr/local/bin/python3 analysis.py",
-  "run_utc": "2026-12-03T15:02:53+00:00",
+  "run_utc": "2026-12-08T16:55:58+00:00",
   "python": "Python 3.14.3",
   "pandas": "3.0.5",
   "platform": "macOS-26.4-arm64-arm-64bit-Mach-O",
@@ -34,16 +34,16 @@
    }
   },
   "outputs": {
-   "hwclass_map.csv": "d55246a7ed294b849fd485e493237f1b8c98e874e7e7df477dbb72ffb2181744"
+   "hwclass_map.csv": "2c7711dc2925b436af3020a959ad83ea4415fc574e64f4cb429caceaa1986b02"
   },
   "code_repo": "not a git repository; script hash recorded instead"
  },
  "results": {
   "map_strings": {
    "value": {
-    "accelerator": 269,
-    "host": 119,
-    "total": 388
+    "accelerator": 273,
+    "host": 124,
+    "total": 397
    },
    "kind": "count",
    "filter": "distinct norm_l1 strings: accelerator column on rows that declare one; host-processor column on rows that declare no accelerator",
@@ -53,10 +53,10 @@
   "map_strings_by_field_class": {
    "value": {
     "accelerator": {
-     "GPU": 166,
+     "GPU": 169,
      "ASIC": 50,
      "FPGA": 19,
-     "NPU/DSP": 31,
+     "NPU/DSP": 32,
      "CPU-only": 1,
      "microcontroller": 2,
      "other/unknown": 0
@@ -66,7 +66,7 @@
      "ASIC": 0,
      "FPGA": 0,
      "NPU/DSP": 0,
-     "CPU-only": 99,
+     "CPU-only": 104,
      "microcontroller": 18,
      "other/unknown": 1
     }
@@ -79,31 +79,31 @@
   },
   "map_confidence": {
    "value": {
-    "high": 350,
-    "medium": 34,
+    "high": 358,
+    "medium": 35,
     "low": 4
    },
    "kind": "constructed",
    "field_kinds": {
     "*": "count"
    },
-   "N": 388
+   "N": 397
   },
   "map_evidence": {
    "value": {
-    "documented_family": 220,
+    "documented_family": 225,
     "in_string": 42,
     "system_name": 2,
     "corpus_cooccurrence": 27,
     "submitter_context": 1,
     "isa_extension": 2,
-    "declared_fields": 94
+    "declared_fields": 98
    },
    "kind": "constructed",
    "field_kinds": {
     "*": "count"
    },
-   "N": 388,
+   "N": 397,
    "note": "in_string: the string names the class; system_name: every row's system name says fpga or names an FPGA development board; corpus_cooccurrence: a part token of the string also appears in another corpus string that names the class; documented_family: outside product documentation only; submitter_context; isa_extension"
   },
   "map_unmatched": {
@@ -113,10 +113,10 @@
   "row_hardware_field_coverage": {
    "value": {
     "inference": {
-     "accelerator": 13972,
-     "host_only": 49466,
+     "accelerator": 14130,
+     "host_only": 49793,
      "neither": 325,
-     "rows": 63763
+     "rows": 64248
     },
     "training": {
      "accelerator": 2655,
@@ -167,31 +167,31 @@
   "distinct_accelerator_strings_per_class": {
    "value": {
     "l1": {
-     "GPU": 166,
+     "GPU": 169,
      "ASIC": 50,
      "FPGA": 19,
-     "NPU/DSP": 31,
+     "NPU/DSP": 32,
      "CPU-only": 1,
      "microcontroller": 2,
      "other/unknown": 0
     },
     "l2": {
-     "GPU": 87,
+     "GPU": 90,
      "ASIC": 42,
      "FPGA": 19,
-     "NPU/DSP": 24,
+     "NPU/DSP": 25,
      "CPU-only": 1,
      "microcontroller": 2,
      "other/unknown": 0
     },
-    "l1_total": 269,
-    "l2_total": 175,
+    "l1_total": 273,
+    "l2_total": 179,
     "by_suite_l1": {
      "inference": {
-      "GPU": 127,
+      "GPU": 130,
       "ASIC": 36,
       "FPGA": 11,
-      "NPU/DSP": 3,
+      "NPU/DSP": 4,
       "CPU-only": 0,
       "microcontroller": 0,
       "other/unknown": 0
@@ -254,7 +254,7 @@
     "ASIC": 0,
     "FPGA": 0,
     "NPU/DSP": 0,
-    "CPU-only": 99,
+    "CPU-only": 104,
     "microcontroller": 18,
     "other/unknown": 1
    },
@@ -264,11 +264,11 @@
   "results_per_class_per_suite_closed": {
    "value": {
     "inference": {
-     "GPU": 10865,
-     "ASIC": 820,
-     "FPGA": 30,
-     "NPU/DSP": 6,
-     "CPU-only": 952,
+     "GPU": 10894,
+     "ASIC": 832,
+     "FPGA": 32,
+     "NPU/DSP": 8,
+     "CPU-only": 973,
      "microcontroller": 0,
      "other/unknown": 0
     },
@@ -327,25 +327,25 @@
      "other/unknown": 0
     },
     "inference_closed_edge": {
-     "GPU": 2709,
-     "ASIC": 493,
-     "FPGA": 16,
-     "NPU/DSP": 6,
-     "CPU-only": 363,
+     "GPU": 2738,
+     "ASIC": 505,
+     "FPGA": 18,
+     "NPU/DSP": 8,
+     "CPU-only": 384,
      "microcontroller": 0,
      "other/unknown": 0
     }
    },
    "kind": "count",
    "N": {
-    "inference": 12673,
+    "inference": 12739,
     "training": 2703,
     "hpc": 102,
     "mobile": 215,
     "tiny": 432,
     "automotive": 2,
     "inference_closed_datacenter": 9086,
-    "inference_closed_edge": 3587
+    "inference_closed_edge": 3653
    },
    "filter": "Closed division (Automotive: Category closed); reference implementations excluded; distinct corpus RESULT_KEYS (Automotive rows); Inference datacenter = track 'datacenter', edge = track contains 'edge'",
    "source": "all six suite files + hwclass_map.csv (constructed classes)",
@@ -354,11 +354,11 @@
   "results_per_class_per_suite_all_divisions": {
    "value": {
     "inference": {
-     "GPU": 12961,
-     "ASIC": 932,
-     "FPGA": 43,
-     "NPU/DSP": 9,
-     "CPU-only": 49458,
+     "GPU": 13098,
+     "ASIC": 948,
+     "FPGA": 45,
+     "NPU/DSP": 12,
+     "CPU-only": 49785,
      "microcontroller": 0,
      "other/unknown": 328
     },
@@ -410,7 +410,7 @@
    },
    "kind": "count",
    "N": {
-    "inference": 63731,
+    "inference": 64216,
     "training": 2735,
     "hpc": 115,
     "mobile": 226,
@@ -422,11 +422,11 @@
   },
   "results_per_class_inference_all_divisions_excl_open_bulk4": {
    "value": {
-    "GPU": 11084,
-    "ASIC": 915,
-    "FPGA": 43,
-    "NPU/DSP": 9,
-    "CPU-only": 1159,
+    "GPU": 11145,
+    "ASIC": 931,
+    "FPGA": 45,
+    "NPU/DSP": 12,
+    "CPU-only": 1192,
     "microcontroller": 0,
     "other/unknown": 0
    },
@@ -437,11 +437,11 @@
   "results_share_per_class_per_suite_closed": {
    "value": {
     "inference": {
-     "GPU": 0.857,
+     "GPU": 0.855,
      "ASIC": 0.065,
-     "FPGA": 0.002,
-     "NPU/DSP": 0.0,
-     "CPU-only": 0.075
+     "FPGA": 0.003,
+     "NPU/DSP": 0.001,
+     "CPU-only": 0.076
     },
     "training": {
      "GPU": 0.906,
@@ -474,11 +474,11 @@
      "CPU-only": 0.065
     },
     "inference_closed_edge": {
-     "GPU": 0.755,
-     "ASIC": 0.137,
-     "FPGA": 0.004,
+     "GPU": 0.75,
+     "ASIC": 0.138,
+     "FPGA": 0.005,
      "NPU/DSP": 0.002,
-     "CPU-only": 0.101
+     "CPU-only": 0.105
     }
    },
    "kind": "derived",
@@ -577,10 +577,11 @@
   },
   "inference_closed_npu_dsp_cell": {
    "value": {
-    "results": 6,
-    "submitters": 1,
-    "systems": 1,
+    "results": 8,
+    "submitters": 2,
+    "systems": 2,
     "rounds": [
+     "v0.5",
      "v3.1"
     ]
    },
@@ -618,7 +619,7 @@
    "value": {
     "inference": {
      "results": 70,
-     "of_cpu_only": 952,
+     "of_cpu_only": 973,
      "rounds": [
       "v0.7",
       "v1.0",
@@ -666,11 +667,11 @@
    "value": {
     "inference": {
      "v0.5": {
-      "GPU": 50,
-      "ASIC": 36,
-      "FPGA": 2,
-      "NPU/DSP": 0,
-      "CPU-only": 12,
+      "GPU": 79,
+      "ASIC": 48,
+      "FPGA": 4,
+      "NPU/DSP": 2,
+      "CPU-only": 33,
       "microcontroller": 0,
       "other/unknown": 0
      },
@@ -1265,11 +1266,11 @@
     },
     "inference_closed_edge": {
      "v0.5": {
-      "GPU": 50,
-      "ASIC": 36,
-      "FPGA": 2,
-      "NPU/DSP": 0,
-      "CPU-only": 12,
+      "GPU": 79,
+      "ASIC": 48,
+      "FPGA": 4,
+      "NPU/DSP": 2,
+      "CPU-only": 33,
       "microcontroller": 0,
       "other/unknown": 0
      },
@@ -1395,7 +1396,7 @@
    "kind": "count",
    "N": {
     "inference": {
-     "v0.5": 100,
+     "v0.5": 166,
      "v0.7": 707,
      "v1.0": 997,
      "v1.1": 1230,
@@ -1474,7 +1475,7 @@
      "v6.1": 457
     },
     "inference_closed_edge": {
-     "v0.5": 100,
+     "v0.5": 166,
      "v0.7": 198,
      "v1.0": 354,
      "v1.1": 460,
@@ -1496,7 +1497,7 @@
   "closed_distinct_classes_per_round": {
    "value": {
     "inference": {
-     "v0.5": 4,
+     "v0.5": 5,
      "v0.7": 4,
      "v1.0": 4,
      "v1.1": 4,
@@ -1575,7 +1576,7 @@
      "v6.1": 2
     },
     "inference_closed_edge": {
-     "v0.5": 4,
+     "v0.5": 5,
      "v0.7": 4,
      "v1.0": 4,
      "v1.1": 4,
@@ -1887,22 +1888,22 @@
      "GPU": {
       "min": 1,
       "max": 512,
-      "rows": 12962
+      "rows": 13099
      },
      "ASIC": {
       "min": 1,
       "max": 128,
-      "rows": 942
+      "rows": 958
      },
      "FPGA": {
       "min": 1,
       "max": 7,
-      "rows": 43
+      "rows": 45
      },
      "NPU/DSP": {
       "min": 1,
       "max": 3,
-      "rows": 13
+      "rows": 16
      }
     },
     "training": {
@@ -1950,7 +1951,7 @@
     "accelerators": 11616,
     "class": "GPU",
     "suite": "training",
-    "round": "v4.0",
+    "round": "v4.1",
     "rounds_at_max": [
      "v4.0",
      "v4.1"
@@ -1979,7 +1980,7 @@
     "microcontroller_results_tiny_closed": 291,
     "tiny_distinct_mcu_host_strings": 18,
     "single_accelerator_rows_by_suite": {
-     "inference": 5041,
+     "inference": 5190,
      "training": 2,
      "hpc": 0,
      "automotive": 2

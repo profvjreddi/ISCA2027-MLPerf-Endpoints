@@ -465,6 +465,55 @@ for rel in ("v0.7", "v1.0"):
 put("e2_partition_lo_hi_table", lohi, "count", note="declared configuration, not measured")
 draft_var = [r["curve"] for r in lohi["v1.0"] if len(r["drafter_lengths"]) > 1]
 
+# Prefill pool size at the lowest and highest load point of each curve that declares a prefill pool at both
+# ends (issue #5): accelerators = workers x accelerators per worker, parsed from the declared partition string
+# ("prefill 4x1", "prefill 1×8GPU...", "prefill 4×DEP2"). Declared configuration, not measured.
+def _prefill_acc(part):
+    m = re.search(r"prefill\s+(\d+)\s*[x×]\s*(?:DEP)?(\d+)", str(part))
+    return int(m.group(1)) * int(m.group(2)) if m else None
+pre_rows = []
+for rel in ("v0.7", "v1.0"):
+    for r in lohi[rel]:
+        a, b = _prefill_acc(r["partition_lo"]), _prefill_acc(r["partition_hi"])
+        if r["declared"] and a is not None and b is not None:
+            pre_rows.append({"release": rel, "curve": r["curve"], "prefill_acc_lo": a, "prefill_acc_hi": b,
+                             "source": r["source"]})
+# Sub-B src/ documents describe a GKE port of the recipe and are not shown to be the configuration of the
+# published runs (METHOD.md, e2_subB_src_cluster_run_status), so they are listed but not counted.
+pre_excluded = [r for r in pre_rows if str(r["source"]).startswith("src/")]
+pre_rows = [r for r in pre_rows if not str(r["source"]).startswith("src/")]
+kimi_pre = [r for r in pre_rows if r["release"] == "v1.0" and "kimi-k3" in r["curve"]]
+assert len({(r["prefill_acc_lo"], r["prefill_acc_hi"]) for r in kimi_pre}) == 1, kimi_pre
+gpt_pre = [r for r in pre_rows if "gpt-oss-120b" in r["curve"]]
+assert len(gpt_pre) == 1, gpt_pre
+assert sum(r["prefill_acc_hi"] < r["prefill_acc_lo"] for r in pre_rows) == 0, "text says prefill never shrank"
+put("e2_prefill_lo_hi", {"n": len(pre_rows),
+                         "grew": sum(r["prefill_acc_hi"] > r["prefill_acc_lo"] for r in pre_rows),
+                         "shrank": sum(r["prefill_acc_hi"] < r["prefill_acc_lo"] for r in pre_rows),
+                         "kimi_v10_curves": len(kimi_pre), "kimi_lo": kimi_pre[0]["prefill_acc_lo"],
+                         "kimi_hi": kimi_pre[0]["prefill_acc_hi"],
+                         "gptoss_release": gpt_pre[0]["release"],
+                         "gptoss_lo": gpt_pre[0]["prefill_acc_lo"], "gptoss_hi": gpt_pre[0]["prefill_acc_hi"],
+                         "rows": pre_rows, "excluded_src_document_rows": pre_excluded}, "count",
+    note="declared prefill accelerators (workers x accelerators per worker) at the lowest- and highest-concurrency "
+         "point of each curve declaring a prefill pool at both ends in its per-point records, v0.7 and v1.0; "
+         "Sub-B src/ README and recipe partitions are excluded (not shown to be the run configuration)")
+
+# Drafter length at the lowest and highest load point, on v1.0 curves whose every point declares one
+# (point.yaml is authoritative, as for e2_drafter_len_varies_v10).
+dr_rows = []
+for cid, P in sorted(curves.items()):
+    if P[0]["release"] != "v1.0" or any(p["drafter_len"] is None for p in P):
+        continue
+    dr_rows.append({"curve": cid, "drafter_lo": P[0]["drafter_len"], "drafter_hi": P[-1]["drafter_len"]})
+assert sum(r["drafter_hi"] > r["drafter_lo"] for r in dr_rows) == 0, "text says no curve drafts more at its highest load"
+put("e2_drafter_lo_hi_v10", {"n": len(dr_rows),
+                             "shorter_at_hi": sum(r["drafter_hi"] < r["drafter_lo"] for r in dr_rows),
+                             "longer_at_hi": sum(r["drafter_hi"] > r["drafter_lo"] for r in dr_rows),
+                             "rows": dr_rows}, "count",
+    note="declared drafter length at the lowest- and highest-concurrency point of each v1.0 curve that declares "
+         "one at every point")
+
 # Cross-check point.yaml drafter lengths against the two other declarations in the Sub-B
 # packages: the per-point README table ("DSpark N" in the decode column) and the per-point
 # serving recipes (max_draft_len in src/*/configs/*/point_<C>.yaml and src/**/point_<C>/*.yaml).

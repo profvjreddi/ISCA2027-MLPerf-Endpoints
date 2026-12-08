@@ -26,15 +26,15 @@ For each family, the entry round is the first round with at least one submitter 
 - `retired_final_over_peak_sorted` lists the 12 retired families in ascending final/peak. The two lowest are the 8x7B MoE LLM (0.083) and the 405B LLM (0.357); the next is the object detector (0.579). The object detector's ratio is below 0.58, so the section names it as the next lowest (0.58 rounded, 11 submitters) rather than giving a bound. The section reports only the timing of the two LLMs' declines from `submitters_matrix` (the 8x7B MoE LLM fell from 12 to 8 in v5.1, when the reasoning and 8B LLMs entered; in v6.0, when the 120B MoE LLM and the 235B vision-language model entered, the 8x7B MoE LLM fell from 8 to 1 and the 405B LLM fell from 14 to 5, the 405B LLM's first fall; text-to-video and recommender v3 also entered in v6.0). It makes no causal claim: with two families and no task field, the data cannot show that newer models drew submitters away.
 - Successor markers were removed on 2026-11-21. The raw files carry no task field, so a same-task successor relation cannot be derived from `data/raw`, and the exit-entry timing rule alone admits many unrelated pairs (see the audit probe). Whether retirements were replacements stays an open author question (memo Q1). `results.json` no longer has a `successor_pairs` key, and Fig. 2a draws no successor marks.
 
-In Fig. 2a, a vermilion edge on the right of a cell marks a retired family's exit round. The number beside it is that family's final/peak, rounded to two decimals for display. The key for these marks sits directly below the heatmap's bottom row, inside panel a's area, so it cannot be read as belonging to panel b.
+In Fig. 2a, a vermilion bar just past the right edge of a retired family's last cell marks its exit round. The number beside it is that family's final/peak, rounded to two decimals for display and set in bold at 0.5 or more. The figure draws no key for these marks; the caption explains them.
 
 ## Coverage (Fig. 2b)
 
-These values are computed per round (`coverage_by_round`). Fig. 2b has two strips that share the round axis but not a value axis: the upper strip plots family counts on a 0 to 12 axis, and the lower strip plots mean coverage fraction on its own 0 to 1 axis. No twin axis is used, so no gridline implies an equivalence between families and coverage. A row under the round labels prints the number of submitters per round (`coverage_by_round[r]['submitters']`), the denominator of the mean and the median.
+These values are computed per round (`coverage_by_round`). Fig. 2b has two strips that share the round axis but not a value axis: the upper strip plots mean coverage fraction on its own 0 to 1 axis, and the lower strip plots family counts (ticks 0 to 12). No twin axis is used, so no gridline implies an equivalence between families and coverage. The number of submitters per round (`coverage_by_round[r]['submitters']`), the denominator of the mean and the median, is stored but not printed in the figure.
 
 - **Families offered** (gray bars): the number of families with at least one submitter in the round.
-- **Median families per submitter** (blue dots): for each submitter, the number of distinct families it ran in the round, then the median across submitters.
-- **Mean coverage fraction** (vermilion line, lower strip): for each submitter, the families it ran divided by the families offered, then the mean across submitters.
+- **Median families per submitter** (narrow blue bars inside the gray bars): for each submitter, the number of distinct families it ran in the round, then the median across submitters.
+- **Mean coverage fraction** (vermilion line with dots, upper strip): for each submitter, the families it ran divided by the families offered, then the mean across submitters.
 - **Single-family submitters**: submitters that ran exactly one family.
 
 **Cohort split** (`coverage_cohort_split`, one entry per round against the previous round): returning submitters are normalized organizations present in both rounds, entrants are present in the current round only, and leavers in the previous round only. The change in mean coverage splits exactly into `delta_leavers` (previous-round mean of returning submitters minus the previous-round mean), `delta_within` (returning submitters this round minus the same submitters last round), and `delta_entrants` (this round's mean minus the returning submitters' mean this round). For v5.1, families offered is 10 in both rounds; the 12 entrants average 0.200 and the 17 returning submitters fall from 0.653 to 0.565, so `delta_entrants` = -0.151 and `delta_within` = -0.088 of a total -0.239. For v6.0 the within term dominates: returning submitters fall from 0.505 to 0.378. Entrants are normalized organizations absent from the previous round, not first-time submitters. The split stores the entrant names (`entrants`) and the entrants with rows in any round before the previous one (`entrants_seen_before_prev`); for v5.1 that is 2 of the 12. Joint submissions count as their own organizations, so some entrants are joint names of returning companies. No merge map is applied, and the split has not been recomputed under one.
@@ -79,8 +79,9 @@ The cohort split's ordering is a choice: `delta_entrants` is measured against th
 
 ## Fig. 2a lifelines
 
-Fig. 2a is again the heatmap drawn by `plot_a_heatmap.py`, panel b by `plot_b_coverage.py`, and panel c
-by `plot_c_halflife.py` from `artifact/analyses/halflife/results.json`. The lifeline note below is history.
+Fig. 2 is drawn by one script, `artifact/figures/fig02_lifecycle/plot.py`: panel a is the heatmap, panel b
+the coverage panel, and panel c the half-life panel from `artifact/analyses/halflife/results.json`. The lifeline
+note below is history.
 
 Fig. 2a is now a lifeline chart drawn by `artifact/figures/fig02_lifecycle/plot_a_lifelines.py` from `family_order`, `family_public_names`, `lifecycle` (entry, exit, retired), `inf_rounds`, `inf_round_dates`, and `chatgpt_release_date`. The heatmap and half-life panel descriptions above are superseded for the paper; the half-life figure stays in the artifact (`fig_model_halflife.pdf`).
 
@@ -90,4 +91,4 @@ Fig. 2a is now a lifeline chart drawn by `artifact/figures/fig02_lifecycle/plot_
 
 ## Caption requirements for Fig. 2
 
-The caption must say that panel b's two strips have independent value axes (families counted on the upper strip, a 0 to 1 fraction on the lower strip), and that the bottom row gives submitters per round, with joint submissions counted as their own organizations. It must not describe successor marks; the figure has none.
+The caption must say that panel b's two strips have independent value axes (a 0 to 1 fraction on the upper strip, families counted on the lower strip). It must not describe successor marks; the figure has none.

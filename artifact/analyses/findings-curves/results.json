@@ -1,11 +1,11 @@
 {
  "manifest": {
   "script": "artifact/analyses/findings-curves/analysis.py",
-  "script_sha256": "ce6b9313f51612bf95ab432310f659291e6a867c144731a7c8507d67642cf10e",
+  "script_sha256": "0921d3177afc9d3f9d1c6b2575cd2a946e6f45905c83bace7eb648282097408d",
   "code_git_sha": null,
   "code_git_note": "folder is not a git repository; script_sha256 identifies the code",
   "command": "/usr/local/bin/python3 analysis.py",
-  "run_utc": "2026-12-03T15:01:02+00:00",
+  "run_utc": "2026-12-08T16:54:06+00:00",
   "python": "3.14.3",
   "pyyaml": "6.0.3",
   "platform": "macOS-26.4-arm64-arm-64bit-Mach-O",
@@ -788,6 +788,166 @@
    },
    "kind": "count",
    "note": "declared configuration, not measured"
+  },
+  "e2_prefill_lo_hi": {
+   "value": {
+    "n": 7,
+    "grew": 4,
+    "shrank": 0,
+    "kimi_v10_curves": 3,
+    "kimi_lo": 8,
+    "kimi_hi": 16,
+    "gptoss_release": "v0.7",
+    "gptoss_lo": 8,
+    "gptoss_hi": 28,
+    "rows": [
+     {
+      "release": "v0.7",
+      "curve": "v0.7|Google|GB300-NVL72_GB300-288GB_aarch64x72_TRT|deepseek-r1",
+      "prefill_acc_lo": 8,
+      "prefill_acc_hi": 8,
+      "source": "points/<p>.yaml parallelism"
+     },
+     {
+      "release": "v0.7",
+      "curve": "v0.7|NVIDIA|GB200-NVL72_GB200-186GB_aarch64x72_TRT|deepseek-r1",
+      "prefill_acc_lo": 8,
+      "prefill_acc_hi": 8,
+      "source": "points/<p>.yaml parallelism"
+     },
+     {
+      "release": "v0.7",
+      "curve": "v0.7|NVIDIA|GB300-NVL72_GB300-288GB_aarch64x72_TRT|deepseek-r1",
+      "prefill_acc_lo": 8,
+      "prefill_acc_hi": 8,
+      "source": "points/<p>.yaml parallelism"
+     },
+     {
+      "release": "v0.7",
+      "curve": "v0.7|NVIDIA|GB300-NVL72_GB300-288GB_aarch64x72_TRT|gpt-oss-120b",
+      "prefill_acc_lo": 8,
+      "prefill_acc_hi": 28,
+      "source": "points/<p>.yaml parallelism"
+     },
+     {
+      "release": "v1.0",
+      "curve": "v1.0|2026-11-C0|NVIDIA|1.0.0.kimi-k3.agentic_combined.1",
+      "prefill_acc_lo": 8,
+      "prefill_acc_hi": 16,
+      "source": "system_desc.json config_summary"
+     },
+     {
+      "release": "v1.0",
+      "curve": "v1.0|2026-11-C0|NVIDIA|1.0.0.kimi-k3.agentic_combined.2",
+      "prefill_acc_lo": 8,
+      "prefill_acc_hi": 16,
+      "source": "system_desc.json config_summary"
+     },
+     {
+      "release": "v1.0",
+      "curve": "v1.0|2026-11-C1|org|1.0.1.kimi-k3.agentic_combined.2",
+      "prefill_acc_lo": 8,
+      "prefill_acc_hi": 16,
+      "source": "system_desc.json config_summary"
+     }
+    ],
+    "excluded_src_document_rows": [
+     {
+      "release": "v1.0",
+      "curve": "v1.0|2026-11-C0|Google|1.0.0.deepseek-r1.deepseek_r1_eval.1",
+      "prefill_acc_lo": 8,
+      "prefill_acc_hi": 8,
+      "source": "src/*/README.md per-point table"
+     },
+     {
+      "release": "v1.0",
+      "curve": "v1.0|2026-11-C0|Google|1.0.0.gpt-oss-120b.mlperf_gpt_oss_performance.1",
+      "prefill_acc_lo": 4,
+      "prefill_acc_hi": 28,
+      "source": "src/*/<n>nodes/point_<C>/*.yaml recipe variables"
+     },
+     {
+      "release": "v1.0",
+      "curve": "v1.0|2026-11-C0|Google|1.0.0.kimi-k3.mlperf_agentic_inference_dataset.1",
+      "prefill_acc_lo": 8,
+      "prefill_acc_hi": 16,
+      "source": "src/*/README.md per-point table"
+     }
+    ]
+   },
+   "kind": "count",
+   "note": "declared prefill accelerators (workers x accelerators per worker) at the lowest- and highest-concurrency point of each curve declaring a prefill pool at both ends in its per-point records, v0.7 and v1.0; Sub-B src/ README and recipe partitions are excluded (not shown to be the run configuration)"
+  },
+  "e2_drafter_lo_hi_v10": {
+   "value": {
+    "n": 12,
+    "shorter_at_hi": 5,
+    "longer_at_hi": 0,
+    "rows": [
+     {
+      "curve": "v1.0|2026-11-C0|Google|1.0.0.deepseek-r1.deepseek_r1_eval.1",
+      "drafter_lo": 3,
+      "drafter_hi": 3
+     },
+     {
+      "curve": "v1.0|2026-11-C0|Google|1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.2",
+      "drafter_lo": 5,
+      "drafter_hi": 5
+     },
+     {
+      "curve": "v1.0|2026-11-C0|Google|1.0.0.kimi-k3.mlperf_agentic_inference_dataset.1",
+      "drafter_lo": 5,
+      "drafter_hi": 3
+     },
+     {
+      "curve": "v1.0|2026-11-C0|Google|1.0.0.qwen3_6-35b-a3b.mlperf_agentic_inference_dataset.1",
+      "drafter_lo": 3,
+      "drafter_hi": 3
+     },
+     {
+      "curve": "v1.0|2026-11-C0|NVIDIA|1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.1",
+      "drafter_lo": 5,
+      "drafter_hi": 5
+     },
+     {
+      "curve": "v1.0|2026-11-C0|NVIDIA|1.0.0.kimi-k3.agentic_combined.1",
+      "drafter_lo": 5,
+      "drafter_hi": 3
+     },
+     {
+      "curve": "v1.0|2026-11-C0|NVIDIA|1.0.0.kimi-k3.agentic_combined.2",
+      "drafter_lo": 5,
+      "drafter_hi": 3
+     },
+     {
+      "curve": "v1.0|2026-11-C0|NVIDIA|1.0.0.qwen3_6-35b-a3b.agentic_coding.1",
+      "drafter_lo": 3,
+      "drafter_hi": 3
+     },
+     {
+      "curve": "v1.0|2026-11-C1|Krai|1.0.0.deepseek-v4_1-flash.agentic_combined.1",
+      "drafter_lo": 5,
+      "drafter_hi": 5
+     },
+     {
+      "curve": "v1.0|2026-11-C1|NVIDIA|1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.3",
+      "drafter_lo": 5,
+      "drafter_hi": 5
+     },
+     {
+      "curve": "v1.0|2026-11-C1|NVIDIA|1.0.0.qwen3_6-35b-a3b.agentic_coding.2",
+      "drafter_lo": 5,
+      "drafter_hi": 4
+     },
+     {
+      "curve": "v1.0|2026-11-C1|org|1.0.1.kimi-k3.agentic_combined.2",
+      "drafter_lo": 5,
+      "drafter_hi": 3
+     }
+    ]
+   },
+   "kind": "count",
+   "note": "declared drafter length at the lowest- and highest-concurrency point of each v1.0 curve that declares one at every point"
   },
   "e2_drafter_declaration_conflicts": {
    "value": [

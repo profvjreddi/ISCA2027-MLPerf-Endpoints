@@ -126,6 +126,49 @@ for m in ("35B", "552B"):
                         scores_sorted=sorted(v), n_points_on_curves=sum(1 for p in pts if p["model"] == m))
 put("pooled_by_model", per_model, "submitter-reported (median derived)",
     note="both submitters pooled, every point carrying a swe_bench entry")
+# Every v1.0 curve, not only the four E3 curves above: each run that carries a swe_bench score,
+# grouped by the model directory in its path (2026-12-05 audit, finding H8).
+_all = {}
+for acc_p in sorted(glob.glob(V10 + "*/*/*/results/*/*/r*/accuracy_results.json")):
+    _parts = os.path.relpath(acc_p, V10).split(os.sep)
+    _cohort, _org, _pkg, _model = _parts[0], _parts[1], _parts[2], _parts[5]
+    _swe = [s for s in jload(acc_p).get("accuracy_scores", []) if s["dataset_name"] == "swe_bench"]
+    assert len(_swe) <= 1
+    if _swe:
+        _all.setdefault(_model, {}).setdefault((_cohort, _org, _pkg), []).append(_swe[0]["score"])
+_all_out = {}
+for _model, _curves in sorted(_all.items()):
+    _v = [x for c in _curves.values() for x in c]
+    _all_out[_model] = dict(n_runs=len(_v), n_curves=len(_curves), n_cohorts=len({k[0] for k in _curves}),
+                           n_submitters=len({k[1] for k in _curves}), median=st.median(_v), min=min(_v), max=max(_v),
+                           runs_per_curve=sorted({len(c) for c in _curves.values()}))
+# The paper prints one run count and one curve count for all models; fail if they ever differ.
+assert len({v["n_runs"] for v in _all_out.values()}) == 1 and len({v["n_curves"] for v in _all_out.values()}) == 1, _all_out
+put("pooled_all_curves_by_model", _all_out, "submitter-reported (median derived)",
+    note="every v1.0 run carrying a swe_bench score, all curves and cohorts pooled, keyed by the model directory")
+# The same runs: recorded duration and the declared agent parallelism against the point's load
+# (2026-12-06 review: the paper's sentence on parallelism and duration covers every pooled run).
+_runs = []
+for acc_p in sorted(glob.glob(V10 + "*/*/*/results/*/*/r*/accuracy_results.json")):
+    _swe = [s for s in jload(acc_p).get("accuracy_scores", []) if s["dataset_name"] == "swe_bench"]
+    if not _swe:
+        continue
+    _d = os.path.dirname(acc_p)
+    _cfg = yload(os.path.join(_d, "config.yaml")) if os.path.exists(os.path.join(_d, "config.yaml")) else {}
+    _sc = [x for x in (_cfg.get("datasets") or []) if x.get("name") == "swe_bench"]
+    _ex = ((_sc[0].get("accuracy_config") or {}).get("extras") or {}) if _sc else {}
+    _runs.append(dict(path=rel(acc_p), duration_s=_swe[0].get("duration_s"),
+                      cfg_has_swe=bool(_sc), workers=_ex.get("workers"),
+                      target_concurrency=((_cfg.get("settings") or {}).get("load_pattern") or {}).get("target_concurrency")))
+put("all_runs_duration_and_workers", dict(
+    n_runs=len(_runs),
+    n_duration_zero=sum(1 for r in _runs if not r["duration_s"]),
+    n_cfg_with_swe_block=sum(1 for r in _runs if r["cfg_has_swe"]),
+    n_workers_set=sum(1 for r in _runs if r["workers"] is not None),
+    n_workers_equal_target=sum(1 for r in _runs if r["workers"] is not None and r["workers"] == r["target_concurrency"]),
+    runs=_runs), "metadata",
+    note="every v1.0 run with a swe_bench score; workers from the point's config.yaml swe_bench extras (unset = defaults to target_concurrency)")
+
 t1 = abs(per_model["552B"]["median"] - 0.975) < 1e-9 and round(per_model["35B"]["median"], 2) == 0.70
 put("test1_median_reproduced", t1, "check", note="pre-registered: 552B median == 0.975, 35B median rounds to 0.70")
 

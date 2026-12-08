@@ -32,6 +32,14 @@ Every path below is relative to `data/raw/`. Line numbers are found by regex at 
 | 4 Task-level bootstrap | run (Sub-B only) | `bootstrap_task_level` |
 | 5 Run-to-run agreement | run (Sub-B only) | `run_agreement` |
 
+### All v1.0 curves [`pooled_all_curves_by_model`]
+
+Added 2026-12-05 after the audit (finding H8): `pooled_by_model` covers only the four E3 curves (8 runs per
+model, cohort C0). Every v1.0 curve with SWE-bench runs gives 16 runs on 4 curves for each of DeepSeek-V4.1-Flash,
+Kimi K3, and Qwen3.6-35B-A3B, from 3 submitters over cohorts C0 and C1. Pooled medians: 0.9825, 0.94, 0.7025.
+The paper prints these medians (Section VI). The analysis asserts that every model has the same run and curve counts,
+since the paper prints one count for all three.
+
 ### 1. What "first 200 pinned tasks" means
 
 - README:247 says the ARM64 image builder covers "the first 200 pinned SWE-bench Verified tasks". README:270-271 says the builder pins "the SWE-bench Verified dataset revision" and validates "the ordered first 200 instance IDs". README:401 makes `num_instances` = 200 mandatory. The example YAML `dsv4_agentic_benchmark.yaml`:43-45 sets `subset: verified`, `split: test`, `num_instances: 200`.
@@ -104,3 +112,10 @@ Wording rules:
 **Conclusion.** Keep the point if the Conclusion argues that multi-turn benchmarks need per-task outcome logs tied to the timed run: the record supports that (one submitter has lists with no timing, the other has only scores). Do not cite 0.975 in the Conclusion as evidence that the 552B model "does more work per task". The score was not measured on the performance run, and the task set covers two repositories, so that claim goes beyond the source.
 
 Kinds: scores **submitter-reported**; medians, means, gate margins **derived** from them; per-task agreement and bootstrap **derived** from submitter-reported lists; thresholds and run procedure **metadata** from rule documents; nothing here is modeled or assumed.
+
+### All v1.0 runs: duration and agent count [`all_runs_duration_and_workers`]
+
+Added 2026-12-06 (review of the Section VI sentence). Over all 48 v1.0 runs that carry a SWE-bench score, every
+`swe_bench` entry has `duration_s` 0.0; 44 of the 48 point configurations carry a `swe_bench` block that sets
+`workers` explicitly (the other 4, one Kimi K3 curve in cohort C0, have no `swe_bench` block in `config.yaml`), and in 3 of
+those 44 the declared `workers` equals the point's `target_concurrency`. The paper prints 48 and 44.

@@ -1,7 +1,7 @@
 string,class,basis,confidence,evidence,field,example_raw,suites,rows,kind
 ascend910premiuma,ASIC,documented custom AI accelerator family,high,documented_family,accelerator,Ascend 910 Premium A,training:2,2,constructed
 ascend910proa,ASIC,documented custom AI accelerator family,high,documented_family,accelerator,Ascend 910 Pro A,training:4,4,constructed
-centaurintegratedaicoprocessor,ASIC,documented custom AI accelerator family,high,documented_family,accelerator,Centaur Integrated AI Coprocessor,inference:8,8,constructed
+centaurintegratedaicoprocessor,ASIC,documented custom AI accelerator family,high,documented_family,accelerator,Centaur Integrated AI Coprocessor,inference:11,11,constructed
 centaurintegratedaicoprocessor20ghz,ASIC,documented custom AI accelerator family,high,documented_family,accelerator,Centaur Integrated AI Coprocessor (2.0GHz),inference:8,8,constructed
 centaurintegratedaicoprocessor25ghz,ASIC,documented custom AI accelerator family,high,documented_family,accelerator,Centaur Integrated AI Coprocessor (2.5GHz),inference:8,8,constructed
 coralusbaccelerator,ASIC,documented Edge TPU USB accelerator,high,documented_family,accelerator,Coral USB Accelerator,inference:2,2,constructed
@@ -9,19 +9,19 @@ davinci,ASIC,documented custom AI accelerator family,high,documented_family,acce
 furiosaaiwarboy,ASIC,documented custom AI accelerator family,high,documented_family,accelerator,FuriosaAI Warboy,inference:15,15,constructed
 googletpuv3,ASIC,string contains 'tpu' (custom tensor ASIC),high,in_string,accelerator,Google TPU v3,training:12,12,constructed
 googletpuv4,ASIC,string contains 'tpu' (custom tensor ASIC),high,in_string,accelerator,Google TPU v4,training:21,21,constructed
-goya,ASIC,documented custom AI accelerator family,high,documented_family,accelerator,Goya,inference:3,3,constructed
+goya,ASIC,documented custom AI accelerator family,high,documented_family,accelerator,Goya,inference:11,11,constructed
 graphcorebowipu,ASIC,documented custom AI accelerator family,high,documented_family,accelerator,Graphcore Bow IPU,training:13,13,constructed
 graphcoreipugc200,ASIC,documented custom AI accelerator family,high,documented_family,accelerator,Graphcore IPU GC200,training:16,16,constructed
 habanagaudi,ASIC,documented custom AI accelerator family,high,documented_family,accelerator,Habana Gaudi,training:14,14,constructed
 habanagaudi2,ASIC,documented custom AI accelerator family,high,documented_family,accelerator,Habana Gaudi2,inference:4;training:16,20,constructed
 habanagaudihl205,ASIC,documented custom AI accelerator family,high,documented_family,accelerator,Habana Gaudi HL-205,training:2,2,constructed
-hailo8,ASIC,documented custom AI accelerator family,high,documented_family,accelerator,Hailo8,inference:3,3,constructed
-hanguang800,ASIC,documented custom AI accelerator family,high,documented_family,accelerator,HanGuang 800,inference:2,2,constructed
+hailo8,ASIC,documented custom AI accelerator family,high,documented_family,accelerator,Hailo8,inference:6,6,constructed
+hanguang800,ASIC,documented custom AI accelerator family,high,documented_family,accelerator,HanGuang 800,inference:4,4,constructed
 huaweiascend910,ASIC,documented custom AI accelerator family,high,documented_family,accelerator,Huawei Ascend910,training:6,6,constructed
 inferentia,ASIC,documented custom AI accelerator family,high,documented_family,accelerator,Inferentia,inference:12,12,constructed
 intelgaudi2,ASIC,documented custom AI accelerator family,high,documented_family,accelerator,Intel Gaudi2,training:7,7,constructed
 intelgaudi2aiaccelerator,ASIC,documented custom AI accelerator family,high,documented_family,accelerator,Intel® Gaudi® 2 AI Accelerator,inference:4;training:2,6,constructed
-intelnervananeuralnetworkprocessor,ASIC,documented custom AI accelerator family,high,documented_family,accelerator,Intel�� Nervana��� Neural Network Processor,inference:2,2,constructed
+intelnervananeuralnetworkprocessor,ASIC,documented custom AI accelerator family,high,documented_family,accelerator,Intel������ Nervana��������� Neural Network Processor,inference:2,2,constructed
 mlsocdualm2,ASIC,documented custom AI accelerator family,high,documented_family,accelerator,MLSOC DualM.2,inference:3,3,constructed
 moffetts10pciefhfl40gb,ASIC,documented custom AI accelerator family,high,documented_family,accelerator,MOFFETT S10-PCIe/FHFL-40GB,inference:6,6,constructed
 moffetts30pciefhfl60gb,ASIC,documented custom AI accelerator family,high,documented_family,accelerator,MOFFETT S30-PCIe/FHFL-60GB,inference:12,12,constructed
@@ -58,7 +58,7 @@ dpucvdx8gisa3c32b3dpuonlyinferencepathbnfoldedintoconvatquantisation,FPGA,docume
 ivafpga1,FPGA,string contains 'fpga',high,in_string,accelerator,IVA_FPGA_1,inference:3,3,constructed
 neuchipsrecaccel,FPGA,same submitter's earlier string is 'RecAccel-FPGA' (v0.7); its ASIC part carries the N3000 name from v3.0,low,submitter_context,accelerator,Neuchips RecAccel,inference:6,6,constructed
 recaccelfpga,FPGA,string contains 'fpga',high,in_string,accelerator,RecAccel-FPGA,inference:2,2,constructed
-renegade,FPGA,every row's system name contains 'fpga' (overrides documented custom AI accelerator family),high,system_name,accelerator,Renegade,inference:2,2,constructed
+renegade,FPGA,every row's system name contains 'fpga' (overrides documented custom AI accelerator family),high,system_name,accelerator,Renegade,inference:4,4,constructed
 xc7z007s,FPGA,"documented FPGA / adaptive-SoC family (Alveo, Versal VCK5000, Zynq, XC7Z, Artix-7)",high,documented_family,accelerator,XC7Z007S,tiny:1,1,constructed
 xc7z010,FPGA,"documented FPGA / adaptive-SoC family (Alveo, Versal VCK5000, Zynq, XC7Z, Artix-7)",high,documented_family,accelerator,XC7Z010,tiny:2,2,constructed
 xc7z045,FPGA,"documented FPGA / adaptive-SoC family (Alveo, Versal VCK5000, Zynq, XC7Z, Artix-7)",high,documented_family,accelerator,XC7Z045,tiny:2,2,constructed
@@ -94,7 +94,9 @@ amdradeonrx7900xtx,GPU,"documented GPU family (GeForce, Quadro, Radeon, Mali, Ad
 armmalig52mp6gpu,GPU,string contains 'gpu' or 'graphics',high,in_string,accelerator,Arm Mali-G52 MP6 GPU,inference:291,291,constructed
 armmalig52mp88ee,GPU,"documented GPU family (GeForce, Quadro, Radeon, Mali, Adreno, TITAN, Arc; Metal is a GPU API)",high,documented_family,accelerator,ARM Mali G52MP8(8EE),inference:570,570,constructed
 armmalig610mp4,GPU,"documented GPU family (GeForce, Quadro, Radeon, Mali, Adreno, TITAN, Arc; Metal is a GPU API)",high,documented_family,accelerator,ARM Mali-G610 MP4,inference:570,570,constructed
-armmalit860mp4,GPU,"documented GPU family (GeForce, Quadro, Radeon, Mali, Adreno, TITAN, Arc; Metal is a GPU API)",high,documented_family,accelerator,Arm Mali-T860 MP4,inference:45,45,constructed
+armmalig71mp8,GPU,"documented GPU family (GeForce, Quadro, Radeon, Mali, Adreno, TITAN, Arc; Metal is a GPU API)",high,documented_family,accelerator,Arm Mali-G71 MP8,inference:40,40,constructed
+armmalig72mp12,GPU,"documented GPU family (GeForce, Quadro, Radeon, Mali, Adreno, TITAN, Arc; Metal is a GPU API)",high,documented_family,accelerator,Arm Mali-G72 MP12,inference:2,2,constructed
+armmalit860mp4,GPU,"documented GPU family (GeForce, Quadro, Radeon, Mali, Adreno, TITAN, Arc; Metal is a GPU API)",high,documented_family,accelerator,Arm Mali-T860 MP4,inference:85,85,constructed
 br104300wpcie,GPU,documented general-purpose GPU card (BR104),medium,documented_family,accelerator,BR104-300W PCIe,inference:8,8,constructed
 h100nvltensorcoregpupcie,GPU,string contains 'gpu' or 'graphics',high,in_string,accelerator,H100 NVL Tensor Core GPU (PCIe),training:5,5,constructed
 h100sxm80gb,GPU,documented data-center / workstation GPU family; part token(s) h100 also appear in a corpus string that names the class,high,corpus_cooccurrence,accelerator,H100-SXM-80GB,inference:1,1,constructed
@@ -104,7 +106,7 @@ intelarcprob50,GPU,"documented GPU family (GeForce, Quadro, Radeon, Mali, Adreno
 intelarcprob60,GPU,"documented GPU family (GeForce, Quadro, Radeon, Mali, Adreno, TITAN, Arc; Metal is a GPU API)",high,documented_family,accelerator,Intel(R) Arc Pro(R) B60,inference:9,9,constructed
 intelarcprob70,GPU,"documented GPU family (GeForce, Quadro, Radeon, Mali, Adreno, TITAN, Arc; Metal is a GPU API)",high,documented_family,accelerator,Intel(R) Arc Pro(R) B70,inference:28,28,constructed
 intelirisxegraphics,GPU,string contains 'gpu' or 'graphics',high,in_string,accelerator,Intel Iris Xe Graphics,mobile:24,24,constructed
-inteluhdgraphics,GPU,string contains 'gpu' or 'graphics',high,in_string,accelerator,Intel�� UHD Graphics,inference:3,3,constructed
+inteluhdgraphics,GPU,string contains 'gpu' or 'graphics',high,in_string,accelerator,Intel������ UHD Graphics,inference:6,6,constructed
 maxsunmsintelarcprob60dual48gturbo,GPU,"documented GPU family (GeForce, Quadro, Radeon, Mali, Adreno, TITAN, Arc; Metal is a GPU API)",high,documented_family,accelerator,[MAXSUN] MS-Intel Arc Pro B60 Dual 48G Turbo,inference:8,8,constructed
 msintelarcprob60dual48gturbo,GPU,"documented GPU family (GeForce, Quadro, Radeon, Mali, Adreno, TITAN, Arc; Metal is a GPU API)",high,documented_family,accelerator,MS-Intel Arc Pro B60 Dual 48G Turbo,inference:8,8,constructed
 nvidiaa10,GPU,documented data-center / workstation GPU family,high,documented_family,accelerator,NVIDIA A10,inference:235,235,constructed
@@ -154,6 +156,7 @@ nvidiadrivea100pcie,GPU,documented data-center / workstation GPU family,high,doc
 nvidiagb10,GPU,documented data-center / workstation GPU family,high,documented_family,accelerator,NVIDIA GB10,inference:13,13,constructed
 nvidiagb200,GPU,documented data-center / workstation GPU family; part token(s) gb200 also appear in a corpus string that names the class,high,corpus_cooccurrence,accelerator,NVIDIA GB200,inference:95,95,constructed
 nvidiagb300,GPU,documented data-center / workstation GPU family; part token(s) gb300 also appear in a corpus string that names the class,high,corpus_cooccurrence,accelerator,NVIDIA GB300,inference:114,114,constructed
+nvidiageforcegtx1080,GPU,"documented GPU family (GeForce, Quadro, Radeon, Mali, Adreno, TITAN, Arc; Metal is a GPU API)",high,documented_family,accelerator,NVIDIA GeForce GTX 1080,inference:36,36,constructed
 nvidiageforcegtx1650,GPU,"documented GPU family (GeForce, Quadro, Radeon, Mali, Adreno, TITAN, Arc; Metal is a GPU API)",high,documented_family,accelerator,NVIDIA GeForce GTX 1650,inference:3,3,constructed
 nvidiageforcegtx1650ti,GPU,"documented GPU family (GeForce, Quadro, Radeon, Mali, Adreno, TITAN, Arc; Metal is a GPU API)",high,documented_family,accelerator,NVIDIA GeForce GTX 1650 Ti,inference:6,6,constructed
 nvidiageforcertx4090,GPU,"documented GPU family (GeForce, Quadro, Radeon, Mali, Adreno, TITAN, Arc; Metal is a GPU API)",high,documented_family,accelerator,NVIDIA GeForce RTX 4090,automotive:1;inference:153;training:4,158,constructed
@@ -207,15 +210,15 @@ nvidiartxpro6000blackwell,GPU,documented data-center / workstation GPU family,hi
 nvidiartxpro6000blackwellserveredition,GPU,documented data-center / workstation GPU family,high,documented_family,accelerator,NVIDIA RTX PRO 6000 Blackwell Server Edition,inference:133;training:1,134,constructed
 nvidiartxpro6000sepcie96gb,GPU,documented data-center / workstation GPU family,high,documented_family,accelerator,NVIDIA RTX Pro 6000 SE PCIe 96GB,training:1,1,constructed
 nvidiarubingpu,GPU,string contains 'gpu' or 'graphics',high,in_string,accelerator,NVIDIA Rubin GPU,training:35,35,constructed
-nvidiat4,GPU,documented data-center / workstation GPU family,high,documented_family,accelerator,Nvidia T4,inference:456,456,constructed
+nvidiat4,GPU,documented data-center / workstation GPU family,high,documented_family,accelerator,NVIDIA T4,inference:456,456,constructed
 nvidiateslak80,GPU,documented data-center / workstation GPU family,high,documented_family,accelerator,Nvidia Tesla K80,inference:2,2,constructed
-nvidiateslat4,GPU,documented data-center / workstation GPU family,high,documented_family,accelerator,Nvidia Tesla T4,inference:33,33,constructed
+nvidiateslat4,GPU,documented data-center / workstation GPU family,high,documented_family,accelerator,Nvidia Tesla T4,inference:37,37,constructed
 nvidiateslav100,GPU,documented data-center / workstation GPU family,high,documented_family,accelerator,NVIDIA Tesla V100,hpc:2;training:6,8,constructed
 nvidiateslav100spcie32gb,GPU,documented data-center / workstation GPU family,high,documented_family,accelerator,NVIDIA Tesla V100S-PCIe-32GB,training:3,3,constructed
 nvidiateslav100sxm232gb,GPU,documented data-center / workstation GPU family,high,documented_family,accelerator,NVIDIA Tesla V100-SXM2-32GB,training:7,7,constructed
-nvidiateslav100sxm3,GPU,documented data-center / workstation GPU family,high,documented_family,accelerator,Nvidia Tesla V100 SXM3,inference:2,2,constructed
+nvidiateslav100sxm3,GPU,documented data-center / workstation GPU family,high,documented_family,accelerator,Nvidia Tesla V100 SXM3,inference:1,1,constructed
 nvidiathorx,GPU,documented embedded SoC family whose AI engine in these systems is the integrated GPU (it also carries DLA units),medium,documented_family,accelerator,NVIDIA Thor-X,automotive:2,2,constructed
-nvidiatitanrtx,GPU,"documented GPU family (GeForce, Quadro, Radeon, Mali, Adreno, TITAN, Arc; Metal is a GPU API)",high,documented_family,accelerator,NVIDIA TITAN RTX,inference:13,13,constructed
+nvidiatitanrtx,GPU,"documented GPU family (GeForce, Quadro, Radeon, Mali, Adreno, TITAN, Arc; Metal is a GPU API)",high,documented_family,accelerator,NVIDIA TITAN RTX,inference:18,18,constructed
 nvidiav100,GPU,documented data-center / workstation GPU family,high,documented_family,accelerator,NVIDIA V100,hpc:7,7,constructed
 nvidiav100s,GPU,documented data-center / workstation GPU family,high,documented_family,accelerator,NVIDIA V100S,inference:4,4,constructed
 nvidiav100sxm216gb,GPU,documented data-center / workstation GPU family,high,documented_family,accelerator,NVIDIA V100-SXM2-16GB,training:2,2,constructed
@@ -225,7 +228,7 @@ nvidiav100sxm232gb300w,GPU,documented data-center / workstation GPU family,high,
 nvidiav100sxm332gb350w,GPU,documented data-center / workstation GPU family,high,documented_family,accelerator,NVIDIA V100-SXM3-32GB (350W),training:1,1,constructed
 nvidiav100sxm332gb450w,GPU,documented data-center / workstation GPU family,high,documented_family,accelerator,NVIDIA V100-SXM3-32GB (450W),training:21,21,constructed
 nvidiavr200,GPU,documented data-center / workstation GPU family,high,documented_family,accelerator,NVIDIA VR200,inference:8,8,constructed
-nvidiaxavier,GPU,documented embedded SoC family whose AI engine in these systems is the integrated GPU (it also carries DLA units),medium,documented_family,accelerator,NVIDIA Xavier,inference:288,288,constructed
+nvidiaxavier,GPU,documented embedded SoC family whose AI engine in these systems is the integrated GPU (it also carries DLA units),medium,documented_family,accelerator,NVIDIA Xavier,inference:296,296,constructed
 nvidiaxaviernx,GPU,documented embedded SoC family whose AI engine in these systems is the integrated GPU (it also carries DLA units),medium,documented_family,accelerator,NVIDIA Xavier NX,inference:141,141,constructed
 qualcommadreno650gpu,GPU,string contains 'gpu' or 'graphics',high,in_string,accelerator,QUALCOMM Adreno 650 GPU,inference:5,5,constructed
 tensorflowmetalpluggabledevice,GPU,"documented GPU family (GeForce, Quadro, Radeon, Mali, Adreno, TITAN, Arc; Metal is a GPU API)",high,documented_family,accelerator,tensorflow-metal PluggableDevice,inference:1,1,constructed
@@ -253,6 +256,7 @@ npu30,NPU/DSP,"string names an NPU (mobile/edge SoC unit list or NPU); judgment 
 npucpugpu,NPU/DSP,string names an NPU (mobile/edge SoC unit list or NPU),high,in_string,accelerator,NPU; CPU; GPU,mobile:31,31,constructed
 npudspcpugpu,NPU/DSP,string names an NPU (mobile/edge SoC unit list or NPU),high,in_string,accelerator,NPU; DSP; CPU; GPU,mobile:6,6,constructed
 npugpucpu,NPU/DSP,string names an NPU (mobile/edge SoC unit list or NPU),high,in_string,accelerator,NPU; GPU; CPU,mobile:9,9,constructed
+qualcommhexagon690processorhexagonvectorextensionshvxhexagontensoracceleratorhta,NPU/DSP,documented mobile SoC DSP/NPU family (Hexagon),high,documented_family,accelerator,Qualcomm Hexagon 690 Processor: Hexagon Vector Extensions (HVX); Hexagon Tensor Accelerator (HTA),inference:3,3,constructed
 qualcommhexagon698dsp,NPU/DSP,string names a DSP / signal processor,high,in_string,accelerator,QUALCOMM Hexagon 698 DSP,inference:5,5,constructed
 qualcommhexagonnpu,NPU/DSP,string names an NPU (mobile/edge SoC unit list or NPU),high,in_string,accelerator,Qualcomm Hexagon(TM) NPU,mobile:71,71,constructed
 qualcommhexagonprocessor,NPU/DSP,documented mobile SoC DSP/NPU family (Hexagon),high,documented_family,accelerator,Qualcomm Hexagon Processor,mobile:6,6,constructed
@@ -302,12 +306,15 @@ bcm2835,CPU-only,host processor with no accelerator declared,high,declared_field
 bcm2835armcortexa72r0p3,CPU-only,host processor with no accelerator declared,high,declared_fields,host,BCM2835 Arm Cortex-A72 r0p3,inference:834,834,constructed
 bcm2837armcortexa53r0p4,CPU-only,host processor with no accelerator declared,high,declared_fields,host,BCM2837 Arm Cortex-A53 r0p4,inference:3,3,constructed
 broadcombcm2711,CPU-only,"documented 64-bit application-class core (BCM2711, RV64GC, AX45MP/AX46MPV, C906)",medium,documented_family,host,Broadcom BCM2711,tiny:8,8,constructed
+broadcombcm2711b0,CPU-only,"documented 64-bit application-class core (BCM2711, RV64GC, AX45MP/AX46MPV, C906)",medium,documented_family,host,Broadcom BCM2711B0,inference:96,96,constructed
 clx8260l,CPU-only,host processor with no accelerator declared,high,declared_fields,host,CLX 8260L,training:1,1,constructed
 clx9282,CPU-only,host processor with no accelerator declared,high,declared_fields,host,CLX 9282,training:1,1,constructed
 cortexa53,CPU-only,host processor with no accelerator declared,high,declared_fields,host,Cortex-A53,inference:6,6,constructed
 cortexa72,CPU-only,host processor with no accelerator declared,high,declared_fields,host,Cortex-A72,inference:2372,2372,constructed
 fujitsuprocessora64fx,CPU-only,host processor with no accelerator declared,high,declared_fields,host,FUJITSU Processor A64FX,hpc:33,33,constructed
 graviton3,CPU-only,host processor with no accelerator declared,high,declared_fields,host,graviton 3,inference:1,1,constructed
+hisiliconkirin960,CPU-only,host processor with no accelerator declared,high,declared_fields,host,HiSilicon Kirin960,inference:96,96,constructed
+hisiliconkirin970,CPU-only,host processor with no accelerator declared,high,declared_fields,host,HiSilicon Kirin970,inference:20,20,constructed
 intelcorei510210ucpu160ghz,CPU-only,host processor with no accelerator declared,high,declared_fields,host,Intel(R) Core(TM) i5-10210U CPU @ 1.60GHz,inference:3,3,constructed
 intelcorei52430mcpu240ghz,CPU-only,host processor with no accelerator declared,high,declared_fields,host,Intel(R) Core(TM) i5-2430M CPU @ 2.40GHz,inference:729,729,constructed
 intelcorei54300ucpu190ghz,CPU-only,host processor with no accelerator declared,high,declared_fields,host,Intel(R) Core(TM) i5-4300U CPU @ 1.90GHz,inference:3,3,constructed
@@ -317,15 +324,16 @@ intelxeon6788p,CPU-only,host processor with no accelerator declared,high,declare
 intelxeon6972p,CPU-only,host processor with no accelerator declared,high,declared_fields,host,Intel(R) Xeon(R) 6972P,inference:3,3,constructed
 intelxeon6980p,CPU-only,host processor with no accelerator declared,high,declared_fields,host,INTEL(R) XEON(R) 6980P,inference:73,73,constructed
 intelxeon6987pc,CPU-only,host processor with no accelerator declared,high,declared_fields,host,Intel(R) Xeon(R) 6987P-C,inference:3,3,constructed
-intelxeon8255ccpu,CPU-only,host processor with no accelerator declared,high,declared_fields,host,Intel Xeon 8255C CPU,inference:4,4,constructed
+intelxeon8255ccpu,CPU-only,host processor with no accelerator declared,high,declared_fields,host,Intel Xeon 8255C CPU,inference:6,6,constructed
 intelxeoncascadelakecpu,CPU-only,host processor with no accelerator declared,high,declared_fields,host,Intel(R) Xeon(R) Cascade Lake CPU,inference:4,4,constructed
 intelxeoncodenamedsapphirerapids,CPU-only,host processor with no accelerator declared,high,declared_fields,host,Intel(R) Xeon(R) (code named Sapphire Rapids),inference:12;training:7,19,constructed
 intelxeoncpu230ghz,CPU-only,host processor with no accelerator declared,high,declared_fields,host,Intel(R) Xeon(R) CPU @ 2.30GHz,inference:1,1,constructed
+intelxeoncpue52650v3,CPU-only,host processor with no accelerator declared,high,declared_fields,host,Intel Xeon CPU E5-2650 v3,inference:12,12,constructed
 intelxeoncpue52686v4230ghz,CPU-only,host processor with no accelerator declared,high,declared_fields,host,Intel(R) Xeon(R) CPU E5-2686 v4 @ 2.30GHz,inference:828,828,constructed
 intelxeoncpuintelcascadelakecpuplatform,CPU-only,host processor with no accelerator declared,high,declared_fields,host,Intel(R) Xeon(R) CPU (Intel Cascade Lake CPU platform),inference:7,7,constructed
 intelxeoncpumax9480,CPU-only,host processor with no accelerator declared,high,declared_fields,host,Intel (R) Xeon (R) CPU Max 9480,inference:4,4,constructed
 intelxeongold6240rcpu240ghz,CPU-only,host processor with no accelerator declared,high,declared_fields,host,Intel(R) Xeon(R) Gold 6240R CPU @ 2.40GHz,inference:10,10,constructed
-intelxeongold6248cpu250ghz,CPU-only,host processor with no accelerator declared,high,declared_fields,host,Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz,inference:1,1,constructed
+intelxeongold6248cpu250ghz,CPU-only,host processor with no accelerator declared,high,declared_fields,host,Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz,inference:2,2,constructed
 intelxeongold6248rcpu300ghz,CPU-only,host processor with no accelerator declared,high,declared_fields,host,Intel(R) Xeon(R) Gold 6248R CPU @ 3.00GHz,inference:6,6,constructed
 intelxeongold6258rcpu270ghz,CPU-only,host processor with no accelerator declared,high,declared_fields,host,Intel(R) Xeon(R) Gold 6258R CPU @ 2.70GHz,inference:14,14,constructed
 intelxeongold6330cpu20ghz,CPU-only,host processor with no accelerator declared,high,declared_fields,host,Intel(R) Xeon(R) Gold 6330 CPU @ 2.0GHz,inference:10,10,constructed
@@ -338,7 +346,7 @@ intelxeonplatinum8252ccpu380ghz,CPU-only,host processor with no accelerator decl
 intelxeonplatinum8259clcpu250ghz,CPU-only,host processor with no accelerator declared,high,declared_fields,host,Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz,inference:775,775,constructed
 intelxeonplatinum8272clcpu260ghz,CPU-only,host processor with no accelerator declared,high,declared_fields,host,Intel(R) Xeon(R) Platinum 8272CL CPU @ 2.60GHz,inference:257,257,constructed
 intelxeonplatinum8275clcpu300ghz,CPU-only,host processor with no accelerator declared,high,declared_fields,host,Intel(R) Xeon(R) Platinum 8275CL CPU @ 3.00GHz,inference:456,456,constructed
-intelxeonplatinum8276cpu220ghz,CPU-only,host processor with no accelerator declared,high,declared_fields,host,Intel(R) Xeon(R) Platinum 8276 CPU @ 2.20GHz,inference:1,1,constructed
+intelxeonplatinum8276cpu220ghz,CPU-only,host processor with no accelerator declared,high,declared_fields,host,Intel(R) Xeon(R) Platinum 8276 CPU @ 2.20GHz,inference:2,2,constructed
 intelxeonplatinum8280mcpu270ghz,CPU-only,host processor with no accelerator declared,high,declared_fields,host,Intel(R) Xeon(R) Platinum 8280M CPU @ 2.70GHz,inference:4,4,constructed
 intelxeonplatinum8352mcpu230ghz,CPU-only,host processor with no accelerator declared,high,declared_fields,host,Intel(R) Xeon(R) Platinum 8352M CPU @ 2.30GHz,inference:6,6,constructed
 intelxeonplatinum8360ycpu240ghz,CPU-only,host processor with no accelerator declared,high,declared_fields,host,Intel(R) Xeon(R) Platinum 8360Y CPU @ 2.40GHz,inference:8,8,constructed
@@ -355,7 +363,7 @@ intelxeonplatinum8480sapphirerapidscpu200ghz,CPU-only,host processor with no acc
 intelxeonplatinum8481ccpu270ghz,CPU-only,host processor with no accelerator declared,high,declared_fields,host,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz,inference:289,289,constructed
 intelxeonplatinum8592,CPU-only,host processor with no accelerator declared,high,declared_fields,host,Intel(R) Xeon(R) Platinum 8592+,inference:117,117,constructed
 intelxeonplatinum8592v,CPU-only,host processor with no accelerator declared,high,declared_fields,host,Intel(R) Xeon(R) Platinum 8592V,inference:2,2,constructed
-intelxeonplatinum9282processor,CPU-only,host processor with no accelerator declared,high,declared_fields,host,Intel�� Xeon�� Platinum 9282 Processor,inference:6,6,constructed
+intelxeonplatinum9282processor,CPU-only,host processor with no accelerator declared,high,declared_fields,host,Intel Xeon Platinum 9282 Processor,inference:9,9,constructed
 intelxeonw72495x,CPU-only,host processor with no accelerator declared,high,declared_fields,host,Intel(R) Xeon(R) w7-2495X,automotive:4;inference:768,772,constructed
 neoversen1,CPU-only,host processor with no accelerator declared,high,declared_fields,host,Neoverse-N1,inference:12974,12974,constructed
 neoversen1aarch64,CPU-only,host processor with no accelerator declared,high,declared_fields,host,Neoverse-N1 (aarch64),inference:8,8,constructed
@@ -365,6 +373,7 @@ nvidiacarmelarmv82,CPU-only,host processor with no accelerator declared,high,dec
 qualcommsnapdragon865qrb5165,CPU-only,host processor with no accelerator declared,high,declared_fields,host,QUALCOMM Snapdragon 865 (QRB5165),inference:3,3,constructed
 riscv64gcvbcore,CPU-only,"documented 64-bit application-class core (BCM2711, RV64GC, AX45MP/AX46MPV, C906)",medium,documented_family,host,RISC-V 64GCVB Core,tiny:16,16,constructed
 riscvandescoreax45mpsinglecore,CPU-only,"documented 64-bit application-class core (BCM2711, RV64GC, AX45MP/AX46MPV, C906)",medium,documented_family,host,RISC-V AndesCore™ AX45MP Single core,tiny:2,2,constructed
+rockchiprk3399,CPU-only,host processor with no accelerator declared,high,declared_fields,host,Rockchip RK3399,inference:96,96,constructed
 rockchiprk3588sarmcortexa76bigarmcortexa55little,CPU-only,host processor with no accelerator declared,high,declared_fields,host,RockChip RK3588S: Arm Cortex-A76 (big); Arm Cortex-A55 (LITTLE),inference:1140,1140,constructed
 xuantiec906riscvx1,CPU-only,"documented 64-bit application-class core (BCM2711, RV64GC, AX45MP/AX46MPV, C906)",medium,documented_family,host,XuanTie C906 RISC-V x 1,tiny:4,4,constructed
 intelcoreultra7255hgpu,GPU,host string marks the integrated GPU '[GPU]' and no discrete accelerator is declared,medium,in_string,host,Intel(R) Core(TM) Ultra 7 255H [GPU],inference:3,3,constructed

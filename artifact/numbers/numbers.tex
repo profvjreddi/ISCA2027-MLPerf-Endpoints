@@ -4,8 +4,8 @@
 % computes it) and run build_numbers.py, or run artifact/reproduce.sh, which runs it.
 % The paper prints each number with \val{key} (defined in main.tex). Each line below gives the printed text,
 % then a comment with the unit, the path inside that unit's results.json, and the unrounded value.
-\defval{corpus-results}{67{,}762}% corpus: corpus_results_total.value.all_divisions = 67762
-\defval{corpus-submitters}{185}% corpus: div_orgs.value.overall_normalized = 185
+\defval{corpus-results}{68{,}247}% corpus: corpus_results_total.value.all_divisions = 68247
+\defval{corpus-submitters}{188}% corpus: div_orgs.value.overall_normalized = 188
 \defval{hpc-carryover-results}{12}% corpus: hpc_carryover_results.value.total = 12
 \defval{hpc-carryover-closed}{8}% corpus: hpc_carryover_results.value.closed = 8
 \defval{hpc-carryover-open}{4}% corpus: hpc_carryover_results.value.open = 4
@@ -28,6 +28,10 @@
 \defval{split-declared-varies-curves}{7}% findings-curves: e2_curves_declared_config_varies.excluding_src_doc_partition_and_no_accel_partition.split_declared_varies = 7
 \defval{coverage-min-through-v50}{0.65}% lesson1: coverage_mean_frac_min_through_v5_0.value = 0.653
 \defval{coverage-v51}{0.41}% lesson1: coverage_mean_frac_after_v5_0.value["v5.1"] = 0.414
+\defval{families-offered-v50}{10}% lesson1: families_offered_by_round.value["v5.0"] = 10
+\defval{families-offered-v51}{10}% lesson1: families_offered_by_round.value["v5.1"] = 10
+\defval{coverage-v51-entrants}{12}% lesson1: coverage_cohort_split.value["v5.1"].entrants_n = 12
+\defval{coverage-v51-entrants-mean}{0.20}% lesson1: coverage_cohort_split.value["v5.1"].entrants_mean_cov = 0.2
 \defval{halflife-inference-months}{29}% halflife: headline.value.inf_datacenter.halflife_months = 29.174538
 \defval{halflife-training-months}{24}% halflife: headline.value.trn.halflife_months = 24.147844
 \defval{halflife-spec-months}{107}% halflife: headline.value.spec.halflife_months = 106.973306
@@ -53,7 +57,7 @@
 \defval{predictive-share-v31-pct}{91.7}% suites_state: predictive_after_generative_era.value.inference_all_tracks.predictive_share_pct["v3.1"] = 91.72932330827068
 \defval{predictive-share-v61-pct}{10.1}% suites_state: predictive_after_generative_era.value.inference_all_tracks.predictive_share_pct["v6.1"] = 10.084033613445378
 \defval{predictive-share-v61-whisper-generative-pct}{4.8}% suites_state: sens_type_rules.value.s1.predictive_share_pct["v6.1"] = 4.831932773109243
-\defval{corpus-system-names-floor}{2{,}200}% corpus: div_systems.value.overall_names = 2270
+\defval{corpus-system-names-floor}{2{,}200}% corpus: div_systems.value.overall_names = 2277
 \defval{inf-dc-submitters-v07}{14}% corpus: inf_closed_dc_submitters_by_round.value["v0.7"] = 14
 \defval{inf-dc-submitters-v61}{29}% corpus: inf_closed_dc_submitters_by_round.value["v6.1"] = 29
 \defval{accelerators-per-system-min}{1}% range: accelerator_span_closed_hardware_lanes.value.min = 1.0
@@ -93,8 +97,9 @@
 \defval{rule-min-points-single-turn}{8}% endpoints: min_points.value.single_turn = 8
 \defval{rule-ultralow-cmin-low}{1}% source_facts: ultra_low_cmin_max.value[0] = 1.0
 \defval{rule-cmin-max}{32}% source_facts: ultra_low_cmin_max.value[1] = 32.0
-\defval{ep-cpu-cmax}{256}% endpoints: table2_rows.value[11].cmax = 256
-\defval{ep-max-cmax}{22{,}528}% endpoints: table2_rows.value[8].cmax = 22528
+\defval{ep-cpu-cmax}{256}% endpoints: cmax_range_per_curve.value.cpu_only_cmax = 256
+\defval{ep-max-cmax}{22{,}528}% endpoints: cmax_range_per_curve.value.max_cmax = 22528
+\defval{ep-max-cmax-accelerators}{72}% endpoints: cmax_range_per_curve.value.max_cmax_accelerators = 72
 \defval{ep-cmin-lo}{8}% endpoints: min_concurrency_per_curve.value.min = 8
 \defval{ep-cmin-hi}{32}% endpoints: min_concurrency_per_curve.value.max = 32
 \defval{rule-agentic-min-duration-low-s}{600}% source_facts: agentic_min_duration_low_s.value[2] = 600.0
@@ -161,6 +166,15 @@
 \defval{fig8-concurrency-b}{193}% pools_inuse: fig7_curve_points.value[8].concurrency = 193
 \defval{config-curves-total}{24}% findings-curves: e2_curves_declared_config_varies.N_curves = 24
 \defval{config-recorded-curves}{18}% findings-curves: e2_curves_declared_config_varies.N = 18
+\defval{prefill-curves}{7}% findings-curves: e2_prefill_lo_hi.value.n = 7
+\defval{prefill-grew-curves}{4}% findings-curves: e2_prefill_lo_hi.value.grew = 4
+\defval{kimi-prefill-curves}{3}% findings-curves: e2_prefill_lo_hi.value.kimi_v10_curves = 3
+\defval{kimi-prefill-lo}{8}% findings-curves: e2_prefill_lo_hi.value.kimi_lo = 8
+\defval{kimi-prefill-hi}{16}% findings-curves: e2_prefill_lo_hi.value.kimi_hi = 16
+\defval{gptoss-prefill-lo}{8}% findings-curves: e2_prefill_lo_hi.value.gptoss_lo = 8
+\defval{gptoss-prefill-hi}{28}% findings-curves: e2_prefill_lo_hi.value.gptoss_hi = 28
+\defval{drafter-curves}{12}% findings-curves: e2_drafter_lo_hi_v10.value.n = 12
+\defval{drafter-shorter-curves}{5}% findings-curves: e2_drafter_lo_hi_v10.value.shorter_at_hi = 5
 \defval{config-varies-curves}{12}% findings-curves: e2_curves_declared_config_varies.value = 12
 \defval{config-recorded-curves-point-files}{17}% findings-curves: e2_curves_declared_config_varies.per_point_files_only.N = 17
 \defval{config-varies-curves-point-files}{10}% findings-curves: e2_curves_declared_config_varies.per_point_files_only.value = 10
@@ -188,6 +202,15 @@
 \defval{gen-window-share-bracket-min-pct}{88}% interactivity: gen_pairs_range.value.window_share_bracketing_points.min = 0.8841346860755771
 \defval{gen-window-share-bracket-max-pct}{98}% interactivity: gen_pairs_range.value.window_share_bracketing_points.max = 0.9757290594520414
 \defval{gen-target-top-tok-s}{200}% interactivity: targets_top_tok_s_user.value = 200
+\defval{gen-target-1-tok-s}{10}% interactivity: targets_tok_s_user.value[0] = 10
+\defval{gen-target-2-tok-s}{25}% interactivity: targets_tok_s_user.value[1] = 25
+\defval{gen-target-3-tok-s}{50}% interactivity: targets_tok_s_user.value[2] = 50
+\defval{gen-target-4-tok-s}{100}% interactivity: targets_tok_s_user.value[3] = 100
+\defval{stepcost-threshold-pct}{25}% stepcost: threshold_fraction.value = 0.25
+\defval{h3-q-max-pct}{80}% interactivity: H3_counts.value.q_max_552B = 0.8
+\defval{h3-ctrl-min-pct}{85}% interactivity: H3_counts.value.q_min_controls = 0.85
+\defval{h3-552-curves}{4}% interactivity: H3_counts.value.curves_552B = 4
+\defval{h3-552-curves-below}{3}% interactivity: H3_counts.value.curves_552B_below_max = 3
 \defval{official-dataset-curves}{11}% interactivity: official_dataset_hash_curves.value = 11
 \defval{rating-paths-gap-pct}{12.5}% findings-work: e7_same_tray_ratio_minus_1.value = 0.12458666666666662
 \defval{drain-throughput-median}{0.95}% session_workload: drain_bias_throughput.value.W_median = 0.9519292139286416
@@ -195,8 +218,16 @@
 \defval{timed-window-share-min-pct}{55}% endpoints: timed_window_turn_share.value.min = 0.5538687121174991
 \defval{timed-window-share-median-pct}{92}% endpoints: timed_window_turn_share.value.median = 0.9240307797872862
 \defval{timed-window-share-median}{0.924}% endpoints: timed_window_turn_share.value.median = 0.9240307797872862
-\defval{swe-552b-median}{0.975}% swebench_provenance: pooled_by_model.value.552B.median = 0.975
-\defval{swe-35b-median}{0.70}% swebench_provenance: pooled_by_model.value.35B.median = 0.7024999999999999
+\defval{swe-deepseek-median}{0.98}% swebench_provenance: pooled_all_curves_by_model.value["deepseek-v4_1-flash"].median = 0.9824999999999999
+\defval{swe-kimi-median}{0.94}% swebench_provenance: pooled_all_curves_by_model.value["kimi-k3"].median = 0.94
+\defval{swe-qwen-median}{0.70}% swebench_provenance: pooled_all_curves_by_model.value["qwen3_6-35b-a3b"].median = 0.7024999999999999
+\defval{swe-runs-per-model}{16}% swebench_provenance: pooled_all_curves_by_model.value["deepseek-v4_1-flash"].n_runs = 16
+\defval{swe-curves-per-model}{4}% swebench_provenance: pooled_all_curves_by_model.value["deepseek-v4_1-flash"].n_curves = 4
+\defval{swe-runs-all}{48}% swebench_provenance: all_runs_duration_and_workers.value.n_runs = 48
+\defval{swe-runs-workers-set}{44}% swebench_provenance: all_runs_duration_and_workers.value.n_workers_set = 44
+\defval{swe-runs-workers-equal}{3}% swebench_provenance: all_runs_duration_and_workers.value.n_workers_equal_target = 3
+\defval{swe-tasks}{200}% swebench_provenance: swe_entry_field_counts.value.unit_samples_values[0] = 200
+\defval{swe-tasks-top-repo}{178}% swebench_provenance: receipt_task_repositories.value["django/django"] = 178
 \defval{steady-state-unset-points}{18}% endpoints: single_turn_points_steady_state_setting_absent.value = 18
 \defval{git-sha-null-points}{103}% endpoints: result_summary_git_sha_null_points.value = 103
 \defval{git-sha-points-total}{137}% endpoints: result_summary_git_sha_null_points.N = 137

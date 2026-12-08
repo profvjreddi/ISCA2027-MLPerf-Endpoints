@@ -629,14 +629,15 @@ fig_checks["krai_r1024_drain_s"] = kra["duration_s"] - krs["duration_ns"] / 1e9
 _svg =open(os.path.join(os.path.dirname(os.path.dirname(HERE)), "figures", "fig05_endpoints_architecture", "fig5_endpoints_architecture.svg")).read()
 fig_checks["svg_mentions_two_week"] = bool(re.search(r"two[- ]week", _svg, re.I))
 fig_checks["svg_points_label"] = "%d\u2013%d points per curve" % (R["points_per_curve_range"]["value"][0], R["points_per_curve_range"]["value"][1])
-# the figure is the author's variant C (Inference and Endpoints side by side) and draws no number, so
-# the points-per-curve label must be absent; the variant C labels must be present, with no en or em dash.
+# the figure stacks Inference (a) over Endpoints (b) and draws no number, so the points-per-curve label
+# must be absent; the panel labels below must be present, with no en or em dash.
 fig_checks["svg_points_label_absent_variant_c"] = fig_checks["svg_points_label"] not in _svg
 import xml.etree.ElementTree as _ET
 _svg_txt = "".join(_ET.fromstring(_svg).itertext())
-_vc = ["MLPerf Inference", "MLPerf Endpoints", "one server (SUT)", "LoadGen issues queries", "from DRAM; timer here",
-       "model on accelerators", "network outside", "the timed path", "service (SUT)", "router", "workers",
-       "KV tiers", "HTTP", "network, router and cache", "on the timed path"]
+_vc = ["MLPerf Inference", "MLPerf Endpoints", "one server (SUT)", "LoadGen (DRAM)", "timer here", "model on",
+       "accelerators", "client + network +", "untimed", "timed path (in-host only)", "load client", "HTTP turns",
+       "streamed", "service (SUT)", "router", "workers", "KV cache", "tiers",
+       "timed path (client, network, router, workers, KV cache)"]
 fig_checks["svg_variant_c_labels"] = _vc
 fig_checks["svg_variant_c_labels_present"] = {k: (k in _svg_txt) for k in _vc}
 fig_checks["svg_no_en_or_em_dash"] = ("\u2013" not in _svg_txt) and ("\u2014" not in _svg_txt)
@@ -664,6 +665,15 @@ put("fig5_label_checks", fig_checks, "derived", source="figures/fig5_endpoints_a
 T = T.sort_values(["sub", "cohort", "model", "accel_class"]).reset_index(drop=True)
 put("table2_rows", T.drop(columns=["submitter_raw", "rated_kw_unrounded"]).to_dict(orient="records"), "mixed",
     n=int(len(T)), note="rated_kw is rated (Tier-3 rule); points/flags are counts of published declarations")
+# Highest concurrency per curve at the two ends of system size (Sec. IV-B): the CPU-only curve, and the curve
+# with the largest highest concurrency, with its accelerator count (replaces row-index keys into table2_rows).
+_cpu = T[T.accel_class.str.startswith("CPU")]
+assert len(_cpu) == 1, len(_cpu)
+_top = T.loc[T.cmax.idxmax()]
+assert (T.cmax == _top.cmax).sum() == 1
+put("cmax_range_per_curve", {"cpu_only_cmax": int(_cpu.cmax.iloc[0]), "max_cmax": int(_top.cmax),
+                             "max_cmax_accelerators": int(_top.accelerators)}, "measured",
+    note="cmax is the highest concurrency among a curve's published points (table2_rows cmax)")
 put("table2_submitter_raw_for_audit", dict(zip(T.package + "|" + T.cohort, T.submitter_raw)), "metadata",
     note="audit only; never printed")
 

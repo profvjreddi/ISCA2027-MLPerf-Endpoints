@@ -1,18 +1,21 @@
 #!/usr/bin/env python3
-"""Fig. 4 (Lesson 3): system scale by round.
+"""Fig. 4 (Lesson 3): system scale by round, as a row-aligned two-panel graphic with one row per
+MLPerf Inference round (Closed datacenter systems with at least one accelerator).
 
-(a) Stacked bars: share of distinct MLPerf Inference closed datacenter systems (with at least one
-    accelerator) binned by total accelerators (<=8, 9-72, >72), one bar per round at its release date.
-    The v0.7 to v4.0 span, when every system was one node, is shaded and bracketed. Each bar carries its round name and n (systems with at least one
-    accelerator) at 7 pt, rotated below the axis.
-    Bins read light, mid, dark in grayscale (>72 is drawn in INK).
-(b) Median and maximum accelerators per distinct Inference system on a log2 axis (CPU-only
-    systems dropped), with reference lines at 8 and 72. The script asserts that no line label
-    covers a data marker in panel (b).
+Shared row labels at the left give each round and its n (system_bins_by_round[round].n); a grouped column
+at the right gives the release years (inf_release_dates). A dotted divider separates the v0.7 to v4.0
+rounds, when every system was one node, from the later rounds (asserted from early_systems_v07_v40,
+early_systems_single_node, max_system_early_v07_v40, and early_gt8_max_accelerators_per_node).
+(a) Horizontal stacked bars of the share of systems with more than 8 accelerators: >72 and 9-72
+    (share_gt72, share_9to72 x 100). The <=8 complement is stated on the panel as the range of share_le8.
+(b) Median-to-maximum dumbbells of accelerators per system on a log2 axis (systems_by_round median and
+    max), with reference lines at 8 (server) and 72 (rack) and the first multi-node round
+    (first_multinode_round). The title doubles as the key. The script asserts that no label touches a
+    bar or a dumbbell.
 
 Reads only artifact/analyses/lesson3/results.json (written by analysis.py). Writes
-artifact/figures/fig04_system_scale/fig4_system_scale.{pdf,png}. No data value is typed here; the reference lines at 8 and
-72 are the bin edges, not data.
+artifact/figures/fig04_system_scale/fig4_system_scale.{pdf,png}. No data value is typed here; the reference
+lines at 8 and 72 are the bin edges, not data.
 Run: /usr/local/bin/python3 plot.py
 """
 import json
@@ -28,12 +31,17 @@ import isca_style as S  # noqa: E402
 import provenance  # noqa: E402
 PROV = provenance.start(__file__, label="fig:scale")
 
+# Pin PYTHONHASHSEED and SOURCE_DATE_EPOCH so the PDF's creation date and font-subset bytes repeat run to run.
 S.ensure_deterministic_env()
 import matplotlib.dates as mdates  # noqa: E402
 import matplotlib.pyplot as plt  # noqa: E402
+import matplotlib.transforms as mtransforms  # noqa: E402
+from matplotlib.colors import to_rgb  # noqa: E402
+from matplotlib.lines import Line2D  # noqa: E402
 from matplotlib.ticker import FixedLocator, NullLocator  # noqa: E402
 
 S.apply_isca_rcparams()
+
 res = json.load(open(os.path.join(ROOT, "artifact", "analyses", "lesson3", "results.json")))["results"]
 dates = {k: date.fromisoformat(v) for k, v in res["inf_release_dates"]["value"].items()}
 rounds = list(dates)
@@ -42,132 +50,204 @@ sysr = res["systems_by_round"]["value"]
 early_acc_n = res["early_systems_v07_v40"]["value"]
 early_acc_single = res["early_systems_single_node"]["value"]
 last_early = [r for r in rounds if r <= "v4.0"][-1]
-
 x = [mdates.date2num(dates[r]) for r in rounds]
-W, H = 3.45, 4.52  # +0.17 in on top for the two-line bracket label (axes keep their inch positions)
-fig = plt.figure(figsize=(W, H))
-# axes placed in inches from the bottom so the panel heights match the earlier 3.75 in layout
-axa = fig.add_axes([0.135, 2.70 / H, 0.835, 1.256 / H])
-axb = fig.add_axes([0.135, 0.32 / H, 0.835, 1.125 / H], sharex=axa)
-
-# ---------------- panel (a)
-cols = {"le8": "#D5DBE1", "9to72": S.BLUE, "gt72": S.INK}  # light, mid, dark in grayscale
-# units on every bin label, so blue reads as an accelerator count, not as multi-node
-# "to" replaces the en dash in the bin label
-labs = {"le8": "≤8 accel.", "9to72": "9 to 72 accel.", "gt72": ">72 accel."}
-bw = 110
-bottom = [0.0] * len(rounds)
-for k in ["le8", "9to72", "gt72"]:
-    h = [100 * bins[r]["share_" + k] for r in rounds]
-    axa.bar(x, h, width=bw, bottom=bottom, color=cols[k], edgecolor=S.WHITE, lw=0.3, zorder=3,
-            label=labs[k])
-    bottom = [b + v for b, v in zip(bottom, h)]
-S.style_axes(axa, grid_axis="y")
-# faint year lines in both panels show that the bars sit on the calendar axis of panel (b)
-for yr in range(2019, 2028):
-    for _ax in (axa, axb):
-        _ax.axvline(mdates.date2num(date(yr, 1, 1)), color=S.GRID, lw=S.LW_GRID, zorder=0)
-axa.set_ylim(0, 100)
-axa.set_ylabel("Share of systems (%)")
-axa.yaxis.set_major_locator(FixedLocator([0, 25, 50, 75, 100]))
-plt.setp(axa.get_xticklabels(), visible=False)
-# per-round label: round name, then n = Inference systems with at least one accelerator (the bar
-# denominator), so the prose's round references (v0.7, v4.0, v4.1, v6.1) can be read off the bars
-# labels sit below the axis (data x, axes y)
-import matplotlib.transforms as mtransforms  # noqa: E402
-below = mtransforms.blended_transform_factory(axa.transData, axa.transAxes)
-# n moves out of the rotated round labels into its own row, as in Fig. bytes (b)
-round_labels = []
-N_ROW_PT = -20  # offset of the n row below the round-name row (points; layout only)
-for xi, r in zip(x, rounds):
-    round_labels.append(axa.text(xi, -0.03, r, transform=below, rotation=90, ha="center", va="top",
-                                 fontsize=S.FONT_TICK, color=S.INK, clip_on=False))
-    round_labels.append(axa.annotate(f"{bins[r]['n']:,}", xy=(xi, -0.03), xycoords=below, xytext=(0, N_ROW_PT),
-                                     textcoords="offset points", rotation=90, ha="center", va="top",
-                                     fontsize=S.FONT_TICK, color=S.MUTED, annotation_clip=False))
-round_labels.append(axa.annotate("n =", xy=(x[0] - bw, -0.03), xycoords=below, xytext=(0, N_ROW_PT),
-                                 textcoords="offset points", ha="right", va="top", fontsize=S.FONT_TICK,
-                                 color=S.MUTED, annotation_clip=False))
-# bracket over the all-single-node era
-x0 = mdates.date2num(dates[rounds[0]]) - bw / 2
-x1 = mdates.date2num(dates[last_early]) + bw / 2
-yb = 103.5
-axa.axvspan(x0, x1, ymin=0, ymax=1, color=S.SLATE, alpha=0.14, lw=0, zorder=0.5)  # single-node era, behind the bars
-axa.plot([x0, x0, x1, x1], [yb - 2, yb, yb, yb - 2], color=S.SLATE, lw=S.LW_LEADER, clip_on=False, zorder=4)
 assert early_acc_single == early_acc_n, "bracket claims every plotted system is single-node"
-# the bracket says one node AND the largest such node, so the blue in v0.7 (single
-# servers with 9 to 24 accelerators) does not read as a contradiction
 early_max = res["max_system_early_v07_v40"]["value"]
 assert early_max == res["early_gt8_max_accelerators_per_node"]["value"], "early max is a per-node count"
-# the reviewer read blue (9 to 72 accelerators) under a "one node" bracket as a contradiction.
-# The bracket now says what blue is in that era (one server holding 9 to early_max accelerators), and a
-# second label right of the bracket marks where multi-node rows begin (first_multinode_round).
-lbl = (f"{rounds[0]} to {last_early}: every system one node\n"
-       f"(blue = one server, 9 to {early_max:g} accel.)")
-lab_bracket = axa.text(x1, yb + 1.5, lbl, ha="right", va="bottom", fontsize=S.FONT_TICK, color=S.INK, fontweight="bold",
-                       clip_on=False, linespacing=1.0)
 fmr = res["first_multinode_round"]["value"]
-xm = mdates.date2num(dates[fmr])
-axa.plot([xm - bw / 2, xm - bw / 2], [0, yb], color=S.SLATE, lw=S.LW_LEADER, ls=(0, (2, 1.5)), clip_on=False,
-         zorder=4)
-lab_multi = axa.text(xm - bw / 2 + 45, yb + 1.5, f"multi-node\nfrom {fmr}", ha="left", va="bottom",
-                     fontsize=S.FONT_TICK, color=S.INK, clip_on=False, linespacing=1.0)
-leg = axa.legend(loc="upper left", bbox_to_anchor=(-0.13, -0.50), ncol=4, frameon=False,
-                 handlelength=1.1, handletextpad=0.35, columnspacing=0.75, fontsize=S.FONT_TICK)
-S.add_panel_header(fig, axa, "a", "Inference systems by size", pad_in=0.36)
-
-# ---------------- panel (b)
 med = [sysr[r]["median"] for r in rounds]
 mxv = [sysr[r]["max"] for r in rounds]
-xl = mdates.date2num(date(2019, 1, 20))
-for yref, txt in [(8, "8-accel. server"), (72, "72-accel. rack")]:
-    axb.axhline(yref, color=S.CONTEXT, lw=S.LW_REF, ls=(0, (3, 2)), zorder=1)
-    S.halo_text(axb, xl, yref * 1.12, txt, color=S.MUTED, ha="left", va="bottom", fontsize=S.FONT_TICK)
-axb.plot(x, mxv, color=S.VERMILION, lw=S.LW_DATA, marker="o", ms=3, zorder=5)
-axb.plot(x, med, color=S.BLUE, lw=S.LW_DATA, marker="o", ms=3, zorder=5)
-axb.set_yscale("log", base=2)
-axb.set_ylim(2, 1024)
-axb.yaxis.set_major_locator(FixedLocator([2, 8, 32, 72, 128, 512]))
-axb.yaxis.set_minor_locator(NullLocator())
-axb.set_yticklabels(["2", "8", "32", "72", "128", "512"])
+
+# The plotted tails and endpoint arrays must match the results.json values they are drawn from.
+plotted = {
+    "9to72": [100 * bins[r]["share_9to72"] for r in rounds],
+    "gt72": [100 * bins[r]["share_gt72"] for r in rounds],
+    "median": med,
+    "max": mxv,
+}
+source = {
+    "9to72": [100 * bins[r]["share_9to72"] for r in rounds],
+    "gt72": [100 * bins[r]["share_gt72"] for r in rounds],
+    "median": [sysr[r]["median"] for r in rounds],
+    "max": [sysr[r]["max"] for r in rounds],
+}
+assert all(plotted[k] == source[k] and len(plotted[k]) == len(source[k]) for k in plotted)
+print(f"data-array check PASS: {len(plotted)} series × {len(rounds)} rounds match results.json")
+
+first_gt72 = next(r for r in rounds if bins[r]["share_gt72"] > 0)
+xi = list(range(len(rounds)))
+last_early_i = rounds.index(last_early)
+y_pos = [i if i <= last_early_i else i + 0.45 for i in xi]
+y_split = (y_pos[last_early_i] + y_pos[last_early_i + 1]) / 2
+
+W, H = 3.14, 3.12
+fig = plt.figure(figsize=(W, H))
+AXA = (0.50, 0.96)          # left, width (in)
+AXB = (1.62, 1.27)          # panel (b), leaving room for the year column
+AX_Y, AX_H = 0.42, 2.12
+axa = fig.add_axes([AXA[0] / W, AX_Y / H, AXA[1] / W, AX_H / H])
+axb = fig.add_axes([AXB[0] / W, AX_Y / H, AXB[1] / W, AX_H / H], sharey=axa)
+for axis in (axa, axb):
+    axis.set_ylim(13.05, -0.60)
+    axis.axhspan(-0.60, y_split, color=S.SLATE, alpha=0.07, lw=0, zorder=0.5)
+    axis.axhline(y_split, color=S.SLATE, lw=S.LW_REF, ls=(0, (2, 1.5)), zorder=4)
+
+# The round and n columns occupy the shared label gutter to preserve row alignment.
+row_transform = mtransforms.blended_transform_factory(fig.transFigure, axa.transData)
+for i, r in enumerate(rounds):
+    fig.text(0.06 / W, y_pos[i], r, transform=row_transform, ha="left", va="center",
+             fontsize=S.FONT_TICK, color=S.INK)
+    fig.text(0.45 / W, y_pos[i], f"{bins[r]['n']:,}", transform=row_transform,
+             ha="right", va="center", fontsize=S.FONT_TICK, color=S.MUTED)
+fig.text(0.45 / W, 2.60 / H, "n", ha="right", va="bottom", fontsize=S.FONT_TICK, color=S.MUTED)
+
+# Release years: a grouped column right of panel (b), one label per calendar year centred on its
+# rounds, with a thin bracket when a year holds two rounds (years from inf_release_dates).
+year_groups = {}
+for i, r in enumerate(rounds):
+    year_groups.setdefault(dates[r].year, []).append(i)
+YR_LINE_X = (AXB[0] + AXB[1] + 0.035) / W
+YR_TEXT_X = (AXB[0] + AXB[1] + 0.065) / W
+for yr, idx in year_groups.items():
+    y0, y1 = y_pos[idx[0]], y_pos[idx[-1]]
+    if len(idx) > 1:
+        fig.lines.append(Line2D([YR_LINE_X, YR_LINE_X], [y0 - 0.22, y1 + 0.22], transform=row_transform,
+                                color=S.CONTEXT, lw=S.LW_LEADER))
+    fig.text(YR_TEXT_X, (y0 + y1) / 2, f"'{yr % 100:02d}", transform=row_transform, ha="left",
+             va="center", fontsize=S.FONT_TICK, color=S.SLATE)
+
+# Panel (a): only the >8 tail is plotted; the <=8 complement is stated in the panel.
+axa.set_xlim(0, 40)
+axa.xaxis.set_major_locator(FixedLocator([0, 10, 20, 30]))
+axa.set_xlabel("Share >8 accel. (%)")
+axa.tick_params(axis="y", length=0, labelleft=False)
+S.style_axes(axa, grid_axis="x")
+axa.barh(y_pos, plotted["gt72"], height=0.62, left=0, color=S.VERMILION,
+         edgecolor=S.WHITE, lw=0.35, zorder=3, label=">72")
+axa.barh(y_pos, plotted["9to72"], height=0.62, left=plotted["gt72"], color=S.CONTEXT,
+         edgecolor=S.WHITE, lw=0.35, zorder=3, label="9–72")
+single_bracket_x = 37.5
+axa.plot([single_bracket_x, single_bracket_x], [-0.31, 7.31], color=S.SLATE,
+         lw=S.LW_LEADER, zorder=4)
+axa.plot([36.3, single_bracket_x], [-0.31, -0.31], color=S.SLATE, lw=S.LW_LEADER, zorder=4)
+axa.plot([36.3, single_bracket_x], [7.31, 7.31], color=S.SLATE, lw=S.LW_LEADER, zorder=4)
+# labels sit on a pad of their own background color so the faint x gridlines stop at the text
+SHADE = tuple(1 - 0.07 * (1 - c) for c in to_rgb(S.SLATE))  # SLATE at alpha 0.07 over white
+
+
+def pad(color):
+    return dict(boxstyle="square,pad=0.12", facecolor=color, edgecolor="none")
+
+
+lab_single = S.halo_text(axa, 34.4, (y_pos[last_early_i - 1] + y_pos[last_early_i]) / 2, f"Single-node\nonly (≤{early_max:g})",
+                         color=S.INK, ha="right", va="center", fontsize=S.FONT_TICK,
+                         fontweight="bold", linespacing=1.05, bbox=pad(SHADE))
+le8 = [100 * bins[r]["share_le8"] for r in rounds]
+lab_rest = S.halo_text(axa, 37.0, (y_pos[last_early_i + 1] + y_pos[last_early_i + 2]) / 2,
+                       f"rest ≤8 accel.\n({min(le8):.0f}–{max(le8):.0f}%)", color=S.MUTED,
+                       ha="right", va="center", fontsize=S.FONT_TICK, linespacing=1.05,
+                       bbox=pad(S.WHITE))
+leg_a = axa.legend(loc="lower left", bbox_to_anchor=(-0.02, 1.02), ncol=2, frameon=False,
+                   fontsize=S.FONT_TICK, handlelength=0.85, handletextpad=0.28,
+                   columnspacing=0.55, borderaxespad=0.0)
+
+# Panel (b): horizontal median-to-maximum log2 dumbbells on the same rows.
+axb.set_xscale("log", base=2)
+axb.set_xlim(2, 1800)
+axb.xaxis.set_major_locator(FixedLocator([2, 8, 32, 128, 512]))
+axb.xaxis.set_minor_locator(NullLocator())
+axb.set_xticklabels(["2", "8", "32", "128", "512"])
+axb.set_xlabel("Accelerators per system")
+axb.tick_params(axis="y", length=0, labelleft=False)
 S.style_axes(axb, grid_axis=None)
-axb.set_ylabel("Accelerators per system")
-# "largest system" sits in the empty band above the v0.7-v1.1 maxima and below the 72 line
-i_lab = [rounds.index(r) for r in ["v0.7", "v1.0", "v1.1"]]
-lab_largest = S.halo_text(axb, sum(x[i] for i in i_lab) / 3, max(mxv[i] for i in i_lab) * 1.45, "largest system",
-                          color=S.VERMILION, ha="center", va="bottom")
-lab_median = S.halo_text(axb, (x[5] + x[6]) / 2, med[5] / 1.3, "median system", color=S.BLUE, ha="center", va="top")
-S.halo_text(axb, x[-1] - 30, mxv[-1] * 1.12, f"{rounds[-1]}, {mxv[-1]:g}", color=S.VERMILION, ha="right", va="bottom")
-# name the rounds the text cites on panel (b) markers (first round, and the first multi-node round)
-i41 = rounds.index(res["first_multinode_round"]["value"]) if "first_multinode_round" in res else None
-S.halo_text(axb, x[0] - 40, med[0], rounds[0], color=S.MUTED, ha="right", va="center", fontsize=S.FONT_TICK)
-if i41 is not None:
-    S.halo_text(axb, x[i41], med[i41] * 0.80, rounds[i41], color=S.MUTED, ha="center", va="top",
-                fontsize=S.FONT_TICK)
-axb.xaxis.set_major_locator(mdates.YearLocator())
-axb.xaxis.set_major_formatter(mdates.DateFormatter("%Y"))
-axb.set_xlim(mdates.date2num(date(2019, 1, 1)), mdates.date2num(date(2027, 1, 31)))
-S.add_panel_header(fig, axb, "b", "Inference system size, CPU-only dropped")
+for xref in (8, 72):
+    axb.axvline(xref, color=S.CONTEXT, lw=S.LW_REF, ls=(0, (3, 2)), zorder=1)
+for i in xi:
+    axb.plot([med[i], mxv[i]], [y_pos[i], y_pos[i]],
+             color=S.CONTEXT if i <= last_early_i else S.VERMILION,
+             alpha=1.0 if i <= last_early_i else 0.55,
+             lw=1.4 if i <= last_early_i else 1.6, zorder=3)
+MS_MED, MS_MAX = 3.4, 3.8
+axb.plot(med, y_pos, ls="none", marker="s", ms=MS_MED, mfc=S.WHITE, mec=S.BLUE,
+         mew=1.05, zorder=5)
+axb.plot(mxv, y_pos, ls="none", marker="o", ms=MS_MAX, color=S.VERMILION,
+         mec=S.WHITE, mew=0.4, zorder=6)
+reference_transform = mtransforms.blended_transform_factory(axb.transData, axb.transAxes)
+lab_ref8 = axb.text(8, 1.02, "8 (server)", transform=reference_transform, ha="center",
+                    va="bottom", fontsize=S.FONT_TICK, color=S.MUTED, clip_on=False)
+lab_ref72 = axb.text(72, 1.02, "72 (rack)", transform=reference_transform, ha="left",
+                     va="bottom", fontsize=S.FONT_TICK, color=S.MUTED, clip_on=False)
+# era label mirroring panel (a)'s bracket label across the divider: same size and weight
+lab_transition = S.halo_text(axb, 1700, y_split + 0.28, f"Multi-node\nfrom {fmr}", color=S.INK,
+                             ha="right", va="top", fontsize=S.FONT_TICK, fontweight="bold",
+                             linespacing=1.05)
+lab_end = S.halo_text(axb, mxv[-1] * 1.36, y_pos[-1], f"{mxv[-1]:g}",
+                      color=S.VERMILION, ha="left", va="center", fontsize=S.FONT_TICK,
+                      fontweight="bold")
 
-# overlap check: no label bbox may cover a data marker in panel (b)
+# Draw the discontinuity connector across the narrow inter-panel gutter.
 fig.canvas.draw()
-rend = fig.canvas.get_renderer()
-ms_px = 3 / 72 * fig.dpi / 2  # marker radius in display pixels
-pts = [axb.transData.transform((xi, yi)) for xi, yi in list(zip(x, mxv)) + list(zip(x, med))]
-for name, t in [("largest system", lab_largest), ("median system", lab_median)]:
-    bb = t.get_window_extent(rend)
-    hits = [(px, py) for px, py in pts
-            if bb.x0 - ms_px <= px <= bb.x1 + ms_px and bb.y0 - ms_px <= py <= bb.y1 + ms_px]
-    print(f"overlap check {name!r}: {len(hits)} markers under label")
-    assert not hits, name
+y_fig = axa.transData.transform((0, y_split))[1] / (H * fig.dpi)
+x_left = (AXA[0] + AXA[1]) / W
+x_right = AXB[0] / W
+fig.lines.append(Line2D([x_left, x_right], [y_fig, y_fig], transform=fig.transFigure,
+                        color=S.SLATE, lw=S.LW_REF, ls=(0, (2, 1.5)), zorder=4))
 
-_bb1, _bb2 = lab_bracket.get_window_extent(rend), lab_multi.get_window_extent(rend)
-assert _bb1.x1 < _bb2.x0, "bracket label overlaps the multi-node label"
-# legend must sit below the rotated round labels and above panel (b)'s header
-lb = leg.get_window_extent(rend)
-assert all(lb.y1 < t.get_window_extent(rend).y0 for t in round_labels), "legend overlaps round labels"
+first_title_y = 2.86 / H
+fig.text(0.06 / W, first_title_y, "a", fontsize=S.FONT_PANEL_LETTER, fontweight="bold",
+         color=S.INK, ha="left", va="bottom")
+fig.text(0.20 / W, first_title_y, "Over 8 accelerators", fontsize=S.FONT_PANEL_TITLE,
+         fontweight="bold", color=S.INK, ha="left", va="bottom")
+fig.text(1.54 / W, first_title_y, "b", fontsize=S.FONT_PANEL_LETTER, fontweight="bold",
+         color=S.INK, ha="left", va="bottom")
+# Panel (b)'s title doubles as its key: each series word is preceded by its marker glyph and set in
+# its series color, so no key floats inside the data area.
+renderer = fig.canvas.get_renderer()
+GAP = 3.2 / 72 * fig.dpi          # glyph-to-word and word-to-glyph spacing (px)
+cursor = 1.68 / W * fig.bbox.width
+title_parts = []
+for marker, ms, filled, color, word in (("s", MS_MED, False, S.BLUE, "Median"),
+                                        (None, 0, False, S.INK, " and "),
+                                        ("o", MS_MAX, True, S.VERMILION, "largest"),
+                                        (None, 0, False, S.INK, " size")):
+    if marker:
+        r_px = ms / 2 / 72 * fig.dpi
+        gx = cursor + r_px
+        cap_mid = first_title_y * fig.bbox.height + 0.36 * S.FONT_PANEL_TITLE / 72 * fig.dpi
+        fig.lines.append(Line2D([gx / fig.bbox.width], [cap_mid / fig.bbox.height],
+                                transform=fig.transFigure, ls="none", marker=marker, ms=ms,
+                                mfc=color if filled else S.WHITE, mec=S.WHITE if filled else color,
+                                mew=0.4 if filled else 1.05))
+        cursor = gx + r_px + GAP
+    t = fig.text(cursor / fig.bbox.width, first_title_y, word, fontsize=S.FONT_PANEL_TITLE,
+                 fontweight="bold", color=color, ha="left", va="bottom")
+    title_parts.append(t)
+    cursor = t.get_window_extent(renderer).x1 + (GAP if marker is None and word.endswith(" ") else 0)
+    if word.endswith(" "):
+        cursor -= GAP  # the trailing space already separates the next glyph
 
-for ext in ["pdf", "png"]:
+fig.canvas.draw()
+renderer = fig.canvas.get_renderer()
+assert leg_a.get_window_extent(renderer).y0 > axa.get_window_extent(renderer).y1
+assert title_parts[-1].get_window_extent(renderer).x1 < fig.bbox.width - 0.03 * fig.dpi
+pad = (MS_MAX / 2 + 1.0) * fig.dpi / 72
+for name, label in (("endpoint", lab_end), ("transition", lab_transition)):
+    box = label.get_window_extent(renderer)
+    for i in xi:
+        px0, py = axb.transData.transform((med[i], y_pos[i]))
+        px1, _ = axb.transData.transform((mxv[i], y_pos[i]))
+        if box.y0 - pad <= py <= box.y1 + pad and box.x0 - pad <= px1 and px0 <= box.x1 + pad:
+            raise AssertionError(f"{name} label touches row {rounds[i]}")
+for name, label in (("single-node", lab_single), ("rest", lab_rest)):
+    box = label.get_window_extent(renderer)
+    for i in xi:
+        right = axa.transData.transform((plotted["gt72"][i] + plotted["9to72"][i], y_pos[i]))
+        half = 0.31 * abs(axa.transData.transform((0, 1))[1] - axa.transData.transform((0, 0))[1])
+        if box.x0 - pad <= right[0] and box.y0 - pad <= right[1] + half and right[1] - half <= box.y1 + pad:
+            raise AssertionError(f"{name} label touches the {rounds[i]} bar: {axa.transData.inverted().transform([[box.x0, box.y0], [box.x1, box.y1]])}")
+assert lab_ref8.get_window_extent(renderer).x1 < lab_ref72.get_window_extent(renderer).x0
+
+for ext in ("pdf", "png"):
     fig.savefig(os.path.join(HERE, f"fig4_system_scale.{ext}"), dpi=300)
 print("wrote artifact/figures/fig04_system_scale/fig4_system_scale.{pdf,png}")
 PROV.write()

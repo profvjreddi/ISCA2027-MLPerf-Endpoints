@@ -75,7 +75,7 @@ of the modeled ratio at every target and the floor adds the growth (share 0.11 a
 
 ## Figure series [`fig7d_series`]
 
-Panel d of Fig. 7 draws the S1 ratios at Acc-1 frontier points (`acc1_anchored_points`; PREREG
+Panel d of Fig. 6 (`fig:endpoints-modelview`) draws the S1 ratios at Acc-1 frontier points as filled dots, with the ratio of peaks (`peak_ratio`) as a dashed line (`acc1_anchored_points`; PREREG
 amendment 1). The modeled line (`model_line`) is null: PREREG s7 allows it only if the primary test
 passes on all three pairs.
 
@@ -98,3 +98,11 @@ May not say:
 3. Any comparison of a or b with vendor specifications.
 4. That a power-law fit explains the gap: R2 was a robustness variant, it failed on G2, and choosing it
    after seeing the outcome would be post hoc.
+
+## Post-hoc comparison: matched configurations [`matched_config_ratios`]
+
+Not pre-registered (added after the PREREG tests, 2026-11; marked post hoc in the paper since 2026-12-05).
+For the DeepSeek-V4.1-Flash and Kimi K3 pairs, it pairs load points at the same concurrency whose
+per-point declarations give the same worker layout, drafter length, and trays on both platforms, and
+reports the newer platform's throughput over the older one's at those points. Other settings (for example
+decode routing) can still differ, and the pairs are at equal concurrency, not at equal per-user rate.

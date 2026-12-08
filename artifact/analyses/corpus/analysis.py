@@ -19,6 +19,9 @@ from datetime import date, datetime, timezone
 
 import pandas as pd
 
+sys.path.insert(0, os.path.join(_PAPER_ROOT, "artifact", "common"))
+from inference_rows import load_inference  # noqa: E402
+
 RAW = (_PAPER_ROOT + "/data/raw/")
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "results.json")
@@ -63,9 +66,9 @@ def norm_org(s):
 
 INF_FAMILY = [  # canonical_model regex -> family; aliases observed in the raw file
     (r"^(resnet-50-v1\.5|resnet50|resnet|closed-model:-resnet-50-v1\.5)$", "resnet50"),
-    (r"^mobilenet-v1$", "mobilenet-v1"),
-    (r"^(ssd-w/-mobilenet-v1|ssd-small)$", "ssd-mobilenet"),
-    (r"^(ssd-w/-resnet-34|ssd-large)$", "ssd-resnet34"),
+    (r"^(mobilenet-v1|closed-model:-mobilenet-v1)$", "mobilenet-v1"),
+    (r"^(ssd-w/-mobilenet-v1|ssd-small|closed-model:-ssd-w/-mobilenet-v1)$", "ssd-mobilenet"),
+    (r"^(ssd-w/-resnet-34|ssd-large|closed-model:-ssd-w/-resnet-34)$", "ssd-resnet34"),
     (r"^(nmt|closed-model:-nmt)$", "gnmt"),
     (r"^bert", "bert"),
     (r"^3d-u", "3d-unet"),
@@ -147,7 +150,10 @@ def put(key, value, kind, n=None, filt=None, source=None, note=None, field_kinds
 
 
 # ================================================================ INFERENCE
-d = pd.read_csv(RAW + INPUTS["inference"], low_memory=False)
+# v0.5 comes from the MLCommons Tableau export, not the normalized public file: see
+# artifact/common/inference_rows.py (shared with suites_state, which cross-checks these counts).
+d, V05_REPLACEMENT = load_inference(RAW)
+
 d["release_date"] = pd.to_datetime(d["release_date"])
 d["org"] = d["organization"].map(norm_org)
 d["family"] = d["canonical_model"].map(inf_family)
@@ -278,11 +284,14 @@ put("inf_open_top_org_share_by_round", topr, "derived", source=src_inf,
     note="largest single open-division organization's rows / all rows in the round (org not named in paper)")
 
 # v0.5 completeness
-v05 = d[d.release == "v0.5"]
-t05 = pd.read_csv(RAW + INPUTS["inference_v05_tableau"], low_memory=False)
-put("inf_v05_public_rows", {"rows": int(len(v05)), "tracks": sorted(v05.track.unique().tolist()),
-                            "scenarios": sorted(v05.scenario.unique().tolist())}, "count", source=src_inf)
-put("inf_v05_tableau_rows", int(len(t05)), "count", source=INPUTS["inference_v05_tableau"])
+put("inf_v05_public_rows", {"rows": V05_REPLACEMENT["public_rows"], "tracks": V05_REPLACEMENT["public_tracks"],
+                            "scenarios": V05_REPLACEMENT["public_scenarios"]}, "count", source=src_inf,
+    note="the normalized public file's v0.5 rows, replaced in every count by the Tableau rows (inf_v05_replacement)")
+put("inf_v05_tableau_rows", V05_REPLACEMENT["tableau_rows"], "count", source=INPUTS["inference_v05_tableau"])
+put("inf_v05_replacement", V05_REPLACEMENT, "count", source=INPUTS["inference_v05_tableau"],
+    field_kinds={"public_scenarios": "declared"},
+    note="v0.5 rows used in every Inference count: the Tableau export minus rows whose model label is an "
+         "accuracy metric (Top-1, mAP, BLEU)")
 
 # scenarios and divisions by round (feature ticks)
 put("inf_scenarios_by_round", {r: sorted(d[d.release == r].scenario.dropna().unique().tolist()) for r in INF_ROUNDS},

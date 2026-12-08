@@ -25,6 +25,9 @@ from datetime import datetime, timezone
 
 import pandas as pd
 
+sys.path.insert(0, os.path.join(_PAPER_ROOT, "artifact", "common"))
+from inference_rows import load_inference  # noqa: E402
+
 RAW = (_PAPER_ROOT + "/data/raw/")
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "results.json")
@@ -127,7 +130,8 @@ def acc_l2(x):
 
 
 # ------------------------------------------------------------------ load suites (same universe as corpus div_*)
-d = pd.read_csv(RAW + INPUTS["inference"], low_memory=False)
+# Same Inference rows as corpus (v0.5 from the Tableau export): artifact/common/inference_rows.py
+d, _v05 = load_inference(RAW)
 d["release_date"] = pd.to_datetime(d["release_date"])
 d["org"] = d.organization.map(norm_org)
 INF_ROUNDS = list(d.groupby("release")["release_date"].first().sort_values().index)

@@ -133,6 +133,23 @@
   path: 'coverage_mean_frac_after_v5_0.value["v5.1"]'
   format: {decimals: 2}
   what: mean suite coverage in v5.1
+- key: families-offered-v50
+  unit: lesson1
+  path: 'families_offered_by_round.value["v5.0"]'
+  what: Closed datacenter families offered in v5.0
+- key: families-offered-v51
+  unit: lesson1
+  path: 'families_offered_by_round.value["v5.1"]'
+  what: Closed datacenter families offered in v5.1 (the same number as v5.0)
+- key: coverage-v51-entrants
+  unit: lesson1
+  path: 'coverage_cohort_split.value["v5.1"].entrants_n'
+  what: Closed datacenter submitters in v5.1 that were absent from v5.0 (not all first-time submitters)
+- key: coverage-v51-entrants-mean
+  unit: lesson1
+  path: 'coverage_cohort_split.value["v5.1"].entrants_mean_cov'
+  format: {decimals: 2}
+  what: mean coverage of those new submitters in v5.1
 - key: halflife-inference-months
   unit: halflife
   path: headline.value.inf_datacenter.halflife_months
@@ -438,19 +455,20 @@
   unit: source_facts
   path: 'ultra_low_cmin_max.value[1]'
   what: largest allowed C_min (rules)
-# Section IV-B (one sampling procedure across system sizes). The two C_max keys index Table II's rows
-# (artifact/analyses/endpoints table2_rows, in table order): [11] is Sub-C's CPU-only curve and [8] is the
-# 72-accelerator single-turn curve with the largest C_max. TODO(analysis owner): replace with a
-# cmax_range_per_curve result so the paths do not depend on row order.
+# Section IV-B (one sampling procedure across system sizes)
 - key: ep-cpu-cmax
   unit: endpoints
-  path: 'table2_rows.value[11].cmax'
-  what: declared C_max of the CPU-only v1.0 curve
+  path: cmax_range_per_curve.value.cpu_only_cmax
+  what: highest concurrency of the CPU-only v1.0 curve
 - key: ep-max-cmax
   unit: endpoints
-  path: 'table2_rows.value[8].cmax'
+  path: cmax_range_per_curve.value.max_cmax
   format: {sep: "{,}"}
-  what: largest declared C_max of any v1.0 curve (a 72-accelerator rack)
+  what: largest highest concurrency of any v1.0 curve
+- key: ep-max-cmax-accelerators
+  unit: endpoints
+  path: cmax_range_per_curve.value.max_cmax_accelerators
+  what: accelerators of the v1.0 curve with the largest highest concurrency
 - key: ep-cmin-lo
   unit: endpoints
   path: min_concurrency_per_curve.value.min
@@ -761,6 +779,42 @@
   unit: findings-curves
   path: e2_curves_declared_config_varies.N
   what: curves that record at least one setting per load point
+- key: prefill-curves
+  unit: findings-curves
+  path: e2_prefill_lo_hi.value.n
+  what: curves (v0.7 and v1.0) whose per-point records declare a prefill pool at their lowest and highest load points
+- key: prefill-grew-curves
+  unit: findings-curves
+  path: e2_prefill_lo_hi.value.grew
+  what: of those, curves with more prefill accelerators at the highest load than at the lowest
+- key: kimi-prefill-curves
+  unit: findings-curves
+  path: e2_prefill_lo_hi.value.kimi_v10_curves
+  what: v1.0 Kimi K3 curves whose per-point records declare prefill at both ends
+- key: kimi-prefill-lo
+  unit: findings-curves
+  path: e2_prefill_lo_hi.value.kimi_lo
+  what: prefill accelerators at the lowest load on the v1.0 Kimi K3 curves
+- key: kimi-prefill-hi
+  unit: findings-curves
+  path: e2_prefill_lo_hi.value.kimi_hi
+  what: prefill accelerators at the highest load on the v1.0 Kimi K3 curves
+- key: gptoss-prefill-lo
+  unit: findings-curves
+  path: e2_prefill_lo_hi.value.gptoss_lo
+  what: prefill accelerators at the lowest load on the v0.7 GPT-OSS-120B curve
+- key: gptoss-prefill-hi
+  unit: findings-curves
+  path: e2_prefill_lo_hi.value.gptoss_hi
+  what: prefill accelerators at the highest load on the v0.7 GPT-OSS-120B curve
+- key: drafter-curves
+  unit: findings-curves
+  path: e2_drafter_lo_hi_v10.value.n
+  what: v1.0 curves declaring a drafter length at every point
+- key: drafter-shorter-curves
+  unit: findings-curves
+  path: e2_drafter_lo_hi_v10.value.shorter_at_hi
+  what: of those, curves drafting fewer tokens at their highest load than at their lowest
 - key: config-varies-curves
   unit: findings-curves
   path: e2_curves_declared_config_varies.value
@@ -878,6 +932,45 @@
   unit: interactivity
   path: targets_top_tok_s_user.value
   what: top of the pre-set per-user target grid, tokens per second per user (the fastest target a generation pair can share)
+- key: gen-target-1-tok-s
+  unit: interactivity
+  path: 'targets_tok_s_user.value[0]'
+  what: first pre-set per-user target, tokens per second per user
+- key: gen-target-2-tok-s
+  unit: interactivity
+  path: 'targets_tok_s_user.value[1]'
+  what: second pre-set per-user target
+- key: gen-target-3-tok-s
+  unit: interactivity
+  path: 'targets_tok_s_user.value[2]'
+  what: third pre-set per-user target
+- key: gen-target-4-tok-s
+  unit: interactivity
+  path: 'targets_tok_s_user.value[3]'
+  what: fourth pre-set per-user target
+- key: stepcost-threshold-pct
+  unit: stepcost
+  path: threshold_fraction.value
+  format: {scale: 100}
+  what: pre-registered tolerance of the linear step-cost model's predicted ratio, percent
+- key: h3-q-max-pct
+  unit: interactivity
+  path: H3_counts.value.q_max_552B
+  format: {scale: 100}
+  what: pre-registered H3 bound, whole-turn rate as a percent of the per-token rate on DeepSeek-V4.1-Flash curves
+- key: h3-ctrl-min-pct
+  unit: interactivity
+  path: H3_counts.value.q_min_controls
+  format: {scale: 100}
+  what: pre-registered H3 lower bound for the control curves, percent
+- key: h3-552-curves
+  unit: interactivity
+  path: H3_counts.value.curves_552B
+  what: DeepSeek-V4.1-Flash multi-turn curves in the H3 test
+- key: h3-552-curves-below
+  unit: interactivity
+  path: H3_counts.value.curves_552B_below_max
+  what: of those, curves whose median whole-turn rate fell below the bound
 - key: official-dataset-curves
   unit: interactivity
   path: official_dataset_hash_curves.value
@@ -914,16 +1007,49 @@
   what: median such share, as a fraction
 
 # ============================================================ sections/sec6_discussion.tex
-- key: swe-552b-median
+- key: swe-deepseek-median
   unit: swebench_provenance
-  path: pooled_by_model.value.552B.median
-  format: {decimals: 3}
-  what: 'SWE-bench Verified gate runs, 552B model: median score over its 8 submitter-reported runs (both submitters pooled)'
-- key: swe-35b-median
-  unit: swebench_provenance
-  path: pooled_by_model.value.35B.median
+  path: 'pooled_all_curves_by_model.value["deepseek-v4_1-flash"].median'
   format: {decimals: 2}
-  what: 'SWE-bench Verified gate runs, 35B model: median score over its 8 submitter-reported runs (both submitters pooled)'
+  what: 'SWE-bench Verified gate runs, DeepSeek-V4.1-Flash: median score over every submitter-reported v1.0 run'
+- key: swe-kimi-median
+  unit: swebench_provenance
+  path: 'pooled_all_curves_by_model.value["kimi-k3"].median'
+  format: {decimals: 2}
+  what: 'SWE-bench Verified gate runs, Kimi K3: median score over every submitter-reported v1.0 run'
+- key: swe-qwen-median
+  unit: swebench_provenance
+  path: 'pooled_all_curves_by_model.value["qwen3_6-35b-a3b"].median'
+  format: {decimals: 2}
+  what: 'SWE-bench Verified gate runs, Qwen3.6-35B-A3B: median score over every submitter-reported v1.0 run'
+- key: swe-runs-per-model
+  unit: swebench_provenance
+  path: 'pooled_all_curves_by_model.value["deepseek-v4_1-flash"].n_runs'
+  what: SWE-bench runs behind each model's median (16 for each of the three models; see results.json)
+- key: swe-curves-per-model
+  unit: swebench_provenance
+  path: 'pooled_all_curves_by_model.value["deepseek-v4_1-flash"].n_curves'
+  what: v1.0 curves carrying SWE-bench runs, per model (4 for each of the three models)
+- key: swe-runs-all
+  unit: swebench_provenance
+  path: all_runs_duration_and_workers.value.n_runs
+  what: v1.0 runs carrying a SWE-bench score, all models and curves
+- key: swe-runs-workers-set
+  unit: swebench_provenance
+  path: all_runs_duration_and_workers.value.n_workers_set
+  what: of those, runs whose point configuration declares the SWE-bench agent count (workers)
+- key: swe-runs-workers-equal
+  unit: swebench_provenance
+  path: all_runs_duration_and_workers.value.n_workers_equal_target
+  what: of the runs that declare workers, those whose workers equal the point's target concurrency
+- key: swe-tasks
+  unit: swebench_provenance
+  path: 'swe_entry_field_counts.value.unit_samples_values[0]'
+  what: tasks attempted in each SWE-bench gate run (the first 200 pinned tasks)
+- key: swe-tasks-top-repo
+  unit: swebench_provenance
+  path: 'receipt_task_repositories.value["django/django"]'
+  what: of those tasks, how many come from the single largest repository
 - key: steady-state-unset-points
   unit: endpoints
   path: single_turn_points_steady_state_setting_absent.value

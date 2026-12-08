@@ -1,11 +1,11 @@
 {
  "manifest": {
-  "generated_utc": "2026-12-03T15:03:08+00:00",
+  "generated_utc": "2026-12-08T16:56:21+00:00",
   "script": "artifact/analyses/suites_state/analysis.py",
-  "script_sha256": "23724f9ba017ad80c8ec0722dd19ad019f9b62dba220bf44371ae08bdf67a894",
+  "script_sha256": "45dbfeef0c752aa3494979ef42ea268d2805c81c618b4ed52f2b917f53ec4a94",
   "prereg": "artifact/analyses/suites_state/PREREG.md",
   "prereg_sha256": "66004062168caecd3351a2d4c3c822cc7156a34d95348877194863fafda239a9",
-  "code_sha": "b05b9d6ee33d0b7e33bbdbf8ba1c083d6213eeed",
+  "code_sha": "e06f252def054f612e410807c0994b61d9fcd987",
   "dirty": true,
   "command": "cd artifact/analyses/suites_state && /usr/local/bin/python3 analysis.py",
   "python": "3.14.3",
@@ -15,6 +15,10 @@
    "inference": {
     "path": "data/raw/inference/mlperf_inference_all_14_rounds_public.csv.gz",
     "sha256": "0e78368a20df560353c3ecdd3c0c135d1f4fe91dd39cca17aa0c50ed905a162e"
+   },
+   "inference_v05_tableau": {
+    "path": "data/raw/inference/inference_v0.5_tableau.csv",
+    "sha256": "45d6ffecef54c1bb86ca37f265613afdc39918522ff0072d451e1a4486897682"
    },
    "inference_rules": {
     "path": "data/raw/inference/inference_policies_inference_rules.adoc",
@@ -50,11 +54,11 @@
    }
   },
   "derived_inputs": {
-   "artifact/analyses/corpus/results.json": "b617902e6c1b78848654b23f947ac9a5a32ea4921184ba445004e1773fe1b7e3",
-   "artifact/analyses/lesson1/results.json": "cf20f5c0a126a22f155d739310328329074887aa13a47aeb2325a0283852f5ae",
-   "artifact/analyses/endpoints/results.json": "1bb2c4038b91e4a41d6bdac619ba808cc32f1d2271682b3deae4a016d043ed6c",
-   "artifact/analyses/session_workload/results.json": "18a24a89c2b2b15dd32540f06cd8acf80f11a024cf94a736ca85a57d431d78c3",
-   "artifact/analyses/findings-work/results.json": "5ef7b61def9c0e0df4fd637dcca6a79864bb7b0ec1a0e51dea11173f850c0dfa"
+   "artifact/analyses/corpus/results.json": "2c3bdab0a38b3a329a2eab5dc24dfc126741f7d25628eec5e85a58c15beb52a1",
+   "artifact/analyses/lesson1/results.json": "d0e676c1561bf2bca432c4c9105d4a3887dcfdec4626171869bb31bf1fb5462e",
+   "artifact/analyses/endpoints/results.json": "58bddf64570e829c1e74ba45125a21eeb7cbed8d2cd78cec83ec12be9e0180f2",
+   "artifact/analyses/session_workload/results.json": "a8ea72146b1e37373f5fb72ce612bb0f77ceaff13bb9b2d1c8f02e01913a05bf",
+   "artifact/analyses/findings-work/results.json": "440eb8adc0fe5c82b85fd4a3fb57d9272c1b9f0182db71aa1bad02cb30f6cbb3"
   }
  },
  "results": {
@@ -62,7 +66,7 @@
    "value": {
     "inference_all_tracks": {
      "v0.5": {
-      "predictive": 100,
+      "predictive": 166,
       "generative": 0,
       "stateful": 0
      },

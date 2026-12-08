@@ -4,7 +4,7 @@ artifact/analyses/generations/results.json and artifact/analyses/suites_state/re
 here and no data value is typed here.
 
 Layout: double column (table*), one column per workload generation, where a generation is a workload
-TYPE (Gen I Predictive, Gen II Generative, Gen III Stateful agentic; generations by-type keys) and an era is a span
+TYPE (Gen I Predictive, Gen II Generative, Gen III Agentic; generations by-type keys) and an era is a span
 of time dated by the round a type first entered. The SPEC CPU column of earlier rounds is dropped (the SPEC contrast
 stays one sentence in the introduction). Rows fall in two groups separated by midrules: workloads, and how serving
 works with its headline metric. Caption is one line; details live in the notes and the text. Every number is formatted from a
