@@ -7,9 +7,9 @@ records:
     path: artifact/tables/tab02_endpoints/table.py
     sha256: 5062399f97a0a291b711653331563ee886eb854a8156217d52c79f332039d6cc
   command: cd artifact/tables/tab02_endpoints && python3 table.py
-  generated_utc: '2026-12-08T14:06:05+00:00'
+  generated_utc: '2026-12-08T14:37:41+00:00'
   git:
-    commit: cb302826966cf5d4a95df5badbcf0a37c86a52b3
+    commit: 4319b226e1d8dc98f5dbe25446cf9bd37f06c8b2
     dirty: true
   python: 3.14.3
   packages:
@@ -22,7 +22,7 @@ records:
   results_read:
   - unit: endpoints
     path: artifact/analyses/endpoints/results.json
-    sha256: 2b4f0ec613d74219294b68b4a902270302dd245696e14caac4660dc2c034bdcd
+    sha256: ab4ca56da6a9299282dfd9acd60cba77ae38b08a03960e44069934c6e34e5e80
     keys_read:
     - curve_workload_type_by_release
     - dimension_cells
@@ -39,7 +39,7 @@ records:
   - unit: endpoints
     via: script reads artifact/analyses/endpoints/results.json
     ledger: artifact/analyses/endpoints/inputs.json
-    ledger_sha256: 313c51cf651997c24520ace7f78e672a62994fdc9a3c9f0e05bbfae7eeac116c
+    ledger_sha256: 767a466d1e496fe8fe952d64aa2efd40e1261fe7ea9d07a325615b5ca1d6245f
   raw_inputs_count: 2649
   raw_inputs:
   - path: data/raw/endpoints/agentic_specs/endpoints_10_Agentic_Inference_README.md

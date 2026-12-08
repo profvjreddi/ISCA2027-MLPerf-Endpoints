@@ -1,22 +1,24 @@
 #!/usr/bin/env python3
 """Figure 7 (Sec. V-B, paper label fig:endpoints-config): the declared configuration changes from load point
-to load point along one Endpoints v1.0 curve. Page width (6.78 in), with one evenly spaced column per load point.
+to load point along one Endpoints v1.0 curve. Column width (3.21 in), with one evenly spaced column per load point.
 
 (a) System throughput (thousands of tokens/s) per load point, markers only, since each point is a separately
-declared configuration; the exact value is printed above each point. Marker style encodes the accelerators in
-use (pools_inuse fig7_curve_points): hollow blue square at the full provisioned count, filled vermilion circle
-at the smaller count, keyed with the tray count and number of points. A bracket names the one step where
-concurrency rises by one and the accelerators in use change.
-(b) A ledger with one row per declared setting (prefill pool, decode pool, drafter length, accelerators used
-with trays in use) and one cell per load point. Prefill and decode cells read workers x accelerators per worker
-(workers are ranks; one group may hold several). A cell whose value differs from the point to its left is set
-in bold, with an ink rule at its left edge; the accelerators-used row is tinted by count. Concurrency labels the columns.
+declared configuration. Marker style encodes the accelerators in use (pools_inuse fig7_curve_points): hollow blue
+square at the full provisioned count, filled vermilion circle at the smaller count. A bracket names the one step
+where concurrency rises by one and the accelerators in use change.
+(b) One row per distinct worker layout (prefill workers x accelerators per worker | decode workers x accelerators
+per worker), grouped into a blue band (points on all provisioned accelerators) and a vermilion band (points on
+fewer), each labeled with its accelerators, trays in use, and point count. A point keeps a gray link to its
+neighbor when the layout repeats, and a dark vertical rule marks each layout change. A strip below gives the
+drafter length, with a dark rule at each change. Concurrency labels the columns on two tiers.
 
 Reads only results.json: findings-curves (fig6b_series, the drawn curve; e2_figb_curve, asserted to be the same
-curve), pools_inuse (fig7_curve_points), and endpoints (table2_rows, only to name the curve's accelerator
-class; display_names gives the printed model name and the accelerator class by technology). Computes nothing
-new: throughput / 1e3 for the axis, the pool cell text parsed from the stored partition string, and the change
-test between neighbors. The script asserts that no panel (a) label touches a marker or another label.
+curve with the same distinct layouts and layout changes), pools_inuse (fig7_curve_points), and endpoints
+(table2_rows, only to name the curve's accelerator class; display_names gives the printed model name and the
+accelerator class by technology). Computes nothing new: throughput / 1e3 for the axis, the pool text parsed from
+the stored partition string, the change test between neighbors, and counts of points and trays per band. The
+script asserts that no panel (a) label touches a marker and that the concurrency tiers and axis title keep at
+least 1 pt apart.
 Writes artifact/figures/fig07_endpoints_config/fig_endpoints_config.{pdf,png}.
 Run: /usr/local/bin/python3 plot.py
 """
@@ -33,14 +35,11 @@ import isca_style as S  # noqa: E402
 import provenance  # noqa: E402
 PROV = provenance.start(__file__, label="fig:endpoints-config")
 
-# Pin PYTHONHASHSEED and SOURCE_DATE_EPOCH so the PDF's creation date and font-subset bytes repeat run to run.
 S.ensure_deterministic_env()
 S.apply_isca_rcparams()
 import matplotlib.pyplot as plt  # noqa: E402
 import matplotlib.transforms as mtransforms  # noqa: E402
-from matplotlib.colors import to_rgba  # noqa: E402
-from matplotlib.lines import Line2D  # noqa: E402
-from matplotlib.ticker import FixedLocator  # noqa: E402
+from matplotlib.colors import to_rgb, to_rgba  # noqa: E402
 
 FC = json.load(open(os.path.join(ROOT, "artifact", "analyses", "findings-curves", "results.json")))["results"]
 EP = json.load(open(os.path.join(ROOT, "artifact", "analyses", "endpoints", "results.json")))["results"]
@@ -71,160 +70,218 @@ ACC = acc_code[row[0]["accel_class"]]  # internal code, kept for the audit trail
 DN = EP["display_names"]["value"]
 ACC_TXT = DN["accelerator_classes"][row[0]["accel_class"]]["short"]
 MODEL_TXT = DN["models"][row[0]["model"]]["public_name"]
-
-
 def pool(part, which):
     m = re.search(which + r" (\d+)x(\d+)", part)
     return f"{m.group(1)}×{m.group(2)}"
 
 
-W, H = 6.78, 2.66
+
+W, H = 3.21, 3.10
 fig = plt.figure(figsize=(W, H))
 xs = list(range(n))
 throughput = [p["sys_tps"] / 1e3 for p in P]
-concurrency = [p["concurrency"] for p in P]
 prefill = [pool(p["partition"], "prefill") for p in P]
 decode = [pool(p["partition"], "decode") for p in P]
 draft = [str(p["drafter_len"]) for p in P]
 trays = [p["nodes_used"] for p in P]
 acc_used = [PU_PTS[p["concurrency"]] for p in P]
-# trays and accelerators used move together on this curve, so one row carries both
-assert len(set(zip(trays, acc_used))) == len(set(acc_used)) == 2
-FULL, PART = max(acc_used), min(acc_used)
-assert FULL == Bv["accelerators_provisioned"]
-capacity = ["%d (%d)" % (a, t) for a, t in zip(acc_used, trays)]
 layouts = list(zip(prefill, decode))
 worker_changes = [i for i in range(1, n) if layouts[i] != layouts[i - 1]]
-pair = [k for k in range(n - 1) if concurrency[k + 1] - concurrency[k] == 1]
+# the two capacities in use: all provisioned accelerators (blue band) and the smaller count (vermilion band)
+HI, LO = sorted(set(acc_used), reverse=True)
+assert HI == Bv["accelerators_provisioned"], (HI, Bv["accelerators_provisioned"])
+states_by_capacity = {HI: [], LO: []}
+for layout, used in zip(layouts, acc_used):
+    if layout not in states_by_capacity[used]:
+        states_by_capacity[used].append(layout)
+# rows: the blue band's layouts on top (rows 6 to 4), the vermilion band's below (rows 3 to 1); the band
+# geometry is drawn for three layouts per band, so that is asserted
+assert len(states_by_capacity[HI]) == 3 and len(states_by_capacity[LO]) == 3, states_by_capacity
+assert len(set(layouts)) == CH["partition_distinct"]
+state_y = {}
+for row_index, layout in enumerate(states_by_capacity[HI]):
+    state_y[layout] = 6 - row_index
+for row_index, layout in enumerate(states_by_capacity[LO]):
+    state_y[layout] = 3 - row_index
+state_rows = [state_y[layout] for layout in layouts]
+assert len(worker_changes) == CH["partition_changes"], (len(worker_changes), CH["partition_changes"])
+# band membership carries trays and accelerators used, so each capacity must map to one tray count
+TRAYS_AT = {a: sorted({t for t, u in zip(trays, acc_used) if u == a}) for a in (HI, LO)}
+assert all(len(v) == 1 for v in TRAYS_AT.values()), TRAYS_AT
+COUNT_AT = {a: sum(1 for u in acc_used if u == a) for a in (HI, LO)}
+# the adjacent-concurrency pair (192, 193) is located from the data, not typed
+pair = [k for k in range(n - 1) if P[k + 1]["concurrency"] - P[k]["concurrency"] == 1]
 assert len(pair) == 1
 K = pair[0]
 
-L, Wplot = 0.96, 5.72
-xlim = (-0.5, n - 0.5)
-A_Y, A_H = 1.60, 0.74
-M_Y, M_H = 0.38, 0.92
-CAP_FILL = {FULL: to_rgba(S.BLUE, 0.10), PART: to_rgba(S.VERMILION, 0.34)}  # distinct in grayscale
-MS = 4.3
+AX_X, AX_W = 0.76, 2.28
+COL_IN = AX_W / n
+A_Y, A_H = 2.27, 0.60
+B_Y, B_H = 0.68, 1.14
+D_Y, D_H = 0.40, 0.17
+CHANGE = S.INK  # a change of setting is a dark vertical rule in both b and the drafter strip
+RUN_IN = "#C3CAD3"  # run-in stubs one step darker than the row guides (#D8DEE6), far lighter than links
 labels_a = []
-# panel-a labels sit on a tight white pad so the y gridlines stop at the text
-PAD = dict(boxstyle="square,pad=0.1", facecolor=S.WHITE, edgecolor="none")
 
-
-def style_of(used):
-    return (S.BLUE, "s", S.WHITE) if used == FULL else (S.VERMILION, "o", S.VERMILION)
-
-
-ax_top = fig.add_axes([L / W, A_Y / H, Wplot / W, A_H / H])
-S.style_axes(ax_top, grid_axis="y", hide_spines=("top", "right"))
-ax_top.set_xlim(*xlim)
-ax_top.set_ylim(0, 32.5)  # the axis top encloses the highest value label (asserted below)
-ax_top.set_yticks([0, 10, 20])
-ax_top.set_ylabel("System tok/s\n(thousands)", labelpad=4)
-ax_top.set_xticks(xs)
-ax_top.tick_params(axis="x", length=0, labelbottom=False)
-above = lambda dy: mtransforms.offset_copy(ax_top.transData, fig=fig, x=0, y=dy, units="points")
+ax_a = fig.add_axes([AX_X / W, A_Y / H, AX_W / W, A_H / H])
+S.style_axes(ax_a, grid_axis="y", hide_spines=("top", "right"))
+ax_a.set_xlim(-0.5, n - 0.5)
+ax_a.set_ylim(-1.2, 28.8)  # spine sits 1.2 below zero so the v=1.6 marker clears it
+ax_a.set_yticks([0, 10, 20])
+ax_a.set_ylabel("System tok/s\n(thousands)", labelpad=4)
+ax_a.set_xticks(xs)
+ax_a.tick_params(axis="x", length=0, labelbottom=False)
+MS = 4.3
 for i, (value, used) in enumerate(zip(throughput, acc_used)):
-    color, marker, face = style_of(used)
-    ax_top.vlines(i, 0, value, color=S.GRID, lw=0.45, zorder=1)
-    ax_top.plot(i, value, marker=marker, ms=MS, mfc=face, mec=color,
-                mew=1.0, ls="none", zorder=3)
-    # exact value above each point: the page width leaves room for every label
-    labels_a.append(ax_top.text(i, value, "%.1f" % value, ha="center", va="bottom",
-                                fontsize=S.FONT_TICK, color=S.INK, transform=above(MS / 2 + 1.6),
-                                clip_on=False, bbox=PAD))
-# the one step where concurrency rises by one: bracket and note above its two value labels
+    ax_a.vlines(i, 0, value, color=S.GRID, lw=0.45, zorder=1)
+    color, marker, face = ((S.BLUE, "s", S.WHITE) if used == HI else
+                           (S.VERMILION, "o", S.VERMILION))
+    ax_a.plot(i, value, marker=marker, ms=MS, mfc=face, mec=color,
+              mew=1.0, ls="none", zorder=3, gid="source-throughput")
+# bracket over the adjacent pair, anchored 3 pt above the higher of the two markers
 top = max(throughput[K], throughput[K + 1])
-BR = MS / 2 + 1.6 + 9.5
+br = mtransforms.offset_copy(ax_a.transData, fig=fig, x=0, y=MS / 2 + 3.0, units="points")
+br_foot = mtransforms.offset_copy(ax_a.transData, fig=fig, x=0, y=MS / 2 + 1.2, units="points")
+ax_a.plot([K, K + 1], [top, top], color=S.SLATE, lw=0.6, transform=br, solid_capstyle="butt")
 for k in (K, K + 1):
-    ax_top.annotate("", xy=(k, top), xycoords=above(BR - 1.8), xytext=(k, top), textcoords=above(BR),
-                    arrowprops={"arrowstyle": "-", "color": S.SLATE, "lw": 0.6, "shrinkA": 0, "shrinkB": 0})
-ax_top.plot([K, K + 1], [top, top], color=S.SLATE, lw=0.6, transform=above(BR), solid_capstyle="butt")
-labels_a.append(ax_top.text(K + 0.5, top, "%d to %d: %d to %d acc." % (
-    concurrency[K], concurrency[K + 1], acc_used[K], acc_used[K + 1]),
-    ha="center", va="bottom", fontsize=S.FONT_TICK, color=S.MUTED, transform=above(BR + 1.6),
-    bbox=PAD))
+    ax_a.annotate("", xy=(k, top), xycoords=br_foot, xytext=(k, top), textcoords=br,
+                  arrowprops={"arrowstyle": "-", "color": S.SLATE, "lw": 0.6,
+                              "shrinkA": 0, "shrinkB": 0})
+lab = mtransforms.offset_copy(ax_a.transData, fig=fig, x=0, y=MS / 2 + 4.6, units="points")
+labels_a.append(ax_a.text(K + 0.5, top, "%d to %d:\n%d to %d acc." % (
+    P[K]["concurrency"], P[K + 1]["concurrency"], acc_used[K], acc_used[K + 1]),
+    ha="center", va="bottom", fontsize=S.FONT_TICK, color=S.MUTED, linespacing=1.05,
+    transform=lab, bbox=dict(boxstyle="square,pad=0.12", facecolor=S.WHITE, edgecolor="none")))
 
-# ledger rows: the worker pair, then drafter, then capacity, separated by gaps
-ROWS = [("Prefill", prefill, 0.0), ("Decode", decode, 1.0), ("Drafter", draft, 2.32),
-        ("Acc. used (trays)", capacity, 3.64)]
-ax_mat = fig.add_axes([L / W, M_Y / H, Wplot / W, M_H / H], sharex=ax_top)
+ax_b = fig.add_axes([AX_X / W, B_Y / H, AX_W / W, B_H / H], sharex=ax_a)
 for sp in ("top", "right", "left", "bottom"):
-    ax_mat.spines[sp].set_visible(False)
-ax_mat.set_xlim(*xlim)
-ax_mat.set_ylim(4.10, -0.46)
-ax_mat.set_yticks([])
-ax_mat.set_xticks(xs)
-ax_mat.tick_params(axis="x", length=0, labelbottom=False)
-HALF = 0.41
-for name, values, y in ROWS:
-    ax_mat.text(-0.58, y, name, ha="right", va="center",
-                fontsize=S.FONT_TICK, color=S.INK, clip_on=False)
-    for i, value in enumerate(values):
-        changed = i > 0 and value != values[i - 1]
-        # fill carries one meaning only. Rows 1-3 are plain gray (a change is the ink rule
-        # plus bold text); the capacity row mirrors the markers in lightness as well as hue: 48 is a
-        # pale blue (like the hollow square), 32 a deeper vermilion (like the filled circle).
-        fill = CAP_FILL[acc_used[i]] if name.startswith("Acc.") else S.GRID
-        ax_mat.add_patch(plt.Rectangle((i - 0.47, y - HALF), 0.94, 2 * HALF,
-                                       facecolor=fill, edgecolor="none", zorder=1))
-        ax_mat.text(i, y, value, ha="center", va="center", fontsize=S.FONT_TICK,
-                    fontweight="bold" if changed else "normal", color=S.INK, zorder=3)
-# change rules at column boundaries: one rule spans both worker rows per layout change
-for i in worker_changes:
-    ax_mat.plot([i - 0.5, i - 0.5], [0.0 - HALF, 1.0 + HALF], color=S.INK, lw=1.1,
-                solid_capstyle="butt", zorder=4)
-for name, values, y in ROWS[2:]:
-    for i in range(1, n):
-        if values[i] != values[i - 1]:
-            ax_mat.plot([i - 0.5, i - 0.5], [y - HALF, y + HALF], color=S.INK, lw=1.1,
-                        solid_capstyle="butt", zorder=4)
+    ax_b.spines[sp].set_visible(False)
+ax_b.set_ylim(0.45, 6.55)
+ax_b.set_yticks([])
+ax_b.set_xticks(xs)
+ax_b.tick_params(axis="x", length=0, labelbottom=False)
+ax_b.axhspan(3.55, 6.50, facecolor=to_rgba(S.BLUE, 0.055), zorder=0)
+ax_b.axhspan(0.50, 3.45, facecolor=to_rgba(S.VERMILION, 0.055), zorder=0)
+for y in range(1, 7):
+    ax_b.axhline(y, color="#D8DEE6", lw=0.5, zorder=1)
+for x in xs:
+    ax_b.axvline(x, color=S.GRID, lw=0.35, zorder=1)
+ax_b.axhline(3.5, color=S.CONTEXT, lw=0.7, ls=(0, (4, 2)), zorder=2)
+# unchanged layout: a gray link on its row; changed layout: thin gray run-in and a dark vertical jump
+for i in range(1, n):
+    y0, y1 = state_rows[i - 1], state_rows[i]
+    boundary = i - 0.5
+    if y0 == y1:
+        ax_b.plot([i - 1, i], [y0, y1], color=S.SLATE, lw=1.2,
+                  solid_capstyle="butt", zorder=3)
+    else:
+        ax_b.plot([i - 1, boundary], [y0, y0], color=RUN_IN, lw=0.5,
+                  solid_capstyle="butt", zorder=3)
+        ax_b.plot([boundary, boundary], [y0, y1], color=CHANGE, lw=0.9,
+                  solid_capstyle="butt", zorder=3)
+        ax_b.plot([boundary, i], [y1, y1], color=RUN_IN, lw=0.5,
+                  solid_capstyle="butt", zorder=3)
+for layout, y in state_y.items():
+    matching = [(i, used) for i, (candidate, used) in
+                enumerate(zip(layouts, acc_used)) if candidate == layout]
+    used = matching[0][1]
+    color, marker, face = ((S.BLUE, "s", S.WHITE) if used == HI else
+                           (S.VERMILION, "o", S.VERMILION))
+    for i, _ in matching:
+        ax_b.plot(i, y, marker=marker, ms=4.5, mfc=face, mec=color,
+                  mew=1.0, ls="none", zorder=5)
+# opaque band tints, used as halos so the row guides stop short of the capacity labels
+tint = lambda c: tuple(1 - 0.055 * (1 - v) for v in to_rgb(c))
+# capacity labels in the empty top-right of the blue band and bottom-left of the vermilion band, inset 3 pt
+inset = lambda dx, dy: mtransforms.offset_copy(ax_b.transData, fig=fig, x=dx, y=dy, units="points")
+ax_b.text(n - 0.5, 6.50, "%d acc. · %d trays\n%d of %d points" % (HI, TRAYS_AT[HI][0], COUNT_AT[HI], n),
+          ha="right", va="top", fontsize=S.FONT_TICK, fontweight="bold",
+          color=S.BLUE, linespacing=1.05, zorder=6, transform=inset(-2.5, -3.0),
+          path_effects=S.white_halo(2.4, tint(S.BLUE)))
+ax_b.text(-0.5, 0.50, "%d acc. · %d trays\n%d of %d points" % (LO, TRAYS_AT[LO][0], COUNT_AT[LO], n),
+          ha="left", va="bottom", fontsize=S.FONT_TICK, fontweight="bold",
+          color=S.VERMILION, linespacing=1.05, zorder=6, transform=inset(2.5, 3.0),
+          path_effects=S.white_halo(2.4, tint(S.VERMILION)))
 
-TA = A_Y + A_H + 0.13
-fig.text(0.08 / W, TA / H, "a", fontsize=S.FONT_PANEL_LETTER, fontweight="bold",
-         color=S.INK, ha="left", va="bottom")
-title_a = fig.text(0.24 / W, TA / H, "Throughput at each load point · %s · %s · %s" % (
-    Bv["submitter_label"], ACC_TXT, MODEL_TXT),
-    fontsize=S.FONT_PANEL_TITLE, fontweight="bold", color=S.INK, ha="left", va="bottom")
-key = [Line2D([0], [0], marker=style_of(a)[1], ms=MS, mfc=style_of(a)[2], mec=style_of(a)[0],
-              mew=1.0, ls="none", label="%d acc. (%d trays): %d of %d points" % (a, t, acc_used.count(a), n))
-       for a, t in ((FULL, trays[acc_used.index(FULL)]), (PART, trays[acc_used.index(PART)]))]
-key_leg = fig.legend(handles=key, loc="lower right", bbox_to_anchor=((L + Wplot) / W, (TA - 0.005) / H),
-           ncol=2, frameon=False, fontsize=S.FONT_TICK, handlelength=0.9, handletextpad=0.35,
-           columnspacing=1.2, borderaxespad=0, borderpad=0)
-TB = M_Y + M_H + 0.07
-fig.text(0.08 / W, TB / H, "b", fontsize=S.FONT_PANEL_LETTER, fontweight="bold",
-         color=S.INK, ha="left", va="bottom")
-fig.text(0.24 / W, TB / H, "Declared configuration: worker layout changes %d times in %d steps" % (
-    len(worker_changes), n - 1),
-    fontsize=S.FONT_PANEL_TITLE, fontweight="bold", color=S.INK, ha="left", va="bottom")
+ax_d = fig.add_axes([AX_X / W, D_Y / H, AX_W / W, D_H / H], sharex=ax_a)
+for sp in ("top", "right", "left", "bottom"):
+    ax_d.spines[sp].set_visible(False)
+ax_d.set_ylim(0, 1)
+ax_d.set_yticks([])
+ax_d.set_xticks([])
+start = 0
+while start < n:
+    end = start
+    while end + 1 < n and draft[end + 1] == draft[start]:
+        end += 1
+    ax_d.add_patch(plt.Rectangle((start - 0.47, 0.06), end - start + 0.94, 0.88,
+                                 facecolor=S.GRID, edgecolor="none", zorder=1))
+    ax_d.text((start + end) / 2, 0.50, draft[start], ha="center", va="center",
+              fontsize=S.FONT_TICK, color=S.INK, zorder=3)
+    if start > 0:
+        ax_d.plot([start - 0.5, start - 0.5], [0.06, 0.94],
+                  color=CHANGE, lw=1.0, zorder=4)
+    start = end + 1
+
+# Worker-layout labels: right-aligned Prefill, one column of pipes, left-aligned Decode
+fig.canvas.draw()
+PX, PIPE, DX = 0.34, 0.39, 0.44
+for layout, y in state_y.items():
+    yfig = ax_b.transData.transform((0, y))[1] / (H * fig.dpi)
+    pf, de = layout
+    fig.text(PX / W, yfig, pf, ha="right", va="center", fontsize=S.FONT_TICK, color=S.INK)
+    fig.text(PIPE / W, yfig, "|", ha="center", va="center", fontsize=S.FONT_TICK, color=S.MUTED)
+    fig.text(DX / W, yfig, de, ha="left", va="center", fontsize=S.FONT_TICK, color=S.INK)
+hy = (B_Y + B_H + 0.035) / H
+fig.text(PX / W, hy, "Prefill", ha="right", va="bottom", fontsize=S.FONT_TICK, color=S.MUTED)
+fig.text(PIPE / W, hy, "|", ha="center", va="bottom", fontsize=S.FONT_TICK, color=S.MUTED)
+fig.text(DX / W, hy, "Decode", ha="left", va="bottom", fontsize=S.FONT_TICK, color=S.MUTED)
+fig.text(0.62 / W, (D_Y + D_H / 2) / H, "Drafter", ha="right", va="center",
+         fontsize=S.FONT_TICK, color=S.INK)
+
+TA = A_Y + A_H + 0.06
+fig.text(0.08 / W, TA / H, "a", fontsize=S.FONT_PANEL_LETTER,
+         fontweight="bold", color=S.INK, ha="left", va="bottom")
+fig.text(0.24 / W, TA / H, "Throughput · %s · %s · %s" % (Bv["submitter_label"], ACC_TXT, MODEL_TXT),
+         fontsize=S.FONT_PANEL_TITLE, fontweight="bold", color=S.INK, ha="left", va="bottom")
+TB = B_Y + B_H + 0.20
+fig.text(0.08 / W, TB / H, "b", fontsize=S.FONT_PANEL_LETTER,
+         fontweight="bold", color=S.INK, ha="left", va="bottom")
+fig.text(0.24 / W, TB / H, "Worker layout: %d changes in %d steps" % (len(worker_changes), n - 1),
+         fontsize=S.FONT_PANEL_TITLE, fontweight="bold", color=S.INK, ha="left", va="bottom")
+# concurrency labels on two tiers; every label has a tick up to the drafter strip
+strip_bottom = D_Y + 0.06 * D_H
+conc_labels = []
 for i, p in enumerate(P):
-    xfig = (L + (i + 0.5) * Wplot / n) / W
-    fig.text(xfig, 0.23 / H, f"{p['concurrency']:,}", ha="center", va="center",
-             fontsize=S.FONT_TICK, color=S.MUTED)
-    fig.add_artist(plt.Line2D([xfig, xfig], [0.285 / H, 0.315 / H],
+    xfig = (AX_X + (i + 0.5) * COL_IN) / W
+    yc = 0.29 if i % 2 == 0 else 0.183  # lower tier up 0.013 in, clear of the axis title
+    conc_labels.append(fig.text(xfig, yc / H, f"{p['concurrency']:,}", ha="center", va="center",
+                                fontsize=S.FONT_TICK, color=S.MUTED))
+    fig.add_artist(plt.Line2D([xfig, xfig], [(yc + 0.07) / H, (strip_bottom - 0.012) / H],
                               transform=fig.transFigure, color=S.CONTEXT, lw=0.45))
-fig.text((L + Wplot / 2) / W, 0.02 / H,
-         "Concurrency (sessions), evenly spaced",
-         ha="center", va="bottom", fontsize=S.FONT_AXIS_LABEL, color=S.INK)
+x_title = fig.text((AX_X + AX_W / 2) / W, 0.012 / H,
+         "Concurrency (sessions), evenly spaced", ha="center", va="bottom",
+         fontsize=S.FONT_AXIS_LABEL, color=S.INK)
 
-# no panel-a label may come within 1 pt of any throughput marker, or of another label
+# no label in panel a may come within 1 pt of a throughput marker
 fig.canvas.draw()
 rend = fig.canvas.get_renderer()
 r = (MS / 2 + 1.0) * fig.dpi / 72
-boxes = [t.get_window_extent(rend) for t in labels_a]
-for t, bb in zip(labels_a, boxes):
+for t in labels_a:
+    bb = t.get_window_extent(rend)
     for i, v in enumerate(throughput):
-        px, py = ax_top.transData.transform((i, v))
+        px, py = ax_a.transData.transform((i, v))
         assert not (bb.x0 - r <= px <= bb.x1 + r and bb.y0 - r <= py <= bb.y1 + r), (t.get_text(), i)
-for a in range(len(boxes)):
-    for b in range(a + 1, len(boxes)):
-        assert not boxes[a].overlaps(boxes[b]), (labels_a[a].get_text(), labels_a[b].get_text())
 
-# every value label stays inside the axis height; the key clears the panel title
-ax_top_px = ax_top.get_window_extent(rend)
-for t, bb in zip(labels_a, boxes):
-    assert bb.y1 <= ax_top_px.y1 + 0.5, t.get_text()
-assert key_leg.get_window_extent(rend).x0 - title_a.get_window_extent(rend).x1 >= 6 * fig.dpi / 72
+# text boxes (ascent to descent) of the axis title and the two concurrency tiers keep >= 1 pt between them
+gap_pt = lambda lo, hi: (hi.y0 - lo.y1) / fig.dpi * 72
+tb = x_title.get_window_extent(rend)
+lower = [t.get_window_extent(rend) for t in conc_labels[1::2]]
+upper = [t.get_window_extent(rend) for t in conc_labels[0::2]]
+g1 = min(gap_pt(tb, b) for b in lower)
+g2 = min(gap_pt(a, b) for a in lower for b in upper)
+print("gaps pt: title-lower %.2f, lower-upper %.2f" % (g1, g2))
+assert g1 >= 1.0 and g2 >= 1.0, (g1, g2)
 fig.savefig(OUT + ".pdf", metadata={"CreationDate": None})
 fig.savefig(OUT + ".png", dpi=300)
 print("wrote", OUT + ".pdf", OUT + ".png")
