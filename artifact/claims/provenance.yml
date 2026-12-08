@@ -3,13 +3,13 @@ meta:
   generator_sha256: d67d09d2fa383130057e0210f2ad96456c03a2500af308148290b31e42c79b71
   matching_rule: printed value p with d decimals matches f(v) within 0.5*10^-d, f in {v, 100v, v/1000, 1000v, 100(v-1), 100(1-v)}
     (each match names its transform); paragraph pointers first, then every key of the units the file cites
-  claims: 71
-  numbers: 251
+  claims: 73
+  numbers: 261
   numbers_matched_in_paragraph_pointers: 17
   numbers_matched_in_file_units: 0
   numbers_unmatched_discriminating: 0
-  numbers_from_registry: 234
-  numbers_from_registry_unit_not_in_paragraph_pointers: 3
+  numbers_from_registry: 244
+  numbers_from_registry_unit_not_in_paragraph_pointers: 5
   macros_undefined: 0
 units:
   corpus:
@@ -5140,9 +5140,9 @@ units:
     method: artifact/analyses/endpoints/METHOD.md
   findings-curves:
     results: artifact/analyses/findings-curves/results.json
-    results_values_sha256: d82165c744190092b30fca0a73e4c3d0cedacfbe2273c0f1de84b98e6cc284f2
+    results_values_sha256: 838d67b3a2c32586fd606e61f6f847845f9d78695b680bfffdfc54173e01bcde
     script: artifact/analyses/findings-curves/analysis.py
-    script_sha256: ce6b9313f51612bf95ab432310f659291e6a867c144731a7c8507d67642cf10e
+    script_sha256: a5de73a6152f282ecf2a8eab765e39dda87d0e955089e30d36c26662de5eb4b9
     raw_inputs:
       data/raw/endpoints/agentic_specs/endpoints_10_Agentic_Inference_README.md: f1f1877f115031006d6b10cc3feb1f2c98c215fb1ad7f7137765ed828c273297
       data/raw/endpoints/endpoints_results_v0.7/CoreWeave/NVIDIA_GB200_NVL72/deepseek_r1-torch-fp4/points/point_1024.yaml: f728632ada935cb02c2897d15dbd09d988ae4d27d127e64d5f376f43baef3f0d
@@ -14476,7 +14476,7 @@ units:
     raw_inputs: {}
     upstream_inputs:
       artifact/analyses/endpoints/results.json: results:94809a07f74fe09bf0b186af780a334e0e9f1be867c631a222b696e1f2714bec
-      artifact/analyses/findings-curves/results.json: results:d82165c744190092b30fca0a73e4c3d0cedacfbe2273c0f1de84b98e6cc284f2
+      artifact/analyses/findings-curves/results.json: results:838d67b3a2c32586fd606e61f6f847845f9d78695b680bfffdfc54173e01bcde
     method: artifact/analyses/pools_inuse/METHOD.md
   range:
     results: artifact/analyses/range/results.json
@@ -18350,7 +18350,7 @@ units:
       : f7f82b62704e56771e688b04a6ab0ad3bf6854fc46783aa086ed2bf457750e29
       data/raw/endpoints/mlperf_endpoints_v1.0_public.csv: 7d2663ed8598a2589ecbc1640114d55308d6d2d1f37a2d57bf5a86dec833b358
     upstream_inputs:
-      artifact/analyses/findings-curves/analysis.py: ce6b9313f51612bf95ab432310f659291e6a867c144731a7c8507d67642cf10e
+      artifact/analyses/findings-curves/analysis.py: a5de73a6152f282ecf2a8eab765e39dda87d0e955089e30d36c26662de5eb4b9
       artifact/analyses/interactivity/results.json: results:6904183c0eefe3cfa19efc1a13ad9b0292820d5af9ee4af7c7355c2656d1abc8
       artifact/analyses/stepcost/PREREG.md: 78812afc6e2fee52ff5d6fea66942e8f865c463225d6e6f14a937596ba50f8c7
     method: artifact/analyses/stepcost/METHOD.md
@@ -18384,9 +18384,9 @@ claims:
   file: sections/abstract.tex
   line: 15
   text: \begin{abstract} AI serving has changed faster than the benchmarks that guide its hardware. Since 2019 it has moved
-    from one model answering stateless queries on one server, to large language models spread across racks, to agentic sessions
-    that keep their context across many turns. MLPerf Inference has made serving results comparable throughout. In 2026 we
-    built MLPerf Endpoints beside it to measu
+    from a model answering stateless queries on a single server, to large language models spread across racks, to agentic
+    sessions that maintain their context across many turns. MLPerf Inference has made serving results comparable throughout.
+    In 2026 we built MLPerf Endpoints beside it t
   numbers:
   - printed: 68{,}247
     macro: corpus-results
@@ -19513,11 +19513,27 @@ claims:
 - id: sec3_lesson2:p5
   file: sections/sec3_lesson2.tex
   line: 29
-  text: \textbf{Takeaway.} With Gen II LLMs, the bytes each token moves strongly affect how fast a system serves, and multi-turn
-    serving adds reads of context cached by earlier turns. Inference neither exercises that reuse nor records a system's memory
-    footprint, and its free-text weight-precision field holds 23 different entries in v6.1. This means Endpoints must replay
-    multi-turn sessions, so that reach
+  text: \textbf{Takeaway.} With Gen II LLMs, the bytes each token moves strongly affect how fast a system serves, and Gen
+    III adds the capacity to keep context between turns and the cost of reaching it again. The first Endpoints results already
+    show this, since 18 of 19 Kimi K3 worker configurations reserve a host-DRAM KV tier (Section~). Inference neither exercises
+    that reuse nor records a system's memor
   numbers:
+  - printed: '18'
+    macro: kimi-host-kv-configs
+    unit: findings-work
+    key: e6_distinct_configs_with_host_kv.value
+    value: 18
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: false
+  - printed: '19'
+    macro: kimi-worker-configs
+    unit: findings-work
+    key: e6_distinct_configs_with_host_kv.N
+    value: 19
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: false
   - printed: '23'
     macro: weight-precision-strings-v61
     unit: lesson2
@@ -19770,13 +19786,13 @@ claims:
   - lesson4/maxq_pairs
   - lesson4/maxq_pairs.ratio_median_dedup
   - lesson4/maxq_pairs.nonmaxq_side_with_power
-- id: sec4_endpoints:p5
+- id: sec4_endpoints:p4
   file: sections/sec4_endpoints.tex
   line: 29
-  text: Within each load point except a dedicated Offline run, load is closed loop. Each simulated user sends its next turn
-    only after the reply and the dataset's tool delay, so concurrency sets the offered load, and a dedicated Offline run,
-    or a single-turn curve's highest-concurrency point, measures saturation~. A closed loop matches use within a session,
-    while production sessions also arrive regardless
+  text: Endpoints measures a whole service, with its router, workers, and KV cache tiers, from a load client outside it (Figure~).
+    The client sends requests over HTTP and times the responses as they arrive, so routing, queueing, and network transit
+    fall inside the measurement. \textit{Concurrency} is the number of simulated users. In a multi-turn run each user holds
+    one active conversation and sends its n
   numbers: []
   citations:
   - mlcommons2026endpointsrules
@@ -19785,11 +19801,11 @@ claims:
   evidence_pointers: []
 - id: sec4_endpoints:p6
   file: sections/sec4_endpoints.tex
-  line: 33
-  text: System throughput (\texttt{system\_tps}) is the output tokens of the turns counted in a run, over all users, divided
-    by the timed window defined below. The \textit{whole-turn per-user rate}, which the rules call E2E average interactivity,
-    is output tokens over summed turn time across completed turns, pooled over all users, so long turns weigh more and each
-    turn's time includes its time to first to
+  line: 34
+  text: We read a load curve as a Pareto curve. Its vertical axis is system throughput (\texttt{system\_tps}), the output
+    tokens of the counted turns over all users divided by the timed window defined below, and dividing it by the provisioned
+    power of a point gives throughput per kilowatt (Section~). Its horizontal axis is a per-user rate that follows how a workload
+    uses a reply. A single-turn reply is re
   numbers:
   - printed: '137'
     macro: e2e-rate-matches-client-points
@@ -19805,14 +19821,13 @@ claims:
   source_files: []
   evidence_pointers:
   - endpoints/e2e_interactivity_equals_osl_over_client_latency_points
-  - source_facts/ttft_percentile_v07
 - id: sec4_endpoints:p7
   file: sections/sec4_endpoints.tex
-  line: 36
-  text: Every multi-turn throughput and per-user rate in this paper covers the timed window of its run. The \textit{timed
-    window} ends when the first simulated user finishes its last assigned conversation, and turns issued before that moment
-    count even if they finish later. The remaining turns form the drain. They still run, so their accuracy is scored, but
-    they are not timed, because in large runs this t
+  line: 37
+  text: Each run must hold enough requests to characterize its load and stay short enough to repeat along the curve. Every
+    multi-turn throughput and per-user rate in this paper covers the timed window of its run. The \textit{timed window} ends
+    when the first simulated user finishes its last assigned conversation, and turns issued before that moment count even
+    if they finish later. The remaining turns form
   numbers:
   - printed: '18'
     macro: single-turn-points
@@ -19827,7 +19842,6 @@ claims:
   - mlcommons2026endpointsrules
   source_files: []
   evidence_pointers:
-  - source_facts/drain_tail_up_to_an_hour
   - endpoints/n_single_turn_points
 - id: sec4_endpoints:p9
   file: sections/sec4_endpoints.tex
@@ -20963,7 +20977,19 @@ claims:
   - findings-curves/e2_nodes_are_4acc_trays
 - id: sec5b_findings:p3
   file: sections/sec5b_findings.tex
-  line: 19
+  line: 18
+  text: Within a v1.0 curve, the model, dataset, endpoint, software stack, benchmark seeds, and provisioned hardware with
+    its power rating stay fixed. At each load point the submitter may change how the system divides work among its accelerators,
+    including how many workers serve prefill and decode and so how many nodes the point engages. A submitter using speculative
+    decoding keeps one approved drafter al
+  numbers: []
+  citations:
+  - mlcommons2026endpointsrules
+  source_files: []
+  evidence_pointers: []
+- id: sec5b_findings:p4
+  file: sections/sec5b_findings.tex
+  line: 21
   text: Most curves that record their setup change it as load rises. The benchmark lets submitters change settings at every
     load point, for example by shifting accelerators from prefill to decode~. Of the 24 curves across both releases, 18 record
     at least one setting per load point, and 12 of those change it along the curve, counting settings from README and recipe
@@ -21070,15 +21096,91 @@ claims:
   source_files: []
   evidence_pointers:
   - findings-curves/e2_curves_declared_config_varies.excluding_src_doc_partition_and_no_accel_partition
+- id: sec5b_findings:p5
+  file: sections/sec5b_findings.tex
+  line: 24
+  text: The changes follow load in a consistent direction. With more requests in flight, more prompts wait for prefill at
+    once, and on 6 of the 10 curves that declare a prefill pool at both ends, prefill held more accelerators at the highest
+    load than at the lowest, and on none fewer. All 4 v1.0 Kimi K3 curves grew it from 8 to 16 accelerators, and the GPT-OSS-120B
+    curves grew it to 28. Speculative drafts
+  numbers:
+  - printed: '6'
+    macro: prefill-grew-curves
+    unit: findings-curves
+    key: e2_prefill_lo_hi.value.grew
+    value: 6
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '10'
+    macro: prefill-curves
+    unit: findings-curves
+    key: e2_prefill_lo_hi.value.n
+    value: 10
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '4'
+    macro: kimi-prefill-curves
+    unit: findings-curves
+    key: e2_prefill_lo_hi.value.kimi_v10_curves
+    value: 4
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '8'
+    macro: kimi-prefill-lo
+    unit: findings-curves
+    key: e2_prefill_lo_hi.value.kimi_lo
+    value: 8
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '16'
+    macro: kimi-prefill-hi
+    unit: findings-curves
+    key: e2_prefill_lo_hi.value.kimi_hi
+    value: 16
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '28'
+    macro: gptoss-prefill-hi
+    unit: findings-curves
+    key: e2_prefill_lo_hi.value.gptoss_hi[0]
+    value: 28
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '12'
+    macro: drafter-curves
+    unit: findings-curves
+    key: e2_drafter_lo_hi_v10.value.n
+    value: 12
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '5'
+    macro: drafter-shorter-curves
+    unit: findings-curves
+    key: e2_drafter_lo_hi_v10.value.shorter_at_hi
+    value: 5
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  citations: []
+  source_files: []
+  evidence_pointers:
+  - findings-curves/e2_prefill_lo_hi
   - findings-curves/e2_curves_declared_config_varies.per_point_files_only
   - findings-curves/e2_curves_declared_config_varies.excluding_src_doc_partition_and_no_accel_partition.split_declared
   - findings-curves/e2_curves_declared_config_varies.excluding_src_doc_partition_and_no_accel_partition.partition_varies
   - findings-curves/e2_curves_declared_config_varies
   - findings-curves/e2_figb_curve
   - corpus/ep_curves_total
-- id: sec5b_findings:p4
+- id: sec5b_findings:p6
   file: sections/sec5b_findings.tex
-  line: 24
+  line: 29
   text: 'The records also show how much of the provisioned system each point puts to work. Nine of the 13 points in Figure~,
     including the three with the highest throughput, each run one prefill and decode deployment on 32 of the 48 provisioned
     accelerators (red band in Figure~b). The rules count only the engaged trays in each point''s rating, 8 of 12 here, so
@@ -21161,9 +21263,9 @@ claims:
   - pools_inuse/fig7_provisioned_accelerators
   - pools_inuse/all_v10_nodes_used_below_provisioned_points
   - pools_inuse/all_v10_nodes_used_declared_points
-- id: sec5b_findings:p6
+- id: sec5b_findings:p8
   file: sections/sec5b_findings.tex
-  line: 33
+  line: 38
   text: Turns of multi-turn sessions carry far more context than they produce, and the Kimi K3 configurations reserve room
     for it outside HBM. In Gen III agentic serving, each turn carries the context of the turns before it, and decode reads
     the model weights and the cached context for every output token, adding to the memory traffic that Lesson~2 ties to serving
@@ -21227,9 +21329,9 @@ claims:
   - findings-work/e4_input_over_output_range
   - findings-work/e6_distinct_worker_configs
   - findings-curves/e1_server_fail_breakdown
-- id: sec5b_findings:p8
+- id: sec5b_findings:p10
   file: sections/sec5b_findings.tex
-  line: 47
+  line: 52
   text: Every result comes from the one setup v1.0 opens~, and every client ran inside the submitter's site, 62 of 137 points
     through a loopback address on the server host. The multi-turn curves used at most 48 accelerators, and 10 of the 12 ran
     on hardware built around a 72-accelerator rack-scale domain.
@@ -21293,9 +21395,9 @@ claims:
   - session_workload/nonloopback_split_points
   - session_workload/templated_declared_client_placement
   - endpoints/multitray_scaleup_domain_sizes
-- id: sec5b_findings:p9
+- id: sec5b_findings:p11
   file: sections/sec5b_findings.tex
-  line: 51
+  line: 56
   text: 'The evidence is concentrated. Across v1.0, 13 of the 14 curves run on one accelerator vendor, and all three platform
     pairs come from Sub-A. Each point is one run with a configuration and dataset the submitter declares, and 11 of the 12
     multi-turn curves carry the official dataset hash. On the HBM3e platform, the three pairs of different submitters'' curves
@@ -21364,9 +21466,9 @@ claims:
   - findings-work/e8_curves_top_vendor
   - interactivity/overlays
   - endpoints/n_curves
-- id: sec5b_findings:p10
+- id: sec5b_findings:p12
   file: sections/sec5b_findings.tex
-  line: 55
+  line: 60
   text: Each number also has a defined coverage. Power is a provisioned Tier~3 rating, and the two rating paths of Section~,
     a rack rating scaled by trays and summed component ratings, differ by 12.5\% for the same tray. Every published multi-turn
     throughput and per-user rate covers the timed window of Section~. Counting the drain as well would lower multi-turn throughput
