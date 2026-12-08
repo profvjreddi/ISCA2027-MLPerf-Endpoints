@@ -19513,10 +19513,10 @@ claims:
 - id: sec3_lesson2:p5
   file: sections/sec3_lesson2.tex
   line: 29
-  text: \textbf{Takeaway.} With Gen II LLMs, the bytes each token moves strongly affect how fast a system serves, and Gen
-    III adds the capacity to keep context between turns and the cost of reaching it again. Moving a paused session's KV state
-    to a host-DRAM tier frees accelerator memory for active sessions, at the cost of bringing it back when the session resumes,
-    and 18 of 19 Kimi K3 worker configuratio
+  text: \textbf{Takeaway.} With Gen II LLMs, the bytes each token moves strongly affect how fast a system serves, and in Gen
+    III, sessions carry context between turns, which raises both the memory needed to hold it and the cost of reaching it
+    again. Moving a paused session's KV state to a host-DRAM tier frees accelerator memory for active sessions, at the cost
+    of bringing it back when the session resumes,
   numbers:
   - printed: '18'
     macro: kimi-host-kv-configs
@@ -20330,7 +20330,7 @@ claims:
   text: Three rules govern the inputs. Every submitter-supplied value must cite a public, verifiable source, because a self-declared
     figure counts as no value. A missing value takes an MLCommons default and the result is tagged as estimated. A submitter
     that finds the formula or a default materially different from its system's actual provisioned power must report the divergence,
-    whether it overstates or u
+    whether the estimate overs
   numbers:
   - printed: '85'
     macro: trays-in-use-points
@@ -21099,24 +21099,24 @@ claims:
 - id: sec5b_findings:p5
   file: sections/sec5b_findings.tex
   line: 24
-  text: The changes follow load in a consistent direction. With more requests in flight, more prompts wait for prefill at
-    once, and on 4 of the 7 curves whose per-point records give a prefill pool at both ends, prefill held more accelerators
-    at the highest load than at the lowest, and on none fewer. The 3 such v1.0 Kimi K3 curves grew it from 8 to 16 accelerators,
-    and the v0.7 GPT-OSS-120B curve from 8 to
+  text: The changes follow load in a consistent direction. With more requests in flight, more prompts can wait for prefill
+    at once, and of the 7 curves whose per-point records declare a prefill pool at both ends, 4 declare more prefill accelerators
+    at their highest load than at their lowest and none declare fewer. The 3 such v1.0 Kimi K3 curves go from 8 to 16 accelerators,
+    and the v0.7 GPT-OSS-120B curve
   numbers:
-  - printed: '4'
-    macro: prefill-grew-curves
-    unit: findings-curves
-    key: e2_prefill_lo_hi.value.grew
-    value: 4
-    transform: format {}
-    match_scope: registry
-    unit_in_paragraph_pointers: true
   - printed: '7'
     macro: prefill-curves
     unit: findings-curves
     key: e2_prefill_lo_hi.value.n
     value: 7
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '4'
+    macro: prefill-grew-curves
+    unit: findings-curves
+    key: e2_prefill_lo_hi.value.grew
+    value: 4
     transform: format {}
     match_scope: registry
     unit_in_paragraph_pointers: true
