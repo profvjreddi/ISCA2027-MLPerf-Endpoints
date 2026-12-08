@@ -21,9 +21,9 @@ Paper label `fig:scale`, printed as Figure 4 on page 6 of the compiled `main.pdf
 The unit is a distinct system: each system counts once per round, however many benchmarks it ran. Rows are Inference rounds (`inf_release_dates`), v0.7 at the top to the latest at the bottom, shared by both panels. The left gutter prints each round and, under the header "n", its system count (`system_bins_by_round.<r>.n`). A column right of panel (b) prints the release year ('YY) centered on its rounds, with a thin bracket when a year holds two rounds.
 
 - Rows v0.7 to v4.0 are shaded light slate in both panels, and a dotted slate divider runs under v4.0 across both panels and the gutter between them; a small extra gap separates the two groups of rows.
-- (a) Panel title ">72 from" the first round with a nonzero share above 72 accelerators. One horizontal stacked bar per round: share of distinct Closed datacenter systems with at least one accelerator that have more than 8 accelerators, split into more than 72 (vermilion red, from zero) and 9 to 72 (gray, stacked after it) (`system_bins_by_round.share_gt72`, `share_9to72`). The x axis is "Share >8 accel. (%)", 0 to 40. Legend above the panel: ">72", "9–72".
+- (a) Panel title "Over 8 accelerators". One horizontal stacked bar per round: share of distinct Closed datacenter systems with at least one accelerator that have more than 8 accelerators, split into more than 72 (vermilion red, from zero) and 9 to 72 (gray, stacked after it) (`system_bins_by_round.share_gt72`, `share_9to72`). The x axis is "Share >8 accel. (%)", 0 to 40. Legend above the panel: ">72", "9–72".
 - (a) A slate bracket at the right of the panel spans rows v0.7 to v4.0, labeled in bold "Single-node only (≤`max_system_early_v07_v40`)". A second label under the divider, "rest ≤8 accel.", prints the range (minimum to maximum) of the at-most-8 share over all rounds (`share_le8`); that share is not drawn as a bar.
-- (b) Panel title doubles as the key: a hollow blue square and "Median ≤8;", then a red dot and "largest" with the latest round's maximum. One median-to-maximum dumbbell per round of accelerators per distinct Inference system (`systems_by_round.median`, `.max`) on a log2 x axis: hollow blue square at the median, filled vermilion dot at the maximum, joined by a gray segment for rows through v4.0 and a translucent red segment after. Gray dashed vertical references at 8 and 72 are labeled "8 (server)" and "72 (rack)" above the panel. A bold label under the divider reads "Multi-node from" `first_multinode_round`, and the latest round's maximum is printed in red beside its dot.
+- (b) Panel title doubles as the key: a hollow blue square and "Median and", then a red dot and "largest size". One median-to-maximum dumbbell per round of accelerators per distinct Inference system (`systems_by_round.median`, `.max`) on a log2 x axis: hollow blue square at the median, filled vermilion dot at the maximum, joined by a gray segment for rows through v4.0 and a translucent red segment after. Gray dashed vertical references at 8 and 72 are labeled "8 (server)" and "72 (rack)" above the panel. A bold label under the divider reads "Multi-node from" `first_multinode_round`, and the latest round's maximum is printed in red beside its dot.
 
 ## Display transforms
 
@@ -32,7 +32,7 @@ Every operation between a `results.json` value and the page. None changes a stor
 - `plot.py:46-47`: rows are the rounds of `inf_release_dates`, in stored order; `:52` `last_early` = last round `<= "v4.0"` (string order), the end of the shaded single-node rows.
 - `plot.py:54`, `:56`: asserts that every early system is single-node and that the early maximum is a per-node count.
 - `plot.py:62-75`: the drawn tails (`share_9to72`, `share_gt72` x 100) and the medians and maxima are checked against the `results.json` values and a PASS line is printed.
-- `plot.py:77`: `first_gt72` = first round with `share_gt72 > 0`, printed in the panel (a) title (`:199`).
+- `plot.py:77`: `first_gt72` = first round with `share_gt72 > 0` (computed; no longer printed).
 - `plot.py:80-81`: rows after `last_early` shift down 0.45 row; the divider sits midway between v4.0 and the next row (placement only).
 - `plot.py:90-93`, `:188-194`: the shaded early rows, the dotted divider in both panels, and its connector across the gutter.
 - `plot.py:97-102`: round names and per-round n (thousands separator) in the left gutter.
@@ -44,7 +44,7 @@ Every operation between a `results.json` value and the page. None changes a stor
 - `plot.py:155-159`: log2 x axis in panel (b), range 2 to 1800, ticks 2 to 512; reference lines at 8 and 72 (`:163-164`) are bin edges, not data.
 - `plot.py:165-174`: dumbbell segments from median to maximum and their markers.
 - `plot.py:181-186`: the multi-node label prints `first_multinode_round`; the last-round maximum is printed with `:g` at 1.36 x its value (placement and formatting only).
-- `plot.py:209-212`: the panel (b) title prints the last-round maximum with `:g`. The "≤8" after "Median" is a fixed string; `plot.py` does not check it against `systems_by_round`.
+- `plot.py:209-212`: the panel (b) title is fixed text that doubles as the key (no numbers).
 - `plot.py:229-248`: overlap assertions on rendered boxes (legend above panel (a), title inside the figure, the multi-node and endpoint labels versus the dumbbells, the single-node and rest labels versus the bars, the two reference labels); no output change.
 
 ## Caveats

@@ -5,11 +5,11 @@ records:
 - paper_label: fig:scale
   script:
     path: artifact/figures/fig04_system_scale/plot.py
-    sha256: d447a336b8265dfdf46c99756a2537a31bac39b2fecbe8e6e2984395d3bb9316
+    sha256: 46daa3a04ad0f36e3862b9fc9d99c9d46ffe09885de15c60d5ce00c17379931a
   command: cd artifact/figures/fig04_system_scale && python3 plot.py
-  generated_utc: '2026-12-08T14:43:51+00:00'
+  generated_utc: '2026-12-08T14:57:17+00:00'
   git:
-    commit: cd71c15b2a2cb6f274ae87ebf4bb57b0c75efcf3
+    commit: 785a3ca2dc121f51165308af4381069192649e0f
     dirty: true
   python: 3.14.3
   packages:
@@ -49,7 +49,9 @@ records:
     - lesson3
   outputs:
   - path: artifact/figures/fig04_system_scale/fig4_system_scale.pdf
-    sha256: b2a27a1e1d0dea3b4663c80a56d335aa8f3e28aed732337279471bd041e3b9e0
+    sha256: fa89ef394d5e8123c10635df80fff210d0901e700c17fcf56ebffa963b7d18f0
   - path: artifact/figures/fig04_system_scale/fig4_system_scale.png
-    sha256: 52efeebb7da62de74a5a54ee45e9b57a5334d2f6309f715a9f2f5c357fadd735
+    sha256: 1e35ca7c7758c087d1efa2633dc10bc330ce7879ef2f65d22971125b2a3f8097
+  - path: artifact/figures/fig04_system_scale/figcheck.json
+    sha256: a40b605d0cac58457db61fdc3f85f5453dcc72e3d89a0a214c971ea780d8a9b3
   drift: []

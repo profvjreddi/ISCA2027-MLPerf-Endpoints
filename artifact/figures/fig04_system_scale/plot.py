@@ -196,7 +196,7 @@ fig.lines.append(Line2D([x_left, x_right], [y_fig, y_fig], transform=fig.transFi
 first_title_y = 2.86 / H
 fig.text(0.06 / W, first_title_y, "a", fontsize=S.FONT_PANEL_LETTER, fontweight="bold",
          color=S.INK, ha="left", va="bottom")
-fig.text(0.20 / W, first_title_y, f">72 from {first_gt72}", fontsize=S.FONT_PANEL_TITLE,
+fig.text(0.20 / W, first_title_y, "Over 8 accelerators", fontsize=S.FONT_PANEL_TITLE,
          fontweight="bold", color=S.INK, ha="left", va="bottom")
 fig.text(1.54 / W, first_title_y, "b", fontsize=S.FONT_PANEL_LETTER, fontweight="bold",
          color=S.INK, ha="left", va="bottom")
@@ -207,9 +207,9 @@ GAP = 3.2 / 72 * fig.dpi          # glyph-to-word and word-to-glyph spacing (px)
 cursor = 1.68 / W * fig.bbox.width
 title_parts = []
 for marker, ms, filled, color, word in (("s", MS_MED, False, S.BLUE, "Median"),
-                                        (None, 0, False, S.INK, f" ≤{max(med):g}; "),
+                                        (None, 0, False, S.INK, " and "),
                                         ("o", MS_MAX, True, S.VERMILION, "largest"),
-                                        (None, 0, False, S.INK, f" {mxv[-1]:g}")):
+                                        (None, 0, False, S.INK, " size")):
     if marker:
         r_px = ms / 2 / 72 * fig.dpi
         gx = cursor + r_px

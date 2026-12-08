@@ -11,14 +11,14 @@
 \begin{figure}[t]
   \centering
   \includegraphics[width=0.9\columnwidth]{artifact/figures/fig04_system_scale/fig4_system_scale.pdf}
-  \caption{The median Inference system never grew past one eight-accelerator server, while the largest reached \val{inf-max-system-accelerators} accelerators in v6.1. Rows are rounds, each with its number of systems ($n$), counting each submitter's system name once per round at its largest configuration. (a)~Share of Closed datacenter Inference systems with more than eight accelerators. Every system was a single node through v4.0 (shaded rows and bracket), and multi-node systems appear from v4.1 (dotted line). (b)~Median (blue squares) and largest (red dots) accelerators per Inference system, on a log axis. CPU-only systems are excluded.}
+  \caption{The median Inference system never grew past one eight-accelerator server, while the largest reached \val{inf-max-system-accelerators} accelerators in v6.1. Rows are rounds with their number of systems ($n$), each counted once at its largest size, and CPU-only systems are left out. (a)~Share of Closed datacenter systems with 9 to 72 (gray) and more than 72 (red) accelerators. Every system was a single node through v4.0 (shaded rows and bracket), and multi-node systems appear from v4.1 (dotted line). (b)~Median (blue squares) and largest (red dots) accelerators per system, on a log axis.}
 % source: artifact/analyses/lesson3/ median_system_range_v07_v61, artifact/analyses/lesson3/ system_bins_by_round, artifact/analyses/lesson3/ trn_systems_by_round, artifact/analyses/lesson3/ first_multinode_round, artifact/analyses/lesson3/ max_system_values
   \label{fig:scale}
 \end{figure}
 \begin{figure}[t]
   \centering
   \includegraphics[width=\columnwidth]{artifact/figures/fig05_endpoints_architecture/fig5_endpoints_architecture.pdf}
-  \caption{Endpoints times the whole service from a client outside it, where Inference timed the work from a load generator inside the system under test. (a)~LoadGen runs inside the system under test and issues queries from host memory, except in the Network division (v2.1 to v4.0), where a separate LoadGen node timed requests over the network. (b)~The Endpoints client sends each turn over HTTP and receives streamed tokens, so the router, the KV cache tiers, and any network hop fall inside the timed path. Blue dashed boxes mark where each timer runs, and shaded regions mark what it times.}
+  \caption{Endpoints times the whole service from a client outside it, where Inference timed the work inside one server. (a)~LoadGen issues queries from host memory inside the system under test, so the client, network, and front end go untimed (red box), except in the Network division of v2.1 to v4.0. (b)~The Endpoints client sends each turn over HTTP and streams back tokens, so the router, workers, KV cache tiers, and network are timed. Blue dashed boxes mark where each timer runs, and shaded regions mark what it times.}
   \label{fig:endpoints-arch}
 \end{figure}
 
@@ -30,7 +30,7 @@ Through v4.0 every Closed datacenter Inference system with an accelerator ran on
 Those single servers held at most \val{inf-max-single-node-accelerators-v40} accelerators, and multi-node systems first appear in v4.1 (dotted line in Figure~\ref{fig:scale}a, red label in Figure~\ref{fig:family}).
 % source: artifact/analyses/lesson3/ max_system_early_v07_v40
 % source: artifact/analyses/lesson3/ system_bins_by_round
-The median Inference system stayed at or below eight accelerators, one standard server, while the largest reached \val{inf-max-system-accelerators} accelerators in v6.1 (Figure~\ref{fig:scale}b). In that round, \val{gen-results-ge72-v61-pct}\% of Closed datacenter results for generative workloads ran on 72 or more accelerators.
+The median Inference system stayed at or below eight accelerators, one standard server, while the largest reached \val{inf-max-system-accelerators} accelerators in v6.1 (Figure~\ref{fig:scale}b). Counted by results instead of systems, \val{gen-results-ge72-v61-pct}\% of Closed datacenter results for generative workloads in that round ran on 72 or more accelerators.
 % source: artifact/analyses/lesson3/ median_system_range_v07_v61, artifact/analyses/lesson3/ max_system_values
 % source: artifact/analyses/generations/ ge72_by_type_and_era
 

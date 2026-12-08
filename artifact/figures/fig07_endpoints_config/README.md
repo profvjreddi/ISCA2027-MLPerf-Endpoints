@@ -29,7 +29,7 @@ Keys read, from `provenance.yml`:
 
 The figure is 3.21 x 3.10 in, with one evenly spaced column per load point shared by both panels and the drafter strip.
 
-- (a) Panel title "Throughput", followed by the submitter label, accelerator class, and model name. System output throughput in thousands of tok/s per load point, as markers on thin gray stems with no line joining them (each point is a separately declared configuration). Marker style encodes the accelerators in use: a hollow blue square at the full provisioned count, a filled vermilion circle at the smaller count. A slate bracket over the one step where concurrency rises by one is labeled with the two concurrencies and the two accelerator counts.
+- (a) Panel title "Throughput at each load point"; the caption names the curve. System output throughput in thousands of tok/s per load point, as markers on thin gray stems with no line joining them (each point is a separately declared configuration). Marker style encodes the accelerators in use: a hollow blue square at the full provisioned count, a filled vermilion circle at the smaller count. A slate bracket over the one step where concurrency rises by one is labeled with the two concurrencies and the two accelerator counts.
 - (b) Panel title "Worker layout: N changes in M steps". One row per distinct worker layout, labeled "prefill | decode", each side read as workers x accelerators per worker. The rows are grouped into two bands split by a dashed line: a pale blue band for the layouts used on all provisioned accelerators and a pale vermilion band for the layouts used on the smaller count. Each band carries a bold label with its accelerators, trays in use, and how many of the points fall in it. Each point is a marker (same style as in a) on its layout's row. Consecutive points on the same layout are joined by a gray line; at a layout change, a dark vertical rule at the column boundary joins the two rows, with thin light run-in stubs on either side.
 - Drafter strip under (b): drafter length (draft tokens per step) as gray blocks spanning runs of equal value, with a dark rule at each change.
 - Under the strip, each column is labeled with its concurrency (sessions) on two alternating tiers, each with a thin tick up to the strip; the axis label reads "Concurrency (sessions), evenly spaced", so the spacing is not to scale.
@@ -41,7 +41,7 @@ Every operation between a `results.json` value and the page. None changes a stor
 - `plot.py:48`: maps each concurrency to `accelerators_in_pools` from `pools_inuse` `fig7_curve_points`.
 - `plot.py:54`: asserts the drawn curve is `e2_figb_curve` with the same number of points.
 - `plot.py:58-69`: the internal accelerator code (Acc-k) by first appearance in `table2_rows`, and an assert that the curve's row has the drawn point and accelerator counts (label and check only).
-- `plot.py:71-72`: printed accelerator class and model name from `display_names`; the submitter label is `fig6b_series` `submitter_label` (`:245`).
+- `plot.py:71-72`: accelerator class and model name from `display_names`, read to identify the curve (no longer printed).
 - `plot.py:82`: system tokens/s divided by 1e3 for the y axis; `:129` fixes the y range.
 - `plot.py:73-76` `pool()`: the row text "NxM" is parsed from the stored `partition` string by regex (`:83-84`).
 - `plot.py:89`, `:250`: the worker layout is the (prefill, decode) pair; the panel (b) title counts the points where it differs from the previous point, out of n - 1 steps, asserted equal to `e2_figb_curve` `partition_changes` (`:107`).
