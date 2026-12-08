@@ -209,9 +209,7 @@ step ledgers artifact/repro/write_unit_inputs.py "" --trace "$TRACE"
 echo "== stage 3: figures, tables, cross-checks"
 F=artifact/figures
 step fig01/plot    $F/fig01_family_tree/plot.py                # fig:family
-step fig02a/plot   $F/fig02_lifecycle/plot_a_heatmap.py        # fig:lifecycle (a), model-lifecycle heatmap
-step fig02b/plot   $F/fig02_lifecycle/plot_b_coverage.py       # fig:lifecycle (b)
-step fig02c/plot   $F/fig02_lifecycle/plot_c_halflife.py       # fig:lifecycle (c), model half-life
+step fig02/plot    $F/fig02_lifecycle/plot.py                  # fig:lifecycle (a, b, c in one figure)
 step fig03/plot    $F/fig03_bytes_per_token/plot.py            # fig:bytes
 step fig04/plot    $F/fig04_system_scale/plot.py               # fig:scale
 step fig06/plot    $F/fig06_endpoints_modelview/plot.py           # fig:endpoints-modelview

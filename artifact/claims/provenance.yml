@@ -4,11 +4,11 @@ meta:
   matching_rule: printed value p with d decimals matches f(v) within 0.5*10^-d, f in {v, 100v, v/1000, 1000v, 100(v-1), 100(1-v)}
     (each match names its transform); paragraph pointers first, then every key of the units the file cites
   claims: 73
-  numbers: 264
+  numbers: 265
   numbers_matched_in_paragraph_pointers: 18
   numbers_matched_in_file_units: 0
   numbers_unmatched_discriminating: 0
-  numbers_from_registry: 246
+  numbers_from_registry: 247
   numbers_from_registry_unit_not_in_paragraph_pointers: 5
   macros_undefined: 0
 units:
@@ -40,9 +40,9 @@ units:
     method: artifact/analyses/corpus/METHOD.md
   endpoints:
     results: artifact/analyses/endpoints/results.json
-    results_values_sha256: 6dc1bde8fe8f02094d9dda5361b99e6db66772f9da6368b6a56cd35c53d9e132
+    results_values_sha256: 78c056d9f84dbb60cdb681d9f06ee068d8a53d610619ec182757169ee8a7fa18
     script: artifact/analyses/endpoints/analysis.py
-    script_sha256: 242f7f32d29f4a7c516ef76ab871d58d833eb5c942a5b03bae1065f8c21098c6
+    script_sha256: 697a4c9edad3e96618739f0a2ac356487f920d2ae5ceb14096ce8e6bd70bec48
     raw_inputs:
       data/raw/endpoints/agentic_specs/endpoints_10_Agentic_Inference_README.md: f1f1877f115031006d6b10cc3feb1f2c98c215fb1ad7f7137765ed828c273297
       data/raw/endpoints/endpoints_policies_endpoints_rules.md: 47aec0ea8687ba6fd16f34f513f1375bd5de8859912040a8dac6069379e35845
@@ -5136,7 +5136,7 @@ units:
       data/raw/endpoints/mlperf_endpoints_v1.0_public.csv: 7d2663ed8598a2589ecbc1640114d55308d6d2d1f37a2d57bf5a86dec833b358
       data/raw/hardware_specs/master_workload_pruning_matrix.csv: b201034369cb62ef2aa8cbd0bb49441f0a016154564192e5947c11ce235ed534
     upstream_inputs:
-      artifact/figures/fig05_endpoints_architecture/fig5_endpoints_architecture.svg: 7cef81900d54a419c744e20a928699c721ea5a62e1433d51f1adb67ac8ff7c8e
+      artifact/figures/fig05_endpoints_architecture/fig5_endpoints_architecture.svg: 75619e445b6d840d7866865bcc5c882b455ea9c0b92392bb9f18278fcdff6c80
     method: artifact/analyses/endpoints/METHOD.md
   findings-curves:
     results: artifact/analyses/findings-curves/results.json
@@ -8755,9 +8755,9 @@ units:
     method: artifact/analyses/findings-work/METHOD.md
   generations:
     results: artifact/analyses/generations/results.json
-    results_values_sha256: 9f9ab66db0ff31903548e94f489df1cdcd3411fb823a2807549c1aae8645dbdf
+    results_values_sha256: 6833fac00a6b5b3f5cba50481eca474e57c7775467bd3bf69f9564da8df16365
     script: artifact/analyses/generations/analysis.py
-    script_sha256: ba64a0c709f593fc535b2a10dbec4999a44885b4827d736b3dc09cb95dbe2d2f
+    script_sha256: df63013913447c8d3a54409b8def72be4657de1898cfda209d4d559ffb22b9dd
     raw_inputs:
       data/raw/endpoints/agentic_specs/endpoints_10_Agentic_Inference_README.md: f1f1877f115031006d6b10cc3feb1f2c98c215fb1ad7f7137765ed828c273297
       data/raw/endpoints/agentic_specs/endpoints_11_Edge_Agentic_Example_README.md: 977596c0952940f4a6ffeacd836f7f9f407e23c6890cc28007f6636be6613b39
@@ -8773,7 +8773,7 @@ units:
       data/raw/inference/mlperf_inference_all_14_rounds_public.csv.gz: 0e78368a20df560353c3ecdd3c0c135d1f4fe91dd39cca17aa0c50ed905a162e
     upstream_inputs:
       artifact/analyses/corpus/results.json: results:8a30c243868ef84d43cf4e549c715ab31b8db929affe6d2706d97a2f89e0a540
-      artifact/analyses/endpoints/results.json: results:6dc1bde8fe8f02094d9dda5361b99e6db66772f9da6368b6a56cd35c53d9e132
+      artifact/analyses/endpoints/results.json: results:78c056d9f84dbb60cdb681d9f06ee068d8a53d610619ec182757169ee8a7fa18
       artifact/analyses/generations/PREREG.md: fa6e9a5519acc04daef060cbb5188c4b7f5a42086871e6b8bd668e01feca9f0e
       artifact/analyses/halflife/results.json: results:8820707727f0afb0218de071b75dc0f96f6343d3831b01d740647d1f348afc1a
       artifact/analyses/lesson1/results.json: results:4c6a1c19bad10de9ddfbb02dc352801e96768b331a1d6aa9f849f64fef17585b
@@ -14128,7 +14128,7 @@ units:
       data/raw/endpoints/mlperf_endpoints_v1.0_public.csv: 7d2663ed8598a2589ecbc1640114d55308d6d2d1f37a2d57bf5a86dec833b358
       data/raw/raw_manifest.json: d9d41a3cc7de1ceb4631f3446af4cbeb7c0070f01de79b72f132875f06f2c800
     upstream_inputs:
-      artifact/analyses/endpoints/results.json: results:6dc1bde8fe8f02094d9dda5361b99e6db66772f9da6368b6a56cd35c53d9e132
+      artifact/analyses/endpoints/results.json: results:78c056d9f84dbb60cdb681d9f06ee068d8a53d610619ec182757169ee8a7fa18
       artifact/analyses/interactivity/PREREG.md: 25f2e17d1adbf95cdbc6ab4cd14b8f1e6595fe5813a3c07f8dba04f806249226
     method: artifact/analyses/interactivity/METHOD.md
   lesson1:
@@ -14475,7 +14475,7 @@ units:
     script_sha256: fc1d97ccfbc3c8eff8b7452d2ff35d204390cc8bdf616f572114d1a8b73b8fd6
     raw_inputs: {}
     upstream_inputs:
-      artifact/analyses/endpoints/results.json: results:6dc1bde8fe8f02094d9dda5361b99e6db66772f9da6368b6a56cd35c53d9e132
+      artifact/analyses/endpoints/results.json: results:78c056d9f84dbb60cdb681d9f06ee068d8a53d610619ec182757169ee8a7fa18
       artifact/analyses/findings-curves/results.json: results:d82165c744190092b30fca0a73e4c3d0cedacfbe2273c0f1de84b98e6cc284f2
     method: artifact/analyses/pools_inuse/METHOD.md
   range:
@@ -16972,7 +16972,7 @@ units:
       : a988d127dce358461643763f37dd75971fe6f3d3fef75142460b58d66f424a2b
       data/raw/endpoints/mlperf_endpoints_v1.0_public.csv: 7d2663ed8598a2589ecbc1640114d55308d6d2d1f37a2d57bf5a86dec833b358
     upstream_inputs:
-      artifact/analyses/endpoints/results.json: results:6dc1bde8fe8f02094d9dda5361b99e6db66772f9da6368b6a56cd35c53d9e132
+      artifact/analyses/endpoints/results.json: results:78c056d9f84dbb60cdb681d9f06ee068d8a53d610619ec182757169ee8a7fa18
       artifact/analyses/session_workload/PREREG_drain_bias.md: 545b44eda9f9f0642d84d78073d92f61c210a2ed833cf1195ddf9bd156dc79ce
     method: artifact/analyses/session_workload/METHOD.md
   source_facts:
@@ -18372,7 +18372,7 @@ units:
       data/raw/training/training_llm_post_training_README.md: 6676a9a089c740d6a001ddcfb59b60182dd96d328a6aec68c53b825fc8e8ebec
     upstream_inputs:
       artifact/analyses/corpus/results.json: results:8a30c243868ef84d43cf4e549c715ab31b8db929affe6d2706d97a2f89e0a540
-      artifact/analyses/endpoints/results.json: results:6dc1bde8fe8f02094d9dda5361b99e6db66772f9da6368b6a56cd35c53d9e132
+      artifact/analyses/endpoints/results.json: results:78c056d9f84dbb60cdb681d9f06ee068d8a53d610619ec182757169ee8a7fa18
       artifact/analyses/findings-work/results.json: results:c52307bb373ed1b402e3b8faa839837155f5c6561c7d837b95d7896affdf6c04
       artifact/analyses/lesson1/results.json: results:4c6a1c19bad10de9ddfbb02dc352801e96768b331a1d6aa9f849f64fef17585b
       artifact/analyses/session_workload/results.json: results:82bf78e5bab3945460447ef25ebbb4167d7cc84b42babb264bef6399326052a1
@@ -19282,9 +19282,10 @@ claims:
 - id: sec2_corpus:p2
   file: sections/sec2_corpus.tex
   line: 42
-  text: \begin{figure*}[t] \centering \raggedright\figpanelhead{a}{Submitters per model family, by workload type and era}\par\vspace{2pt}
-    \centering\includegraphics[width=0.95\textwidth]{artifact/figures/fig02_lifecycle/fig_model_heatmap.pdf}\par\vspace{4pt}
-    \begin{minipage}[t]{0.645\textwidth}\raggedright\figpanelhead{b}{Suite coverage per round}\par\vspace{2pt}\includegraphics[width=\linewidth]{artifact
+  text: '\begin{figure*}[t] \centering \includegraphics[width=0.98\textwidth]{artifact/figures/fig02_lifecycle/fig_lifecycle.pdf}
+    \caption{Models turn over in two to two and a half years, and after v5.0 the median submitter ran fewer of the models
+    offered. (a)~Closed datacenter submitters per Inference model family (rows) and round (columns), darker for more, with
+    the generative and agentic eras shaded. A '
   numbers:
   - printed: '24'
     macro: halflife-training-months
@@ -19342,7 +19343,7 @@ claims:
   - halflife/headline
 - id: sec2_corpus:p5
   file: sections/sec2_corpus.tex
-  line: 61
+  line: 58
   text: We study datacenter serving, the setting Endpoints measures, so the generations and the lessons draw on datacenter
     results, and the edge and device suites appear only in Figure~ and Section~, while edge results also enter the share of
     predictive results below. We group MLPerf's datacenter serving workloads by type into the three generations of the introduction
@@ -19363,7 +19364,7 @@ claims:
   - generations/gen_rounds
 - id: sec2_corpus:p6
   file: sections/sec2_corpus.tex
-  line: 64
+  line: 61
   text: Gen I Predictive covers image, speech, recommendation, and language-encoder models. Each query is answered on its
     own with no state kept between queries, so a system is judged by its compute throughput and by how well it batches many
     small inputs, and one server holds the whole model. Predictive workloads stayed in the suite after their era ended, but
@@ -19402,11 +19403,11 @@ claims:
   - suites_state/first_entry_by_suite
 - id: sec2_corpus:p8
   file: sections/sec2_corpus.tex
-  line: 75
-  text: Gen III Stateful agentic serving covers workloads that keep state across requests, either the context of a multi-turn
-    tool-use session, reused across its turns, or the stored data of a retrieval or vector-database workload. Production systems
-    already keep and route KV caches across requests~, so performance also depends on how much context a system can hold across
-    turns and memory tiers, on routin
+  line: 72
+  text: Gen III Agentic covers workloads that keep state across requests, either the context of a multi-turn tool-use session,
+    reused across its turns, or the stored data of a retrieval or vector-database workload. Production systems already keep
+    and route KV caches across requests~, so performance also depends on how much context a system can hold across turns and
+    memory tiers, on routing each turn to th
   numbers: []
   citations:
   - kwon2023pagedattention
@@ -19429,7 +19430,7 @@ claims:
   - generations/precision_by_type
 - id: sec2_corpus:p10
   file: sections/sec2_corpus.tex
-  line: 85
+  line: 82
   text: MLPerf grew alongside these generations, from one Training suite in December 2018~ to ten suites that share common
     rules for measurement and review by November 2026~. Training, Inference~, Endpoints, HPC~, and Storage~ evaluate datacenter
     systems. Mobile~, Tiny~, Automotive, and Client evaluate devices, and AlgoPerf compares training algorithms. In Figure~,
@@ -19452,7 +19453,7 @@ claims:
   - corpus/n_suites
 - id: sec2_corpus:p11
   file: sections/sec2_corpus.tex
-  line: 88
+  line: 85
   text: Nearly eight years of MLPerf results stand behind this family of suites, 68{,}247 results by 188 submitters from more
     than 2{,}200 distinct system names. Closed datacenter Inference grew from 14 submitters in v0.7 to 29 in v6.1, so its
     trends rest on many competing builders. Across all suites, the submitted systems span six hardware classes, from milliwatt
@@ -19529,7 +19530,7 @@ claims:
   - range/accelerator_span_closed_hardware_lanes
 - id: sec2_corpus:p12
   file: sections/sec2_corpus.tex
-  line: 95
+  line: 92
   text: Hardware alone does not set a result, since the same accelerator gives different results in different hands. We group
     single-node Closed datacenter Inference results, leaving out those a submitter derived from another scenario, by round,
     benchmark, scenario, unit, accelerator, and accelerator count. Within a group, the best results of different submitters
@@ -19565,7 +19566,7 @@ claims:
   - spread/spread_all.ratio_median
 - id: sec2_corpus:p13
   file: sections/sec2_corpus.tex
-  line: 98
+  line: 95
   text: Alongside those disclosures, Inference makes results comparable with one measurement design, set in 2019. The Closed
     division fixes the reference model, dataset, accuracy target, and latency bounds and changes them only between rounds.
     The load generator (LoadGen), a library linked into the server under test, issues queries from host memory, timestamps
@@ -20109,8 +20110,8 @@ claims:
   line: 11
   text: \begin{figure}[t] \centering \includegraphics[width=0.9\columnwidth]{artifact/figures/fig04_system_scale/fig4_system_scale.pdf}
     \caption{The median Inference system never grew past one eight-accelerator server, while the largest reached 512 accelerators
-    in v6.1. (a)~Share of Closed datacenter Inference systems by size at each release date, counting each submitter's system
-    name once per round at it
+    in v6.1. Rows are rounds, each with its number of systems ($n$), counting each submitter's system name once per round
+    at its largest configuration
   numbers:
   - printed: '512'
     macro: inf-max-system-accelerators
@@ -20224,9 +20225,9 @@ claims:
   file: sections/sec3_lesson4.tex
   line: 7
   text: 'Under Inference''s fourth assumption, one operating point describes a system, and power is an optional measurement
-    taken at that point~. Metering grew rare, as the red labels on Figure~''s datacenter Inference lane mark. The metered
-    share of Closed datacenter results peaked in the predictive era at 15.2\% in v2.0, began to fall while every system still
-    ran on one node, and has been zero since v6.0, '
+    taken at that point~. Metering grew rare, and the red labels on Figure~''s datacenter Inference lane mark the first and
+    last rounds that carried it. The metered share of Closed datacenter results peaked in the predictive era at 15.2\% in
+    v2.0, began to fall while every system still ran '
   numbers:
   - printed: '15.2'
     macro: power-share-peak-pct
@@ -21130,8 +21131,8 @@ claims:
   line: 34
   text: How much better a newer system is depends on how fast each user needs replies. The same submitter ran each of the
     three models on two of its rack-scale platforms, an older one with HBM3e memory and a newer one with HBM4, both with the
-    same declared dataset. Figure~a to c labels each pair. At peak throughput, where replies are slowest, the HBM4 system
-    serves 1.83 to 1.88 times the tokens of the HBM
+    same declared dataset. Figure~a to c highlights each pair. At peak throughput, where replies are slowest, the HBM4 system
+    serves 1.83 to 1.88 times the tokens of the
   numbers:
   - printed: '1.83'
     macro: gen-peak-ratio-min
@@ -21305,10 +21306,10 @@ claims:
 - id: sec5b_findings:p1
   file: sections/sec5b_findings.tex
   line: 6
-  text: \begin{figure}[t] \centering \includegraphics[width=0.92\columnwidth]{artifact/figures/fig07_endpoints_config/fig_endpoints_config.pdf}
+  text: \begin{figure*}[t] \centering \includegraphics[width=0.95\textwidth]{artifact/figures/fig07_endpoints_config/fig_endpoints_config.pdf}
     \caption{A published curve changes its configuration from one load point to the next. The curve is Sub-A's HBM4 Kimi K3
-    curve of Figure~c, 13 load points on 48 provisioned accelerators. Top, throughput at each point, unconnected because each
-    point declares its own
+    curve of Figure~c, 13 load points on 48 provisioned accelerators. (a)~Throughput at each point, unconnected because each
+    point declares its own c
   numbers:
   - printed: '13'
     macro: fig8-points
@@ -21331,6 +21332,14 @@ claims:
     unit: findings-curves
     key: e2_nodes_are_4acc_trays.value[0]
     value: 4
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '32'
+    macro: fig8-accelerators-in-use
+    unit: pools_inuse
+    key: fig7_min_in_pools.value
+    value: 32
     transform: format {}
     match_scope: registry
     unit_in_paragraph_pointers: true
@@ -21582,10 +21591,10 @@ claims:
 - id: sec5b_findings:p6
   file: sections/sec5b_findings.tex
   line: 33
-  text: 'Turns of multi-turn sessions carry far more context than they produce, and the Kimi K3 configurations reserve room
-    for it outside HBM. In Gen III stateful agentic serving, each turn carries the context of the turns before it, and decode
-    reads the model weights and the cached context for every output token, adding to the memory traffic that Lesson~2 ties
-    to serving speed (Section~). Sixteen of the '
+  text: Turns of multi-turn sessions carry far more context than they produce, and the Kimi K3 configurations reserve room
+    for it outside HBM. In Gen III agentic serving, each turn carries the context of the turns before it, and decode reads
+    the model weights and the cached context for every output token, adding to the memory traffic that Lesson~2 ties to serving
+    speed (Section~). Sixteen of the 119 multi
   numbers:
   - printed: '119'
     macro: multiturn-points

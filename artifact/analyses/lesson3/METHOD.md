@@ -38,12 +38,12 @@ more [`early_rows_v07_v40`, `early_rows_single_node`, `early_rows_nodes_missing`
 closed datacenter rows of the round, CPU-only rows included (for example 109 of 457 in v6.1). This
 share is not a measure of scale; Part B explains why.
 
-**Rows by size bin (Fig. 4a bars)** [`row_bins_by_round`]. Among rows with at least one
+**Rows by size bin** [`row_bins_by_round`]. Fig. 4a draws the system-based shares (`system_bins_by_round`), not these row shares. Among rows with at least one
 accelerator, the script counts rows with total accelerators at most 8, 9 to 72, and above 72, and
 divides each count by the number of such rows in the round. The bins use the accelerator total,
 never the `nodes` field. The edges are the eight-accelerator server and the 72-accelerator rack.
-Every bar sums to 100%. The denominator is rows with at least one accelerator (v0.7: 468 of the 509
-closed datacenter rows), so prose must describe a bar share as a share "of v0.7 rows with an
+The three shares of a round sum to 100%. The denominator is rows with at least one accelerator (v0.7: 468 of the 509
+closed datacenter rows), so prose must describe a row share as a share "of v0.7 rows with an
 accelerator" or "of the plotted rows", never of all rows [`row_bins_by_round`, `cdc_rows_by_round`].
 
 The 9-to-72 band in the early rounds is not multi-node. All 480 rows above eight accelerators in
@@ -56,7 +56,7 @@ servers populated with many accelerator cards; the raw accelerator strings are k
 `early_gt8_accelerator_strings` for audit only. This is why v0.7 shows a larger 9-to-72 share than
 any later round.
 
-**Median and largest system (Fig. 4b lines)** [`systems_by_round`, `median_system_values`,
+**Median and largest system (Fig. 4b dumbbells)** [`systems_by_round`, `median_system_values`,
 `max_system_values`]. A system is one distinct (release, organization, system_name); its size is
 the largest `total_accelerators` among its rows. CPU-only systems are dropped before taking the
 median, because a 0 is an absent accelerator, not a small system. The median over v0.7 to v6.1 is
@@ -97,20 +97,23 @@ v0.7 median from 7 to 8, the v4.1 median from 5 to 4, v6.0 entries above 72 from
 v2.0, v4.1, v6.0 and v6.1). The largest system never changes. The claim that the median stays at
 or below 8 holds under both keys.
 
-**Fig. 4 n** [`fig4_n_ranges`, `fig4_trn_n_range`]. Panel (a) bars use 424 to 940 Inference rows
-with at least one accelerator per round (CPU-only rows excluded; each bar is labeled with its n).
+**Fig. 4 n** [`fig4_n_ranges`, `fig4_trn_n_range`]. Both panels use 38 to 86 distinct system
+entries per round, and each row is labeled with its n (`system_bins_by_round.<r>.n`). Behind them are
+424 to 940 Inference rows with at least one accelerator per round (CPU-only rows excluded).
 The bracket over v0.7 to v4.0 counts the plotted rows: all 5,605 rows with at least one
 accelerator report one node [`early_rows_with_accel_v07_v40`, `early_rows_with_accel_single_node`];
 the 5,948 in `early_rows_v07_v40` adds the CPU-only rows, which are also single-node, and the caption
-must say which count it uses. Panel (b) uses 38 to 86 system entries per round. The Training line uses 60 to 258 rows per round
-where the system-total field is present. The bins count total accelerators, not nodes, so the
+must say which count it uses. `fig4_trn_n_range` (60 to 258 Training rows per round where the
+system-total field is present) is not drawn in Fig. 4. The bins count total accelerators, not nodes, so the
 9-to-72 segments in v0.7 to v4.0 are single servers with many cards and do not contradict the
 "all single-node" bracket.
 
-**Fig. 4a rendering.** The round and n labels sit below the axis so they never share the band
-of the Training line; `artifact/figures/fig04_system_scale/plot.py` asserts that no panel (a) label box intersects a Training marker
-or line segment, and that the legend sits below the labels. The three bins read light, mid and
-dark in grayscale (the >72 segment is drawn in the house ink color).
+**Fig. 4a rendering.** Rows are rounds, and the round and n labels sit in a gutter left of
+panel (a) that both panels share. Panel (a) draws only the share above eight accelerators: the >72
+segment in vermilion and the 9-to-72 segment in gray, which differ in grayscale; the at-most-8
+share is printed as its range over rounds. `artifact/figures/fig04_system_scale/plot.py` asserts
+that no panel (a) label box touches a bar, that no panel (b) label touches a dumbbell, and that the
+panel (a) legend sits above the axes.
 
 ## Part B. What a multi-node row is
 
@@ -129,7 +132,7 @@ only hand-written classification input, and its names stay out of the paper.
 
 ## Part C. Training ran large from its first round that records size
 
-**The per-era field (Fig. 4a line).** Before v4.0 Training has no `nodes` or `accelerator_count`
+**The per-era field.** Before v4.0 Training has no `nodes` or `accelerator_count`
 values [`trn_pre_v40_nodes_present`], and `accelerators_per_node` holds the system total. Two
 checks support this. Among pre-v4.0 rows whose system name carries a node-count token `_n<k>`
 (218 rows), the field exceeds the token in all 218 and equals 8 times the token in 205
@@ -138,11 +141,11 @@ From v4.0, `accelerator_count` equals nodes times accelerators per node in every
 [`trn_v40plus_acc_eq_nodes_x_apn_share`]. The script therefore takes the system total from
 `accelerators_per_node` for v0.6 to v3.1 and from `accelerator_count` from v4.0 on.
 
-**The plotted share** is [`trn_systems_by_round`]: distinct (round, submitter, system name) Training systems
-with a positive system total (CPU-only excluded), each sized by its largest total, above 8 divided by all such systems,
-plotted at the Training release date. [`trn_by_round`] keeps the older row-based share as a sensitivity. v0.5 has no
-accelerator fields and is not plotted. v0.6 has the field on 60 of 62 rows, and 90% of those are
-above eight accelerators. The line is labeled by accelerator count and must not be called
+**The Training share** is [`trn_systems_by_round`]: distinct (round, submitter, system name) Training systems
+with a positive system total (CPU-only excluded), each sized by its largest total, above 8 divided by all such systems.
+Fig. 4 does not draw it. [`trn_by_round`] keeps the older row-based share as a sensitivity. v0.5 has no
+accelerator fields and has no share. v0.6 has the field on 60 of 62 rows, and 90% of those are
+above eight accelerators. The share counts accelerators and must not be called
 multi-node, and a share above eight alone does not show cluster scale (early Inference rows above
 eight are single servers of up to 24). Prose that says Training measured large systems from its
 first round that records system size (v0.6; v0.5 has `rows_with_total` = 0) cites scale directly: the v0.6 median Training row (over the 60 rows with a system total) is 96 accelerators [`trn_by_round`

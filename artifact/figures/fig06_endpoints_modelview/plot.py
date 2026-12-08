@@ -3,8 +3,15 @@
 nothing new except formatting (throughput / 1e3 for axis units, the step drawing of each curve's
 frontier).
 
-Three small multiples (35B, 552B, largest MoE), linear axes, step frontiers, all curves, plus a fourth
-panel with the Acc-2/Acc-1 throughput ratio against required interactivity (three pairs).
+Top row, panels a to c: one small multiple per model (35B MoE, 552B MoE, largest MoE; full public names
+from endpoints display_names), linear axes, the step frontier and every operating point of each non-CPU
+curve (interactivity fig_series), the Sub-A HBM3e / HBM4 pair in color and the other submitters in gray,
+with a dotted guide at the 100 tok/s preset target (targets_tok_s_user). Bottom row, panel d: under each
+model, its pair's Sub-A newer / older throughput ratio at matched rate on the same x axis, interpolated at
+the preset targets (gen_pairs R_interp) and measured at the step points (stepcost fig7d_series), with the
+ratio of peaks drawn to the older part's highest rate and labeled at its end; the range beyond that rate
+is shaded "HBM4 only". The script asserts that no label touches a plotted mark and that the top legend
+fits the figure.
 Writes artifact/figures/fig06_endpoints_modelview/fig_endpoints_modelview.{pdf,png}.
 Run: /usr/local/bin/python3 plot.py
 """
@@ -20,11 +27,13 @@ import isca_style as S  # noqa: E402
 import provenance  # noqa: E402
 PROV = provenance.start(__file__, label="fig:endpoints-modelview")
 
+# Pin PYTHONHASHSEED and SOURCE_DATE_EPOCH so the PDF's creation date and font-subset bytes repeat run to run.
 S.ensure_deterministic_env()
 S.apply_isca_rcparams()
 import matplotlib.pyplot as plt  # noqa: E402
 from matplotlib.lines import Line2D  # noqa: E402
 from matplotlib.ticker import FixedLocator, FuncFormatter, NullLocator  # noqa: E402
+import matplotlib.transforms as mtransforms  # noqa: E402
 
 R = json.load(open(os.path.join(ROOT, "artifact", "analyses", "interactivity", "results.json")))["results"]
 SER = R["fig_series"]["value"]
@@ -58,6 +67,135 @@ def aname(code):
     cls = CPU_CLASS[0] if code == "CPU" else ACC_CLASS[code]
     return DN["accelerator_classes"][cls]["short"]
 
+
+# ---------------------------------------------------------------- drawing helpers (load no data)
+def apply_ticks(ax, axis, ticks, formatter=None):
+    target = ax.xaxis if axis == "x" else ax.yaxis
+    target.set_major_locator(FixedLocator(ticks))
+    if formatter is not None:
+        target.set_major_formatter(FuncFormatter(formatter))
+    target.set_minor_locator(NullLocator())
+
+
+def draw_frontier_panel(ax, model, *, series, accelerator, markers, style, step_xy,
+                        xlim, ylim, xticks, yticks, xscale="linear", show_x=True):
+    """Draw every non-CPU series and every point for one model, tagging source artists."""
+    style.style_axes(ax, grid_axis="y")
+    current = [s for s in series if s["model"] == model and s["acc"] != "CPU"]
+    for s in sorted(current, key=lambda item: (item["acc"] == "Acc-2", item["sub"])):
+        focus = s["sub"] == "Sub-A" and s["acc"] in ("Acc-1", "Acc-2")
+        color = accelerator[s["acc"]]["color"] if focus else style.CONTEXT
+        linestyle = accelerator[s["acc"]]["ls"]
+        linewidth = 1.45 if focus else 0.9
+        zorder = 3.0 if focus else 1.8
+        xs, ys = step_xy(s["frontier"], 1e3)
+        line, = ax.plot(xs, ys, color=color, ls=linestyle, lw=linewidth,
+                        zorder=zorder, solid_joinstyle="miter")
+        line.set_gid("source-frontier|%s|%s|%s" % (model, s["sub"], s["acc"]))
+
+        px = [p["x"] for p in s["points"]]
+        py = [p["tps"] / 1e3 for p in s["points"]]
+        faces = [color if p["frontier"] else style.WHITE for p in s["points"]]
+        edgewidth = 0.9 if focus else 0.75
+        points = ax.scatter(px, py, s=18 if focus else 14, marker=markers[s["sub"]],
+                            facecolors=faces, edgecolors=color, linewidths=edgewidth,
+                            zorder=zorder + 1.0)
+        points.set_gid("source-points|%s|%s|%s" % (model, s["sub"], s["acc"]))
+
+    ax.set_xscale(xscale)
+    ax.set_xlim(*xlim)
+    ax.set_ylim(*ylim)
+    apply_ticks(ax, "x", xticks,
+                formatter=(lambda value, _: "%g" % value) if xscale == "log" else None)
+    apply_ticks(ax, "y", yticks)
+    if not show_x:
+        ax.tick_params(axis="x", labelbottom=False, length=2.5)
+
+
+def draw_ratio_panel(ax, group, *, pairs, step_series, style, xlim, ylim,
+                     xticks, yticks, xscale="linear", peak_color=None,
+                     ratio_color=None, model_line_style="-", model_marker="D",
+                     measured_marker="o", measured_color=None,
+                     peak_line_style=(0, (3.0, 1.6)), peak_linewidth=0.85,
+                     peak_x_end=None,
+                     add_rate_guide=False, point_size=3.6):
+    """Draw the target-interpolated and measured step ratios from the source arrays."""
+    style.style_axes(ax, grid_axis="y")
+    target_data = [(float(t), value) for t, value in pairs[group]["R_interp"].items()
+                   if value is not None]
+    tx = [p[0] for p in target_data]
+    ty = [p[1] for p in target_data]
+    ratio_color = ratio_color or style.VERMILION
+    peak_color = peak_color or style.BLUE
+    line, = ax.plot(tx, ty, color=ratio_color, lw=1.35, ls=model_line_style,
+                    marker=model_marker, ms=4.0, mfc=style.WHITE,
+                    mec=ratio_color, mew=0.95, zorder=4.0)
+    line.set_gid("source-interp|%s" % group)
+
+    measured = step_series[group]["acc1_anchored_points"]
+    mx = [p[0] for p in measured]
+    my = [p[1] for p in measured]
+    measured_color = measured_color or style.INK
+    measured_line, = ax.plot(mx, my, ls="none", marker=measured_marker, ms=point_size,
+                             mfc=measured_color, mec=style.WHITE, mew=0.45,
+                             zorder=3.2)
+    measured_line.set_gid("source-step-ratio|%s" % group)
+
+    peak = step_series[group]["peak_ratio"]
+    right = xlim[1] if peak_x_end is None else peak_x_end
+    peak_line, = ax.plot([xlim[0], right], [peak, peak], color=peak_color,
+                         lw=peak_linewidth, ls=peak_line_style, zorder=2.0)
+    peak_line.set_gid("source-peak-ratio|%s" % group)
+    parity, = ax.plot([xlim[0], xlim[1]], [1.0, 1.0], color=style.CONTEXT,
+                      lw=style.LW_REF, ls="-", zorder=1.0)
+    parity.set_gid("reference-parity")
+
+    if add_rate_guide:
+        guide = ax.axvline(100, color=style.SLATE, lw=0.65,
+                           ls=(0, (1.2, 1.5)), zorder=1.2)
+        guide.set_gid("reference-100-tok-s")
+
+    ax.set_xscale(xscale)
+    ax.set_xlim(*xlim)
+    ax.set_ylim(*ylim)
+    apply_ticks(ax, "x", xticks,
+                formatter=(lambda value, _: "%g" % value) if xscale == "log" else None)
+    apply_ticks(ax, "y", yticks, formatter=lambda value, _: "%g×" % value)
+
+
+def frontier_legend(style, markers, accelerator, other_accs, aname):
+    """Top legend: Sub-A pair, then one gray line per accelerator class the other submitters use (line
+    style from the shared ACC map), then submitter glyphs, then the fill rule."""
+    h = [
+        # same dash pattern, phase shifted by 3.4 units so that, in a 1.9 em handle, one gap
+        # falls on each side of the marker instead of under it (the pattern reads as dashed in the key)
+        Line2D([0], [0], color=style.VERMILION, ls=(3.4, accelerator["Acc-2"]["ls"][1]), lw=1.45,
+               marker="o", ms=4, mfc=style.VERMILION, mec=style.VERMILION, label="Sub-A HBM4"),
+        Line2D([0], [0], color=style.BLUE, ls=accelerator["Acc-1"]["ls"], lw=1.45,
+               marker="o", ms=4, mfc=style.BLUE, mec=style.BLUE, label="Sub-A HBM3e"),
+    ]
+    h += [Line2D([0], [0], color=style.CONTEXT, ls=accelerator[a]["ls"], lw=0.9,
+                 label="others, " + aname(a)) for a in other_accs]
+    h += [Line2D([0], [0], color=style.CONTEXT, marker=markers[u], ls="none", ms=4.5,
+                 mfc=style.CONTEXT, label=u) for u in ("Sub-B", "Sub-D", "Sub-E")]
+    h += [Line2D([0], [0], color=style.SLATE, marker="o", ls="none", ms=4.0,
+                 mfc=style.WHITE, mew=0.9, label="hollow: dominated")]
+    return h
+
+
+def ratio_legend(style, point_size=3.3, target_label="interpolated at preset target"):
+    """Key for the two ratio marks that are not direct-labeled in the panels. The glyphs use the plotted
+    sizes and edges exactly (diamond ms 4.0 / mew 0.95 / lw 1.35 as in draw_ratio_panel; dot ms = point_size
+    with the same 0.45 pt white edge)."""
+    return [
+        Line2D([0], [0], color=style.VERMILION, marker="D", ls="-", lw=1.35,
+               ms=4.0, mfc=style.WHITE, mec=style.VERMILION, mew=0.95,
+               label=target_label),
+        Line2D([0], [0], color=style.INK, marker="o", ls="none", ms=point_size,
+               mfc=style.INK, mec=style.WHITE, mew=0.45, label="measured step ratio"),
+    ]
+
+
 MODELS = ["35B MoE (3B active)", "552B MoE", "largest MoE"]
 TITLE = {m: mname(m) for m in MODELS}
 # accelerator -> hue and line dash (two channels, grayscale-safe); submitter -> marker
@@ -87,49 +225,21 @@ def step_xy(fr, scale=1.0):
     return xs, ys
 
 
-FOCUS_SUB = "Sub-A"   # the submitter whose two system generations Section V-B compares
-FADE = "#B8C0C9"      # other submitters drawn in light gray so the compared pair stands out
+PRINT_W = 6.64
+XLIMS = [(0, 1150), (0, 445), (0, 182)]
+X_TICKS = [[0, 250, 500, 750, 1000], [0, 100, 200, 300, 400], [0, 50, 100, 150]]
+Y_LIMS = [(0, 70), (0, 115), (0, 28)]
+Y_TICKS = [[0, 20, 40, 60], [0, 50, 100], [0, 5, 10, 15, 20, 25]]
+R_YLIM = (0.75, 6.1)
+GUIDE = 100  # tok/s per user, the dotted guide the caption names
+assert GUIDE in [int(t) for t in TGT]
 
-
-def draw_curve(ax, s, yscale, step=True, ms=22, lw=1.1, z=3, alpha=1.0, fade=False):
-    # marker area 11 -> 22 pt^2 and edge 0.6 -> 0.9 pt so Sub-E and hollow (dominated) points read at print size
-    st = dict(ACC[s["acc"]])
-    if fade:  # reader test found the Sub-A HBM3e line hidden under other submitters' blue lines
-        st["color"] = FADE
-        lw, z = 0.9, 2
-    if step:
-        xs, ys = step_xy(s["frontier"], yscale)
-    else:
-        xs = [p[0] for p in sorted(s["frontier"])]
-        ys = [p[1] / yscale for p in sorted(s["frontier"])]
-    ax.plot(xs, ys, color=st["color"], ls=st["ls"], lw=lw, zorder=z, alpha=alpha, solid_joinstyle="miter")
-    for p in s["points"]:
-        ax.scatter([p["x"]], [p["tps"] / yscale], s=ms, marker=MK[s["sub"]], zorder=z + 1, linewidths=0.9,
-                   facecolors=(st["color"] if p["frontier"] else S.WHITE), edgecolors=st["color"], alpha=alpha)
-
-
-def legend_handles(models_present, drop_cpu=False):
-    keep = [s for s in SER if s["model"] in models_present and not (drop_cpu and s["acc"] == "CPU")]
-    accs = sorted({s["acc"] for s in keep}, key=lambda a: (a == "CPU", a))
-    subs = sorted({s["sub"] for s in keep})
-    h = [Line2D([0], [0], color=ACC[a]["color"], ls=ACC[a]["ls"], lw=1.2, label="%s %s" % (FOCUS_SUB, aname(a)))
-         for a in accs if any(s["sub"] == FOCUS_SUB and s["acc"] == a for s in keep)]
-    h += [Line2D([0], [0], color=FADE, ls=ACC[a]["ls"], lw=1.0, label="others, " + aname(a))
-          for a in accs if any(s["sub"] != FOCUS_SUB and s["acc"] == a for s in keep)]
-    # Submitter glyphs are filled, as the frontier points they mostly mark are,
-    # so a Sub-A entry cannot be read as a dominated point.
-    # The fill rule is stated in words on a neutral glyph.
-    h += [Line2D([0], [0], color=S.INK, marker=MK[u], ls="none", ms=4.6, mfc=S.INK, mew=0.9, label=u) for u in subs]
-    h += [Line2D([0], [0], color=S.SLATE, marker="o", ls="none", ms=4.6, mfc=S.SLATE, mew=0.9, label="filled: frontier (a to c)"),
-          Line2D([0], [0], color=S.SLATE, marker="o", ls="none", ms=4.6, mfc=S.WHITE, mew=0.9, label="hollow: dominated (a to c)"),
-          Line2D([0], [0], color=S.SLATE, marker="o", ls="none", ms=4.0, mfc=S.SLATE, mew=0.7, label="measured ratio (d)"),
-          Line2D([0], [0], color=S.SLATE, marker="D", ls="-", lw=0.7, ms=3.4, mfc=S.WHITE, mew=0.8, label="interpolated at target (d)"),
-          Line2D([0], [0], color=S.SLATE, ls=(0, (3.0, 1.6)), lw=0.8, label="ratio of peaks (d)")]
-    return h
-
-
-def kfmt(v, _):
-    return "%g" % v
+# layout in inches (figure height is the sum of these rows)
+H = 2.94
+LEFT_IN, GAP_IN = 0.56, 0.40
+W_IN = (PRINT_W - LEFT_IN - 0.10 - 2 * GAP_IN) / 3
+LANE_Y, LANE_H = 0.40, 0.84
+TOP_Y, TOP_H = 1.52, 0.98
 
 
 def save(fig):
@@ -138,184 +248,104 @@ def save(fig):
     plt.close(fig)
 
 
-def log_ticks(ax, axis, ticks):
-    a = ax.xaxis if axis == "x" else ax.yaxis
-    a.set_major_locator(FixedLocator(ticks))
-    a.set_major_formatter(FuncFormatter(kfmt))
-    a.set_minor_locator(NullLocator())
+def offset(ax, dx_pt, dy_pt):
+    return mtransforms.offset_copy(ax.transData, fig=ax.figure, x=dx_pt, y=dy_pt, units="points")
 
 
-def model_panel(ax, m, logx=False, per_kw=False):
-    S.style_axes(ax, grid_axis="both")
-    for s in sorted(by_model(m), key=lambda s: (s["acc"] == "Acc-2", s["sub"])):
-        if s["acc"] == "CPU" and not (logx or per_kw):
-            continue  # invisible at linear scale; stated in the panel note and the caption instead
-        if per_kw:
-            s = dict(s, frontier=[[x, y / s["rated_kw"]] for x, y in s["frontier"]],
-                     points=[dict(p, tps=p["tps"] / s["rated_kw"]) for p in s["points"]])
-            draw_curve(ax, s, 1.0)
-        else:
-            draw_curve(ax, s, 1e3, fade=(s["sub"] != FOCUS_SUB and not per_kw and not logx))
-    ax.set_title(TITLE[m], loc="left", fontsize=S.FONT_PANEL_TITLE, pad=4)
-    ax.set_xlabel(XLAB)
-    if logx:
-        ax.set_xscale("log")
-    else:
-        ax.set_xlim(left=0)
-    if per_kw:
-        ax.set_yscale("log")
-    else:
-        ax.set_ylim(bottom=0)
+def draw():
+    fig = plt.figure(figsize=(PRINT_W, H))
+    x0s = [LEFT_IN + i * (W_IN + GAP_IN) for i in range(3)]
+    top = [fig.add_axes([x / PRINT_W, TOP_Y / H, W_IN / PRINT_W, TOP_H / H]) for x in x0s]
+    bottom = [fig.add_axes([x / PRINT_W, LANE_Y / H, W_IN / PRINT_W, LANE_H / H]) for x in x0s]
+    labels = {"data": [], "text": []}
 
+    for i, model in enumerate(MODELS):
+        draw_frontier_panel(top[i], model, series=SER, accelerator=ACC, markers=MK,
+                            style=S, step_xy=step_xy, xlim=XLIMS[i], ylim=Y_LIMS[i],
+                            xticks=X_TICKS[i], yticks=Y_TICKS[i], show_x=False)
+        S.add_panel_header(fig, top[i], "abc"[i], mname(model), pad_in=0.05, letter_gap_in=0.14)
+        guide = top[i].axvline(GUIDE, color=S.SLATE, lw=0.65, ls=(0, (1.2, 1.5)), zorder=1.1)
+        guide.set_gid("reference-100-tok-s")
+        if i == 1:
+            # one label for the guide, in the open space right of it above panel b's curves
+            labels["text"].append((top[i], S.halo_text(top[i], GUIDE, 0.80 * Y_LIMS[i][1], "%d tok/s" % GUIDE,
+                                                       fontsize=S.FONT_TICK, color=S.MUTED, ha="left",
+                                                       va="center", transform=offset(top[i], 3, 0))))
+        if i == 0:
+            top[i].set_ylabel("Output (thousand tok/s)")
 
-READ_AT = 100  # tok/s per user; the rate at which Section V-A reads the share of peak (a preset target)
-assert READ_AT in TGT
+        group = "G%d" % (i + 1)
+        sub_a_old = next(s for s in by_model(model)
+                         if s["sub"] == "Sub-A" and s["acc"] == "Acc-1")
+        ceiling = max(p[0] for p in sub_a_old["frontier"])
+        draw_ratio_panel(bottom[i], group, pairs=GP, step_series=STEP, style=S,
+                         xlim=XLIMS[i], ylim=R_YLIM, xticks=X_TICKS[i],
+                         yticks=[1, 2, 3, 4, 5], peak_x_end=ceiling,
+                         add_rate_guide=True, point_size=3.3)
+        bottom[i].axvspan(ceiling, XLIMS[i][1], color=S.GRID, alpha=0.78, zorder=0.1)
+        # Redraw the source curves above the HBM4-only range tint.
+        for line in bottom[i].lines:
+            if line.get_gid() and line.get_gid().startswith("source-"):
+                line.set_zorder(line.get_zorder() + 0.4)
+        labels["text"].append((bottom[i], S.halo_text(bottom[i], (ceiling + XLIMS[i][1]) / 2, R_YLIM[1] - 0.12,
+                                                      "HBM4 only", fontsize=S.FONT_TICK, color=S.MUTED,
+                                                      ha="center", va="top")))
+        pk = STEP[group]["peak_ratio"]
+        # line-end label: beyond the end of the dashed ratio-of-peaks line, on its height
+        labels["text"].append((bottom[i], S.halo_text(bottom[i], ceiling, pk, "peak %.2f×" % pk,
+                                                      fontsize=S.FONT_TICK, color=S.BLUE, ha="left",
+                                                      va="center", transform=offset(bottom[i], 6.0, 0))))
+        target_data = [(float(t), value) for t, value in GP[group]["R_interp"].items()
+                       if value is not None]
+        tx, ty = target_data[-1]
+        # above the last interpolated target; shifted left when that target sits on the dotted guide
+        on_guide = int(tx) == GUIDE
+        lab = bottom[i].annotate("%.1f×" % ty, xy=(tx, ty), xytext=((-2.5, 4.5) if on_guide else (0, 5.0)),
+                                 textcoords="offset points", ha="right" if on_guide else "center",
+                                 va="bottom", fontsize=S.FONT_LABEL, fontweight="bold",
+                                 color=S.VERMILION, path_effects=S.white_halo(1.5))
+        labels["text"].append((bottom[i], lab))
+        if i == 0:
+            bottom[i].set_ylabel("HBM4 / HBM3e")
+            # "parity" is keyed in the panel-d legend on the header row, not labeled in the lane
 
+    fig.text((x0s[0] + x0s[-1] + W_IN) / 2 / PRINT_W, 0.04 / H, XLAB, ha="center", va="bottom",
+             fontsize=S.FONT_AXIS_LABEL, color=S.INK)
+    S.add_panel_header(fig, bottom[0], "d", "Sub-A newer / older throughput at matched rate",
+                       pad_in=0.05, letter_gap_in=0.14)
+    rl = ratio_legend(S) + [Line2D([0], [0], color=S.CONTEXT, ls="-", lw=S.LW_REF, label="parity")]
+    fig.legend(handles=rl, loc="lower right",
+               bbox_to_anchor=((x0s[-1] + W_IN) / PRINT_W, (LANE_Y + LANE_H + 0.045) / H), ncol=3,
+               frameon=False, fontsize=S.FONT_LABEL, handlelength=1.4, handletextpad=0.3,
+               columnspacing=1.0, borderaxespad=0, borderpad=0)
+    other_accs = sorted({s["acc"] for s in SER if s["sub"] != "Sub-A" and s["acc"] != "CPU"})
+    # long handles so the HBM4 dash pattern shows on both sides of its marker
+    top_leg = fig.legend(handles=frontier_legend(S, MK, ACC, other_accs, aname), loc="upper center",
+                         bbox_to_anchor=(0.5, 0.995), ncol=8, frameon=False,
+                         fontsize=S.FONT_LABEL, handlelength=1.9, handletextpad=0.3,
+                         columnspacing=0.45, borderaxespad=0)
 
-def read_line(ax, first=False, yfrac=0.985):
-    """vertical guide at the per-user rate the text reads, so the quoted shares can be found."""
-    ax.axvline(READ_AT, color=S.MUTED, lw=0.7, ls=(0, (1.2, 1.4)), zorder=1)
-    y1 = ax.get_ylim()[1]
-    S.halo_text(ax, READ_AT, y1 * yfrac, " %d tok/s" % READ_AT if first else " %d" % READ_AT, fontsize=S.FONT_TICK,
-                color=S.MUTED, ha="left", va="top")
-PAIR_LABEL_AT = {"35B MoE (3B active)": (0.258, 0.265, "left", "\n"), "552B MoE": (0.165, 0.27, "right", "\n")}
-
-
-def pair_labels(ax, m):
-    """direct labels on the compared pair (Sub-A on the HBM3e tray and on the HBM4 tray)."""
-    for s in by_model(m):
-        if s["sub"] != FOCUS_SUB or s["acc"] not in ("Acc-1", "Acc-2"):
-            continue
-        x, y = max(sorted(s["frontier"]), key=lambda p: p[1])  # peak point
-        lab = "%s %s" % (FOCUS_SUB, aname(s["acc"]).split()[0])
-        dx = (ax.get_xlim()[1] - ax.get_xlim()[0]) * 0.03
-        # in panels a and b the HBM3e label beside its peak sat across the HBM4 curve;
-        # it moves to clear space under the HBM4 curve (placement only, in axes fractions)
-        if s["acc"] == "Acc-1" and m in PAIR_LABEL_AT:
-            fx, fy, ha, sep = PAIR_LABEL_AT[m]
-            S.halo_text(ax, fx, fy, lab.replace(" ", sep, 1), ha=ha, va="center", fontsize=S.FONT_TICK, color=ACC[s["acc"]]["color"],
-                        zorder=3.6, transform=ax.transAxes)
-            continue
-        # zorder 3.6 keeps the label halo under Sub-A's markers (zorder 4), so it no
-        # longer erases filled frontier points (they read as hollow, i.e. dominated)
-        S.halo_text(ax, x + dx, y / 1e3, lab, ha="left", va="center", fontsize=S.FONT_TICK, color=ACC[s["acc"]]["color"],
-                    zorder=3.6)
-
-
-def notes(ax, m, logx=False, per_kw=False):
-    """In-panel notes that the legend cannot carry: system size where it differs; the CPU ceiling."""
-    x0, x1 = ax.get_xlim()
-    y0, y1 = ax.get_ylim()
-    if m == "largest MoE":
-        acc = {s["sub"] + " " + s["acc"]: s["accelerators"] for s in by_model(m)}
-        small = sorted(k for k, v in acc.items() if v == min(acc.values()))
-        txt = "%s: %d acc.\nothers: %d acc." % (", ".join(k.split()[0] for k in small), min(acc.values()), max(acc.values()))
-        xt = (x0 * (x1 / x0) ** 0.62) if logx else x0 + 0.55 * (x1 - x0)
-        yt = (y0 * (y1 / y0) ** 0.80) if per_kw else y0 + 0.80 * (y1 - y0)
-        S.halo_text(ax, xt, yt, txt, fontsize=S.FONT_LABEL, color=S.MUTED, ha="left", va="center")
-    if m.startswith("35B"):
-        cpu = [s for s in by_model(m) if s["acc"] == "CPU"]
-        if cpu:
-            xt, yt = max(cpu[0]["frontier"], key=lambda p: p[0])
-            ycpu = (yt / cpu[0]["rated_kw"]) if per_kw else yt / 1e3
-            if logx:
-                S.halo_text(ax, xt * 1.25, ycpu, "CPU ceiling %d" % round(xt), fontsize=S.FONT_LABEL,
-                            color=ACC["CPU"]["color"], ha="left", va="center")
+    # no label may sit on a plotted mark: every label box is tested against the axes' data vertices
+    fig.canvas.draw()
+    rend = fig.canvas.get_renderer()
+    pad = 1.0 * fig.dpi / 72
+    for ax, t in labels["text"]:
+        bb = t.get_window_extent(rend)
+        for art in ax.lines + ax.collections:
+            gid = art.get_gid() or ""
+            if not gid.startswith("source-"):
+                continue
+            if hasattr(art, "get_offsets") and not hasattr(art, "get_xydata"):
+                pts = ax.transData.transform(art.get_offsets())
+                r = 2.4 * fig.dpi / 72
             else:
-                # right-aligned inside the axes on three lines (the two-line note ran into panel b)
-                # the CPU curve is not drawn at linear scale; the note says so
-                S.halo_text(ax, x0 + 0.98 * (x1 - x0), y0 + 0.80 * (y1 - y0),
-                            "Not drawn: CPU server\n(Sub-C), at most\n%d tok/s per user" % round(xt),
-                            fontsize=S.FONT_LABEL, color=S.MUTED, ha="right", va="center")
-
-
-def ratio_panel(ax):
-    """ratios of measured points only (stepcost fig7d_series.acc1_anchored_points): each measured
-    Acc-1 frontier point against the best measured Acc-2 throughput at the same or higher interactivity
-    (step rule, conservative for Acc-2). No interpolation and no connecting line.
-    one encoding across the figure. Every pair here is Sub-A's, so every mark is Sub-A's circle
-    (shape = submitter, as in panels a to c); the model is carried by fill color and an inline label, never
-    by shape. The ratio-of-peaks band (1.83 to 1.88, too thin to see as a fill) is drawn as a dashed line
-    pair with its own label."""
-    S.style_axes(ax, grid_axis="both")
-    # model -> fill hue, chosen outside the accelerator hues and the legend's neutral glyphs so no legend
-    # entry maps onto a model; grayscale-distinct (dark, mid, light with a dark edge). Label text in a darker tone.
-    TONE = {"G1": dict(mfc=S.INK, mec=S.INK, tc=S.INK),
-            "G2": dict(mfc="#E0A93B", mec=S.INK, tc="#8A5A0B"),
-            "G3": dict(mfc="#7B4FA0", mec="#7B4FA0", tc="#6A3F8E")}
-    # group -> model of the pair (stepcost unit); label text is the model's short public name
-    LAB = {"G1": (mname(PAIR_MODEL["G1"], False), 520, 4.95), "G2": (mname(PAIR_MODEL["G2"], False), 260, 1.58),
-           "G3": (mname(PAIR_MODEL["G3"], False), 50, 5.0)}
-    for g in ["G1", "G2", "G3"]:
-        # the interpolated ratio at the preset per-user targets (the values Section V-B quotes),
-        # hollow diamonds joined by a thin line; the value at the fastest target both curves reach is printed
-        ri = GP[g]["R_interp"]
-        pts = [(int(t), v) for t, v in ri.items() if v is not None]
-        ax.plot([p[0] for p in pts], [p[1] for p in pts], color=TONE[g]["tc"], lw=0.7, zorder=2.6,
-                marker="D", ms=3.6, mfc=S.WHITE, mec=TONE[g]["tc"], mew=0.8)
-        mp = STEP[g]["acc1_anchored_points"]
-        ax.plot([p[0] for p in mp], [p[1] for p in mp], ls="none", ms=4.6, mew=0.7, zorder=3,
-                marker=MK["Sub-A"], mfc=TONE[g]["mfc"], mec=TONE[g]["mec"])
-        t, xt, yt = LAB[g]
-        S.halo_text(ax, xt, yt, t, fontsize=S.FONT_LABEL, color=TONE[g]["tc"], ha="center", va="center")
-    pk = [STEP[g]["peak_ratio"] for g in STEP]
-    # one ratio-of-peaks line per pair, in that pair's model color
-    for g in ["G1", "G2", "G3"]:
-        ax.axhline(STEP[g]["peak_ratio"], color=TONE[g]["tc"], lw=0.8, ls=(0, (3.0, 1.6)), zorder=2, alpha=0.9)
-    ax.axhline(1.0, color=S.CONTEXT, lw=S.LW_REF, ls="-", zorder=1)  # parity, solid, so "dotted" is unambiguous
-    S.halo_text(ax, 17, 1.0, "parity", ha="left", va="bottom", fontsize=S.FONT_TICK, color=S.MUTED)
-    # panel d's encodings are listed in the shared legend, marked (d)
-    ax.set_xscale("log")
-    ax.set_xlim(15, 700)
-    log_ticks(ax, "x", [t for t in TGT if t >= 25] + [500])
-    ax.set_ylim(0, 6.3)
-    ax.set_xlabel(XLAB)  # same quantity and label as panels a to c; the caption says "required"
-    # memory type names the two tray classes (both are rack-scale GPU trays; Table I notes)
-    t2, t1 = aname("Acc-2").split()[0], aname("Acc-1").split()[0]
-    assert aname("Acc-2").split()[1:] == aname("Acc-1").split()[1:] == ["tray"]
-    # the pairs also differ in software (kernels, serving-stack branch, clocks), so the
-    # panel names the system generations and keeps the memory type only as the tray identifier
-    ax.set_ylabel("Newer / older platform throughput")
-    ax.set_title("Newer / older, Sub-A", loc="left", fontsize=S.FONT_PANEL_TITLE, pad=4)
-
-
-def letters(axes):
-    for i, ax in enumerate(axes):
-        ax.text(-0.03, 1.035, "abcd"[i], transform=ax.transAxes, fontsize=S.FONT_PANEL_LETTER, fontweight="bold",
-                ha="right", va="bottom", color=S.INK)
-
-
-def bottom_legend(fig, y=0.0, drop_cpu=False):
-    fig.legend(handles=legend_handles(MODELS, drop_cpu=drop_cpu), loc="lower center", ncol=7, frameon=False, bbox_to_anchor=(0.5, y),
-               handletextpad=0.25, columnspacing=0.9, handlelength=1.9, fontsize=S.FONT_LABEL)
-
-
-def draw(with_ratio=True, logx=False, per_kw=False):
-    n = 4 if with_ratio else 3
-    fig = plt.figure(figsize=(DOUBLE_W, 2.55))
-    left, gap = 0.068, 0.062
-    w = (0.972 - left - gap * (n - 1)) / n  # right margin (audit: panel d title touched the page edge)
-    axes = [fig.add_axes([left + i * (w + gap), 0.31, w, 0.58]) for i in range(n)]  # room for a two-row legend
-    for ax, m in zip(axes, MODELS):
-        model_panel(ax, m, logx=logx, per_kw=per_kw)
-        if logx:
-            lo = min(p[0] for s in by_model(m) for p in s["frontier"])
-            hi = ax.get_xlim()[1]
-            cand = [1, 10, 100, 1000] if hi / lo > 10 ** 2.5 else [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000]
-            ticks = [t for t in cand if lo / 1.3 <= t <= hi]
-            log_ticks(ax, "x", ticks)
-        if per_kw:
-            yl = ax.get_ylim()
-            log_ticks(ax, "y", [t for t in [10, 20, 50, 100, 200, 500, 1000, 2000, 5000] if yl[0] <= t <= yl[1]])
-        notes(ax, m, logx=logx, per_kw=per_kw)
-        if with_ratio and not (logx or per_kw):
-            read_line(ax, first=(m == MODELS[0]), yfrac=(0.62 if m == MODELS[2] else 0.10))  # c label clear of "Sub-A HBM4"
-            pair_labels(ax, m)
-    axes[0].set_ylabel("Output tok/s per rated kW" if per_kw else "System output tok/s (thousands)")
-    if with_ratio:
-        ratio_panel(axes[3])
-    letters(axes)
-    bottom_legend(fig, drop_cpu=not (logx or per_kw))
+                pts = ax.transData.transform(art.get_xydata())
+                r = 2.2 * fig.dpi / 72
+            for px, py in pts:
+                if bb.x0 - r - pad <= px <= bb.x1 + r + pad and bb.y0 - r - pad <= py <= bb.y1 + r + pad:
+                    raise AssertionError("label %r touches %s" % (t.get_text(), gid))
+    lb = top_leg.get_window_extent(rend)
+    assert lb.x0 >= 0.03 * fig.dpi and lb.x1 <= fig.bbox.width - 0.03 * fig.dpi, "top legend overruns"
     save(fig)
 
 

@@ -440,7 +440,7 @@ assert all("Edge_Agentic" in h["file"] for h in hits) and edge_model not in mode
 # era_boundaries (start dates derived from the data). No type is assigned in this file.
 TYPES = ["predictive", "generative", "stateful"]
 TYPE_NAMES = {"predictive": "Gen I Predictive", "generative": "Gen II Generative",
-              "stateful": "Gen III Stateful agentic"}
+              "stateful": "Gen III Agentic"}
 ENT_INF = V("suites_state", "entrants_by_suite")["inference"]
 TYPE_OF = {f: "predictive" for f in LM}
 for x in ENT_INF:

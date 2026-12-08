@@ -5,8 +5,14 @@ and zero-trust provenance bundles (.provenance.yml and .provenance.md).
 
 Reads exclusively from local files under data/raw/ inside this repository.
 Owned outputs, written next to this script (artifact/figures/fig05_endpoints_architecture/):
-  - fig5_endpoints_architecture.{pdf,svg,png,provenance.yml,provenance.md} (3.50 x 1.90 in,
-    the author's variant C: Inference and Endpoints side by side; included at column width); paper fig:endpoints-arch
+  - fig5_endpoints_architecture.{pdf,svg,png,provenance.yml,provenance.md} (3.49 x 2.16 in, included at
+    column width); paper fig:endpoints-arch. Two stacked schematic panels showing where each suite puts its
+    timer: (a) MLPerf Inference, LoadGen and the timer inside one server, with client, network, and front end
+    untimed; (b) MLPerf Endpoints, the timer at an external load client, with HTTP turns, router, workers,
+    and KV cache tiers on the timed path. A light blue band marks everything each timer covers. No number
+    is drawn; every label is a rule term. The rule and receipt values behind the schematic (tag bits,
+    curve points, SWE-bench runs and tasks, the r1024 timeline, provisioned power) are parsed from data/raw
+    and kept in the provenance bundle, marked "not drawn".
   - with --all only (not in the paper):
     fig6_endpoints_kv_sharding, fig7_endpoints_power_reversal, fig8_proposed_agent_perimeter
     .{pdf,svg,png,provenance.yml,provenance.md}
@@ -66,7 +72,8 @@ ensure_deterministic_env()
 
 import matplotlib.patches as mpatches  # noqa: E402
 import matplotlib.lines  # noqa: E402
-from matplotlib.patches import FancyArrowPatch, FancyBboxPatch, Rectangle  # noqa: E402
+from matplotlib.patches import Circle, FancyArrowPatch, FancyBboxPatch, Rectangle  # noqa: E402
+from matplotlib.colors import to_rgba  # noqa: E402
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 import yaml  # noqa: E402
@@ -74,7 +81,6 @@ import yaml  # noqa: E402
 ROOT_DIR = SCRIPT_DIR.parents[2]
 RAW_DIR = ROOT_DIR / "data" / "raw"
 FIG_DIR = SCRIPT_DIR
-FIG_DIR.mkdir(parents=True, exist_ok=True)
 
 SOFT_BLUE = "#F4F8FC"
 SOFT_VERM = "#FCF5F3"
@@ -308,7 +314,7 @@ def write_provenance_bundle(
         "figure_id": stem,
         "figure_title": figure_title,
         "target_section": target_section,
-        "generator_script": "artifact/figures/fig05_endpoints_architecture/plot.py",
+        "generator_script": str(_rel_to_root(SCRIPT_PATH)),
         "data_classification": data_classification,
         "methodology_note": methodology_note,
         "output_sha256": out_sha,
@@ -338,10 +344,10 @@ def write_provenance_bundle(
         in_lines.append(f"  - `{rel_s}` (commit `{csha}`, SHA-256 `{sha256_file(rp)}`)")
 
     out_lines = [
-        f"  - `artifact/figures/fig05_endpoints_architecture/{fig_outputs['pdf'].name}` (SHA-256 `{out_sha['pdf']}`)",
-        f"  - `artifact/figures/fig05_endpoints_architecture/{fig_outputs['svg'].name}` (SHA-256 `{out_sha['svg']}`)",
-        f"  - `artifact/figures/fig05_endpoints_architecture/{fig_outputs['png'].name}` (SHA-256 `{out_sha['png']}`)",
-        f"  - `artifact/figures/fig05_endpoints_architecture/{yml_p.name}` (SHA-256 `{yml_sha}`)",
+        f"  - `{_rel_to_root(fig_outputs['pdf'])}` (SHA-256 `{out_sha['pdf']}`)",
+        f"  - `{_rel_to_root(fig_outputs['svg'])}` (SHA-256 `{out_sha['svg']}`)",
+        f"  - `{_rel_to_root(fig_outputs['png'])}` (SHA-256 `{out_sha['png']}`)",
+        f"  - `{_rel_to_root(yml_p)}` (SHA-256 `{yml_sha}`)",
     ]
     cohort_lines = [f"- **{k}:** {v}" for k, v in cohort_bullets]
 
@@ -367,7 +373,7 @@ def write_provenance_bundle(
             f"- **Target Manuscript Section:** `{target_section}`",
             f"- **Core Architectural Claim:** {core_claim}",
             f"- **Data Classification:** {data_classification}",
-            "- **Generator Script:** `artifact/figures/fig05_endpoints_architecture/plot.py`",
+            f"- **Generator Script:** `{_rel_to_root(SCRIPT_PATH)}`",
             "- **Input Artifacts and SHA-256 Hashes:**",
             *in_lines,
             "- **Output Artifacts and SHA-256 Hashes:**",
@@ -748,62 +754,56 @@ def build_fig5() -> None:
     # Side by side, where Inference and Endpoints each put the timer. The Inference
     # side names no router (that setup has none). No number is drawn; every label is a rule term. Drawn in
     # points (1 data unit = 1 pt) on a 3.5 x 1.9 in canvas, included at column width.
-    FW, FH = 3.50, 1.90
-    fig = plt.figure(figsize=(FW, FH))
-    ax_a = fig.add_axes([0, 0, 1, 1])
-    ax_a.set_xlim(0, FW * 72)
-    ax_a.set_ylim(0, FH * 72)
-    ax_a.axis("off")
-    FS_C, FS_CS, FS_CF = 7.0, 6.2, 5.8
+    # The bands are padded 3.5 pt past the boxes they enclose, with a 4 pt white margin under band b and the
+    # titles clear of the padded bands; the x range leaves the padded bands >= 3.5 pt from the canvas edges.
+    # OY is the per-panel vertical offset (pt) applied in box/txt/arr; bands and the separator are placed
+    # absolutely.
+    FW,FH=3.49,2.06+7/72
+    OY=[0.0]
+    fig=plt.figure(figsize=(FW,FH)); ax=fig.add_axes([0,0,1,1]); ax.set_xlim(-3,244.2); ax.set_ylim(0,FH*72); ax.axis("off")
 
-    def c_box(x, y, w, h, ec, fc=WHITE, lw=0.9, ls="-"):
-        ax_a.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0,rounding_size=4", ec=ec, fc=fc,
-                                      lw=lw, ls=ls, zorder=2))
-
-    def c_text(x, y, s, size=FS_CS, color=INK, weight="normal"):
-        ax_a.text(x, y, s, fontsize=size, color=color, fontweight=weight, ha="center", va="center", zorder=5,
-                  linespacing=1.05)
-
-    def c_arrow(x0, y0, x1, y1, color, lw=1.0):
-        ax_a.add_patch(FancyArrowPatch((x0, y0), (x1, y1), arrowstyle="-|>,head_length=4,head_width=2.4",
-                                       color=color, lw=lw, zorder=4, shrinkA=0, shrinkB=0))
-
-    c_text(60, 128, "MLPerf Inference", size=FS_C, color=SLATE, weight="bold")
-    c_text(186, 128, "MLPerf Endpoints", size=FS_C, color=BLUE, weight="bold")
-    ax_a.plot([122, 122], [6, 134], color=CONTEXT, lw=0.5, zorder=1)
-    # Inference: LoadGen and the timer inside one server
-    c_box(8, 26, 104, 88, INK, lw=1.0)
-    c_text(60, 106, "one server (SUT)")
-    c_box(14, 70, 92, 26, VERMILION, fc=SOFT_VERM, ls=(0, (3, 2)))
-    c_text(68, 83, "LoadGen issues queries\nfrom DRAM; timer here", color=VERMILION)
-    # DRAM module and stopwatch beside LoadGen,
-    # an accelerator package beside the model, a monitor and stopwatch in the client, and one glyph per
-    # service part. Shapes only (draw_glyph), so the SVG label checks see the same text.
-    draw_glyph(ax_a, "dimm", 25, 87, color=VERMILION, z=6)
-    draw_glyph(ax_a, "stopwatch", 25, 77.5, color=VERMILION, z=6)
-    c_box(14, 32, 92, 28, BLUE)
-    c_text(68, 46, "model on accelerators")
-    draw_glyph(ax_a, "chip", 26, 46, color=BLUE, z=6)
-    c_arrow(60, 69, 60, 61, BLUE, lw=0.9)
-    c_text(60, 14, "network outside\nthe timed path", size=FS_CF, color=MUTED)
-    # Endpoints: the timer at a client outside the service
-    c_box(130, 26, 40, 88, VERMILION, fc=SOFT_VERM, ls=(0, (3, 2)))
-    draw_glyph(ax_a, "terminal", 150, 101, color=VERMILION, z=6)
-    c_text(150, 84, "load\nclient", color=VERMILION)
-    draw_glyph(ax_a, "stopwatch", 150, 64, color=VERMILION, z=6)
-    c_text(150, 47, "timer\nhere", color=VERMILION)
-    c_box(190, 26, 56, 88, INK, lw=1.0)
-    c_text(218, 106, "service (SUT)")
-    for i, lab in enumerate(["router", "workers", "KV tiers"]):
-        yy = 78 - i * 22
-        c_box(196, yy, 44, 16, BLUE if i < 2 else TEAL)
-        c_text(223, yy + 8, lab, color=TEAL if i == 2 else INK)
-        draw_glyph(ax_a, ["router", "servers", "tiers"][i], 204.5, yy + 8, color=BLUE if i < 2 else TEAL, z=6)
-    c_arrow(171, 80, 189, 80, BLUE)
-    c_arrow(189, 52, 171, 52, TEAL)
-    c_text(180, 66, "HTTP", size=FS_CF, color=BLUE)
-    c_text(188, 14, "network, router and cache\non the timed path", size=FS_CF, color=MUTED)
-    outputs = save_deterministic_figure(fig, stem)
+    def box(x,y,w,h,ec,fc=WHITE,lw=.85,ls="-",r=3,z=2):
+        ax.add_patch(FancyBboxPatch((x,y+OY[0]),w,h,boxstyle=f"round,pad=0,rounding_size={r}",ec=ec,fc=fc,lw=lw,ls=ls,zorder=z))
+    def txt(x,y,s,size=7,color=INK,weight="normal",ha="center",va="center",spacing=1.08):
+        ax.text(x,y+OY[0],s,fontsize=size,color=color,fontweight=weight,ha=ha,va=va,linespacing=spacing,zorder=6)
+    def arr(p0,p1,color=BLUE,lw=1.0,style="-|>,head_length=3.4,head_width=2.1"):
+        ax.add_patch(FancyArrowPatch((p0[0],p0[1]+OY[0]),(p1[0],p1[1]+OY[0]),arrowstyle=style,color=color,lw=lw,shrinkA=0,shrinkB=0,zorder=4))
+    # The timed span of each lane is a dimension line with its label set
+    # into the line (saves a text row per lane); both spans end at the right edge of the farthest timed
+    # component (model in a, KV cache tiers in b) and start at the timer box; the untimed path keeps
+    # its status inside the vermilion box, with no connector that could read as a link into LoadGen.
+    SUT_FC, BAND_A, BAND_EC_A = (0,0,0,0), .145, .68
+    # Band: a light blue region behind everything the timer covers (a: the server; b: from the
+    # load client through the service). The SUT boxes are unfilled so the band shows through them; the
+    # component boxes stay white and the timer boxes keep their own tint and dashed border on top.
+    def band(x,y,w,h):
+        ax.add_patch(FancyBboxPatch((x,y),w,h,boxstyle="round,pad=0,rounding_size=3",ec=to_rgba(BLUE,BAND_EC_A),
+                                    fc=to_rgba(BLUE,BAND_A),lw=.9,zorder=1))
+    band(94.5,81.5,146,59)   # SUT box (98..237, 95..137 after OY) + 3.5 pt; bottom 2.5 pt above the separator
+    ax.plot([4,237],[79,79],color=CONTEXT,lw=.5,alpha=.7,zorder=1)
+    # (a) MLPerf Inference: timer inside one server
+    OY[0]=5.0
+    txt(4,138,"a",9,INK,"bold","left","bottom"); txt(14.5,138,"MLPerf Inference: timer inside one server",8.2,INK,"bold","left","bottom")
+    # untimed = dotted border, no fill (dashed + tint means "timer" only, also in grayscale);
+    # top and bottom flush with the SUT box
+    box(4,90,88,42,VERMILION,WHITE,.9,(0,(0.9,1.5)),3); ax.patches[-1].set_capstyle("round")
+    txt(48,116.6,"client + network +\nfront end",color=VERMILION,spacing=1.12); txt(48,101.2,"untimed",color=VERMILION,weight="bold")
+    box(98,90,139,42,INK,SUT_FC); txt(103,125,"one server (SUT)",weight="bold",ha="left")
+    box(102,94,64,24,BLUE,to_rgba(BLUE,.08),1,(0,(3,2)),3); txt(134,110,"LoadGen (DRAM)",color=BLUE,weight="bold"); txt(134,100.5,"timer here",color=BLUE)
+    arr((167,109.5),(188,109.5),lw=1.1); arr((188,102.5),(167,102.5),lw=1.1); box(189,94,44,24,BLUE,lw=.85); txt(211,106,"model on\naccelerators",spacing=1.12)
+    txt(167.5,83.5,"timed path (in-host only)",color=BLUE,weight="bold")
+    band(0.5,4,240,60.5)     # client + SUT boxes (4..237, 19..61 after OY) + 3.5 pt; 4 pt white margin below
+    OY[0]=3.0
+    # (b) MLPerf Endpoints: timer at the external client
+    txt(4,64,"b",9,INK,"bold","left","bottom"); txt(14.5,64,"MLPerf Endpoints: timer at external client",8.2,INK,"bold","left","bottom")
+    box(4,16,46,42,BLUE,to_rgba(BLUE,.08),1,(0,(3,2)),3); txt(27,42,"load client",color=BLUE,weight="bold"); txt(27,32,"timer here",color=BLUE)
+    arr((51,44),(97,44),lw=1.1); arr((97,36),(51,36),lw=1.1); txt(74,50.5,"HTTP turns",color=BLUE); txt(74,26,"streamed\ntokens",color=BLUE,spacing=1.05)
+    box(98,16,139,42,INK,SUT_FC); txt(103,51,"service (SUT)",weight="bold",ha="left")
+    for x,w,n in ((102,28,"router"),(143,33,"workers"),(189,44,"KV cache\ntiers")):
+        box(x,20,w,24,BLUE,lw=.85); txt(x+w/2,32,n,spacing=1.1)
+    arr((130.5,32),(142.5,32),lw=.9,style="<|-|>,head_length=2.8,head_width=1.8"); arr((176.5,32),(188.5,32),lw=.9,style="<|-|>,head_length=2.8,head_width=1.8")
+    txt(120.5,8.5,"timed path (client, network, router, workers, KV cache)",color=BLUE,weight="bold")
+    outputs=save_deterministic_figure(fig,stem)
 
     # Provenance bundle
     c_r1024 = 1 << 10

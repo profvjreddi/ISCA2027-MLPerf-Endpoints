@@ -60,7 +60,7 @@ artifact/
               writer)
   analyses/<unit>/   analysis.py, METHOD.md, results.json, inputs.json (generated raw-input ledger);
               some units also have PREREG.md or side files (hwclass_map.csv)
-  figures/<figNN_name>/   plot*.py, provenance.yml (generated), README.md, the pdf and png (also svg in
+  figures/<figNN_name>/   plot.py, provenance.yml (generated), README.md, the pdf and png (also svg in
               fig05_endpoints_architecture)
   tables/<tabNN_name>/    table.py, provenance.yml (generated), README.md, the .tex; tab04 is hand-written
   numbers/    registry.yml (one entry per printed number: unit, path, format), build_numbers.py, numbers.tex
@@ -83,14 +83,14 @@ numbers. Table III (`tab:lesson-status`) is written inline in
 | Paper (printed) | Page | Label | Folder | File to include, width | Script | Results read |
 |---|---|---|---|---|---|---|
 | Figure 1 | 2 | `fig:family` | [`figures/fig01_family_tree`](figures/fig01_family_tree) | `fig1_mlperf_family_tree.pdf`, 0.94 textwidth | `plot.py` | corpus |
-| Figure 2 | 3 | `fig:lifecycle` | [`figures/fig02_lifecycle`](figures/fig02_lifecycle) | (a) `fig_model_heatmap.pdf`, 0.95 textwidth; (b) `fig_suite_coverage.pdf` and (c) `fig_halflife.pdf`, side by side | `plot_a_heatmap.py`, `plot_b_coverage.py`, `plot_c_halflife.py` | lesson1, generations (a); lesson1 (b); halflife (c) |
+| Figure 2 | 3 | `fig:lifecycle` | [`figures/fig02_lifecycle`](figures/fig02_lifecycle) | `fig_lifecycle.pdf` (panels a, b, c in one file, drawn 7.0 in wide) | `plot.py` | lesson1, generations, suites_state (a); lesson1 (b); halflife (c) |
 | Table I | 4 | `tab:generations` | [`tables/tab01_generations`](tables/tab01_generations) | `table_generations.tex` (`table*`), input by `sections/sec2_corpus.tex` | `table.py` | generations, suites_state |
 | Figure 3 | 6 | `fig:bytes` | [`figures/fig03_bytes_per_token`](figures/fig03_bytes_per_token) | `fig3_bytes_per_token.pdf`, 0.9 textwidth | `plot.py` | lesson2 |
 | Figure 4 | 7 | `fig:scale` | [`figures/fig04_system_scale`](figures/fig04_system_scale) | `fig4_system_scale.pdf`, 0.9 columnwidth | `plot.py` | lesson3 |
 | Figure 5 | 7 | `fig:endpoints-arch` | [`figures/fig05_endpoints_architecture`](figures/fig05_endpoints_architecture) | `fig5_endpoints_architecture.pdf`, columnwidth | `plot.py` | none; reads `data/raw`; labels checked by `endpoints` key `fig5_label_checks` |
 | Figure 6 | 9 | `fig:endpoints-modelview` | [`figures/fig06_endpoints_modelview`](figures/fig06_endpoints_modelview) | `fig_endpoints_modelview.pdf`, `figure*` at 0.93 textwidth | `plot.py` | interactivity, stepcost, endpoints |
 | Table II | 10 | `tab:endpoints` | [`tables/tab02_endpoints`](tables/tab02_endpoints) | `table_endpoints.tex` (`table`, column width), input by `sections/sec5a_findings.tex` | `table.py` | endpoints |
-| Figure 7 | 11 | `fig:endpoints-config` | [`figures/fig07_endpoints_config`](figures/fig07_endpoints_config) | `fig_endpoints_config.pdf`, 0.92 columnwidth | `plot.py` | findings-curves, pools_inuse, endpoints |
+| Figure 7 | 11 | `fig:endpoints-config` | [`figures/fig07_endpoints_config`](figures/fig07_endpoints_config) | `fig_endpoints_config.pdf`, `figure*` at 0.95 textwidth | `plot.py` | findings-curves, pools_inuse, endpoints |
 | Table III | 12 | `tab:lesson-status` | none (inline) | `table` (column width) in `sections/sec6_discussion.tex` | hand-written; numbers are `\val{}` macros | findings-work, interactivity, source_facts |
 | Table IV | 12 | `tab:related-compare` | [`tables/tab04_related`](tables/tab04_related) | `table_related.tex` (`table`, column width), input by `sections/sec7_related.tex` | hand-written, sources in `SOURCES.md` | none |
 
@@ -117,7 +117,7 @@ stage 2c  analyses that read another unit                 session_workload, rang
                                                           (after interactivity), suites_state, crossings,
                                                           curve_cost, pools_inuse, generations
 stage 2d  repro/write_unit_inputs.py                      analyses/<unit>/inputs.json from the file trace
-stage 3   figures/*/plot*.py (fig01, fig02a/b/c, fig03,   outputs + provenance.yml
+stage 3   figures/*/plot.py (fig01, fig02, fig03,         outputs + provenance.yml
           fig04, fig06, fig07),
           tables/tab01 and tab01 table.py,
           numbers/build_numbers.py                        numbers/numbers.tex (every \val{key} number)
@@ -170,8 +170,8 @@ Plot and table scripts are meant to read results keys only. Four folders (five s
 | Folder | What the script computes | Why it was left |
 |---|---|---|
 | `figures/fig05_endpoints_architecture` | Reads `data/raw` itself and computes values (durations, drain share, accuracy, rated-power arithmetic); none is drawn now, they go only to its sidecar receipts marked "not drawn" | Moving it into a unit is a large change to a large script; its drawn labels are checked against the SVG by `analyses/endpoints/analysis.py` (`fig5_label_checks`) |
-| `figures/fig03_bytes_per_token` | Group medians (`np.median`) and per-group counts drawn in panel (a) | Moving them would add keys to `lesson2/results.json`; results were kept identical |
-| `figures/fig06_endpoints_modelview` | Selects the CPU curve's largest frontier rate, the system-size note's accelerator counts, and each Sub-A curve's peak for labels | Selections and a unit division on results values |
+| `figures/fig03_bytes_per_token` | Lane medians (`np.median`) and per-lane counts drawn and printed in panel (a), and the large-LLM median in its title | Moving them would add keys to `lesson2/results.json`; results were kept identical |
+| `figures/fig06_endpoints_modelview` | Selects the highest per-user rate on each Sub-A HBM3e frontier, where the panel (d) ratio-of-peaks line ends and the "HBM4 only" shading begins | A selection and a unit division on results values |
 | `tables/tab02_endpoints`, `figures/fig07_endpoints_config` | Assign Acc-1, Acc-2, ... codes by first appearance in the `table2_rows` order | Label construction and sort key; `interactivity/analysis.py` repeats and asserts the rule |
 
 Half-life values printed in Figure 2c are `halflife/results.json` `headline.<suite>.halflife_months`, formatted
@@ -185,12 +185,12 @@ print rounding, and label placement. None changes a stored value. Each folder RE
 
 | Folder | Transform (file:line) |
 |---|---|
-| `figures/fig01_family_tree` | dot area 0.03 pt^2 per result (`plot.py:66`, `:196-202`); Endpoints square area 6.0 pt^2 per curve (`:70`, `:189-195`); key sizes 100 / 1,000 / 10,000 and 10 / 20 hand-typed (`:279`, `:293`); lifelines span min to max date (`:177-181`) |
-| `figures/fig02_lifecycle` | (a) shade = count / max count (`plot_a_heatmap.py:66`, `:117`), final/peak with two decimals (`:125`); (c) x axis cut at 140 months (`plot_c_halflife.py:45`), half-lives rounded to whole months (`:55-57`) |
-| `figures/fig03_bytes_per_token` | group medians and n computed (`plot.py:91-92`, `:94`); labeled cells = `sorted(ratio)[-2:]` (`:108-109`); rounds without Closed datacenter rows dropped (`:134-139`); early rounds collapsed into one hatched slot (`:141-149`); stacked shares (`:180-186`); 4-bit label placement by a 20% threshold (`:187-199`) |
-| `figures/fig04_system_scale` | bin shares and Training share x 100 (`plot.py:64`, `:70`); stacked bars (`:67`); bracket end = last round <= v4.0 (`:47`); label placement from data multiples (`:147-151`) |
-| `figures/fig06_endpoints_modelview` | throughput / 1e3 (`plot.py:82-94`, `:108-115`, `:168`); other submitters gray (`:97-98`, `:104-106`); CPU curve not drawn at linear scale (`:161-162`); CPU ceiling from the largest frontier rate (`:215-228`); panel d interpolated diamonds (`:251-254`); one ratio-of-peaks line per pair (`:262-263`) |
-| `figures/fig07_endpoints_config` | system tokens/s / 1e3 (`plot.py:71`, `:76`); "Acc. used" from `pools_inuse` (`:39`, `:98`); pool cells parsed from `partition` (`:88-90`); change shading against the previous point (`:108`) |
+| `figures/fig01_family_tree` | dot area 0.22 pt^2 per Closed result, diameter floored at 3 pt (`plot.py:72`, `:77`, `:85-87`); Endpoints squares at a fixed 38 pt^2, labeled with their curve counts (`:73`, `:202-206`, `:277-285`); key sizes floor / 100 / 1,000 are legend values (`:314`); lifelines span min to max date (`:191-195`) |
+| `figures/fig02_lifecycle` | (a) shade = count / max count (`plot.py:72`, `:153`), final/peak with two decimals (`:410`), stateful era label = Gen III type name without its prefix (`:309-310`); (c) log x axis 6 to 300 months (`:259`), half-lives rounded to whole months (`:287`), panel title a fixed string (`:520`) |
+| `figures/fig03_bytes_per_token` | lane medians and n computed (`plot.py:134`, `:216`, `:220`); title median computed (`:189`, `:193`); labeled cells = the two highest small-LLM best-vs-best ratios (`:172-175`); rounds without Closed datacenter rows dropped (`:235-240`); early rounds collapsed into one dashed bar (`:242-250`, `:287-289`); stacked shares (`:291-301`) |
+| `figures/fig04_system_scale` | only the >8 tail drawn, bin shares x 100 (`plot.py:63-64`); stacked bars (`:125-128`); shaded rows and divider end at the last round <= v4.0 (`:52`, `:80-81`); bracket at fixed rows (`:129-133`); at-most-8 share printed as a min to max range (`:145-149`); "Median ≤8" a fixed string (`:209-212`) |
+| `figures/fig06_endpoints_modelview` | throughput / 1e3 (`plot.py:91`, `:97`); other submitters gray (`:85-90`); CPU curve not drawn (`:84`); panel d interpolated diamonds (`:124-133`); one ratio-of-peaks line per pair, ending at the HBM3e curve's highest rate (`:144-148`, `:278-283`); "HBM4 only" shading past that rate (`:285`) |
+| `figures/fig07_endpoints_config` | system tokens/s / 1e3 (`plot.py:84`); "Acc. used (trays)" and marker style from `pools_inuse` (`:49`, `:90`, `:95`); pool cells parsed from `partition` (`:76-78`); bold text and a rule where a value differs from the previous point (`:163`, `:171-180`); worker layout changes counted in the panel (b) title (`:96-97`, `:197-199`) |
 | `tables/tab02_endpoints` | Acc-k sort key (`table.py:31-37`); row order (`:88-89`); cohort, platform, and Load codes (`:91-96`) |
 | `tables/tab01_generations` | thousands separators (`table.py:57-58`); one-decimal shares (`:61-62`); "<0.1%" below 0.05% (`:108-110`); context range as min to max and rounded turns per session (`:131-133`) |
 
