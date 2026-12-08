@@ -11,14 +11,14 @@
 \begin{figure}[t]
   \centering
   \includegraphics[width=0.9\columnwidth]{artifact/figures/fig04_system_scale/fig4_system_scale.pdf}
-  \caption{The median Inference system never grew past one eight-accelerator server, while the largest reached \val{inf-max-system-accelerators} accelerators in v6.1. (a)~Share of Closed datacenter Inference systems by size at each release date, counting each submitter's system name once per round at its largest configuration. Every system was a single node through v4.0 (shaded span and bracket), and multi-node systems appear from v4.1 (dotted line). (b)~Median (blue) and largest (red) accelerators per Inference system, on a log axis. CPU-only systems are excluded.}
+  \caption{The median Inference system never grew past one eight-accelerator server, while the largest reached \val{inf-max-system-accelerators} accelerators in v6.1. Rows are rounds, each with its number of systems ($n$), counting each submitter's system name once per round at its largest configuration. (a)~Share of Closed datacenter Inference systems with more than eight accelerators. Every system was a single node through v4.0 (shaded rows and bracket), and multi-node systems appear from v4.1 (dotted line). (b)~Median (blue squares) and largest (red dots) accelerators per Inference system, on a log axis. CPU-only systems are excluded.}
 % source: artifact/analyses/lesson3/ median_system_range_v07_v61, artifact/analyses/lesson3/ system_bins_by_round, artifact/analyses/lesson3/ trn_systems_by_round, artifact/analyses/lesson3/ first_multinode_round, artifact/analyses/lesson3/ max_system_values
   \label{fig:scale}
 \end{figure}
 \begin{figure}[t]
   \centering
   \includegraphics[width=\columnwidth]{artifact/figures/fig05_endpoints_architecture/fig5_endpoints_architecture.pdf}
-  \caption{Endpoints times the whole service from a client outside it, where Inference timed the work from a load generator inside the system under test. Left, LoadGen runs inside the system under test and issues queries from host memory, except in the Network division (v2.1 to v4.0), where a separate LoadGen node timed requests over the network. Right, the Endpoints client sends each turn over HTTP and receives streamed tokens, so the router, the KV cache tiers, and any network hop fall inside the timed path. Dashed boxes mark where each timer runs.}
+  \caption{Endpoints times the whole service from a client outside it, where Inference timed the work from a load generator inside the system under test. (a)~LoadGen runs inside the system under test and issues queries from host memory, except in the Network division (v2.1 to v4.0), where a separate LoadGen node timed requests over the network. (b)~The Endpoints client sends each turn over HTTP and receives streamed tokens, so the router, the KV cache tiers, and any network hop fall inside the timed path. Dashed boxes mark where each timer runs, and shaded regions mark what it times.}
   \label{fig:endpoints-arch}
 \end{figure}
 

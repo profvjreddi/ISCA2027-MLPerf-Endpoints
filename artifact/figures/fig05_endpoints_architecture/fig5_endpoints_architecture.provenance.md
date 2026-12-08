@@ -35,10 +35,10 @@
   - `data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.1/results/HPE_Cray_XD670_(8x_H200-SXM-141GB,_vLLM)/deepseek-v4_1-flash/r64/accuracy_results.json` (commit `2c114431cf82db291b7af134a6a685cfa9c15d79`, SHA-256 `86e27f7d448358004311ed94a1dc6b47a0a4a51fc23607f401d2271eb8c6bd04`)
   - `data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.1/results/HPE_Cray_XD670_(8x_H200-SXM-141GB,_vLLM)/system_power.json` (commit `2c114431cf82db291b7af134a6a685cfa9c15d79`, SHA-256 `d5692a9c938f26b1ba0306e8b6635bd778b665b7ef85eeb96f6021c6fddf9778`)
 - **Output Artifacts and SHA-256 Hashes:**
-  - `artifact/figures/fig05_endpoints_architecture/fig5_endpoints_architecture.pdf` (SHA-256 `2749dbed1a15cc7606f2a4d521f7984b3f3fd1dc98226ecd36afc3dca581f8d9`)
-  - `artifact/figures/fig05_endpoints_architecture/fig5_endpoints_architecture.svg` (SHA-256 `7cef81900d54a419c744e20a928699c721ea5a62e1433d51f1adb67ac8ff7c8e`)
-  - `artifact/figures/fig05_endpoints_architecture/fig5_endpoints_architecture.png` (SHA-256 `61ead031a9f2ff35cc69318a54322d54a8a7e57a29a74f329f7b9176a2cbb5bb`)
-  - `artifact/figures/fig05_endpoints_architecture/fig5_endpoints_architecture.provenance.yml` (SHA-256 `aae981fd2eebdc1534dbe8705286f22060468764669bd175f01958c43b3ec759`)
+  - `artifact/figures/fig05_endpoints_architecture/fig5_endpoints_architecture.pdf` (SHA-256 `069d69891b0199b5ed7a512afd694ba42587ba59beef867ec5b4c8d527f331e9`)
+  - `artifact/figures/fig05_endpoints_architecture/fig5_endpoints_architecture.svg` (SHA-256 `75619e445b6d840d7866865bcc5c882b455ea9c0b92392bb9f18278fcdff6c80`)
+  - `artifact/figures/fig05_endpoints_architecture/fig5_endpoints_architecture.png` (SHA-256 `381cd3bcd73d9c9254b5cbc0cd4f8ecdd80ed00a8dfc8184a2e2631c75e72be9`)
+  - `artifact/figures/fig05_endpoints_architecture/fig5_endpoints_architecture.provenance.yml` (SHA-256 `2d892aba2c6afb96b8f5a1af5ea0a7c7dc76a8eb3c680be7b1afed3ceb8cc776`)
 
 ### 2. Cohort Filters and Exclusions
 - **Division Gate:** `Standardized` `Client-on-Prem` (`CoP`) division (`endpoints_rules.md` §2.9.5, §4.3, §4.5, §5.3) and `2026-11-C1` `agentic_combined` `r1024` submission.

@@ -98,7 +98,7 @@ Both groupings:
    to match the quoted rule exactly. No number changed.
 4. the paper now names a generation by its workload type and an era by time (suites_state
    METHOD.md). Keys added, none changed: `type_definitions` (family type from suites_state `entrants_by_suite`;
-   names Gen I Predictive, Gen II Generative, Gen III Stateful agentic), `era_rounds` (Inference rounds per era from
+   names Gen I Predictive, Gen II Generative, Gen III Agentic), `era_rounds` (Inference rounds per era from
    suites_state `era_boundaries`; predictive v0.7 to v3.0, generative v3.1 to v6.0, stateful v6.1),
    `closed_dc_rows_by_type`, `closed_dc_rows_by_type_and_era`, `representative_by_type`, `ge72_by_type`,
    `ge72_by_type_and_era`, `sens_ge72_by_type_positive_acc`, `precision_by_type` (per-row classes from the

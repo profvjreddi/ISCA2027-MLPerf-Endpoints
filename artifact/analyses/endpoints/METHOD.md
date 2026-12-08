@@ -199,35 +199,29 @@ complete, not a selected subset [`rules_sections_marked_tentative`,
 
 ## Fig. 5 (architecture) label audit
 
-`figures/fig5_endpoints_architecture` was made by `artifact/figures/fig05_endpoints_architecture/plot.py`, outside this
-unit. Its panel (b) values reproduce from raw [`fig5_label_checks`]: 4.31 h timed, 129,730
-timed turns, 5.32 h and 163,224 turns in the full run, inline score 0.5313, drain 33,494 turns
-(20.5%). The durations the panel prints come from keys too: the timed window
-[`fig5_label_checks.krai_r1024_timed_s`, from `duration_ns`, printed in hours as 4.31 h] and the drain
+`figures/fig05_endpoints_architecture` is made by `artifact/figures/fig05_endpoints_architecture/plot.py`, outside this
+unit. The figure is two stacked schematic panels, (a) MLPerf Inference with the timer inside one server and
+(b) MLPerf Endpoints with the timer at the external load client, and it prints no number. This unit reads
+the figure's SVG and checks its text [`fig5_label_checks`]: every panel label is present, the
+points-per-curve label is absent, and no en or em dash appears.
+
+The script also parses a C = 1,024 run from raw and keeps the values as sidecar receipts, marked "not
+drawn". They reproduce from raw here [`fig5_label_checks`]: 4.31 h timed, 129,730 timed turns, 5.32 h
+and 163,224 turns in the full run, inline score 0.5313, drain 33,494 turns (20.5%). The timed window is
+[`fig5_label_checks.krai_r1024_timed_s`, from `duration_ns`] and the drain
 [`fig5_label_checks.krai_r1024_drain_s`, full-run `duration_s` in `accuracy_results.json` minus the
-timed window, printed as 1.00 h]. redrew panel (b) to print hours, the drain share, and the
-accuracy as text; the audit (2026-11-24) moved the label check from the earlier seconds
-strings to these. The point's configuration, which the caption ("eight-accelerator server", "concurrency
-of 1,024") and the panel (b) axis label ("8-acc. HBM3e server, C=1,024") state, is read from the
-point's own files and is declared, not measured: `point.yaml` `concurrency` = 1,024
-[`krai_r1024_concurrency`]; `system_desc.json` gives one node with 8 accelerators of HBM3e memory
-[`krai_r1024_nodes`, `krai_r1024_total_accelerators`, `krai_r1024_accelerator_memory_type`].
-Earlier, `svg_r1024_labels_present` confirmed the axis label, both duration labels, the drain-share label, and the accuracy label in the SVG text equal the
-strings rebuilt from these keys. Panel (b) is now cut, so the check is now
-`svg_r1024_labels_absent_panel_b_cut` (each of those strings is absent from the SVG); the values above
-stay as keys and the text cites the drain share from `session_workload`. The figure script itself still writes the concurrency as the
-literal `1 << 10` and the accelerator count as the literal "8-acc."; the check above is what ties
-those labels to raw, and moving the script to read `point.yaml` and `system_desc.json` is left to
-the script's owner. Panel (a) was revised outside this unit: the "R1 Rolling two-week submission cohorts"
-banner, which had no support in the raw rules, README or repository README
-[`fig5_label_checks.two_week_cohort_in_raw` = false], is gone, and the "(7-16 load points)" note
-now sits on the client box, where the sweep belongs. One defect remains (non-blocking, owned by
-the figure script): the R2 box "Session tags (per query / per conversation)" merges two
-mechanisms, the salt (per trajectory repeat and per conversation) and the session-ID header (per
-conversation). The prose keeps them separate. The panel also draws client and server on
-separate hosts, while 62 of 137 points used a loopback address; the prose states the loopback
-count beside the boundary claim. The section cites panel (a) four times (the network boundary, R1 rolling cohorts, R2
-session routing, R3 rated power) and panel (b) once (the drain share).
+timed window]. The point's configuration is read from the point's own files and is declared, not
+measured: `point.yaml` `concurrency` = 1,024 [`krai_r1024_concurrency`]; `system_desc.json` gives one
+node with 8 accelerators of HBM3e memory [`krai_r1024_nodes`, `krai_r1024_total_accelerators`,
+`krai_r1024_accelerator_memory_type`]. The label strings built from these keys (configuration,
+durations, drain share, accuracy) are checked to be absent from the SVG
+[`fig5_label_checks.svg_r1024_labels_absent_panel_b_cut`]; the text cites the drain share from
+`session_workload`.
+
+A two-week submission cohort has no support in the raw rules, README or repository README
+[`fig5_label_checks.two_week_cohort_in_raw` = false], and the figure does not mention one. Panel (b)
+draws the load client and the service as separate boxes, while 62 of 137 points used a loopback
+address; the prose states the loopback count beside the boundary claim.
 
 ## Memory-use fields (added 2026-11-21, must-fix pass)
 

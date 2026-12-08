@@ -2,14 +2,14 @@
 folder: artifact/figures/fig02_lifecycle
 generated_by: artifact/common/provenance.py, when each script below runs (do not edit by hand)
 records:
-- paper_label: fig:lifecycle (a)
+- paper_label: fig:lifecycle
   script:
-    path: artifact/figures/fig02_lifecycle/plot_a_heatmap.py
-    sha256: aadb865121c1af73c120a1e47921a5a687d8113156ce53822753b13cfbe01a3c
-  command: cd artifact/figures/fig02_lifecycle && python3 plot_a_heatmap.py
-  generated_utc: '2026-12-06T17:26:33+00:00'
+    path: artifact/figures/fig02_lifecycle/plot.py
+    sha256: d75b0ad33e5d578c84ba827648631a1109e8f791b46b2a8c6a043448de4ff975
+  command: cd artifact/figures/fig02_lifecycle && python3 plot.py
+  generated_utc: '2026-12-08T13:17:17+00:00'
   git:
-    commit: e1c24e6891b690db6c93fe3f1b72a2549242aa4a
+    commit: dcb4100c4406fc8b5f121b6cfeb1abb8bc38ccfb
     dirty: true
   python: 3.14.3
   packages:
@@ -26,15 +26,27 @@ records:
     keys_read:
     - era_rounds
     - type_definitions
+  - unit: halflife
+    path: artifact/analyses/halflife/results.json
+    sha256: e21aa0e2c9ccd5c4ebf35ce410224cb0304bb139d70ecca9ae043a047ed0b8b1
+    keys_read:
+    - headline
+    - survival_series
   - unit: lesson1
     path: artifact/analyses/lesson1/results.json
     sha256: 610743defc0abcb77f711e651dc58a2203c959213d0997b3446e098667711a2a
     keys_read:
+    - coverage_by_round
     - family_order
     - family_public_names
     - inf_rounds
     - lifecycle
     - submitters_matrix
+  - unit: suites_state
+    path: artifact/analyses/suites_state/results.json
+    sha256: 30c33526f10dc67f103a86803bd9c41efa185b0205ef1f38e3dc49d55e4cd2e6
+    keys_read:
+    - era_boundaries
   analysis_units:
   - unit: generations
     via: script reads artifact/analyses/generations/results.json
@@ -13117,106 +13129,8 @@ records:
     read_by:
     - suites_state
   outputs:
-  - path: artifact/figures/fig02_lifecycle/fig_model_heatmap.pdf
-    sha256: 9b68cc1338021c017b314fe8fa8c44cfe0fc8ff499a5cc283b415d7ea0957c2f
-  - path: artifact/figures/fig02_lifecycle/fig_model_heatmap.png
-    sha256: 2dc77e1e7bc489add5f71d321c9b5e726d6d0bf4b00a93740d05961ae9c9da99
-  drift: []
-- paper_label: fig:lifecycle (b)
-  script:
-    path: artifact/figures/fig02_lifecycle/plot_b_coverage.py
-    sha256: d6126017877afaa37d05f1bdf4ac518469c7e4b28f51208a36087fc2001227b4
-  command: cd artifact/figures/fig02_lifecycle && python3 plot_b_coverage.py
-  generated_utc: '2026-12-06T17:26:35+00:00'
-  git:
-    commit: e1c24e6891b690db6c93fe3f1b72a2549242aa4a
-    dirty: true
-  python: 3.14.3
-  packages:
-    numpy: 2.5.3
-    pandas: 3.0.5
-    scipy: 1.17.1
-    matplotlib: 3.11.1
-    PyYAML: 6.0.3
-    Pillow: 12.2.0
-  results_read:
-  - unit: lesson1
-    path: artifact/analyses/lesson1/results.json
-    sha256: 610743defc0abcb77f711e651dc58a2203c959213d0997b3446e098667711a2a
-    keys_read:
-    - coverage_by_round
-    - inf_rounds
-  analysis_units:
-  - unit: lesson1
-    via: script reads artifact/analyses/lesson1/results.json
-    ledger: artifact/analyses/lesson1/inputs.json
-    ledger_sha256: 7c3645f195d4f104631a8fc478735dd22101b6901e083e8757966cf65182129e
-  raw_inputs_count: 2
-  raw_inputs:
-  - path: data/raw/inference/mlperf_inference_all_14_rounds_public.csv.gz
-    sha256: 0e78368a20df560353c3ecdd3c0c135d1f4fe91dd39cca17aa0c50ed905a162e
-    read_by:
-    - lesson1
-  - path: data/raw/training/mlperf_training_all_versions.csv
-    sha256: d2f9a771f8294f8d1961838c67863a340a0c638c6a9691de961db14d4754cf04
-    read_by:
-    - lesson1
-  outputs:
-  - path: artifact/figures/fig02_lifecycle/fig_suite_coverage.pdf
-    sha256: f699f732a1f629c56c48a34e3622cb5d62b3c1561f3c0f2e5a7fffd240b71df5
-  - path: artifact/figures/fig02_lifecycle/fig_suite_coverage.png
-    sha256: 0ecd605bc352357b2f269dfc47060eee4db355dcdafeba921fd37b2b8425416f
-  drift: []
-- paper_label: fig:lifecycle (c)
-  script:
-    path: artifact/figures/fig02_lifecycle/plot_c_halflife.py
-    sha256: 73d3ee0fc755e8c40d0e516e33d7ccfa3a1b111acbfd5719d09e46576d1b9da8
-  command: cd artifact/figures/fig02_lifecycle && python3 plot_c_halflife.py
-  generated_utc: '2026-12-06T17:26:38+00:00'
-  git:
-    commit: e1c24e6891b690db6c93fe3f1b72a2549242aa4a
-    dirty: true
-  python: 3.14.3
-  packages:
-    numpy: 2.5.3
-    pandas: 3.0.5
-    scipy: 1.17.1
-    matplotlib: 3.11.1
-    PyYAML: 6.0.3
-    Pillow: 12.2.0
-  results_read:
-  - unit: halflife
-    path: artifact/analyses/halflife/results.json
-    sha256: e21aa0e2c9ccd5c4ebf35ce410224cb0304bb139d70ecca9ae043a047ed0b8b1
-    keys_read:
-    - headline
-    - survival_series
-  analysis_units:
-  - unit: halflife
-    via: script reads artifact/analyses/halflife/results.json
-    ledger: artifact/analyses/halflife/inputs.json
-    ledger_sha256: e5edf2ddeeb1f04fb1d6a5f3e95ef9d5dfee63a8b296a4f6fc42b23abe3e5b20
-  raw_inputs_count: 4
-  raw_inputs:
-  - path: data/raw/inference/inference_README.md
-    sha256: 45395059630616f2f414679a4bc44307c09be80aa090cd6d12acab6070dd20b4
-    read_by:
-    - halflife
-  - path: data/raw/inference/mlperf_inference_all_14_rounds_public.csv.gz
-    sha256: 0e78368a20df560353c3ecdd3c0c135d1f4fe91dd39cca17aa0c50ed905a162e
-    read_by:
-    - halflife
-  - path: data/raw/spec_cpu/spec_cpu_suites_1989_2026.json
-    sha256: 7ed4d5e4a4c4466c4216320da064877f6baae038a17f7a13c9196bea7e264d10
-    read_by:
-    - halflife
-  - path: data/raw/training/mlperf_training_all_versions.csv
-    sha256: d2f9a771f8294f8d1961838c67863a340a0c638c6a9691de961db14d4754cf04
-    read_by:
-    - halflife
-  outputs:
-  - path: artifact/figures/fig02_lifecycle/fig_halflife.pdf
-    sha256: a3bc4cda0385986af4b52e075e20900f112c6292d417d5cba05f8181bf90af07
-  - path: artifact/figures/fig02_lifecycle/fig_halflife.png
-    sha256: d41c957695604ef869fa63542373c55963b809bed514aedcfb6594b25a52dee4
+  - path: artifact/figures/fig02_lifecycle/fig_lifecycle.pdf
+    sha256: 4c40166372e69c151b0a274eea75c6466133db53294314ad47983e740ef3c9c1
+  - path: artifact/figures/fig02_lifecycle/fig_lifecycle.png
+    sha256: b12f4922f00177b0fa5c058735a507f290bd8ce7dc9b7a429a90ef66e563a841
   drift: []
