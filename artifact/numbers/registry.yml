@@ -803,6 +803,34 @@
   unit: findings-curves
   path: 'e2_prefill_lo_hi.value.gptoss_hi[0]'
   what: prefill accelerators at the highest load on the GPT-OSS-120B curves
+- key: dsr1-decode-acc
+  unit: findings-curves
+  path: e2_dsr1_decode_lo_hi.value.decode_accelerators
+  what: decode accelerators at both ends of the v1.0 DeepSeek-R1 curve
+- key: dsr1-decode-lo-workers
+  unit: findings-curves
+  path: e2_dsr1_decode_lo_hi.value.lo_workers
+  what: decode workers at the lowest load, v1.0 DeepSeek-R1
+- key: dsr1-decode-lo-size
+  unit: findings-curves
+  path: e2_dsr1_decode_lo_hi.value.lo_worker_size
+  what: accelerators per decode worker at the lowest load, v1.0 DeepSeek-R1
+- key: dsr1-decode-lo-conc
+  unit: findings-curves
+  path: e2_dsr1_decode_lo_hi.value.lo_concurrency
+  what: lowest concurrency, v1.0 DeepSeek-R1 curve
+- key: dsr1-decode-hi-workers
+  unit: findings-curves
+  path: e2_dsr1_decode_lo_hi.value.hi_workers
+  what: decode workers at the highest load, v1.0 DeepSeek-R1
+- key: dsr1-decode-hi-size
+  unit: findings-curves
+  path: e2_dsr1_decode_lo_hi.value.hi_worker_size
+  what: accelerators per decode worker at the highest load, v1.0 DeepSeek-R1
+- key: dsr1-decode-hi-conc
+  unit: findings-curves
+  path: e2_dsr1_decode_lo_hi.value.hi_concurrency
+  what: highest concurrency, v1.0 DeepSeek-R1 curve
 - key: drafter-curves
   unit: findings-curves
   path: e2_drafter_lo_hi_v10.value.n

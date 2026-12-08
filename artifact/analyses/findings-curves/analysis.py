@@ -492,6 +492,21 @@ put("e2_prefill_lo_hi", {"n": len(pre_rows),
     note="declared prefill accelerators (workers x accelerators per worker) at the lowest- and highest-concurrency "
          "point of each curve declaring a prefill pool at both ends, v0.7 and v1.0")
 
+# Decode layout at the two ends of the v1.0 DeepSeek-R1 curve (issue #5): same decode accelerators, different
+# worker count and size. Parsed from the declared partition strings ("decode 1×DEP64", "decode 4×DEP16").
+def _decode(part):
+    m = re.search(r"decode\s+(\d+)\s*[x×]\s*(?:DEP)?(\d+)", str(part))
+    return (int(m.group(1)), int(m.group(2))) if m else None
+_ds = [cid for cid, P in curves.items() if P[0]["release"] == "v1.0" and "deepseek-r1" in cid]
+assert len(_ds) == 1, _ds
+_P = curves[_ds[0]]
+(_wl, _sl), (_wh, _sh) = _decode(_P[0]["partition"]), _decode(_P[-1]["partition"])
+assert _wl * _sl == _wh * _sh and (_wl, _sl) != (_wh, _sh)
+put("e2_dsr1_decode_lo_hi", {"curve": _ds[0], "decode_accelerators": _wl * _sl,
+                             "lo_concurrency": _P[0]["concurrency"], "lo_workers": _wl, "lo_worker_size": _sl,
+                             "hi_concurrency": _P[-1]["concurrency"], "hi_workers": _wh, "hi_worker_size": _sh},
+    "count", note="declared decode partition at the lowest- and highest-concurrency points of the v1.0 DeepSeek-R1 curve")
+
 # Drafter length at the lowest and highest load point, on v1.0 curves whose every point declares one
 # (point.yaml is authoritative, as for e2_drafter_len_varies_v10).
 dr_rows = []
