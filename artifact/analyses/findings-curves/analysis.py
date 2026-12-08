@@ -476,37 +476,28 @@ for rel in ("v0.7", "v1.0"):
     for r in lohi[rel]:
         a, b = _prefill_acc(r["partition_lo"]), _prefill_acc(r["partition_hi"])
         if r["declared"] and a is not None and b is not None:
-            pre_rows.append({"release": rel, "curve": r["curve"], "prefill_acc_lo": a, "prefill_acc_hi": b})
+            pre_rows.append({"release": rel, "curve": r["curve"], "prefill_acc_lo": a, "prefill_acc_hi": b,
+                             "source": r["source"]})
+# Sub-B src/ documents describe a GKE port of the recipe and are not shown to be the configuration of the
+# published runs (METHOD.md, e2_subB_src_cluster_run_status), so they are listed but not counted.
+pre_excluded = [r for r in pre_rows if str(r["source"]).startswith("src/")]
+pre_rows = [r for r in pre_rows if not str(r["source"]).startswith("src/")]
 kimi_pre = [r for r in pre_rows if r["release"] == "v1.0" and "kimi-k3" in r["curve"]]
 assert len({(r["prefill_acc_lo"], r["prefill_acc_hi"]) for r in kimi_pre}) == 1, kimi_pre
 gpt_pre = [r for r in pre_rows if "gpt-oss-120b" in r["curve"]]
+assert len(gpt_pre) == 1, gpt_pre
 assert sum(r["prefill_acc_hi"] < r["prefill_acc_lo"] for r in pre_rows) == 0, "text says prefill never shrank"
 put("e2_prefill_lo_hi", {"n": len(pre_rows),
                          "grew": sum(r["prefill_acc_hi"] > r["prefill_acc_lo"] for r in pre_rows),
                          "shrank": sum(r["prefill_acc_hi"] < r["prefill_acc_lo"] for r in pre_rows),
                          "kimi_v10_curves": len(kimi_pre), "kimi_lo": kimi_pre[0]["prefill_acc_lo"],
                          "kimi_hi": kimi_pre[0]["prefill_acc_hi"],
-                         "gptoss_hi": sorted({r["prefill_acc_hi"] for r in gpt_pre}),
-                         "gptoss_lo": sorted({r["prefill_acc_lo"] for r in gpt_pre}),
-                         "rows": pre_rows}, "count",
+                         "gptoss_release": gpt_pre[0]["release"],
+                         "gptoss_lo": gpt_pre[0]["prefill_acc_lo"], "gptoss_hi": gpt_pre[0]["prefill_acc_hi"],
+                         "rows": pre_rows, "excluded_src_document_rows": pre_excluded}, "count",
     note="declared prefill accelerators (workers x accelerators per worker) at the lowest- and highest-concurrency "
-         "point of each curve declaring a prefill pool at both ends, v0.7 and v1.0")
-
-# Decode layout at the two ends of the v1.0 DeepSeek-R1 curve (issue #5): same decode accelerators, different
-# worker count and size. Parsed from the declared partition strings ("decode 1×DEP64", "decode 4×DEP16").
-def _decode(part):
-    m = re.search(r"decode\s+(\d+)\s*[x×]\s*(?:DEP)?(\d+)", str(part))
-    return (int(m.group(1)), int(m.group(2))) if m else None
-_ds = [cid for cid, P in curves.items() if P[0]["release"] == "v1.0" and "deepseek-r1" in cid]
-assert len(_ds) == 1, _ds
-_P = curves[_ds[0]]
-(_wl, _sl), (_wh, _sh) = _decode(_P[0]["partition"]), _decode(_P[-1]["partition"])
-assert _wl * _sl == _wh * _sh and (_wl, _sl) != (_wh, _sh)
-assert _wl == 1, "V-C text says one decode worker at the lowest load"
-put("e2_dsr1_decode_lo_hi", {"curve": _ds[0], "decode_accelerators": _wl * _sl,
-                             "lo_concurrency": _P[0]["concurrency"], "lo_workers": _wl, "lo_worker_size": _sl,
-                             "hi_concurrency": _P[-1]["concurrency"], "hi_workers": _wh, "hi_worker_size": _sh},
-    "count", note="declared decode partition at the lowest- and highest-concurrency points of the v1.0 DeepSeek-R1 curve")
+         "point of each curve declaring a prefill pool at both ends in its per-point records, v0.7 and v1.0; "
+         "Sub-B src/ README and recipe partitions are excluded (not shown to be the run configuration)")
 
 # Drafter length at the lowest and highest load point, on v1.0 curves whose every point declares one
 # (point.yaml is authoritative, as for e2_drafter_len_varies_v10).
