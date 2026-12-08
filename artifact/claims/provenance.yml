@@ -5,11 +5,11 @@ meta:
     (each match names its transform); paragraph pointers first, then every key of the units the file cites
   claims: 73
   numbers: 265
-  numbers_matched_in_paragraph_pointers: 18
-  numbers_matched_in_file_units: 0
+  numbers_matched_in_paragraph_pointers: 14
+  numbers_matched_in_file_units: 4
   numbers_unmatched_discriminating: 0
   numbers_from_registry: 247
-  numbers_from_registry_unit_not_in_paragraph_pointers: 5
+  numbers_from_registry_unit_not_in_paragraph_pointers: 7
   macros_undefined: 0
 units:
   corpus:
@@ -19567,31 +19567,6 @@ claims:
 - id: sec2_corpus:p13
   file: sections/sec2_corpus.tex
   line: 95
-  text: Alongside those disclosures, Inference makes results comparable with one measurement design, set in 2019. The Closed
-    division fixes the reference model, dataset, accuracy target, and latency bounds and changes them only between rounds.
-    The load generator (LoadGen), a library linked into the server under test, issues queries from host memory, timestamps
-    replies, and computes the metric~, so the clo
-  numbers:
-  - printed: '2'
-    unit: spread
-    key: groups_k_ge2.filter(text)
-    value: 2.0
-    transform: none
-    match_scope: paragraph
-    non_discriminating: true
-  citations:
-  - mlcommons2026inferencerules
-  - reddi2020mlperfinference
-  - tschand2025mlperfpower
-  source_files: []
-  evidence_pointers:
-  - spread/spread_all.ratio_median
-  - spread/within_org_spread.power_rows_removed.ratio_median
-  - spread/spread_all_ratio_median_ci95
-  - spread/groups_k_ge2
-- id: sec3_lesson1:p3
-  file: sections/sec3_lesson1.tex
-  line: 20
   text: \begin{figure*}[t] \centering \includegraphics[width=0.9\textwidth]{artifact/figures/fig03_bytes_per_token/fig3_bytes_per_token.pdf}
     \caption{Large LLMs ran a median 1.18$\times$ faster per accelerator on the part with more and faster HBM at matched rated
     compute, and 4-bit weights took over by v6.1. (a)~Throughput of the larger-memory part (1.43$\times$ the HBM bandwidth,
@@ -19629,9 +19604,34 @@ claims:
   - lesson2/early_rounds_without_precision
   - lesson2/capacity_ratio
   - lesson2/bvb_large_llm.median
-- id: sec3_lesson1:p6
+- id: sec2_corpus:p14
+  file: sections/sec2_corpus.tex
+  line: 103
+  text: Alongside those disclosures, Inference makes results comparable with one measurement design, set in 2019. The Closed
+    division fixes the reference model, dataset, accuracy target, and latency bounds and changes them only between rounds.
+    The load generator (LoadGen), a library linked into the server under test, issues queries from host memory, timestamps
+    replies, and computes the metric~, so the clo
+  numbers:
+  - printed: '2'
+    unit: spread
+    key: groups_k_ge2.filter(text)
+    value: 2.0
+    transform: none
+    match_scope: paragraph
+    non_discriminating: true
+  citations:
+  - mlcommons2026inferencerules
+  - reddi2020mlperfinference
+  - tschand2025mlperfpower
+  source_files: []
+  evidence_pointers:
+  - spread/spread_all.ratio_median
+  - spread/within_org_spread.power_rows_removed.ratio_median
+  - spread/spread_all_ratio_median_ci95
+  - spread/groups_k_ge2
+- id: sec3_lesson1:p5
   file: sections/sec3_lesson1.tex
-  line: 33
+  line: 25
   text: Closed datacenter Inference has a model half-life of 29~months, marked by the dot on its blue line in Figure~c where
     the share first falls below one half, counting a model as measured until the round after its last result. A bootstrap
     over workloads puts its 95\% confidence interval at 23 to 43~months, and two alternative counting rules both give 24~months.
@@ -19682,9 +19682,9 @@ claims:
   - halflife/headline
   - halflife/spec_summary
   - generations/turnover_24_months_by_type
-- id: sec3_lesson1:p7
+- id: sec3_lesson1:p6
   file: sections/sec3_lesson1.tex
-  line: 36
+  line: 28
   text: To put this pace in perspective, we apply the same measure to SPEC and TPC, and each renews more slowly than MLPerf.
     SPEC CPU, which renews by replacing its whole suite, has a half-life of 107~months, the interval between its two latest
     releases. SPEC's other benchmarks, from Java, storage, and HPC to power and cloud, renew one workload at a time and have
@@ -19781,9 +19781,9 @@ claims:
   - artifact/sources/benchmark_renewal/
   evidence_pointers:
   - halflife/headline.spec_family
-- id: sec3_lesson1:p8
+- id: sec3_lesson1:p7
   file: sections/sec3_lesson1.tex
-  line: 39
+  line: 31
   text: In Closed datacenter Inference, the predictive and generative generations show no statistically distinguishable difference
     in renewal pace in the small samples so far, and Gen~III is still too new to measure. Counting a model as measured until
     the round after its last result, 7 of 8 predictive workloads and 3 of 4 generative ones were still measured 24~months
@@ -19872,9 +19872,9 @@ claims:
   - generations/turnover_24_months_by_type_in_force
   - lesson1/retired_median_final_over_peak
   - generations/turnover_24_months_by_type
-- id: sec3_lesson1:p9
+- id: sec3_lesson1:p8
   file: sections/sec3_lesson1.tex
-  line: 47
+  line: 39
   text: Coverage fell as the mix of submitters changed. Mean coverage, the share of offered families that a Closed submitter
     ran (leaving out results filed as both datacenter and edge), held at 0.65 or more through v5.0 and fell to 0.41 in v5.1
     (Figure~b), though the suite offered 10 families in v5.0 and 10 in v5.1. Most of the drop came from the 12 submitters
@@ -21306,10 +21306,10 @@ claims:
 - id: sec5b_findings:p1
   file: sections/sec5b_findings.tex
   line: 6
-  text: \begin{figure*}[t] \centering \includegraphics[width=0.95\textwidth]{artifact/figures/fig07_endpoints_config/fig_endpoints_config.pdf}
-    \caption{A published curve changes its configuration from one load point to the next. The curve is Sub-A's HBM4 Kimi K3
-    curve of Figure~c, 13 load points on 48 provisioned accelerators. (a)~Throughput at each point, unconnected because each
-    point declares its own c
+  text: '\begin{figure}[t] \centering \includegraphics[width=0.92\columnwidth]{artifact/figures/fig07_endpoints_config/fig_endpoints_config.pdf}
+    \caption{A published curve changes its configuration from one load point to the next. The curve is Sub-A''s HBM4 Kimi
+    K3 curve of Figure~c, 13 load points on 48 provisioned accelerators. (a)~Throughput at each point, unconnected because
+    each point declares its own '
   numbers:
   - printed: '13'
     macro: fig8-points
@@ -21327,22 +21327,6 @@ claims:
     transform: format {}
     match_scope: registry
     unit_in_paragraph_pointers: true
-  - printed: '4'
-    macro: accelerators-per-tray
-    unit: findings-curves
-    key: e2_nodes_are_4acc_trays.value[0]
-    value: 4
-    transform: format {}
-    match_scope: registry
-    unit_in_paragraph_pointers: true
-  - printed: '32'
-    macro: fig8-accelerators-in-use
-    unit: pools_inuse
-    key: fig7_min_in_pools.value
-    value: 32
-    transform: format {}
-    match_scope: registry
-    unit_in_paragraph_pointers: true
   - printed: '8'
     macro: fig8-partition-changes
     unit: findings-curves
@@ -21356,6 +21340,22 @@ claims:
     unit: findings-curves
     key: e2_figb_curve_steps.value
     value: 12
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '32'
+    macro: fig8-accelerators-in-use
+    unit: pools_inuse
+    key: fig7_min_in_pools.value
+    value: 32
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '4'
+    macro: accelerators-per-tray
+    unit: findings-curves
+    key: e2_nodes_are_4acc_trays.value[0]
+    value: 4
     transform: format {}
     match_scope: registry
     unit_in_paragraph_pointers: true
@@ -21506,10 +21506,10 @@ claims:
 - id: sec5b_findings:p4
   file: sections/sec5b_findings.tex
   line: 24
-  text: The records also show how much of the provisioned system each point puts to work. Nine of the 13 points in Figure~,
+  text: 'The records also show how much of the provisioned system each point puts to work. Nine of the 13 points in Figure~,
     including the three with the highest throughput, each run one prefill and decode deployment on 32 of the 48 provisioned
-    accelerators (bottom row). The rules count only the engaged trays in each point's rating, 8 of 12 here, so these points
-    are compared on the capacity they use. Acros
+    accelerators (red band in Figure~b). The rules count only the engaged trays in each point''s rating, 8 of 12 here, so
+    these points are compared on the capacity they '
   numbers:
   - printed: '13'
     macro: fig8-points
@@ -21898,7 +21898,61 @@ claims:
   - session_workload/drain_bias_throughput
 - id: sec6_discussion:p3
   file: sections/sec6_discussion.tex
-  line: 7
+  line: 6
+  text: '\begin{table}[t] \caption{What Endpoints v1.0 does for each lesson, and what remains open.} \footnotesize \setlength{\tabcolsep}{3pt}
+    \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.13\columnwidth}>{\raggedright\arraybackslash}p{0.36\columnwidth}>{\raggedright\arraybackslash}p{0.45\columnwidth}@{}}
+    \toprule Lesson & Endpoints v1.0 & Open gap and recommendation \\ \midrule 1 Renewal & Rolling '
+  numbers:
+  - printed: '1.32'
+    macro: overlay-largest-max-fold
+    unit: interactivity
+    key: overlays.value["Sub-A | Acc-1 | largest MoE | C0  vs  Sub-B | Acc-1 | largest MoE | C0"].max_fold_difference
+    value: 1.3228747115198183
+    transform: 'format {"decimals": 2}'
+    match_scope: registry
+    unit_in_paragraph_pointers: false
+  - printed: '12.5'
+    macro: rating-paths-gap-pct
+    unit: findings-work
+    key: e7_same_tray_ratio_minus_1.value
+    value: 0.12458666666666662
+    transform: 'format {"decimals": 1, "scale": 100}'
+    match_scope: registry
+    unit_in_paragraph_pointers: false
+  - printed: '1'
+    unit: endpoints
+    key: points_by_cohort.2026-11-C1(key)
+    value: 1.0
+    transform: none
+    match_scope: file
+    non_discriminating: true
+  - printed: '2'
+    unit: endpoints
+    key: model_size_sources.DeepSeek-V4.1-Flash.architecture(text)
+    value: 2.0
+    transform: none
+    match_scope: file
+    non_discriminating: true
+  - printed: '3'
+    unit: endpoints
+    key: models[3](text)
+    value: 3.0
+    transform: none
+    match_scope: file
+    non_discriminating: true
+  - printed: '4'
+    unit: endpoints
+    key: curves_by_cohort.2026-11-C1
+    value: 4.0
+    transform: none
+    match_scope: file
+    non_discriminating: true
+  citations: []
+  source_files: []
+  evidence_pointers: []
+- id: sec6_discussion:p4
+  file: sections/sec6_discussion.tex
+  line: 24
   text: A token counts the same whether a small or a large model produced it, even when the two resolve different shares of
     tasks. The separate SWE-bench Verified qualification runs (Section~) are specified to attempt the first 200 tasks of a
     pinned revision, and one submitter's per-task lists show 178 of those tasks coming from one repository. The submitter-reported
@@ -21988,9 +22042,9 @@ claims:
   source_files: []
   evidence_pointers:
   - swebench_provenance/pooled_all_curves_by_model
-- id: sec6_discussion:p4
+- id: sec6_discussion:p5
   file: sections/sec6_discussion.tex
-  line: 12
+  line: 29
   text: Dividing by the capacity behind a result already changes the evidence. Per rated kilowatt, Sub-A's newer platform
     keeps an advantage of about 1.1 times at peak instead of about 1.8 (Section~). The rating covers the trays a point engages,
     and 26 of the 85 v1.0 points that report trays in use run on fewer trays than provisioned (Section~). Reporting both provisioned
@@ -22058,9 +22112,9 @@ claims:
   - interactivity/gen_pairs_range.peak_ratio.min
   - pools_inuse/all_v10_nodes_used_below_provisioned
   - endpoints/point_yaml_model_precision_distinct
-- id: sec6_discussion:p5
+- id: sec6_discussion:p6
   file: sections/sec6_discussion.tex
-  line: 16
+  line: 33
   text: Comparing a rate across releases also requires knowing how each release measured it. The rules make a detected steady-state
     window the official single-turn result, but the reference client ships with detection off, so all 18 single-turn points
     publish the whole-run fallback. A changelog that explains each rule change would make such differences visible, and a
@@ -22080,9 +22134,9 @@ claims:
   evidence_pointers:
   - endpoints/n_single_turn_points
   - rules_changelog/changelog_rows
-- id: sec6_discussion:p6
+- id: sec6_discussion:p7
   file: sections/sec6_discussion.tex
-  line: 19
+  line: 36
   text: Energy is the last denominator. Each v1.0 curve carries a provisioned Tier~3 rating, and the two rating paths differ
     by 12.5\% for one tray (Section~). At each load point, dividing the tasks resolved within the response-time target by
     the kilowatt-hours consumed over the same interval would give tasks resolved per kilowatt-hour, once power is metered
@@ -22100,60 +22154,6 @@ claims:
   source_files: []
   evidence_pointers:
   - findings-work/e7_same_tray_ratio_minus_1
-- id: sec6_discussion:p7
-  file: sections/sec6_discussion.tex
-  line: 23
-  text: '\begin{table}[t] \caption{What Endpoints v1.0 does for each lesson, and what remains open.} \footnotesize \setlength{\tabcolsep}{3pt}
-    \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.13\columnwidth}>{\raggedright\arraybackslash}p{0.36\columnwidth}>{\raggedright\arraybackslash}p{0.45\columnwidth}@{}}
-    \toprule Lesson & Endpoints v1.0 & Open gap and recommendation \\ \midrule 1 Renewal & Rolling '
-  numbers:
-  - printed: '1.32'
-    macro: overlay-largest-max-fold
-    unit: interactivity
-    key: overlays.value["Sub-A | Acc-1 | largest MoE | C0  vs  Sub-B | Acc-1 | largest MoE | C0"].max_fold_difference
-    value: 1.3228747115198183
-    transform: 'format {"decimals": 2}'
-    match_scope: registry
-    unit_in_paragraph_pointers: true
-  - printed: '12.5'
-    macro: rating-paths-gap-pct
-    unit: findings-work
-    key: e7_same_tray_ratio_minus_1.value
-    value: 0.12458666666666662
-    transform: 'format {"decimals": 1, "scale": 100}'
-    match_scope: registry
-    unit_in_paragraph_pointers: true
-  - printed: '1'
-    unit: findings-work
-    key: e7_same_tray_ratio_minus_1.note(text)
-    value: 1.0
-    transform: none
-    match_scope: paragraph
-    non_discriminating: true
-  - printed: '2'
-    unit: interactivity
-    key: overlays.value.Sub-A | Acc-1 | 35B MoE (3B active) | C0  vs  Sub-B | Acc-1 | 35B MoE (3B active) | C0.H2_holds(key)
-    value: 2.0
-    transform: none
-    match_scope: paragraph
-    non_discriminating: true
-  - printed: '3'
-    unit: interactivity
-    key: overlays.value.Sub-A | Acc-1 | 35B MoE (3B active) | C0  vs  Sub-B | Acc-1 | 35B MoE (3B active) | C0(key)
-    value: 3.0
-    transform: none
-    match_scope: paragraph
-    non_discriminating: true
-  - printed: '4'
-    unit: interactivity
-    key: overlays.value.Sub-B | Acc-1 | largest MoE | C0  vs  Sub-E | Acc-1 | largest MoE | C1.shared_recipe.jaccard
-    value: 0.041379310344827586
-    transform: x100
-    match_scope: paragraph
-    non_discriminating: true
-  citations: []
-  source_files: []
-  evidence_pointers:
   - endpoints/endpoint_url_kinds_points
   - findings-work/e7_same_tray_ratio_minus_1
   - interactivity/overlays
