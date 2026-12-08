@@ -17,14 +17,6 @@
 \label{sec:corpus-measure}Because Endpoints serves datacenter deployments, the lessons draw on Closed datacenter Inference results from v0.7 to v6.1, which show serving outgrowing each of these four assumptions. Each lesson examines one, beginning with the fixed suite, and closes with what Endpoints must provide as a result (Section~\ref{sec:endpoints-philosophy}).
 % source: artifact/analyses/corpus/ inf_rows_closed_dc
 
-\begin{figure*}[t]
-  \centering
-  \includegraphics[width=0.9\textwidth]{artifact/figures/fig03_bytes_per_token/fig3_bytes_per_token.pdf}
-  \caption{Large LLMs ran a median \val{bw-large-llm-median-ratio}$\times$ faster per accelerator on the part with more and faster HBM at matched rated compute, and 4-bit weights took over by v6.1. (a)~Throughput of the larger-memory part (\val{bw-ratio}$\times$ the HBM bandwidth, \val{capacity-ratio}$\times$ the capacity) over the smaller's, one mark per model, round, and scenario on single-node systems. Filled dots compare the best results across submitters, hollow dots the results within one submitter, which holds software roughly fixed, and bars mark medians. Dashed lines mark the spec-sheet compute and bandwidth ratios. (b)~Share of Closed datacenter results by the lowest weight precision they name, with 4-bit in red. The public exports carry no precision through v4.1 (dashed bar).}
-% source: artifact/analyses/lesson2/ rated_bw_ratio, artifact/analyses/lesson2/ fp4_share_last_pct, artifact/analyses/lesson2/ early_rounds_without_precision, artifact/analyses/lesson2/ capacity_ratio, artifact/analyses/lesson2/ bvb_large_llm.median
-  \label{fig:bytes}
-\end{figure*}
-
 \subsection{Lesson 1. Model Half-Life}
 \label{sec:lesson1}
 

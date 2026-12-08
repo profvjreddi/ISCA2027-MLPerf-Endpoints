@@ -5,11 +5,11 @@ records:
 - paper_label: fig:endpoints-config
   script:
     path: artifact/figures/fig07_endpoints_config/plot.py
-    sha256: d092665f69209a0de770bacd50e18debc8882d00fa3347900be5fc805b5efaed
+    sha256: 2ca172c63aefd51c0fb78db2be8fd64caaaecefa4e5a816033758371c991baa1
   command: cd artifact/figures/fig07_endpoints_config && python3 plot.py
-  generated_utc: '2026-12-08T14:06:05+00:00'
+  generated_utc: '2026-12-08T14:15:28+00:00'
   git:
-    commit: cb302826966cf5d4a95df5badbcf0a37c86a52b3
+    commit: d2e254590831ef478bdae0b9ef1e41732876059c
     dirty: true
   python: 3.14.3
   packages:
@@ -11406,7 +11406,9 @@ records:
     - findings-curves
   outputs:
   - path: artifact/figures/fig07_endpoints_config/fig_endpoints_config.pdf
-    sha256: a755c91befe4f824946332f893d11a8dba58a91f811f33beba4bd2bc2e1a9940
+    sha256: 15976ba5a3cfb8929ee918a30dad2d6bc7322fce77864d094b51533699024c27
   - path: artifact/figures/fig07_endpoints_config/fig_endpoints_config.png
-    sha256: 5d24d354daf6688de621290bfb37c056d04fa8c05b05496b0cc0304669895a5f
+    sha256: 3649a32c0f2bd9b7bc9230900ff3ae5af2ce645a951b88432e55ccb939989235
+  - path: artifact/figures/fig07_endpoints_config/figcheck.json
+    sha256: 923d21568eee9703caafb218c6ec3680c7dda1f5d46a1356e69f088fe1ddd4bf
   drift: []
