@@ -4,11 +4,11 @@ meta:
   matching_rule: printed value p with d decimals matches f(v) within 0.5*10^-d, f in {v, 100v, v/1000, 1000v, 100(v-1), 100(1-v)}
     (each match names its transform); paragraph pointers first, then every key of the units the file cites
   claims: 71
-  numbers: 250
+  numbers: 251
   numbers_matched_in_paragraph_pointers: 17
   numbers_matched_in_file_units: 0
   numbers_unmatched_discriminating: 0
-  numbers_from_registry: 233
+  numbers_from_registry: 234
   numbers_from_registry_unit_not_in_paragraph_pointers: 3
   macros_undefined: 0
 units:
@@ -20872,9 +20872,9 @@ claims:
   file: sections/sec5b_findings.tex
   line: 6
   text: \begin{figure}[t] \centering \includegraphics[width=0.92\columnwidth]{artifact/figures/fig07_endpoints_config/fig_endpoints_config.pdf}
-    \caption{A published curve changes its configuration from one load point to the next. Shown is Sub-A's HBM4 Kimi K3 curve
-    of Figure~c, 13 evenly spaced points on 48 provisioned accelerators, with 192 and 193 separate points. (a)~Throughput
-    at each point, unconnect
+    \caption{A published curve changes its configuration from one load point to the next. Sub-A's HBM4 Kimi K3 curve (Figure~c)
+    has 13 evenly spaced points on 48 accelerators, where 192 and 193 are separate. (a)~Throughput at each point, unconnected
+    since each point d
   numbers:
   - printed: '13'
     macro: fig8-points
@@ -20921,6 +20921,14 @@ claims:
     unit: findings-curves
     key: e2_figb_curve_steps.value
     value: 12
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '48'
+    macro: fig8-provisioned-accelerators
+    unit: findings-curves
+    key: e2_figb_curve.value.accelerators_provisioned
+    value: 48
     transform: format {}
     match_scope: registry
     unit_in_paragraph_pointers: true
@@ -21476,10 +21484,10 @@ claims:
 - id: sec6_discussion:p6
   file: sections/sec6_discussion.tex
   line: 14
-  text: 'Several questions remain open. Production sessions arrive whether or not earlier ones have finished, which a fixed
-    concurrency does not model~, and a timed window that closes before long conversations finish favors shorter contexts.
-    Clients across a public network must be separated from the service they time. Metered power must be cheap enough that
-    submitters keep reporting it, unlike Inference''s '
+  text: Several questions remain open. Production sessions arrive whether or not earlier ones have finished, which a fixed
+    concurrency does not model~, and a timed window that closes before long conversations finish leaves out their later, longer
+    turns. Every v1.0 client ran on the submitter's site, so timing a service across a public network remains ahead. Metered
+    power must be practical enough at rack s
   numbers: []
   citations:
   - schroeder2006openclosed
