@@ -502,6 +502,7 @@ assert len(_ds) == 1, _ds
 _P = curves[_ds[0]]
 (_wl, _sl), (_wh, _sh) = _decode(_P[0]["partition"]), _decode(_P[-1]["partition"])
 assert _wl * _sl == _wh * _sh and (_wl, _sl) != (_wh, _sh)
+assert _wl == 1, "V-C text says one decode worker at the lowest load"
 put("e2_dsr1_decode_lo_hi", {"curve": _ds[0], "decode_accelerators": _wl * _sl,
                              "lo_concurrency": _P[0]["concurrency"], "lo_workers": _wl, "lo_worker_size": _sl,
                              "hi_concurrency": _P[-1]["concurrency"], "hi_workers": _wh, "hi_worker_size": _sh},
