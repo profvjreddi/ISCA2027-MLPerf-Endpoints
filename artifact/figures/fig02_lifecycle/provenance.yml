@@ -7,9 +7,9 @@ records:
     path: artifact/figures/fig02_lifecycle/plot.py
     sha256: 4af1a06c3c7cfc60ebe5fc098d0b9be5a25a6ec2fee56bdcede233db4abb7ebb
   command: cd artifact/figures/fig02_lifecycle && python3 plot.py
-  generated_utc: '2026-12-08T16:08:52+00:00'
+  generated_utc: '2026-12-08T16:11:52+00:00'
   git:
-    commit: b982f2b24d8bff4c6c3118b2f4d9975256eb6e35
+    commit: c8a6a480180c9bbbbe0adc00b50f36c410bf4ce7
     dirty: true
   python: 3.14.3
   packages:
@@ -22,19 +22,19 @@ records:
   results_read:
   - unit: generations
     path: artifact/analyses/generations/results.json
-    sha256: 7237643a13fddc98bc9141a9830135f209e7701e6049565539eecc5fd4ebd0fa
+    sha256: 9a87b34c8b78e43f0fb076b60f5a242bd7ac925f323650e855ad7c28c33bf71d
     keys_read:
     - era_rounds
     - type_definitions
   - unit: halflife
     path: artifact/analyses/halflife/results.json
-    sha256: 90ef781c3a65b580cd871f34a0a738a7459b69a61f35072562eb208e1c04b1b0
+    sha256: 7e2967bd791a40b3b7bba7f4807e74957dd7607aa79aba35eed67fdec682f286
     keys_read:
     - headline
     - survival_series
   - unit: lesson1
     path: artifact/analyses/lesson1/results.json
-    sha256: f3bd8c3dcade3634c602f9ea1e2e87ec04d304ace0ccc65b7401d0d39f90ff11
+    sha256: af5f29f84f5ef1e368fd3bc41ad2542ca415ad8989b5fc050f6fc38e33403f3f
     keys_read:
     - coverage_by_round
     - family_order
@@ -44,46 +44,46 @@ records:
     - submitters_matrix
   - unit: suites_state
     path: artifact/analyses/suites_state/results.json
-    sha256: 47f42e010d90fd8dc13ba6980c00722d0940a847d55fdaba3ea06fc26707a001
+    sha256: eb7b0400f33c3f10df0d68d6f6aede9e0a65086e936722adfaf51556921017d4
     keys_read:
     - era_boundaries
   analysis_units:
   - unit: generations
     via: script reads artifact/analyses/generations/results.json
     ledger: artifact/analyses/generations/inputs.json
-    ledger_sha256: 3bc7a10378eb83af018fa6895df78c4f00096ffd4b835eb3d47e9d91fa65081a
+    ledger_sha256: 86c9289dcaf03eed699c7b1b63ebca589bfae9d7462be94032817c0a22b7334e
   - unit: corpus
     via: generations reads artifact/analyses/corpus/results.json
     ledger: artifact/analyses/corpus/inputs.json
-    ledger_sha256: f6075694488ce0d2f11e88e6a5585373b1573655db305325732a224329e1bc05
+    ledger_sha256: 818d81ea8e344956010a3dddc1743b935ee6b89e755e35ccdd162c2a889f06bd
   - unit: endpoints
     via: generations reads artifact/analyses/endpoints/results.json
     ledger: artifact/analyses/endpoints/inputs.json
-    ledger_sha256: 72c4ea9ed38677a75bc8e3355aa8cbe370789a402eb3c8828788dfe5782e9db7
+    ledger_sha256: fd4543f0cbb86ebfb90df533eee01109a5509a6e517a4bd58a99d620abe1c7de
   - unit: halflife
     via: generations reads artifact/analyses/halflife/results.json
     ledger: artifact/analyses/halflife/inputs.json
-    ledger_sha256: d328802ca3bfea8d4e486a43479631aae1b511c7cf1c573c3822dbefd4ce7ec7
+    ledger_sha256: 4fe423aa021877744d6811d08ef39ba7286882908229890357422b60c7faed67
   - unit: lesson1
     via: generations reads artifact/analyses/lesson1/results.json
     ledger: artifact/analyses/lesson1/inputs.json
-    ledger_sha256: 4126c99e1ab41df13dde9ded7c19a4c730d7ddd13c9cd97d97a9d740d48ebb9b
+    ledger_sha256: c40f144f9593e813054d1ed87751b5842d9f427b8a254f832626d8dd72fe4a6c
   - unit: lesson2
     via: generations reads artifact/analyses/lesson2/results.json
     ledger: artifact/analyses/lesson2/inputs.json
-    ledger_sha256: c62e30b634da4a13c8ba03d32dc0f1ad08b56a82e7cb91a84268a0b3e70ac50f
+    ledger_sha256: b31171f1662fe2225d08bab2d0f5daafc942b8abe8dfd178f489ce6216048ef6
   - unit: suites_state
     via: generations reads artifact/analyses/suites_state/results.json
     ledger: artifact/analyses/suites_state/inputs.json
-    ledger_sha256: 229b0ee22b4cfd384108509ef098bf7d9215bba9c9e35cf3d41c9a8c305ba35a
+    ledger_sha256: 507bf126903db8f5eb8657dadafbd63e1bb01ab361150458b85e706989c1311a
   - unit: findings-work
     via: suites_state reads artifact/analyses/findings-work/results.json
     ledger: artifact/analyses/findings-work/inputs.json
-    ledger_sha256: 30ad11750aca344c6682b0f401bfca12c4190b51063fdf237533689a744b69ee
+    ledger_sha256: 72424308494b6d4f55c4b9f76e55a9a54dc781a6ea041fbe5ac68f2ccb306d65
   - unit: session_workload
     via: suites_state reads artifact/analyses/session_workload/results.json
     ledger: artifact/analyses/session_workload/inputs.json
-    ledger_sha256: 196afa250ca1fa8622c33f6e09add5568bc436e42f5474a42328587f085457e3
+    ledger_sha256: c65cf0e73955d62b71c7553a8309cefa6cdeb51cd1333cd8f8d268fbb0d55dc4
   raw_inputs_count: 2818
   raw_inputs:
   - path: data/raw/automotive_and_algoperf/mlperf_algoperf_v0.5.csv
