@@ -18,7 +18,7 @@
 \begin{figure}[t]
   \centering
   \includegraphics[width=\columnwidth]{artifact/figures/fig05_endpoints_architecture/fig5_endpoints_architecture.pdf}
-  \caption{Endpoints times the whole service from a client outside it, where Inference timed the work inside one server. (a)~LoadGen issues queries from host memory inside the system under test, so the client, network, and front end go untimed (red box), except in the Network division of v2.1 to v4.0. (b)~The Endpoints client sends each turn over HTTP and streams back tokens, so the router, workers, KV cache tiers, and network are timed. Blue dashed boxes mark where each timer runs, and shaded regions mark what it times.}
+  \caption{Endpoints times the whole service from a client outside it, where Inference placed its timer inside one server. (a)~LoadGen issues queries from host memory inside the system under test, so the client, network, and front end go untimed (red box), except in the Network division of v2.1 to v4.0. (b)~The Endpoints client sends each turn over HTTP and streams back tokens, so the router, workers, KV cache tiers, and network are timed. Blue dashed boxes mark where each timer runs, and shaded regions mark what it times.}
   \label{fig:endpoints-arch}
 \end{figure}
 
