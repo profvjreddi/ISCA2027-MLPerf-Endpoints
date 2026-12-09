@@ -188,7 +188,7 @@ step fig05/plot artifact/figures/fig05_endpoints_architecture/plot.py   # fig:en
 # 2b. Units that read only data/raw.
 # source_facts reads artifact/sources/ (repository files cached with sha256), not data/raw.
 for u in corpus endpoints findings-curves findings-work frame halflife hwclass impact \
-         lesson1 lesson2 lesson3 lesson4 rules_changelog spread \
+         lesson1 lesson2 lesson3 lesson4 multinode_scaling rules_changelog spread \
          swebench_provenance source_facts; do
   step "$u/analysis" "artifact/analyses/$u/analysis.py"
 done

@@ -358,6 +358,23 @@
   unit: lesson1
   path: after_v5_0_ranges.value.families_offered.min
   what: fewest Closed datacenter families offered in a round from v5.1 on (printed "or more")
+# Lesson 1: submitters move to new models (Figure 2a cells)
+- key: gptoss-submitters-v61
+  unit: lesson1
+  path: 'submitters_matrix.value["gpt-oss-120b"]["v6.1"]'
+  what: Closed datacenter submitters of GPT-OSS-120B in v6.1, its second round and the most of any family
+- key: llama2-submitters-v61
+  unit: lesson1
+  path: 'submitters_matrix.value["llama2-70b"]["v6.1"]'
+  what: Closed datacenter submitters of Llama 2 70B in v6.1 (in the suite since v4.0)
+- key: dsr1-submitters-v51
+  unit: lesson1
+  path: 'submitters_matrix.value["deepseek-r1"]["v5.1"]'
+  what: Closed datacenter submitters of DeepSeek-R1 in v5.1, its first round
+- key: dsr1-submitters-v61
+  unit: lesson1
+  path: 'submitters_matrix.value["deepseek-r1"]["v6.1"]'
+  what: Closed datacenter submitters of DeepSeek-R1 in v6.1
 
 # ============================================================ sections/sec3_lesson2.tex
 - key: bw-large-llm-comparisons
@@ -402,6 +419,76 @@
   unit: lesson3
   path: multinode_systems_last_round.value.systems
   what: v6.1 multi-node systems
+# Lesson 3: multi-node vs. single-node throughput per accelerator (multinode_scaling unit)
+- key: mn-multinode-rows
+  unit: multinode_scaling
+  path: multinode_rows.value
+  what: Closed datacenter Inference multi-node rows (nodes > 1), inferred rows left out
+- key: mn-pairs
+  unit: multinode_scaling
+  path: pairs_n.value
+  what: of those, rows with a same-round, same-submitter, same-accelerator, same-model, same-scenario single-node row
+- key: mn-ratio-median
+  unit: multinode_scaling
+  path: ratio_summary.value.median
+  format: {decimals: 2}
+  what: median multi-node over single-node throughput per accelerator, paired rows
+- key: mn-within-10pct
+  unit: multinode_scaling
+  path: within_10pct.value
+  what: paired rows whose ratio lies within 0.9 to 1.1
+# Lesson 3: Inference latency bounds (rules table, parsed by findings-curves E1) and what they select on Endpoints curves
+- key: inf-bound-server-ttft-dsr1-ms
+  unit: findings-curves
+  path: 'inference_bounds_ms.value["deepseek-r1"].Server[0]'
+  format: {sep: "{,}"}
+  what: Inference Server p99 TTFT bound for DeepSeek-R1, ms (rules)
+- key: inf-bound-server-ttft-gptoss-ms
+  unit: findings-curves
+  path: 'inference_bounds_ms.value["gpt-oss-120b"].Server[0]'
+  format: {sep: "{,}"}
+  what: Inference Server p99 TTFT bound for GPT-OSS-120B, ms (rules)
+- key: inf-bound-server-tpot-ms
+  unit: findings-curves
+  path: 'inference_bounds_ms.value["deepseek-r1"].Server[1]'
+  what: Inference Server p99 TPOT bound for DeepSeek-R1 and GPT-OSS-120B (both 80), ms (rules)
+- key: inf-bound-interactive-tpot-dsr1-ms
+  unit: findings-curves
+  path: 'inference_bounds_ms.value["deepseek-r1"].Interactive[1]'
+  what: Inference Interactive p99 TPOT bound for DeepSeek-R1, ms (rules)
+- key: inf-bound-interactive-tpot-gptoss-ms
+  unit: findings-curves
+  path: 'inference_bounds_ms.value["gpt-oss-120b"].Interactive[1]'
+  what: Inference Interactive p99 TPOT bound for GPT-OSS-120B, ms (rules)
+- key: e1-dsr1-server-frac-min-pct
+  unit: findings-curves
+  path: 'e1_dsr1_server_frac_range.value[0]'
+  format: {decimals: 0, scale: 100}
+  what: lowest fraction of peak, percent, at the best Endpoints point meeting the Inference Server bound, DeepSeek-R1 rack curves
+- key: e1-dsr1-server-frac-max-pct
+  unit: findings-curves
+  path: 'e1_dsr1_server_frac_range.value[1]'
+  format: {decimals: 0, scale: 100}
+  what: highest such fraction, percent, DeepSeek-R1 rack curves
+- key: e1-gptoss-rack-server-frac-min-pct
+  unit: findings-curves
+  path: 'e1_gptoss_rack_server_frac_range.value[0]'
+  format: {decimals: 0, scale: 100}
+  what: lower such fraction, percent, GPT-OSS-120B rack curves
+- key: e1-gptoss-rack-server-frac-max-pct
+  unit: findings-curves
+  path: 'e1_gptoss_rack_server_frac_range.value[1]'
+  format: {decimals: 0, scale: 100}
+  what: higher such fraction, percent, GPT-OSS-120B rack curves
+- key: e1-gptoss-small-server-frac-pct
+  unit: findings-curves
+  path: 'e1_gptoss_small_server_frac.value[0]'
+  format: {decimals: 0, scale: 100}
+  what: such fraction, percent, GPT-OSS-120B four-accelerator curve
+- key: e1-curves
+  unit: findings-curves
+  path: e1_curves.N
+  what: Endpoints curves whose model has Inference latency bounds (E1)
 
 # ============================================================ sections/sec3_lesson4.tex
 - key: power-share-peak-pct

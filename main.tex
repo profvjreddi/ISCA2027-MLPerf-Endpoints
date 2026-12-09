@@ -59,6 +59,13 @@
   \par\smallskip
 }
 
+% Visible reviewer note for internal drafts: red bracketed text in the PDF while \draftlinenumberstrue is set
+% (internal drafts), and nothing in the submission build. Use for decisions the coauthors must see in the PDF.
+\newcommand{\reviewnote}[1]{%
+  \ifdraftlinenumbers
+    \par\noindent{\small\color{red}\textbf{[Review note.} #1\textbf{]}}\par
+  \fi}
+
 % Standard ISCA two-column float packing tolerances (1 full-width float/page, raggedbottom)
 \renewcommand{\topfraction}{0.90}
 \renewcommand{\bottomfraction}{0.80}
@@ -100,6 +107,7 @@
 \input{sections/sec3_lesson2}
 \input{sections/sec3_lesson3}
 \input{sections/sec3_lesson4}
+\input{sections/sec3_lesson5}
 \input{sections/sec4_endpoints}
 \input{sections/sec5a_findings}
 \input{sections/sec5b_findings}

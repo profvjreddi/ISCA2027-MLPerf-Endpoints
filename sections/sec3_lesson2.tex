@@ -1,7 +1,11 @@
 % source: artifact/analyses/lesson2/METHOD.md (Workload classes: 70B, 405B dense + 8x7B MoE large; GPT-J and 8B small). Prefill sentence split. No new numbers.
 % source: artifact/analyses/lesson2/results.json, written by artifact/analyses/lesson2/analysis.py
+% TODO(NV_Edit review, 2026-12-09): proposed to comment out or delete Lesson 2 (see the review note below).
+% If it is cut, also update: the four-assumptions sentence in Sec. II-B (queries carry no state), the intro
+% contributions paragraph, the Sec. IV-D opener ("Lesson~2 found"), the abstract, and the conclusion.
 \subsection{Lesson 2. Memory Bandwidth and Capacity in LLM Serving}
 \label{sec:lesson2}
+\reviewnote{Proposed to comment out this lesson. It is the weakest of the lessons and is probably not very relevant to the actual design of the benchmark. Decide with the final number of lessons.}
 
 With the LLMs of Gen II, memory came to strongly affect serving speed. Each decode step reads the model weights and the cached keys and values from accelerator memory and writes the new ones back, so at small batch sizes memory bandwidth can limit how fast a system generates tokens. Gen III adds pressure on capacity. A tool-using session accumulates context over many turns, and a system serving many sessions must hold their growing KV caches beside the weights or move them to host memory and back. Inference's clock covers the memory traffic inside each query, but its second assumption, that queries carry no state between them, leaves out this reuse of context cached by earlier turns and the routing of each turn to the worker that holds it.
 Because decode speed depends on memory bandwidth and capacity (Section~\ref{sec:corpus-evolution}), system builders adopt larger, faster memory such as HBM and cut the bytes per token with lower weight precision.

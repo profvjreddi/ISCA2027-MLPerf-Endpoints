@@ -110,7 +110,7 @@ stage 0   preflight                                       interpreter, packages,
 stage 1   move generated outputs aside                    $TMPDIR/reproduce-<stamp>/previous (skipped with --keep)
 stage 2a  figures/fig05_endpoints_architecture/plot.py    data/raw -> Fig. 5 (endpoints/analysis.py checks its SVG labels)
 stage 2b  analyses that read only data/raw                corpus, endpoints, findings-curves, findings-work, frame, halflife,
-                                                          hwclass, impact, lesson1-4, rules_changelog, spread,
+                                                          hwclass, impact, lesson1-4, multinode_scaling, rules_changelog, spread,
                                                           swebench_provenance, source_facts (reads
                                                           sources/repo_cache, not data/raw)
 stage 2c  analyses that read another unit                 session_workload, range, interactivity, stepcost

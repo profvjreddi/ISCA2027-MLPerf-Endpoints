@@ -1,0 +1,728 @@
+{
+ "manifest": {
+  "script": "artifact/analyses/multinode_scaling/analysis.py",
+  "script_sha256": "55246abc030bc9d53a558659bc2ee42e59daf06097edf6b574924c66e4deb534",
+  "code_git_note": "script_sha256 identifies the code",
+  "command": "/usr/local/bin/python3 analysis.py",
+  "run_utc": "2026-12-09T12:53:28+00:00",
+  "python": "3.6.8",
+  "inputs": {
+   "data/raw/inference/mlperf_inference_all_14_rounds_public.csv.gz": "0e78368a20df560353c3ecdd3c0c135d1f4fe91dd39cca17aa0c50ed905a162e"
+  }
+ },
+ "results": {
+  "multinode_rows": {
+   "value": 184,
+   "kind": "count",
+   "filter": "division=='closed' and track=='datacenter' (exact); total_accelerators >= 1; numeric result; scenario in offline/server/interactive; rows flagged inferred left out; nodes > 1",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "pairs_n": {
+   "value": 20,
+   "kind": "count",
+   "N": 184,
+   "filter": "multi-node rows whose (release, organization, accelerator, canonical_model, scenario, unit) also has a single-node row",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "ratio_summary": {
+   "value": {
+    "median": 0.9970823371405747,
+    "q25": 0.9677723543162283,
+    "q75": 1.002375148186168,
+    "min": 0.671855448561014,
+    "max": 1.0847590940451146
+   },
+   "kind": "derived",
+   "N": 20,
+   "note": "ratio = multi-node result per accelerator / best single-node result per accelerator, same key"
+  },
+  "within_10pct": {
+   "value": 19,
+   "kind": "count",
+   "N": 20,
+   "filter": "0.9 <= ratio <= 1.1"
+  },
+  "above_1_10": {
+   "value": 0,
+   "kind": "count",
+   "N": 20,
+   "filter": "ratio > 1.1"
+  },
+  "submitters": {
+   "value": 5,
+   "kind": "count",
+   "N": 20
+  },
+  "ratio_by_system_kind": {
+   "value": {
+    "tray": {
+     "n": 6,
+     "median": 1.0077902474523552
+    },
+    "network_linked": {
+     "n": 14,
+     "median": 0.9719365119079586
+    }
+   },
+   "kind": "derived",
+   "note": "tray = accelerator or system name matches GB200|GB300|VR200 (nodes count compute trays), as in lesson3"
+  },
+  "ratio_by_model": {
+   "value": {
+    "deepseek-r1": {
+     "n": 2,
+     "median": 0.8231876616573297
+    },
+    "gpt-oss-120b": {
+     "n": 6,
+     "median": 0.9761688529527699
+    },
+    "llama2-70b-99": {
+     "n": 6,
+     "median": 0.9978468093255206
+    },
+    "llama2-70b-99.9": {
+     "n": 6,
+     "median": 0.9993884907607811
+    }
+   },
+   "kind": "derived"
+  },
+  "pairs": {
+   "value": [
+    {
+     "release": "v5.1",
+     "organization": "Cisco",
+     "accelerator": "NVIDIA H200-SXM-141GB",
+     "model": "llama2-70b-99",
+     "scenario": "offline",
+     "nodes": 2,
+     "total_accelerators": 16,
+     "tray": false,
+     "ratio": 0.9970823371405747
+    },
+    {
+     "release": "v5.1",
+     "organization": "Cisco",
+     "accelerator": "NVIDIA H200-SXM-141GB",
+     "model": "llama2-70b-99",
+     "scenario": "server",
+     "nodes": 2,
+     "total_accelerators": 16,
+     "tray": false,
+     "ratio": 1.0016946443809873
+    },
+    {
+     "release": "v5.1",
+     "organization": "Cisco",
+     "accelerator": "NVIDIA H200-SXM-141GB",
+     "model": "llama2-70b-99.9",
+     "scenario": "offline",
+     "nodes": 2,
+     "total_accelerators": 16,
+     "tray": false,
+     "ratio": 0.9970823371405747
+    },
+    {
+     "release": "v5.1",
+     "organization": "Cisco",
+     "accelerator": "NVIDIA H200-SXM-141GB",
+     "model": "llama2-70b-99.9",
+     "scenario": "server",
+     "nodes": 2,
+     "total_accelerators": 16,
+     "tray": false,
+     "ratio": 1.0016946443809873
+    },
+    {
+     "release": "v5.1",
+     "organization": "Dell_MangoBoost",
+     "accelerator": "AMD Instinct MI300X 192GB HBM3",
+     "model": "llama2-70b-99",
+     "scenario": "offline",
+     "nodes": 2,
+     "total_accelerators": 16,
+     "tray": false,
+     "ratio": 0.9677723543162283
+    },
+    {
+     "release": "v5.1",
+     "organization": "Dell_MangoBoost",
+     "accelerator": "AMD Instinct MI300X 192GB HBM3",
+     "model": "llama2-70b-99",
+     "scenario": "server",
+     "nodes": 2,
+     "total_accelerators": 16,
+     "tray": false,
+     "ratio": 0.9693531490622719
+    },
+    {
+     "release": "v5.1",
+     "organization": "Dell_MangoBoost",
+     "accelerator": "AMD Instinct MI300X 192GB HBM3",
+     "model": "llama2-70b-99.9",
+     "scenario": "offline",
+     "nodes": 2,
+     "total_accelerators": 16,
+     "tray": false,
+     "ratio": 0.9677723543162283
+    },
+    {
+     "release": "v5.1",
+     "organization": "Dell_MangoBoost",
+     "accelerator": "AMD Instinct MI300X 192GB HBM3",
+     "model": "llama2-70b-99.9",
+     "scenario": "server",
+     "nodes": 2,
+     "total_accelerators": 16,
+     "tray": false,
+     "ratio": 0.9693531490622719
+    },
+    {
+     "release": "v6.0",
+     "organization": "Cisco",
+     "accelerator": "AMD Instinct MI350X 288GB HBM3e",
+     "model": "llama2-70b-99",
+     "scenario": "offline",
+     "nodes": 2,
+     "total_accelerators": 16,
+     "tray": false,
+     "ratio": 1.013039562079489
+    },
+    {
+     "release": "v6.0",
+     "organization": "Cisco",
+     "accelerator": "AMD Instinct MI350X 288GB HBM3e",
+     "model": "llama2-70b-99",
+     "scenario": "server",
+     "nodes": 2,
+     "total_accelerators": 16,
+     "tray": false,
+     "ratio": 0.9986112815104664
+    },
+    {
+     "release": "v6.0",
+     "organization": "Nebius",
+     "accelerator": "NVIDIA GB300",
+     "model": "gpt-oss-120b",
+     "scenario": "offline",
+     "nodes": 18,
+     "total_accelerators": 72,
+     "tray": true,
+     "ratio": 0.9452344965821029
+    },
+    {
+     "release": "v6.0",
+     "organization": "Nebius",
+     "accelerator": "NVIDIA GB300",
+     "model": "gpt-oss-120b",
+     "scenario": "server",
+     "nodes": 18,
+     "total_accelerators": 72,
+     "tray": true,
+     "ratio": 1.017352229442578
+    },
+    {
+     "release": "v6.1",
+     "organization": "AMD",
+     "accelerator": "AMD Instinct MI355X 288GB HBM3e",
+     "model": "gpt-oss-120b",
+     "scenario": "offline",
+     "nodes": 9,
+     "total_accelerators": 72,
+     "tray": false,
+     "ratio": 0.9485005864851207
+    },
+    {
+     "release": "v6.1",
+     "organization": "AMD",
+     "accelerator": "AMD Instinct MI355X 288GB HBM3e",
+     "model": "gpt-oss-120b",
+     "scenario": "server",
+     "nodes": 9,
+     "total_accelerators": 72,
+     "tray": false,
+     "ratio": 0.9463278416042874
+    },
+    {
+     "release": "v6.1",
+     "organization": "Cisco",
+     "accelerator": "NVIDIA B300-SXM-270GB",
+     "model": "deepseek-r1",
+     "scenario": "offline",
+     "nodes": 2,
+     "total_accelerators": 16,
+     "tray": false,
+     "ratio": 0.9745198747536453
+    },
+    {
+     "release": "v6.1",
+     "organization": "Cisco",
+     "accelerator": "NVIDIA B300-SXM-270GB",
+     "model": "deepseek-r1",
+     "scenario": "server",
+     "nodes": 2,
+     "total_accelerators": 16,
+     "tray": false,
+     "ratio": 0.671855448561014
+    },
+    {
+     "release": "v6.1",
+     "organization": "Oracle",
+     "accelerator": "NVIDIA GB300",
+     "model": "gpt-oss-120b",
+     "scenario": "offline",
+     "nodes": 18,
+     "total_accelerators": 72,
+     "tray": true,
+     "ratio": 1.003837119420419
+    },
+    {
+     "release": "v6.1",
+     "organization": "Oracle",
+     "accelerator": "NVIDIA GB300",
+     "model": "gpt-oss-120b",
+     "scenario": "server",
+     "nodes": 18,
+     "total_accelerators": 72,
+     "tray": true,
+     "ratio": 1.0117433754842915
+    },
+    {
+     "release": "v6.1",
+     "organization": "Oracle",
+     "accelerator": "NVIDIA GB300",
+     "model": "llama2-70b-99.9",
+     "scenario": "offline",
+     "nodes": 2,
+     "total_accelerators": 8,
+     "tray": true,
+     "ratio": 1.0018878244414178
+    },
+    {
+     "release": "v6.1",
+     "organization": "Oracle",
+     "accelerator": "NVIDIA GB300",
+     "model": "llama2-70b-99.9",
+     "scenario": "server",
+     "nodes": 2,
+     "total_accelerators": 8,
+     "tray": true,
+     "ratio": 1.0847590940451146
+    }
+   ],
+   "kind": "derived",
+   "N": 20
+  },
+  "withinf_multinode_rows": {
+   "value": 229,
+   "kind": "count",
+   "filter": "division=='closed' and track=='datacenter' (exact); total_accelerators >= 1; numeric result; scenario in offline/server/interactive; nodes > 1",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "withinf_pairs_n": {
+   "value": 29,
+   "kind": "count",
+   "N": 229,
+   "filter": "multi-node rows whose (release, organization, accelerator, canonical_model, scenario, unit) also has a single-node row",
+   "source": "inference/mlperf_inference_all_14_rounds_public.csv.gz"
+  },
+  "withinf_ratio_summary": {
+   "value": {
+    "median": 0.9970823371405747,
+    "q25": 0.9693531490622719,
+    "q75": 1.0038727851117664,
+    "min": 0.671855448561014,
+    "max": 2.4943806436048006
+   },
+   "kind": "derived",
+   "N": 29,
+   "note": "ratio = multi-node result per accelerator / best single-node result per accelerator, same key"
+  },
+  "withinf_within_10pct": {
+   "value": 25,
+   "kind": "count",
+   "N": 29,
+   "filter": "0.9 <= ratio <= 1.1"
+  },
+  "withinf_above_1_10": {
+   "value": 2,
+   "kind": "count",
+   "N": 29,
+   "filter": "ratio > 1.1"
+  },
+  "withinf_submitters": {
+   "value": 7,
+   "kind": "count",
+   "N": 29
+  },
+  "withinf_ratio_by_system_kind": {
+   "value": {
+    "tray": {
+     "n": 14,
+     "median": 1.0028624719309183
+    },
+    "network_linked": {
+     "n": 15,
+     "median": 0.9745198747536453
+    }
+   },
+   "kind": "derived",
+   "note": "tray = accelerator or system name matches GB200|GB300|VR200 (nodes count compute trays), as in lesson3"
+  },
+  "withinf_ratio_by_model": {
+   "value": {
+    "deepseek-r1": {
+     "n": 2,
+     "median": 0.8231876616573297
+    },
+    "gpt-oss-120b": {
+     "n": 6,
+     "median": 0.9761688529527699
+    },
+    "llama2-70b-99": {
+     "n": 7,
+     "median": 0.9986112815104664
+    },
+    "llama2-70b-99.9": {
+     "n": 6,
+     "median": 0.9993884907607811
+    },
+    "text-to-video": {
+     "n": 1,
+     "median": 1.6050222689995055
+    },
+    "vlm": {
+     "n": 7,
+     "median": 0.9903367270751141
+    }
+   },
+   "kind": "derived"
+  },
+  "withinf_pairs": {
+   "value": [
+    {
+     "release": "v5.1",
+     "organization": "Cisco",
+     "accelerator": "NVIDIA H200-SXM-141GB",
+     "model": "llama2-70b-99",
+     "scenario": "offline",
+     "nodes": 2,
+     "total_accelerators": 16,
+     "tray": false,
+     "ratio": 0.9970823371405747
+    },
+    {
+     "release": "v5.1",
+     "organization": "Cisco",
+     "accelerator": "NVIDIA H200-SXM-141GB",
+     "model": "llama2-70b-99",
+     "scenario": "server",
+     "nodes": 2,
+     "total_accelerators": 16,
+     "tray": false,
+     "ratio": 1.0016946443809873
+    },
+    {
+     "release": "v5.1",
+     "organization": "Cisco",
+     "accelerator": "NVIDIA H200-SXM-141GB",
+     "model": "llama2-70b-99.9",
+     "scenario": "offline",
+     "nodes": 2,
+     "total_accelerators": 16,
+     "tray": false,
+     "ratio": 0.9970823371405747
+    },
+    {
+     "release": "v5.1",
+     "organization": "Cisco",
+     "accelerator": "NVIDIA H200-SXM-141GB",
+     "model": "llama2-70b-99.9",
+     "scenario": "server",
+     "nodes": 2,
+     "total_accelerators": 16,
+     "tray": false,
+     "ratio": 1.0016946443809873
+    },
+    {
+     "release": "v5.1",
+     "organization": "Dell_MangoBoost",
+     "accelerator": "AMD Instinct MI300X 192GB HBM3",
+     "model": "llama2-70b-99",
+     "scenario": "offline",
+     "nodes": 2,
+     "total_accelerators": 16,
+     "tray": false,
+     "ratio": 0.9677723543162283
+    },
+    {
+     "release": "v5.1",
+     "organization": "Dell_MangoBoost",
+     "accelerator": "AMD Instinct MI300X 192GB HBM3",
+     "model": "llama2-70b-99",
+     "scenario": "server",
+     "nodes": 2,
+     "total_accelerators": 16,
+     "tray": false,
+     "ratio": 0.9693531490622719
+    },
+    {
+     "release": "v5.1",
+     "organization": "Dell_MangoBoost",
+     "accelerator": "AMD Instinct MI300X 192GB HBM3",
+     "model": "llama2-70b-99.9",
+     "scenario": "offline",
+     "nodes": 2,
+     "total_accelerators": 16,
+     "tray": false,
+     "ratio": 0.9677723543162283
+    },
+    {
+     "release": "v5.1",
+     "organization": "Dell_MangoBoost",
+     "accelerator": "AMD Instinct MI300X 192GB HBM3",
+     "model": "llama2-70b-99.9",
+     "scenario": "server",
+     "nodes": 2,
+     "total_accelerators": 16,
+     "tray": false,
+     "ratio": 0.9693531490622719
+    },
+    {
+     "release": "v6.0",
+     "organization": "Cisco",
+     "accelerator": "AMD Instinct MI350X 288GB HBM3e",
+     "model": "llama2-70b-99",
+     "scenario": "interactive",
+     "nodes": 2,
+     "total_accelerators": 16,
+     "tray": false,
+     "ratio": 1.0038727851117664
+    },
+    {
+     "release": "v6.0",
+     "organization": "Cisco",
+     "accelerator": "AMD Instinct MI350X 288GB HBM3e",
+     "model": "llama2-70b-99",
+     "scenario": "offline",
+     "nodes": 2,
+     "total_accelerators": 16,
+     "tray": false,
+     "ratio": 1.013039562079489
+    },
+    {
+     "release": "v6.0",
+     "organization": "Cisco",
+     "accelerator": "AMD Instinct MI350X 288GB HBM3e",
+     "model": "llama2-70b-99",
+     "scenario": "server",
+     "nodes": 2,
+     "total_accelerators": 16,
+     "tray": false,
+     "ratio": 0.9986112815104664
+    },
+    {
+     "release": "v6.0",
+     "organization": "Nebius",
+     "accelerator": "NVIDIA GB300",
+     "model": "gpt-oss-120b",
+     "scenario": "offline",
+     "nodes": 18,
+     "total_accelerators": 72,
+     "tray": true,
+     "ratio": 0.9452344965821029
+    },
+    {
+     "release": "v6.0",
+     "organization": "Nebius",
+     "accelerator": "NVIDIA GB300",
+     "model": "gpt-oss-120b",
+     "scenario": "server",
+     "nodes": 18,
+     "total_accelerators": 72,
+     "tray": true,
+     "ratio": 1.017352229442578
+    },
+    {
+     "release": "v6.1",
+     "organization": "AMD",
+     "accelerator": "AMD Instinct MI355X 288GB HBM3e",
+     "model": "gpt-oss-120b",
+     "scenario": "offline",
+     "nodes": 9,
+     "total_accelerators": 72,
+     "tray": false,
+     "ratio": 0.9485005864851207
+    },
+    {
+     "release": "v6.1",
+     "organization": "AMD",
+     "accelerator": "AMD Instinct MI355X 288GB HBM3e",
+     "model": "gpt-oss-120b",
+     "scenario": "server",
+     "nodes": 9,
+     "total_accelerators": 72,
+     "tray": false,
+     "ratio": 0.9463278416042874
+    },
+    {
+     "release": "v6.1",
+     "organization": "Cisco",
+     "accelerator": "NVIDIA B300-SXM-270GB",
+     "model": "deepseek-r1",
+     "scenario": "offline",
+     "nodes": 2,
+     "total_accelerators": 16,
+     "tray": false,
+     "ratio": 0.9745198747536453
+    },
+    {
+     "release": "v6.1",
+     "organization": "Cisco",
+     "accelerator": "NVIDIA B300-SXM-270GB",
+     "model": "deepseek-r1",
+     "scenario": "server",
+     "nodes": 2,
+     "total_accelerators": 16,
+     "tray": false,
+     "ratio": 0.671855448561014
+    },
+    {
+     "release": "v6.1",
+     "organization": "CoreWeave",
+     "accelerator": "NVIDIA GB300",
+     "model": "vlm",
+     "scenario": "offline",
+     "nodes": 18,
+     "total_accelerators": 72,
+     "tray": true,
+     "ratio": 0.8687490394622757
+    },
+    {
+     "release": "v6.1",
+     "organization": "CoreWeave",
+     "accelerator": "NVIDIA GB300",
+     "model": "vlm",
+     "scenario": "server",
+     "nodes": 18,
+     "total_accelerators": 72,
+     "tray": true,
+     "ratio": 1.0357027346912338
+    },
+    {
+     "release": "v6.1",
+     "organization": "Crusoe",
+     "accelerator": "NVIDIA GB200",
+     "model": "vlm",
+     "scenario": "interactive",
+     "nodes": 4,
+     "total_accelerators": 16,
+     "tray": true,
+     "ratio": 2.4943806436048006
+    },
+    {
+     "release": "v6.1",
+     "organization": "Crusoe",
+     "accelerator": "NVIDIA GB200",
+     "model": "vlm",
+     "scenario": "offline",
+     "nodes": 4,
+     "total_accelerators": 16,
+     "tray": true,
+     "ratio": 0.985038720374795
+    },
+    {
+     "release": "v6.1",
+     "organization": "Crusoe",
+     "accelerator": "NVIDIA GB200",
+     "model": "vlm",
+     "scenario": "server",
+     "nodes": 4,
+     "total_accelerators": 16,
+     "tray": true,
+     "ratio": 1.0008013883683358
+    },
+    {
+     "release": "v6.1",
+     "organization": "Oracle",
+     "accelerator": "NVIDIA GB300",
+     "model": "gpt-oss-120b",
+     "scenario": "offline",
+     "nodes": 18,
+     "total_accelerators": 72,
+     "tray": true,
+     "ratio": 1.003837119420419
+    },
+    {
+     "release": "v6.1",
+     "organization": "Oracle",
+     "accelerator": "NVIDIA GB300",
+     "model": "gpt-oss-120b",
+     "scenario": "server",
+     "nodes": 18,
+     "total_accelerators": 72,
+     "tray": true,
+     "ratio": 1.0117433754842915
+    },
+    {
+     "release": "v6.1",
+     "organization": "Oracle",
+     "accelerator": "NVIDIA GB300",
+     "model": "llama2-70b-99.9",
+     "scenario": "offline",
+     "nodes": 2,
+     "total_accelerators": 8,
+     "tray": true,
+     "ratio": 1.0018878244414178
+    },
+    {
+     "release": "v6.1",
+     "organization": "Oracle",
+     "accelerator": "NVIDIA GB300",
+     "model": "llama2-70b-99.9",
+     "scenario": "server",
+     "nodes": 2,
+     "total_accelerators": 8,
+     "tray": true,
+     "ratio": 1.0847590940451146
+    },
+    {
+     "release": "v6.1",
+     "organization": "Oracle",
+     "accelerator": "NVIDIA GB300",
+     "model": "text-to-video",
+     "scenario": "offline",
+     "nodes": 18,
+     "total_accelerators": 72,
+     "tray": true,
+     "ratio": 1.6050222689995055
+    },
+    {
+     "release": "v6.1",
+     "organization": "Oracle",
+     "accelerator": "NVIDIA GB300",
+     "model": "vlm",
+     "scenario": "offline",
+     "nodes": 18,
+     "total_accelerators": 72,
+     "tray": true,
+     "ratio": 0.9903367270751141
+    },
+    {
+     "release": "v6.1",
+     "organization": "Oracle",
+     "accelerator": "NVIDIA GB300",
+     "model": "vlm",
+     "scenario": "server",
+     "nodes": 18,
+     "total_accelerators": 72,
+     "tray": true,
+     "ratio": 0.9857671840607769
+    }
+   ],
+   "kind": "derived",
+   "N": 29
+  }
+ }
+}
