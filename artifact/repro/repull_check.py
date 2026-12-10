@@ -51,6 +51,8 @@ SNAPSHOTS = {
                                      "endpoints/endpoints_results_2026_11_C0_tree.json", "2026-11-C0"),
     "endpoints_results_2026_11_C1": ("mlcommons/endpoints_results", "endpoints/endpoints_results_v1.0/2026-11-C1",
                                      "endpoints/endpoints_results_2026_11_C1_tree.json", "2026-11-C1"),
+    "endpoints_results_2026_12_C0": ("mlcommons/endpoints_results", "endpoints/endpoints_results_v1.0/2026-12-C0",
+                                     "endpoints/endpoints_results_2026_12_C0_tree.json", "2026-12-C0"),
     "endpoints_results_v0.7": ("mlcommons/endpoints_results_v0.7", "endpoints/endpoints_results_v0.7",
                                "endpoints/endpoints_results_v0.7_tree.json", "main"),
 }
