@@ -18617,8 +18617,8 @@ claims:
   line: 42
   text: MLPerf Inference~, the benchmark that recorded this shift, has made serving results comparable since 2019. It fixes
     reference models and accuracy targets, runs every submission through a common load generator, and requires full disclosure
-    and peer review. MLCommons judges a benchmark by four principles. A benchmark must be \textit{relevant} to the workloads,
-    hardware, and needs of the industry, \t
+    and peer review. It became the shared yardstick of what we call the predictive generation (Gen~I, from 2019), when models
+    such as ResNet-50, BERT, and 3D-UNet an
   numbers:
   - printed: '3'
     unit: generations
@@ -18636,7 +18636,7 @@ claims:
   - generations/representative_workloads
 - id: sec1_intro:p7
   file: sections/sec1_intro.tex
-  line: 58
+  line: 54
   text: Serving has since moved through two more generations. The generative generation (Gen~II, from 2023) brought large
     language models (LLMs), diffusion models, and mixture-of-experts (MoE) models, which generate their output over many steps
     within one request. The first LLM in MLPerf Inference, GPT-J, entered in September 2023, about nine months after ChatGPT~,
@@ -18651,7 +18651,7 @@ claims:
   - lesson1/llm_first_most_submitted
 - id: sec1_intro:p8
   file: sections/sec1_intro.tex
-  line: 61
+  line: 57
   text: To bring that work back into the measurement, we built MLPerf Endpoints in 2026 to measure AI serving as a network
     service~, and it is now the successor to MLPerf Inference in the datacenter. This paper shows how MLPerf's own record
     shaped that design and what its first results reveal, through three contributions.
@@ -18662,7 +18662,7 @@ claims:
   evidence_pointers: []
 - id: sec1_intro:p9
   file: sections/sec1_intro.tex
-  line: 63
+  line: 59
   text: First, we characterize nearly eight years of MLPerf's published results (Section~) and draw four lessons, three testing
     the assumptions that held when Inference was designed and one on the rules and review that make its results trusted (Section~).
     Measured by model half-life, which applies to any benchmark with a dated workload list, MLPerf's workloads turn over within
@@ -18688,7 +18688,7 @@ claims:
   - lesson4/multinode_power_rows_any_division
 - id: sec1_intro:p10
   file: sections/sec1_intro.tex
-  line: 68
+  line: 64
   text: Second, we describe the design of Endpoints that answers these lessons (Section~). Endpoints is built for buyers,
     around three goals, results that are current, comprehensive, and comparable across systems of any scale. Submissions arrive
     continuously and are published twice a month, and the working group can add models to a round while it runs. The benchmark
@@ -18718,7 +18718,7 @@ claims:
   - findings-curves/e2_curves_declared_config_varies.excluding_src_doc_partition_and_no_accel_partition
 - id: sec1_intro:p11
   file: sections/sec1_intro.tex
-  line: 74
+  line: 70
   text: Third, we report the first two releases of Endpoints results, 24 load curves with 237 load points, and measure how
     far a comparison between platforms moves along a load curve timed at the client, the result format the open InferenceX
     benchmark already publishes~ (Section~). One submitter ran each of three models on an older system and a newer one that
@@ -19874,8 +19874,8 @@ claims:
   line: 14
   text: The first three lessons concern what Inference measured. The fourth concerns why its results matter. Buyers cite MLPerf
     results in requests for proposals, and the industry treats them as a reference for what a system actually delivers. That
-    trust rests on the principles of Section~ and on review by competing submitters under clearly defined rules~. Submitters
-    examine and challenge one another's re
+    trust rests on review by competing submitters under clearly defined rules~. Submitters examine and challenge one another's
+    results within a fixed window, and a
   numbers:
   - printed: 68{,}247
     macro: corpus-results

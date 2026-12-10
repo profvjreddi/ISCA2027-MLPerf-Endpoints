@@ -1,6 +1,6 @@
 {
  "artifact": "ISCA 2027 Industry Track paper: analysis, figures, tables, PDF",
- "code_sha": "a591a8b37181ec7e674382ddd420d51dc858f9c8",
+ "code_sha": "530fc5ed76a26412512d8e13cdad9301ee6e4aec",
  "dirty": true,
  "dirty_paths_at_finish": [
   " M artifact/analyses/corpus/inputs.json",
@@ -55,6 +55,7 @@
   " M artifact/analyses/suites_state/results.json",
   " M artifact/analyses/swebench_provenance/inputs.json",
   " M artifact/analyses/swebench_provenance/results.json",
+  " M artifact/claims/provenance.yml",
   " M artifact/figures/fig01_family_tree/provenance.yml",
   " M artifact/figures/fig02_lifecycle/provenance.yml",
   " M artifact/figures/fig03_bytes_per_token/provenance.yml",
@@ -63,11 +64,13 @@
   " M artifact/figures/fig06_endpoints_modelview/provenance.yml",
   " M artifact/figures/fig07_endpoints_config/provenance.yml",
   " M artifact/tables/tab01_generations/provenance.yml",
-  " M artifact/tables/tab02_endpoints/provenance.yml"
+  " M artifact/tables/tab02_endpoints/provenance.yml",
+  " M artifact/verify/prose_numbers.out.json",
+  " M main.pdf"
  ],
- "command": "artifact/reproduce.sh ",
- "started_utc": "2026-12-10T14:40:21Z",
- "finished_utc": "2026-12-10T14:43:15Z",
+ "command": "artifact/reproduce.sh --accept-changes",
+ "started_utc": "2026-12-10T14:49:06Z",
+ "finished_utc": "2026-12-10T14:52:15Z",
  "python": "3.14.3",
  "python_executable": "/private/tmp/claude-501/s/548584964074/scratchpad/audit/venv_pinned/bin/python",
  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
@@ -95,7 +98,7 @@
    "step": "corpus/analysis",
    "command": "cd artifact/analyses/corpus && /private/tmp/claude-501/s/548584964074/scratchpad/audit/venv_pinned/bin/python analysis.py",
    "exit_status": 0,
-   "seconds": 3
+   "seconds": 4
   },
   {
    "step": "endpoints/analysis",
@@ -107,25 +110,25 @@
    "step": "findings-curves/analysis",
    "command": "cd artifact/analyses/findings-curves && /private/tmp/claude-501/s/548584964074/scratchpad/audit/venv_pinned/bin/python analysis.py",
    "exit_status": 0,
-   "seconds": 0
+   "seconds": 1
   },
   {
    "step": "findings-work/analysis",
    "command": "cd artifact/analyses/findings-work && /private/tmp/claude-501/s/548584964074/scratchpad/audit/venv_pinned/bin/python analysis.py",
    "exit_status": 0,
-   "seconds": 2
+   "seconds": 1
   },
   {
    "step": "frame/analysis",
    "command": "cd artifact/analyses/frame && /private/tmp/claude-501/s/548584964074/scratchpad/audit/venv_pinned/bin/python analysis.py",
    "exit_status": 0,
-   "seconds": 2
+   "seconds": 3
   },
   {
    "step": "halflife/analysis",
    "command": "cd artifact/analyses/halflife && /private/tmp/claude-501/s/548584964074/scratchpad/audit/venv_pinned/bin/python analysis.py",
    "exit_status": 0,
-   "seconds": 110
+   "seconds": 111
   },
   {
    "step": "hwclass/analysis",
@@ -143,13 +146,13 @@
    "step": "lesson1/analysis",
    "command": "cd artifact/analyses/lesson1 && /private/tmp/claude-501/s/548584964074/scratchpad/audit/venv_pinned/bin/python analysis.py",
    "exit_status": 0,
-   "seconds": 3
+   "seconds": 2
   },
   {
    "step": "lesson2/analysis",
    "command": "cd artifact/analyses/lesson2 && /private/tmp/claude-501/s/548584964074/scratchpad/audit/venv_pinned/bin/python analysis.py",
    "exit_status": 0,
-   "seconds": 1
+   "seconds": 2
   },
   {
    "step": "lesson3/analysis",
@@ -173,19 +176,19 @@
    "step": "rules_changelog/analysis",
    "command": "cd artifact/analyses/rules_changelog && /private/tmp/claude-501/s/548584964074/scratchpad/audit/venv_pinned/bin/python analysis.py",
    "exit_status": 0,
-   "seconds": 3
+   "seconds": 2
   },
   {
    "step": "spread/analysis",
    "command": "cd artifact/analyses/spread && /private/tmp/claude-501/s/548584964074/scratchpad/audit/venv_pinned/bin/python analysis.py",
    "exit_status": 0,
-   "seconds": 6
+   "seconds": 11
   },
   {
    "step": "swebench_provenance/analysis",
    "command": "cd artifact/analyses/swebench_provenance && /private/tmp/claude-501/s/548584964074/scratchpad/audit/venv_pinned/bin/python analysis.py",
    "exit_status": 0,
-   "seconds": 1
+   "seconds": 2
   },
   {
    "step": "source_facts/analysis",
@@ -197,19 +200,19 @@
    "step": "session_workload/analysis",
    "command": "cd artifact/analyses/session_workload && /private/tmp/claude-501/s/548584964074/scratchpad/audit/venv_pinned/bin/python analysis.py",
    "exit_status": 0,
-   "seconds": 2
+   "seconds": 4
   },
   {
    "step": "range/analysis",
    "command": "cd artifact/analyses/range && /private/tmp/claude-501/s/548584964074/scratchpad/audit/venv_pinned/bin/python analysis.py",
    "exit_status": 0,
-   "seconds": 1
+   "seconds": 2
   },
   {
    "step": "interactivity/analysis",
    "command": "cd artifact/analyses/interactivity && /private/tmp/claude-501/s/548584964074/scratchpad/audit/venv_pinned/bin/python analysis.py",
    "exit_status": 0,
-   "seconds": 2
+   "seconds": 3
   },
   {
    "step": "stepcost/analysis",
@@ -221,7 +224,7 @@
    "step": "suites_state/analysis",
    "command": "cd artifact/analyses/suites_state && /private/tmp/claude-501/s/548584964074/scratchpad/audit/venv_pinned/bin/python analysis.py",
    "exit_status": 0,
-   "seconds": 1
+   "seconds": 2
   },
   {
    "step": "crossings/analysis",
@@ -251,25 +254,25 @@
    "step": "generations/analysis",
    "command": "cd artifact/analyses/generations && /private/tmp/claude-501/s/548584964074/scratchpad/audit/venv_pinned/bin/python analysis.py",
    "exit_status": 0,
-   "seconds": 2
+   "seconds": 3
   },
   {
    "step": "ledgers",
    "command": "cd artifact/repro && /private/tmp/claude-501/s/548584964074/scratchpad/audit/venv_pinned/bin/python write_unit_inputs.py --trace $WORK/trace.tsv",
    "exit_status": 0,
-   "seconds": 0
+   "seconds": 1
   },
   {
    "step": "fig01/plot",
    "command": "cd artifact/figures/fig01_family_tree && /private/tmp/claude-501/s/548584964074/scratchpad/audit/venv_pinned/bin/python plot.py",
    "exit_status": 0,
-   "seconds": 4
+   "seconds": 3
   },
   {
    "step": "fig02/plot",
    "command": "cd artifact/figures/fig02_lifecycle && /private/tmp/claude-501/s/548584964074/scratchpad/audit/venv_pinned/bin/python plot.py",
    "exit_status": 0,
-   "seconds": 2
+   "seconds": 3
   },
   {
    "step": "fig03/plot",
@@ -281,31 +284,31 @@
    "step": "fig04/plot",
    "command": "cd artifact/figures/fig04_system_scale && /private/tmp/claude-501/s/548584964074/scratchpad/audit/venv_pinned/bin/python plot.py",
    "exit_status": 0,
-   "seconds": 2
+   "seconds": 3
   },
   {
    "step": "fig06/plot",
    "command": "cd artifact/figures/fig06_endpoints_modelview && /private/tmp/claude-501/s/548584964074/scratchpad/audit/venv_pinned/bin/python plot.py",
    "exit_status": 0,
-   "seconds": 3
+   "seconds": 2
   },
   {
    "step": "fig07/plot",
    "command": "cd artifact/figures/fig07_endpoints_config && /private/tmp/claude-501/s/548584964074/scratchpad/audit/venv_pinned/bin/python plot.py",
    "exit_status": 0,
-   "seconds": 2
+   "seconds": 3
   },
   {
    "step": "tab02/table",
    "command": "cd artifact/tables/tab02_endpoints && /private/tmp/claude-501/s/548584964074/scratchpad/audit/venv_pinned/bin/python table.py",
    "exit_status": 0,
-   "seconds": 1
+   "seconds": 0
   },
   {
    "step": "tab01/table",
    "command": "cd artifact/tables/tab01_generations && /private/tmp/claude-501/s/548584964074/scratchpad/audit/venv_pinned/bin/python table.py",
    "exit_status": 0,
-   "seconds": 0
+   "seconds": 1
   },
   {
    "step": "numbers/build",
@@ -317,13 +320,13 @@
    "step": "verify/prose_numbers --json",
    "command": "/private/tmp/claude-501/s/548584964074/scratchpad/audit/venv_pinned/bin/python artifact/verify/prose_numbers.py --json artifact/verify/prose_numbers.out.json",
    "exit_status": 0,
-   "seconds": 1
+   "seconds": 0
   },
   {
    "step": "claims/build_claims_provenance --check",
    "command": "/private/tmp/claude-501/s/548584964074/scratchpad/audit/venv_pinned/bin/python artifact/claims/build_claims_provenance.py --check",
    "exit_status": 0,
-   "seconds": 0
+   "seconds": 1
   },
   {
    "step": "latex",
@@ -335,13 +338,13 @@
    "step": "verify/check_provenance",
    "command": "/private/tmp/claude-501/s/548584964074/scratchpad/audit/venv_pinned/bin/python artifact/verify/check_provenance.py",
    "exit_status": 0,
-   "seconds": 2
+   "seconds": 1
   },
   {
    "step": "verify/compare_outputs (vs outputs moved aside in stage 1)",
-   "command": "/private/tmp/claude-501/s/548584964074/scratchpad/audit/venv_pinned/bin/python artifact/verify/compare_outputs.py --reference $WORK/previous --json $WORK/compare_outputs.json",
+   "command": "/private/tmp/claude-501/s/548584964074/scratchpad/audit/venv_pinned/bin/python artifact/verify/compare_outputs.py --reference $WORK/previous --json $WORK/compare_outputs.json --accept-changes",
    "exit_status": 0,
-   "seconds": 0
+   "seconds": 1
   }
  ],
  "raw_inputs_sha256": {
@@ -3393,12 +3396,12 @@
   "main.tex": "6d1e8ff4b68f44cd6738463d96f4def63c76b78f73bac26d40df8ce6af92958b",
   "sections/abstract.tex": "3683eb2c642dc613e3153571d0d415d76bfde484b3c32c88106a4a4ca5dea74d",
   "sections/acknowledgements.tex": "62302cfb74464c98a5fc59e04e97ebe8caa0ddae0bf7d056b867780f55c26fda",
-  "sections/sec1_intro.tex": "3cbfdffdd6bd21c21f6b7c6b7802b6419cde8d4008b1aef891eb27ad0f6ace75",
+  "sections/sec1_intro.tex": "9e5f8e72e3ca4aeec70d7b96670ff1d78158d7dd30cc2ad22bd88676bb75ecbc",
   "sections/sec2_corpus.tex": "d8cf6533578aa292fb72a1b2d05380d39831de801744a12e0cacb05ae8796525",
-  "sections/sec3_lesson1.tex": "4f97e4d0bbd9bd2e7f82102a8fa5270f504a44b4b37eca263dd5d7725ab13dd4",
+  "sections/sec3_lesson1.tex": "35aec2aa4730b2b029a11cd7a593037173fe02365af1084040a38d9a8963d634",
   "sections/sec3_lesson3.tex": "a7173617cedff47b709f03ea64adf79f26cf6af9522fd5e72581bad10abc37b2",
   "sections/sec3_lesson4.tex": "4d3ff0f6d92d991131e866fb0f7a9343c22270542f89bdd818f245b9353fbbb1",
-  "sections/sec3_lesson5.tex": "4d65ae36ddf1388a848b5ef133fa366c2f63e9fa4973363835d96db1653b482f",
+  "sections/sec3_lesson5.tex": "b0f901ec371aa788751fd988dfe6054a504ed553c46fc3b61787cda9593cd01c",
   "sections/sec4_endpoints.tex": "e70cb74708a54638557336becde2a7be6cf39a703ca7f542fe25e662b5b7d68a",
   "sections/sec5a_findings.tex": "cfb59515a5d2af9f4d049eaa3414d40e70dc13e16595131b6dc116f4bf86a193",
   "sections/sec5b_findings.tex": "f0932dbc1180f0e3be6c2909cab6c88e081f002f1f98b7480e2967ff1c1cebbf",
@@ -3407,96 +3410,96 @@
   "sections/sec8_conclusion.tex": "c7cd7bdd165e75ac4daac618c0c43b26bb35eb7cc397f69e784955bd15976a69"
  },
  "outputs_sha256": {
-  "artifact/analyses/corpus/inputs.json": "dfbdea6c6d6c9c5cffa0f37d0ed6d9c9fa97c9cf63e0383fcdf3fef03421fe2e",
-  "artifact/analyses/corpus/results.json": "a4152134074fdc176de501fbe4d05a463ca8442d2f456b76bc447004789ef8b0",
-  "artifact/analyses/crossings/inputs.json": "d7700e73b3e49a3ee4035b7be932791111d3e7a9d4d23f1b868296c76a3be104",
-  "artifact/analyses/crossings/results.json": "7ea2e7f359096f9909d4920ceb32591d6f6b950bede662d889fff2a5ddb750af",
-  "artifact/analyses/curve_cost/inputs.json": "ef5c5051bb45c6fa2b1205598512130c448f2910cfc4021d4b63c53956996e6c",
-  "artifact/analyses/curve_cost/results.json": "1436c2df7587077e7c14548384fcd18ec717768109b1fb372832680bc1db7cb2",
-  "artifact/analyses/endpoints/inputs.json": "13552753e76a051bed3bd3a57888dbea842e3b793c61a929b1e936afbd7573df",
-  "artifact/analyses/endpoints/results.json": "8ad1c8594f3c6c04d5bec3289e851ba652f605fbee69ddf12a190aa100034bef",
-  "artifact/analyses/findings-curves/inputs.json": "639b5ecb1e3f66dafaef95204d83cae2d947874565db31636ac3f014b241f952",
-  "artifact/analyses/findings-curves/results.json": "af376a6a378c7819c6ca0185761b4a78740b651e5be208d0cac806da60f5340e",
-  "artifact/analyses/findings-work/inputs.json": "6f509fe35f4a988a3238eef87d54ea2661196b8e1a34d21e3ce8c523e9070dec",
-  "artifact/analyses/findings-work/results.json": "93718f59d6c48df8ff80a655e5b32a543e1d0ef5f201ad26fb04d9ab463d78a6",
-  "artifact/analyses/frame/inputs.json": "9f0ed25c432342977cf9849b21318d8c0162eaa98253fec5326c48b1619946e4",
-  "artifact/analyses/frame/results.json": "7ce6789c6be42659f44f36ba2848d90f77b442bf369df4eccceb9cfd42d41d6b",
-  "artifact/analyses/generations/inputs.json": "b655a03b7de5f6bdcc5e20e4fcb0a3faec0e3d0607c0b4fd52fbb416855bf54e",
-  "artifact/analyses/generations/results.json": "a971fa6bc11a4598b74cc935a9e422007eb5259d110591b4732202785f1ac1ec",
-  "artifact/analyses/halflife/inputs.json": "8774e0ddc0e3f6908fc7b4691b3020e4ac3c90b30d188bace22d2e9460a97ef8",
+  "artifact/analyses/corpus/inputs.json": "4ce2c60aec2846ac38241af8e30b8a4af0b36398aaf0d4cdedcdca61b521a620",
+  "artifact/analyses/corpus/results.json": "36e42a257844f621c8ff1372f826e784115461f6b927f6e9c97e4facda6eb7f7",
+  "artifact/analyses/crossings/inputs.json": "c26dc21f2aa67e020444d59d36dcaf60d169e01c0616927a3a41c9054c79f74c",
+  "artifact/analyses/crossings/results.json": "d4fc78513dd69d50eaa710e99cbe01006ecda823a207fd43df3ae251dfd040c0",
+  "artifact/analyses/curve_cost/inputs.json": "58841b840a43e2b95b6624c041a51a251e6cb8e01800fb138ceb4168636eb0b2",
+  "artifact/analyses/curve_cost/results.json": "a3229ae484c9fe2a152840afc81bc4d5552bbeaad6c4861c877745881e75dc18",
+  "artifact/analyses/endpoints/inputs.json": "15c15cf2806cdfbdc56a61f508ae4c0f782a91fcc8fc3562a12304d31fea13cb",
+  "artifact/analyses/endpoints/results.json": "a1016f06b72b4ececcf9dda55b5dc7aa64b0076830efa1a74c103bb067c2e4de",
+  "artifact/analyses/findings-curves/inputs.json": "0f1ea8914ea580de40e490690a4bf13b3e7542166d5f8cbb603daec1c8e16387",
+  "artifact/analyses/findings-curves/results.json": "13f14b3531a149a11cface28c991257242c71f994ba769baf08564b0ad1ae030",
+  "artifact/analyses/findings-work/inputs.json": "82ee34e5ec192cd16070241174a5789421ad43f5b7bb964c600616ce7a7f982a",
+  "artifact/analyses/findings-work/results.json": "11dc0367da096ac0cd47d3165af04e6aa140b45cf8717bf79f3c752b964273b9",
+  "artifact/analyses/frame/inputs.json": "c3b9467bc74c10257a6f15cfa221902a38b76c636c9008d1a4f36ae8c1cb68e2",
+  "artifact/analyses/frame/results.json": "d12dd329842efa77edd18a4ac88b013f2f82a2ccce15ccb1b8d7d0da791f2e9d",
+  "artifact/analyses/generations/inputs.json": "7a2e76517c2d426e24fcc21133ccc1003de14a043d7b37b38c05e82326e16a32",
+  "artifact/analyses/generations/results.json": "e317479b1bb9f7d50244cb99d6cf642b2a2d271aaaec380c915cf3ddbb3c6b2a",
+  "artifact/analyses/halflife/inputs.json": "298e8aac781ae238d2ef78f2646dd178e1389702e5a5e8662951c52d1d105706",
   "artifact/analyses/halflife/internal_workloads.json": "b21836fcbe1ee93e76410f8a341d4957c3f471c5584231c7aff13790b6238849",
-  "artifact/analyses/halflife/results.json": "66e7d24a80ed914122f0538ec6702262b75dc68d2d5e174bbedad6b0d2fb8399",
+  "artifact/analyses/halflife/results.json": "378da3ee3f9adcfe52cb61604e3fcfb29e3e34d974c9949d3c3a1ddd691699ed",
   "artifact/analyses/hwclass/hwclass_map.csv": "2c7711dc2925b436af3020a959ad83ea4415fc574e64f4cb429caceaa1986b02",
-  "artifact/analyses/hwclass/inputs.json": "9a86898018d682cbabb97e3ac64faec8df827a586f5bd55f938223704e53c4d1",
-  "artifact/analyses/hwclass/results.json": "29cd103521f71047ded061a7148f88c94d559f710063c261c63a5ca622e9deb1",
+  "artifact/analyses/hwclass/inputs.json": "4faae9f439cf0e67f313ac98fa55dd2c9bab1a023515239da4ed30a39e057d66",
+  "artifact/analyses/hwclass/results.json": "e70f8f23ff030681ec2741042d0f51e2db869ce568e9b78b29a6dba2cd776fa7",
   "artifact/analyses/impact/inputs.json": "979c961cf455a4aff966875f0a699e4df6c37847eaa0624bb5598d23df59ff14",
   "artifact/analyses/impact/results.json": "0a0e5a5ec55a2aa958e698ac28a44023334248dd164fdf07ff92958f92583176",
-  "artifact/analyses/interactivity/inputs.json": "fb61e2ade31cc0c48fcfae460982555abbc00b36d0af0d00f0cda50a683a065c",
-  "artifact/analyses/interactivity/results.json": "e98c8f8767c7bb443c28b0c78822d39856b739696e5b30173a48ed394c81f1a9",
-  "artifact/analyses/lesson1/inputs.json": "8449857a613271b5d01cfcb8f496639cf4b4fa2e3523cfd542f82f160632a18a",
-  "artifact/analyses/lesson1/results.json": "0da957f28b4252c76a0fa16c039626eb838640b506cf112bd84037f7afac741d",
-  "artifact/analyses/lesson2/inputs.json": "829d3674a653f65393cf324ada3154c73aee5bc5f172d66fe63889031001a789",
-  "artifact/analyses/lesson2/results.json": "f5131902b1406f63c9aef198d932084ee324473738113b0fd21141c84f31e12c",
-  "artifact/analyses/lesson3/inputs.json": "497d89e51162574266cb609eb1c42f189b421f3d91471173948d7ac4becd64ec",
-  "artifact/analyses/lesson3/results.json": "1df92e7dbc69ed2a2500335966f09ce6bacd1ea7e886bde435acdf0142f89411",
-  "artifact/analyses/lesson4/inputs.json": "71591043dac18bb93ef7f88b19f26b8582fbc91631327b3a10b645adb5bd6773",
-  "artifact/analyses/lesson4/results.json": "6a3ffcc597dbd6b485160b1aabfce5949b23d2e961513e2dfacd9b73d126c464",
-  "artifact/analyses/multinode_scaling/inputs.json": "be097092606447b24b0772a5e61f61132fdbc460d085dc10ff363a986b55ea8e",
-  "artifact/analyses/multinode_scaling/results.json": "23452490f292df0cdf21a8d71924e9e7bfc66b1a3c3f9d7c852b22f2f9530b77",
-  "artifact/analyses/pools_inuse/inputs.json": "0aba64c7a1f8875daed9d4dc787d96e6fc5812407a48401cc306a52c656b8e63",
-  "artifact/analyses/pools_inuse/results.json": "bafaacccb3f5cf08dd049852aa75af2ff43ffacb7710f5cf1be4c5b3c652a656",
-  "artifact/analyses/precision_history/inputs.json": "1b4c43d9104727a219309148dba36e0439df1e7e7747b4c9f65f8c5bdeeb27d4",
-  "artifact/analyses/precision_history/results.json": "d84261b08195b6b993e13638d73fda9f720b73b28826db540e852743832567b6",
-  "artifact/analyses/range/inputs.json": "2a85b1fe028039831c11772df3c712f338f0e592ab400d83cc57adc2d2765473",
-  "artifact/analyses/range/results.json": "aebd73d34dad55ed1201ee18a5926ad988fcaa5c80458f7db20979c791b739fe",
-  "artifact/analyses/rules_changelog/inputs.json": "8baccdc5b34fc078dd3d552ea3117feb9a2df785ba70d7e8c9b182c8a2268f1e",
-  "artifact/analyses/rules_changelog/results.json": "2429144413202f1910903f5329615b54fdd0241678859e835859c8e63f52f8a4",
-  "artifact/analyses/session_workload/inputs.json": "527ed5c8d03036b6b4e2d820f37632a2cdfe2cc109943fe5477a49ec37eb960e",
-  "artifact/analyses/session_workload/results.json": "b893f2e390309da99b69a5a9daa63a597230d87d88c95212f329ac9c8bd239bd",
-  "artifact/analyses/source_facts/inputs.json": "a8a9476181f1df961c72a89dfa9a63bc5f107a82f32e0fcb642da03d8fd05eb7",
-  "artifact/analyses/source_facts/results.json": "cd8e1edf6c277e446e77b2d254199c55d5ab0e85b29f09850afd74eafabb605b",
+  "artifact/analyses/interactivity/inputs.json": "54e0d15cf1d1b9265fce2aaa445b5916e80c75bb5ef80f69edc13a6dbba60f5f",
+  "artifact/analyses/interactivity/results.json": "cf8bcf23a713d3936d0b86705772a39397cef3ec8b459a30c1ec39a15e719d3d",
+  "artifact/analyses/lesson1/inputs.json": "f88a0fd200a91fd297820afc8aca6a953138c723f2d37bbc3dc5c821c879eb4f",
+  "artifact/analyses/lesson1/results.json": "528d92d7d083f5a225c5a8f9701f3820618b39e4c31166429cb84e494efe1b72",
+  "artifact/analyses/lesson2/inputs.json": "28a874a6085a1af931860e5eb82e1f964065510eb89cf1d84e5aa0817e780d95",
+  "artifact/analyses/lesson2/results.json": "97c6acd3ad9bdeb31b5c64db617442db1954ee617f2580e770a352959150f5c1",
+  "artifact/analyses/lesson3/inputs.json": "405d9174acf28555cd96edc0139cdd9673e046fb8803040c79db639026bc5dc9",
+  "artifact/analyses/lesson3/results.json": "26339c2e34410a11c394323cc0b52e85c4969e9a4e8a0e125e63271b3c2efb8c",
+  "artifact/analyses/lesson4/inputs.json": "99b3b3d53b939061fbb847d28922d3ad0b681dd9546a19213cc8711f868f2186",
+  "artifact/analyses/lesson4/results.json": "68555a446d7e46854d094717fa79240bb74a1dfe99a015920dce5e5d15825c57",
+  "artifact/analyses/multinode_scaling/inputs.json": "7cdf6e92c584d1bca0adcb7ede164ce97a5123486e2455141ab2c9f183d3d350",
+  "artifact/analyses/multinode_scaling/results.json": "489012dc23cb03f79deb4a23da5db88e1a898ec398bff573b92ce4a5d24e174d",
+  "artifact/analyses/pools_inuse/inputs.json": "f41fc765983b980389ffadf8f148cda1967a4f8bcff0aa2c6b72424860e53289",
+  "artifact/analyses/pools_inuse/results.json": "1949fd2af7d9e0b3320402d053e7fe7d88ca18dc5b417b797db2c10c67528707",
+  "artifact/analyses/precision_history/inputs.json": "195eac4e86a213fab96408c287e10289d6a20a2d110b8e8c55ec6c1df14cde83",
+  "artifact/analyses/precision_history/results.json": "596cac9a8598729fe74ca1df2dbca2ea7420e100be1c40bc11c2659898d9b1d8",
+  "artifact/analyses/range/inputs.json": "dea06bafa50013a901cf9457c9691c661556dd1ddce0e0884f79a94fa1a32598",
+  "artifact/analyses/range/results.json": "1bb9a0c0f7b5e030dd11cf034dfc2c29fc8d7556097f541f350e57f411391ce3",
+  "artifact/analyses/rules_changelog/inputs.json": "3dde19938390d82e7cfdcf7066987296698014ed356ff5364d4eb0b8a1499d6c",
+  "artifact/analyses/rules_changelog/results.json": "ccff0323a1dca571b5c6c2ee08c0d4a0847cf7e9f76f1ad4207f0b8aeebc3b50",
+  "artifact/analyses/session_workload/inputs.json": "9da17690bfcb13c9b36c4af801a386342e10dec49f87a81e848a82cf438eb5b3",
+  "artifact/analyses/session_workload/results.json": "ef98f03e2eee7c31dc4889d79e1d9bc6a2c4f65d379e0caf68799ff1776f845a",
+  "artifact/analyses/source_facts/inputs.json": "c35287578aab56a05ba566a218d9328082eb6298b8d52c05e5864f4bc1f2b2ea",
+  "artifact/analyses/source_facts/results.json": "ae5ed5006831d9268a5134bf806e040f567062f67dd931f7cb97ff0e5edb6af2",
   "artifact/analyses/spread/groups_internal.csv": "9d95e5c55870e879f6957b4bd2ff0341d858b00b39a1dc3cc5de91d332e5b4ff",
-  "artifact/analyses/spread/inputs.json": "b58dfafff41d4151ad0764ffaa03347312c77a4bbdac27056dd2d688f918cd43",
-  "artifact/analyses/spread/results.json": "b0fe619a55cc3f202158092dd55e505eb5aa63555ad4e654fee7d761047d5b0c",
-  "artifact/analyses/stepcost/inputs.json": "6584ae3bbc9a392a254fae2de9a5a146056eb8f28f4387bf4cdc2cda4cf6a937",
-  "artifact/analyses/stepcost/results.json": "44a350d360bbbcde921ba54a9ecfaa89a2d5af266398488b770e050600614004",
-  "artifact/analyses/suites_state/inputs.json": "d61e53d8145c3f1a181e43c65667df9f1cf5070c4bc864bfaeaee184290da9b3",
-  "artifact/analyses/suites_state/results.json": "7a6b3e88efc96956cc0c565afafdb2c60af0839c48ccb70105fa1b528c5c63d7",
-  "artifact/analyses/swebench_provenance/inputs.json": "adf536b3e0a712cd6d98146b765c6abb28ebba0ced13ad3ebd5bf129a2581b19",
-  "artifact/analyses/swebench_provenance/results.json": "2585ac1c753d9118c05bf5da9e8c83bc1d91e3e95c08ac23cb808bc00218e7ab",
-  "artifact/claims/provenance.yml": "75b91046e38baaa27c54187445204248dfe8fb6e79f1ac4f2ffb828333753a98",
+  "artifact/analyses/spread/inputs.json": "ea2fcc8daf947a4ca3d15347dfa5c64edbca015cb2701475701e5927c2fa61c1",
+  "artifact/analyses/spread/results.json": "2997c0db95772f2e39a99de9ead9a1cdc715a1ee4378ac3bca82d57ebeaa2a7e",
+  "artifact/analyses/stepcost/inputs.json": "e53b7b338194caa1385f3733b8609d15f72569328585d648b6781868f6e05040",
+  "artifact/analyses/stepcost/results.json": "93eb2daecf04511699f692c47becab310e330365bfff51c034b602054bf06041",
+  "artifact/analyses/suites_state/inputs.json": "d16581f51ec9da07e3736677028c8abca370554510cea7e15ca9b2979a286cea",
+  "artifact/analyses/suites_state/results.json": "85964572b0245e5bfcea1ebae457d81e4f884b1d7f07d77b4558f3e3f277ba3a",
+  "artifact/analyses/swebench_provenance/inputs.json": "0761d3e4326baf0d0d0ead5a08c53d10bbe77e7a683f2bffa947014d14887c47",
+  "artifact/analyses/swebench_provenance/results.json": "9b4c0e30e779fcce6af5879a8bdb25e118a21cb63596fd4ce8a9146a70865a99",
+  "artifact/claims/provenance.yml": "cfd874f4a8e3ff63ce1b32197c7e64475573be8175170dfb41e1a62ff8e5e352",
   "artifact/figures/fig01_family_tree/fig1_mlperf_family_tree.pdf": "b89ce95780603c0650f05a01a0aee353ede3017af18e7fee21097aaf6927fe64",
   "artifact/figures/fig01_family_tree/fig1_mlperf_family_tree.png": "d1afaca4018c0bce63855248eb1b1f8d3cc859d768acc603bc0a4648b662c2a7",
-  "artifact/figures/fig01_family_tree/provenance.yml": "e8f164144a703255723b108333c71cce26201b83fae30836c2b7557ef551921e",
+  "artifact/figures/fig01_family_tree/provenance.yml": "c07368fcb712b67a0d2abcf39499a7247b6ba80ca4f4c17145466de006843e71",
   "artifact/figures/fig02_lifecycle/fig_lifecycle.pdf": "de6d0ccd914f4a3de8c4720158a6909253473777967e0f7c842719643f1c5ea9",
   "artifact/figures/fig02_lifecycle/fig_lifecycle.png": "75301e521c74607f2a96237b33c3fc891bb20d6bc18fd185c3c3710012a2a8ec",
-  "artifact/figures/fig02_lifecycle/provenance.yml": "d2d3d37c3ac9155630f3c06ad48b67143517bd83b20569eaee25b8fc730e0840",
+  "artifact/figures/fig02_lifecycle/provenance.yml": "cdb5a484871c40b43e5dd163fc4637bdd7a02fcbb3b393bd960342edc2106e1e",
   "artifact/figures/fig03_bytes_per_token/fig3_bytes_per_token.pdf": "61d506ba58fa8cdbf23232c6e8fb9eea8c05170c7f98892a03d0eda7f89d65c9",
   "artifact/figures/fig03_bytes_per_token/fig3_bytes_per_token.png": "ab3230df7b30a545424489c14e4c5c1df15204aced189bf959b442d4caf371bd",
-  "artifact/figures/fig03_bytes_per_token/provenance.yml": "bf91dfc24bb9fff0336b59140b52e87cbe2bf65e9ecbfadc17c2813cb81652fa",
+  "artifact/figures/fig03_bytes_per_token/provenance.yml": "6dcd01b87632a167aef318164becd47cb0356ee4533512374ef47f8807a71e06",
   "artifact/figures/fig04_system_scale/fig4_system_scale.pdf": "7018fc8d3eed72fb5bfe3e2d65b359082eb2648a7983c595cd770e3ef37b9320",
   "artifact/figures/fig04_system_scale/fig4_system_scale.png": "1e35ca7c7758c087d1efa2633dc10bc330ce7879ef2f65d22971125b2a3f8097",
-  "artifact/figures/fig04_system_scale/provenance.yml": "e2f5871586bb3bb0af4b908f5afcb13195c39696c6e6cba37c0106bcf8e79cf1",
+  "artifact/figures/fig04_system_scale/provenance.yml": "bd3f57e008480b9f3376879974de3add37ee64342cfabddd0e5d9676c57965b3",
   "artifact/figures/fig05_endpoints_architecture/fig5_endpoints_architecture.pdf": "9a1204fb8e19dab4f30ec9331dd38696112fc45b29141673c5dffe28063016e0",
   "artifact/figures/fig05_endpoints_architecture/fig5_endpoints_architecture.png": "381cd3bcd73d9c9254b5cbc0cd4f8ecdd80ed00a8dfc8184a2e2631c75e72be9",
   "artifact/figures/fig05_endpoints_architecture/fig5_endpoints_architecture.provenance.md": "8247303846032859befc41afa4b3370abe797ff8d2e05aefc447d9c3da8a715b",
   "artifact/figures/fig05_endpoints_architecture/fig5_endpoints_architecture.provenance.yml": "92596df0c48fdff38448c6328dd25be7fed17988a53d611eb0908eec4b7ad7ca",
   "artifact/figures/fig05_endpoints_architecture/fig5_endpoints_architecture.svg": "75619e445b6d840d7866865bcc5c882b455ea9c0b92392bb9f18278fcdff6c80",
-  "artifact/figures/fig05_endpoints_architecture/provenance.yml": "95a0a11f7a9ac06b3b739aa8704b0d526712c205d054305ea450a5840f8f075c",
+  "artifact/figures/fig05_endpoints_architecture/provenance.yml": "fe3e9564aa8956852977aeb992fed7f7ab1491de0d0f672a4f10462596604767",
   "artifact/figures/fig06_endpoints_modelview/fig_endpoints_modelview.pdf": "701213404471f1232eb51b8a55c5fa9dfd3aeadc3767ba568241982d90d61891",
   "artifact/figures/fig06_endpoints_modelview/fig_endpoints_modelview.png": "f5337d08a4947b9fadb1d5864f42f731a2ce8d7c4434a4aa857862b534bf4882",
-  "artifact/figures/fig06_endpoints_modelview/provenance.yml": "86b9c4ed8789a6368dac3c46c57e02b76807bf1331b068b3e4166d15abcb6cd3",
+  "artifact/figures/fig06_endpoints_modelview/provenance.yml": "b39300930b097c558b4aa13c33883f00e410db71d7dd56dfbb4c80cff1a06594",
   "artifact/figures/fig07_endpoints_config/fig_endpoints_config.pdf": "2781ae8645f7e3cdea248a3c9f80a485e077d28f4ba4a02bb73f827187a9405f",
   "artifact/figures/fig07_endpoints_config/fig_endpoints_config.png": "d384ff088c3ccf95b8e69c8fa64e355742ebf3db2560ca29dce33ee309e4c4fc",
-  "artifact/figures/fig07_endpoints_config/provenance.yml": "340b47d6ac3606ba2d00c73cec97ef06d85f45139c53857aa801e6849aa3d0a7",
+  "artifact/figures/fig07_endpoints_config/provenance.yml": "a425af58f1e418ac906bcf5d5e603267051442540d87b1a3cf33678ed7915dc9",
   "artifact/numbers/numbers.tex": "fa3f6120582a2a52208d9a11262e5d44c4697aa28e9cb713e59e050e2cb2eda3",
-  "artifact/tables/tab01_generations/provenance.yml": "b911e409904b30711c94ea681dcef9f771feadb37f168f4209673b10ef339015",
+  "artifact/tables/tab01_generations/provenance.yml": "9c1e2f4dbc384a8e50407423f8184a32ab5c2fb54697f75e57c11d818034a4bf",
   "artifact/tables/tab01_generations/table_generations.tex": "021a722566c08b407246de2924926838f0830c4aefbe7233fc2a16526eac540a",
-  "artifact/tables/tab02_endpoints/provenance.yml": "3be153a62d0f2ff06552530973e73e9036bf5cc18ebf8f14b9bbfde2e581ceff",
+  "artifact/tables/tab02_endpoints/provenance.yml": "23404b3cd65630dc445d345e88ce78ccdbccb78d1cc9e4d16b2fcda155e3e76b",
   "artifact/tables/tab02_endpoints/table_endpoints.tex": "0c81fdb78476dcd41c57f8c73698fb71f4a1544423189dc2c85cbe2d0ca265d5",
-  "artifact/verify/prose_numbers.out.json": "2d5b6e1dbf49ca4a9694301ae768bcef58a56cc677738019cc2e62af0b659ff9",
+  "artifact/verify/prose_numbers.out.json": "416dc37fc865288d3f30b232637526b2641ba453ec8903694d429d66f8f98dc5",
   "main.bbl": "f8cfe77419b131b7500c618b0194501eb3ea72eab1e397888b7b7a5b9e79bc88",
-  "main.pdf": "d549530aed84a0e8e661944f35b268b90a53eda53e6f396132ccdbdec79331de"
+  "main.pdf": "03e01aeff8029ddd49770b3baf0a492021e03c6d499f1cc2c0543d994d23d6e0"
  },
  "raw_writes": [],
  "note": "raw_inputs = data/raw files opened for reading by any Python step (audit hook trace); intermediate_inputs = non-raw files read but not written in this run (code read as data, style module, hand-written tables, class maps); outputs = every file written. results.json manifests carry their own run_utc, so their bytes differ run to run."
