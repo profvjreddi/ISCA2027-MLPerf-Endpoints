@@ -1,5 +1,9 @@
 # Lesson 2 method: bytes, not peak compute, moved LLM serving results
 
+> Since the 2026-12-09 author meeting the paper has no Lesson 2 of this name. The bandwidth comparison and the
+> precision shares print in Section II-A beside Fig. 3, and the free-text precision count in the new Lesson 2
+> (From Stateless Servers to Stateful Racks). The unit keeps its name so its keys and paths stay stable.
+
 `analysis.py` reads only `data/raw` and writes every number below to `results.json` (key names in
 brackets). `artifact/figures/fig03_bytes_per_token/plot.py` reads only `results.json` and draws Fig. 3. The manifest block in
 `results.json` records the script hash, command, library versions, run time, and the SHA-256 of

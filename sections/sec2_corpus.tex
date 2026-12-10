@@ -64,7 +64,7 @@ Gen I Predictive covers image, speech, recommendation, and language-encoder mode
 % source: artifact/analyses/generations/ gen_definitions, artifact/analyses/generations/ gen_rounds, artifact/analyses/generations/ representative_workloads
 % source: artifact/analyses/generations/ representative_by_type, artifact/analyses/suites_state/ state_predictive, artifact/analyses/generations/ closed_dc_rows_by_type, artifact/analyses/generations/ ge72_by_type, artifact/analyses/suites_state/ predictive_after_generative_era, artifact/analyses/suites_state/ first_entry_by_suite
 
-Gen II Generative covers LLMs, MoE models, and diffusion models, which produce their output over many steps within one request. GPT-J opened the era in Inference v3.1, and generative workloads also entered Training and Storage. An LLM serves each request in two phases. Prompt processing (prefill) reuses each weight across many input tokens and is bound by compute. Output generation (decode) produces one token at a time and at every step reads the active weights, shared across the batch, and each sequence's KV cache, which lasts for that request only. Because every step repeats these reads, the bandwidth of high-bandwidth memory (HBM) sets the token rate, HBM capacity sets the batch a system can hold, and per-token latency becomes a target of its own. Large models and MoE models outgrew one server (Section~\ref{sec:lesson3}), and their weight precision fell (Section~\ref{sec:lesson2}).
+Gen II Generative covers LLMs, MoE models, and diffusion models, which produce their output over many steps within one request. GPT-J opened the era in Inference v3.1, and generative workloads also entered Training and Storage. An LLM serves each request in two phases. Prompt processing (prefill) reuses each weight across many input tokens and is bound by compute. Output generation (decode) produces one token at a time and at every step reads the active weights, shared across the batch, and each sequence's KV cache, which lasts for that request only. Because every step repeats these reads, the bandwidth of high-bandwidth memory (HBM) sets the token rate, HBM capacity sets the batch a system can hold, and per-token latency becomes a target of its own. Large models and MoE models outgrew one server (Section~\ref{sec:lesson3}), and their weight precision fell (Figure~\ref{fig:bytes}b).
 % source: artifact/analyses/generations/ representative_workloads (gen2; gen3 score 4 each), artifact/analyses/generations/ representative_new_workloads (gen2)
 % source: artifact/analyses/lesson1/ llm_first_most_submitted (v4.1, submitters 15, llm_led_every_round_since true)
 % source: artifact/analyses/generations/ representative_by_type, artifact/analyses/suites_state/ state_generative, artifact/analyses/lesson1/ llm_first_entry, artifact/analyses/suites_state/ first_entry_by_suite, artifact/analyses/generations/ ge72_by_type, artifact/analyses/generations/ ge72_by_type_and_era, artifact/analyses/generations/ precision_by_type
@@ -75,6 +75,29 @@ Gen III Agentic covers workloads that keep state across requests, either the con
 % source: artifact/analyses/generations/ gen3_ge72_curves (0 of 12, max 48), artifact/analyses/generations/ gen3_curves_on_72way_domain_hardware (10 of 12)
 % source: artifact/analyses/generations/ dominant_lowest_weight_precision (gen2 8-bit 80.8% of 1,411 -> most; inference_2026 4-bit 69.4% -> most)
 % source: artifact/analyses/generations/ representative_by_type, artifact/analyses/suites_state/ state_stateful, artifact/analyses/suites_state/ era_boundaries, artifact/analyses/suites_state/ first_entry_by_suite, artifact/analyses/generations/ gen3_ge72_curves, artifact/analyses/generations/ gen3_curves_on_72way_domain_hardware, artifact/analyses/generations/ precision_by_type
+
+% Moved from the former Lesson 2 (Dec 9 author meeting): the submission trends stay here, without causal claims.
+% source: artifact/analyses/lesson2/METHOD.md (Workload classes: 70B, 405B dense + 8x7B MoE large; GPT-J and 8B small).
+Submissions changed with the generative workloads. Two same-generation accelerators in MLPerf's results form a natural experiment. They share rated dense compute and thermal design power, but the larger-memory part has \val{bw-ratio}$\times$ the HBM bandwidth and \val{capacity-ratio}$\times$ the capacity.
+% source: artifact/analyses/lesson2/ rated_flops_ratio, artifact/analyses/lesson2/ rated_tdp_ratio
+% source: artifact/analyses/lesson2/ rated_bw_ratio, artifact/analyses/lesson2/ capacity_ratio, artifact/analyses/lesson2/ rated_flops_ratio, artifact/analyses/lesson2/ bvb_large_llm.median
+% source: artifact/analyses/lesson2/ class_tick_models
+On the large LLMs (Llama 2 70B, Llama 3.1 405B, and Mixtral 8x7B), across \val{bw-large-llm-comparisons} comparisons in which both parts ran the same model, round, and scenario on one node, the best per-accelerator result on the larger-memory part was a median \val{bw-large-llm-median-ratio}$\times$ the best on the smaller part, and no comparison fell below parity (Figure~\ref{fig:bytes}a).
+% source: artifact/analyses/lesson2/ bvb_large_llm.n, artifact/analyses/lesson2/ ss_large_llm.median, artifact/analyses/lesson2/ bvb_non_llm.median
+Within one submitter, which removes most software difference, the median is \val{bw-large-llm-same-submitter-median-ratio}.
+% source: artifact/analyses/lesson2/ ss_large_llm.median
+Non-LLM workloads stay near parity, at a median \val{bw-non-llm-median-ratio} best against best.
+% source: artifact/analyses/lesson2/ bvb_non_llm.median
+% source: artifact/analyses/lesson2/ bvb_small_llm_cells_org
+Software and batch size can differ within a comparison, and bandwidth and capacity rise together, so these comparisons show that submitted systems on the part with more bandwidth and capacity ran faster, without separating the two or ruling out other differences.
+Submitters also cut the bytes each token reads, since 4-bit weights read half the bytes of 8-bit weights.
+The share of Closed datacenter results naming 4-bit as their lowest weight precision rose from \val{fp4-share-v50-pct}\% in v5.0 to \val{fp4-share-v61-pct}\% in v6.1 (Figure~\ref{fig:bytes}b).
+The MLCommons results repositories also record a declared weight type for v0.7 through v4.1, but that field can name the weights before quantization, so Figure~\ref{fig:bytes}b leaves those rounds out. In each of those rounds, at most \val{prec-early-max-wide-pct}\% of the Closed datacenter results in the repositories named 32 bits as their lowest weight precision or declared unchanged weights, and at least \val{prec-early-min-narrow-pct}\% named 8 bits or fewer.
+% source: artifact/analyses/precision_history/ early_max_wide_both_pct, artifact/analyses/precision_history/ early_min_narrow_both_pct, artifact/analyses/precision_history/ v41_llama2_declared_fp16_but_readme_fp8
+% source: artifact/analyses/lesson2/ fp4_share_first_pct, artifact/analyses/lesson2/ fp4_share_last_pct, artifact/analyses/lesson2/ rules_v61_dc_accuracy_targets, artifact/analyses/lesson2/ acc70b_v61_rows
+% source: artifact/analyses/lesson2/ fp4_share_last_pct
+Even on Llama 2 70B, whose sole Closed target in v6.1 is \val{llama2-70b-v61-target-pct}\% of reference quality, nearly every result named 4-bit weights and all cleared the target.
+% source: artifact/analyses/lesson2/ rules_v61_dc_accuracy_targets, artifact/analyses/lesson2/ acc70b_v61_rows
 
 \subsection{Eight Years of MLPerf Results}
 \label{sec:corpus-breadth}

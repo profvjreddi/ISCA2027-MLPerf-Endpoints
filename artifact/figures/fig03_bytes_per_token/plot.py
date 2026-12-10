@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fig. 3 (Lesson 2): bytes per token.
+"""Fig. 3 (Section II-A): bytes per token.
 
 (a) Same-round per-accelerator throughput ratio of two accelerators with equal rated compute and TDP but
     higher HBM bandwidth and capacity, by workload class (lesson2 points_bvb, points_ss, class_tick_models).
