@@ -39,7 +39,11 @@ The stakes are high, because serving AI now steers some of the largest hardware 
 % source: artifact/analyses/impact/ capex_2025_usd_billion, artifact/analyses/impact/ capex_growth_2026_pct, artifact/analyses/impact/ ai_dc_electricity_growth_2025_pct, artifact/analyses/impact/ quote_inference_share_2026_forecast
 % source: artifact/analyses/lesson2/ fp4_share_first_pct, artifact/analyses/lesson2/ fp4_share_last_pct, artifact/analyses/lesson3/ max_system_values
 
-MLPerf Inference~\cite{mattson2020mlperfmicro, reddi2020mlperfinference}, the benchmark that recorded this shift, has made serving results comparable since 2019. It fixes reference models and accuracy targets, runs every submission through a common load generator, and requires full disclosure and peer review. It became the shared yardstick of what we call the predictive generation (Gen~I, from 2019), when models such as ResNet-50, BERT, and 3D-UNet answered one stateless query at a time. Its load generator runs on the server under test and issues queries from host memory, a setup that matched the accelerators of 2019.
+MLPerf Inference~\cite{mattson2020mlperfmicro, reddi2020mlperfinference}, the benchmark that recorded this shift, has made serving results comparable since 2019. It fixes reference models and accuracy targets, runs every submission through a common load generator, and requires full disclosure and peer review. MLCommons judges a benchmark by four principles. A benchmark must be \textit{relevant} to the workloads, hardware, and needs of the industry, \textit{fair and neutral} across architectures and scales, so that measuring a CPU server is as valid as measuring a rack, \textit{reproducible}, so that others can verify its results, and \textit{inclusive} of anyone who wants to take part.
+% Note: the four principles are MLCommons's statement of what makes a benchmark succeed (slide shown by D. Kanter at the
+% 2026-12-09 author meeting; no public citation located). They are stated as present criteria, not as Inference's 2019
+% charter. Lesson 4 points back here instead of repeating them.
+Inference became the shared yardstick of what we call the predictive generation (Gen~I, from 2019), when models such as ResNet-50, BERT, and 3D-UNet answered one stateless query at a time. Its load generator runs on the server under test and issues queries from host memory, a setup that matched the accelerators of 2019.
 % source: artifact/analyses/corpus/ div_span
 % source: artifact/analyses/generations/ representative_workloads (gen1: ResNet-50, BERT, 3D-UNet)
 
