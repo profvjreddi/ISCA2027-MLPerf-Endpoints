@@ -58,8 +58,10 @@ and [`artifact/analyses/precision_history/`](../../analyses/precision_history/ME
 its class counts per round equal those from the official exports (`matches_official_exports`). The figure does not
 use the earlier rounds, because before v5.0 the field can name the weights before quantization rather than the weights
 that were served: one submitter's 32 v4.1 Llama 2 70B rows declare `fp16` while its own code README quantizes to FP8
-(`v41_llama2_declared_fp16_but_readme_fp8`). Pre-v5.0 bars would therefore not mean what the v5.0 to v6.1 bars mean.
-The paper uses the extraction for two bounds on declarations, in the Lesson 2 text: in each round from v0.7 through
+(`v41_llama2_declared_fp16_but_readme_fp8`). The plotted series starts where the official exports carry the field;
+extending it would add bars from a field whose meaning in those rounds is uncertain. Execution precision is not
+tested for any round.
+The paper uses the extraction for two bounds on declarations in the extracted repository results, in the Lesson 2 text: in each round from v0.7 through
 v4.1, at most `prec-early-max-wide-pct` percent named 32 bits as their lowest weight precision or declared unchanged
 weights, and at least `prec-early-min-narrow-pct` percent named 8 bits or fewer. Both hold under either population
 rule and are rounded outward.

@@ -45,10 +45,10 @@ L2 = os.path.join(ROOT, "artifact/analyses/lesson2/results.json")
 N = r"(?!\d)"   # a width is never read out of a longer number (fp64 is not fp6, 16-bit is not 6-bit)
 CLASSES = [
     ("4-bit", r"(?:nv|mx)?fp4" + N + r"|u?int4" + N + r"|(?<!\d)4[- ]?bit"),
-    ("6-bit", r"(?:mx)?fp6" + N + r"|(?<!\d)6[- ]?bit"),
-    ("8-bit", r"u?int ?8" + N + r"|(?:mx)?fp8" + N + r"|(?<!b)float ?8" + N + r"|e4m3|e5m2|\b[iuf]8\b|(?<!\d)8[- ]?bit"),
-    ("16-bit", r"fp ?16" + N + r"|bf ?16" + N + r"|b?float ?16" + N + r"|\bhalf\b|(?<!\d)16[- ]?bit|u?int ?16" + N),
-    ("32-bit", r"fp ?32" + N + r"|float ?32" + N + r"|\bf32\b|(?<!\d)32[- ]?bit|\bfloat\b(?! ?\d)|\bsingle\b|u?int ?32" + N),
+    ("6-bit", r"(?:mx)?fp6" + N + r"|u?int6" + N + r"|(?<!\d)6[- ]?bit"),
+    ("8-bit", r"u?int ?8" + N + r"|(?:mx)?fp8" + N + r"|(?<!b)float[- ]?8" + N + r"|e4m3|e5m2|\b[iuf]8\b|(?<!\d)8[- ]?bit"),
+    ("16-bit", r"fp ?16" + N + r"|bf ?16" + N + r"|b?float[- ]?16" + N + r"|\bhalf\b|(?<!\d)16[- ]?bit|u?int ?16" + N),
+    ("32-bit", r"fp ?32" + N + r"|float[- ]?32" + N + r"|\bf32\b|(?<!\d)32[- ]?bit|\bfloat\b(?![- ]?\d)|\bsingle\b|u?int ?32" + N),
 ]
 UNCHANGED = r"no change|unchanged|same as (the )?reference"
 FILT = ("closed results with a performance run_1 summary whose systems/<system>.json has system_type exactly "
@@ -206,7 +206,7 @@ put("sensitivity_with_datacenter_edge", {r: {"N": len(dce[r]), "shares_pct": sha
 
 # The early-round statements the paper prints. They must hold under both populations: dc (system_type exactly
 # 'datacenter', the lesson2 rule, which matches the official exports for v5.0 and v5.1) and dce (system types that
-# include 'datacenter', which matches the published table's track == datacenter rows used elsewhere for v0.7-v4.1).
+# include 'datacenter', closer in most rounds to the published table's track == datacenter rows; see dce_vs_table).
 def wide_pct(rows):
     c, n = Counter(x["class"] for x in rows), len(rows)
     return 100.0 * (c["32-bit"] + c["unchanged"]) / n

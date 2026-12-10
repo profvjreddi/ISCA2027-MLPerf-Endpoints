@@ -16,6 +16,7 @@ ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 DST="$ROOT/data/raw/inference/results_repos_precision"
 WORK="${1:-$(mktemp -d)}"
 mkdir -p "$WORK" "$DST"
+WORK="$(cd "$WORK" && pwd)"
 ROUNDS="v0.5 v0.7 v1.0 v1.1 v2.0 v2.1 v3.0 v3.1 v4.0 v4.1 v5.0 v5.1"
 : > "$WORK/commits.txt"
 # Pin each round to the commit SOURCE.json records (if any); --latest takes each repository's current HEAD instead.
@@ -26,7 +27,10 @@ for v in $ROUNDS; do
       "https://github.com/mlcommons/inference_results_$v.git" "$WORK/$v"
   want=""; [ "$LATEST" = 0 ] && want="$(pinned "$v")"
   ( cd "$WORK/$v"
-    if [ -n "$want" ] && [ "$(git rev-parse HEAD)" != "$want" ]; then
+    if [ "$LATEST" = 1 ]; then
+      git fetch -q --filter=blob:none --depth 1 origin HEAD
+      git checkout -q --detach FETCH_HEAD
+    elif [ -n "$want" ] && [ "$(git rev-parse HEAD)" != "$want" ]; then
       git fetch -q --filter=blob:none --depth 1 origin "$want"
       git checkout -q --detach "$want"
     fi

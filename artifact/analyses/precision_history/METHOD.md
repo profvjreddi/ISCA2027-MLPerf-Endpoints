@@ -34,7 +34,8 @@ that differ only in case stay distinct; a checkout on a case-insensitive file sy
     totals, not a row-by-row join) [`matches_official_exports`]. Counts and shares: [`prec_hist_counts`,
     `prec_hist_shares_pct`, `prec_hist_totals`].
   - **dce**: `system_type` includes `datacenter` (adds `datacenter,edge` systems). For v0.7 to v4.1 this is closer to
-    the published table's `track == datacenter` rows that the rest of the paper uses [`dce_vs_table`;
+    the published table's `track == datacenter` rows that the rest of the paper uses in most rounds, though not
+    all (v4.0 overshoots) [`dce_vs_table`;
     `sensitivity_with_datacenter_edge`].
 
   The printed bounds hold under both [`early_by_population`].
@@ -44,7 +45,8 @@ that differ only in case stay distinct; a checkout on a case-insensitive file sy
   widened for older spellings such as `float8`, `half`, `float`, `8-bit`; no width is read out of a longer number, so
   `fp64` is not 6-bit and `16-bit` is not 6-bit). Strings that name several widths take the lowest
   [`multi_width_strings`]; most are `int8,fp16`, so "8 bits or fewer" means the lowest named width, as in Fig. 3b.
-  "No change." (v0.7 to v1.1) is its own class, `unchanged`, because the reference weights it points to are not named.
+  "No change." (v0.7 to v1.1) is its own class, `unchanged`: the type field names no width, though the
+  `weight_transformations` text of many such records describes INT8 weights.
   Every string and its class is listed [`weight_strings_by_class`, `unclassified_or_unchanged_strings`].
 
 ## Size against the published table
@@ -71,7 +73,8 @@ width a later submission started from.
 
 ## What the paper says
 
-Two bounds on declarations, each taken over every round from v0.7 through v4.1 and both population rules, and
+Two bounds on declarations in the extracted repository results, each taken over every round from v0.7 through v4.1
+and both population rules, and
 rounded outward so the printed words hold for the unrounded values:
 
 - at most [`early_max_wide_both_pct`] percent named 32 bits as their lowest weight precision or declared unchanged
