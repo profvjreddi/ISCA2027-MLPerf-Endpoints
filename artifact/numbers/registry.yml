@@ -1004,17 +1004,17 @@
   what: v1.0 load curves (endpoints unit)
 - key: overlay-35b-max-fold
   unit: interactivity
-  path: 'overlays.value["Sub-A | Acc-1 | 35B MoE (3B active) | C0  vs  Sub-B | Acc-1 | 35B MoE (3B active) | C0"].max_fold_difference'
+  path: 'overlays.value["Sub-A | Acc-1 | 35B MoE (3B active) | 11-C0  vs  Sub-C | Acc-1 | 35B MoE (3B active) | 11-C0"].max_fold_difference'
   format: {decimals: 2}
   what: largest fold difference between two submitters' HBM3e-tray Qwen3.6-35B-A3B curves at matched per-user rate
 - key: overlay-552b-max-fold
   unit: interactivity
-  path: 'overlays.value["Sub-A | Acc-1 | 552B MoE | C0  vs  Sub-B | Acc-1 | 552B MoE | C0"].max_fold_difference'
+  path: 'overlays.value["Sub-A | Acc-1 | 552B MoE | 11-C0  vs  Sub-C | Acc-1 | 552B MoE | 11-C0"].max_fold_difference'
   format: {decimals: 2}
   what: the same for DeepSeek-V4.1-Flash
 - key: overlay-largest-max-fold
   unit: interactivity
-  path: 'overlays.value["Sub-A | Acc-1 | largest MoE | C0  vs  Sub-B | Acc-1 | largest MoE | C0"].max_fold_difference'
+  path: 'overlays.value["Sub-A | Acc-1 | largest MoE | 11-C0  vs  Sub-C | Acc-1 | largest MoE | 11-C0"].max_fold_difference'
   format: {decimals: 2}
   what: the same for Kimi K3 (the widest shared-dataset pair)
 - key: gen-window-share-bracket-min-pct
@@ -1121,14 +1121,6 @@
   path: 'pooled_all_curves_by_model.value["qwen3_6-35b-a3b"].median'
   format: {decimals: 2}
   what: 'SWE-bench Verified gate runs, Qwen3.6-35B-A3B: median score over every submitter-reported v1.0 run'
-- key: swe-runs-per-model
-  unit: swebench_provenance
-  path: 'pooled_all_curves_by_model.value["deepseek-v4_1-flash"].n_runs'
-  what: SWE-bench runs behind each model's median (16 for each of the three models; see results.json)
-- key: swe-curves-per-model
-  unit: swebench_provenance
-  path: 'pooled_all_curves_by_model.value["deepseek-v4_1-flash"].n_curves'
-  what: v1.0 curves carrying SWE-bench runs, per model (4 for each of the three models)
 - key: swe-runs-all
   unit: swebench_provenance
   path: all_runs_duration_and_workers.value.n_runs

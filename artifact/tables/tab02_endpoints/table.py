@@ -100,7 +100,7 @@ legend_acc = "; ".join("%s (%s)" % (v, k) for k, v in ACC_CODE.items() if v != "
 
 
 def acc_parts(c):
-    mem, kind, n = re.match(r"([\d.]+)~GB (HBM\w+), (\d+) per", c).groups()
+    mem, kind, n = re.match(r"([\d.-]+)~GB (HBM\w+), (\d+) per", c).groups()
     dom = re.search(r"(\d+)-way domain", c)
     return mem, kind, n, (dom.group(1) if dom else None)
 

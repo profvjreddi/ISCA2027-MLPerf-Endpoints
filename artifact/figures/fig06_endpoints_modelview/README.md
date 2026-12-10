@@ -29,11 +29,11 @@ Keys read, from `provenance.yml`:
 
 - Panels a to c, one per model, titled with the public model name; each on its own linear y axis ("Output (thousand tok/s)", system output tok/s in thousands) and a linear x axis from 0. The x tick labels are printed only on the panel d lanes below, and one shared x label reads "Whole-turn per-user rate (tok/s)".
 - Sub-A's two curves are drawn in color: HBM3e solid blue, HBM4 dashed vermilion red. Curves of other submitters are drawn in light gray with their accelerator class's dash pattern (dash-dot for the third class), thinner and behind. The CPU curve is not drawn in any panel.
-- Marker shape marks the submitter (circle Sub-A, square Sub-B, up triangle Sub-D, down triangle Sub-E). A filled marker is a frontier point; a hollow marker is dominated (another point of its curve has both higher throughput and a higher per-user rate).
+- Marker shape marks the submitter (circle Sub-A, square Sub-C, up triangle Sub-B, down triangle Sub-E). A filled marker is a frontier point; a hollow marker is dominated (another point of its curve has both higher throughput and a higher per-user rate).
 - Each line is the pre-registered step frontier: at a per-user rate x, the best measured throughput among frontier points with rate at least x, so no segment implies an unmeasured operating point.
 - A dotted slate vertical line marks 100 tok/s per user in every panel and lane, labeled "100 tok/s" once, in panel b.
 - Panel d, titled "Sub-A newer / older throughput at matched rate", is three lanes, one under each model on that model's x axis; y is HBM4 over HBM3e throughput ("HBM4 / HBM3e", 0.75 to 6.1, ticks 1x to 5x). In each lane: open vermilion diamonds joined by a line are the ratios interpolated at the preset per-user targets; filled black dots are the measured step ratios (each HBM3e frontier point against the best HBM4 throughput at an equal or faster rate); a dashed blue line is the pair's ratio of peaks, drawn up to the HBM3e curve's highest per-user rate and labeled "peak" with its value at its end; the range past that rate is shaded gray and labeled "HBM4 only"; a solid gray line at 1.0 is parity. The last interpolated ratio is printed in bold vermilion above its diamond.
-- Legend across the top: "Sub-A HBM4", "Sub-A HBM3e", one gray "others" line per accelerator class the other submitters use, the Sub-B, Sub-D, and Sub-E glyphs, and "hollow: dominated". Legend above panel d, at the right: "interpolated at preset target", "measured step ratio", "parity".
+- Legend across the top: "Sub-A HBM4", "Sub-A HBM3e", one gray "others" line per accelerator class the other submitters use, the Sub-C, Sub-B, and Sub-E glyphs, and "hollow: dominated". Legend above panel d, at the right: "interpolated at preset target", "measured step ratio", "parity".
 
 ## Display transforms
 
@@ -42,7 +42,7 @@ Line numbers refer to the current `plot.py`.
 - `plot.py:213-225` `step_xy()`: the step drawing of each frontier; `:91` and `:97` divide system throughput by 1e3 for the y axis (thousands of tok/s).
 - `plot.py:84`: curves with accelerator `CPU` are dropped from panels a to c.
 - `plot.py:85-90`: Sub-A's Acc-1 and Acc-2 curves in color; curves of other submitters in light gray (`CONTEXT`), thinner and behind (layout only). `plot.py:98`: a point is filled when its `frontier` flag is set, else hollow.
-- `plot.py:62-68`: model titles and accelerator class names from `display_names`. The "Sub-A HBM4" and "Sub-A HBM3e" legend labels and the Sub-B, Sub-D, Sub-E glyph entries are fixed strings (`plot.py:172-180`).
+- `plot.py:62-68`: model titles and accelerator class names from `display_names`. The "Sub-A HBM4" and "Sub-A HBM3e" legend labels and the Sub-C, Sub-B, Sub-E glyph entries are fixed strings (`plot.py:172-180`).
 - `plot.py:229-233`: axis limits and ticks are fixed per panel (layout only).
 - `plot.py:234-235`, `:267-273`: dotted guide at 100 tok/s (`GUIDE`, asserted to be a preset target), labeled in panel b only.
 - `plot.py:124-133`: panel d diamonds from `gen_pairs.<G>.R_interp`, dropping targets where the ratio is null.

@@ -36,8 +36,8 @@ SEED, N_BOOT = 20261123, 10000
 E3_CURVES = {
     ("Sub-A", "35B"): "2026-11-C0/NVIDIA/1.0.0.qwen3_6-35b-a3b.agentic_coding.1",
     ("Sub-A", "552B"): "2026-11-C0/NVIDIA/1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.1",
-    ("Sub-B", "35B"): "2026-11-C0/Google/1.0.0.qwen3_6-35b-a3b.mlperf_agentic_inference_dataset.1",
-    ("Sub-B", "552B"): "2026-11-C0/Google/1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.2",
+    ("Sub-C", "35B"): "2026-11-C0/Google/1.0.0.qwen3_6-35b-a3b.mlperf_agentic_inference_dataset.1",
+    ("Sub-C", "552B"): "2026-11-C0/Google/1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.2",
 }
 # README threshold-table column for each model label (column header text, matched by regex)
 THRESH_COL = {"35B": r"Qwen3\.6-35B-A3B", "552B": r"DeepSeek-V4\.1-Flash"}
@@ -142,8 +142,8 @@ for _model, _curves in sorted(_all.items()):
     _all_out[_model] = dict(n_runs=len(_v), n_curves=len(_curves), n_cohorts=len({k[0] for k in _curves}),
                            n_submitters=len({k[1] for k in _curves}), median=st.median(_v), min=min(_v), max=max(_v),
                            runs_per_curve=sorted({len(c) for c in _curves.values()}))
-# The paper prints one run count and one curve count for all models; fail if they ever differ.
-assert len({v["n_runs"] for v in _all_out.values()}) == 1 and len({v["n_curves"] for v in _all_out.values()}) == 1, _all_out
+# Run and curve counts differ by model once cohort 2026-12-C0 is in (10 DeepSeek-V4.1-Flash curves, 4 for each
+# of the other two models), so the counts stay per model and no single count is printed for all models.
 put("pooled_all_curves_by_model", _all_out, "submitter-reported (median derived)",
     note="every v1.0 run carrying a swe_bench score, all curves and cohorts pooled, keyed by the model directory")
 # The same runs: recorded duration and the declared agent parallelism against the point's load
@@ -290,8 +290,8 @@ put("run_agreement", agree, "derived (from submitter-reported per-task lists)")
 # ------------------------------------------------------------------ source facts (path + line)
 A552 = V10 + E3_CURVES[("Sub-A", "552B")]
 A35 = V10 + E3_CURVES[("Sub-A", "35B")]
-B552 = V10 + E3_CURVES[("Sub-B", "552B")]
-B35 = V10 + E3_CURVES[("Sub-B", "35B")]
+B552 = V10 + E3_CURVES[("Sub-C", "552B")]
+B35 = V10 + E3_CURVES[("Sub-C", "35B")]
 facts = {
     # what "first 200 pinned" means
     "readme_first200_images": find(README, r"first 200 pinned SWE-bench Verified tasks"),

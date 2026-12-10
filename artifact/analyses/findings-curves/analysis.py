@@ -59,7 +59,7 @@ FIG_A_CURVES = [
 FIG_B_CURVE = "v1.0|2026-11-C0|NVIDIA|1.0.0.kimi-k3.agentic_combined.2"
 # Submitter labels used in the paper (same rule as analysis/endpoints: most curves first,
 # then earliest cohort, then name). Recomputed below and asserted.
-ANON_EXPECTED = {"NVIDIA": "Sub-A", "Google": "Sub-B", "Intel": "Sub-C", "Krai": "Sub-D", "org": "Sub-E"}
+ANON_EXPECTED = {"NVIDIA": "Sub-A", "Google": "Sub-C", "Intel": "Sub-D", "Krai": "Sub-B", "org": "Sub-E", "Azure": "Sub-F"}
 
 
 def sha256(path):
@@ -478,7 +478,7 @@ for rel in ("v0.7", "v1.0"):
         if r["declared"] and a is not None and b is not None:
             pre_rows.append({"release": rel, "curve": r["curve"], "prefill_acc_lo": a, "prefill_acc_hi": b,
                              "source": r["source"]})
-# Sub-B src/ documents describe a GKE port of the recipe and are not shown to be the configuration of the
+# Sub-C src/ documents describe a GKE port of the recipe and are not shown to be the configuration of the
 # published runs (METHOD.md, e2_subB_src_cluster_run_status), so they are listed but not counted.
 pre_excluded = [r for r in pre_rows if str(r["source"]).startswith("src/")]
 pre_rows = [r for r in pre_rows if not str(r["source"]).startswith("src/")]
@@ -497,7 +497,7 @@ put("e2_prefill_lo_hi", {"n": len(pre_rows),
                          "rows": pre_rows, "excluded_src_document_rows": pre_excluded}, "count",
     note="declared prefill accelerators (workers x accelerators per worker) at the lowest- and highest-concurrency "
          "point of each curve declaring a prefill pool at both ends in its per-point records, v0.7 and v1.0; "
-         "Sub-B src/ README and recipe partitions are excluded (not shown to be the run configuration)")
+         "Sub-C src/ README and recipe partitions are excluded (not shown to be the run configuration)")
 
 # Drafter length at the lowest and highest load point, on v1.0 curves whose every point declares one
 # (point.yaml is authoritative, as for e2_drafter_len_varies_v10).
@@ -514,7 +514,7 @@ put("e2_drafter_lo_hi_v10", {"n": len(dr_rows),
     note="declared drafter length at the lowest- and highest-concurrency point of each v1.0 curve that declares "
          "one at every point")
 
-# Cross-check point.yaml drafter lengths against the two other declarations in the Sub-B
+# Cross-check point.yaml drafter lengths against the two other declarations in the Sub-C
 # packages: the per-point README table ("DSpark N" in the decode column) and the per-point
 # serving recipes (max_draft_len in src/*/configs/*/point_<C>.yaml and src/**/point_<C>/*.yaml).
 DRAFT_TXT = re.compile(r"(?:DSpark|MTP|Eagle)\s*(\d+)", re.I)
@@ -578,12 +578,12 @@ for cid, P in sorted(curves.items()):
         alt_draft_var.append(cid)
 recipe_agrees = all(c["recipe_max_draft_len_values"] == [c["point_yaml_max_draft_len"]] for c in draft_conflicts)
 put("e2_drafter_declaration_conflicts", draft_conflicts, "metadata", N=len(draft_conflicts),
-    note="Sub-B points where the src README per-point table and point.yaml declare different drafter lengths; "
+    note="Sub-C points where the src README per-point table and point.yaml declare different drafter lengths; "
          "recipe values are every max_draft_len found in that point's serving recipes")
 put("e2_drafter_len_varies_v10", len(draft_var), "count", N=len(lohi["v1.0"]), curves=draft_var,
     if_readme_taken_over_point_yaml=len(alt_draft_var), curves_if_readme_taken=alt_draft_var,
     point_yaml_agrees_with_recipes=recipe_agrees,
-    note=(f"point.yaml is treated as authoritative. On {len(draft_conflicts)} Sub-B point(s) the src README table "
+    note=(f"point.yaml is treated as authoritative. On {len(draft_conflicts)} Sub-C point(s) the src README table "
           f"disagrees with point.yaml, and on every such point the per-point serving recipes "
           f"{'agree with point.yaml' if recipe_agrees else 'do NOT all agree with point.yaml'}; the README is a "
           f"hand-written summary table. If the README is taken over point.yaml, the drafter length varies on "
@@ -611,7 +611,7 @@ put("e2_partition_lo_hi_differs_v10_accelerator", sum(r["differs"] for r in acc_
     note="same as e2_partition_lo_hi_differs_v10 but excluding curves whose config_summary object has every standard "
          "parallel field null (the CPU curve declares only a cpu_topology block)")
 
-# Cluster-run status of the Sub-B src documents that supply partitioning (README/recipe sources).
+# Cluster-run status of the Sub-C src documents that supply partitioning (README/recipe sources).
 cluster_status = {}
 for cid, P in sorted(curves.items()):
     src_ = {p["partition_source"] for p in P}
@@ -627,7 +627,7 @@ for cid, P in sorted(curves.items()):
         rows_.append({"readme": os.path.relpath(rd, RAW), "title": title, "cluster_runs_row": cr})
     cluster_status[cid] = {"partition_sources": sorted(s for s in src_ if s), "readmes": rows_}
 put("e2_subB_src_cluster_run_status", cluster_status, "metadata",
-    note="verbatim title and 'Cluster runs' table row of each Sub-B src README; these documents describe a GKE port "
+    note="verbatim title and 'Cluster runs' table row of each Sub-C src README; these documents describe a GKE port "
          "of the submitter's recipe and do not show that the recipe produced the published points")
 
 # Kimi-family alternation on the figure curve: count back-and-forth flips along load.
@@ -795,7 +795,7 @@ put("e2_drops_partition_changed", sum(d["partition_changed"] for d in decl), "co
         "value": sum(d["partition_changed"] for d in decl if not (set(d["partition_source"]) & SRC_RECIPE and d["partition_changed"])),
         "N": sum(1 for d in decl if not (set(d["partition_source"]) & SRC_RECIPE and d["partition_changed"])),
         "note": "the auditor's variant: drop only the recipe-sourced drop that coincides with a partition change"},
-    note=("Sub-B partitioning (DeepSeek-R1 from a src README table, gpt-oss from per-point recipe variables) comes "
+    note=("Sub-C partitioning (DeepSeek-R1 from a src README table, gpt-oss from per-point recipe variables) comes "
           "from documents describing a GKE port of the submitter's recipe. The gpt-oss README states that no cluster "
           "runs exist yet for v1.0.2 and the DeepSeek-R1 README says cluster runs are in progress "
           "(e2_subB_src_cluster_run_status), so these recipes are not shown to be the configuration that produced "
@@ -917,7 +917,7 @@ put("fig6a_671b_overlap", {
                                                   for a, b in shared),
     "selected_server_points_user_tps": [fig_a[0]["server_best_user_tps"], fig_a[1]["server_best_user_tps"]],
     "selected_server_points_sys_tps": [fig_a[0]["server_best_sys_tps"], fig_a[1]["server_best_sys_tps"]]},
-    "derived", N=len(shared), note="v1.0 Sub-B 671B curve vs v0.7 671B curve on the 288 GB rack; max_*_rel_gap use "
+    "derived", N=len(shared), note="v1.0 Sub-C 671B curve vs v0.7 671B curve on the 288 GB rack; max_*_rel_gap use "
     "the v0.7 value as denominator (|v1.0 - v0.7| / v0.7), max_sys_tps_rel_gap_rel_v10 uses v1.0, and "
     "max_sys_tps_rel_gap_either_denominator takes the smaller of the two values as denominator (the larger gap)")
 

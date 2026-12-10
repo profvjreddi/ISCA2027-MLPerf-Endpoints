@@ -91,37 +91,37 @@ parameters and agentic flags identical within a curve, and between the overlaid 
 differences from the model's spec YAML): passes for every overlay pair.
 
 Labels are not consistent sources of identity: the config dataset name, the point.yaml
-`dataset`, the CSV `dataset` and the package name disagree within some submissions (Sub-B's 35B
-curve is `agentic_coding` in config.yaml and `mlperf_agentic_inference_dataset` elsewhere; Sub-B's
+`dataset`, the CSV `dataset` and the package name disagree within some submissions (Sub-C's 35B
+curve is `agentic_coding` in config.yaml and `mlperf_agentic_inference_dataset` elsewhere; Sub-C's
 largest-MoE curve is `agentic_combined` in config.yaml). The 35B model's spec YAML itself names its
 dataset entry `agentic_coding` with path `agentic_combined.jsonl`. Labels are names of the
 dataset entry, not dataset identifiers.
 
 | Overlay (Acc-1) | Dataset verdict | R = b/a at targets | Shared grid min to max | Max fold (grid and vertices; grid only) | H2 |
 |---|---|---|---|---|---|
-| 35B, Sub-A vs Sub-B | shared (declared) | 1.029 (100), 1.041 (200) | 0.994 to 1.172 | 1.172; 1.172 | not held |
-| 552B, Sub-A vs Sub-B | shared (declared) | 0.985 (50), 0.865 (100), 0.836 (200) | 0.827 to 0.985 | 1.209; 1.209 | not held |
-| largest, Sub-A vs Sub-B | shared (declared) | 0.925 (25), 0.946 (50) | 0.762 to 0.957 | 1.323; 1.312 | not held |
+| 35B, Sub-A vs Sub-C | shared (declared) | 1.029 (100), 1.041 (200) | 0.994 to 1.172 | 1.172; 1.172 | not held |
+| 552B, Sub-A vs Sub-C | shared (declared) | 0.985 (50), 0.865 (100), 0.836 (200) | 0.827 to 0.985 | 1.209; 1.209 | not held |
+| largest, Sub-A vs Sub-C | shared (declared) | 0.925 (25), 0.946 (50) | 0.762 to 0.957 | 1.323; 1.312 | not held |
 | largest, Sub-A vs Sub-E | not established (D1) | 1.044, 0.973, 0.984 | 0.929 to 1.044 | 1.077; 1.076 | not held |
-| largest, Sub-B vs Sub-E | not established (D1) | 1.129, 1.029 | 1.011 to 1.349 | 1.363; 1.349 | not held |
+| largest, Sub-C vs Sub-E | not established (D1) | 1.129, 1.029 | 1.011 to 1.349 | 1.363; 1.349 | not held |
 
 Max fold. `max_fold_difference` is max(R, 1/R) over the 64-point grid **and** the
 frontier vertices of both curves inside the shared range (`overlays.*.sup`, which also names the curve and
 concurrency of the vertex where each extreme falls). Each frontier's log throughput is piecewise linear in log
 per-user rate, so log R is piecewise linear between the union of the two curves' vertices and its extremes lie at a
 vertex or a range end; a grid can miss them. The grid-only value is kept as `max_fold_difference_grid`. The change
-matters for the largest-MoE Sub-A vs Sub-B pair: 1.323 at the Sub-A vertex at concurrency 192, against 1.312 on the
+matters for the largest-MoE Sub-A vs Sub-C pair: 1.323 at the Sub-A vertex at concurrency 192, against 1.312 on the
 grid. H2 is pre-registered on the grid and is evaluated unchanged (`within_band_grid`); no verdict changes.
 
 H2 (shared dataset and every ratio within 1.15-fold): **not held on any pair**. The 35B pair is
 within the band at every target but reaches 1.172 at the high-interactivity end of the shared
-range. The largest-MoE Sub-A vs Sub-B comparison is also between a 48-accelerator and a
+range. The largest-MoE Sub-A vs Sub-C comparison is also between a 48-accelerator and a
 32-accelerator system. The only pair inside the band (Sub-A vs Sub-E, 1.077-fold; 1.076 on the grid) lacks a
 declared dataset on the Sub-E side.
 
-Shared recipe (reported next to any overlay statement): 35B Sub-A/Sub-B share an identical
-serving-container digest and 8 identical `src/` files; 552B Sub-A/Sub-B share 29 identical `src/`
-files (Jaccard 0.326 over distinct contents); largest-MoE Sub-B/Sub-E share an identical
+Shared recipe (reported next to any overlay statement): 35B Sub-A/Sub-C share an identical
+serving-container digest and 8 identical `src/` files; 552B Sub-A/Sub-C share 29 identical `src/`
+files (Jaccard 0.326 over distinct contents); largest-MoE Sub-C/Sub-E share an identical
 container digest and 12 files.
 
 ## Test 3: prefill-overhead ratio [`prefill_ratio_per_curve`, `H3`, `Q_vs_S_spearman_multiturn`]
@@ -129,8 +129,8 @@ container digest and 12 files.
 Q = e2e_avg_interactivity / (1000 / median TPOT ms). Q90 uses p90 TPOT (the rules'
 `tps_per_user`). S = `ttft.total` / `latency.total`.
 
-Median Q: 552B multi-turn 0.731 (Sub-A Acc-1), 0.736 (Sub-B Acc-1), 0.721 (Sub-A Acc-2), 0.829
-(Sub-D Acc-3); controls 0.904 to 1.003 (two single-turn curves, three 35B accelerator curves).
+Median Q: 552B multi-turn 0.731 (Sub-A Acc-1), 0.736 (Sub-C Acc-1), 0.721 (Sub-A Acc-2), 0.829
+(Sub-B Acc-3); controls 0.904 to 1.003 (two single-turn curves, three 35B accelerator curves).
 552B range over all points 0.394 to 0.831; control range 0.869 to 1.007. H3 (every 552B median
 < 0.80 and every control >= 0.85): **not held**, because the Acc-3 552B curve has median 0.829.
 It holds for the three 552B curves on Acc-1 and Acc-2. H3-scratch: the control range lies in

@@ -20,7 +20,7 @@ Failure sentence (fixed in advance): if test 1 fails, the paper's 0.975 is not s
 
 Run: `/usr/local/bin/python3 analysis.py` from this folder (about 2 s). `results.json` holds a `_manifest` with the SHA-256 of the script and of every input file, the Python/numpy/PyYAML versions, run time, seed, and replicate count. The folder is not a git repository, so the script hash identifies the code. It is not an independent verification: per the evidence contract, a session with no shared context still has to rerun it.
 
-Every path below is relative to `data/raw/`. Line numbers are found by regex at run time and stored in `results.json` under `source_facts`. README = `endpoints/agentic_specs/endpoints_10_Agentic_Inference_README.md`; RULES = `endpoints/endpoints_policies_endpoints_rules.md`; A552, A35, B552, B35 = the four E3 submission packages under `endpoints/endpoints_results_v1.0/2026-11-C0/` (Sub-A and Sub-B, as `E3_CURVES` in the script).
+Every path below is relative to `data/raw/`. Line numbers are found by regex at run time and stored in `results.json` under `source_facts`. README = `endpoints/agentic_specs/endpoints_10_Agentic_Inference_README.md`; RULES = `endpoints/endpoints_policies_endpoints_rules.md`; A552, A35, B552, B35 = the four E3 submission packages under `endpoints/endpoints_results_v1.0/2026-11-C0/` (Sub-A and Sub-C, as `E3_CURVES` in the script).
 
 ### Pre-registered tests
 
@@ -29,8 +29,8 @@ Every path below is relative to `data/raw/`. Line numbers are found by regex at 
 | 1 Median reproduced (552B = 0.975, 35B rounds to 0.70) | PASS: 0.975 and 0.7025 (n = 8 each) | `test1_median_reproduced`, `pooled_by_model` |
 | 2 Every curve clears its mean-of-4 gate | PASS, 4 of 4 | `test2_all_curves_pass_gate`, `gate_by_curve` |
 | 3 Per-task lists match recorded scores | PASS, 8 of 8 files | `test3_receipts_match_scores`, `receipt_files` |
-| 4 Task-level bootstrap | run (Sub-B only) | `bootstrap_task_level` |
-| 5 Run-to-run agreement | run (Sub-B only) | `run_agreement` |
+| 4 Task-level bootstrap | run (Sub-C only) | `bootstrap_task_level` |
+| 5 Run-to-run agreement | run (Sub-C only) | `run_agreement` |
 
 ### All v1.0 curves [`pooled_all_curves_by_model`]
 
@@ -43,8 +43,8 @@ since the paper prints one count for all three.
 ### 1. What "first 200 pinned tasks" means
 
 - README:247 says the ARM64 image builder covers "the first 200 pinned SWE-bench Verified tasks". README:270-271 says the builder pins "the SWE-bench Verified dataset revision" and validates "the ordered first 200 instance IDs". README:401 makes `num_instances` = 200 mandatory. The example YAML `dsv4_agentic_benchmark.yaml`:43-45 sets `subset: verified`, `split: test`, `num_instances: 200`.
-- **Which revision.** Sub-B names it: `princeton-nlp/SWE-bench_Verified @ c104f840cc67f8b6eec6f759ebc8b2693d585d4a` (B552 `src/vllm-dynamo-gke/README.md`:62). Sub-A loads `princeton-nlp/SWE-bench_Verified`, split `test`, with no revision in that line (A552 `docs/dataset.md`:34). The README text quoted here does not give the revision hash: **not stated in the README**.
-- **Which order.** The README says "ordered" but does not say what defines the order: **not stated in source**. The receipt files (measured from Sub-B's lists) show the order directly. All 8 files list the same 200 IDs in the same order (`receipt_same_ordered_id_list_all_files`). The list is in lexicographic order (`submitted_sorted` = true), runs from `astropy__astropy-12907` to `django__django-15569`, and covers **two repositories only: astropy (22 tasks) and django (178)** (`receipt_task_repositories`). Whether this equals the first 200 rows of the pinned revision cannot be checked: the dataset itself is not in `data/raw`.
+- **Which revision.** Sub-C names it: `princeton-nlp/SWE-bench_Verified @ c104f840cc67f8b6eec6f759ebc8b2693d585d4a` (B552 `src/vllm-dynamo-gke/README.md`:62). Sub-A loads `princeton-nlp/SWE-bench_Verified`, split `test`, with no revision in that line (A552 `docs/dataset.md`:34). The README text quoted here does not give the revision hash: **not stated in the README**.
+- **Which order.** The README says "ordered" but does not say what defines the order: **not stated in source**. The receipt files (measured from Sub-C's lists) show the order directly. All 8 files list the same 200 IDs in the same order (`receipt_same_ordered_id_list_all_files`). The list is in lexicographic order (`submitted_sorted` = true), runs from `astropy__astropy-12907` to `django__django-15569`, and covers **two repositories only: astropy (22 tasks) and django (178)** (`receipt_task_repositories`). Whether this equals the first 200 rows of the pinned revision cannot be checked: the dataset itself is not in `data/raw`.
 - **Sub-A's 35B config** leaves `subset` and `split` unset (`config_swe_extras_scored_points`: null). The README calls both "Optional" (README:212) and does not state their defaults: **not stated in source**.
 
 ### 2. Scaffold and harness
@@ -70,31 +70,31 @@ since the paper prints one count for all three.
 | Curve | Scored concurrencies | Scores | Mean | Threshold | Margin |
 |---|---|---|---|---|---|
 | Sub-A 35B | 32, 36, 64, 192 | 0.695, 0.695, 0.69, 0.72 | 0.700 | 0.69 | +0.010 |
-| Sub-B 35B | 32, 36, 64, 192 | 0.71, 0.725, 0.69, 0.725 | 0.7125 | 0.69 | +0.0225 |
+| Sub-C 35B | 32, 36, 64, 192 | 0.71, 0.725, 0.69, 0.725 | 0.7125 | 0.69 | +0.0225 |
 | Sub-A 552B | 16, 24, 128, 2048 | 0.975, 0.98, 0.975, 0.975 | 0.97625 | 0.964 | +0.01225 |
-| Sub-B 552B | 16, 24, 128, 256 | 0.975, 0.975, 0.985, 0.985 | 0.980 | 0.964 | +0.016 |
+| Sub-C 552B | 16, 24, 128, 256 | 0.975, 0.975, 0.985, 0.985 | 0.980 | 0.964 | +0.016 |
 
   No single run falls below its threshold. Two 35B runs sit exactly on it (0.69).
 - The 552B pooled median (0.975) equals the README reference mean for that model (97.5%).
-- Small inconsistency in Sub-B's 552B package: its src README mode table, whose column is headed "drop MODE" (copied from Sub-A's drop), lists `both` at C16, C24, C128, and C2048 (B552 `src/vllm-dynamo-gke/README.md`:36, 37, 40, 44). Its docs README (B552 `docs/README.md`:38-41), its receipt files, and its `accuracy_results.json` all place the fourth run at C256.
+- Small inconsistency in Sub-C's 552B package: its src README mode table, whose column is headed "drop MODE" (copied from Sub-A's drop), lists `both` at C16, C24, C128, and C2048 (B552 `src/vllm-dynamo-gke/README.md`:36, 37, 40, 44). Its docs README (B552 `docs/README.md`:38-41), its receipt files, and its `accuracy_results.json` all place the fourth run at C256.
 
 ### 5. Per-task logs
 
 - RULES:2537-2542 require the SWE-bench result in the point's `accuracy_results.json` and nothing more. Sub-A's runbook tells operators to retain `run_logs/` with "the SWE-bench status" (A552 README:151-152), but none of it is in the published package.
-- **Sub-B publishes per-task outcome lists.** `docs/swe_bench/c<C>_swe_bench_results.json` exists for all 4 scored points of each Sub-B curve (8 files). Each holds swebench-harness counters and instance-ID lists (`submitted_ids`, `resolved_ids`, `unresolved_ids`, `empty_patch_ids`, `error_ids`; `schema_version` 2). Every file's resolved/200 equals the recorded score (test 3). Sub-B's docs READMEs tabulate them (B552 `docs/README.md`:34-43, 4-band mean 98.00%; B35 `docs/README.md`:43, 71.25%).
+- **Sub-C publishes per-task outcome lists.** `docs/swe_bench/c<C>_swe_bench_results.json` exists for all 4 scored points of each Sub-C curve (8 files). Each holds swebench-harness counters and instance-ID lists (`submitted_ids`, `resolved_ids`, `unresolved_ids`, `empty_patch_ids`, `error_ids`; `schema_version` 2). Every file's resolved/200 equals the recorded score (test 3). Sub-C's docs READMEs tabulate them (B552 `docs/README.md`:34-43, 4-band mean 98.00%; B35 `docs/README.md`:43, 71.25%).
 - **Sub-A publishes none** (`curves_without_receipts` = Sub-A 35B, Sub-A 552B), so its 8 scores rest on the single `score` field.
 - None of the files holds trajectories, patches, or test logs. The lists show which tasks resolved, not how.
 - `data/raw/client` has no SWE-bench Verified material (`client_swebench_hits` is empty). Its SWE Agent prompts belong to a different benchmark.
 
-### 6. Uncertainty (Sub-B only; derived from submitter-reported per-task lists)
+### 6. Uncertainty (Sub-C only; derived from submitter-reported per-task lists)
 
 - Resolution: one task is 0.005 of a run's score.
-- Task-level bootstrap (seed 20261123, 10,000 replicates): Sub-B 552B 4-run mean 0.980, 95% interval [0.960, 0.995], below its threshold in 5.1% of replicates. Sub-B 35B 0.7125, interval [0.656, 0.766], below its threshold in 20.2%. The 552B-minus-35B gap is 0.2675, interval [0.215, 0.321]. The gap is far outside task-sampling noise. Threshold clearance is within it. The interval covers resampling of these 200 tasks, not of the agent's stochastic runs or of the two-repository task scope.
+- Task-level bootstrap (seed 20261123, 10,000 replicates): Sub-C 552B 4-run mean 0.980, 95% interval [0.960, 0.995], below its threshold in 5.1% of replicates. Sub-C 35B 0.7125, interval [0.656, 0.766], below its threshold in 20.2%. The 552B-minus-35B gap is 0.2675, interval [0.215, 0.321]. The gap is far outside task-sampling noise. Threshold clearance is within it. The interval covers resampling of these 200 tasks, not of the agent's stochastic runs or of the two-repository task scope.
 - Run-to-run agreement (`run_agreement`): the 552B model resolved 193 tasks in all 4 runs, 3 in none (`astropy__astropy-7606`, `-8707`, `-8872`), and 4 in some runs. The 35B model resolved 120 in all, 39 in none, and 41 in some.
 
 ### Paper guidance
 
-The number 0.975 is reproduced from the record (submitter-reported; median derived). The current sentence after it is **partly wrong for Sub-B** and must change: "The result records carry no scored-response counts or per-task outcomes, so these scores cannot be checked against the public files." Its first clause is literally true of the result records (`accuracy_results.json`); the per-task lists sit in Sub-B's `docs/`, not in the result records. Its conclusion is too strong for Sub-B at the count level: Sub-B publishes per-task resolved lists that are consistent with all 8 of its scores (resolved/200 equals the recorded score). Only Sub-A's 8 scores lack per-task receipts. The zero `response_counts` reflect that the client does not count the external SWE run; they do not show that no tasks were scored.
+The number 0.975 is reproduced from the record (submitter-reported; median derived). The current sentence after it is **partly wrong for Sub-C** and must change: "The result records carry no scored-response counts or per-task outcomes, so these scores cannot be checked against the public files." Its first clause is literally true of the result records (`accuracy_results.json`); the per-task lists sit in Sub-C's `docs/`, not in the result records. Its conclusion is too strong for Sub-C at the count level: Sub-C publishes per-task resolved lists that are consistent with all 8 of its scores (resolved/200 equals the recorded score). Only Sub-A's 8 scores lack per-task receipts. The zero `response_counts` reflect that the client does not count the external SWE run; they do not show that no tasks were scored.
 
 Honest wording, one or two sentences (no vendor or chip names):
 
@@ -107,7 +107,7 @@ Wording rules:
 - Do not write "solved tasks" as a property of the performance points. The scores come from a different run at agent parallelism 10 to 12.
 - Do not write that the scores "cannot be checked against the public files" without limiting it to one submitter.
 - If "reverse the ordering" stays, qualify it as a capability comparison at the accuracy gate, not a throughput comparison.
-- The 0.27 gap is well outside 200-task sampling noise (bootstrap interval 0.21 to 0.32, Sub-B only), so it can be stated. Do not claim more than "clears the threshold" for the 552B: its margin (0.012 to 0.016) is about 2 to 3 tasks per run.
+- The 0.27 gap is well outside 200-task sampling noise (bootstrap interval 0.21 to 0.32, Sub-C only), so it can be stated. Do not claim more than "clears the threshold" for the 552B: its margin (0.012 to 0.016) is about 2 to 3 tasks per run.
 
 **Conclusion.** Keep the point if the Conclusion argues that multi-turn benchmarks need per-task outcome logs tied to the timed run: the record supports that (one submitter has lists with no timing, the other has only scores). Do not cite 0.975 in the Conclusion as evidence that the 552B model "does more work per task". The score was not measured on the performance run, and the task set covers two repositories, so that claim goes beyond the source.
 

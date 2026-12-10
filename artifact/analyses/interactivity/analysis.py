@@ -194,6 +194,18 @@ def acc_class(r):
 
 
 P["acc_long"] = P.apply(acc_class, axis=1)
+# classes that differ only in stated capacity are merged in analysis/endpoints (capacity printed as a range)
+_merged = UP["accel_classes_merged_on_capacity"]["value"]
+
+
+def _merge_cap(c):
+    m = re.match(r"^([\d.]+)~GB (.*)$", c)
+    if m and m.group(2) in _merged:
+        return "%g--%g~GB %s" % (min(_merged[m.group(2)]), max(_merged[m.group(2)]), m.group(2))
+    return c
+
+
+P["acc_long"] = P.acc_long.map(_merge_cap)
 # Acc-k codes as in analysis/endpoints/plot.py (first appearance in Table 2 row order)
 ACC_CODE = {}
 for r in UP["table2_rows"]["value"]:
@@ -313,6 +325,8 @@ def step(fr, xs):
 
 
 C = []
+dup_key = collections.Counter((g.iloc[0]["sub"], g.iloc[0].acc, g.iloc[0].model_label, g.iloc[0].cohort)
+                              for _, g in P.groupby(CURVE, sort=True))
 for key, g in P.groupby(CURVE, sort=True):
     g = g.sort_values("concurrency")
     a = g.iloc[0]
@@ -323,7 +337,11 @@ for key, g in P.groupby(CURVE, sort=True):
     pts = [(float(r.x), float(r.tps), int(i)) for i, r in g.iterrows()]
     fr = frontier(pts)
     frx = {k for _, _, k in fr}
-    cid = "%s | %s | %s | %s" % (a["sub"], a.acc, a.model_label, a.cohort[-2:])
+    # cohort as YY-MM style tag (11-C0, 11-C1, 12-C0); the package number is added where one submitter has several
+    # curves of one model and accelerator class in one cohort (cohort 2026-12-C0)
+    cid = "%s | %s | %s | %s" % (a["sub"], a.acc, a.model_label, a.cohort[5:])
+    if dup_key[(a["sub"], a.acc, a.model_label, a.cohort)] > 1:
+        cid += " | pkg " + a.submission_package.split(".")[-1]
     points = []
     for i, r in g.iterrows():
         tpot_ms = r.tpot_med_ns / 1e6
@@ -350,7 +368,7 @@ for key, g in P.groupby(CURVE, sort=True):
         _fr=fr, _raw=dict(submitter=a.submitter, package=a.submission_package, system=a.system, pdir0=a.pdir),
     ))
 CID = {c["id"]: c for c in C}
-assert len(CID) == len(C) == 14, len(C)
+assert len(CID) == len(C) == len(UP["table2_rows"]["value"]), len(C)  # one curve per Table 2 row
 MT = [c for c in C if c["agentic"]]
 put("n_curves", len(C), "count", formula="group by " + ", ".join(CURVE))
 put("n_multiturn_curves", len(MT), "count")
@@ -387,7 +405,7 @@ def ratio(a, b):
 per_curve = {}
 for c in C:
     per_curve[c["id"]] = dict(
-        model=c["model_label"], acc=c["acc"], sub=c["sub"], cohort=c["cohort"][-2:], agentic=c["agentic"],
+        model=c["model_label"], acc=c["acc"], sub=c["sub"], cohort=c["cohort"][5:], agentic=c["agentic"],
         points=c["n_points"], trays=c["trays"], accelerators=c["accelerators"], rated_kw=round(c["rated_kw"], 4),
         peak_tps=c["peak"], x_range=[c["x_min"], c["x_max"]],
         T_interp=c["T_interp"], T_step=c["T_step"],
@@ -415,6 +433,11 @@ for sub in sorted({c["sub"] for c in MT}):
         for label in sorted({c["ds_label"] for c in MT}):
             a1 = [c for c in MT if c["sub"] == sub and c["model"] == model and c["ds_label"] == label and c["acc"] == "Acc-1"]
             a2 = [c for c in MT if c["sub"] == sub and c["model"] == model and c["ds_label"] == label and c["acc"] == "Acc-2"]
+            # a generation pair holds scale fixed: when a submitter has several curves of one class, keep the
+            # pair with equal accelerator counts (cohort 2026-12-C0 adds a 24-accelerator HBM4 curve)
+            if len(a1) > 1 or len(a2) > 1:
+                a1, a2 = ([x for x in a1 if any(x["accelerators"] == y["accelerators"] for y in a2)],
+                          [y for y in a2 if any(x["accelerators"] == y["accelerators"] for x in a1)])
             if a1 and a2:
                 assert len(a1) == 1 and len(a2) == 1
                 gens.append((a1[0], a2[0]))
@@ -757,7 +780,7 @@ put("Q_decomposition_post_hoc", {c["id"]: dict(model=c["model_label"], acc=c["ac
 
 # ---------------------------------------------------------------- Part F: model ratios, ceilings
 model_sets = {}
-for sub, acc in [("Sub-A", "Acc-1"), ("Sub-A", "Acc-2"), ("Sub-B", "Acc-1")]:
+for sub, acc in [("Sub-A", "Acc-1"), ("Sub-A", "Acc-2"), ("Sub-C", "Acc-1")]:
     grp = {c["model_label"]: c for c in MT if c["sub"] == sub and c["acc"] == acc}
     # Sub-A Acc-1 has one curve per model (label differs by model, not by curve)
     res = {}
@@ -836,7 +859,7 @@ put("rule_lines", {"e2e_avg_interactivity_definition": ln_e2e, "agentic_publicat
 # ---------------------------------------------------------------- Part H: figure series
 fig = []
 for c in sorted(MT, key=lambda c: (c["model_label"], c["acc"], c["sub"], c["cohort"])):
-    fig.append(dict(id=c["id"], sub=c["sub"], acc=c["acc"], model=c["model_label"], cohort=c["cohort"][-2:],
+    fig.append(dict(id=c["id"], sub=c["sub"], acc=c["acc"], model=c["model_label"], cohort=c["cohort"][5:],
                     ds_label=c["ds_label"], accelerators=c["accelerators"], rated_kw=c["rated_kw"],
                     points=[dict(x=p["x"], tps=p["tps"], frontier=p["frontier"], c=p["concurrency"], Q=p["Q"]) for p in c["points"]],
                     frontier=c["frontier"]))

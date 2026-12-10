@@ -446,6 +446,20 @@ def _placement(pdir, conc):
             lab = "second node (declared)"
         elif conc in cs and "ran on the server node" in s_:
             lab = "same node (declared)"
+    # Table form (cohort 2026-12-C0): "The Dynamo frontend runs on node N" and a table whose first column lists
+    # the points (C16, C32, ...) and whose "Client node" column gives the client's node in the allocation.
+    fe = re.search(r"frontend\s+runs on node (\d+)", sec.replace("\n", " "))
+    hdr = [ln for ln in sec.splitlines() if ln.startswith("|") and "Client node" in ln]
+    if lab is None and fe and len(hdr) == 1:
+        cols = [c.strip() for c in hdr[0].strip("|").split("|")]
+        ci = cols.index("Client node")
+        for ln in sec.splitlines():
+            cells = [c.strip() for c in ln.strip("|").split("|")]
+            if len(cells) != len(cols) or not re.fullmatch(r"\d+", cells[ci]):
+                continue
+            if conc in {int(x) for x in re.findall(r"\bC(\d+)\b", cells[0])}:
+                lab = ("same node (declared)" if int(cells[ci]) == int(fe.group(1))
+                       else "second node (declared)")
     return lab or "not stated in source"
 
 

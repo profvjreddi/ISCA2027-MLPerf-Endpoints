@@ -161,7 +161,7 @@ point of at most 32 users to saturation.
 
 ## Timing rule and accuracy gate (Section 4.5)
 
-- Drain example. For the Sub-D curve at concurrency 1,024 (eight-accelerator 141 GB HBM3e
+- Drain example. For the Sub-B curve at concurrency 1,024 (eight-accelerator 141 GB HBM3e
   server), `result_summary.json` gives `duration_ns` = 15,519,707,636,050 (4.311 h timed window)
   and 129,730 completed timed turns; `output_sequence_lengths_full_run.n_turns_counted` gives
   163,224 turns in the full run. The drain share is (163,224 - 129,730) / 163,224 = 0.2052
@@ -172,7 +172,7 @@ point of at most 32 users to saturation.
   `points_with_steady_state_in_point_yaml`]. Each point directory holds one
   `result_summary.json` [`result_summary_files_per_point`].
 - Durations (not printed in the paper). CSV `duration_s` is compared with the rules 6.2 example
-  minimums [`min_duration_rule_s`]; 136 of 137 points meet them, the exception is one Sub-B
+  minimums [`min_duration_rule_s`]; 136 of 137 points meet them, the exception is one Sub-C
   single-turn point [`points_meeting_min_duration`, `points_below_min_duration_by_curve`]. Section
   6.2 is marked work in progress.
 - Inline accuracy. The `performance` entry in `accuracy_results.json` is the inline score. All 119
@@ -309,7 +309,7 @@ size, following the authors' earlier plan; printing the size is an author decisi
 All read from the same per-point files as Part A (137 v1.0 points, 14 curves); all counts.
 
 - `result_summary_git_sha_null_points`: points whose `result_summary.json` has `git_sha` null or absent: 103 of 137
-  (Sub-B 46, Sub-A 43, Sub-C 7, Sub-E 7). The rules (section 2.1.1) say the client logs the commit SHA used for the
+  (Sub-C 46, Sub-A 43, Sub-D 7, Sub-E 7). The rules (section 2.1.1) say the client logs the commit SHA used for the
   run; the other 34 points carry one of 2 distinct SHAs (`result_summary_git_sha_distinct`).
 - `sysdesc_weight_dtype_unnamed_curves`: curves none of whose points' `system_desc.json` `weights.weight_dtype` names a
   precision: 8 of 14, null on 7 and the string "unspecified" on 1. This reads `weight_dtype` alone; lesson2

@@ -182,6 +182,9 @@ fi
 
 # ------------------------------------------------------------------ stage 2: analyses
 echo "== stage 2: analyses"
+# 2-. The three Endpoints v1.0 index files that the units read (per-point CSV, combined CSV, per-curve power
+#     records) must equal a rebuild from the results tree; this check fails on any drift.
+step endpoints_index/check artifact/repro/build_endpoints_index.py "" --check
 # 2a. Fig. 6 (Endpoints architecture) reads data/raw directly; it runs first because
 #     endpoints/analysis.py (Part F, key fig5_label_checks) checks the labels drawn in its SVG.
 step fig05/plot artifact/figures/fig05_endpoints_architecture/plot.py   # fig:endpoints-arch

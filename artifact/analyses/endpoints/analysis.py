@@ -115,7 +115,7 @@ put("n_agentic_curves", int(d[d.agentic].drop_duplicates(CURVE).shape[0]), "coun
 put("divisions", d.division.value_counts().to_dict(), "count")
 put("availability", d.availability.value_counts().to_dict(), "count")
 
-# Anonymize submitters: order by (curves desc, first cohort, raw name) -> Sub-A, Sub-B, ...
+# Anonymize submitters: order by (curves desc, first cohort, raw name) -> Sub-A, Sub-C, ...
 sc = d.drop_duplicates(CURVE).groupby("submitter").agg(nc=("cohort", "size"), fc=("cohort", "min"))
 order = sorted(sc.index, key=lambda s: (-sc.loc[s, "nc"], sc.loc[s, "fc"], s))
 ANON = {s: "Sub-" + chr(ord("A") + i) for i, s in enumerate(order)}
@@ -496,6 +496,28 @@ for (coh, pkg, sysn), g in curves:
         host_kv_tier=None,
     ))
 T = pd.DataFrame(table)
+# One class per (memory type, accelerators per node, domain). Submitters can state the capacity of one accelerator
+# differently (cohort 2026-12-C0: 192 GB on bare-metal servers, 191 GB on a virtualized instance of the same
+# accelerator), so classes that differ only in the stated capacity merge, and the capacity prints as a range.
+_cap_re = re.compile(r"^([\d.]+)~GB (.*)$")
+_caps = {}
+for _c in T.accel_class:
+    _m = _cap_re.match(_c)
+    if _m:
+        _caps.setdefault(_m.group(2), set()).add(float(_m.group(1)))
+
+
+def _merged_class(c):
+    m = _cap_re.match(c)
+    if not m or len(_caps[m.group(2)]) == 1:
+        return c
+    lo, hi = min(_caps[m.group(2)]), max(_caps[m.group(2)])
+    return "%g--%g~GB %s" % (lo, hi, m.group(2))
+
+
+T["accel_class"] = T.accel_class.map(_merged_class)
+put("accel_classes_merged_on_capacity", {k: sorted(v) for k, v in _caps.items() if len(v) > 1}, "metadata",
+    note="classes equal in memory type, accelerators per node and domain, differing only in stated capacity (GB)")
 # Ledger row 1: each curve covers one model, so no curve compares models; models carry 1 or 4 curves
 put("models_per_curve", sorted({int(g.model.nunique()) for _, g in curves}), "count", n=int(len(T)),
     note="distinct models on one curve, over all curves")
@@ -777,7 +799,8 @@ put("point_memory_use_fields", {
 # agentic_inference = multi-turn session replay, concurrency = single-turn requests.
 V07_TREE = "endpoints/endpoints_results_v0.7/"
 v07 = pd.read_csv(RAW + INPUTS["endpoints_v0.7_public"])
-LOAD_TYPE = {"agentic_inference": "multi-turn", "concurrency": "single-turn"}
+# max_throughput is the load pattern of a dedicated Offline run (rules s5.7), part of a single-turn curve
+LOAD_TYPE = {"agentic_inference": "multi-turn", "concurrency": "single-turn", "max_throughput": "single-turn"}
 SCEN_KEYS = ("scenario", "client_scenario", "deployment_scenario")
 
 

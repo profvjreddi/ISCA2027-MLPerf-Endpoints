@@ -28,7 +28,7 @@ Caveats. (1) "Turn" here means a completed assistant (model) turn, the unit `n_s
 
 Definition per point: drain share = (`output_sequence_lengths_full_run.n_turns_counted` - `n_samples_completed`) / `n_turns_counted`. Both counts are measured. The share is derived. The numerator is the turns the client **issued** after `STOP_PERFORMANCE_TRACKING` (the first simulated user finished its last trajectory).
 
-**Reproduction first.** The single-server 552B MoE point at concurrency 1,024 (Sub-D, 8 accelerators, 1 node): 129,730 timed turns, 163,224 full-run turns, 33,494 drain turns, share 0.2052 (`repro_single_server_c1024`). This matches `artifact/analyses/endpoints` `fig5_label_checks.krai_r1024_drain_share` exactly and the printed 20.5%.
+**Reproduction first.** The single-server 552B MoE point at concurrency 1,024 (Sub-B, 8 accelerators, 1 node): 129,730 timed turns, 163,224 full-run turns, 33,494 drain turns, share 0.2052 (`repro_single_server_c1024`). This matches `artifact/analyses/endpoints` `fig5_label_checks.krai_r1024_drain_share` exactly and the printed 20.5%.
 
 **Rack curves.** Under the rack rule, v1.0 has 2 rack-scale curves (72 accelerators, 18 trays), and both are **single-turn**: the 671B reasoning MoE and the 120B MoE (`rack_curves_v1`). Single-turn points have no trajectory tail: 17 of 18 have full-run count equal to the timed count, and one has 2 fewer full-run turns than timed (`single_turn_drain_turns`). So the drain share on rack curves is 0, and drain is a multi-turn mechanism only. The paper should not write "drain share on racks" as though rack curves had one.
 
@@ -42,7 +42,7 @@ Definition per point: drain share = (`output_sequence_lengths_full_run.n_turns_c
 
 Question: does a total that includes the untimed drain differ in a known direction from the published
 timed-window total, for throughput and for interactivity? Disclosure: one point's numbers (552B MoE,
-Sub-D, C = 32) were seen before the pre-registration was written.
+Sub-B, C = 32) were seen before the pre-registration was written.
 
 Preconditions [`drain_bias_preconditions`], all held: (P1) published `tps` equals timed output tokens
 over timed `duration_ns` on 119 of 119 multi-turn points (relative difference 0.0); (P2) on the 37

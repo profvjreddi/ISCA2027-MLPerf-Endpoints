@@ -177,7 +177,7 @@ def frontier_legend(style, markers, accelerator, other_accs, aname):
     h += [Line2D([0], [0], color=style.CONTEXT, ls=accelerator[a]["ls"], lw=0.9,
                  label="others, " + aname(a)) for a in other_accs]
     h += [Line2D([0], [0], color=style.CONTEXT, marker=markers[u], ls="none", ms=4.5,
-                 mfc=style.CONTEXT, label=u) for u in ("Sub-B", "Sub-D", "Sub-E")]
+                 mfc=style.CONTEXT, label=u) for u in ("Sub-C", "Sub-B", "Sub-E")]
     h += [Line2D([0], [0], color=style.SLATE, marker="o", ls="none", ms=4.0,
                  mfc=style.WHITE, mew=0.9, label="hollow: dominated")]
     return h
@@ -201,7 +201,7 @@ TITLE = {m: mname(m) for m in MODELS}
 # accelerator -> hue and line dash (two channels, grayscale-safe); submitter -> marker
 ACC = {"Acc-1": dict(color=S.BLUE, ls="-"), "Acc-2": dict(color=S.VERMILION, ls=(0, (4.0, 1.5))),
        "Acc-3": dict(color=S.TEAL, ls=(0, (4.0, 1.2, 1.0, 1.2))), "CPU": dict(color=S.SLATE, ls=(0, (3.0, 1.2, 0.8, 1.2)))}  # Acc-3 dash-dot, so dotted means only the 100 tok/s guide
-MK = {"Sub-A": "o", "Sub-B": "s", "Sub-C": "D", "Sub-D": "^", "Sub-E": "v"}
+MK = {"Sub-A": "o", "Sub-C": "s", "Sub-D": "D", "Sub-B": "^", "Sub-E": "v"}
 DOUBLE_W, SINGLE_W = 7.16, 3.5
 XLAB = "Whole-turn per-user rate (tok/s)"  # names the quantity (E2E average interactivity)
 

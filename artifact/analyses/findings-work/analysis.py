@@ -56,7 +56,7 @@ E3_CURVES = {
 }
 E3_PRIMARY_SUB = "NVIDIA"  # the memo's matched-concurrency ratios use this submitter's two curves
 CONC_LO, CONC_HI = 32, 512
-ANON_EXPECTED = {"NVIDIA": "Sub-A", "Google": "Sub-B", "Intel": "Sub-C", "Krai": "Sub-D", "org": "Sub-E"}
+ANON_EXPECTED = {"NVIDIA": "Sub-A", "Google": "Sub-C", "Intel": "Sub-D", "Krai": "Sub-B", "org": "Sub-E", "Azure": "Sub-F"}
 
 FILES_READ = []
 
@@ -210,7 +210,7 @@ for (s, m), k in E3_CURVES.items():
 assert len({v["accelerator"] for v in e3_meta.values()}) == 1
 assert {v["total_accelerators"] for v in e3_meta.values()} == {4.0}
 put("e3_curves", e3_meta, "metadata", note="accelerator string is audit-only; paper says 'the same 4-accelerator node'. "
-    "nodes_used 'None' means point.yaml omits the field (Sub-B); see e3_rated_power_declared for its node count")
+    "nodes_used 'None' means point.yaml omits the field (Sub-C); see e3_rated_power_declared for its node count")
 
 # dataset identity: SHA-256 declared by each package
 sha_re = re.compile(r"[0-9a-f]{64}")
@@ -235,7 +235,7 @@ for m in ("qwen3_6-35b-a3b", "deepseek-v4_1-flash"):
         for p in byc[k]:
             hs |= set(re.findall(r"sha256\s+([0-9a-f]{64})", tread(os.path.join(p["pdir"], "point.yaml"))))
     assert len(hs) == 1, (k, hs)
-    ds_sha["Sub-B|" + LABEL[m]] = dict(sha256=hs.pop(), file="point.yaml of each point", field="dataset_name text")
+    ds_sha["Sub-C|" + LABEL[m]] = dict(sha256=hs.pop(), file="point.yaml of each point", field="dataset_name text")
 put("e3_dataset_sha256_by_curve", ds_sha, "metadata")
 
 # declared serving recipe of each E3 curve (point.yaml and config.yaml); same model != same recipe
@@ -284,7 +284,7 @@ put("e3_rated_power_declared", e3_power, "rated",
     note="provisioned_power_kw is null where the submitter left the rating to the rule (component sum); see E7. "
          "nodes_provisioned and accelerators_in_descriptor (accelerator count_per_node x nodes_provisioned) come from "
          "the same system_power.json; with total_accelerators from the public CSV they carry the single-node "
-         "evidence for Sub-B, whose point.yaml files omit nodes_used")
+         "evidence for Sub-C, whose point.yaml files omit nodes_used")
 
 # matched-concurrency ratios, model Q (35B) over model D, per submitter
 QM, DM = "qwen3_6-35b-a3b", "deepseek-v4_1-flash"
@@ -307,8 +307,8 @@ put("e3_tok_ratio_max_abs_dev", max(abs(r - 1) for r in A["tok_ratio"]), "derive
 put("e3_turn_ratio_range", [min(A["turn_ratio"]), max(A["turn_ratio"])], "derived", N=len(A["turn_ratio"]),
     note="turns/s (result_summary qps, measured) ratio, 35B MoE over larger MoE, Sub-A")
 put("e3_ratios_by_submitter", ratios, "derived",
-    note="Sub-B repeats the comparison on its own two curves as a check; same pass rule")
-B = ratios["Sub-B"]
+    note="Sub-C repeats the comparison on its own two curves as a check; same pass rule")
+B = ratios["Sub-C"]
 put("e3_subB_tok_ratio_range", [min(B["tok_ratio"]), max(B["tok_ratio"])], "derived", N=len(B["tok_ratio"]))
 put("e3_subB_turn_ratio_range", [min(B["turn_ratio"]), max(B["turn_ratio"])], "derived", N=len(B["turn_ratio"]))
 put("e3_tok_ratio_range_both_subs", [min(A["tok_ratio"] + B["tok_ratio"]), max(A["tok_ratio"] + B["tok_ratio"])],
@@ -350,7 +350,7 @@ for m in (QM, DM):
                              concurrencies_scored=sorted({x["conc"] for x in swe[m]}),
                              points=swe[m])
 put("e3_swebench", swe_sum, "submitter-reported",
-    filters="both submitters' curves pooled (Sub-A and Sub-B), every point that carries a swe_bench score",
+    filters="both submitters' curves pooled (Sub-A and Sub-C), every point that carries a swe_bench score",
     note="submitter-reported score from the submitter's SWE-bench harness on the first 200 pinned SWE-bench "
          "Verified tasks (agentic README); no per-task receipts (response_counts.scored=0, duration_s=0.0), "
          "so not an independent label and not recomputable. Only some points per curve carry a score.")

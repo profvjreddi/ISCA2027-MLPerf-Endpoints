@@ -681,5 +681,353 @@
       "mlc_estimated_power": true,
       "notes": "Component estimate, not a published Azure node/rack rating. Microsoft documents 2 Grace CPUs and 4 GB300 GPUs per VM and 130 TB/s aggregate NVLink bandwidth per 18-VM rack: https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/gpu-accelerated/nd-gb300-v6-series . Microsoft Table 2 publishes a 1400 W per-GPU power limit; CPU power uses the D.2 ARM <=128-core default of 300 W. Proportional shared-fabric allocation assumes identical nodes: 130/18 TB/s per node, entered in aggregate_bandwidth_tbps because the checker costs components per node and multiplies by nodes_provisioned. Across 12 nodes this allocates 130*(12/18) TB/s once; at D.1's 5 pJ/bit the scale-up term is 3466.666666666667 W. Total = (24*300 + 48*1400 + 130*(12/18)*8*5)*1.30 = 101226.66666666667 W, rounded once to 101.23 kW. Nodes communicate through NVLink only for this submission, so no separate scale-out fabric is costed. Shared-fabric proration is an explicitly disclosed allocation assumption, not a vendor-published rating or an expressly approved application of the published-rack scaling rule; reviewer acceptance remains outstanding."
     }
+  },
+  {
+    "cohort": "2026-12-C0",
+    "path": "2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/results/ND_MI300X-v5/system_power.json",
+    "system_power": {
+      "system_desc_id": "ND MI300X-v5",
+      "cooling": "air",
+      "node_sets": [
+        {
+          "node_set_id": 0,
+          "system_node_ensemble_id": 0,
+          "nodes_provisioned": 1,
+          "power_method": "component_sum",
+          "components": {
+            "cpu": {
+              "model": "Intel(R) Xeon(R) Platinum 8480C",
+              "count_per_node": 2,
+              "tdp_per_unit": {
+                "value_w": 350,
+                "source_type": "mlc_default",
+                "source": "D.2"
+              }
+            },
+            "accelerator": {
+              "model": "AMD Instinct MI300X",
+              "count_per_node": 8,
+              "tdp_per_unit": {
+                "value_w": 750,
+                "source_type": "vendor_spec",
+                "source": "https://www.amd.com/content/dam/amd/en/documents/instinct-tech-docs/data-sheets/amd-instinct-mi300x-data-sheet.pdf"
+              }
+            },
+            "scale_up_network": {
+              "method": "none"
+            }
+          }
+        }
+      ],
+      "scale_out": {
+        "present": false
+      },
+      "notes": "CPU power uses the Appendix D.2 x86 default, not a verified Intel 8480C specification; MLC Estimated Power."
+    }
+  },
+  {
+    "cohort": "2026-12-C0",
+    "path": "2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.2/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_vLLM_+_Krai_MoE+sparseMLA_kernels)/system_power.json",
+    "system_power": {
+      "system_desc_id": "Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_vLLM_+_Krai_MoE+sparseMLA_kernels)",
+      "cooling": "air",
+      "node_sets": [
+        {
+          "node_set_id": 0,
+          "system_node_ensemble_id": 0,
+          "nodes_provisioned": 1,
+          "power_method": "component_sum",
+          "components": {
+            "cpu": {
+              "model": "Intel(R) Xeon(R) Platinum 8460Y+",
+              "count_per_node": 2,
+              "tdp_per_unit": {
+                "value_w": 300,
+                "source_type": "vendor_spec",
+                "source": "https://www.intel.com/content/www/us/en/products/sku/231733/intel-xeon-platinum-8460y-processor-105m-cache-2-00-ghz/specifications.html"
+              }
+            },
+            "accelerator": {
+              "model": "AMD Instinct MI300X OAM",
+              "count_per_node": 8,
+              "tdp_per_unit": {
+                "value_w": 750,
+                "source_type": "vendor_spec",
+                "source": "https://www.amd.com/en/products/accelerators/instinct/mi300/mi300x.html"
+              }
+            },
+            "scale_up_network": {
+              "method": "none",
+              "notes": "8 GPUs fully connected via Infinity Fabric (xGMI) links on the OAM baseboard; no scale-up switch. Link power is within the accelerator TDP."
+            }
+          }
+        }
+      ],
+      "scale_out": {
+        "present": false
+      }
+    }
+  },
+  {
+    "cohort": "2026-12-C0",
+    "path": "2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.3/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_vLLM_+_Krai_MoE_kernels)/system_power.json",
+    "system_power": {
+      "system_desc_id": "Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_vLLM_+_Krai_MoE_kernels)",
+      "cooling": "air",
+      "node_sets": [
+        {
+          "node_set_id": 0,
+          "system_node_ensemble_id": 0,
+          "nodes_provisioned": 1,
+          "power_method": "component_sum",
+          "components": {
+            "cpu": {
+              "model": "Intel(R) Xeon(R) Platinum 8460Y+",
+              "count_per_node": 2,
+              "tdp_per_unit": {
+                "value_w": 300,
+                "source_type": "vendor_spec",
+                "source": "https://www.intel.com/content/www/us/en/products/sku/231736/intel-xeon-platinum-8460y-processor-105m-cache-2-00-ghz/specifications.html"
+              }
+            },
+            "accelerator": {
+              "model": "AMD Instinct MI300X OAM",
+              "count_per_node": 8,
+              "tdp_per_unit": {
+                "value_w": 750,
+                "source_type": "vendor_spec",
+                "source": "https://www.amd.com/en/products/accelerators/instinct/mi300/mi300x.html"
+              }
+            },
+            "scale_up_network": {
+              "method": "none",
+              "switch_count": 0
+            }
+          }
+        }
+      ],
+      "scale_out": {
+        "present": false
+      },
+      "computed": {
+        "major_components_w": 6600,
+        "overhead_fraction": 0.5,
+        "other_components_w": 3300,
+        "published_node_power_w": 0,
+        "scale_out_switch_power_w": 0,
+        "total_system_power_w": 9900
+      },
+      "provisioned_power_kw": 9.9,
+      "mlc_estimated_power": false,
+      "notes": "\u00a74.5.2 component sum for one air-cooled node: major components 2 x 300 W (Xeon Platinum 8460Y+) + 8 x 750 W (Instinct MI300X OAM) = 6,600 W; other components 0.50 x 6,600 W = 3,300 W (air-cooled overhead); total 9,900 W = 9.90 kW. Scale-up: 8 GPUs fully connected via Infinity Fabric (xGMI) links on the OAM baseboard; no scale-up switch. Link power is within the accelerator TDP. No scale-out fabric: single node."
+    }
+  },
+  {
+    "cohort": "2026-12-C0",
+    "path": "2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.4/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_stock_vLLM)/system_power.json",
+    "system_power": {
+      "system_desc_id": "Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_stock_vLLM)",
+      "cooling": "air",
+      "node_sets": [
+        {
+          "node_set_id": 0,
+          "system_node_ensemble_id": 0,
+          "nodes_provisioned": 1,
+          "power_method": "component_sum",
+          "components": {
+            "cpu": {
+              "model": "Intel(R) Xeon(R) Platinum 8460Y+",
+              "count_per_node": 2,
+              "tdp_per_unit": {
+                "value_w": 300,
+                "source_type": "vendor_spec",
+                "source": "https://www.intel.com/content/www/us/en/products/sku/231736/intel-xeon-platinum-8460y-processor-105m-cache-2-00-ghz/specifications.html"
+              }
+            },
+            "accelerator": {
+              "model": "AMD Instinct MI300X OAM",
+              "count_per_node": 8,
+              "tdp_per_unit": {
+                "value_w": 750,
+                "source_type": "vendor_spec",
+                "source": "https://www.amd.com/en/products/accelerators/instinct/mi300/mi300x.html"
+              }
+            },
+            "scale_up_network": {
+              "method": "none",
+              "switch_count": 0
+            }
+          }
+        }
+      ],
+      "scale_out": {
+        "present": false
+      },
+      "computed": {
+        "major_components_w": 6600,
+        "overhead_fraction": 0.5,
+        "other_components_w": 3300,
+        "published_node_power_w": 0,
+        "scale_out_switch_power_w": 0,
+        "total_system_power_w": 9900
+      },
+      "provisioned_power_kw": 9.9,
+      "mlc_estimated_power": false,
+      "notes": "\u00a74.5.2 component sum for one air-cooled node: major components 2 x 300 W (Xeon Platinum 8460Y+) + 8 x 750 W (Instinct MI300X OAM) = 6,600 W; other components 0.50 x 6,600 W = 3,300 W (air-cooled overhead); total 9,900 W = 9.90 kW. Scale-up: 8 GPUs fully connected via Infinity Fabric (xGMI) links on the OAM baseboard; no scale-up switch. Link power is within the accelerator TDP. No scale-out fabric: single node."
+    }
+  },
+  {
+    "cohort": "2026-12-C0",
+    "path": "2026-12-C0/Krai/1.0.1.deepseek-v4_1-flash.agentic_combined.1/results/HPE_Cray_XD670_(8x_H200-SXM-141GB,_vLLM)/system_power.json",
+    "system_power": {
+      "system_desc_id": "HPE_Cray_XD670_(8x_H200-SXM-141GB,_vLLM)",
+      "cooling": "air",
+      "node_sets": [
+        {
+          "node_set_id": 0,
+          "system_node_ensemble_id": 0,
+          "nodes_provisioned": 1,
+          "power_method": "component_sum",
+          "components": {
+            "cpu": {
+              "model": "Intel(R) Xeon(R) Platinum 8562Y+",
+              "count_per_node": 2,
+              "tdp_per_unit": {
+                "value_w": 300,
+                "source_type": "vendor_spec",
+                "source": "https://www.intel.com/content/www/us/en/products/sku/237558/intel-xeon-platinum-8562y-processor-60m-cache-2-80-ghz/specifications.html"
+              }
+            },
+            "accelerator": {
+              "model": "NVIDIA H200-SXM-141GB",
+              "count_per_node": 8,
+              "tdp_per_unit": {
+                "value_w": 700,
+                "source_type": "vendor_spec",
+                "source": "https://www.nvidia.com/en-us/data-center/h200/"
+              }
+            },
+            "scale_up_network": {
+              "method": "bandwidth_estimate",
+              "switch_count": 4,
+              "aggregate_bandwidth_tbps": 7.2,
+              "energy_per_bit_pj": {
+                "value_pj": 5,
+                "source_type": "mlc_default",
+                "source": "D.1"
+              }
+            }
+          }
+        }
+      ],
+      "scale_out": {
+        "present": false
+      }
+    }
+  },
+  {
+    "cohort": "2026-12-C0",
+    "path": "2026-12-C0/Krai/1.0.1.deepseek-v4_1-flash.agentic_combined.2/results/HPE_Cray_XD670_(8x_H200-SXM-141GB,_vLLM)/system_power.json",
+    "system_power": {
+      "system_desc_id": "HPE_Cray_XD670_(8x_H200-SXM-141GB,_vLLM)",
+      "cooling": "air",
+      "node_sets": [
+        {
+          "node_set_id": 0,
+          "system_node_ensemble_id": 0,
+          "nodes_provisioned": 1,
+          "power_method": "component_sum",
+          "components": {
+            "cpu": {
+              "model": "Intel(R) Xeon(R) Platinum 8562Y+",
+              "count_per_node": 2,
+              "tdp_per_unit": {
+                "value_w": 300,
+                "source_type": "vendor_spec",
+                "source": "https://www.intel.com/content/www/us/en/products/sku/237558/intel-xeon-platinum-8562y-processor-60m-cache-2-80-ghz/specifications.html"
+              }
+            },
+            "accelerator": {
+              "model": "NVIDIA H200-SXM-141GB",
+              "count_per_node": 8,
+              "tdp_per_unit": {
+                "value_w": 700,
+                "source_type": "vendor_spec",
+                "source": "https://www.nvidia.com/en-us/data-center/h200/"
+              }
+            },
+            "scale_up_network": {
+              "method": "bandwidth_estimate",
+              "switch_count": 4,
+              "aggregate_bandwidth_tbps": 7.2,
+              "energy_per_bit_pj": {
+                "value_pj": 5,
+                "source_type": "mlc_default",
+                "source": "D.1"
+              }
+            }
+          }
+        }
+      ],
+      "scale_out": {
+        "present": false
+      }
+    }
+  },
+  {
+    "cohort": "2026-12-C0",
+    "path": "2026-12-C0/NVIDIA/1.0.1.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.1/results/NVIDIA_Vera_Rubin_NVL72_(vLLM_+_Dynamo)/system_power.json",
+    "system_power": {
+      "system_desc_id": "VR-NVL72_VR-288GB_aarch64x24_vLLM-Dynamo",
+      "cooling": "liquid",
+      "node_sets": [
+        {
+          "node_set_id": 0,
+          "system_node_ensemble_id": 0,
+          "nodes_provisioned": 6,
+          "power_method": "node_scaling",
+          "published_power": {
+            "value_kw": 227.0,
+            "source_type": "vendor_spec",
+            "source": "https://www.nvidia.com/en-us/data-center/vera-rubin-nvl72/"
+          },
+          "nodes_in_published_rack": 18,
+          "components": {
+            "cpu": {
+              "model": "NVIDIA Vera CPU",
+              "count_per_node": 2,
+              "tdp_per_unit": null
+            },
+            "accelerator": {
+              "model": "NVIDIA Rubin GPU",
+              "count_per_node": 4,
+              "tdp_per_unit": null,
+              "below_rated_tdp": null
+            },
+            "combined_cpu_accelerator": null,
+            "scale_up_network": null
+          }
+        }
+      ],
+      "scale_out": {
+        "present": false,
+        "cabling": null,
+        "required_bandwidth_tbps": null,
+        "nics": null,
+        "switches": null
+      },
+      "declared_provisioned_power": null,
+      "computed": {
+        "major_components_w": null,
+        "overhead_fraction": null,
+        "other_components_w": null,
+        "published_node_power_w": null,
+        "scale_out_switch_power_w": null,
+        "total_system_power_w": null
+      },
+      "provisioned_power_kw": 75.67,
+      "mlc_estimated_power": false,
+      "notes": "6 of 18 nodes: \u00a74.5.2.1 rack-level node scaling, 227 kW \u00d7 6/18 = 75.67 kW. The nodes are joined by the NVLink scale-up fabric, which the rack figure includes, so no scale-out fabric is declared. Rack power: the NVIDIA Vera Rubin datasheet the source page links, Technical Specifications (page 8), Vera Rubin NVL72: MaxP: 227 kW."
+    }
   }
 ]
