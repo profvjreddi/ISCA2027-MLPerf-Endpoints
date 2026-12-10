@@ -1,0 +1,2239 @@
+{
+ "manifest": {
+  "script": "artifact/analyses/views/analysis.py",
+  "script_sha256": "2766786970f57b9344176bc3bad47a33cbb0ccecb5c87af6805f3d332ffca529",
+  "command": "python3 analysis.py",
+  "run_utc": "2026-12-10T23:07:37+00:00",
+  "python": "3.14.3",
+  "inputs": {
+   "artifact/analyses/endpoints/results.json": "40e388e5f6a206c788a6bc4de1902bf6a25cc6295562c2589cac547967844e9b",
+   "artifact/analyses/interactivity/results.json": "56a5d85ce824352fe8c5922dfe506052cd117282dce263c8515aa4396cd707c6"
+  },
+  "raw_files": 510,
+  "raw_files_sha256_digest": "30b1e19f0f9e838268ddecfa559553a200757ade87c41406b60d309e9bae06ae"
+ },
+ "results": {
+  "curves": {
+   "value": [
+    {
+     "id": "Sub-A | DeepSeek-V4.1-Flash | HBM3e tray | 4 acc | 11-C0",
+     "sub": "Sub-A",
+     "model": "DeepSeek-V4.1-Flash",
+     "cls": "HBM3e tray",
+     "form": "tray",
+     "cpu": false,
+     "accelerators": 4,
+     "trays": 1,
+     "rated_kw": 7.5,
+     "cohort": "11-C0",
+     "serving_framework": [
+      "vLLM 0.20.2rc1.dev6106+g7cf5542c2.d20261003 behind Dynamo"
+     ],
+     "precision": [
+      "unspecified"
+     ]
+    },
+    {
+     "id": "Sub-A | Kimi K3 | HBM3e tray | 48 acc | 11-C0",
+     "sub": "Sub-A",
+     "model": "Kimi K3",
+     "cls": "HBM3e tray",
+     "form": "tray",
+     "cpu": false,
+     "accelerators": 48,
+     "trays": 12,
+     "rated_kw": 90.0,
+     "cohort": "11-C0",
+     "serving_framework": [
+      "TensorRT-LLM 1.3.0rc25.post1 + Dynamo 1.6.0.dev20260918"
+     ],
+     "precision": [
+      "nvfp4"
+     ]
+    },
+    {
+     "id": "Sub-A | Kimi K3 | HBM4 tray | 48 acc | 11-C0",
+     "sub": "Sub-A",
+     "model": "Kimi K3",
+     "cls": "HBM4 tray",
+     "form": "tray",
+     "cpu": false,
+     "accelerators": 48,
+     "trays": 12,
+     "rated_kw": 151.33,
+     "cohort": "11-C0",
+     "serving_framework": [
+      "TensorRT-LLM 1.3.0rc25.post1 + Dynamo 1.6.0.dev20260918"
+     ],
+     "precision": [
+      "nvfp4"
+     ]
+    },
+    {
+     "id": "Sub-A | Qwen3.6-35B-A3B | HBM3e tray | 4 acc | 11-C0",
+     "sub": "Sub-A",
+     "model": "Qwen3.6-35B-A3B",
+     "cls": "HBM3e tray",
+     "form": "tray",
+     "cpu": false,
+     "accelerators": 4,
+     "trays": 1,
+     "rated_kw": 7.5,
+     "cohort": "11-C0",
+     "serving_framework": [
+      "vLLM Qwen-latest 7cc4a74c3427 behind Dynamo 1.4.2"
+     ],
+     "precision": [
+      "mxfp8"
+     ]
+    },
+    {
+     "id": "Sub-A | DeepSeek-V4.1-Flash | HBM4 tray | 4 acc | 11-C1",
+     "sub": "Sub-A",
+     "model": "DeepSeek-V4.1-Flash",
+     "cls": "HBM4 tray",
+     "form": "tray",
+     "cpu": false,
+     "accelerators": 4,
+     "trays": 1,
+     "rated_kw": 12.61,
+     "cohort": "11-C1",
+     "serving_framework": [
+      "vLLM 0.20.2rc1.dev6106+g7cf5542c2 behind Dynamo 1.6.0.dev20260924"
+     ],
+     "precision": [
+      "fp8/mxfp4"
+     ]
+    },
+    {
+     "id": "Sub-A | Qwen3.6-35B-A3B | HBM4 tray | 4 acc | 11-C1",
+     "sub": "Sub-A",
+     "model": "Qwen3.6-35B-A3B",
+     "cls": "HBM4 tray",
+     "form": "tray",
+     "cpu": false,
+     "accelerators": 4,
+     "trays": 1,
+     "rated_kw": 12.61,
+     "cohort": "11-C1",
+     "serving_framework": [
+      "vLLM:77d1e9a77d3a"
+     ],
+     "precision": [
+      "mxfp8"
+     ]
+    },
+    {
+     "id": "Sub-A | DeepSeek-V4.1-Flash | HBM4 tray | 24 acc | 12-C0",
+     "sub": "Sub-A",
+     "model": "DeepSeek-V4.1-Flash",
+     "cls": "HBM4 tray",
+     "form": "tray",
+     "cpu": false,
+     "accelerators": 24,
+     "trays": 6,
+     "rated_kw": 75.67,
+     "cohort": "12-C0",
+     "serving_framework": [
+      "vLLM (zihaok/vllm d63b8107b7081598c098bb34f1acc995f7ff36f5) + Dynamo 1.6.0.dev20261016"
+     ],
+     "precision": [
+      "mxfp4"
+     ]
+    },
+    {
+     "id": "Sub-B | DeepSeek-V4.1-Flash | HBM3e server | 8 acc | 11-C1",
+     "sub": "Sub-B",
+     "model": "DeepSeek-V4.1-Flash",
+     "cls": "HBM3e server",
+     "form": "server",
+     "cpu": false,
+     "accelerators": 8,
+     "trays": 1,
+     "rated_kw": 9.73,
+     "cohort": "11-C1",
+     "serving_framework": [
+      "vLLM v0.30.0 (ced6857a)"
+     ],
+     "precision": [
+      "MXFP4"
+     ]
+    },
+    {
+     "id": "Sub-B | DeepSeek-V4.1-Flash | HBM3e server | 8 acc | 12-C0 | pkg 1.0.1-1",
+     "sub": "Sub-B",
+     "model": "DeepSeek-V4.1-Flash",
+     "cls": "HBM3e server",
+     "form": "server",
+     "cpu": false,
+     "accelerators": 8,
+     "trays": 1,
+     "rated_kw": 9.73,
+     "cohort": "12-C0",
+     "serving_framework": [
+      "vLLM v0.32.0 (5df63a72) with a custom patch (shared src: src/benchmarking/docker/patches/v0.32.0)"
+     ],
+     "precision": [
+      "MXFP4"
+     ]
+    },
+    {
+     "id": "Sub-B | DeepSeek-V4.1-Flash | HBM3e server | 8 acc | 12-C0 | pkg 1.0.1-2",
+     "sub": "Sub-B",
+     "model": "DeepSeek-V4.1-Flash",
+     "cls": "HBM3e server",
+     "form": "server",
+     "cpu": false,
+     "accelerators": 8,
+     "trays": 1,
+     "rated_kw": 9.73,
+     "cohort": "12-C0",
+     "serving_framework": [
+      "vLLM v0.32.0 (5df63a72)"
+     ],
+     "precision": [
+      "MXFP4"
+     ]
+    },
+    {
+     "id": "Sub-B | DeepSeek-V4.1-Flash | HBM3 server | 8 acc | 12-C0 | pkg 1.0.0-2",
+     "sub": "Sub-B",
+     "model": "DeepSeek-V4.1-Flash",
+     "cls": "HBM3 server",
+     "form": "server",
+     "cpu": false,
+     "accelerators": 8,
+     "trays": 1,
+     "rated_kw": 9.9,
+     "cohort": "12-C0",
+     "serving_framework": [
+      "vLLM v0.31.1rc1 (nightly build 5555a2d8f; ROCm 10.0.0 stable release) + AITER 0.1.24.post1 with the gfx942 MoE a16w4 kernel patches in shared/src/mi300x_vllm/patches"
+     ],
+     "precision": [
+      "MXFP4"
+     ]
+    },
+    {
+     "id": "Sub-B | DeepSeek-V4.1-Flash | HBM3 server | 8 acc | 12-C0 | pkg 1.0.0-3",
+     "sub": "Sub-B",
+     "model": "DeepSeek-V4.1-Flash",
+     "cls": "HBM3 server",
+     "form": "server",
+     "cpu": false,
+     "accelerators": 8,
+     "trays": 1,
+     "rated_kw": 9.9,
+     "cohort": "12-C0",
+     "serving_framework": [
+      "vLLM v0.31.1rc1 (nightly build 5555a2d8f; ROCm 10.0.0 stable release) + AITER 0.1.24.post1 with the gfx942 MoE a16w4 kernel patches in shared/src/mi300x_vllm/patches"
+     ],
+     "precision": [
+      "MXFP4"
+     ]
+    },
+    {
+     "id": "Sub-B | DeepSeek-V4.1-Flash | HBM3 server | 8 acc | 12-C0 | pkg 1.0.0-4",
+     "sub": "Sub-B",
+     "model": "DeepSeek-V4.1-Flash",
+     "cls": "HBM3 server",
+     "form": "server",
+     "cpu": false,
+     "accelerators": 8,
+     "trays": 1,
+     "rated_kw": 9.9,
+     "cohort": "12-C0",
+     "serving_framework": [
+      "vLLM v0.31.1rc1 (public ROCm nightly build 5555a2d8f, ROCm 10.0.0) + AITER 0.1.24.post1 as shipped in the image; no patches"
+     ],
+     "precision": [
+      "MXFP4"
+     ]
+    },
+    {
+     "id": "Sub-C | DeepSeek-V4.1-Flash | HBM3e tray | 4 acc | 11-C0",
+     "sub": "Sub-C",
+     "model": "DeepSeek-V4.1-Flash",
+     "cls": "HBM3e tray",
+     "form": "tray",
+     "cpu": false,
+     "accelerators": 4,
+     "trays": 1,
+     "rated_kw": 8.43,
+     "cohort": "11-C0",
+     "serving_framework": [
+      "vLLM 0.20.2rc1.dev6106+g7cf5542c2.d20261003 behind Dynamo (DEP4: 4 x TP1, DP4, EP4)"
+     ],
+     "precision": [
+      "FP8 (vLLM quantization=deepseek_v4_fp8; fp8 KV cache)"
+     ]
+    },
+    {
+     "id": "Sub-C | Kimi K3 | HBM3e tray | 32 acc | 11-C0",
+     "sub": "Sub-C",
+     "model": "Kimi K3",
+     "cls": "HBM3e tray",
+     "form": "tray",
+     "cpu": false,
+     "accelerators": 32,
+     "trays": 8,
+     "rated_kw": 67.48,
+     "cohort": "11-C0",
+     "serving_framework": [
+      "TensorRT-LLM 1.3.0rc25.post1 + Dynamo 1.6.0.dev20260918"
+     ],
+     "precision": [
+      "nvfp4"
+     ]
+    },
+    {
+     "id": "Sub-C | Qwen3.6-35B-A3B | HBM3e tray | 4 acc | 11-C0",
+     "sub": "Sub-C",
+     "model": "Qwen3.6-35B-A3B",
+     "cls": "HBM3e tray",
+     "form": "tray",
+     "cpu": false,
+     "accelerators": 4,
+     "trays": 1,
+     "rated_kw": 8.43,
+     "cohort": "11-C0",
+     "serving_framework": [
+      "vLLM Qwen-latest 7cc4a74c3427 behind Dynamo 1.4.2 (4 x TP1 aggregated workers)"
+     ],
+     "precision": [
+      "MXFP8 weights (bfloat16 embed/lm_head/layernorms/router gates/linear_attn/MTP projections); FP8 KV cache; float32 Mamba SSM cache"
+     ]
+    },
+    {
+     "id": "Sub-D | Qwen3.6-35B-A3B | CPU server | 0 acc | 11-C0",
+     "sub": "Sub-D",
+     "model": "Qwen3.6-35B-A3B",
+     "cls": "CPU server",
+     "form": "server",
+     "cpu": true,
+     "accelerators": 0,
+     "trays": 1,
+     "rated_kw": 1.5,
+     "cohort": "11-C0",
+     "serving_framework": [
+      "vLLM 0.30.1rc1.dev57+g67ddac3ea; vLLM 0.31.1rc1.dev366+g7a0d68f29; vLLM 0.32.0rc1.dev8+g7a0d68f29.d20261018"
+     ],
+     "precision": [
+      "INT8"
+     ]
+    },
+    {
+     "id": "Sub-E | Kimi K3 | HBM3e tray | 48 acc | 11-C1",
+     "sub": "Sub-E",
+     "model": "Kimi K3",
+     "cls": "HBM3e tray",
+     "form": "tray",
+     "cpu": false,
+     "accelerators": 48,
+     "trays": 12,
+     "rated_kw": 101.23,
+     "cohort": "11-C1",
+     "serving_framework": [
+      "TensorRT-LLM 1.3.0rc25.post1 + Dynamo 1.6.0.dev20260918"
+     ],
+     "precision": [
+      "nvfp4"
+     ]
+    }
+   ],
+   "kind": "metadata",
+   "N": 18,
+   "filter": "v1.0 curves whose table2_rows workload is multi-turn tool use"
+  },
+  "accelerator_range": {
+   "value": {
+    "min": 4,
+    "max": 48,
+    "cpu_curves": 1
+   },
+   "kind": "metadata",
+   "N": 18,
+   "note": "provisioned accelerators across the multi-turn curves that run on accelerators"
+  },
+  "points": {
+   "value": {
+    "Sub-A | DeepSeek-V4.1-Flash | HBM3e tray | 4 acc | 11-C0": [
+     {
+      "conc": 16,
+      "x": 288.65097492202784,
+      "tps": 3054.011337863175,
+      "trays_engaged": 1,
+      "acc_engaged": 4,
+      "point_kw": 7.5,
+      "tps_per_kw": 407.20151171509,
+      "ttft_p90_s": 0.112793
+     },
+     {
+      "conc": 24,
+      "x": 252.13342729370243,
+      "tps": 4150.086485672947,
+      "trays_engaged": 1,
+      "acc_engaged": 4,
+      "point_kw": 7.5,
+      "tps_per_kw": 553.3448647563929,
+      "ttft_p90_s": 0.115436254
+     },
+     {
+      "conc": 32,
+      "x": 230.2678323048451,
+      "tps": 5184.278605636482,
+      "trays_engaged": 1,
+      "acc_engaged": 4,
+      "point_kw": 7.5,
+      "tps_per_kw": 691.2371474181977,
+      "ttft_p90_s": 0.120334081
+     },
+     {
+      "conc": 64,
+      "x": 185.1324214769648,
+      "tps": 8895.413205525023,
+      "trays_engaged": 1,
+      "acc_engaged": 4,
+      "point_kw": 7.5,
+      "tps_per_kw": 1186.055094070003,
+      "ttft_p90_s": 0.133243405
+     },
+     {
+      "conc": 128,
+      "x": 141.99000333119568,
+      "tps": 14287.05310225479,
+      "trays_engaged": 1,
+      "acc_engaged": 4,
+      "point_kw": 7.5,
+      "tps_per_kw": 1904.940413633972,
+      "ttft_p90_s": 0.157720852
+     },
+     {
+      "conc": 256,
+      "x": 104.53360654472078,
+      "tps": 22093.753880185293,
+      "trays_engaged": 1,
+      "acc_engaged": 4,
+      "point_kw": 7.5,
+      "tps_per_kw": 2945.8338506913724,
+      "ttft_p90_s": 0.202966726
+     },
+     {
+      "conc": 512,
+      "x": 80.19881785570044,
+      "tps": 35185.21502258303,
+      "trays_engaged": 1,
+      "acc_engaged": 4,
+      "point_kw": 7.5,
+      "tps_per_kw": 4691.362003011071,
+      "ttft_p90_s": 0.310788832
+     },
+     {
+      "conc": 1024,
+      "x": 56.65404826434499,
+      "tps": 49701.775771188506,
+      "trays_engaged": 1,
+      "acc_engaged": 4,
+      "point_kw": 7.5,
+      "tps_per_kw": 6626.903436158467,
+      "ttft_p90_s": 4.073482634
+     },
+     {
+      "conc": 2048,
+      "x": 30.65613348827022,
+      "tps": 55137.763920765196,
+      "trays_engaged": 1,
+      "acc_engaged": 4,
+      "point_kw": 7.5,
+      "tps_per_kw": 7351.701856102026,
+      "ttft_p90_s": 19.889486729
+     }
+    ],
+    "Sub-A | Kimi K3 | HBM3e tray | 48 acc | 11-C0": [
+     {
+      "conc": 12,
+      "x": 113.39601181774977,
+      "tps": 975.1285167988375,
+      "trays_engaged": 12,
+      "acc_engaged": 48,
+      "point_kw": 90.0,
+      "tps_per_kw": 10.83476129776486,
+      "ttft_p90_s": 1.232737609
+     },
+     {
+      "conc": 13,
+      "x": 97.30200173154894,
+      "tps": 945.1659685952743,
+      "trays_engaged": 8,
+      "acc_engaged": 32,
+      "point_kw": 60.0,
+      "tps_per_kw": 15.752766143254572,
+      "ttft_p90_s": 1.240125107
+     },
+     {
+      "conc": 16,
+      "x": 87.55657442671296,
+      "tps": 1068.567594289232,
+      "trays_engaged": 8,
+      "acc_engaged": 32,
+      "point_kw": 60.0,
+      "tps_per_kw": 17.80945990482053,
+      "ttft_p90_s": 1.270845478
+     },
+     {
+      "conc": 24,
+      "x": 75.61991748600185,
+      "tps": 1413.7720358213255,
+      "trays_engaged": 8,
+      "acc_engaged": 32,
+      "point_kw": 60.0,
+      "tps_per_kw": 23.56286726368876,
+      "ttft_p90_s": 1.511479612
+     },
+     {
+      "conc": 32,
+      "x": 68.15930022901485,
+      "tps": 1720.2223851193462,
+      "trays_engaged": 8,
+      "acc_engaged": 32,
+      "point_kw": 60.0,
+      "tps_per_kw": 28.670373085322435,
+      "ttft_p90_s": 1.733911976
+     },
+     {
+      "conc": 48,
+      "x": 56.159480833969894,
+      "tps": 2210.380231149855,
+      "trays_engaged": 8,
+      "acc_engaged": 32,
+      "point_kw": 60.0,
+      "tps_per_kw": 36.839670519164244,
+      "ttft_p90_s": 2.305131021
+     },
+     {
+      "conc": 64,
+      "x": 49.16452578212127,
+      "tps": 2650.4327638275417,
+      "trays_engaged": 8,
+      "acc_engaged": 32,
+      "point_kw": 60.0,
+      "tps_per_kw": 44.173879397125695,
+      "ttft_p90_s": 3.106964724
+     },
+     {
+      "conc": 80,
+      "x": 44.72868872009769,
+      "tps": 3030.263053542232,
+      "trays_engaged": 8,
+      "acc_engaged": 32,
+      "point_kw": 60.0,
+      "tps_per_kw": 50.504384225703866,
+      "ttft_p90_s": 4.29559793
+     },
+     {
+      "conc": 192,
+      "x": 35.40316330056184,
+      "tps": 5897.106181788443,
+      "trays_engaged": 12,
+      "acc_engaged": 48,
+      "point_kw": 90.0,
+      "tps_per_kw": 65.52340201987158,
+      "ttft_p90_s": 6.052156032
+     },
+     {
+      "conc": 288,
+      "x": 29.52499294014001,
+      "tps": 7514.6848663066,
+      "trays_engaged": 12,
+      "acc_engaged": 48,
+      "point_kw": 90.0,
+      "tps_per_kw": 83.49649851451778,
+      "ttft_p90_s": 7.44243819
+     },
+     {
+      "conc": 384,
+      "x": 26.638114334038764,
+      "tps": 8938.266816786894,
+      "trays_engaged": 12,
+      "acc_engaged": 48,
+      "point_kw": 90.0,
+      "tps_per_kw": 99.3140757420766,
+      "ttft_p90_s": 8.946364629
+     },
+     {
+      "conc": 448,
+      "x": 24.724635486681667,
+      "tps": 9567.672516712268,
+      "trays_engaged": 8,
+      "acc_engaged": 32,
+      "point_kw": 60.0,
+      "tps_per_kw": 159.46120861187111,
+      "ttft_p90_s": 6.071260416
+     },
+     {
+      "conc": 512,
+      "x": 23.888922713815298,
+      "tps": 10614.304299394631,
+      "trays_engaged": 8,
+      "acc_engaged": 32,
+      "point_kw": 60.0,
+      "tps_per_kw": 176.90507165657718,
+      "ttft_p90_s": 6.178613744
+     },
+     {
+      "conc": 576,
+      "x": 22.443994626201427,
+      "tps": 11179.722238501985,
+      "trays_engaged": 8,
+      "acc_engaged": 32,
+      "point_kw": 60.0,
+      "tps_per_kw": 186.32870397503308,
+      "ttft_p90_s": 6.482921278
+     },
+     {
+      "conc": 640,
+      "x": 22.236838655300105,
+      "tps": 12091.203410591399,
+      "trays_engaged": 8,
+      "acc_engaged": 32,
+      "point_kw": 60.0,
+      "tps_per_kw": 201.52005684319,
+      "ttft_p90_s": 7.090274592
+     },
+     {
+      "conc": 1024,
+      "x": 16.815957487630858,
+      "tps": 13905.782738109272,
+      "trays_engaged": 8,
+      "acc_engaged": 32,
+      "point_kw": 60.0,
+      "tps_per_kw": 231.76304563515453,
+      "ttft_p90_s": 15.222994219
+     }
+    ],
+    "Sub-A | Kimi K3 | HBM4 tray | 48 acc | 11-C0": [
+     {
+      "conc": 15,
+      "x": 164.19564861243737,
+      "tps": 1564.2610302714024,
+      "trays_engaged": 12,
+      "acc_engaged": 48,
+      "point_kw": 151.33,
+      "tps_per_kw": 10.336754313562428,
+      "ttft_p90_s": 0.553007359
+     },
+     {
+      "conc": 18,
+      "x": 143.56453331685125,
+      "tps": 1718.921565690757,
+      "trays_engaged": 8,
+      "acc_engaged": 32,
+      "point_kw": 100.88666666666667,
+      "tps_per_kw": 17.0381441124439,
+      "ttft_p90_s": 0.589063714
+     },
+     {
+      "conc": 40,
+      "x": 131.86125341961878,
+      "tps": 3589.5204067568843,
+      "trays_engaged": 12,
+      "acc_engaged": 48,
+      "point_kw": 151.33,
+      "tps_per_kw": 23.719820305008156,
+      "ttft_p90_s": 0.734319256
+     },
+     {
+      "conc": 48,
+      "x": 103.74991580259079,
+      "tps": 3607.4666178999214,
+      "trays_engaged": 8,
+      "acc_engaged": 32,
+      "point_kw": 100.88666666666667,
+      "tps_per_kw": 35.75761532313409,
+      "ttft_p90_s": 0.829238641
+     },
+     {
+      "conc": 56,
+      "x": 112.68048335733648,
+      "tps": 4482.63466532978,
+      "trays_engaged": 12,
+      "acc_engaged": 48,
+      "point_kw": 151.33,
+      "tps_per_kw": 29.62158636972034,
+      "ttft_p90_s": 0.715766194
+     },
+     {
+      "conc": 64,
+      "x": 92.6891132939301,
+      "tps": 4412.590495028011,
+      "trays_engaged": 8,
+      "acc_engaged": 32,
+      "point_kw": 100.88666666666667,
+      "tps_per_kw": 43.738093851463795,
+      "ttft_p90_s": 1.165276588
+     },
+     {
+      "conc": 96,
+      "x": 76.5579238055018,
+      "tps": 5569.614194819815,
+      "trays_engaged": 8,
+      "acc_engaged": 32,
+      "point_kw": 100.88666666666667,
+      "tps_per_kw": 55.20664304651901,
+      "ttft_p90_s": 2.062697187
+     },
+     {
+      "conc": 192,
+      "x": 66.5743565516858,
+      "tps": 9939.962546426532,
+      "trays_engaged": 12,
+      "acc_engaged": 48,
+      "point_kw": 151.33,
+      "tps_per_kw": 65.6840186772387,
+      "ttft_p90_s": 1.28600442
+     },
+     {
+      "conc": 193,
+      "x": 61.81015968888802,
+      "tps": 9382.886561093937,
+      "trays_engaged": 8,
+      "acc_engaged": 32,
+      "point_kw": 100.88666666666667,
+      "tps_per_kw": 93.00422812159456,
+      "ttft_p90_s": 1.28073428
+     },
+     {
+      "conc": 256,
+      "x": 55.17964613338882,
+      "tps": 11259.669687438587,
+      "trays_engaged": 8,
+      "acc_engaged": 32,
+      "point_kw": 100.88666666666667,
+      "tps_per_kw": 111.60711379870402,
+      "ttft_p90_s": 2.280530916
+     },
+     {
+      "conc": 512,
+      "x": 37.98697075441246,
+      "tps": 16172.399654510598,
+      "trays_engaged": 8,
+      "acc_engaged": 32,
+      "point_kw": 100.88666666666667,
+      "tps_per_kw": 160.3026464135723,
+      "ttft_p90_s": 4.897463769
+     },
+     {
+      "conc": 1024,
+      "x": 27.102663302935333,
+      "tps": 23260.78995870751,
+      "trays_engaged": 8,
+      "acc_engaged": 32,
+      "point_kw": 100.88666666666667,
+      "tps_per_kw": 230.5635692728558,
+      "ttft_p90_s": 15.712703081
+     },
+     {
+      "conc": 1536,
+      "x": 19.655862598238066,
+      "tps": 25495.409136966493,
+      "trays_engaged": 8,
+      "acc_engaged": 32,
+      "point_kw": 100.88666666666667,
+      "tps_per_kw": 252.7133661894518,
+      "ttft_p90_s": 25.719796025
+     }
+    ],
+    "Sub-A | Qwen3.6-35B-A3B | HBM3e tray | 4 acc | 11-C0": [
+     {
+      "conc": 32,
+      "x": 555.837720820927,
+      "tps": 5357.938213819667,
+      "trays_engaged": 1,
+      "acc_engaged": 4,
+      "point_kw": 7.5,
+      "tps_per_kw": 714.3917618426223,
+      "ttft_p90_s": 0.065066335
+     },
+     {
+      "conc": 36,
+      "x": 531.5644201623252,
+      "tps": 5960.429794744283,
+      "trays_engaged": 1,
+      "acc_engaged": 4,
+      "point_kw": 7.5,
+      "tps_per_kw": 794.7239726325711,
+      "ttft_p90_s": 0.065274266
+     },
+     {
+      "conc": 64,
+      "x": 407.7384619520524,
+      "tps": 9606.833755307913,
+      "trays_engaged": 1,
+      "acc_engaged": 4,
+      "point_kw": 7.5,
+      "tps_per_kw": 1280.9111673743885,
+      "ttft_p90_s": 0.07051744
+     },
+     {
+      "conc": 128,
+      "x": 261.15665684207937,
+      "tps": 15813.154431104434,
+      "trays_engaged": 1,
+      "acc_engaged": 4,
+      "point_kw": 7.5,
+      "tps_per_kw": 2108.4205908139247,
+      "ttft_p90_s": 0.084259296
+     },
+     {
+      "conc": 144,
+      "x": 238.2986737886513,
+      "tps": 17029.234551475744,
+      "trays_engaged": 1,
+      "acc_engaged": 4,
+      "point_kw": 7.5,
+      "tps_per_kw": 2270.5646068634323,
+      "ttft_p90_s": 0.087266816
+     },
+     {
+      "conc": 192,
+      "x": 191.97327005266357,
+      "tps": 20125.158150580082,
+      "trays_engaged": 1,
+      "acc_engaged": 4,
+      "point_kw": 7.5,
+      "tps_per_kw": 2683.3544200773445,
+      "ttft_p90_s": 0.097217905
+     },
+     {
+      "conc": 256,
+      "x": 154.4716118222273,
+      "tps": 23467.84876371456,
+      "trays_engaged": 1,
+      "acc_engaged": 4,
+      "point_kw": 7.5,
+      "tps_per_kw": 3129.0465018286077,
+      "ttft_p90_s": 0.111684128
+     },
+     {
+      "conc": 512,
+      "x": 86.93449253749291,
+      "tps": 31296.572873859404,
+      "trays_engaged": 1,
+      "acc_engaged": 4,
+      "point_kw": 7.5,
+      "tps_per_kw": 4172.876383181254,
+      "ttft_p90_s": 0.238923098
+     },
+     {
+      "conc": 768,
+      "x": 61.002578207981664,
+      "tps": 35185.79081446469,
+      "trays_engaged": 1,
+      "acc_engaged": 4,
+      "point_kw": 7.5,
+      "tps_per_kw": 4691.43877526196,
+      "ttft_p90_s": 0.365337522
+     }
+    ],
+    "Sub-A | DeepSeek-V4.1-Flash | HBM4 tray | 4 acc | 11-C1": [
+     {
+      "conc": 16,
+      "x": 397.2269201330147,
+      "tps": 3741.6306554957755,
+      "trays_engaged": 1,
+      "acc_engaged": 4,
+      "point_kw": 12.61,
+      "tps_per_kw": 296.7193224025199,
+      "ttft_p90_s": 0.112765588
+     },
+     {
+      "conc": 24,
+      "x": 364.6888193635706,
+      "tps": 5266.244514075969,
+      "trays_engaged": 1,
+      "acc_engaged": 4,
+      "point_kw": 12.61,
+      "tps_per_kw": 417.6244658268017,
+      "ttft_p90_s": 0.114924238
+     },
+     {
+      "conc": 32,
+      "x": 335.45703698615455,
+      "tps": 6643.813808454719,
+      "trays_engaged": 1,
+      "acc_engaged": 4,
+      "point_kw": 12.61,
+      "tps_per_kw": 526.8686604642918,
+      "ttft_p90_s": 0.118765211
+     },
+     {
+      "conc": 64,
+      "x": 279.64792833965834,
+      "tps": 12000.272226570705,
+      "trays_engaged": 1,
+      "acc_engaged": 4,
+      "point_kw": 12.61,
+      "tps_per_kw": 951.6472820436721,
+      "ttft_p90_s": 0.10086947
+     },
+     {
+      "conc": 128,
+      "x": 221.29713140898926,
+      "tps": 20302.713260176297,
+      "trays_engaged": 1,
+      "acc_engaged": 4,
+      "point_kw": 12.61,
+      "tps_per_kw": 1610.0486328450672,
+      "ttft_p90_s": 0.145154412
+     },
+     {
+      "conc": 256,
+      "x": 172.83611721592166,
+      "tps": 33555.11460377982,
+      "trays_engaged": 1,
+      "acc_engaged": 4,
+      "point_kw": 12.61,
+      "tps_per_kw": 2660.992434875481,
+      "ttft_p90_s": 0.196597485
+     },
+     {
+      "conc": 512,
+      "x": 132.2112623516208,
+      "tps": 53781.8219227318,
+      "trays_engaged": 1,
+      "acc_engaged": 4,
+      "point_kw": 12.61,
+      "tps_per_kw": 4265.013633840746,
+      "ttft_p90_s": 0.32769716
+     },
+     {
+      "conc": 1024,
+      "x": 87.43562868731571,
+      "tps": 75011.69654831875,
+      "trays_engaged": 1,
+      "acc_engaged": 4,
+      "point_kw": 12.61,
+      "tps_per_kw": 5948.588148161678,
+      "ttft_p90_s": 2.561698611
+     },
+     {
+      "conc": 2048,
+      "x": 52.863705109829105,
+      "tps": 93065.46531959379,
+      "trays_engaged": 1,
+      "acc_engaged": 4,
+      "point_kw": 12.61,
+      "tps_per_kw": 7380.2906676918155,
+      "ttft_p90_s": 2.424824697
+     },
+     {
+      "conc": 3072,
+      "x": 38.55530065373129,
+      "tps": 103537.01636582222,
+      "trays_engaged": 1,
+      "acc_engaged": 4,
+      "point_kw": 12.61,
+      "tps_per_kw": 8210.707086901048,
+      "ttft_p90_s": 7.085059796
+     }
+    ],
+    "Sub-A | Qwen3.6-35B-A3B | HBM4 tray | 4 acc | 11-C1": [
+     {
+      "conc": 32,
+      "x": 1089.2229703924163,
+      "tps": 6278.694669482695,
+      "trays_engaged": 1,
+      "acc_engaged": 4,
+      "point_kw": 12.61,
+      "tps_per_kw": 497.9139309661138,
+      "ttft_p90_s": 0.047463859
+     },
+     {
+      "conc": 36,
+      "x": 1045.9909659325895,
+      "tps": 6975.404516898562,
+      "trays_engaged": 1,
+      "acc_engaged": 4,
+      "point_kw": 12.61,
+      "tps_per_kw": 553.164513631924,
+      "ttft_p90_s": 0.046810905
+     },
+     {
+      "conc": 64,
+      "x": 810.5185641177418,
+      "tps": 11803.111660011444,
+      "trays_engaged": 1,
+      "acc_engaged": 4,
+      "point_kw": 12.61,
+      "tps_per_kw": 936.0120269636355,
+      "ttft_p90_s": 0.05066185
+     },
+     {
+      "conc": 128,
+      "x": 591.4135232608552,
+      "tps": 21687.594994393512,
+      "trays_engaged": 1,
+      "acc_engaged": 4,
+      "point_kw": 12.61,
+      "tps_per_kw": 1719.8727196188354,
+      "ttft_p90_s": 0.054294578
+     },
+     {
+      "conc": 144,
+      "x": 556.338668963672,
+      "tps": 24012.376838565782,
+      "trays_engaged": 1,
+      "acc_engaged": 4,
+      "point_kw": 12.61,
+      "tps_per_kw": 1904.2328975865014,
+      "ttft_p90_s": 0.068849963
+     },
+     {
+      "conc": 192,
+      "x": 469.0276143550277,
+      "tps": 30115.389622513314,
+      "trays_engaged": 1,
+      "acc_engaged": 4,
+      "point_kw": 12.61,
+      "tps_per_kw": 2388.214878867035,
+      "ttft_p90_s": 0.077322124
+     },
+     {
+      "conc": 256,
+      "x": 372.57134003466865,
+      "tps": 36753.61635175686,
+      "trays_engaged": 1,
+      "acc_engaged": 4,
+      "point_kw": 12.61,
+      "tps_per_kw": 2914.6404719870625,
+      "ttft_p90_s": 0.092848982
+     },
+     {
+      "conc": 320,
+      "x": 312.80121328551127,
+      "tps": 42840.90451043041,
+      "trays_engaged": 1,
+      "acc_engaged": 4,
+      "point_kw": 12.61,
+      "tps_per_kw": 3397.3754568144655,
+      "ttft_p90_s": 0.106331555
+     },
+     {
+      "conc": 384,
+      "x": 261.7426283656673,
+      "tps": 47245.75559262015,
+      "trays_engaged": 1,
+      "acc_engaged": 4,
+      "point_kw": 12.61,
+      "tps_per_kw": 3746.6895791134143,
+      "ttft_p90_s": 0.1170802
+     },
+     {
+      "conc": 512,
+      "x": 204.476799845634,
+      "tps": 55038.515431707085,
+      "trays_engaged": 1,
+      "acc_engaged": 4,
+      "point_kw": 12.61,
+      "tps_per_kw": 4364.6721198816085,
+      "ttft_p90_s": 0.145466289
+     },
+     {
+      "conc": 1024,
+      "x": 89.93132582759016,
+      "tps": 64242.680210140694,
+      "trays_engaged": 1,
+      "acc_engaged": 4,
+      "point_kw": 12.61,
+      "tps_per_kw": 5094.582094380706,
+      "ttft_p90_s": 0.32907406
+     }
+    ],
+    "Sub-A | DeepSeek-V4.1-Flash | HBM4 tray | 24 acc | 12-C0": [
+     {
+      "conc": 16,
+      "x": 532.6050616983082,
+      "tps": 4392.209613751509,
+      "trays_engaged": 5,
+      "acc_engaged": 20,
+      "point_kw": 63.05833333333334,
+      "tps_per_kw": 69.6531192877205,
+      "ttft_p90_s": 0.120921352
+     },
+     {
+      "conc": 32,
+      "x": 509.70994510774057,
+      "tps": 8639.944171727855,
+      "trays_engaged": 5,
+      "acc_engaged": 20,
+      "point_kw": 63.05833333333334,
+      "tps_per_kw": 137.01510514171304,
+      "ttft_p90_s": 0.129403783
+     },
+     {
+      "conc": 128,
+      "x": 453.5656932995164,
+      "tps": 32483.714310332147,
+      "trays_engaged": 5,
+      "acc_engaged": 20,
+      "point_kw": 63.05833333333334,
+      "tps_per_kw": 515.1375336645774,
+      "ttft_p90_s": 0.160467904
+     },
+     {
+      "conc": 512,
+      "x": 379.85143335495064,
+      "tps": 117192.5030177447,
+      "trays_engaged": 5,
+      "acc_engaged": 20,
+      "point_kw": 63.05833333333334,
+      "tps_per_kw": 1858.4776479621203,
+      "ttft_p90_s": 0.364456931
+     },
+     {
+      "conc": 1024,
+      "x": 307.35712863985407,
+      "tps": 204207.66271287194,
+      "trays_engaged": 5,
+      "acc_engaged": 20,
+      "point_kw": 63.05833333333334,
+      "tps_per_kw": 3238.3929596332273,
+      "ttft_p90_s": 0.505272703
+     },
+     {
+      "conc": 1408,
+      "x": 294.4852260162238,
+      "tps": 272711.68749849853,
+      "trays_engaged": 6,
+      "acc_engaged": 24,
+      "point_kw": 75.67,
+      "tps_per_kw": 3603.960453264154,
+      "ttft_p90_s": 0.426994892
+     },
+     {
+      "conc": 2560,
+      "x": 190.31897355676864,
+      "tps": 362484.28807640966,
+      "trays_engaged": 5,
+      "acc_engaged": 20,
+      "point_kw": 63.05833333333334,
+      "tps_per_kw": 5748.396269217545,
+      "ttft_p90_s": 1.511867958
+     },
+     {
+      "conc": 3072,
+      "x": 173.637152260238,
+      "tps": 404045.224590655,
+      "trays_engaged": 5,
+      "acc_engaged": 20,
+      "point_kw": 63.05833333333334,
+      "tps_per_kw": 6407.483408336011,
+      "ttft_p90_s": 1.582187881
+     },
+     {
+      "conc": 6144,
+      "x": 111.78229052488696,
+      "tps": 562667.7785306141,
+      "trays_engaged": 6,
+      "acc_engaged": 24,
+      "point_kw": 75.67,
+      "tps_per_kw": 7435.810473511485,
+      "ttft_p90_s": 0.857120683
+     },
+     {
+      "conc": 18432,
+      "x": 40.59669287586696,
+      "tps": 659767.5917522314,
+      "trays_engaged": 6,
+      "acc_engaged": 24,
+      "point_kw": 75.67,
+      "tps_per_kw": 8719.011388294322,
+      "ttft_p90_s": 2.054226028
+     }
+    ],
+    "Sub-B | DeepSeek-V4.1-Flash | HBM3e server | 8 acc | 11-C1": [
+     {
+      "conc": 32,
+      "x": 83.97483389221095,
+      "tps": 2301.148176465557,
+      "trays_engaged": 1,
+      "acc_engaged": 8,
+      "point_kw": 9.73,
+      "tps_per_kw": 236.50032646100274,
+      "ttft_p90_s": 0.472036964
+     },
+     {
+      "conc": 40,
+      "x": 73.6054910676813,
+      "tps": 2552.4387977924875,
+      "trays_engaged": 1,
+      "acc_engaged": 8,
+      "point_kw": 9.73,
+      "tps_per_kw": 262.3267006980974,
+      "ttft_p90_s": 0.506748434
+     },
+     {
+      "conc": 64,
+      "x": 50.7566335097752,
+      "tps": 2899.6010583874904,
+      "trays_engaged": 1,
+      "acc_engaged": 8,
+      "point_kw": 9.73,
+      "tps_per_kw": 298.00627527106786,
+      "ttft_p90_s": 0.67482361
+     },
+     {
+      "conc": 128,
+      "x": 35.838734203602534,
+      "tps": 4092.363600091634,
+      "trays_engaged": 1,
+      "acc_engaged": 8,
+      "point_kw": 9.73,
+      "tps_per_kw": 420.5923535551525,
+      "ttft_p90_s": 0.959485027
+     },
+     {
+      "conc": 256,
+      "x": 22.76866148657349,
+      "tps": 5368.103875430533,
+      "trays_engaged": 1,
+      "acc_engaged": 8,
+      "point_kw": 9.73,
+      "tps_per_kw": 551.7064620175265,
+      "ttft_p90_s": 1.40278828
+     },
+     {
+      "conc": 384,
+      "x": 16.377849579993804,
+      "tps": 5637.8807069192135,
+      "trays_engaged": 1,
+      "acc_engaged": 8,
+      "point_kw": 9.73,
+      "tps_per_kw": 579.4327550790558,
+      "ttft_p90_s": 2.02610466
+     },
+     {
+      "conc": 512,
+      "x": 13.204340688820107,
+      "tps": 6307.474400491076,
+      "trays_engaged": 1,
+      "acc_engaged": 8,
+      "point_kw": 9.73,
+      "tps_per_kw": 648.2501953228239,
+      "ttft_p90_s": 2.210885052
+     },
+     {
+      "conc": 768,
+      "x": 9.672170392623057,
+      "tps": 6967.033970344457,
+      "trays_engaged": 1,
+      "acc_engaged": 8,
+      "point_kw": 9.73,
+      "tps_per_kw": 716.036379274867,
+      "ttft_p90_s": 3.119296709
+     },
+     {
+      "conc": 1024,
+      "x": 7.694188882095431,
+      "tps": 7394.289486061958,
+      "trays_engaged": 1,
+      "acc_engaged": 8,
+      "point_kw": 9.73,
+      "tps_per_kw": 759.9475319693687,
+      "ttft_p90_s": 4.257336712
+     }
+    ],
+    "Sub-B | DeepSeek-V4.1-Flash | HBM3e server | 8 acc | 12-C0 | pkg 1.0.1-1": [
+     {
+      "conc": 32,
+      "x": 129.70485780347116,
+      "tps": 3307.9490670856994,
+      "trays_engaged": 1,
+      "acc_engaged": 8,
+      "point_kw": 9.73,
+      "tps_per_kw": 339.9742103890749,
+      "ttft_p90_s": 0.251201654
+     },
+     {
+      "conc": 40,
+      "x": 115.9398843300564,
+      "tps": 3780.6025100608367,
+      "trays_engaged": 1,
+      "acc_engaged": 8,
+      "point_kw": 9.73,
+      "tps_per_kw": 388.5511315581538,
+      "ttft_p90_s": 0.264564813
+     },
+     {
+      "conc": 64,
+      "x": 84.97781725002876,
+      "tps": 4598.954065441176,
+      "trays_engaged": 1,
+      "acc_engaged": 8,
+      "point_kw": 9.73,
+      "tps_per_kw": 472.65714958285463,
+      "ttft_p90_s": 0.307308226
+     },
+     {
+      "conc": 128,
+      "x": 49.83241380832631,
+      "tps": 5588.747960719032,
+      "trays_engaged": 1,
+      "acc_engaged": 8,
+      "point_kw": 9.73,
+      "tps_per_kw": 574.3831408755428,
+      "ttft_p90_s": 0.694382886
+     },
+     {
+      "conc": 256,
+      "x": 33.148390803667965,
+      "tps": 7653.705938709821,
+      "trays_engaged": 1,
+      "acc_engaged": 8,
+      "point_kw": 9.73,
+      "tps_per_kw": 786.6090378941234,
+      "ttft_p90_s": 0.951560658
+     },
+     {
+      "conc": 512,
+      "x": 21.422216500057658,
+      "tps": 10076.896295504803,
+      "trays_engaged": 1,
+      "acc_engaged": 8,
+      "point_kw": 9.73,
+      "tps_per_kw": 1035.652240031326,
+      "ttft_p90_s": 1.329980684
+     },
+     {
+      "conc": 1024,
+      "x": 13.294842065457576,
+      "tps": 12696.268139970449,
+      "trays_engaged": 1,
+      "acc_engaged": 8,
+      "point_kw": 9.73,
+      "tps_per_kw": 1304.8579794419782,
+      "ttft_p90_s": 2.038090373
+     }
+    ],
+    "Sub-B | DeepSeek-V4.1-Flash | HBM3e server | 8 acc | 12-C0 | pkg 1.0.1-2": [
+     {
+      "conc": 32,
+      "x": 94.64719610836976,
+      "tps": 2557.7263675227314,
+      "trays_engaged": 1,
+      "acc_engaged": 8,
+      "point_kw": 9.73,
+      "tps_per_kw": 262.870130269551,
+      "ttft_p90_s": 0.304206898
+     },
+     {
+      "conc": 40,
+      "x": 85.42796157333093,
+      "tps": 2917.03043704429,
+      "trays_engaged": 1,
+      "acc_engaged": 8,
+      "point_kw": 9.73,
+      "tps_per_kw": 299.79757831904317,
+      "ttft_p90_s": 0.322254927
+     },
+     {
+      "conc": 64,
+      "x": 62.006501287540274,
+      "tps": 3475.998179493864,
+      "trays_engaged": 1,
+      "acc_engaged": 8,
+      "point_kw": 9.73,
+      "tps_per_kw": 357.24544496339814,
+      "ttft_p90_s": 0.398082221
+     },
+     {
+      "conc": 128,
+      "x": 42.15081719717226,
+      "tps": 4763.2788261446685,
+      "trays_engaged": 1,
+      "acc_engaged": 8,
+      "point_kw": 9.73,
+      "tps_per_kw": 489.54561419780765,
+      "ttft_p90_s": 0.784569697
+     },
+     {
+      "conc": 256,
+      "x": 27.940842444597767,
+      "tps": 6503.4376519151465,
+      "trays_engaged": 1,
+      "acc_engaged": 8,
+      "point_kw": 9.73,
+      "tps_per_kw": 668.3903033828516,
+      "ttft_p90_s": 1.097693659
+     },
+     {
+      "conc": 512,
+      "x": 17.321949224329828,
+      "tps": 8209.637984233794,
+      "trays_engaged": 1,
+      "acc_engaged": 8,
+      "point_kw": 9.73,
+      "tps_per_kw": 843.7449110209449,
+      "ttft_p90_s": 1.639507586
+     },
+     {
+      "conc": 1024,
+      "x": 10.412796878407718,
+      "tps": 9968.163715933948,
+      "trays_engaged": 1,
+      "acc_engaged": 8,
+      "point_kw": 9.73,
+      "tps_per_kw": 1024.4772575471684,
+      "ttft_p90_s": 3.131557431
+     }
+    ],
+    "Sub-B | DeepSeek-V4.1-Flash | HBM3 server | 8 acc | 12-C0 | pkg 1.0.0-2": [
+     {
+      "conc": 32,
+      "x": 94.13281723728657,
+      "tps": 2526.8114126573505,
+      "trays_engaged": 1,
+      "acc_engaged": 8,
+      "point_kw": 9.9,
+      "tps_per_kw": 255.233476025995,
+      "ttft_p90_s": 0.683010869
+     },
+     {
+      "conc": 40,
+      "x": 83.99456589168204,
+      "tps": 2848.429535510567,
+      "trays_engaged": 1,
+      "acc_engaged": 8,
+      "point_kw": 9.9,
+      "tps_per_kw": 287.72015510207746,
+      "ttft_p90_s": 0.700349444
+     },
+     {
+      "conc": 64,
+      "x": 65.06001669426412,
+      "tps": 3608.209273285121,
+      "trays_engaged": 1,
+      "acc_engaged": 8,
+      "point_kw": 9.9,
+      "tps_per_kw": 364.4655831601132,
+      "ttft_p90_s": 0.8147492
+     },
+     {
+      "conc": 128,
+      "x": 42.592929592291576,
+      "tps": 4784.423016964277,
+      "trays_engaged": 1,
+      "acc_engaged": 8,
+      "point_kw": 9.9,
+      "tps_per_kw": 483.27505221861384,
+      "ttft_p90_s": 0.933659354
+     },
+     {
+      "conc": 256,
+      "x": 26.780618697538255,
+      "tps": 6203.37767351566,
+      "trays_engaged": 1,
+      "acc_engaged": 8,
+      "point_kw": 9.9,
+      "tps_per_kw": 626.6038054056222,
+      "ttft_p90_s": 1.547752617
+     },
+     {
+      "conc": 384,
+      "x": 19.35294228734419,
+      "tps": 6580.483604358279,
+      "trays_engaged": 1,
+      "acc_engaged": 8,
+      "point_kw": 9.9,
+      "tps_per_kw": 664.6953135715434,
+      "ttft_p90_s": 1.542362128
+     },
+     {
+      "conc": 512,
+      "x": 15.728280022356673,
+      "tps": 7417.057966464173,
+      "trays_engaged": 1,
+      "acc_engaged": 8,
+      "point_kw": 9.9,
+      "tps_per_kw": 749.1977743903204,
+      "ttft_p90_s": 4.018032802
+     }
+    ],
+    "Sub-B | DeepSeek-V4.1-Flash | HBM3 server | 8 acc | 12-C0 | pkg 1.0.0-3": [
+     {
+      "conc": 32,
+      "x": 86.09037968573946,
+      "tps": 2342.2399726316135,
+      "trays_engaged": 1,
+      "acc_engaged": 8,
+      "point_kw": 9.9,
+      "tps_per_kw": 236.5898962254155,
+      "ttft_p90_s": 0.68435928
+     },
+     {
+      "conc": 40,
+      "x": 76.40779808516011,
+      "tps": 2617.7063637880024,
+      "trays_engaged": 1,
+      "acc_engaged": 8,
+      "point_kw": 9.9,
+      "tps_per_kw": 264.41478422101034,
+      "ttft_p90_s": 0.69167863
+     },
+     {
+      "conc": 64,
+      "x": 57.64056280671682,
+      "tps": 3242.673593300787,
+      "trays_engaged": 1,
+      "acc_engaged": 8,
+      "point_kw": 9.9,
+      "tps_per_kw": 327.5427872020997,
+      "ttft_p90_s": 0.762605252
+     },
+     {
+      "conc": 128,
+      "x": 36.15403441991416,
+      "tps": 4127.7273952497835,
+      "trays_engaged": 1,
+      "acc_engaged": 8,
+      "point_kw": 9.9,
+      "tps_per_kw": 416.9421611363418,
+      "ttft_p90_s": 0.973047306
+     },
+     {
+      "conc": 256,
+      "x": 22.125314748785563,
+      "tps": 5159.162816440618,
+      "trays_engaged": 1,
+      "acc_engaged": 8,
+      "point_kw": 9.9,
+      "tps_per_kw": 521.1275572162241,
+      "ttft_p90_s": 1.361578928
+     },
+     {
+      "conc": 384,
+      "x": 15.937769318465678,
+      "tps": 5489.387614300242,
+      "trays_engaged": 1,
+      "acc_engaged": 8,
+      "point_kw": 9.9,
+      "tps_per_kw": 554.4835974040648,
+      "ttft_p90_s": 1.527606406
+     },
+     {
+      "conc": 512,
+      "x": 11.663974422428831,
+      "tps": 5476.449260222635,
+      "trays_engaged": 1,
+      "acc_engaged": 8,
+      "point_kw": 9.9,
+      "tps_per_kw": 553.1766929517812,
+      "ttft_p90_s": 4.00847275
+     }
+    ],
+    "Sub-B | DeepSeek-V4.1-Flash | HBM3 server | 8 acc | 12-C0 | pkg 1.0.0-4": [
+     {
+      "conc": 32,
+      "x": 59.6264639493452,
+      "tps": 1695.3754793557703,
+      "trays_engaged": 1,
+      "acc_engaged": 8,
+      "point_kw": 9.9,
+      "tps_per_kw": 171.25004841977477,
+      "ttft_p90_s": 0.903754065
+     },
+     {
+      "conc": 40,
+      "x": 52.64471715336288,
+      "tps": 1889.2961331699958,
+      "trays_engaged": 1,
+      "acc_engaged": 8,
+      "point_kw": 9.9,
+      "tps_per_kw": 190.8379932494945,
+      "ttft_p90_s": 0.938503673
+     },
+     {
+      "conc": 64,
+      "x": 39.219264468224075,
+      "tps": 2282.157977216097,
+      "trays_engaged": 1,
+      "acc_engaged": 8,
+      "point_kw": 9.9,
+      "tps_per_kw": 230.52100779960577,
+      "ttft_p90_s": 1.263224408
+     },
+     {
+      "conc": 128,
+      "x": 23.968214308846505,
+      "tps": 2879.0357184780187,
+      "trays_engaged": 1,
+      "acc_engaged": 8,
+      "point_kw": 9.9,
+      "tps_per_kw": 290.8116887351534,
+      "ttft_p90_s": 1.94618297
+     },
+     {
+      "conc": 256,
+      "x": 13.736593195519912,
+      "tps": 3341.1185108239915,
+      "trays_engaged": 1,
+      "acc_engaged": 8,
+      "point_kw": 9.9,
+      "tps_per_kw": 337.48671826504966,
+      "ttft_p90_s": 3.575031963
+     },
+     {
+      "conc": 384,
+      "x": 9.764209506573618,
+      "tps": 3567.300820768827,
+      "trays_engaged": 1,
+      "acc_engaged": 8,
+      "point_kw": 9.9,
+      "tps_per_kw": 360.33341623927544,
+      "ttft_p90_s": 7.168652127
+     },
+     {
+      "conc": 512,
+      "x": 7.420386764922058,
+      "tps": 3621.510553542167,
+      "trays_engaged": 1,
+      "acc_engaged": 8,
+      "point_kw": 9.9,
+      "tps_per_kw": 365.8091468224411,
+      "ttft_p90_s": 43.127979895
+     }
+    ],
+    "Sub-C | DeepSeek-V4.1-Flash | HBM3e tray | 4 acc | 11-C0": [
+     {
+      "conc": 16,
+      "x": 270.44620520277834,
+      "tps": 2928.798798246272,
+      "trays_engaged": 1,
+      "acc_engaged": 4,
+      "point_kw": 8.43,
+      "tps_per_kw": 347.4257174669362,
+      "ttft_p90_s": 0.119200929
+     },
+     {
+      "conc": 24,
+      "x": 240.53317571403488,
+      "tps": 4002.3381593916292,
+      "trays_engaged": 1,
+      "acc_engaged": 4,
+      "point_kw": 8.43,
+      "tps_per_kw": 474.77320989224546,
+      "ttft_p90_s": 0.124100642
+     },
+     {
+      "conc": 32,
+      "x": 217.41913154259262,
+      "tps": 4964.0551313389315,
+      "trays_engaged": 1,
+      "acc_engaged": 4,
+      "point_kw": 8.43,
+      "tps_per_kw": 588.8558874660654,
+      "ttft_p90_s": 0.127127867
+     },
+     {
+      "conc": 64,
+      "x": 175.63235782875194,
+      "tps": 8544.916510894394,
+      "trays_engaged": 1,
+      "acc_engaged": 4,
+      "point_kw": 8.43,
+      "tps_per_kw": 1013.631851826144,
+      "ttft_p90_s": 0.143024081
+     },
+     {
+      "conc": 128,
+      "x": 134.74191113090737,
+      "tps": 13677.665956260169,
+      "trays_engaged": 1,
+      "acc_engaged": 4,
+      "point_kw": 8.43,
+      "tps_per_kw": 1622.4989271957497,
+      "ttft_p90_s": 0.165086779
+     },
+     {
+      "conc": 256,
+      "x": 98.61051268857288,
+      "tps": 21067.714243931943,
+      "trays_engaged": 1,
+      "acc_engaged": 4,
+      "point_kw": 8.43,
+      "tps_per_kw": 2499.135734748748,
+      "ttft_p90_s": 0.212443262
+     },
+     {
+      "conc": 512,
+      "x": 74.59565008261707,
+      "tps": 32947.79499595898,
+      "trays_engaged": 1,
+      "acc_engaged": 4,
+      "point_kw": 8.43,
+      "tps_per_kw": 3908.397982913284,
+      "ttft_p90_s": 0.339166481
+     },
+     {
+      "conc": 1024,
+      "x": 54.227588481444016,
+      "tps": 49342.93816260984,
+      "trays_engaged": 1,
+      "acc_engaged": 4,
+      "point_kw": 8.43,
+      "tps_per_kw": 5853.254823559886,
+      "ttft_p90_s": 6.152721956
+     },
+     {
+      "conc": 2048,
+      "x": 30.19936345388733,
+      "tps": 54206.000208477875,
+      "trays_engaged": 1,
+      "acc_engaged": 4,
+      "point_kw": 8.43,
+      "tps_per_kw": 6430.130511088716,
+      "ttft_p90_s": 20.722362338
+     }
+    ],
+    "Sub-C | Kimi K3 | HBM3e tray | 32 acc | 11-C0": [
+     {
+      "conc": 13,
+      "x": 92.6023766340281,
+      "tps": 912.2143490871327,
+      "trays_engaged": 8,
+      "acc_engaged": 32,
+      "point_kw": 67.48,
+      "tps_per_kw": 13.518292073016193,
+      "ttft_p90_s": 1.287568892
+     },
+     {
+      "conc": 16,
+      "x": 83.54920217742077,
+      "tps": 1033.143978039796,
+      "trays_engaged": 8,
+      "acc_engaged": 32,
+      "point_kw": 67.48,
+      "tps_per_kw": 15.31037311855062,
+      "ttft_p90_s": 1.350432532
+     },
+     {
+      "conc": 24,
+      "x": 72.55556034632951,
+      "tps": 1366.9198148372175,
+      "trays_engaged": 8,
+      "acc_engaged": 32,
+      "point_kw": 67.48,
+      "tps_per_kw": 20.256665898595397,
+      "ttft_p90_s": 1.600123991
+     },
+     {
+      "conc": 32,
+      "x": 64.9834949392823,
+      "tps": 1650.8740656165712,
+      "trays_engaged": 8,
+      "acc_engaged": 32,
+      "point_kw": 67.48,
+      "tps_per_kw": 24.464642347607754,
+      "ttft_p90_s": 1.80832454
+     },
+     {
+      "conc": 48,
+      "x": 54.42484543741844,
+      "tps": 2161.434743384655,
+      "trays_engaged": 8,
+      "acc_engaged": 32,
+      "point_kw": 67.48,
+      "tps_per_kw": 32.03074604897236,
+      "ttft_p90_s": 2.36276085
+     },
+     {
+      "conc": 64,
+      "x": 47.95381005146632,
+      "tps": 2605.0352274132056,
+      "trays_engaged": 8,
+      "acc_engaged": 32,
+      "point_kw": 67.48,
+      "tps_per_kw": 38.60455286623007,
+      "ttft_p90_s": 3.20262126
+     },
+     {
+      "conc": 80,
+      "x": 43.59833679998517,
+      "tps": 2976.120020660005,
+      "trays_engaged": 8,
+      "acc_engaged": 32,
+      "point_kw": 67.48,
+      "tps_per_kw": 44.103734745998885,
+      "ttft_p90_s": 4.496378379
+     },
+     {
+      "conc": 448,
+      "x": 24.16659017273093,
+      "tps": 9351.836770171005,
+      "trays_engaged": 8,
+      "acc_engaged": 32,
+      "point_kw": 67.48,
+      "tps_per_kw": 138.58679268184653,
+      "ttft_p90_s": 5.943834599
+     },
+     {
+      "conc": 640,
+      "x": 20.723124206000808,
+      "tps": 11807.068295875113,
+      "trays_engaged": 8,
+      "acc_engaged": 32,
+      "point_kw": 67.48,
+      "tps_per_kw": 174.97137367923995,
+      "ttft_p90_s": 7.473225697
+     },
+     {
+      "conc": 1024,
+      "x": 16.289150297450547,
+      "tps": 13560.516098694789,
+      "trays_engaged": 8,
+      "acc_engaged": 32,
+      "point_kw": 67.48,
+      "tps_per_kw": 200.9560773369115,
+      "ttft_p90_s": 15.995524507
+     }
+    ],
+    "Sub-C | Qwen3.6-35B-A3B | HBM3e tray | 4 acc | 11-C0": [
+     {
+      "conc": 32,
+      "x": 594.6682709411564,
+      "tps": 5463.257734949445,
+      "trays_engaged": 1,
+      "acc_engaged": 4,
+      "point_kw": 8.43,
+      "tps_per_kw": 648.073278167194,
+      "ttft_p90_s": 0.064630953
+     },
+     {
+      "conc": 36,
+      "x": 567.5135162610177,
+      "tps": 6054.648081591986,
+      "trays_engaged": 1,
+      "acc_engaged": 4,
+      "point_kw": 8.43,
+      "tps_per_kw": 718.2263441983376,
+      "ttft_p90_s": 0.0661617
+     },
+     {
+      "conc": 64,
+      "x": 432.9035090765907,
+      "tps": 9784.024967465964,
+      "trays_engaged": 1,
+      "acc_engaged": 4,
+      "point_kw": 8.43,
+      "tps_per_kw": 1160.6198063423446,
+      "ttft_p90_s": 0.070702717
+     },
+     {
+      "conc": 128,
+      "x": 269.3366768017636,
+      "tps": 16084.471675856552,
+      "trays_engaged": 1,
+      "acc_engaged": 4,
+      "point_kw": 8.43,
+      "tps_per_kw": 1908.0037575156052,
+      "ttft_p90_s": 0.083769413
+     },
+     {
+      "conc": 144,
+      "x": 246.15000320334534,
+      "tps": 17276.297071543166,
+      "trays_engaged": 1,
+      "acc_engaged": 4,
+      "point_kw": 8.43,
+      "tps_per_kw": 2049.382808012238,
+      "ttft_p90_s": 0.087133144
+     },
+     {
+      "conc": 192,
+      "x": 197.70078758553075,
+      "tps": 20478.89608353152,
+      "trays_engaged": 1,
+      "acc_engaged": 4,
+      "point_kw": 8.43,
+      "tps_per_kw": 2429.2877916407497,
+      "ttft_p90_s": 0.096665372
+     },
+     {
+      "conc": 256,
+      "x": 158.66458200300556,
+      "tps": 23941.632505431397,
+      "trays_engaged": 1,
+      "acc_engaged": 4,
+      "point_kw": 8.43,
+      "tps_per_kw": 2840.0513055078764,
+      "ttft_p90_s": 0.111163537
+     },
+     {
+      "conc": 512,
+      "x": 88.40590345359018,
+      "tps": 31911.645251141956,
+      "trays_engaged": 1,
+      "acc_engaged": 4,
+      "point_kw": 8.43,
+      "tps_per_kw": 3785.485794916009,
+      "ttft_p90_s": 0.234507275
+     },
+     {
+      "conc": 768,
+      "x": 59.11295553109487,
+      "tps": 35238.49163634786,
+      "trays_engaged": 1,
+      "acc_engaged": 4,
+      "point_kw": 8.43,
+      "tps_per_kw": 4180.12949422869,
+      "ttft_p90_s": 0.387274407
+     }
+    ],
+    "Sub-D | Qwen3.6-35B-A3B | CPU server | 0 acc | 11-C0": [
+     {
+      "conc": 8,
+      "x": 18.96758336033692,
+      "tps": 140.352122644361,
+      "trays_engaged": 1,
+      "acc_engaged": 0,
+      "point_kw": 1.5,
+      "tps_per_kw": 93.56808176290734,
+      "ttft_p90_s": 3.906004924
+     },
+     {
+      "conc": 12,
+      "x": 15.401232236154666,
+      "tps": 173.20931603426754,
+      "trays_engaged": 1,
+      "acc_engaged": 0,
+      "point_kw": 1.5,
+      "tps_per_kw": 115.47287735617836,
+      "ttft_p90_s": 4.091748416
+     },
+     {
+      "conc": 16,
+      "x": 13.28535895370033,
+      "tps": 200.15461928530576,
+      "trays_engaged": 1,
+      "acc_engaged": 0,
+      "point_kw": 1.5,
+      "tps_per_kw": 133.4364128568705,
+      "ttft_p90_s": 3.984443092
+     },
+     {
+      "conc": 32,
+      "x": 8.177291168945619,
+      "tps": 249.98605155807007,
+      "trays_engaged": 1,
+      "acc_engaged": 0,
+      "point_kw": 1.5,
+      "tps_per_kw": 166.65736770538004,
+      "ttft_p90_s": 4.603981174
+     },
+     {
+      "conc": 64,
+      "x": 5.285118773951058,
+      "tps": 315.4643234490041,
+      "trays_engaged": 1,
+      "acc_engaged": 0,
+      "point_kw": 1.5,
+      "tps_per_kw": 210.30954896600272,
+      "ttft_p90_s": 4.720664522
+     },
+     {
+      "conc": 128,
+      "x": 2.904035197009377,
+      "tps": 352.5985119776155,
+      "trays_engaged": 1,
+      "acc_engaged": 0,
+      "point_kw": 1.5,
+      "tps_per_kw": 235.06567465174365,
+      "ttft_p90_s": 5.831034485
+     },
+     {
+      "conc": 256,
+      "x": 1.6704232247942883,
+      "tps": 395.5644126553077,
+      "trays_engaged": 1,
+      "acc_engaged": 0,
+      "point_kw": 1.5,
+      "tps_per_kw": 263.7096084368718,
+      "ttft_p90_s": 6.854908434
+     }
+    ],
+    "Sub-E | Kimi K3 | HBM3e tray | 48 acc | 11-C1": [
+     {
+      "conc": 12,
+      "x": 111.99621693411063,
+      "tps": 970.1433268786445,
+      "trays_engaged": 12,
+      "acc_engaged": 48,
+      "point_kw": 101.23,
+      "tps_per_kw": 9.583555535697368,
+      "ttft_p90_s": 1.289654584
+     },
+     {
+      "conc": 16,
+      "x": 85.42088276180918,
+      "tps": 1050.305571870639,
+      "trays_engaged": 8,
+      "acc_engaged": 32,
+      "point_kw": 67.48666666666666,
+      "tps_per_kw": 15.563156750034164,
+      "ttft_p90_s": 1.421153035
+     },
+     {
+      "conc": 32,
+      "x": 66.5664547637075,
+      "tps": 1684.5298202700083,
+      "trays_engaged": 8,
+      "acc_engaged": 32,
+      "point_kw": 67.48666666666666,
+      "tps_per_kw": 24.960927890990938,
+      "ttft_p90_s": 1.881811821
+     },
+     {
+      "conc": 80,
+      "x": 44.077594522815495,
+      "tps": 3008.6759814796787,
+      "trays_engaged": 8,
+      "acc_engaged": 32,
+      "point_kw": 67.48666666666666,
+      "tps_per_kw": 44.581783781680514,
+      "ttft_p90_s": 4.517762728
+     },
+     {
+      "conc": 192,
+      "x": 35.76810218784844,
+      "tps": 5956.602432290873,
+      "trays_engaged": 12,
+      "acc_engaged": 48,
+      "point_kw": 101.23,
+      "tps_per_kw": 58.84226446992861,
+      "ttft_p90_s": 6.128787834
+     },
+     {
+      "conc": 512,
+      "x": 23.76047643183266,
+      "tps": 10627.199235893584,
+      "trays_engaged": 8,
+      "acc_engaged": 32,
+      "point_kw": 67.48666666666666,
+      "tps_per_kw": 157.47109408120494,
+      "ttft_p90_s": 6.379473218
+     },
+     {
+      "conc": 1024,
+      "x": 16.944787484735972,
+      "tps": 14050.096526374773,
+      "trays_engaged": 8,
+      "acc_engaged": 32,
+      "point_kw": 67.48666666666666,
+      "tps_per_kw": 208.19070225785003,
+      "ttft_p90_s": 15.412009444
+     }
+    ]
+   },
+   "kind": "measured",
+   "N": 164,
+   "note": "tps, x (e2e_avg_interactivity) and ttft_p90_s measured; point_kw rated (rules s4.5.3); tps_per_kw derived"
+  },
+  "peak_spread_by_model": {
+   "value": {
+    "DeepSeek-V4.1-Flash": {
+     "curves": 10,
+     "raw_max_over_min": 182.1802206559687,
+     "per_kw_max_over_min": 23.834864338497294
+    },
+    "Kimi K3": {
+     "curves": 4,
+     "raw_max_over_min": 1.8801208561243807,
+     "per_kw_max_over_min": 1.2575552306674804
+    },
+    "Qwen3.6-35B-A3B": {
+     "curves": 4,
+     "raw_max_over_min": 162.40763363644987,
+     "per_kw_max_over_min": 19.318909631615767
+    }
+   },
+   "kind": "derived",
+   "note": "max over min across a model's curves of each curve's peak (best point), raw tps and tps per point kW"
+  },
+  "peak_order_changes_per_kw": {
+   "value": 3,
+   "kind": "derived",
+   "N": 57,
+   "filter": "all same-model pairs of multi-turn curves",
+   "note": "same-model curve pairs whose order by peak throughput differs from their order by peak throughput per point kW"
+  },
+  "peak_order_changes_rows": {
+   "value": [
+    {
+     "pair": [
+      "Sub-A | Kimi K3 | HBM3e tray | 48 acc | 11-C0",
+      "Sub-E | Kimi K3 | HBM3e tray | 48 acc | 11-C1"
+     ],
+     "raw_ratio": 0.9897286265617752,
+     "per_kw_ratio": 1.1132247651872056
+    },
+    {
+     "pair": [
+      "Sub-A | Qwen3.6-35B-A3B | HBM3e tray | 4 acc | 11-C0",
+      "Sub-C | Qwen3.6-35B-A3B | HBM3e tray | 4 acc | 11-C0"
+     ],
+     "raw_ratio": 0.9985044529593654,
+     "per_kw_ratio": 1.1223190051263268
+    },
+    {
+     "pair": [
+      "Sub-B | DeepSeek-V4.1-Flash | HBM3e server | 8 acc | 11-C1",
+      "Sub-B | DeepSeek-V4.1-Flash | HBM3 server | 8 acc | 12-C0 | pkg 1.0.0-2"
+     ],
+     "raw_ratio": 0.9969302544883482,
+     "per_kw_ratio": 1.0143483575986276
+    }
+   ],
+   "kind": "derived"
+  },
+  "peak_order_changes_max_raw_gap": {
+   "value": 0.010377969437851409,
+   "kind": "derived",
+   "note": "largest raw-peak gap among the pairs that change order, as a fraction"
+  },
+  "max_interactivity_by_form": {
+   "value": {
+    "DeepSeek-V4.1-Flash": {
+     "server": {
+      "min": 59.6264639493452,
+      "max": 129.70485780347116,
+      "curves": 6,
+      "submitters": [
+       "Sub-B"
+      ],
+      "accelerators": [
+       8
+      ]
+     },
+     "tray": {
+      "min": 270.44620520277834,
+      "max": 532.6050616983082,
+      "curves": 4,
+      "submitters": [
+       "Sub-A",
+       "Sub-C"
+      ],
+      "accelerators": [
+       4,
+       24
+      ]
+     }
+    },
+    "Kimi K3": {
+     "tray": {
+      "min": 92.6023766340281,
+      "max": 164.19564861243737,
+      "curves": 4,
+      "submitters": [
+       "Sub-A",
+       "Sub-C",
+       "Sub-E"
+      ],
+      "accelerators": [
+       32,
+       48
+      ]
+     }
+    },
+    "Qwen3.6-35B-A3B": {
+     "tray": {
+      "min": 555.837720820927,
+      "max": 1089.2229703924163,
+      "curves": 3,
+      "submitters": [
+       "Sub-A",
+       "Sub-C"
+      ],
+      "accelerators": [
+       4
+      ]
+     }
+    }
+   },
+   "kind": "measured",
+   "note": "per curve, the fastest e2e_avg_interactivity among its points; server = eight accelerators per server, tray = four-accelerator trays in a 72-way scale-up domain; range across a model's curves"
+  },
+  "best_tray_over_best_server_per_kw": {
+   "value": {
+    "DeepSeek-V4.1-Flash": {
+     "peak": 6.681961964951161,
+     "10": 6.681961964951161,
+     "servers_reaching_10": 6,
+     "25": 11.084301054608389,
+     "servers_reaching_25": 6,
+     "50": 15.731932712906147,
+     "servers_reaching_50": 6,
+     "100": 19.1372765887791,
+     "servers_reaching_100": 1,
+     "200": null,
+     "servers_reaching_200": 0,
+     "server_curves": 6,
+     "tray_curves": 4
+    }
+   },
+   "kind": "derived",
+   "note": "best tray curve over best server curve of one model, throughput per point kW, at peak and on the step frontier at each preset E2E interactivity; None where no server curve reaches the target"
+  },
+  "worked_pair": {
+   "value": {
+    "small": "Sub-A | DeepSeek-V4.1-Flash | HBM4 tray | 4 acc | 11-C1",
+    "large": "Sub-A | DeepSeek-V4.1-Flash | HBM4 tray | 24 acc | 12-C0",
+    "small_accelerators": 4,
+    "large_accelerators": 24,
+    "large_acc_engaged": [
+     20,
+     24
+    ],
+    "small_max_x": 397.2269201330147,
+    "large_max_x": 532.6050616983082,
+    "same_serving_framework": false,
+    "precision": [
+     [
+      "fp8/mxfp4"
+     ],
+     [
+      "mxfp4"
+     ]
+    ],
+    "large_over_small_per_kw": {
+     "peak": 1.0619074942040252,
+     "10": 1.0619074942040252,
+     "25": 1.0619074942040252,
+     "50": 1.007522712630102,
+     "100": 1.7434435413082987,
+     "200": 2.238417138304516
+    }
+   },
+   "kind": "derived",
+   "note": "Sub-A, DeepSeek-V4.1-Flash, HBM4 trays: larger over smaller deployment, throughput per point kW, at peak and on the step frontier at each preset E2E interactivity"
+  },
+  "worked_pair_joint": {
+   "value": {
+    "x_min": 200,
+    "ttft_p90_max_s": 0.2,
+    "small_point": {
+     "conc": 128,
+     "tps_per_kw": 1610.0486328450672,
+     "ttft_p90_s": 0.145154412
+    },
+    "large_point": {
+     "conc": 128,
+     "tps_per_kw": 515.1375336645774,
+     "ttft_p90_s": 0.160467904
+    },
+    "small_over_large": 3.125473349595647,
+    "large_over_small_without_ttft": 2.238417138304516
+   },
+   "kind": "derived",
+   "note": "best point per kW meeting both e2e_avg_interactivity >= x_min and TTFT P90 <= ttft_p90_max_s; the TTFT bound is illustrative"
+  }
+ }
+}
