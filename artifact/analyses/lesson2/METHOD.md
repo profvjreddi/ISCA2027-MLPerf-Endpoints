@@ -140,8 +140,9 @@ every round. The script counts its non-empty values per round
 [`tableau_weight_dtype_nonempty_by_round`]: zero for v0.5 to v4.1 (and for v5.0, whose values
 come only from its own summary file) [`early_rounds_without_precision`]. Those with closed
 datacenter rows (v0.7 to v4.1) are drawn as one dashed bar; v0.5 has none [`cdc_rows_by_round`]. The claim this supports is that the public results files
-carry no precision value before v5.0. Whether submitters' system-description files in earlier
-results repositories carry one is not tested, because those files are not in `data/raw`.
+carry no precision value before v5.0. The earlier results repositories do carry a declared weight type,
+in each result's measurement JSON; `artifact/analyses/precision_history/` extracts it and explains why
+the figure does not plot it.
 
 **Accuracy targets by model.** The script parses the datacenter benchmark table of the v6.1 rules
 (the block after "The Datacenter suite includes") and records, per model, whether its quality

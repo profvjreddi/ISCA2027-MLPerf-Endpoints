@@ -91,16 +91,6 @@
   path: fp4_share_last_pct.value
   format: {decimals: 1}
   what: the same share in v6.1, percent
-- key: prec-early-max-wide-pct
-  unit: precision_history
-  path: early_max_32bit_or_unchanged_pct.value
-  format: {decimals: 1}
-  what: highest share, over rounds v0.7 to v4.1, of Closed datacenter results whose lowest declared weight precision is 32 bits or that declare unchanged reference weights, in the results repositories, percent
-- key: prec-early-min-narrow-pct
-  unit: precision_history
-  path: early_min_8bit_or_narrower_pct.value
-  format: {floor_to: 1, decimals: 0}
-  what: lowest share, over rounds v0.7 to v4.1, of Closed datacenter results whose lowest declared weight precision is 8 bits or fewer, in the results repositories, percent
 - key: inf-max-system-accelerators
   unit: lesson3
   path: 'systems_by_round.value["v6.1"].max'
@@ -410,6 +400,17 @@
   unit: lesson2
   path: 'wdt_distinct_strings.value["v6.1"]'
   what: distinct entries in Inference's free-text weight-precision field, v6.1
+
+- key: prec-early-max-wide-pct
+  unit: precision_history
+  path: early_max_wide_both_pct.value
+  format: {ceil_to: 0.1, decimals: 1}
+  what: upper bound, over rounds v0.7 to v4.1 and both population rules, on the share of Closed datacenter results naming 32 bits as their lowest weight precision or declaring unchanged weights, rounded up, percent
+- key: prec-early-min-narrow-pct
+  unit: precision_history
+  path: early_min_narrow_both_pct.value
+  format: {floor_to: 1, decimals: 0}
+  what: lower bound, over rounds v0.7 to v4.1 and both population rules, on the share of Closed datacenter results naming 8 bits or fewer as their lowest weight precision, rounded down, percent
 
 # ============================================================ sections/sec3_lesson3.tex
 - key: inf-max-single-node-accelerators-v40

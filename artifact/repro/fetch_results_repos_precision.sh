@@ -9,7 +9,8 @@
 # and packs them into one deterministic <round>.tar.gz (sorted entries, mtime 0, uid/gid 0). It also saves the one
 # README used as evidence in artifact/analyses/precision_history/METHOD.md. SOURCE.json records each repo commit.
 #
-# Usage: artifact/repro/fetch_results_repos_precision.sh [WORKDIR]   (WORKDIR defaults to a new temp folder)
+# Usage: artifact/repro/fetch_results_repos_precision.sh [WORKDIR] [--latest]   (WORKDIR defaults to a new temp folder;
+#        without --latest each round is checked out at the commit already recorded in SOURCE.json)
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 DST="$ROOT/data/raw/inference/results_repos_precision"
@@ -17,10 +18,18 @@ WORK="${1:-$(mktemp -d)}"
 mkdir -p "$WORK" "$DST"
 ROUNDS="v0.5 v0.7 v1.0 v1.1 v2.0 v2.1 v3.0 v3.1 v4.0 v4.1 v5.0 v5.1"
 : > "$WORK/commits.txt"
+# Pin each round to the commit SOURCE.json records (if any); --latest takes each repository's current HEAD instead.
+LATEST=0; [ "${2:-}" = "--latest" ] && LATEST=1
+pinned() { python3 -c "import json,sys; print(json.load(open(sys.argv[1]))['upstream'][sys.argv[2]]['commit'])" "$DST/SOURCE.json" "$1" 2>/dev/null || true; }
 for v in $ROUNDS; do
   [ -d "$WORK/$v" ] || git clone -q --filter=blob:none --no-checkout --depth 1 \
       "https://github.com/mlcommons/inference_results_$v.git" "$WORK/$v"
+  want=""; [ "$LATEST" = 0 ] && want="$(pinned "$v")"
   ( cd "$WORK/$v"
+    if [ -n "$want" ] && [ "$(git rev-parse HEAD)" != "$want" ]; then
+      git fetch -q --filter=blob:none --depth 1 origin "$want"
+      git checkout -q --detach "$want"
+    fi
     git sparse-checkout init --no-cone
     git sparse-checkout set '/closed/*/systems/*.json' '/closed/*/measurements/**/*.json' \
         '/closed/*/results/**/performance/run_1/mlperf_log_summary.txt'
@@ -28,6 +37,7 @@ for v in $ROUNDS; do
       git sparse-checkout add '/closed/NVIDIA/code/llama2-70b/tensorrt/README.md'
     fi
     git checkout -q
+    [ -z "$want" ] || [ "$(git rev-parse HEAD)" = "$want" ] || { echo "$v: HEAD is not the pinned $want" >&2; exit 1; }
     echo "$v $(git rev-parse HEAD)" >> "$WORK/commits.txt" )
 done
 python3 - "$WORK" "$DST" $ROUNDS <<'PY'
@@ -68,10 +78,13 @@ for v in rounds:
         m = MEAS.match(p)
         if m:
             meas.setdefault(m.groups(), []).append(p)
-    keep = {}
+    keep, dropped = {}, 0
     for p in sorted(repo.blob):
         m = SUMMARY.match(p)
-        if not m or (m.group(1), m.group(2)) not in systems:
+        if not m:
+            continue
+        if (m.group(1), m.group(2)) not in systems:
+            dropped += 1
             continue
         keep[p] = repo.read(p)
         s = systems[(m.group(1), m.group(2))]
@@ -98,7 +111,8 @@ for v in rounds:
     with open(os.path.join(dst, v + ".tar.gz"), "wb") as out:
         with gzip.GzipFile(filename="", mode="wb", fileobj=out, mtime=0, compresslevel=9) as gz:
             gz.write(buf.getvalue())
-    print(v, len(keep), "files;", len(collisions), "case-variant path groups kept distinct")
+    print(v, len(keep), "files;", len(collisions), "case-variant path groups kept distinct;", dropped,
+          "summaries without a system description left out")
     if v == "v4.1":
         ev = repo.read("closed/NVIDIA/code/llama2-70b/tensorrt/README.md")
         os.makedirs(os.path.join(dst, "evidence"), exist_ok=True)

@@ -18,6 +18,7 @@ Registry entry fields (see README.md):
              scale     then multiplied (default 1; 100 prints a fraction as a percent, 0.001 prints W as kW)
              abs       true prints the absolute value
              floor_to  round down to a multiple of this before printing (for "more than 2,200" wording)
+             ceil_to   round up to a multiple of this before printing (for "at most" wording)
              decimals  digits after the point (default 0), rounded half away from zero
              sep       thousands separator written between digit groups: "{,}" or "," (default none)
   what     one line, in plain words, describing the quantity
@@ -40,7 +41,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 KEY_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 TOKEN_RE = re.compile(r'\.?([A-Za-z0-9_\-]+)|\[(\d+)\]|\["([^"]+)"\]')
-FORMAT_FIELDS = {"offset", "scale", "abs", "floor_to", "decimals", "sep"}
+FORMAT_FIELDS = {"offset", "scale", "abs", "floor_to", "ceil_to", "decimals", "sep"}
 HEADER = """\
 % GENERATED FILE: do not edit.
 % Written by artifact/numbers/build_numbers.py from artifact/numbers/registry.yml and the
@@ -118,6 +119,9 @@ def format_value(v, fmt, key):
     if fmt.get("floor_to"):
         step = decimal.Decimal(str(fmt["floor_to"]))
         d = (d / step).to_integral_value(rounding=decimal.ROUND_FLOOR) * step
+    if fmt.get("ceil_to"):
+        step = decimal.Decimal(str(fmt["ceil_to"]))
+        d = (d / step).to_integral_value(rounding=decimal.ROUND_CEILING) * step
     places = int(fmt.get("decimals", 0))
     d = d.quantize(decimal.Decimal(1).scaleb(-places), rounding=decimal.ROUND_HALF_UP)
     if d == 0:
