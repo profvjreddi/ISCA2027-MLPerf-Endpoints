@@ -5,10 +5,10 @@ meta:
     (each match names its transform); paragraph pointers first, then every key of the units the file cites
   claims: 78
   numbers: 267
-  numbers_matched_in_paragraph_pointers: 19
+  numbers_matched_in_paragraph_pointers: 18
   numbers_matched_in_file_units: 0
   numbers_unmatched_discriminating: 0
-  numbers_from_registry: 248
+  numbers_from_registry: 249
   numbers_from_registry_unit_not_in_paragraph_pointers: 5
   macros_undefined: 0
 units:
@@ -14488,12 +14488,12 @@ units:
     method: artifact/analyses/pools_inuse/METHOD.md
   precision_history:
     results: artifact/analyses/precision_history/results.json
-    results_values_sha256: 9eca6e101d2f8f8233771282d547d5494f54437fad8d83134de9d579610f91f4
+    results_values_sha256: d38b7147cf6f66ffbee177eb889bc66660c0083e9c268e88522318600591e5e7
     script: artifact/analyses/precision_history/analysis.py
-    script_sha256: a41c1992236fa388fb8ceb3139ab2b1ac236a315b3eba397db607a25f46a8cb2
+    script_sha256: 97260a8c642c7e50b51fc1a96537bee0189a2ef32e3f8f37d34e01d39fdb045f
     raw_inputs:
       data/raw/inference/mlperf_inference_all_14_rounds_tableau.csv.gz: 80e5298406f4a786e95ccf6e0efdb0f5b21df714a44a62e6419aae4fb579ac8c
-      data/raw/inference/results_repos_precision/SOURCE.json: f5832c4d467fc58c2e10d2d225b10fade8ef8de48c645adcfae9b9aa45efdf63
+      data/raw/inference/results_repos_precision/SOURCE.json: 81169ebe4f9feb57ae02dd41e0e07bc90221e6df4b5fd89bf89dac73698fe18a
       data/raw/inference/results_repos_precision/evidence/v4.1_NVIDIA_code_llama2-70b_tensorrt_README.md: 13f4e62ed79adf0d3cd8f7e84f5ce8d45ad22bf2caeff0af6c6b1c76d2459e4b
       data/raw/inference/results_repos_precision/v0.5.tar.gz: 2744bc8cdc864e38e99f127e72bfef13ab323845c55b44f89acbd160f634e424
       data/raw/inference/results_repos_precision/v0.7.tar.gz: 2233813237b3cb5acf751605450fa5cd535f9dc6cd84a79793d3a63af09f33d9
@@ -14502,7 +14502,7 @@ units:
       data/raw/inference/results_repos_precision/v2.0.tar.gz: ed84e5aad0226530805ddf7707e303307292dcb05f821887cf76b7007b03069c
       data/raw/inference/results_repos_precision/v2.1.tar.gz: d8964cc965892d69820207bd38c32f38733573c004b823021a33a2d72683a16d
       data/raw/inference/results_repos_precision/v3.0.tar.gz: 0ba3735ac13bfed0cae905624d90c25ce6372768a3c8219a1e70666eb7a20c8b
-      data/raw/inference/results_repos_precision/v3.1.tar.gz: 535233e44b06149f5c142c2b58c36d5395c970ae2388a56d75f5ad6a6b70b376
+      data/raw/inference/results_repos_precision/v3.1.tar.gz: 504c15fe307e97373a723d90f63fdcbbdb5ec2303a2ca735d737e2af5eb743de
       data/raw/inference/results_repos_precision/v4.0.tar.gz: b5703fd28566c3ed251a602d768b670cd34a879ce60d4081c24558a094c63350
       data/raw/inference/results_repos_precision/v4.1.tar.gz: 5568adb91c44a91ae807bf0b1ee1b3d0ea3faf2156d5a7114fa8d77cec009d99
       data/raw/inference/results_repos_precision/v5.0.tar.gz: 95bb167982f1259322cb8a08ef82a808ebbc8f7cd2933daa8173009fbb4b6fad
@@ -19358,10 +19358,10 @@ claims:
 - id: sec3_lesson2:p4
   file: sections/sec3_lesson2.tex
   line: 26
-  text: 'Lower weight precision cuts memory traffic from the model side, since 4-bit weights read half the bytes of 8-bit
-    weights for each token. The share of Closed datacenter results naming 4-bit as their lowest weight precision rose from
-    6.1\% in v5.0 to 70.9\% in v6.1 (Figure~b). The results repositories record a weight type for earlier rounds too, often
-    that of the starting weights rather than of the '
+  text: Lower weight precision cuts memory traffic from the model side, since 4-bit weights read half the bytes of 8-bit weights
+    for each token. The share of Closed datacenter results naming 4-bit as their lowest weight precision rose from 6.1\% in
+    v5.0 to 70.9\% in v6.1 (Figure~b). The results repositories record a declared weight type for earlier rounds as well,
+    though it can describe the weights before
   numbers:
   - printed: '6.1'
     macro: fp4-share-v50-pct
@@ -19387,6 +19387,14 @@ claims:
     transform: 'format {"decimals": 1}'
     match_scope: registry
     unit_in_paragraph_pointers: true
+  - printed: '55'
+    macro: prec-early-min-narrow-pct
+    unit: precision_history
+    key: early_min_8bit_or_narrower_pct.value
+    value: 55.92286501377411
+    transform: 'format {"decimals": 0, "floor_to": 1}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
   - printed: '99.9'
     macro: llama2-70b-v61-target-pct
     unit: lesson2
@@ -19397,17 +19405,11 @@ claims:
     unit_in_paragraph_pointers: true
   - printed: '8'
     unit: precision_history
-    key: v41_llama2_declared_fp16_but_readme_fp8.value.readme_has_qformat_fp8(key)
+    key: early_min_8bit_or_narrower_pct.note(text)
     value: 8.0
     transform: none
     match_scope: paragraph
     non_discriminating: true
-  - printed: '32'
-    unit: precision_history
-    key: early_max_32bit_or_unchanged_pct.note(text)
-    value: 32.0
-    transform: none
-    match_scope: paragraph
   - printed: '2'
     unit: precision_history
     key: v41_llama2_declared_fp16_but_readme_fp8.value.nvidia_llama2_rows_v41(key)
@@ -19419,8 +19421,8 @@ claims:
   source_files: []
   evidence_pointers:
   - precision_history/early_max_32bit_or_unchanged_pct
+  - precision_history/early_min_8bit_or_narrower_pct
   - precision_history/v41_llama2_declared_fp16_but_readme_fp8
-  - precision_history/matches_official_exports
   - lesson2/fp4_share_first_pct
   - lesson2/fp4_share_last_pct
   - lesson2/rules_v61_dc_accuracy_targets
