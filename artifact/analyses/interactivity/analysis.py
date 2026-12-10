@@ -52,6 +52,7 @@ INPUTS = {
     "agentic_readme": EP + "agentic_specs/endpoints_10_Agentic_Inference_README.md",
     "tree_C0": EP + "endpoints_results_2026_11_C0_tree.json",
     "tree_C1": EP + "endpoints_results_2026_11_C1_tree.json",
+    "tree_12C0": EP + "endpoints_results_2026_12_C0_tree.json",
     "raw_manifest": "raw_manifest.json",
 }
 UPSTREAM = ROOT + "artifact/analyses/endpoints/results.json"
@@ -779,10 +780,17 @@ put("Q_decomposition_post_hoc", {c["id"]: dict(model=c["model_label"], acc=c["ac
 
 
 # ---------------------------------------------------------------- Part F: model ratios, ceilings
+PREREG_COHORTS = ("2026-11-C0", "2026-11-C1")
 model_sets = {}
 for sub, acc in [("Sub-A", "Acc-1"), ("Sub-A", "Acc-2"), ("Sub-C", "Acc-1")]:
-    grp = {c["model_label"]: c for c in MT if c["sub"] == sub and c["acc"] == acc}
-    # Sub-A Acc-1 has one curve per model (label differs by model, not by curve)
+    # H5a was registered on 2026-11-24 over cohorts 2026-11-C0 and 2026-11-C1 (PREREG.md), where each (submitter,
+    # platform) has one curve per model; later cohorts add a second Sub-A HBM4 curve of one model (24 accelerators),
+    # so this test keeps the registered cohorts
+    grp = {}
+    for c in MT:
+        if c["sub"] == sub and c["acc"] == acc and c["cohort"] in PREREG_COHORTS:
+            assert c["model_label"] not in grp, (sub, acc, c["id"])
+            grp[c["model_label"]] = c
     res = {}
     for ma in sorted(grp):
         for mb in sorted(grp):
@@ -820,7 +828,7 @@ put("H5b", h5b, "measured", formula="CPU frontier max x vs the minimum frontier 
 
 # ---------------------------------------------------------------- Part G: data freeze, rule lines
 freeze = {}
-for coh, tk in [("2026-11-C0", "tree_C0"), ("2026-11-C1", "tree_C1")]:
+for coh, tk in [("2026-11-C0", "tree_C0"), ("2026-11-C1", "tree_C1"), ("2026-12-C0", "tree_12C0")]:
     t = jload(RAW + INPUTS[tk])
     blobs = {e["path"]: e["sha"] for e in t["tree"] if e["type"] == "blob"}
     base = RAW + TREE + coh + "/"
@@ -832,7 +840,7 @@ for coh, tk in [("2026-11-C0", "tree_C0"), ("2026-11-C1", "tree_C1")]:
     mism = sorted(rel for rel, f in local.items() if rel in blobs and blobs[rel] != git_blob_sha1(f))
     lonly = sorted(rel for rel in local if rel not in blobs)
     tonly = sorted(rel for rel in blobs if rel not in local)
-    # result_summary files of the 137 points specifically
+    # result_summary files of the cohort's points specifically
     rsp = [os.path.relpath(os.path.join(p, "result_summary.json"), base) for p in P[P.cohort == coh].pdir]
     rs_match = sum(1 for rel in rsp if rel in blobs and blobs[rel] == git_blob_sha1(base + rel))
     freeze[coh] = dict(tree_sha=t["sha"], truncated=t.get("truncated"), local_files=len(local), tree_blobs=len(blobs),
@@ -846,7 +854,7 @@ put("data_freeze", {"cohorts": freeze, "raw_manifest_pinned_upstream": {k: v for
                     "note": "raw_manifest calls these values pinned_upstream_commits; each equals the root tree SHA returned by the "
                             "trees API, so they identify the tree content. The commit SHA that points at each tree is not in data/raw."},
     "metadata", formula="git blob SHA-1 = sha1('blob <len>\\0' + bytes) of each local file vs the tree listing entry",
-    source=INPUTS["tree_C0"] + ", " + INPUTS["tree_C1"])
+    source=INPUTS["tree_C0"] + ", " + INPUTS["tree_C1"] + ", " + INPUTS["tree_12C0"])
 rl = rules.splitlines()
 ln_e2e = [i + 1 for i, l in enumerate(rl) if l.startswith("| E2E Average Interactivity |")]
 ln_chart = [i + 1 for i, l in enumerate(rl) if l.startswith("| **Agentic Pareto curve")]

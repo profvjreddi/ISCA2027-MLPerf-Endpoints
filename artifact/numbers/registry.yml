@@ -496,7 +496,20 @@
   unit: findings-curves
   path: 'e1_gptoss_small_server_frac.value[0]'
   format: {decimals: 0, scale: 100}
-  what: such fraction, percent, GPT-OSS-120B four-accelerator curve
+  what: Server-bound point as a share of peak throughput, first GPT-OSS-120B curve under 64 accelerators
+- key: e1-gptoss-small2-server-frac-pct
+  unit: findings-curves
+  path: 'e1_gptoss_small_server_frac.value[1]'
+  format: {decimals: 0, scale: 100}
+  what: Server-bound point as a share of peak throughput, second GPT-OSS-120B curve under 64 accelerators
+- key: e1-gptoss-small-acc
+  unit: findings-curves
+  path: 'e1_gptoss_small_server_frac.accelerators[0]'
+  what: accelerators of the first GPT-OSS-120B curve under 64 accelerators
+- key: e1-gptoss-small2-acc
+  unit: findings-curves
+  path: 'e1_gptoss_small_server_frac.accelerators[1]'
+  what: accelerators of the second GPT-OSS-120B curve under 64 accelerators
 - key: e1-curves
   unit: findings-curves
   path: e1_curves.N
@@ -689,6 +702,18 @@
   unit: endpoints
   path: curves_point_power_varies.value
   what: v1.0 curves whose per-point rating changes along the curve because the declared nodes change
+- key: curves-rack-scaling
+  unit: endpoints
+  path: curves_rating_by_path.value.rack_scaling
+  what: v1.0 curves rated by scaling a published rack rating
+- key: curves-component-sum
+  unit: endpoints
+  path: curves_rating_by_path.value.component_sum
+  what: v1.0 curves rated by the component-sum method
+- key: curves-component-sum-stated
+  unit: endpoints
+  path: curves_rating_by_path.value.component_sum_total_stated
+  what: component-sum curves whose descriptor also states the summed total
 - key: curves-stated-kw
   unit: endpoints
   path: curves_with_stated_kw.value
@@ -1153,6 +1178,18 @@
   unit: swebench_provenance
   path: 'receipt_task_repositories.value["django/django"]'
   what: of those tasks, how many come from the single largest repository
+- key: steady-state-found-points
+  unit: endpoints
+  path: single_turn_points_steady_state_found.value
+  what: single-turn points that publish a detected steady-state window beside whole-run statistics
+- key: steady-state-found-curves
+  unit: endpoints
+  path: single_turn_curves_steady_state_found.value
+  what: curves of the single-turn points that publish a detected steady-state window
+- key: pinned-revision-points
+  unit: endpoints
+  path: points_with_pinned_revision.value
+  what: v1.0 points whose point.yaml model link names a 40-hex repository commit
 - key: steady-state-unset-points
   unit: endpoints
   path: single_turn_points_steady_state_setting_absent.value

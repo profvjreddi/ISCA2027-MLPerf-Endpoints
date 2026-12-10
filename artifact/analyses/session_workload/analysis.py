@@ -51,7 +51,7 @@ INPUTS = {
     "agentic_readme": "endpoints/agentic_specs/endpoints_10_Agentic_Inference_README.md",
 }
 SINGLE_TURN_DATASETS = {"deepseek_r1_eval", "mlperf_gpt_oss_performance"}  # analysis/endpoints
-LOOPBACK = ("127.0.0.1", "localhost")                                       # analysis/endpoints
+LOOPBACK_RE = re.compile(r"//(127(?:\.\d{1,3}){3}|localhost|\[::1\])(?:[:/]|$)")  # host in 127.0.0.0/8, localhost, or ::1  # as analysis/endpoints
 RACK_MIN_ACC = 64                                                           # analysis/rack_bound
 DATASET_SHA_PREFIX = "1beb24c8"                                             # analysis/findings-work E3
 FILES_READ = []
@@ -119,7 +119,7 @@ for _, p in d.iterrows():
         if dsx.get("agentic_inference"):
             ai = dsx["agentic_inference"]
     eps = (cy.get("endpoint_config") or {}).get("endpoints") or []
-    if all(any(lb in e for lb in LOOPBACK) for e in eps) and eps:
+    if all(LOOPBACK_RE.search(str(e)) for e in eps) and eps:
         ep_kind = "loopback"
     elif eps and all("${{" in e for e in eps):
         ep_kind = "templated (address set at launch)"

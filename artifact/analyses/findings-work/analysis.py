@@ -309,8 +309,8 @@ put("e3_turn_ratio_range", [min(A["turn_ratio"]), max(A["turn_ratio"])], "derive
 put("e3_ratios_by_submitter", ratios, "derived",
     note="Sub-C repeats the comparison on its own two curves as a check; same pass rule")
 B = ratios["Sub-C"]
-put("e3_subB_tok_ratio_range", [min(B["tok_ratio"]), max(B["tok_ratio"])], "derived", N=len(B["tok_ratio"]))
-put("e3_subB_turn_ratio_range", [min(B["turn_ratio"]), max(B["turn_ratio"])], "derived", N=len(B["turn_ratio"]))
+put("e3_subC_tok_ratio_range", [min(B["tok_ratio"]), max(B["tok_ratio"])], "derived", N=len(B["tok_ratio"]))
+put("e3_subC_turn_ratio_range", [min(B["turn_ratio"]), max(B["turn_ratio"])], "derived", N=len(B["turn_ratio"]))
 put("e3_tok_ratio_range_both_subs", [min(A["tok_ratio"] + B["tok_ratio"]), max(A["tok_ratio"] + B["tok_ratio"])],
     "derived", N=len(A["tok_ratio"]) + len(B["tok_ratio"]),
     note="each submitter's own pair at matched concurrency, both submitters together")
@@ -400,18 +400,25 @@ put("e4_points_with_input_length", len(meas), "count", N=len(ag),
 put("e4_points_without_input_length", len(ag) - len(meas), "count", N=len(ag))
 mc = sorted({p["curve"] for p in meas})
 put("e4_curves_with_input_length", len(mc), "count")
+def _curve_label(c):
+    """Sub-label | model | cohort | package: one key per curve (a submitter can have two packages per model)."""
+    return "|".join([ANON[cmeta.loc[c, "sub"]], LABEL.get(cmeta.loc[c, "model"], cmeta.loc[c, "model"]),
+                     cmeta.loc[c, "cohort"][5:], c.split("|")[-1]])
+
+
 per = {}
 for c in mc:
     pts = sorted([p for p in meas if p["curve"] == c], key=lambda p: p["conc"])
-    per[ANON[cmeta.loc[c, "sub"]] + "|" + LABEL.get(cmeta.loc[c, "model"], cmeta.loc[c, "model"])] = dict(
+    per[_curve_label(c)] = dict(
         accelerator_string_audit_only=None if pd.isna(cmeta.loc[c, "acc"]) else cmeta.loc[c, "acc"],
         total_accelerators=None if pd.isna(cmeta.loc[c, "ta"]) else float(cmeta.loc[c, "ta"]),
         n=len(pts), concurrency=[p["conc"] for p in pts], isl_mean=[p["isl_avg"] for p in pts],
         spearman_conc_vs_isl_mean=spearman([p["conc"] for p in pts], [p["isl_avg"] for p in pts]))
 for c in mc:
     pts = sorted([p for p in meas if p["curve"] == c], key=lambda p: p["conc"])
-    per[ANON[cmeta.loc[c, "sub"]] + "|" + LABEL.get(cmeta.loc[c, "model"], cmeta.loc[c, "model"])].update(
+    per[_curve_label(c)].update(
         osl_mean=[p["osl_avg"] for p in pts], isl_over_osl=[p["isl_avg"] / p["osl_avg"] for p in pts])
+assert len(per) == len(mc)
 put("e4_input_length_by_curve", per, "measured",
     note="isl_mean / osl_mean = mean input / output tokens per turn at each point (measured); Spearman and "
          "isl_over_osl are derived")
@@ -572,17 +579,17 @@ put("e8_submitters", int(cmeta["sub"].nunique()), "count")
 put("e8_curves_top_submitter", dict(sub=ANON[cmeta["sub"].value_counts().idxmax()],
                                     curves=int(cmeta["sub"].value_counts().max())), "count", N=len(cmeta),
     note="same rule as analysis/endpoints corpus_concentration.curves_top_submitter")
-LOOPBACK = ("127.0.0.1", "localhost")
+LOOPBACK_RE = re.compile(r"//(127(?:\.\d{1,3}){3}|localhost|\[::1\])(?:[:/]|$)")  # host in 127.0.0.0/8, localhost, or ::1
 lb = 0
 lb_pts = []
 for p in P:
     eps = ((p["cfg"] or {}).get("endpoint_config") or {}).get("endpoints") or []
-    is_lb = bool(eps) and all(any(x in e for x in LOOPBACK) for e in eps)
+    is_lb = bool(eps) and all(LOOPBACK_RE.search(str(e)) for e in eps)
     lb += is_lb
     if is_lb:
         lb_pts.append(p)
 put("obs_loopback_points", lb, "count", N=len(P),
-    filters="config.yaml endpoint_config.endpoints all name 127.0.0.1 or localhost "
+    filters="config.yaml endpoint_config.endpoints all name a host in 127.0.0.0/8, localhost or ::1 "
             "(same rule as analysis/endpoints endpoint_url_kinds_points.loopback)")
 csv_nodes = csv.groupby("curve")["nodes"].first()
 lb_multi = [p for p in lb_pts if float(csv_nodes[p["curve"]]) > 1]

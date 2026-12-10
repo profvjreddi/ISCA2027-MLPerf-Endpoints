@@ -174,11 +174,15 @@ def find_draft(o):
 
 
 def kimi_summary_partition(s):
-    """'P prefill workers[/ranks] x a GPUs, D decode workers x b GPUs' (NVIDIA / org wording)."""
+    """Prefill/decode split from a config_summary string, in either published wording."""
     m1 = re.search(r"(\d+) prefill workers?(?:/ranks)? x (\d+) GPUs?", s)
     m2 = re.search(r"(\d+) decode workers? x (\d+) GPUs?", s)
     if m1 and m2:
         return f"prefill {m1.group(1)}x{m1.group(2)} | decode {m2.group(1)}x{m2.group(2)}"
+    # 'Px prefill <layout>, Dx decode <layout>' (cohort 2026-12-C0 wording, e.g. '2x prefill DEP2, 1x decode DEP16')
+    m = re.search(r"(\d+)x prefill (\S+?),\s*(\d+)x decode (\S+?)(?:,|$)", s)
+    if m:
+        return f"prefill {m.group(1)}x{m.group(2)} | decode {m.group(3)}x{m.group(4)}"
     return None
 
 
@@ -479,7 +483,7 @@ for rel in ("v0.7", "v1.0"):
             pre_rows.append({"release": rel, "curve": r["curve"], "prefill_acc_lo": a, "prefill_acc_hi": b,
                              "source": r["source"]})
 # Sub-C src/ documents describe a GKE port of the recipe and are not shown to be the configuration of the
-# published runs (METHOD.md, e2_subB_src_cluster_run_status), so they are listed but not counted.
+# published runs (METHOD.md, e2_subC_src_cluster_run_status), so they are listed but not counted.
 pre_excluded = [r for r in pre_rows if str(r["source"]).startswith("src/")]
 pre_rows = [r for r in pre_rows if not str(r["source"]).startswith("src/")]
 kimi_pre = [r for r in pre_rows if r["release"] == "v1.0" and "kimi-k3" in r["curve"]]
@@ -626,7 +630,7 @@ for cid, P in sorted(curves.items()):
         cr = [ln.strip() for ln in txt.splitlines() if re.match(r"^\|\s*Cluster runs\s*\|", ln)]
         rows_.append({"readme": os.path.relpath(rd, RAW), "title": title, "cluster_runs_row": cr})
     cluster_status[cid] = {"partition_sources": sorted(s for s in src_ if s), "readmes": rows_}
-put("e2_subB_src_cluster_run_status", cluster_status, "metadata",
+put("e2_subC_src_cluster_run_status", cluster_status, "metadata",
     note="verbatim title and 'Cluster runs' table row of each Sub-C src README; these documents describe a GKE port "
          "of the submitter's recipe and do not show that the recipe produced the published points")
 
@@ -798,7 +802,7 @@ put("e2_drops_partition_changed", sum(d["partition_changed"] for d in decl), "co
     note=("Sub-C partitioning (DeepSeek-R1 from a src README table, gpt-oss from per-point recipe variables) comes "
           "from documents describing a GKE port of the submitter's recipe. The gpt-oss README states that no cluster "
           "runs exist yet for v1.0.2 and the DeepSeek-R1 README says cluster runs are in progress "
-          "(e2_subB_src_cluster_run_status), so these recipes are not shown to be the configuration that produced "
+          "(e2_subC_src_cluster_run_status), so these recipes are not shown to be the configuration that produced "
           "the published points. Excluding drops whose partitioning comes from recipe variables, or from a README "
           "table or recipe, gives the two alternative counts recorded here."))
 put("e2_drops_any_declared_change", sum(d["any_declared_change"] for d in decl), "count", N=len(decl),
@@ -872,7 +876,7 @@ for p in v10:
 order = sorted(subs, key=lambda s: (-len(subs[s]["curves"]), min(subs[s]["cohorts"]), s))
 anon = {s: f"Sub-{chr(65 + i)}" for i, s in enumerate(order)}
 assert anon == ANON_EXPECTED, anon
-put("label_submitters", "Sub-A..Sub-E by curve count then cohort then name (matches analysis/endpoints)", "metadata")
+put("label_submitters", "Sub-A..Sub-F by curve count then cohort then name (matches analysis/endpoints)", "metadata")
 
 
 def mem_label(cid):

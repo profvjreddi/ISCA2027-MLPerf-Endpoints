@@ -5,6 +5,9 @@
 > 2026-12-C0 (190 points on 21 curves in all); `results.json` holds the current values, and the paper prints
 > only those. Submitter labels follow the three-cohort order (Sub-B, Sub-C and Sub-D were Sub-D, Sub-B and
 > Sub-C before; pre-registration files keep the labels of their date).
+> The pre-registered model-ratio test (Part F, H5a) keeps its registered cohorts 2026-11-C0 and 2026-11-C1, where
+> each submitter and platform has one curve per model; its values are unchanged. The data-freeze check covers all
+> three cohorts against their saved tree listings.
 
 `analysis.py` reads `data/raw` and writes every number in this note to `results.json` (key names in brackets). `artifact/figures/fig06_endpoints_modelview/plot.py` reads only `results.json` and writes `artifact/figures/fig06_endpoints_modelview/fig_endpoints_modelview.{pdf,png}`. The tests were fixed in `PREREG.md` before any outcome was computed; its SHA-256 is in `results.json` [`prereg_sha256`]. PREREG was written with preliminary numbers in view (disclosed there). Nothing is sampled; there are no seeds.
 

@@ -418,7 +418,7 @@ for rs in sorted(glob.glob(RAW + V10_TREE + "*/*/*/results/*/*/*/result_summary.
     cfg = yaml.safe_load(open(os.path.join(d_, "config.yaml"))) if os.path.exists(os.path.join(d_, "config.yaml")) else {}
     eps = ((cfg or {}).get("endpoint_config") or {}).get("endpoints") or []
     eps = eps if isinstance(eps, list) else [eps]
-    loop = any(re.search(r"//(127\.0\.0\.1|localhost)[:/]", str(u)) for u in eps)
+    loop = any(re.search(r"//(127(?:\.\d{1,3}){3}|localhost|\[::1\])(?:[:/]|$)", str(u)) for u in eps)
     acc = json.load(open(os.path.join(d_, "accuracy_results.json"))) if os.path.exists(os.path.join(d_, "accuracy_results.json")) else {}
     swe_e = [s_ for s_ in (acc.get("accuracy_scores") or []) if s_.get("dataset_name") == "swe_bench"]
     swe = [s_["score"] for s_ in swe_e]
@@ -437,7 +437,7 @@ put("ep_multitray_disaggregated", {"multitray_disaggregated": int((mtray.disagg 
                                    "singletray": int((e10.nodes <= 1).sum())},
     "count", filt="system_desc.json 'disaggregated' per point", source=V10_TREE, used_in="intro")
 put("ep_loopback_points", int(e10.loop.sum()), "count", n=len(e10),
-    filt="config.yaml endpoint_config.endpoints host is 127.0.0.1 or localhost", source=V10_TREE, used_in="conclusion")
+    filt="config.yaml endpoint_config.endpoints host is in 127.0.0.0/8, localhost or ::1", source=V10_TREE, used_in="conclusion")
 
 # ============================================================================ G. E1, a latency bound picks one point
 rules = open(RAW + INPUTS["inference_rules"]).read().splitlines()

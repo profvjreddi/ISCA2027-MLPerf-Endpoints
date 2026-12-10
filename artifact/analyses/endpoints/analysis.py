@@ -56,7 +56,7 @@ INPUTS = {
     "workload_matrix": "hardware_specs/master_workload_pruning_matrix.csv",
 }
 SINGLE_TURN_DATASETS = {"deepseek_r1_eval", "mlperf_gpt_oss_performance"}
-LOOPBACK = ("127.0.0.1", "localhost")
+LOOPBACK_RE = re.compile(r"//(127(?:\.\d{1,3}){3}|localhost|\[::1\])(?:[:/]|$)")  # host in 127.0.0.0/8, localhost, or ::1
 HEX40 = re.compile(r"\b[0-9a-f]{40}\b")
 
 
@@ -175,7 +175,7 @@ for _, p in d.iterrows():
         if dsx.get("agentic_inference"):
             ai = dsx["agentic_inference"]
     eps = (cy.get("endpoint_config") or {}).get("endpoints") or []
-    if all(any(lb in e for lb in LOOPBACK) for e in eps) and eps:
+    if all(LOOPBACK_RE.search(str(e)) for e in eps) and eps:
         ep_kind = "loopback"
     elif eps and all("${{" in e for e in eps):
         ep_kind = "templated (address set at launch)"
@@ -195,6 +195,7 @@ for _, p in d.iterrows():
     rows.append(dict(
         cohort=p.cohort, pkg=p.submission_package, system=p.system, submitter=p.submitter, model=p.model,
         point=p.point, concurrency=int(p.concurrency), region=py.get("region"), agentic=bool(p.agentic),
+        offline=((py.get("runtime_settings") or {}).get("load_pattern") == "max_throughput"),
         nodes=int(p.nodes), acc_per_node=(None if pd.isna(p.accelerators_per_node) else int(p.accelerators_per_node)),
         total_acc=(None if pd.isna(p.total_accelerators) else int(p.total_accelerators)),
         spec=bool(py.get("speculative_decoding")), nodes_used=nodes_used,
@@ -237,7 +238,7 @@ put("agentic_isl_mean_range_tokens",
     "measured", n=int(len(isl_on)), note="client-tokenized mean input length per turn, per point")
 
 put("endpoint_url_kinds_points", P.ep_kind.value_counts().to_dict(), "count", n=int(len(P)),
-    filt="config.yaml endpoint_config.endpoints; loopback = 127.0.0.1 or localhost")
+    filt="config.yaml endpoint_config.endpoints; loopback = host in 127.0.0.0/8, localhost or ::1")
 put("endpoint_url_kinds_curves", P.drop_duplicates(["pkg", "system", "ep_kind"]).ep_kind.value_counts().to_dict(),
     "count", n=int(curves.ngroups))
 
@@ -324,6 +325,12 @@ put("agentic_points_no_revision_in_link", int(A.link_rev.isna().sum()), "count",
 put("points_with_steady_state_block", int(P.steady_state_rs.map(lambda x: x is not None).sum() +
                                          0), "count", n=int(len(P)),
     filt="result_summary.json steady_state not null")
+_ss = P[P.steady_state_rs.map(lambda x: isinstance(x, dict) and x.get("found") is True)]
+put("single_turn_points_steady_state_found", int((~_ss.agentic).sum()), "count", n=int((~P.agentic).sum()),
+    filt="single-turn points whose result_summary.json steady_state has found: true (a detected window published "
+         "beside the whole-run statistics)")
+put("single_turn_curves_steady_state_found", int(_ss[~_ss.agentic].groupby(["cohort", "pkg", "system"]).ngroups), "count",
+    filt="curves of single_turn_points_steady_state_found")
 put("result_summary_files_per_point", sorted(set(len(glob.glob(x + "/result_summary.json")) for x in d.pdir)), "count",
     n=int(len(d)), note="each point directory holds one run summary; no repeat runs are published")
 put("points_with_steady_state_in_point_yaml", int(P.steady_state_py.map(lambda x: x is not None).sum()),
@@ -483,10 +490,12 @@ for (coh, pkg, sysn), g in curves:
     table.append(dict(
         cohort=coh, submitter_raw=sub, sub=ANON[sub], package=pkg, model=g.model.iloc[0],
         model_label=MODEL_LABEL[g.model.iloc[0]], workload=("multi-turn tool use" if a.agentic else "single-turn"),
-        accel_class=acls, trays=int(g.nodes.max()), accelerators=(0 if pd.isna(g.total_accelerators.max()) else int(g.total_accelerators.max())),
+        accel_class=acls, accel_model_raw=(g.accelerator_model.fillna("").iloc[0]), trays=int(g.nodes.max()), accelerators=(0 if pd.isna(g.total_accelerators.max()) else int(g.total_accelerators.max())),
         trays_used_range=([int(ns.min()), int(ns.max())] if len(ns) else None),
         disagg_points=int(pp.disagg.sum()), spec_points=int(pp.spec.sum()), points=int(len(g)),
-        cmin=int(g.concurrency.min()), cmax=int(g.concurrency.max()),
+        cmin=int(pp[~pp.offline].concurrency.min()), cmax=int(pp[~pp.offline].concurrency.max()),
+        offline_points=int(pp.offline.sum()),  # load_pattern max_throughput: issues the whole dataset, so its
+        # "concurrency" (6,396 = dataset size) is not a concurrency level and stays out of cmin and cmax
         isl_points=int((pp.metrics_isl == True).sum()) if a.agentic else None,  # noqa: E712
         power_method=meth, cooling=sp["cooling"], rated_kw=kw, rated_kw_unrounded=kw_raw, stated_kw=stated,
         mlc_estimated_tag=sp.get("mlc_estimated_power"),
@@ -515,6 +524,13 @@ def _merged_class(c):
     return "%g--%g~GB %s" % (lo, hi, m.group(2))
 
 
+# merge only variants of one accelerator: the raw model names of a merged class agree in all but their last word
+# (e.g. a bare-metal and a virtual-function listing of the same part)
+_capkey = T.accel_class.map(lambda c: _cap_re.match(c).group(2) if _cap_re.match(c) else None)
+for _k, _v in _caps.items():
+    if len(_v) > 1:
+        _names = set(T.accel_model_raw[_capkey == _k])
+        assert all(" " in n for n in _names) and len({n.rsplit(" ", 1)[0] for n in _names}) == 1, (_k, _names)
 T["accel_class"] = T.accel_class.map(_merged_class)
 put("accel_classes_merged_on_capacity", {k: sorted(v) for k, v in _caps.items() if len(v) > 1}, "metadata",
     note="classes equal in memory type, accelerators per node and domain, differing only in stated capacity (GB)")
@@ -537,6 +553,11 @@ put("curves_without_stated_kw", int(T.stated_kw.isna().sum()), "count", n=int(le
 # from the declared components for the other 7"); this stores the stated count so each printed number is one value.
 put("curves_with_stated_kw", int(T.stated_kw.notna().sum()), "count", n=int(len(T)),
     note="descriptor states provisioned_power_kw; complement of curves_without_stated_kw")
+_rs = T.power_method == "rack scaling"
+put("curves_rating_by_path", {"rack_scaling": int(_rs.sum()), "component_sum": int((~_rs).sum()),
+                              "component_sum_total_stated": int((~_rs & T.stated_kw.notna()).sum())}, "count",
+    n=int(len(T)), note="rating path per curve (system_power.json power_method); component_sum_total_stated = component-sum "
+                        "curves whose descriptor also states the summed provisioned_power_kw")
 tray = T[T.accel_class.str.contains("HBM3e, 4 per tray")]
 cs = sorted(set(tray[tray.power_method.str.startswith("component")].rated_kw_per_tray))
 ns_ = sorted(set(tray[tray.power_method == "rack scaling"].rated_kw_per_tray))
@@ -695,7 +716,7 @@ _top = T.loc[T.cmax.idxmax()]
 assert (T.cmax == _top.cmax).sum() == 1
 put("cmax_range_per_curve", {"cpu_only_cmax": int(_cpu.cmax.iloc[0]), "max_cmax": int(_top.cmax),
                              "max_cmax_accelerators": int(_top.accelerators)}, "measured",
-    note="cmax is the highest concurrency among a curve's published points (table2_rows cmax)")
+    note="cmax is the highest concurrency among a curve's published concurrency-pattern points (table2_rows cmax); Offline points excluded")
 put("table2_submitter_raw_for_audit", dict(zip(T.package + "|" + T.cohort, T.submitter_raw)), "metadata",
     note="audit only; never printed")
 

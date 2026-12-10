@@ -302,7 +302,7 @@ facts = {
     "example_yaml_subset": find(EX_YAML, r"subset:\s*verified"),
     "example_yaml_split": find(EX_YAML, r"split:\s*test"),
     "example_yaml_num_instances": find(EX_YAML, r"num_instances:\s*200"),
-    "subB_dataset_revision": find(B552 + "/src/vllm-dynamo-gke/README.md", r"SWE-bench_Verified`\s*@"),
+    "subC_dataset_revision": find(B552 + "/src/vllm-dynamo-gke/README.md", r"SWE-bench_Verified`\s*@"),
     "subA_552B_dataset_hf_id": find(A552 + "/docs/dataset.md", r'load_dataset\("princeton-nlp/SWE-bench_Verified"'),
     # harness / scaffold
     "readme_scorer_external_service": find(README, r"`SWEBenchScorer` submits the run to a"),
@@ -313,7 +313,7 @@ facts = {
     "subA_552B_endpoints_commit": find(A552 + "/src/deepseek-v4.1-flash/README.md", r"pin Endpoints commit"),
     "subA_35B_service_commit": find(A35 + "/src/qwen3.6-35b-a3b/README.md", r"d3c57f2eba127c819e5a8fd83101d9e5f4e15fce`, which executes"),
     "subA_35B_images": find(A35 + "/docs/software_disclosure.md", r"SWE-bench agent and evaluation"),
-    "subB_552B_client_image": find(B552 + "/docs/README.md", r"MLCommons endpoints client"),
+    "subC_552B_client_image": find(B552 + "/docs/README.md", r"MLCommons endpoints client"),
     # relation to the performance run
     "readme_framework_skips_endpoint_phase": find(README, r"The benchmark framework skips its built-in endpoint"),
     "readme_one_external_run": find(README, r"the scorer performs one external"),
@@ -327,7 +327,7 @@ facts = {
     "subA_552B_mode_table": find(A552 + "/src/deepseek-v4.1-flash/README.md", r"\| C16, C24, C128, C2048 \|"),
     "subA_35B_perf_then_swe": find(A35 + "/src/qwen3.6-35b-a3b/README.md", r"runs \*\*performance followed by SWE-bench\*\*"),
     "subA_35B_separate_node": find(A35 + "/docs/software_disclosure.md", r"At the accuracy points"),
-    "subB_552B_mode_rows_both": find(B552 + "/src/vllm-dynamo-gke/README.md", r"\|\s*both\s*\|", first=False),
+    "subC_552B_mode_rows_both": find(B552 + "/src/vllm-dynamo-gke/README.md", r"\|\s*both\s*\|", first=False),
     # threshold
     "readme_mean_of_N": find(README, r"SWE-bench accuracy is evaluated using mean-of-N"),
     "readme_threshold_row": find(README, r"\|\s*SWE-bench accuracy\s*\|"),
@@ -336,9 +336,9 @@ facts = {
     # per-task logs
     "rules_point_file_must_include_swe": find(RULES, r"mandatory accuracy points, the same file MUST also include the SWE-bench"),
     "subA_552B_retain_run_logs": find(A552 + "/src/deepseek-v4.1-flash/README.md", r"Retain each run directory under `run_logs/`"),
-    "subB_552B_swe_table_header": find(B552 + "/docs/README.md", r"## 4\. SWE-bench Verified accuracy"),
-    "subB_552B_swe_mean": find(B552 + "/docs/README.md", r"4-band arithmetic mean"),
-    "subB_35B_swe_mean": find(B35 + "/docs/README.md", r"4-band arithmetic mean"),
+    "subC_552B_swe_table_header": find(B552 + "/docs/README.md", r"## 4\. SWE-bench Verified accuracy"),
+    "subC_552B_swe_mean": find(B552 + "/docs/README.md", r"4-band arithmetic mean"),
+    "subC_35B_swe_mean": find(B35 + "/docs/README.md", r"4-band arithmetic mean"),
 }
 put("source_facts", facts, "metadata (located by regex at run time)")
 
