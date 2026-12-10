@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fig. 2: model lifecycle, suite coverage, and model half-life, as one composite figure (panels a, b, c).
+"""Fig. 2: model lifecycle and model half-life, as one composite figure (panels a, b).
 
 (a) Heatmap of Closed datacenter MLPerf Inference. Rows are the Inference model families, named by their
 public model names (lesson1 family_public_names) and grouped by workload type (generations type_definitions:
@@ -12,10 +12,9 @@ submitters (lesson1 lifecycle.final_over_peak, two decimals). Gen III rows are u
 families whose first round is the latest round get a framed cell, a dotted leader, and a "first round" bracket.
 A strip under the heatmap, on its own month axis, marks each suite's first Gen III workload (suites_state
 era_boundaries.stateful_entries_by_suite), each month's entries centered in their month bin.
-(b) Suite coverage per round (lesson1 coverage_by_round): families offered (gray bars), median families per
-submitter (blue bars), and mean coverage fraction (vermilion line, its own 0..1 axis).
-(c) Snapshot survival on a log month axis (halflife survival_series), with each series' half-life marked on
-the 0.5 line and printed in its legend entry (halflife headline.<series>.halflife_months).
+(b) Snapshot survival on a log month axis (halflife survival_series), with each series' half-life marked on
+the 0.5 line and printed in its legend entry (halflife headline.<series>.halflife_months). A suite-coverage panel
+(lesson1 coverage_by_round) was removed after the 2026-12-09 author meeting; the paper states that result in text.
 
 The Gen III type name, its era header, and the strip title all come from type_definitions.names; no label is
 typed here. Reads only results.json files; types no data value.
@@ -74,15 +73,7 @@ nR = len(rounds)
 BLOCKS = [["predictive"], ["generative", "stateful"]]
 rounds_a = rounds
 
-# panel (b): coverage per round
-cov = L1["coverage_by_round"]["value"]
-x = np.arange(len(rounds))
-offered = [cov[r]["families_offered"] for r in rounds]
-medfam = [cov[r]["median_families_per_submitter"] for r in rounds]
-meancov = [cov[r]["mean_coverage_frac"] for r in rounds]
-rounds_b = rounds
-
-# panel (c): snapshot survival and half-lives
+# panel (b): snapshot survival and half-lives
 H_ = json.load(open(os.path.join(ROOT, "artifact", "analyses", "halflife", "results.json")))["results"]
 sv = H_["survival_series"]["value"]
 hd = H_["headline"]["value"]
@@ -184,74 +175,8 @@ def _matrix_axes_style(ax, block_rounds, ylabels, yticks, total):
         sp.set_visible(False)
 
 
-def _coverage_tracks(fig, d, *, x0, y_bot, width, top_h, bot_h, gap, style):
-    """Panel b: mean-coverage strip stacked directly over the families strip (y_bot = bottom of the lower
-    strip, in inches)."""
-    rounds, x = d["rounds_b"], d["x"]
-    offered, medfam, meancov = d["offered"], d["medfam"], d["meancov"]
-    fig_w, fig_h = fig.get_size_inches()
-    axf = fig.add_axes([x0 / fig_w, y_bot / fig_h, width / fig_w, bot_h / fig_h])
-    axc = fig.add_axes([x0 / fig_w, (y_bot + bot_h + gap) / fig_h, width / fig_w, top_h / fig_h], sharex=axf)
-    i_gen = d["era_span"]["generative"][0]
-    idx51 = rounds.index("v5.1")
-    for ax in (axc, axf):
-        ax.axvspan(i_gen - 0.5, len(rounds) - 0.5, facecolor=S.GRID, alpha=0.4, edgecolor="none", lw=0,
-                   zorder=0)
-        ax.axvline(idx51 - 0.5, color=S.VERMILION, lw=0.65, ls=(0, (2.2, 1.4)), zorder=1)
-    axc.plot(x, meancov, color=S.VERMILION, lw=S.LW_DATA, marker="o", ms=3.2, zorder=4)
-    axc.set_ylim(0, 1.05)
-    axc.set_yticks([0, 0.5, 1.0])
-    axc.set_yticklabels(["0", "0.5", "1"])
-    axc.set_ylabel("Mean\ncoverage", fontsize=7.5, labelpad=3, linespacing=1.0)
-    S.style_axes(axc, grid_axis="y")
-    pre = [v for j, v in enumerate(meancov) if j < idx51]
-    minpre = min(pre)
-    axc.hlines(minpre, -0.4, idx51 - 1.0, colors=S.CONTEXT, lw=0.6, linestyles=(0, (1.4, 1.6)), zorder=2)
-    S.halo_text(axc, (idx51 - 1.0) / 2, minpre - 0.10, f"≥{minpre:.2f}", ha="center", va="top", fontsize=FS,
-                color=S.MUTED, zorder=6, halo_lw=0.8)
-    # the v5.1 value sits above its own dot, nudged 0.12 round right so it clears the v5.1 divider
-    S.halo_text(axc, idx51 + 0.12, meancov[idx51] + 0.13, f"{meancov[idx51]:.2f}", ha="center", va="bottom",
-                fontsize=FS, color=S.VERMILION, fontweight="bold", zorder=6, halo_lw=0.8)
-
-    top = 15.6  # headroom so "offered" clears the axes top
-    axf.set_ylim(0, top)
-    axf.set_yticks([0, 4, 8, 12])
-    axf.set_ylabel("Families", fontsize=7.5, labelpad=3)
-    if style == "bullet":
-        for xx, o, m in zip(x, offered, medfam):
-            axf.bar(xx, o, width=0.72, color=S.CONTEXT, alpha=0.38, edgecolor=S.SLATE, linewidth=0.35, zorder=2)
-            axf.bar(xx, m, width=0.34, color=S.BLUE, alpha=0.94, edgecolor="none", zorder=3)
-    else:
-        axf.bar(x, offered, width=0.62, color=S.CONTEXT, alpha=0.38, edgecolor="none", zorder=2)
-        axf.plot(x, medfam, color=S.BLUE, lw=1.25, marker="o", ms=3.0, markeredgecolor=S.WHITE,
-                 markeredgewidth=0.5, zorder=4)
-    # direct labels in the clear space above the bars: "offered" over the last two (tallest) bars, right of
-    # the v5.1 divider, and "median run" over the predictive-era rounds
-    j_last = len(offered) - 1
-    axf.text(j_last - 0.5, max(offered) + 0.9, "offered", ha="center", va="bottom", fontsize=FS, color=S.MUTED)
-    axf.text((i_gen - 1) / 2.0, max(medfam[:i_gen]) + 1.6, "median run", ha="center", va="bottom", fontsize=FS,
-             color=S.BLUE)
-    S.style_axes(axf, grid_axis="y")
-    for ax in (axc, axf):
-        ax.set_xlim(-0.55, len(rounds) - 0.45)
-        ax.set_xticks(x)
-    axf.set_xticklabels(list(rounds), fontsize=FS, color=S.INK)
-    axf.set_xlabel("Inference round", fontsize=7.5, labelpad=2)
-    axf.tick_params(axis="x", length=0, pad=2)
-    axc.tick_params(axis="x", labelbottom=False, labeltop=False, length=0)
-    return axc, axf
-
-
-def _coverage_title(d):
-    rounds, offered, meancov = d["rounds_b"], d["offered"], d["meancov"]
-    i51 = rounds.index("v5.1")
-    if offered[i51] == offered[i51 - 1]:
-        return f"Coverage fell to {meancov[i51]:.2f} in {rounds[i51]}; offerings held at {offered[i51]}"
-    return f"Coverage fell to {meancov[i51]:.2f} in {rounds[i51]}"
-
-
 def _survival_plot(ax, d, *, marker_size=3.5):
-    """Panel c: survival curves with half-life markers on the 0.5 line. The half-life values sit in the
+    """Panel b: survival curves with half-life markers on the 0.5 line. The half-life values sit in the
     legend entries (one per series), not as callouts among the crossing curves."""
     sv, hd = d["sv"], d["hd"]
     xmin, xmax = 6, 300
@@ -496,17 +421,17 @@ def draw_strip(fig, W, H, y_bot, y_top, x0, x1):
 
 
 def render(d):
-    DY = 0.12  # extra height for panels b and c
-    RIB = 0.34  # added height for the strip (total height 4.38 in)
-    W, H = 7.0, 3.92 + DY + RIB
+    DY = 0.12  # extra height for panel b
+    RIB = 0.34  # added height for the strip
+    SHRINK = 0.20  # the bottom row holds one panel with its legend at the side, so it needs less height
+    W, H = 7.0, 3.92 + DY + RIB - SHRINK
     fig = plt.figure(figsize=(W, H))
-    hm_top = 1.80 + DY + RIB + 1.56  # heatmap top
+    hm_top = 1.80 + DY + RIB + 1.56 - SHRINK  # heatmap top
     hm_h = ROW_IN * ROWS_TOTAL
     hm_bot = hm_top - hm_h
     draw_panel_a(fig, W, H, hm_bot, hm_h, d)
     # strip sits between the heatmap and panel b's title, with a hairline rule above it
-    b_bot, b_top_h, b_bot_h, b_gap = 0.36, 0.42 + DY / 2, 0.50 + DY / 2, 0.07
-    b_title_y = b_bot + b_bot_h + b_gap + b_top_h + 0.12
+    b_title_y = 1.59 - SHRINK
     rule_y = hm_bot - 0.06
     rib_top = rule_y - 0.035
     rib_bot = b_title_y + 0.14
@@ -514,13 +439,11 @@ def render(d):
     draw_strip(fig, W, H, rib_bot, rib_top, x0=1.74, x1=HM_RIGHT)
     fig.add_artist(Line2D([0.23 / W, HM_RIGHT / W], [rule_y / H, rule_y / H], color=S.CONTEXT, lw=0.45))
 
-    _coverage_tracks(fig, d, x0=0.68, y_bot=b_bot, width=2.95, top_h=b_top_h, bot_h=b_bot_h, gap=b_gap,
-                       style="bullet")
-    _panel_heading(fig, W, H, 0.04, b_title_y, "b", _coverage_title(d))
     # title span: Training and datacenter Inference half-lives in years, each rounded to the nearest half year
     _hl_yr = sorted(round(hd[k]["halflife_months"] / 12 * 2) / 2 for k in ("trn", "inf_datacenter"))
-    _panel_heading(fig, W, H, 3.92, b_title_y, "c", f"MLPerf turns over in {_hl_yr[0]:g}–{_hl_yr[1]:g} yr")
-    axsurv = fig.add_axes([4.40 / W, 0.40 / H, 2.52 / W, (0.56 + DY) / H])
+    _panel_heading(fig, W, H, 0.04, b_title_y, "b", f"MLPerf turns over in {_hl_yr[0]:g}–{_hl_yr[1]:g} yr")
+    ax_x0, ax_w = 0.68, 4.45
+    axsurv = fig.add_axes([ax_x0 / W, 0.40 / H, ax_w / W, (0.56 + DY - SHRINK + 0.06) / H])
     handles = _survival_plot(axsurv, d, marker_size=3.3)
     top = axsurv.twiny()
     top.set_xscale("log")
@@ -535,9 +458,9 @@ def render(d):
     top.spines["top"].set_visible(True)
     top.spines["top"].set_color(S.CONTEXT)
     top.spines["top"].set_linewidth(0.5)
-    leg = fig.legend(handles=handles, loc="upper left", bbox_to_anchor=(3.92 / W, (b_title_y - 0.05) / H),
-                     ncol=3, frameon=False, fontsize=FS, handlelength=1.6, columnspacing=0.7, handletextpad=0.3,
-                     borderaxespad=0.0, labelspacing=0.22)
+    leg = fig.legend(handles=handles, loc="upper left", bbox_to_anchor=((ax_x0 + ax_w + 0.30) / W, (b_title_y - 0.10) / H),
+                     ncol=1, frameon=False, fontsize=FS, handlelength=1.6, handletextpad=0.3,
+                     borderaxespad=0.0, labelspacing=0.30)
     _style_legend(leg)
     fig.savefig(OUTSTEM + ".pdf", metadata={"CreationDate": None})
     fig.savefig(OUTSTEM + ".png", dpi=300)
@@ -549,8 +472,6 @@ render({
     "rounds": rounds_a, "order": order, "names": names, "M": M,
     "life": life, "ftype": ftype, "tname": tname,
     "era_span": era_span, "vmax": vmax,
-    "rounds_b": rounds_b, "x": x, "offered": offered,
-    "medfam": medfam, "meancov": meancov,
     "sv": sv, "hd": hd,
 })
 PROV.write()

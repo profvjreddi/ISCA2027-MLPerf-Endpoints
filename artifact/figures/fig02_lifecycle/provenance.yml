@@ -5,11 +5,11 @@ records:
 - paper_label: fig:lifecycle
   script:
     path: artifact/figures/fig02_lifecycle/plot.py
-    sha256: 4af1a06c3c7cfc60ebe5fc098d0b9be5a25a6ec2fee56bdcede233db4abb7ebb
+    sha256: 5828c0704663c456bf0df15355d391310b6bfc47d72eba2d64b4d7ae5b9f32c7
   command: cd artifact/figures/fig02_lifecycle && python3 plot.py
-  generated_utc: '2026-12-10T13:33:18+00:00'
+  generated_utc: '2026-12-10T13:36:09+00:00'
   git:
-    commit: 4326270a5488ece00944eac98ba9bd4d19360c30
+    commit: 2a49dbf405bcf15e8bb728d153f070101c78abd6
     dirty: true
   python: 3.14.3
   packages:
@@ -36,7 +36,6 @@ records:
     path: artifact/analyses/lesson1/results.json
     sha256: 2fb5da71533ad3c43f6f63b965e5389429b0f381e63a7ad27a650e1a8fd0a386
     keys_read:
-    - coverage_by_round
     - family_order
     - family_public_names
     - inf_rounds
@@ -13130,7 +13129,7 @@ records:
     - suites_state
   outputs:
   - path: artifact/figures/fig02_lifecycle/fig_lifecycle.pdf
-    sha256: 7f6a7409c56dfa32109aa2b210fc3f3c69bfa7a6364ed9c3ee126e23ce61689b
+    sha256: de6d0ccd914f4a3de8c4720158a6909253473777967e0f7c842719643f1c5ea9
   - path: artifact/figures/fig02_lifecycle/fig_lifecycle.png
-    sha256: 47b896583070439f66f1ae014ac81a078b689194e5a801cb95df490d9715739f
+    sha256: 75301e521c74607f2a96237b33c3fc891bb20d6bc18fd185c3c3710012a2a8ec
   drift: []
