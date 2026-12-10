@@ -1,13 +1,13 @@
 {
  "manifest": {
   "script": "artifact/analyses/views/analysis.py",
-  "script_sha256": "2766786970f57b9344176bc3bad47a33cbb0ccecb5c87af6805f3d332ffca529",
+  "script_sha256": "6f31b6e6515c741523713e5547b2d3ddb7b8d65157fd81ba73d78eeb91aa9949",
   "command": "python3 analysis.py",
-  "run_utc": "2026-12-10T23:23:31+00:00",
+  "run_utc": "2026-12-10T23:37:20+00:00",
   "python": "3.14.3",
   "inputs": {
-   "artifact/analyses/endpoints/results.json": "f5b6d931812fe3b17c9d680b51e60a1b5b4f1dab122c8370de996c4381c45d70",
-   "artifact/analyses/interactivity/results.json": "0d274ab2237672b2ba8875935c71bdabda83c6aa9bdda2c001c3417f1768b0d4"
+   "artifact/analyses/endpoints/results.json": "bb531cc820b5347658fd296aaaac05b3a811578be0a65fdbd36d93aecbfabcb3",
+   "artifact/analyses/interactivity/results.json": "abd510d89c738b7e57fa7e35f3fab97d16a265badd594764a123a1a1022dada7"
   },
   "raw_files": 510,
   "raw_files_sha256_digest": "30b1e19f0f9e838268ddecfa559553a200757ade87c41406b60d309e9bae06ae"
@@ -25,6 +25,7 @@
      "accelerators": 4,
      "trays": 1,
      "rated_kw": 7.5,
+     "rating_path": "rack scaling",
      "cohort": "11-C0",
      "serving_framework": [
       "vLLM 0.20.2rc1.dev6106+g7cf5542c2.d20261003 behind Dynamo"
@@ -43,6 +44,7 @@
      "accelerators": 48,
      "trays": 12,
      "rated_kw": 90.0,
+     "rating_path": "rack scaling",
      "cohort": "11-C0",
      "serving_framework": [
       "TensorRT-LLM 1.3.0rc25.post1 + Dynamo 1.6.0.dev20260918"
@@ -61,6 +63,7 @@
      "accelerators": 48,
      "trays": 12,
      "rated_kw": 151.33,
+     "rating_path": "rack scaling",
      "cohort": "11-C0",
      "serving_framework": [
       "TensorRT-LLM 1.3.0rc25.post1 + Dynamo 1.6.0.dev20260918"
@@ -79,6 +82,7 @@
      "accelerators": 4,
      "trays": 1,
      "rated_kw": 7.5,
+     "rating_path": "rack scaling",
      "cohort": "11-C0",
      "serving_framework": [
       "vLLM Qwen-latest 7cc4a74c3427 behind Dynamo 1.4.2"
@@ -97,6 +101,7 @@
      "accelerators": 4,
      "trays": 1,
      "rated_kw": 12.61,
+     "rating_path": "rack scaling",
      "cohort": "11-C1",
      "serving_framework": [
       "vLLM 0.20.2rc1.dev6106+g7cf5542c2 behind Dynamo 1.6.0.dev20260924"
@@ -115,6 +120,7 @@
      "accelerators": 4,
      "trays": 1,
      "rated_kw": 12.61,
+     "rating_path": "rack scaling",
      "cohort": "11-C1",
      "serving_framework": [
       "vLLM:77d1e9a77d3a"
@@ -133,6 +139,7 @@
      "accelerators": 24,
      "trays": 6,
      "rated_kw": 75.67,
+     "rating_path": "rack scaling",
      "cohort": "12-C0",
      "serving_framework": [
       "vLLM (zihaok/vllm d63b8107b7081598c098bb34f1acc995f7ff36f5) + Dynamo 1.6.0.dev20261016"
@@ -151,6 +158,7 @@
      "accelerators": 8,
      "trays": 1,
      "rated_kw": 9.73,
+     "rating_path": "component sum, submitter-cited TDPs",
      "cohort": "11-C1",
      "serving_framework": [
       "vLLM v0.30.0 (ced6857a)"
@@ -169,6 +177,7 @@
      "accelerators": 8,
      "trays": 1,
      "rated_kw": 9.73,
+     "rating_path": "component sum, submitter-cited TDPs",
      "cohort": "12-C0",
      "serving_framework": [
       "vLLM v0.32.0 (5df63a72) with a custom patch (shared src: src/benchmarking/docker/patches/v0.32.0)"
@@ -187,6 +196,7 @@
      "accelerators": 8,
      "trays": 1,
      "rated_kw": 9.73,
+     "rating_path": "component sum, submitter-cited TDPs",
      "cohort": "12-C0",
      "serving_framework": [
       "vLLM v0.32.0 (5df63a72)"
@@ -205,6 +215,7 @@
      "accelerators": 8,
      "trays": 1,
      "rated_kw": 9.9,
+     "rating_path": "component sum, submitter-cited TDPs",
      "cohort": "12-C0",
      "serving_framework": [
       "vLLM v0.31.1rc1 (nightly build 5555a2d8f; ROCm 10.0.0 stable release) + AITER 0.1.24.post1 with the gfx942 MoE a16w4 kernel patches in shared/src/mi300x_vllm/patches"
@@ -223,6 +234,7 @@
      "accelerators": 8,
      "trays": 1,
      "rated_kw": 9.9,
+     "rating_path": "component sum, submitter-cited TDPs",
      "cohort": "12-C0",
      "serving_framework": [
       "vLLM v0.31.1rc1 (nightly build 5555a2d8f; ROCm 10.0.0 stable release) + AITER 0.1.24.post1 with the gfx942 MoE a16w4 kernel patches in shared/src/mi300x_vllm/patches"
@@ -241,6 +253,7 @@
      "accelerators": 8,
      "trays": 1,
      "rated_kw": 9.9,
+     "rating_path": "component sum, submitter-cited TDPs",
      "cohort": "12-C0",
      "serving_framework": [
       "vLLM v0.31.1rc1 (public ROCm nightly build 5555a2d8f, ROCm 10.0.0) + AITER 0.1.24.post1 as shipped in the image; no patches"
@@ -259,6 +272,7 @@
      "accelerators": 4,
      "trays": 1,
      "rated_kw": 8.43,
+     "rating_path": "component sum, default TDPs",
      "cohort": "11-C0",
      "serving_framework": [
       "vLLM 0.20.2rc1.dev6106+g7cf5542c2.d20261003 behind Dynamo (DEP4: 4 x TP1, DP4, EP4)"
@@ -277,6 +291,7 @@
      "accelerators": 32,
      "trays": 8,
      "rated_kw": 67.48,
+     "rating_path": "component sum, default TDPs",
      "cohort": "11-C0",
      "serving_framework": [
       "TensorRT-LLM 1.3.0rc25.post1 + Dynamo 1.6.0.dev20260918"
@@ -295,6 +310,7 @@
      "accelerators": 4,
      "trays": 1,
      "rated_kw": 8.43,
+     "rating_path": "component sum, default TDPs",
      "cohort": "11-C0",
      "serving_framework": [
       "vLLM Qwen-latest 7cc4a74c3427 behind Dynamo 1.4.2 (4 x TP1 aggregated workers)"
@@ -313,6 +329,7 @@
      "accelerators": 0,
      "trays": 1,
      "rated_kw": 1.5,
+     "rating_path": "component sum, submitter-cited TDPs",
      "cohort": "11-C0",
      "serving_framework": [
       "vLLM 0.30.1rc1.dev57+g67ddac3ea; vLLM 0.31.1rc1.dev366+g7a0d68f29; vLLM 0.32.0rc1.dev8+g7a0d68f29.d20261018"
@@ -331,6 +348,7 @@
      "accelerators": 48,
      "trays": 12,
      "rated_kw": 101.23,
+     "rating_path": "component sum, mixed cited/default TDPs",
      "cohort": "11-C1",
      "serving_framework": [
       "TensorRT-LLM 1.3.0rc25.post1 + Dynamo 1.6.0.dev20260918"
@@ -2041,16 +2059,29 @@
    "value": {
     "DeepSeek-V4.1-Flash": {
      "curves": 10,
+     "accelerators": [
+      4,
+      8,
+      24
+     ],
      "raw_max_over_min": 182.1802206559687,
      "per_kw_max_over_min": 23.834864338497294
     },
     "Kimi K3": {
      "curves": 4,
+     "accelerators": [
+      32,
+      48
+     ],
      "raw_max_over_min": 1.8801208561243807,
      "per_kw_max_over_min": 1.2575552306674804
     },
     "Qwen3.6-35B-A3B": {
      "curves": 4,
+     "accelerators": [
+      0,
+      4
+     ],
      "raw_max_over_min": 162.40763363644987,
      "per_kw_max_over_min": 19.318909631615767
     }
@@ -2073,7 +2104,9 @@
       "Sub-E | Kimi K3 | HBM3e tray | 48 acc | 11-C1"
      ],
      "raw_ratio": 0.9897286265617752,
-     "per_kw_ratio": 1.1132247651872056
+     "per_kw_ratio": 1.1132247651872056,
+     "same_class_and_accelerators": true,
+     "same_rating_path": false
     },
     {
      "pair": [
@@ -2081,7 +2114,9 @@
       "Sub-C | Qwen3.6-35B-A3B | HBM3e tray | 4 acc | 11-C0"
      ],
      "raw_ratio": 0.9985044529593654,
-     "per_kw_ratio": 1.1223190051263268
+     "per_kw_ratio": 1.1223190051263268,
+     "same_class_and_accelerators": true,
+     "same_rating_path": false
     },
     {
      "pair": [
@@ -2089,10 +2124,18 @@
       "Sub-B | DeepSeek-V4.1-Flash | HBM3 server | 8 acc | 12-C0 | pkg 1.0.0-2"
      ],
      "raw_ratio": 0.9969302544883482,
-     "per_kw_ratio": 1.0143483575986276
+     "per_kw_ratio": 1.0143483575986276,
+     "same_class_and_accelerators": false,
+     "same_rating_path": true
     }
    ],
    "kind": "derived"
+  },
+  "peak_order_changes_same_hw_other_rating_path": {
+   "value": 2,
+   "kind": "derived",
+   "N": 3,
+   "note": "order changes between curves of one accelerator class and count whose ratings take different Tier-3 paths (rack scaling vs component sum)"
   },
   "peak_order_changes_max_raw_gap": {
    "value": 0.010377969437851409,
@@ -2161,6 +2204,33 @@
    "kind": "measured",
    "note": "per curve, the fastest e2e_avg_interactivity among its points; server = eight accelerators per server, tray = four-accelerator trays in a 72-way scale-up domain; range across a model's curves"
   },
+  "best_tray_over_best_server_same_memory_per_kw": {
+   "value": {
+    "DeepSeek-V4.1-Flash | HBM3e": {
+     "peak": 5.634101160377605,
+     "server_curves": 3,
+     "tray_curves": 2,
+     "tray_accelerators": [
+      4
+     ],
+     "server_accelerators": [
+      8
+     ],
+     "10": 5.634101160377605,
+     "servers_reaching_10": 3,
+     "25": 9.346068379513783,
+     "servers_reaching_25": 3,
+     "50": 14.020529345651633,
+     "servers_reaching_50": 3,
+     "100": 7.581586080776795,
+     "servers_reaching_100": 1,
+     "200": null,
+     "servers_reaching_200": 0
+    }
+   },
+   "kind": "derived",
+   "note": "as best_tray_over_best_server_per_kw, restricted to tray and server curves of one memory type"
+  },
   "best_tray_over_best_server_per_kw": {
    "value": {
     "DeepSeek-V4.1-Flash": {
@@ -2181,6 +2251,76 @@
    },
    "kind": "derived",
    "note": "best tray curve over best server curve of one model, throughput per point kW, at peak and on the step frontier at each preset E2E interactivity; None where no server curve reaches the target"
+  },
+  "worked_pair_frontier_points": {
+   "value": {
+    "small": {
+     "10": {
+      "conc": 3072,
+      "acc_engaged": 4,
+      "x": 38.55530065373129,
+      "sessions_per_accelerator": 768.0
+     },
+     "25": {
+      "conc": 3072,
+      "acc_engaged": 4,
+      "x": 38.55530065373129,
+      "sessions_per_accelerator": 768.0
+     },
+     "50": {
+      "conc": 2048,
+      "acc_engaged": 4,
+      "x": 52.863705109829105,
+      "sessions_per_accelerator": 512.0
+     },
+     "100": {
+      "conc": 512,
+      "acc_engaged": 4,
+      "x": 132.2112623516208,
+      "sessions_per_accelerator": 128.0
+     },
+     "200": {
+      "conc": 128,
+      "acc_engaged": 4,
+      "x": 221.29713140898926,
+      "sessions_per_accelerator": 32.0
+     }
+    },
+    "large": {
+     "10": {
+      "conc": 18432,
+      "acc_engaged": 24,
+      "x": 40.59669287586696,
+      "sessions_per_accelerator": 768.0
+     },
+     "25": {
+      "conc": 18432,
+      "acc_engaged": 24,
+      "x": 40.59669287586696,
+      "sessions_per_accelerator": 768.0
+     },
+     "50": {
+      "conc": 6144,
+      "acc_engaged": 24,
+      "x": 111.78229052488696,
+      "sessions_per_accelerator": 256.0
+     },
+     "100": {
+      "conc": 6144,
+      "acc_engaged": 24,
+      "x": 111.78229052488696,
+      "sessions_per_accelerator": 256.0
+     },
+     "200": {
+      "conc": 1408,
+      "acc_engaged": 24,
+      "x": 294.4852260162238,
+      "sessions_per_accelerator": 58.666666666666664
+     }
+    }
+   },
+   "kind": "measured",
+   "note": "the point each side of the worked pair's step frontier rests on at each preset target: concurrency (sessions in flight), accelerators engaged, and their ratio"
   },
   "worked_pair": {
    "value": {

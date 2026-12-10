@@ -5,11 +5,11 @@ records:
 - paper_label: fig:views
   script:
     path: artifact/figures/fig08_views/plot.py
-    sha256: f7c29258ba44f03fcc0308236985bfbdadcb51265569ee000b8cbc247b406b4b
+    sha256: 1de5cba54317bae8042a1fe42724a87baed014ba17108f8c77bc0968ac1dddc8
   command: cd artifact/figures/fig08_views && python3 plot.py
-  generated_utc: '2026-12-10T23:24:00+00:00'
+  generated_utc: '2026-12-10T23:37:41+00:00'
   git:
-    commit: 2def7858947f0ccbcde89469448fb46e6956f0f0
+    commit: 53c0903d4cd5b9c311584255350cef4a7797ca0a
     dirty: true
   python: 3.14.3
   packages:
@@ -22,12 +22,12 @@ records:
   results_read:
   - unit: interactivity
     path: artifact/analyses/interactivity/results.json
-    sha256: 0d274ab2237672b2ba8875935c71bdabda83c6aa9bdda2c001c3417f1768b0d4
+    sha256: abd510d89c738b7e57fa7e35f3fab97d16a265badd594764a123a1a1022dada7
     keys_read:
     - targets_tok_s_user
   - unit: views
     path: artifact/analyses/views/results.json
-    sha256: fc84b257b966f66695515e5da5b0e3032e9192ad960ccf40f38fb89998291c46
+    sha256: 45d42f8c296aea26fb2c37cf7d38bfbc98670a33f777d8ea10f565b5be417ea6
     keys_read:
     - curves
     - points
@@ -36,15 +36,15 @@ records:
   - unit: interactivity
     via: script reads artifact/analyses/interactivity/results.json
     ledger: artifact/analyses/interactivity/inputs.json
-    ledger_sha256: 0b67ca0a2ddfd25ca8edee28d064f159ae870cdfd9195b99149fcf3039fcd299
+    ledger_sha256: 2d6e494ba001762d3f6a6feb738859078b1160dbbd2e27a174645aaeaf6de9a3
   - unit: endpoints
     via: interactivity reads artifact/analyses/endpoints/results.json
     ledger: artifact/analyses/endpoints/inputs.json
-    ledger_sha256: 375cc70434b6de4179db1328cf2ce4442437bf772f533bec73a97a8d7296fd56
+    ledger_sha256: f77622f110bc1469407cab4264e77cccb658dba113037d50626ed513d7e6cf7e
   - unit: views
     via: script reads artifact/analyses/views/results.json
     ledger: artifact/analyses/views/inputs.json
-    ledger_sha256: 2117d7a159806067e91c3343f398a9bdde682df3dc99c70130ceae3878531843
+    ledger_sha256: 6e08cda96dea18cd4676ea44e2f87d6b9cc69877fb838509cde63cfddc51a394
   raw_inputs_count: 3973
   raw_inputs:
   - path: data/raw/endpoints/agentic_specs/dsv4_agentic_benchmark.yaml
@@ -19514,7 +19514,7 @@ records:
     - interactivity
   outputs:
   - path: artifact/figures/fig08_views/fig_views.pdf
-    sha256: f33e07591d12c80d8109957ea9608395b46d3c27b79bcb04e77cdd56df6cdb31
+    sha256: b8fe4cd3f8938baafd8288f0e630962504e47b0c34b250017da5089707672bad
   - path: artifact/figures/fig08_views/fig_views.png
-    sha256: ad538ce159ce8016dff1384388098ac686fb2bb72b7bc3ce9745391293d86b11
+    sha256: d94024fcd6d2475524e0c93348dee64d394dadc55858e9e20554d65fa70948c9
   drift: []
