@@ -7,9 +7,9 @@ records:
     path: artifact/figures/fig03_bytes_per_token/plot.py
     sha256: e507b20dd7acb1574938c12bc3d99dd238d1f6f71b12fe520c60c86fdbfad526
   command: cd artifact/figures/fig03_bytes_per_token && python3 plot.py
-  generated_utc: '2026-12-10T21:44:57+00:00'
+  generated_utc: '2026-12-10T21:47:53+00:00'
   git:
-    commit: 65a7ea8d295eb16b13b9d22b3532b97048cf4e97
+    commit: f2eaf949d08d41780f5234d508af26ae795d3bf0
     dirty: true
   python: 3.14.3
   packages:
@@ -22,7 +22,7 @@ records:
   results_read:
   - unit: lesson2
     path: artifact/analyses/lesson2/results.json
-    sha256: 6a97fdfc688f5622972d25b0266f17fade58b5df0341f424912f4469e48ef3d7
+    sha256: 3a605433b347d9784bfa3ead68c6d5e81ff0688f5210115ecc68e216bebf5776
     keys_read:
     - capacity_ratio
     - cdc_rows_by_round
@@ -39,7 +39,7 @@ records:
   - unit: lesson2
     via: script reads artifact/analyses/lesson2/results.json
     ledger: artifact/analyses/lesson2/inputs.json
-    ledger_sha256: 812e6b9f2cfba1f1fc2a2f1b325311f3af5015e695f8a99f8a1a96d40f19c1a4
+    ledger_sha256: adac09307c3e33786596dd0321f271655630bfd18136d3c5d24d854645894a17
   raw_inputs_count: 209
   raw_inputs:
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.deepseek-r1.deepseek_r1_eval.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/deepseek-r1/r1024/system_desc.json
