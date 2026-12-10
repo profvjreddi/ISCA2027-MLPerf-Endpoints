@@ -73,11 +73,10 @@ MPUB = {m: v["public_name"] for m, v in DN["models"].items()}
 ASHORT = {c: v["short"] for c, v in DN["accelerator_classes"].items()}
 TARGETS = I["targets_tok_s_user"]["value"]
 
-# ---------------------------------------------------------------- points of every multi-turn curve
-C = []
+# ---------------------------------------------------------------- points of every v1.0 curve
+CALL = []
 for r in E["table2_rows"]["value"]:
-    if r["workload"] != "multi-turn tool use":
-        continue
+    multi = r["workload"] == "multi-turn tool use"
     pdirs = sorted(glob.glob(BASE + "%s/%s/%s/results/*/*/r*/" % (r["cohort"], RAWSUB[r["sub"]], r["package"])))
     assert len(pdirs) == r["points"], (r["package"], len(pdirs))
     spf = glob.glob(os.path.dirname(os.path.dirname(pdirs[0].rstrip("/"))) + "/system_power.json")  # results/<system>/
@@ -95,14 +94,16 @@ for r in E["table2_rows"]["value"]:
         nu = py.get("nodes_used")
         y = sum(x["nodes"] for x in nu) if nu else n_prov
         kw = r["rated_kw"] * y / n_prov
-        assert (py.get("runtime_settings") or {}).get("load_pattern") == "agentic_inference"
-        pts.append(dict(conc=int(py["concurrency"]), x=float(rs["e2e_avg_interactivity"]), tps=float(rs["tps"]),
+        lp = (py.get("runtime_settings") or {}).get("load_pattern")
+        assert lp == ("agentic_inference" if multi else lp) and lp in ("agentic_inference", "concurrency", "max_throughput")
+        pts.append(dict(conc=int(py["concurrency"]), x=float(rs.get("e2e_avg_interactivity") or 0), tps=float(rs["tps"]),
+                        offline=(lp == "max_throughput"),
                         trays_engaged=y, acc_engaged=y * acc_per_tray, point_kw=kw, tps_per_kw=float(rs["tps"]) / kw,
                         ttft_p90_s=rs["ttft"]["percentiles"]["90.0"] / 1e9))
     pts.sort(key=lambda p: p["conc"])
     cid = "%s | %s | %s | %d acc | %s" % (r["sub"], MPUB[r["model"]], ASHORT[r["accel_class"]], r["accelerators"],
                                          r["cohort"][5:])
-    C.append(dict(id=cid, sub=r["sub"], model=MPUB[r["model"]], cls=ASHORT[r["accel_class"]],
+    CALL.append(dict(id=cid, multi=multi, sub=r["sub"], model=MPUB[r["model"]], cls=ASHORT[r["accel_class"]],
                   form=("server" if "server" in ASHORT[r["accel_class"]] else "tray"),
                   cpu=(r["accelerators"] == 0), accelerators=r["accelerators"], trays=r["trays"],
                   rated_kw=r["rated_kw"], rating_path=r["power_method"], cohort=r["cohort"][5:], serving_framework=sorted(sw),
@@ -110,12 +111,17 @@ for r in E["table2_rows"]["value"]:
 # one submitter can publish several packages of one model on one platform in one cohort: those curves add a package
 # tag (release prefix and trailing index of the package name, e.g. "1.0.1-2")
 _n = {}
-for c in C:
+for c in CALL:
     _n[c["id"]] = _n.get(c["id"], 0) + 1
-for c, r in zip(C, [r for r in E["table2_rows"]["value"] if r["workload"] == "multi-turn tool use"]):
+for c, r in zip(CALL, E["table2_rows"]["value"]):
     if _n[c["id"]] > 1:
         c["id"] += " | pkg %s-%s" % (r["package"][:5], r["package"].rsplit(".", 1)[1])
-assert len({c["id"] for c in C}) == len(C), sorted(c["id"] for c in C)
+assert len({c["id"] for c in CALL}) == len(CALL), sorted(c["id"] for c in CALL)
+C = [c for c in CALL if c["multi"]]   # Section V-A reads the multi-turn curves
+put("curves_single_turn", [{k: v for k, v in c.items() if k != "points"} for c in CALL if not c["multi"]], "metadata",
+    n=len(CALL) - len(C), filt="v1.0 curves whose table2_rows workload is single-turn")
+put("points_single_turn", {c["id"]: c["points"] for c in CALL if not c["multi"]}, "measured",
+    note="offline = load_pattern max_throughput (the dedicated Offline run); TTFT does not apply to it (rules)")
 put("curves", [{k: v for k, v in c.items() if k != "points"} for c in C], "metadata", n=len(C),
     filt="v1.0 curves whose table2_rows workload is multi-turn tool use")
 _acc = sorted(c["accelerators"] for c in C if not c["cpu"])
@@ -266,6 +272,128 @@ put("worked_pair_joint", dict(x_min=WP_X, ttft_p90_max_s=WP_TTFT,
                               large_over_small_without_ttft=ratios[str(WP_X)]), "derived",
     note="best point per kW meeting both e2e_avg_interactivity >= x_min and TTFT P90 <= ttft_p90_max_s; "
          "the TTFT bound is illustrative")
+
+# ---------------------------------------------------------------- Section V-B: time-to-first-token bounds
+# TTFT does not apply to a dedicated Offline run (rules), so Offline points never enter a TTFT statistic.
+def timed(c):
+    return [p for p in c["points"] if not p["offline"]]
+
+
+def best_ttft(c, b, col="tps_per_kw", xmin=None):
+    v = [p[col] for p in timed(c) if p["ttft_p90_s"] <= b and (xmin is None or p["x"] >= xmin)]
+    return max(v) if v else None
+
+
+QUALIFY_S = [0.5, 1, 2]                       # bounds at which qualifying curves are counted (illustrative)
+GRID_S = [0.2, 0.5, 1, 2, 5, 10, float("inf")]  # bounds at which pair leaders are compared (illustrative)
+NEAR_TIE = 0.10                                 # a switch is a near tie if the curves are this close at either bound
+fl = sorted((min(p["ttft_p90_s"] for p in timed(c)), c["id"]) for c in CALL)
+put("ttft_floor", dict(min_s=fl[0][0], max_s=fl[-1][0], min_curve=fl[0][1], max_curve=fl[-1][1], curves=len(fl),
+                       meeting={str(b): sum(v <= b for v, _ in fl) for b in QUALIFY_S},
+                       offline_points_excluded=sum(p["offline"] for c in CALL for p in c["points"])), "measured",
+    note="per curve, the lowest TTFT P90 among its submitted points (Offline excluded); counts of curves whose "
+         "lowest TTFT P90 is at or below each bound")
+
+def leader_rows(grid):
+  rows, changed = [], 0
+  for a, b in itertools.combinations(CALL, 2):
+    if a["model"] != b["model"]:
+        continue
+    seq = []
+    for g in grid:
+        va, vb = best_ttft(a, g), best_ttft(b, g)
+        if va and vb:
+            seq.append(dict(bound_s=(None if g == float("inf") else g), leader=(a["id"] if va > vb else b["id"]),
+                            ratio=max(va, vb) / min(va, vb)))
+    sw_ = [(seq[i], seq[i + 1]) for i in range(len(seq) - 1) if seq[i]["leader"] != seq[i + 1]["leader"]]
+    changed += bool(sw_)
+    rows.append(dict(pair=[a["id"], b["id"]], bounds_compared=len(seq), switches=len(sw_),
+                     switches_near_tie=sum(min(x["ratio"], y["ratio"]) < 1 + NEAR_TIE for x, y in sw_),
+                     switch_bounds=[[x["bound_s"], y["bound_s"]] for x, y in sw_],
+                     max_ratio_at_switch=[max(x["ratio"], y["ratio"]) for x, y in sw_]))
+  return rows, changed
+
+
+rows, changed = leader_rows(GRID_S)
+put("ttft_bounds_s", dict(qualify=QUALIFY_S, leader_grid=[g for g in GRID_S if g != float("inf")],
+                          leader_grid_includes_no_bound=True, near_tie_fraction=NEAR_TIE,
+                          worked_pair=[0.2, 0.5, 1, 2]), "parameter",
+    note="illustrative bounds chosen by us; the rules set no TTFT bound")
+sens = {}
+for name, grid in (("from_1s", [1, 2, 5, 10, float("inf")]), ("from_0.5s", [0.5, 1, 2, 5, 10, float("inf")]),
+                   ("doubling_0.25s", [0.25, 0.5, 1, 2, 4, 8, 16, float("inf")])):
+    rr, ch = leader_rows(grid)
+    sens[name] = dict(changed=ch, switches=sum(r["switches"] for r in rr),
+                      near_tie=sum(r["switches_near_tie"] for r in rr))
+put("ttft_leader_grid_sensitivity", sens, "derived", n=len(rows),
+    note="ttft_leader_changes recomputed under other bound grids")
+put("ttft_leader_changes", changed, "derived", n=len(rows),
+    filt="same-model pairs of v1.0 curves, leader by best throughput per point kW among points with TTFT P90 at or "
+         "below each bound in GRID_S where both curves qualify", note="GRID_S = 0.2, 0.5, 1, 2, 5, 10 s and no bound")
+put("ttft_leader_change_rows", [r for r in rows if r["switches"]], "derived")
+put("ttft_leader_switches", dict(total=sum(r["switches"] for r in rows),
+                                 near_tie=sum(r["switches_near_tie"] for r in rows),
+                                 not_near_tie=sum(r["switches"] - r["switches_near_tie"] for r in rows),
+                                 pairs_with_a_not_near_tie_switch=sum(r["switches"] > r["switches_near_tie"] for r in rows)),
+    "derived",
+    note="near tie: the two curves within 10 percent at one of the two bounds around the switch")
+
+
+def gaps(c):
+    t = sorted(p["ttft_p90_s"] for p in timed(c))
+    i = max(range(len(t) - 1), key=lambda k: t[k + 1] / t[k])
+    return dict(low_s=t[i], high_s=t[i + 1])
+
+
+kp = [c for c in C if c["sub"] == "Sub-A" and c["model"] == MPUB["kimi-k3"]]
+k4 = [c for c in kp if "HBM4" in c["cls"]][0]
+k3 = [c for c in kp if "HBM3e" in c["cls"]][0]
+assert k4["accelerators"] == k3["accelerators"]
+put("kimi_pair_ttft", dict(hbm4=k4["id"], hbm3e=k3["id"],
+                           ratio_by_bound={("none" if g == float("inf") else str(g)):
+                                           (best_ttft(k4, g) / best_ttft(k3, g)) if best_ttft(k4, g) and best_ttft(k3, g) else None
+                                           for g in GRID_S},
+                           hbm3e_over_hbm4_by_bound={("none" if g == float("inf") else str(g)):
+                                                     (best_ttft(k3, g) / best_ttft(k4, g)) if best_ttft(k4, g) and best_ttft(k3, g) else None
+                                                     for g in GRID_S},
+                           ttft_floor_s={"hbm4": min(p["ttft_p90_s"] for p in timed(k4)),
+                                         "hbm3e": min(p["ttft_p90_s"] for p in timed(k3))},
+                           hbm4_largest_ttft_gap=gaps(k4)), "derived",
+    note="Sub-A Kimi K3, HBM4 over HBM3e trays with equal accelerators, best throughput per point kW under each TTFT "
+         "P90 bound; the largest gap between consecutive submitted TTFT P90 values of the HBM4 curve")
+
+ds = [c for c in acc_c if c["model"] == MPUB["deepseek-v4_1-flash"]]
+srv_ = [c for c in ds if c["form"] == "server"]
+tr_ = [c for c in ds if c["form"] == "tray"]
+tvs = {}
+for g in GRID_S:
+    bs = [v for v in (best_ttft(c, g) for c in srv_) if v]
+    bt = [v for v in (best_ttft(c, g) for c in tr_) if v]
+    tvs["none" if g == float("inf") else str(g)] = dict(ratio=(max(bt) / max(bs)) if bs and bt else None,
+                                                         servers=len(bs), trays=len(bt))
+put("ds_tray_over_server_ttft", tvs, "derived",
+    note="DeepSeek-V4.1-Flash, best tray curve over best server curve, throughput per point kW under each TTFT P90 bound")
+
+wpb = {}
+for g in [0.2, 0.5, 1, 2, float("inf")]:
+    a_, b_ = best_ttft(large, g), best_ttft(small, g)
+    wpb["none" if g == float("inf") else str(g)] = (a_ / b_) if a_ and b_ else None
+def ttft_point(c, b):
+    v = [p for p in timed(c) if p["ttft_p90_s"] <= b]
+    p = max(v, key=lambda p: p["tps_per_kw"]) if v else None
+    return None if p is None else dict(conc=p["conc"], acc_engaged=p["acc_engaged"], ttft_p90_s=p["ttft_p90_s"],
+                                       sessions_per_accelerator=p["conc"] / p["acc_engaged"])
+
+
+put("worked_pair_ttft_points", {side: {str(g): ttft_point(c, g) for g in [0.2, 0.5, 1, 2]}
+                                for side, c in (("small", small), ("large", large))}, "measured",
+    note="the point each side's best throughput per point kW rests on under each TTFT P90 bound")
+put("worked_pair_ttft", dict(large_over_small=wpb, small_over_large={k: (1 / v if v else None) for k, v in wpb.items()}, small_ttft_floor_s=min(p["ttft_p90_s"] for p in small["points"]),
+                             large_ttft_floor_s=min(p["ttft_p90_s"] for p in large["points"]),
+                             joint_large_acc_engaged=jl["acc_engaged"], joint_small_acc_engaged=js["acc_engaged"],
+                             joint_large_x=jl["x"], joint_small_x=js["x"]), "derived",
+    note="worked pair, larger over smaller per point kW under TTFT P90 bounds alone; accelerators engaged and E2E "
+         "interactivity at the two points of the joint target")
 
 man = {"script": os.path.relpath(os.path.abspath(__file__), ROOT), "script_sha256": sha256(os.path.abspath(__file__)),
        "command": "python3 analysis.py", "run_utc": datetime.now(timezone.utc).replace(microsecond=0).isoformat(),

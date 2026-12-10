@@ -1457,3 +1457,166 @@
   unit: views
   path: worked_pair_frontier_points.value.small["200"].sessions_per_accelerator
   what: sessions per engaged accelerator at that point
+# ---- Section V-B, latency targets (views unit)
+- key: ttft-curves
+  unit: views
+  path: ttft_floor.value.curves
+  what: v1.0 curves in the TTFT comparison
+- key: ttft-offline-excluded
+  unit: views
+  path: ttft_floor.value.offline_points_excluded
+  what: Offline points left out of every TTFT statistic
+- key: ttft-floor-min-ms
+  unit: views
+  path: ttft_floor.value.min_s
+  format: {scale: 1000, decimals: 0}
+  what: lowest TTFT P90 of any v1.0 curve, ms
+- key: ttft-floor-max-s
+  unit: views
+  path: ttft_floor.value.max_s
+  format: {decimals: 1}
+  what: highest per-curve lowest TTFT P90, s
+- key: ttft-meet-05
+  unit: views
+  path: ttft_floor.value.meeting["0.5"]
+  what: curves with a point at TTFT P90 of 0.5 s or less
+- key: ttft-meet-1
+  unit: views
+  path: ttft_floor.value.meeting["1"]
+  what: curves with a point at TTFT P90 of 1 s or less
+- key: ttft-meet-2
+  unit: views
+  path: ttft_floor.value.meeting["2"]
+  what: curves with a point at TTFT P90 of 2 s or less
+- key: ttft-pairs
+  unit: views
+  path: ttft_leader_changes.N
+  what: same-model pairs of v1.0 curves
+- key: ttft-pairs-changed
+  unit: views
+  path: ttft_leader_changes.value
+  what: pairs whose leader per kW changes across the TTFT P90 bounds
+- key: ttft-switches
+  unit: views
+  path: ttft_leader_switches.value.total
+  what: leader changes across the bounds, all pairs
+- key: ttft-switches-near-tie
+  unit: views
+  path: ttft_leader_switches.value.near_tie
+  what: leader changes with the two curves within 10 percent at one of the two bounds
+- key: wpt-small-lead-02
+  unit: views
+  path: worked_pair_ttft.value.small_over_large["0.2"]
+  format: {decimals: 2}
+  what: smaller over larger deployment per kW under TTFT P90 of 0.2 s
+- key: wpt-small-lead-05
+  unit: views
+  path: worked_pair_ttft.value.small_over_large["0.5"]
+  format: {decimals: 2}
+  what: smaller over larger per kW under 0.5 s
+- key: wpt-large-lead-1
+  unit: views
+  path: worked_pair_ttft.value.large_over_small["1"]
+  format: {decimals: 2}
+  what: larger over smaller per kW under 1 s
+- key: wpt-small-conc-02
+  unit: views
+  path: worked_pair_ttft_points.value.small["0.2"].conc
+  what: sessions in flight at the smaller deployment's best point under 0.2 s
+- key: wpt-small-spa-02
+  unit: views
+  path: worked_pair_ttft_points.value.small["0.2"].sessions_per_accelerator
+  what: sessions per engaged accelerator at that point
+- key: wpt-large-conc-02
+  unit: views
+  path: worked_pair_ttft_points.value.large["0.2"].conc
+  what: sessions in flight at the larger deployment's best point under 0.2 s
+- key: wpt-large-acc-02
+  unit: views
+  path: worked_pair_ttft_points.value.large["0.2"].acc_engaged
+  what: accelerators engaged at that point
+- key: wpt-large-spa-02
+  unit: views
+  path: worked_pair_ttft_points.value.large["0.2"].sessions_per_accelerator
+  format: {decimals: 1}
+  what: sessions per engaged accelerator at that point
+- key: wpt-large-conc-1
+  unit: views
+  path: worked_pair_ttft_points.value.large["1"].conc
+  format: {sep: "{,}"}
+  what: sessions in flight at the larger deployment's best point under 1 s
+- key: wpt-large-ttft-1
+  unit: views
+  path: worked_pair_ttft_points.value.large["1"].ttft_p90_s
+  format: {decimals: 2}
+  what: TTFT P90 of that point, s
+- key: kimi-ttft-floor-hbm3e
+  unit: views
+  path: kimi_pair_ttft.value.ttft_floor_s.hbm3e
+  format: {decimals: 1}
+  what: lowest TTFT P90 of Sub-A's HBM3e Kimi K3 curve, s
+- key: kimi-ttft-2
+  unit: views
+  path: kimi_pair_ttft.value.ratio_by_bound["2"]
+  format: {decimals: 2}
+  what: Sub-A Kimi K3 HBM4 over HBM3e per kW under 2 s
+- key: kimi-ttft-5
+  unit: views
+  path: kimi_pair_ttft.value.ratio_by_bound["5"]
+  format: {decimals: 2}
+  what: the same under 5 s
+- key: kimi-ttft-10-rev
+  unit: views
+  path: kimi_pair_ttft.value.hbm3e_over_hbm4_by_bound["10"]
+  format: {decimals: 2}
+  what: HBM3e over HBM4 per kW under 10 s
+- key: kimi-ttft-none
+  unit: views
+  path: kimi_pair_ttft.value.ratio_by_bound.none
+  format: {decimals: 2}
+  what: HBM4 over HBM3e per kW with no bound
+- key: kimi-ttft-gap-lo
+  unit: views
+  path: kimi_pair_ttft.value.hbm4_largest_ttft_gap.low_s
+  format: {decimals: 1}
+  what: lower end of the largest gap between consecutive TTFT P90 values of the HBM4 curve, s
+- key: kimi-ttft-gap-hi
+  unit: views
+  path: kimi_pair_ttft.value.hbm4_largest_ttft_gap.high_s
+  format: {decimals: 1}
+  what: upper end of that gap, s
+- key: ttft-switches-clear
+  unit: views
+  path: ttft_leader_switches.value.not_near_tie
+  what: leader changes with the curves more than 10 percent apart at both bounds
+- key: ttft-near-tie-pct
+  unit: views
+  path: ttft_bounds_s.value.near_tie_fraction
+  format: {scale: 100, decimals: 0}
+  what: near-tie threshold, percent
+- key: ttft-b-02
+  unit: views
+  path: ttft_bounds_s.value.leader_grid[0]
+  format: {decimals: 1}
+  what: smallest TTFT P90 bound compared, s
+- key: ttft-b-05
+  unit: views
+  path: ttft_bounds_s.value.leader_grid[1]
+  format: {decimals: 1}
+  what: second TTFT P90 bound, s
+- key: ttft-b-1
+  unit: views
+  path: ttft_bounds_s.value.leader_grid[2]
+  what: third TTFT P90 bound, s
+- key: ttft-b-2
+  unit: views
+  path: ttft_bounds_s.value.leader_grid[3]
+  what: fourth TTFT P90 bound, s
+- key: ttft-b-5
+  unit: views
+  path: ttft_bounds_s.value.leader_grid[4]
+  what: fifth TTFT P90 bound, s
+- key: ttft-b-10
+  unit: views
+  path: ttft_bounds_s.value.leader_grid[5]
+  what: largest finite TTFT P90 bound, s

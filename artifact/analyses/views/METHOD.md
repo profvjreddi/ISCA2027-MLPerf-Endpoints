@@ -48,3 +48,22 @@ subsection at a time; each key below names the subsection that prints it.
 - Ratings are provisioned capacity, not energy; rack-scaled ratings divide a rack figure evenly across trays.
 - `nodes_used` declarations are reviewable but not verifiable from the published files.
 - The step frontier depends on where submitters placed points; it never credits a curve with an unmeasured point.
+
+## Section V-B: TTFT bounds
+
+TTFT does not apply to a dedicated Offline run (rules), so the one Offline point (Sub-F GPT-OSS-120B,
+`load_pattern: max_throughput`) never enters a TTFT statistic. All 21 v1.0 curves enter, single-turn included
+(`curves_single_turn`, `points_single_turn`).
+
+- `ttft_floor`: per curve, the lowest TTFT P90 among its points; counts of curves at or below 0.5, 1, 2 s.
+- `ttft_bounds_s`: the bounds, chosen by us. The rules set no TTFT bound.
+- `ttft_leader_changes`, `ttft_leader_switches`, `ttft_leader_change_rows`: for every same-model pair, the leader by
+  best throughput per point kW among points at or below each bound of 0.2, 0.5, 1, 2, 5, 10 s and no bound, at bounds
+  where both curves qualify. A switch is a near tie when the two curves are within 10 percent at either bound.
+- `ttft_leader_grid_sensitivity`: the same counts under grids starting at 1 s (6 pairs change), at 0.5 s, and a
+  doubling grid from 0.25 s (10 each). The printed grid includes the sub-second bounds the figure uses.
+- `worked_pair_ttft`, `worked_pair_ttft_points`: the worked pair under TTFT bounds alone, and the point each side
+  rests on (concurrency, accelerators engaged, sessions per accelerator).
+- `kimi_pair_ttft`: Sub-A Kimi K3, HBM4 over HBM3e trays (48 accelerators each) under each bound, both TTFT floors,
+  and the largest gap between consecutive TTFT P90 values of the HBM4 curve.
+- `ds_tray_over_server_ttft`: best DeepSeek-V4.1-Flash tray over best server per kW under each bound (not printed).

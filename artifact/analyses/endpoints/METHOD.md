@@ -273,7 +273,7 @@ The rules (section 4.1) define the turn time behind `e2e_avg_interactivity` as s
 ## public model names and hardware by technology (`display_names`) asks the paper to name the Endpoints models and to describe hardware by technology instead of
 the codes Acc-1 to Acc-3. `analysis.py` writes one key, `display_names`, that every printed label now uses
 (Table I via `artifact/tables/tab02_endpoints/table.py`, Fig. 6 via
-`artifact/figures/fig06_endpoints_modelview/plot.py`, Fig. 7 via `artifact/figures/fig07_endpoints_config/plot.py`).
+`artifact/figures/fig08_views/plot.py`, Fig. 7 via `artifact/figures/fig07_endpoints_config/plot.py`).
 The internal keys do not change: `model_labels`, the Acc-k codes in the interactivity and stepcost units, and
 every result keyed by them stay as they were, so no number moves.
 
@@ -281,7 +281,7 @@ Model names come from raw text: the Supported Models table of the multi-turn REA
 matrix (`Reference_Model` and `Workload` strings). The script checks that each raw id is the public name
 lowercased with punctuation dropped, and that each short form is a prefix-like part of the public name.
 
-| raw model id | public name (`public_name`) | short form in Table I and Fig. 6 d (`short`) | label before | source |
+| raw model id | public name (`public_name`) | short form in Table I and Fig. 6 c (`short`) | label before | source |
 |---|---|---|---|---|
 | `qwen3_6-35b-a3b` | Qwen3.6-35B-A3B | Qwen3.6 | 35B MoE (3B active) | README Supported Models row |
 | `deepseek-v4_1-flash` | DeepSeek-V4.1-Flash | DeepSeek-V4.1 | 552B MoE | README Supported Models row |

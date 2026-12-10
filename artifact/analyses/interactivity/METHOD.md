@@ -9,7 +9,7 @@
 > each submitter and platform has one curve per model; its values are unchanged. The data-freeze check covers all
 > three cohorts against their saved tree listings.
 
-`analysis.py` reads `data/raw` and writes every number in this note to `results.json` (key names in brackets). `artifact/figures/fig06_endpoints_modelview/plot.py` reads only `results.json` and writes `artifact/figures/fig06_endpoints_modelview/fig_endpoints_modelview.{pdf,png}`. The tests were fixed in `PREREG.md` before any outcome was computed; its SHA-256 is in `results.json` [`prereg_sha256`]. PREREG was written with preliminary numbers in view (disclosed there). Nothing is sampled; there are no seeds.
+`analysis.py` reads `data/raw` and writes every number in this note to `results.json` (key names in brackets). `artifact/figures/fig08_views/plot.py` reads only `results.json` and writes `artifact/figures/fig08_views/fig_views.{pdf,png}`. The tests were fixed in `PREREG.md` before any outcome was computed; its SHA-256 is in `results.json` [`prereg_sha256`]. PREREG was written with preliminary numbers in view (disclosed there). Nothing is sampled; there are no seeds.
 
 Kinds: measured = a value in a `result_summary.json` (or a log-log interpolation between two
 such values, flagged in the key's formula); derived = a ratio or fraction of measured values;

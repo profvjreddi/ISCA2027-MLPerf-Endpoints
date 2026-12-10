@@ -217,7 +217,6 @@ step fig01/plot    $F/fig01_family_tree/plot.py                # fig:family
 step fig02/plot    $F/fig02_lifecycle/plot.py                  # fig:lifecycle (a, b, c in one figure)
 step fig03/plot    $F/fig03_bytes_per_token/plot.py            # fig:bytes
 step fig04/plot    $F/fig04_system_scale/plot.py               # fig:scale
-step fig06/plot    $F/fig06_endpoints_modelview/plot.py           # fig:endpoints-modelview
 step fig07/plot    $F/fig07_endpoints_config/plot.py           # fig:endpoints-config
 step fig08/plot    $F/fig08_views/plot.py                      # fig:views
 step tab02/table   artifact/tables/tab02_endpoints/table.py    # tab:endpoints

@@ -88,7 +88,7 @@ numbers. Table III (`tab:lesson-status`) is written inline in
 | Figure 3 | 6 | `fig:bytes` | [`figures/fig03_bytes_per_token`](figures/fig03_bytes_per_token) | `fig3_bytes_per_token.pdf`, 0.9 textwidth | `plot.py` | lesson2 |
 | Figure 4 | 7 | `fig:scale` | [`figures/fig04_system_scale`](figures/fig04_system_scale) | `fig4_system_scale.pdf`, 0.9 columnwidth | `plot.py` | lesson3 |
 | Figure 5 | 7 | `fig:endpoints-arch` | [`figures/fig05_endpoints_architecture`](figures/fig05_endpoints_architecture) | `fig5_endpoints_architecture.pdf`, columnwidth | `plot.py` | none; reads `data/raw`; labels checked by `endpoints` key `fig5_label_checks` |
-| Figure 6 | 9 | `fig:endpoints-modelview` | [`figures/fig06_endpoints_modelview`](figures/fig06_endpoints_modelview) | `fig_endpoints_modelview.pdf`, `figure*` at 0.93 textwidth | `plot.py` | interactivity, stepcost, endpoints |
+| Figure 6 | 13 | `fig:views` | [`figures/fig08_views`](figures/fig08_views) | `fig_views.pdf` (panels a, b, c), `figure*` at textwidth, input by `sections/sec5a_findings.tex` | `plot.py` | views, interactivity, endpoints |
 | Table II | 10 | `tab:endpoints` | [`tables/tab02_endpoints`](tables/tab02_endpoints) | `table_endpoints.tex` (`table`, column width), input by `sections/sec5a_findings.tex` | `table.py` | endpoints |
 | Figure 7 | 11 | `fig:endpoints-config` | [`figures/fig07_endpoints_config`](figures/fig07_endpoints_config) | `fig_endpoints_config.pdf`, 0.92 columnwidth | `plot.py` | findings-curves, pools_inuse, endpoints |
 | Table III | 12 | `tab:lesson-status` | none (inline) | `table` (column width) in `sections/sec6_discussion.tex` | hand-written; numbers are `\val{}` macros | findings-work, interactivity, source_facts |
@@ -118,7 +118,7 @@ stage 2c  analyses that read another unit                 session_workload, rang
                                                           curve_cost, pools_inuse, precision_history, generations
 stage 2d  repro/write_unit_inputs.py                      analyses/<unit>/inputs.json from the file trace
 stage 3   figures/*/plot.py (fig01, fig02, fig03,         outputs + provenance.yml
-          fig04, fig06, fig07),
+          fig04, fig07, fig08),
           tables/tab01 and tab01 table.py,
           numbers/build_numbers.py                        numbers/numbers.tex (every \val{key} number)
 stage 4   verify/prose_numbers.py,                        manuscript numbers vs results.json; claims provenance
@@ -171,7 +171,6 @@ Plot and table scripts are meant to read results keys only. Four folders (five s
 |---|---|---|
 | `figures/fig05_endpoints_architecture` | Reads `data/raw` itself and computes values (durations, drain share, accuracy, rated-power arithmetic); none is drawn now, they go only to its sidecar receipts marked "not drawn" | Moving it into a unit is a large change to a large script; its drawn labels are checked against the SVG by `analyses/endpoints/analysis.py` (`fig5_label_checks`) |
 | `figures/fig03_bytes_per_token` | Lane medians (`np.median`) and per-lane counts drawn and printed in panel (a), and the large-LLM median in its title | Moving them would add keys to `lesson2/results.json`; results were kept identical |
-| `figures/fig06_endpoints_modelview` | Selects the highest per-user rate on each Sub-A HBM3e frontier, where the panel (d) ratio-of-peaks line ends and the "HBM4 only" shading begins | A selection and a unit division on results values |
 | `tables/tab02_endpoints`, `figures/fig07_endpoints_config` | Assign Acc-1, Acc-2, ... codes by first appearance in the `table2_rows` order | Label construction and sort key; `interactivity/analysis.py` repeats and asserts the rule |
 
 Half-life values printed in Figure 2c are `halflife/results.json` `headline.<suite>.halflife_months`, formatted
@@ -189,7 +188,6 @@ print rounding, and label placement. None changes a stored value. Each folder RE
 | `figures/fig02_lifecycle` | (a) shade = count / max count (`plot.py:72`, `:153`), final/peak with two decimals (`:410`), stateful era label = Gen III type name without its prefix (`:309-310`); (c) log x axis 6 to 300 months (`:259`), half-lives rounded to whole months (`:287`), panel title a fixed string (`:520`) |
 | `figures/fig03_bytes_per_token` | lane medians and n computed (`plot.py:134`, `:216`, `:220`); title median computed (`:189`, `:193`); labeled cells = the two highest small-LLM best-vs-best ratios (`:172-175`); rounds without Closed datacenter rows dropped (`:235-240`); early rounds collapsed into one dashed bar (`:242-250`, `:287-289`); stacked shares (`:291-301`) |
 | `figures/fig04_system_scale` | only the >8 tail drawn, bin shares x 100 (`plot.py:63-64`); stacked bars (`:125-128`); shaded rows and divider end at the last round <= v4.0 (`:52`, `:80-81`); bracket at fixed rows (`:129-133`); at-most-8 share printed as a min to max range (`:145-149`); "Median ≤8" a fixed string (`:209-212`) |
-| `figures/fig06_endpoints_modelview` | throughput / 1e3 (`plot.py:91`, `:97`); other submitters gray (`:85-90`); CPU curve not drawn (`:84`); panel d interpolated diamonds (`:124-133`); one ratio-of-peaks line per pair, ending at the HBM3e curve's highest rate (`:144-148`, `:278-283`); "HBM4 only" shading past that rate (`:285`) |
 | `figures/fig07_endpoints_config` | system tokens/s / 1e3 (`plot.py:82`); bands, band labels, and marker style from `pools_inuse` (`:48`, `:91-92`, `:109-111`); layout rows parsed from `partition` (`:73-76`, `:83-84`); gray link or dark rule between neighbors (`:171-183`); worker layout changes counted in the panel (b) title and asserted against `partition_changes` (`:89`, `:107`, `:250`) |
 | `tables/tab02_endpoints` | Acc-k sort key (`table.py:31-37`); row order (`:88-89`); cohort, platform, and Load codes (`:91-96`) |
 | `tables/tab01_generations` | thousands separators (`table.py:57-58`); one-decimal shares (`:61-62`); "<0.1%" below 0.05% (`:108-110`); context range as min to max and rounded turns per session (`:131-133`) |
