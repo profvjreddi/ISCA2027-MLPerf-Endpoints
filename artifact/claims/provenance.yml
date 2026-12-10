@@ -1,15 +1,15 @@
 meta:
   generated_by: artifact/claims/build_claims_provenance.py
-  generator_sha256: d67d09d2fa383130057e0210f2ad96456c03a2500af308148290b31e42c79b71
+  generator_sha256: 52ab3343574aa1652c7732f16af3d3d70d6e0efa05aa6575e455436c144d5693
   matching_rule: printed value p with d decimals matches f(v) within 0.5*10^-d, f in {v, 100v, v/1000, 1000v, 100(v-1), 100(1-v)}
     (each match names its transform); paragraph pointers first, then every key of the units the file cites
-  claims: 78
-  numbers: 268
+  claims: 79
+  numbers: 272
   numbers_matched_in_paragraph_pointers: 19
   numbers_matched_in_file_units: 0
   numbers_unmatched_discriminating: 0
-  numbers_from_registry: 249
-  numbers_from_registry_unit_not_in_paragraph_pointers: 5
+  numbers_from_registry: 253
+  numbers_from_registry_unit_not_in_paragraph_pointers: 7
   macros_undefined: 0
 units:
   corpus:
@@ -18418,7 +18418,7 @@ claims:
   text: \begin{abstract} AI serving has changed faster than the benchmarks that guide its hardware. Since 2019 it has moved
     from a model answering stateless queries on a single server to large language models spread across racks to agentic sessions
     that maintain their context across many turns. MLPerf Inference has made serving results comparable throughout. In 2026
-    we built MLPerf Endpoints, which has si
+    we built MLPerf Endpoints, now the succ
   numbers:
   - printed: 68{,}247
     macro: corpus-results
@@ -18653,8 +18653,8 @@ claims:
   file: sections/sec1_intro.tex
   line: 57
   text: To bring that work back into the measurement, we built MLPerf Endpoints in 2026 to measure AI serving as a network
-    service~, and it has since replaced the Inference suite. This paper shows how MLPerf's own record shaped that design and
-    what its first results reveal, through three contributions.
+    service~, and it is now the successor to MLPerf Inference in the datacenter. This paper shows how MLPerf's own record
+    shaped that design and what its first results reveal, through three contributions.
   numbers: []
   citations:
   - mlcommons2026endpointspage
@@ -18663,10 +18663,10 @@ claims:
 - id: sec1_intro:p9
   file: sections/sec1_intro.tex
   line: 59
-  text: First, we characterize nearly eight years of MLPerf's published results (Section~) and draw five lessons, four testing
-    an assumption that held when Inference was designed and one on the rules and review that make its results trusted (Section~).
+  text: First, we characterize nearly eight years of MLPerf's published results (Section~) and draw four lessons, three testing
+    the assumptions that held when Inference was designed and one on the rules and review that make its results trusted (Section~).
     Measured by model half-life, which applies to any benchmark with a dated workload list, MLPerf's workloads turn over within
-    a few years, and the serving so
+    a few years, and the serving
   numbers:
   - printed: '512'
     macro: inf-max-system-accelerators
@@ -18683,7 +18683,6 @@ claims:
   - corpus/div_orgs.overall_normalized
   - halflife/headline.inf_datacenter.halflife_months
   - halflife/inf_datacenter_summary.sensitivity.split_3dunet_dataset
-  - lesson2/bvb_large_llm.median
   - lesson3/max_system_values
   - lesson4/cdc_power_share_pct_by_round
   - lesson4/multinode_power_rows_any_division
@@ -18885,9 +18884,165 @@ claims:
   - generations/gen3_ge72_curves
   - generations/gen3_curves_on_72way_domain_hardware
   - generations/precision_by_type
-- id: sec2_corpus:p10
+- id: sec2_corpus:p9
   file: sections/sec2_corpus.tex
-  line: 82
+  line: 81
+  text: Submissions changed with the generative workloads. Two same-generation accelerators in MLPerf's results form a natural
+    experiment. They share rated dense compute and thermal design power, but the larger-memory part has 1.43$\times$ the HBM
+    bandwidth and 1.76$\times$ the capacity. On the large LLMs (Llama 2 70B, Llama 3.1 405B, and Mixtral 8x7B), across 14
+    comparisons in which both parts ran the sa
+  numbers:
+  - printed: '1.43'
+    macro: bw-ratio
+    unit: lesson2
+    key: rated_bw_ratio.value
+    value: 1.4328358208955223
+    transform: 'format {"decimals": 2}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '1.76'
+    macro: capacity-ratio
+    unit: lesson2
+    key: capacity_ratio.value
+    value: 1.7625
+    transform: 'format {"decimals": 2}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '14'
+    macro: bw-large-llm-comparisons
+    unit: lesson2
+    key: bvb_large_llm.value.n
+    value: 14
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '1.18'
+    macro: bw-large-llm-median-ratio
+    unit: lesson2
+    key: bvb_large_llm.value.median
+    value: 1.1820910971416083
+    transform: 'format {"decimals": 2}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '1.13'
+    macro: bw-large-llm-same-submitter-median-ratio
+    unit: lesson2
+    key: ss_large_llm.value.median
+    value: 1.1348402146461156
+    transform: 'format {"decimals": 2}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '1.04'
+    macro: bw-non-llm-median-ratio
+    unit: lesson2
+    key: bvb_non_llm.value.median
+    value: 1.0424127552244307
+    transform: 'format {"decimals": 2}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '6.1'
+    macro: fp4-share-v50-pct
+    unit: lesson2
+    key: fp4_share_first_pct.value
+    value: 6.0676779463243875
+    transform: 'format {"decimals": 1}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '70.9'
+    macro: fp4-share-v61-pct
+    unit: lesson2
+    key: fp4_share_last_pct.value
+    value: 70.89715536105032
+    transform: 'format {"decimals": 1}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '3.9'
+    macro: prec-early-max-wide-pct
+    unit: precision_history
+    key: early_max_wide_both_pct.value
+    value: 3.889585947302384
+    transform: 'format {"ceil_to": 0.1, "decimals": 1}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '53'
+    macro: prec-early-min-narrow-pct
+    unit: precision_history
+    key: early_min_narrow_both_pct.value
+    value: 53.450439146800505
+    transform: 'format {"decimals": 0, "floor_to": 1}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '99.9'
+    macro: llama2-70b-v61-target-pct
+    unit: lesson2
+    key: rules_v61_dc_accuracy_targets_pct.value["llama2-70b"][0]
+    value: 99.9
+    transform: 'format {"decimals": 1}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '2'
+    unit: lesson2
+    key: capacity_ratio.value
+    value: 1.7625
+    transform: none
+    match_scope: paragraph
+    non_discriminating: true
+  - printed: '3.1'
+    unit: lesson2
+    key: bvb_small_llm_cells_org.value[6].model(text)
+    value: 3.1
+    transform: none
+    match_scope: paragraph
+  - printed: '32'
+    unit: precision_history
+    key: early_max_wide_both_pct.note(text)
+    value: 32.0
+    transform: none
+    match_scope: paragraph
+  - printed: '8'
+    unit: lesson2
+    key: class_tick_models.value.large_llm(text)
+    value: 8.0
+    transform: none
+    match_scope: paragraph
+    non_discriminating: true
+  - printed: '2'
+    unit: lesson2
+    key: capacity_ratio.value
+    value: 1.7625
+    transform: none
+    match_scope: paragraph
+    non_discriminating: true
+  citations: []
+  source_files: []
+  evidence_pointers:
+  - lesson2/METHOD.md
+  - lesson2/rated_flops_ratio
+  - lesson2/rated_tdp_ratio
+  - lesson2/rated_bw_ratio
+  - lesson2/capacity_ratio
+  - lesson2/rated_flops_ratio
+  - lesson2/bvb_large_llm.median
+  - lesson2/class_tick_models
+  - lesson2/bvb_large_llm.n
+  - lesson2/ss_large_llm.median
+  - lesson2/bvb_non_llm.median
+  - lesson2/ss_large_llm.median
+  - lesson2/bvb_non_llm.median
+  - lesson2/bvb_small_llm_cells_org
+  - precision_history/early_max_wide_both_pct
+  - precision_history/early_min_narrow_both_pct
+  - precision_history/v41_llama2_declared_fp16_but_readme_fp8
+  - lesson2/fp4_share_first_pct
+  - lesson2/fp4_share_last_pct
+  - lesson2/rules_v61_dc_accuracy_targets
+  - lesson2/acc70b_v61_rows
+  - lesson2/fp4_share_last_pct
+  - lesson2/rules_v61_dc_accuracy_targets
+  - lesson2/acc70b_v61_rows
+- id: sec2_corpus:p11
+  file: sections/sec2_corpus.tex
+  line: 105
   text: MLPerf grew alongside these generations, from one Training suite in December 2018~ to ten suites that share common
     rules for measurement and review by November 2026~. Training, Inference~, Endpoints, HPC~, and Storage~ evaluate datacenter
     systems. Mobile~, Tiny~, Automotive, and Client evaluate devices, and AlgoPerf compares training algorithms. In Figure~,
@@ -18908,9 +19063,9 @@ claims:
   evidence_pointers:
   - corpus/div_span
   - corpus/n_suites
-- id: sec2_corpus:p11
+- id: sec2_corpus:p12
   file: sections/sec2_corpus.tex
-  line: 85
+  line: 108
   text: Nearly eight years of MLPerf results stand behind this family of suites, 68{,}247 results by 188 submitters from more
     than 2{,}200 distinct system names. Closed datacenter Inference grew from 14 submitters in v0.7 to 29 in v6.1, so its
     trends rest on many competing builders. Across all suites, the submitted systems span six hardware classes, from milliwatt
@@ -18985,9 +19140,9 @@ claims:
   - corpus/inf_closed_dc_submitters_by_round
   - range/classes_union_closed.n
   - range/accelerator_span_closed_hardware_lanes
-- id: sec2_corpus:p12
+- id: sec2_corpus:p13
   file: sections/sec2_corpus.tex
-  line: 92
+  line: 115
   text: Hardware alone does not set a result, since the same accelerator gives different results in different hands. We group
     single-node Closed datacenter Inference results, leaving out those a submitter derived from another scenario, by round,
     benchmark, scenario, unit, accelerator, and accelerator count. Within a group, the best results of different submitters
@@ -19021,9 +19176,9 @@ claims:
   source_files: []
   evidence_pointers:
   - spread/spread_all.ratio_median
-- id: sec2_corpus:p13
+- id: sec2_corpus:p14
   file: sections/sec2_corpus.tex
-  line: 95
+  line: 118
   text: \begin{figure*}[t] \centering \includegraphics[width=0.9\textwidth]{artifact/figures/fig03_bytes_per_token/fig3_bytes_per_token.pdf}
     \caption{Large LLMs ran a median 1.18$\times$ faster per accelerator on the part with more and faster HBM at matched rated
     compute, and 4-bit weights took over by v6.1. (a)~Throughput per accelerator of the larger-memory part (1.43$\times$ the
@@ -19061,9 +19216,9 @@ claims:
   - lesson2/early_rounds_without_precision
   - lesson2/capacity_ratio
   - lesson2/bvb_large_llm.median
-- id: sec2_corpus:p14
+- id: sec2_corpus:p15
   file: sections/sec2_corpus.tex
-  line: 103
+  line: 126
   text: Alongside those disclosures, Inference makes results comparable with one measurement design, set in 2019. The Closed
     division fixes the reference model, dataset, accuracy target, and latency bounds and changes them only between rounds.
     The load generator (LoadGen), a library linked into the server under test, issues queries from host memory, timestamps
@@ -19270,208 +19425,6 @@ claims:
   evidence_pointers:
   - spread/spread_all.value.ratio_median
   - lesson3/inf_release_dates
-- id: sec3_lesson2:p3
-  file: sections/sec3_lesson2.tex
-  line: 13
-  text: Two same-generation accelerators in MLPerf's results form a natural experiment. They share rated dense compute and
-    thermal design power, but the larger-memory part has 1.43$\times$ the HBM bandwidth and 1.76$\times$ the capacity. On
-    the large LLMs (Llama 2 70B, Llama 3.1 405B, and Mixtral 8x7B), across 14 comparisons in which both parts ran the same
-    model, round, and scenario on one node, the best
-  numbers:
-  - printed: '1.43'
-    macro: bw-ratio
-    unit: lesson2
-    key: rated_bw_ratio.value
-    value: 1.4328358208955223
-    transform: 'format {"decimals": 2}'
-    match_scope: registry
-    unit_in_paragraph_pointers: true
-  - printed: '1.76'
-    macro: capacity-ratio
-    unit: lesson2
-    key: capacity_ratio.value
-    value: 1.7625
-    transform: 'format {"decimals": 2}'
-    match_scope: registry
-    unit_in_paragraph_pointers: true
-  - printed: '14'
-    macro: bw-large-llm-comparisons
-    unit: lesson2
-    key: bvb_large_llm.value.n
-    value: 14
-    transform: format {}
-    match_scope: registry
-    unit_in_paragraph_pointers: true
-  - printed: '1.18'
-    macro: bw-large-llm-median-ratio
-    unit: lesson2
-    key: bvb_large_llm.value.median
-    value: 1.1820910971416083
-    transform: 'format {"decimals": 2}'
-    match_scope: registry
-    unit_in_paragraph_pointers: true
-  - printed: '1.13'
-    macro: bw-large-llm-same-submitter-median-ratio
-    unit: lesson2
-    key: ss_large_llm.value.median
-    value: 1.1348402146461156
-    transform: 'format {"decimals": 2}'
-    match_scope: registry
-    unit_in_paragraph_pointers: true
-  - printed: '1.04'
-    macro: bw-non-llm-median-ratio
-    unit: lesson2
-    key: bvb_non_llm.value.median
-    value: 1.0424127552244307
-    transform: 'format {"decimals": 2}'
-    match_scope: registry
-    unit_in_paragraph_pointers: true
-  - printed: '2'
-    unit: lesson2
-    key: capacity_ratio.value
-    value: 1.7625
-    transform: none
-    match_scope: paragraph
-    non_discriminating: true
-  - printed: '3.1'
-    unit: lesson2
-    key: bvb_small_llm_cells_org.value[6].model(text)
-    value: 3.1
-    transform: none
-    match_scope: paragraph
-  citations: []
-  source_files: []
-  evidence_pointers:
-  - lesson2/rated_flops_ratio
-  - lesson2/rated_tdp_ratio
-  - lesson2/rated_bw_ratio
-  - lesson2/capacity_ratio
-  - lesson2/rated_flops_ratio
-  - lesson2/bvb_large_llm.median
-  - lesson2/class_tick_models
-  - lesson2/bvb_large_llm.n
-  - lesson2/ss_large_llm.median
-  - lesson2/bvb_non_llm.median
-  - lesson2/ss_large_llm.median
-  - lesson2/bvb_non_llm.median
-  - lesson2/bvb_small_llm_cells_org
-- id: sec3_lesson2:p4
-  file: sections/sec3_lesson2.tex
-  line: 26
-  text: Lower weight precision cuts memory traffic from the model side, since 4-bit weights read half the bytes of 8-bit weights
-    for each token. The share of Closed datacenter results naming 4-bit as their lowest weight precision rose from 6.1\% in
-    v5.0 to 70.9\% in v6.1 (Figure~b). The MLCommons results repositories also record a declared weight type for v0.7 through
-    v4.1, but that field can name the wei
-  numbers:
-  - printed: '6.1'
-    macro: fp4-share-v50-pct
-    unit: lesson2
-    key: fp4_share_first_pct.value
-    value: 6.0676779463243875
-    transform: 'format {"decimals": 1}'
-    match_scope: registry
-    unit_in_paragraph_pointers: true
-  - printed: '70.9'
-    macro: fp4-share-v61-pct
-    unit: lesson2
-    key: fp4_share_last_pct.value
-    value: 70.89715536105032
-    transform: 'format {"decimals": 1}'
-    match_scope: registry
-    unit_in_paragraph_pointers: true
-  - printed: '3.9'
-    macro: prec-early-max-wide-pct
-    unit: precision_history
-    key: early_max_wide_both_pct.value
-    value: 3.889585947302384
-    transform: 'format {"ceil_to": 0.1, "decimals": 1}'
-    match_scope: registry
-    unit_in_paragraph_pointers: true
-  - printed: '53'
-    macro: prec-early-min-narrow-pct
-    unit: precision_history
-    key: early_min_narrow_both_pct.value
-    value: 53.450439146800505
-    transform: 'format {"decimals": 0, "floor_to": 1}'
-    match_scope: registry
-    unit_in_paragraph_pointers: true
-  - printed: '99.9'
-    macro: llama2-70b-v61-target-pct
-    unit: lesson2
-    key: rules_v61_dc_accuracy_targets_pct.value["llama2-70b"][0]
-    value: 99.9
-    transform: 'format {"decimals": 1}'
-    match_scope: registry
-    unit_in_paragraph_pointers: true
-  - printed: '32'
-    unit: precision_history
-    key: early_max_wide_both_pct.note(text)
-    value: 32.0
-    transform: none
-    match_scope: paragraph
-  - printed: '8'
-    unit: precision_history
-    key: early_min_narrow_both_pct.note(text)
-    value: 8.0
-    transform: none
-    match_scope: paragraph
-    non_discriminating: true
-  - printed: '2'
-    unit: precision_history
-    key: v41_llama2_declared_fp16_but_readme_fp8.source(text)
-    value: 2.0
-    transform: none
-    match_scope: paragraph
-    non_discriminating: true
-  citations: []
-  source_files: []
-  evidence_pointers:
-  - precision_history/early_max_wide_both_pct
-  - precision_history/early_min_narrow_both_pct
-  - precision_history/v41_llama2_declared_fp16_but_readme_fp8
-  - lesson2/fp4_share_first_pct
-  - lesson2/fp4_share_last_pct
-  - lesson2/rules_v61_dc_accuracy_targets
-  - lesson2/acc70b_v61_rows
-  - lesson2/fp4_share_last_pct
-  - lesson2/rules_v61_dc_accuracy_targets
-  - lesson2/acc70b_v61_rows
-- id: sec3_lesson2:p5
-  file: sections/sec3_lesson2.tex
-  line: 35
-  text: \textbf{Takeaway.} With Gen II LLMs, the bytes each token moves strongly affect how fast a system serves, and in Gen
-    III, sessions carry context between turns, which raises both the memory needed to hold it and the cost of reaching it
-    again. Moving a paused session's KV state to a host-DRAM tier frees accelerator memory for active sessions, at the cost
-    of bringing it back when the session resumes,
-  numbers:
-  - printed: '18'
-    macro: kimi-host-kv-configs
-    unit: findings-work
-    key: e6_distinct_configs_with_host_kv.value
-    value: 18
-    transform: format {}
-    match_scope: registry
-    unit_in_paragraph_pointers: false
-  - printed: '19'
-    macro: kimi-worker-configs
-    unit: findings-work
-    key: e6_distinct_configs_with_host_kv.N
-    value: 19
-    transform: format {}
-    match_scope: registry
-    unit_in_paragraph_pointers: false
-  - printed: '23'
-    macro: weight-precision-strings-v61
-    unit: lesson2
-    key: wdt_distinct_strings.value["v6.1"]
-    value: 23
-    transform: format {}
-    match_scope: registry
-    unit_in_paragraph_pointers: true
-  citations: []
-  source_files: []
-  evidence_pointers:
-  - lesson2/wdt_distinct_strings
 - id: sec3_lesson3:p2
   file: sections/sec3_lesson3.tex
   line: 11
@@ -19520,11 +19473,48 @@ claims:
   - lesson3/max_system_values
 - id: sec3_lesson3:p3
   file: sections/sec3_lesson3.tex
-  line: 25
-  text: 'The third assumption, that the system under test is a single server, held until the large LLMs and MoE models of
-    Gen II, with the memory pressure of Lesson~2, spread across machines and into racks. Once a model and its KV cache outgrow
-    a server''s HBM, serving systems split prefill and decode across machines~ and spread MoE models over many accelerators~,
-    which puts the interconnect on the serving '
+  line: 26
+  text: 'The second and third assumptions, that queries carry no state and that the system under test is a single server,
+    held through Gen~I. Gen~III breaks the second. A tool-using session accumulates context over many turns, and a system
+    serving many sessions must hold their growing KV caches beside the weights or move them to host memory and back. Inference''s
+    clock covers the memory traffic inside each '
+  numbers:
+  - printed: '18'
+    macro: kimi-host-kv-configs
+    unit: findings-work
+    key: e6_distinct_configs_with_host_kv.value
+    value: 18
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '19'
+    macro: kimi-worker-configs
+    unit: findings-work
+    key: e6_distinct_configs_with_host_kv.N
+    value: 19
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '23'
+    macro: weight-precision-strings-v61
+    unit: lesson2
+    key: wdt_distinct_strings.value["v6.1"]
+    value: 23
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  citations: []
+  source_files: []
+  evidence_pointers:
+  - lesson2/wdt_distinct_strings
+  - findings-work/e6_distinct_configs_with_host_kv
+- id: sec3_lesson3:p4
+  file: sections/sec3_lesson3.tex
+  line: 29
+  text: The single-server assumption held until the large LLMs and MoE models of Gen~II spread across machines and into racks.
+    Once a model and its KV cache outgrow a server's HBM, serving systems split prefill and decode across machines~ and spread
+    MoE models over many accelerators~, which puts the interconnect on the serving path. MLPerf's Inference results show the
+    shift arriving late. Through v4.0 eve
   numbers:
   - printed: '24'
     macro: inf-max-single-node-accelerators-v40
@@ -19571,9 +19561,9 @@ claims:
   - lesson3/median_system_range_v07_v61
   - lesson3/max_system_values
   - generations/ge72_by_type_and_era
-- id: sec3_lesson3:p4
+- id: sec3_lesson3:p5
   file: sections/sec3_lesson3.tex
-  line: 37
+  line: 41
   text: How these large systems are built is harder to see. The result schema records scale only as a node count, so a rack
     that reports each of its compute trays as a node looks the same as a cluster of servers joined by a network. In v6.1,
     16 of the 26 multi-node systems are trays inside one rack, and the rest, including the largest, are network-linked clusters.\footnote{A
@@ -19607,9 +19597,9 @@ claims:
   - lesson3/multinode_systems_last_round
   - lesson3/multinode_decomposition
   - lesson3/multinode_systems_last_round
-- id: sec3_lesson3:p5
+- id: sec3_lesson3:p6
   file: sections/sec3_lesson3.tex
-  line: 45
+  line: 49
   text: Admitting multi-node systems did not by itself let them show what they can do. Inference accepted multi-node submissions
     from v4.1, but its reference models could each be served within one server, so in our experience most multi-node results
     replicated a single-node deployment across nodes and scaled its throughput by data parallelism. Of the 184 multi-node
@@ -19659,9 +19649,9 @@ claims:
   source_files: []
   evidence_pointers:
   - multinode_scaling/multinode_rows
-- id: sec3_lesson3:p6
+- id: sec3_lesson3:p7
   file: sections/sec3_lesson3.tex
-  line: 49
+  line: 53
   text: The range of scale also strained how Inference judged latency. Its Server and Interactive scenarios fix one bound
     per model on the 99th-percentile time to first token and time per output token, and each bound had to suit every system
     that might run the model, from a single CPU server to a multi-accelerator node and, from v4.1, racks of many nodes, built
@@ -19713,9 +19703,9 @@ claims:
   evidence_pointers:
   - findings-curves/inference_bounds_ms
   - corpus/feat_interactive_scenario_first
-- id: sec3_lesson3:p7
+- id: sec3_lesson3:p8
   file: sections/sec3_lesson3.tex
-  line: 52
+  line: 56
   text: 'One bound also reads systems of different scales at very different parts of their range. Applied to the 8 single-turn
     Endpoints curves of these two models, the Server bound selects a point at 2 to 33\% of peak throughput on the DeepSeek-R1
     racks, 46 to 47\% on the GPT-OSS-120B racks, and 61\% on a four-accelerator system. The comparison is an analogy, since
@@ -19879,6 +19869,62 @@ claims:
   - mlcommons2026endpointsrules
   source_files: []
   evidence_pointers: []
+- id: sec3_lesson5:p2
+  file: sections/sec3_lesson5.tex
+  line: 11
+  text: The first three lessons concern what Inference measured. The fourth concerns why its results matter. MLPerf results
+    are valuable because they are trusted. Buyers cite them in requests for proposals, and the industry treats them as a reference
+    for what a system actually delivers. That trust rests on principles Inference held from the start, that results be relevant,
+    fair, reproducible, and inclusiv
+  numbers:
+  - printed: 68{,}247
+    macro: corpus-results
+    unit: corpus
+    key: corpus_results_total.value.all_divisions
+    value: 68247
+    transform: 'format {"sep": "{,}"}'
+    match_scope: registry
+    unit_in_paragraph_pointers: false
+  - printed: '188'
+    macro: corpus-submitters
+    unit: corpus
+    key: div_orgs.value.overall_normalized
+    value: 188
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: false
+  citations:
+  - reddi2020mlperfinference
+  source_files: []
+  evidence_pointers: []
+- id: sec3_lesson5:p4
+  file: sections/sec3_lesson5.tex
+  line: 15
+  text: Endpoints therefore changed how review runs, not what it requires. It keeps peer review, reproducibility, transparency,
+    and availability, but reviews each submission on its own schedule. Reviewers and submitters work asynchronously, through
+    issues filed on the submission, with no standing review meetings, so each reviewer takes the time a result needs within
+    21 days to object and until day 42 to r
+  numbers:
+  - printed: '21'
+    macro: rule-review-window-days
+    unit: source_facts
+    key: review_window_days.value[0]
+    value: 21.0
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: false
+  - printed: '42'
+    macro: rule-objection-resolution-days
+    unit: source_facts
+    key: objection_resolution_days.value[0]
+    value: 42.0
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: false
+  citations:
+  - mlcommons2026endpointsrules
+  source_files: []
+  evidence_pointers: []
 - id: sec4_endpoints:p3
   file: sections/sec4_endpoints.tex
   line: 28
@@ -19968,7 +20014,7 @@ claims:
   line: 54
   text: The same rules must admit any system that can serve a model, from one CPU server to a deployment that spans racks,
     and they tie the sampling to each system instead of fixing load levels. A fixed set of concurrencies would overload a
-    small system at its top and leave most of a large system's range unmeasured, and a fixed latency bound, as Lesson~3 found
+    small system at its top and leave most of a large system's range unmeasured, and a fixed latency bound, as Lesson~2 found
     for Inference's Server scenario, reads system
   numbers:
   - printed: '1'
@@ -20146,10 +20192,10 @@ claims:
 - id: sec4_endpoints:p16
   file: sections/sec4_endpoints.tex
   line: 74
-  text: Lesson~2 found large-LLM serving faster on parts with more memory bandwidth and capacity. In a Gen III multi-turn
-    tool-use session, the KV cache holds the context of earlier turns, so the time a turn takes depends on whether it reaches
-    the worker that holds its context and on which memory tier holds it. We therefore built Endpoints to run multi-turn tool-use
-    conversations, which the rules call age
+  text: Lesson~2 found that Gen~III sessions carry context between turns, which Inference's stateless queries never exercise.
+    In a Gen III multi-turn tool-use session, the KV cache holds the context of earlier turns, so the time a turn takes depends
+    on whether it reaches the worker that holds its context and on which memory tier holds it. We therefore built Endpoints
+    to run multi-turn tool-use conversatio
   numbers:
   - printed: '613'
     macro: agentic-dataset-conversations
@@ -20286,7 +20332,7 @@ claims:
 - id: sec4_endpoints:p22
   file: sections/sec4_endpoints.tex
   line: 102
-  text: Lesson~3 showed serving outgrowing one server, so we time the service where a user sits. The clock starts when a client
+  text: Lesson~2 showed serving outgrowing one server, so we time the service where a user sits. The clock starts when a client
     issues a request and stops as tokens arrive back at that client, so routing, queueing, cache lookup, and the network hop
     all fall inside the measurement. The client sends each turn over HTTP with a session-ID header~, and the submitter configures
     it through a YAML file without mo
@@ -20373,7 +20419,7 @@ claims:
   text: A CPU server and a rack cannot be compared on raw throughput, since the larger system would trivially win, so Endpoints
     divides each point's throughput by the power provisioned for the hardware that point engages~. The v1.0 ratings run from
     1.5~kW for the CPU server to 152~kW for a full rack. Measured energy per unit of work would be the ideal denominator,
-    but Lesson~4 found metering abandoned and
+    but Lesson~3 found metering abandoned and
   numbers:
   - printed: '1.5'
     macro: ep-rated-kw-min
@@ -21411,8 +21457,8 @@ claims:
   line: 38
   text: Turns of multi-turn sessions carry far more context than they produce, and the Kimi K3 configurations reserve room
     for it outside HBM. In Gen III agentic serving, each turn carries the context of the turns before it, and decode reads
-    the model weights and the cached context for every output token, adding to the memory traffic that Lesson~2 ties to serving
-    speed (Section~). Sixteen of the 119 multi
+    the model weights and the cached context for every output token, adding to the per-token memory reads of Section~. Sixteen
+    of the 119 multi-turn points, all from 2 cu
   numbers:
   - printed: '119'
     macro: multiturn-points

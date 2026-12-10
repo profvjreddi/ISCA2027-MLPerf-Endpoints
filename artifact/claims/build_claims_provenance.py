@@ -44,8 +44,10 @@ with open(os.path.join(ROOT, "artifact", "numbers", "registry.yml")) as _fh:
     REGISTRY = {e["key"]: e for e in (yaml.safe_load(_fh) or [])}
 MACROS = PN.load_macros()  # key -> printed text, from numbers.tex
 
-ORDER = ["abstract", "sec1_intro", "sec2_corpus", "sec3_lesson1", "sec3_lesson2", "sec3_lesson3", "sec3_lesson4",
-         "sec4_endpoints", "sec5a_findings", "sec5b_findings", "sec6_discussion", "sec7_related", "sec8_conclusion"]
+# The sections main.tex inputs, in order (acknowledgements carry no claims), so an added or removed section file is
+# picked up without editing this list.
+ORDER = [m for m in re.findall(r"^\\input\{sections/([A-Za-z0-9_]+)\}", open(os.path.join(ROOT, "main.tex")).read(), re.M)
+         if m != "acknowledgements"]
 SRC = re.compile(r"artifact/analyses/([a-z0-9_-]+)/\s*([A-Za-z0-9_.\[\]-]*)")
 
 
