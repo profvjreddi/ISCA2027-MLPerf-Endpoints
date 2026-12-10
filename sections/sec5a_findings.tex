@@ -11,6 +11,12 @@
 % source: artifact/analyses/corpus/ ep_curves_total, ep_submitters_distinct
 Measuring serving this way changes what a result says about a system. The \val{ep-curves} load curves of Section~\ref{sec:intro} hold \val{ep-points} load points in two releases, v0.7 and v1.0. Table~\ref{tab:endpoints} lists the \val{ep-curves-v10} v1.0 curves. The \val{ep-curves-v07} v0.7 curves, all single-turn, enter only the counts of Section~\ref{sec:findings-config}. Read along the per-user axis, the v1.0 curves show that a comparison at one load point can mislead, and across both releases most curves that record their setup change it as load rises.
 
+\subsection{Throughput per Kilowatt and E2E Interactivity}
+\label{sec:findings-modelview}
+
+% source: artifact/analyses/views/ accelerator_range, peak_spread_by_model, peak_order_changes_per_kw, peak_order_changes_max_raw_gap
+Throughput per provisioned kilowatt places the CPU server, the eight-accelerator servers, and deployments of \val{views-acc-min} to \val{views-acc-max} accelerators on one axis. Taking each curve at its peak, raw throughput across the curves of one model spans \val{views-ds-raw-spread}$\times$ for DeepSeek-V4.1-Flash and \val{views-qwen-raw-spread}$\times$ for Qwen3.6-35B-A3B, while throughput per kilowatt spans \val{views-ds-kw-spread}$\times$ and \val{views-qwen-kw-spread}$\times$. The division seldom changes which curve leads. Of the \val{views-order-pairs} pairs of curves that serve the same model, \val{views-order-changes} change order at peak, and in each of them the raw peaks lie within \val{views-order-max-gap-pct}\% of each other. The ratings are provisioned rather than metered (Section~\ref{sec:endpoints-power}), so these ratios compare throughput per unit of provisioned capacity, not energy.
+
 % source: artifact/analyses/views/ points, curves, worked_pair; artifact/analyses/interactivity/ targets_tok_s_user. Figure: artifact/figures/fig08_views/
 \begin{figure}[t]
   \centering
@@ -20,16 +26,10 @@ Measuring serving this way changes what a result says about a system. The \val{e
 \end{figure}
 % source: artifact/analyses/views/ peak_spread_by_model, worked_pair, accelerator_range
 
-\subsection{Throughput per Kilowatt and E2E Interactivity}
-\label{sec:findings-modelview}
-
-% source: artifact/analyses/views/ accelerator_range, peak_spread_by_model, peak_order_changes_per_kw, peak_order_changes_max_raw_gap
-Throughput per provisioned kilowatt places the CPU server, the eight-accelerator servers, and deployments of \val{views-acc-min} to \val{views-acc-max} accelerators on one axis. Taking each curve at its peak, raw throughput across the curves of one model spans \val{views-ds-raw-spread}$\times$ for DeepSeek-V4.1-Flash and \val{views-qwen-raw-spread}$\times$ for Qwen3.6-35B-A3B, while throughput per kilowatt spans \val{views-ds-kw-spread}$\times$ and \val{views-qwen-kw-spread}$\times$. The division seldom changes which curve leads. Of the \val{views-order-pairs} pairs of curves that serve the same model, \val{views-order-changes} change order at peak, and in each of them the raw peaks lie within \val{views-order-max-gap-pct}\% of each other. The ratings are provisioned rather than metered (Section~\ref{sec:endpoints-power}), so these ratios compare throughput per unit of provisioned capacity, not energy.
-
 % source: artifact/analyses/views/ worked_pair (large_over_small_per_kw, large_acc_engaged, same_serving_framework, precision); artifact/analyses/interactivity/ targets_tok_s_user
 How far one deployment leads another depends on the E2E interactivity it must sustain. Figure~\ref{fig:views} draws the DeepSeek-V4.1-Flash curves per kilowatt and highlights two deployments of one platform by one submitter, Sub-A's HBM4 trays with \val{wp-small-acc} and with \val{wp-large-acc} accelerators. Each point is rated for the trays it engages, and the points of the larger deployment engage \val{wp-large-engaged-min} or \val{wp-large-acc} accelerators. At peak the two deliver nearly the same throughput per kilowatt, the larger \val{wp-peak}$\times$ the smaller, and at \val{gen-target-3-tok-s} tokens per second per user the ratio is still \val{wp-50}$\times$. At \val{gen-target-4-tok-s} the larger deployment leads by \val{wp-100}$\times$, and at \val{gen-target-top-tok-s} by \val{wp-200}$\times$, each read from the step frontier through submitted points. The two packages come from different cohorts and also differ in serving-software build and declared precision, so the ratio compares two submitted deployments rather than size alone.
 
-% source: artifact/analyses/views/ max_interactivity_by_form, best_tray_over_best_server_per_kw
+% source: artifact/analyses/views/ max_interactivity_by_form, best_tray_over_best_server_per_kw; artifact/analyses/interactivity/ targets_tok_s_user
 Only this axis shows which deployments reach fast per-user rates at all. The \val{views-ds-servers} DeepSeek-V4.1-Flash curves on eight-accelerator servers, all from Sub-B, reach at most \val{views-ds-server-max-x} tokens per second per user, while the \val{views-ds-trays} deployments on four-accelerator trays reach \val{views-ds-tray-max-x-min} to \val{views-ds-tray-max-x-max}. Per kilowatt, the best tray deployment leads the best server by \val{views-lead-peak}$\times$ at peak, \val{views-lead-50}$\times$ at \val{gen-target-3-tok-s} tokens per second per user, and \val{views-lead-100}$\times$ at \val{gen-target-4-tok-s}, where \val{views-servers-reaching-100} of the \val{views-ds-servers} server curves still qualifies. The two forms also differ in accelerator generation, software, and submitter, so these ratios describe the submitted deployments rather than an effect of scale.
 
 \subsection{Comparisons Change with Required Interactivity}
