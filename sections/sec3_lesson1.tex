@@ -11,7 +11,7 @@
 \section{Four Lessons from MLPerf Results}
 \label{sec:lessons}
 
-\label{sec:corpus-measure}Because Endpoints serves datacenter deployments, the lessons draw on Closed datacenter Inference results from v0.7 to v6.1, which show serving outgrowing each of these four assumptions. Read against the principles of Section~\ref{sec:intro}, the first two lessons concern relevance, as models turned over and systems outgrew the stateless single server, and the second also inclusion, since load points that each submitter places let a CPU server and a rack each show its own range. The third, on the single operating point, concerns fair comparison across scales, and the fourth the rules and review that keep results fair and reproducible. Each lesson opens with its takeaway and what Endpoints must provide as a result (Section~\ref{sec:endpoints-philosophy}).
+\label{sec:corpus-measure}Because Endpoints serves datacenter deployments, the lessons draw on Closed datacenter Inference results from v0.7 to v6.1, which show serving outgrowing each of these four assumptions. The first three lessons test the fixed suite, the stateless query and the single server, and the single operating point, and the fourth turns to the rules and review that make results trusted. Each lesson opens with its takeaway and what Endpoints must provide as a result (Section~\ref{sec:endpoints-philosophy}).
 % source: artifact/analyses/corpus/ inf_rows_closed_dc
 
 \subsection{Lesson 1. Model Half-Life}
