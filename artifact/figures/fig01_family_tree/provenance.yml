@@ -7,9 +7,9 @@ records:
     path: artifact/figures/fig01_family_tree/plot.py
     sha256: e954e23a769fa7ab2b3c16e83bca164d883253e080926e6238bdfa2219755960
   command: cd artifact/figures/fig01_family_tree && python3 plot.py
-  generated_utc: '2026-12-10T12:12:10+00:00'
+  generated_utc: '2026-12-10T12:16:07+00:00'
   git:
-    commit: 17f7f1fdef6c55699f360fb6bbb24755d0d30aa4
+    commit: 8e79dbb80b35b3b20f1d2e639ab4ff5a635501dc
     dirty: true
   python: 3.14.3
   packages:
@@ -22,7 +22,7 @@ records:
   results_read:
   - unit: corpus
     path: artifact/analyses/corpus/results.json
-    sha256: 136584fe231a22f5d7d0cf271536f7fc27bf9b2c0c591325902b45050f34c93d
+    sha256: 088068342770fac97215b6a7f3c443ee79ea28fc833814d964e939a5f5889ec7
     keys_read:
     - feat_inf_multinode_closed_dc
     - feat_inf_power_closed_dc
@@ -35,7 +35,7 @@ records:
   - unit: corpus
     via: script reads artifact/analyses/corpus/results.json
     ledger: artifact/analyses/corpus/inputs.json
-    ledger_sha256: 98bf1fe3fba2f4d11057cbe3d409986f561ec645731e7632c4e454ea2fca494a
+    ledger_sha256: d3c42c6d70179c16f4139ff8deb1917a3dc3187e16892b2738fd138887c77d1e
   raw_inputs_count: 17
   raw_inputs:
   - path: data/raw/automotive_and_algoperf/mlperf_algoperf_v0.5.csv
