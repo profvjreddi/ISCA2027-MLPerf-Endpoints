@@ -5,13 +5,13 @@ records:
 - paper_label: tab:endpoints
   script:
     path: artifact/tables/tab02_endpoints/table.py
-    sha256: 5062399f97a0a291b711653331563ee886eb854a8156217d52c79f332039d6cc
+    sha256: 01d79388766d8090383dad635c8d7c9127a5ae3edf85b80151d0dcdcd71161ab
   command: cd artifact/tables/tab02_endpoints && python3 table.py
-  generated_utc: '2026-12-10T14:55:29+00:00'
+  generated_utc: '2026-12-10T15:21:05+00:00'
   git:
-    commit: 92018b181d9e04edddc5d2c14a83547e34b82a19
+    commit: 96b13081a71cc89c37a986552b30b564e69299e2
     dirty: true
-  python: 3.14.3
+  python: 3.14.6
   packages:
     numpy: 2.5.3
     pandas: 3.0.5
@@ -10640,5 +10640,5 @@ records:
     - endpoints
   outputs:
   - path: artifact/tables/tab02_endpoints/table_endpoints.tex
-    sha256: 0c81fdb78476dcd41c57f8c73698fb71f4a1544423189dc2c85cbe2d0ca265d5
+    sha256: 2e657ad49b4c01cdc8473aa905c8d8c12ca2da9765a6fbc9f0bc0f7ef1ff056e
   drift: []

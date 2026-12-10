@@ -5,13 +5,13 @@ records:
 - paper_label: tab:generations
   script:
     path: artifact/tables/tab01_generations/table.py
-    sha256: 9672567cf0366af8a3e36be9bc36c3d01140760756fd5bc69b83cb9543cbb704
+    sha256: 17e537f4653c5e3c24761a2f207d990dc679a001347bfbdeea281f373d7bf707
   command: cd artifact/tables/tab01_generations && python3 table.py
-  generated_utc: '2026-12-10T14:55:29+00:00'
+  generated_utc: '2026-12-10T15:21:03+00:00'
   git:
-    commit: 92018b181d9e04edddc5d2c14a83547e34b82a19
+    commit: 96b13081a71cc89c37a986552b30b564e69299e2
     dirty: true
-  python: 3.14.3
+  python: 3.14.6
   packages:
     numpy: 2.5.3
     pandas: 3.0.5
@@ -13139,5 +13139,5 @@ records:
     - suites_state
   outputs:
   - path: artifact/tables/tab01_generations/table_generations.tex
-    sha256: 021a722566c08b407246de2924926838f0830c4aefbe7233fc2a16526eac540a
+    sha256: af4d15b29b51c763d3e225fe1d0c9d9ab3802da59e62b40dd659b4be9ee3bdd0
   drift: []
