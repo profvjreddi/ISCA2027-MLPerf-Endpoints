@@ -1,10 +1,10 @@
 {
  "manifest": {
   "script": "artifact/analyses/interactivity/analysis.py",
-  "script_sha256": "bbb59a219db3ea068645378916197e366e085c42735b415f79b24edd8ed33b89",
+  "script_sha256": "bb85c891b85a57f53593d97f4c0a9ad7cc14e4670242ca1d9d11d1b5baa6ce8e",
   "command": "/usr/local/bin/python3 analysis.py",
   "cwd": "artifact/analyses/interactivity",
-  "run_utc": "2026-12-10T14:55:06+00:00",
+  "run_utc": "2026-12-10T21:37:46+00:00",
   "python": "3.14.3",
   "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
   "numpy": "2.5.3",
@@ -12,40 +12,40 @@
   "pyyaml": "6.0.3",
   "matplotlib": "3.11.1",
   "inputs_sha256": {
-   "csv_v1.0": "7d2663ed8598a2589ecbc1640114d55308d6d2d1f37a2d57bf5a86dec833b358",
+   "csv_v1.0": "8a3975447d9fca570b3856a99e2859685559a418e54a323a90cb21ccf9846b9c",
    "rules": "47aec0ea8687ba6fd16f34f513f1375bd5de8859912040a8dac6069379e35845",
    "agentic_readme": "f1f1877f115031006d6b10cc3feb1f2c98c215fb1ad7f7137765ed828c273297",
    "tree_C0": "cdccc1c4f25d7fa79caea4d4a827d7603f121d6c305073b3e3461a4b8908b94d",
    "tree_C1": "a1c1cb5ebd0c833e65de7ef26a581794e696c7c5720053b09c69ac2605c16e70",
-   "raw_manifest": "d9d41a3cc7de1ceb4631f3446af4cbeb7c0070f01de79b72f132875f06f2c800"
+   "raw_manifest": "c78ccf44a220d689c6a4adb46263b54db69e8d8c3e79cdf03384c763bd85fc6e"
   },
-  "upstream_labels_sha256": "a816120fd37d9c2086f166b588c7767da32d78a8c2d03fc41d0d7bd9cdd67ad9",
-  "point_files_sha256_of_sorted_listing": "3b6dc7f2a585338e16b42b7d0b050e0da3d1cee1d2f62ea1d7624bdaa164ffd6",
+  "upstream_labels_sha256": "ba802d9fed787ff4a60fea5bd3302890e573b33ac8b281dae8791ef546e17071",
+  "point_files_sha256_of_sorted_listing": "61ba254e138930818c9990f0cbaed4d8d5cff069a1d816250d1ed6daba5e2c24",
   "prereg_sha256": "25f2e17d1adbf95cdbc6ab4cd14b8f1e6595fe5813a3c07f8dba04f806249226",
   "seeds": "none (nothing sampled)"
  },
  "results": {
   "n_points": {
-   "value": 137,
+   "value": 190,
    "kind": "count",
    "source": "endpoints/mlperf_endpoints_v1.0_public.csv"
   },
   "n_points_with_e2e_interactivity_and_tps": {
-   "value": 137,
+   "value": 190,
    "kind": "count",
-   "N": 137,
+   "N": 190,
    "source": "result_summary.json per point (path from CSV source_path)"
   },
   "csv_tps_vs_summary_max_abs_rel_diff": {
    "value": 1.9377853131363716e-07,
    "kind": "derived",
-   "N": 137,
+   "N": 190,
    "formula": "max over points |CSV system_tps - result_summary tps| / tps"
   },
   "tpot_min_negative_points": {
-   "value": 19,
+   "value": 43,
    "kind": "count",
-   "N": 137,
+   "N": 190,
    "note": "points whose tpot.min is negative in result_summary.json (median and p90 are used, not min)"
   },
   "v07_files_with_e2e_interactivity": {
@@ -62,7 +62,8 @@
     "accelerator_codes": {
      "Acc-1": "288~GB HBM3e, 4 per tray, 72-way domain",
      "Acc-2": "288~GB HBM4, 4 per tray, 72-way domain",
-     "Acc-3": "141~GB HBM3e, 8 per server"
+     "Acc-3": "141~GB HBM3e, 8 per server",
+     "Acc-4": "191--192~GB HBM3, 8 per server"
     },
     "model_labels_used": [
      "120B MoE",
@@ -76,22 +77,22 @@
    "source": "analysis/endpoints/results.json (submitter_anonymization re-derived and asserted; table2_rows accel_class; model_labels)"
   },
   "n_curves": {
-   "value": 14,
+   "value": 21,
    "kind": "count",
    "formula": "group by release, cohort, submitter, submission_package, system, model"
   },
   "n_multiturn_curves": {
-   "value": 12,
+   "value": 18,
    "kind": "count"
   },
   "n_multiturn_points": {
-   "value": 119,
+   "value": 164,
    "kind": "count"
   },
   "mt_peak_ttft_p99_s": {
    "value": {
     "min": 0.571658543,
-    "median": 34.461840557,
+    "median": 24.8436540985,
     "max": 90.708137562,
     "per_curve_sorted": [
      {
@@ -110,9 +111,34 @@
       "ttft_p99_s": 1.36060257
      },
      {
+      "curve": "v1.0|2026-12-C0|Krai|1.0.0.deepseek-v4_1-flash.agentic_combined.2|Dell PowerEdge XE9680 (8x MI300X-OAM-192GB, vLLM + Krai MoE+sparseMLA kernels)|deepseek-v4_1-flash",
+      "peak_concurrency": 512,
+      "ttft_p99_s": 10.269337067
+     },
+     {
+      "curve": "v1.0|2026-12-C0|NVIDIA|1.0.1.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.1|NVIDIA Vera Rubin NVL72 (vLLM + Dynamo)|deepseek-v4_1-flash",
+      "peak_concurrency": 18432,
+      "ttft_p99_s": 13.922384476
+     },
+     {
+      "curve": "v1.0|2026-12-C0|Krai|1.0.1.deepseek-v4_1-flash.agentic_combined.1|HPE Cray XD670 (8x H200-SXM-141GB, vLLM)|deepseek-v4_1-flash",
+      "peak_concurrency": 1024,
+      "ttft_p99_s": 16.80867107
+     },
+     {
       "curve": "v1.0|2026-11-C0|Intel|1.0.0.qwen3_6-35b-a3b.agentic_combined.1|1-node-2S-GNR_128C|qwen3_6-35b-a3b",
       "peak_concurrency": 256,
       "ttft_p99_s": 20.036566844
+     },
+     {
+      "curve": "v1.0|2026-12-C0|Krai|1.0.1.deepseek-v4_1-flash.agentic_combined.2|HPE Cray XD670 (8x H200-SXM-141GB, vLLM)|deepseek-v4_1-flash",
+      "peak_concurrency": 1024,
+      "ttft_p99_s": 20.870020855
+     },
+     {
+      "curve": "v1.0|2026-12-C0|Krai|1.0.0.deepseek-v4_1-flash.agentic_combined.3|Dell PowerEdge XE9680 (8x MI300X-OAM-192GB, vLLM + Krai MoE kernels)|deepseek-v4_1-flash",
+      "peak_concurrency": 384,
+      "ttft_p99_s": 21.939599659
      },
      {
       "curve": "v1.0|2026-11-C1|NVIDIA|1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.3|NVIDIA Vera Rubin NVL72 (4-GPU SUT)|deepseek-v4_1-flash",
@@ -145,6 +171,11 @@
       "ttft_p99_s": 83.315091226
      },
      {
+      "curve": "v1.0|2026-12-C0|Krai|1.0.0.deepseek-v4_1-flash.agentic_combined.4|Dell PowerEdge XE9680 (8x MI300X-OAM-192GB, stock vLLM)|deepseek-v4_1-flash",
+      "peak_concurrency": 512,
+      "ttft_p99_s": 86.778451183
+     },
+     {
       "curve": "v1.0|2026-11-C1|org|1.0.1.kimi-k3.agentic_combined.2|Azure ND GB300-v6|kimi-k3",
       "peak_concurrency": 1024,
       "ttft_p99_s": 88.876011062
@@ -157,26 +188,33 @@
     ]
    },
    "kind": "derived",
-   "N": 12,
+   "N": 18,
    "formula": "per multi-turn curve: result_summary ttft.percentiles['99.0'] at the point of highest tps, in seconds",
    "source": "result_summary.json of each point (via endpoints/mlperf_endpoints_v1.0_public.csv source_path)"
   },
   "dominated_points": {
    "value": {
-    "Sub-B | Acc-1 | 671B MoE, reasoning | C0": 2,
-    "Sub-B | Acc-1 | 552B MoE | C0": 0,
-    "Sub-B | Acc-1 | 120B MoE | C0": 0,
-    "Sub-B | Acc-1 | largest MoE | C0": 0,
-    "Sub-B | Acc-1 | 35B MoE (3B active) | C0": 0,
-    "Sub-C | CPU | 35B MoE (3B active) | C0": 0,
-    "Sub-A | Acc-1 | 552B MoE | C0": 0,
-    "Sub-A | Acc-1 | largest MoE | C0": 1,
-    "Sub-A | Acc-2 | largest MoE | C0": 3,
-    "Sub-A | Acc-1 | 35B MoE (3B active) | C0": 0,
-    "Sub-D | Acc-3 | 552B MoE | C1": 0,
-    "Sub-A | Acc-2 | 552B MoE | C1": 0,
-    "Sub-A | Acc-2 | 35B MoE (3B active) | C1": 0,
-    "Sub-E | Acc-1 | largest MoE | C1": 0
+    "Sub-C | Acc-1 | 671B MoE, reasoning | 11-C0": 2,
+    "Sub-C | Acc-1 | 552B MoE | 11-C0": 0,
+    "Sub-C | Acc-1 | 120B MoE | 11-C0": 0,
+    "Sub-C | Acc-1 | largest MoE | 11-C0": 0,
+    "Sub-C | Acc-1 | 35B MoE (3B active) | 11-C0": 0,
+    "Sub-D | CPU | 35B MoE (3B active) | 11-C0": 0,
+    "Sub-A | Acc-1 | 552B MoE | 11-C0": 0,
+    "Sub-A | Acc-1 | largest MoE | 11-C0": 1,
+    "Sub-A | Acc-2 | largest MoE | 11-C0": 3,
+    "Sub-A | Acc-1 | 35B MoE (3B active) | 11-C0": 0,
+    "Sub-B | Acc-3 | 552B MoE | 11-C1": 0,
+    "Sub-A | Acc-2 | 552B MoE | 11-C1": 0,
+    "Sub-A | Acc-2 | 35B MoE (3B active) | 11-C1": 0,
+    "Sub-E | Acc-1 | largest MoE | 11-C1": 0,
+    "Sub-F | Acc-4 | 120B MoE | 12-C0": 1,
+    "Sub-B | Acc-4 | 552B MoE | 12-C0 | pkg 2": 0,
+    "Sub-B | Acc-4 | 552B MoE | 12-C0 | pkg 3": 1,
+    "Sub-B | Acc-4 | 552B MoE | 12-C0 | pkg 4": 0,
+    "Sub-B | Acc-3 | 552B MoE | 12-C0 | pkg 1": 0,
+    "Sub-B | Acc-3 | 552B MoE | 12-C0 | pkg 2": 0,
+    "Sub-A | Acc-2 | 552B MoE | 12-C0": 0
    },
    "kind": "count",
    "formula": "points of a curve dominated by another point of the same curve (x>= and y>=, one strict)"
@@ -209,11 +247,11 @@
   },
   "per_curve": {
    "value": {
-    "Sub-B | Acc-1 | 671B MoE, reasoning | C0": {
+    "Sub-C | Acc-1 | 671B MoE, reasoning | 11-C0": {
      "model": "671B MoE, reasoning",
      "acc": "Acc-1",
-     "sub": "Sub-B",
-     "cohort": "C0",
+     "sub": "Sub-C",
+     "cohort": "11-C0",
      "agentic": false,
      "points": 10,
      "trays": 18,
@@ -253,11 +291,11 @@
       "200": 0.06890724024728062
      }
     },
-    "Sub-B | Acc-1 | 552B MoE | C0": {
+    "Sub-C | Acc-1 | 552B MoE | 11-C0": {
      "model": "552B MoE",
      "acc": "Acc-1",
-     "sub": "Sub-B",
-     "cohort": "C0",
+     "sub": "Sub-C",
+     "cohort": "11-C0",
      "agentic": true,
      "points": 9,
      "trays": 1,
@@ -297,11 +335,11 @@
       "200": 0.0915775949571455
      }
     },
-    "Sub-B | Acc-1 | 120B MoE | C0": {
+    "Sub-C | Acc-1 | 120B MoE | 11-C0": {
      "model": "120B MoE",
      "acc": "Acc-1",
-     "sub": "Sub-B",
-     "cohort": "C0",
+     "sub": "Sub-C",
+     "cohort": "11-C0",
      "agentic": false,
      "points": 8,
      "trays": 18,
@@ -341,11 +379,11 @@
       "200": 0.07580516818871101
      }
     },
-    "Sub-B | Acc-1 | largest MoE | C0": {
+    "Sub-C | Acc-1 | largest MoE | 11-C0": {
      "model": "largest MoE",
      "acc": "Acc-1",
-     "sub": "Sub-B",
-     "cohort": "C0",
+     "sub": "Sub-C",
+     "cohort": "11-C0",
      "agentic": true,
      "points": 10,
      "trays": 8,
@@ -385,11 +423,11 @@
       "200": null
      }
     },
-    "Sub-B | Acc-1 | 35B MoE (3B active) | C0": {
+    "Sub-C | Acc-1 | 35B MoE (3B active) | 11-C0": {
      "model": "35B MoE (3B active)",
      "acc": "Acc-1",
-     "sub": "Sub-B",
-     "cohort": "C0",
+     "sub": "Sub-C",
+     "cohort": "11-C0",
      "agentic": true,
      "points": 9,
      "trays": 1,
@@ -429,11 +467,11 @@
       "200": 0.49026778018282086
      }
     },
-    "Sub-C | CPU | 35B MoE (3B active) | C0": {
+    "Sub-D | CPU | 35B MoE (3B active) | 11-C0": {
      "model": "35B MoE (3B active)",
      "acc": "CPU",
-     "sub": "Sub-C",
-     "cohort": "C0",
+     "sub": "Sub-D",
+     "cohort": "11-C0",
      "agentic": true,
      "points": 7,
      "trays": 1,
@@ -473,11 +511,11 @@
       "200": null
      }
     },
-    "Sub-A | Acc-1 | 552B MoE | C0": {
+    "Sub-A | Acc-1 | 552B MoE | 11-C0": {
      "model": "552B MoE",
      "acc": "Acc-1",
      "sub": "Sub-A",
-     "cohort": "C0",
+     "cohort": "11-C0",
      "agentic": true,
      "points": 9,
      "trays": 1,
@@ -517,11 +555,11 @@
       "200": 0.09402409958239263
      }
     },
-    "Sub-A | Acc-1 | largest MoE | C0": {
+    "Sub-A | Acc-1 | largest MoE | 11-C0": {
      "model": "largest MoE",
      "acc": "Acc-1",
      "sub": "Sub-A",
-     "cohort": "C0",
+     "cohort": "11-C0",
      "agentic": true,
      "points": 16,
      "trays": 12,
@@ -561,11 +599,11 @@
       "200": null
      }
     },
-    "Sub-A | Acc-2 | largest MoE | C0": {
+    "Sub-A | Acc-2 | largest MoE | 11-C0": {
      "model": "largest MoE",
      "acc": "Acc-2",
      "sub": "Sub-A",
-     "cohort": "C0",
+     "cohort": "11-C0",
      "agentic": true,
      "points": 13,
      "trays": 12,
@@ -605,11 +643,11 @@
       "200": null
      }
     },
-    "Sub-A | Acc-1 | 35B MoE (3B active) | C0": {
+    "Sub-A | Acc-1 | 35B MoE (3B active) | 11-C0": {
      "model": "35B MoE (3B active)",
      "acc": "Acc-1",
      "sub": "Sub-A",
-     "cohort": "C0",
+     "cohort": "11-C0",
      "agentic": true,
      "points": 9,
      "trays": 1,
@@ -649,11 +687,11 @@
       "200": 0.48398044089079034
      }
     },
-    "Sub-D | Acc-3 | 552B MoE | C1": {
+    "Sub-B | Acc-3 | 552B MoE | 11-C1": {
      "model": "552B MoE",
      "acc": "Acc-3",
-     "sub": "Sub-D",
-     "cohort": "C1",
+     "sub": "Sub-B",
+     "cohort": "11-C1",
      "agentic": true,
      "points": 9,
      "trays": 1,
@@ -693,11 +731,11 @@
       "200": null
      }
     },
-    "Sub-A | Acc-2 | 552B MoE | C1": {
+    "Sub-A | Acc-2 | 552B MoE | 11-C1": {
      "model": "552B MoE",
      "acc": "Acc-2",
      "sub": "Sub-A",
-     "cohort": "C1",
+     "cohort": "11-C1",
      "agentic": true,
      "points": 10,
      "trays": 1,
@@ -737,11 +775,11 @@
       "200": 0.19609134947873835
      }
     },
-    "Sub-A | Acc-2 | 35B MoE (3B active) | C1": {
+    "Sub-A | Acc-2 | 35B MoE (3B active) | 11-C1": {
      "model": "35B MoE (3B active)",
      "acc": "Acc-2",
      "sub": "Sub-A",
-     "cohort": "C1",
+     "cohort": "11-C1",
      "agentic": true,
      "points": 11,
      "trays": 1,
@@ -781,11 +819,11 @@
       "200": 0.8567281945845601
      }
     },
-    "Sub-E | Acc-1 | largest MoE | C1": {
+    "Sub-E | Acc-1 | largest MoE | 11-C1": {
      "model": "largest MoE",
      "acc": "Acc-1",
      "sub": "Sub-E",
-     "cohort": "C1",
+     "cohort": "11-C1",
      "agentic": true,
      "points": 7,
      "trays": 12,
@@ -824,6 +862,314 @@
       "100": 0.06904887272891658,
       "200": null
      }
+    },
+    "Sub-F | Acc-4 | 120B MoE | 12-C0": {
+     "model": "120B MoE",
+     "acc": "Acc-4",
+     "sub": "Sub-F",
+     "cohort": "12-C0",
+     "agentic": false,
+     "points": 8,
+     "trays": 1,
+     "accelerators": 8,
+     "rated_kw": 10.05,
+     "peak_tps": 36723.90460033538,
+     "x_range": [
+      9.202888100957228,
+      125.87901199503418
+     ],
+     "T_interp": {
+      "10": 35040.54601180149,
+      "25": 20204.92007244884,
+      "50": 10444.092582379333,
+      "100": 4872.881640826997,
+      "200": null
+     },
+     "T_step": {
+      "10": 28690.802733065168,
+      "25": 11553.062890076066,
+      "50": 8158.551236583089,
+      "100": 4832.219043461099,
+      "200": null
+     },
+     "frac_peak_interp": {
+      "10": 0.9541617753652885,
+      "25": 0.550184417815537,
+      "50": 0.2843949382845296,
+      "100": 0.13268963891117655,
+      "200": null
+     },
+     "frac_peak_step": {
+      "10": 0.781256869205655,
+      "25": 0.31459244369049355,
+      "50": 0.2221591447143826,
+      "100": 0.13158238744082157,
+      "200": null
+     }
+    },
+    "Sub-B | Acc-4 | 552B MoE | 12-C0 | pkg 2": {
+     "model": "552B MoE",
+     "acc": "Acc-4",
+     "sub": "Sub-B",
+     "cohort": "12-C0",
+     "agentic": true,
+     "points": 7,
+     "trays": 1,
+     "accelerators": 8,
+     "rated_kw": 9.9,
+     "peak_tps": 7417.057966464173,
+     "x_range": [
+      15.728280022356673,
+      94.13281723728657
+     ],
+     "T_interp": {
+      "10": null,
+      "25": 6281.404900360337,
+      "50": 4299.824938248674,
+      "100": null,
+      "200": null
+     },
+     "T_step": {
+      "10": null,
+      "25": 6203.37767351566,
+      "50": 3608.209273285121,
+      "100": null,
+      "200": null
+     },
+     "frac_peak_interp": {
+      "10": null,
+      "25": 0.8468863164830813,
+      "50": 0.5797210912588387,
+      "100": null,
+      "200": null
+     },
+     "frac_peak_step": {
+      "10": null,
+      "25": 0.8363663465438583,
+      "50": 0.4864744605744548,
+      "100": null,
+      "200": null
+     }
+    },
+    "Sub-B | Acc-4 | 552B MoE | 12-C0 | pkg 3": {
+     "model": "552B MoE",
+     "acc": "Acc-4",
+     "sub": "Sub-B",
+     "cohort": "12-C0",
+     "agentic": true,
+     "points": 7,
+     "trays": 1,
+     "accelerators": 8,
+     "rated_kw": 9.9,
+     "peak_tps": 5489.387614300242,
+     "x_range": [
+      15.937769318465678,
+      86.09037968573946
+     ],
+     "T_interp": {
+      "10": null,
+      "25": 4880.711338379329,
+      "50": 3490.2465850951967,
+      "100": null,
+      "200": null
+     },
+     "T_step": {
+      "10": null,
+      "25": 4127.7273952497835,
+      "50": 3242.673593300787,
+      "100": null,
+      "200": null
+     },
+     "frac_peak_interp": {
+      "10": null,
+      "25": 0.8891176359389765,
+      "50": 0.635817113005986,
+      "100": null,
+      "200": null
+     },
+     "frac_peak_step": {
+      "10": null,
+      "25": 0.7519467899291284,
+      "50": 0.5907168196418474,
+      "100": null,
+      "200": null
+     }
+    },
+    "Sub-B | Acc-4 | 552B MoE | 12-C0 | pkg 4": {
+     "model": "552B MoE",
+     "acc": "Acc-4",
+     "sub": "Sub-B",
+     "cohort": "12-C0",
+     "agentic": true,
+     "points": 7,
+     "trays": 1,
+     "accelerators": 8,
+     "rated_kw": 9.9,
+     "peak_tps": 3621.510553542167,
+     "x_range": [
+      7.420386764922058,
+      59.6264639493452
+     ],
+     "T_interp": {
+      "10": 3551.0032973307816,
+      "25": 2822.3510678721204,
+      "50": 1952.8303343389755,
+      "100": null,
+      "200": null
+     },
+     "T_step": {
+      "10": 3341.1185108239915,
+      "25": 2282.157977216097,
+      "50": 1889.2961331699958,
+      "100": null,
+      "200": null
+     },
+     "frac_peak_interp": {
+      "10": 0.9805309814319267,
+      "25": 0.7793297924015723,
+      "50": 0.5392308832094744,
+      "100": null,
+      "200": null
+     },
+     "frac_peak_step": {
+      "10": 0.9225759421178749,
+      "25": 0.6301674241937356,
+      "50": 0.5216873194866413,
+      "100": null,
+      "200": null
+     }
+    },
+    "Sub-B | Acc-3 | 552B MoE | 12-C0 | pkg 1": {
+     "model": "552B MoE",
+     "acc": "Acc-3",
+     "sub": "Sub-B",
+     "cohort": "12-C0",
+     "agentic": true,
+     "points": 7,
+     "trays": 1,
+     "accelerators": 8,
+     "rated_kw": 9.732,
+     "peak_tps": 12696.268139970449,
+     "x_range": [
+      13.294842065457576,
+      129.70485780347116
+     ],
+     "T_interp": {
+      "10": null,
+      "25": 9142.526764352764,
+      "50": 5581.899408642065,
+      "100": 4150.2322846954585,
+      "200": null
+     },
+     "T_step": {
+      "10": null,
+      "25": 7653.705938709821,
+      "50": 4598.954065441176,
+      "100": 3780.6025100608367,
+      "200": null
+     },
+     "frac_peak_interp": {
+      "10": null,
+      "25": 0.7200955953009703,
+      "50": 0.4396488280732749,
+      "100": 0.32688599822728054,
+      "200": null
+     },
+     "frac_peak_step": {
+      "10": null,
+      "25": 0.602831151195869,
+      "50": 0.3622288072951711,
+      "100": 0.2977727367114063,
+      "200": null
+     }
+    },
+    "Sub-B | Acc-3 | 552B MoE | 12-C0 | pkg 2": {
+     "model": "552B MoE",
+     "acc": "Acc-3",
+     "sub": "Sub-B",
+     "cohort": "12-C0",
+     "agentic": true,
+     "points": 7,
+     "trays": 1,
+     "accelerators": 8,
+     "rated_kw": 9.732,
+     "peak_tps": 9968.163715933948,
+     "x_range": [
+      10.412796878407718,
+      94.64719610836976
+     ],
+     "T_interp": {
+      "10": null,
+      "25": 6865.600971504773,
+      "50": 4143.532527200777,
+      "100": null,
+      "200": null
+     },
+     "T_step": {
+      "10": null,
+      "25": 6503.4376519151465,
+      "50": 3475.998179493864,
+      "100": null,
+      "200": null
+     },
+     "frac_peak_interp": {
+      "10": null,
+      "25": 0.6887528302259143,
+      "50": 0.41567661259188665,
+      "100": null,
+      "200": null
+     },
+     "frac_peak_step": {
+      "10": null,
+      "25": 0.6524208306811321,
+      "50": 0.3487099809504069,
+      "100": null,
+      "200": null
+     }
+    },
+    "Sub-A | Acc-2 | 552B MoE | 12-C0": {
+     "model": "552B MoE",
+     "acc": "Acc-2",
+     "sub": "Sub-A",
+     "cohort": "12-C0",
+     "agentic": true,
+     "points": 10,
+     "trays": 6,
+     "accelerators": 24,
+     "rated_kw": 75.6667,
+     "peak_tps": 659767.5917522314,
+     "x_range": [
+      40.59669287586696,
+      532.6050616983082
+     ],
+     "T_interp": {
+      "10": null,
+      "25": null,
+      "50": 638513.082430645,
+      "100": 572604.978254955,
+      "200": 350947.7086658862
+     },
+     "T_step": {
+      "10": null,
+      "25": null,
+      "50": 562667.7785306141,
+      "100": 562667.7785306141,
+      "200": 272711.68749849853
+     },
+     "frac_peak_interp": {
+      "10": null,
+      "25": null,
+      "50": 0.9677848539587434,
+      "100": 0.8678889133281203,
+      "200": 0.5319262616913758
+     },
+     "frac_peak_step": {
+      "10": null,
+      "25": null,
+      "50": 0.8528272463887828,
+      "100": 0.8528272463887828,
+      "200": 0.41334507924862196
+     }
     }
    },
    "kind": "measured",
@@ -833,20 +1179,27 @@
   },
   "interactivity_ceiling": {
    "value": {
-    "Sub-B | Acc-1 | 671B MoE, reasoning | C0": 217.66241342114668,
-    "Sub-B | Acc-1 | 552B MoE | C0": 270.44620520277834,
-    "Sub-B | Acc-1 | 120B MoE | C0": 394.8121335368417,
-    "Sub-B | Acc-1 | largest MoE | C0": 92.6023766340281,
-    "Sub-B | Acc-1 | 35B MoE (3B active) | C0": 594.6682709411564,
-    "Sub-C | CPU | 35B MoE (3B active) | C0": 18.96758336033692,
-    "Sub-A | Acc-1 | 552B MoE | C0": 288.65097492202784,
-    "Sub-A | Acc-1 | largest MoE | C0": 113.39601181774977,
-    "Sub-A | Acc-2 | largest MoE | C0": 164.19564861243737,
-    "Sub-A | Acc-1 | 35B MoE (3B active) | C0": 555.837720820927,
-    "Sub-D | Acc-3 | 552B MoE | C1": 83.97483389221095,
-    "Sub-A | Acc-2 | 552B MoE | C1": 397.2269201330147,
-    "Sub-A | Acc-2 | 35B MoE (3B active) | C1": 1089.2229703924163,
-    "Sub-E | Acc-1 | largest MoE | C1": 111.99621693411063
+    "Sub-C | Acc-1 | 671B MoE, reasoning | 11-C0": 217.66241342114668,
+    "Sub-C | Acc-1 | 552B MoE | 11-C0": 270.44620520277834,
+    "Sub-C | Acc-1 | 120B MoE | 11-C0": 394.8121335368417,
+    "Sub-C | Acc-1 | largest MoE | 11-C0": 92.6023766340281,
+    "Sub-C | Acc-1 | 35B MoE (3B active) | 11-C0": 594.6682709411564,
+    "Sub-D | CPU | 35B MoE (3B active) | 11-C0": 18.96758336033692,
+    "Sub-A | Acc-1 | 552B MoE | 11-C0": 288.65097492202784,
+    "Sub-A | Acc-1 | largest MoE | 11-C0": 113.39601181774977,
+    "Sub-A | Acc-2 | largest MoE | 11-C0": 164.19564861243737,
+    "Sub-A | Acc-1 | 35B MoE (3B active) | 11-C0": 555.837720820927,
+    "Sub-B | Acc-3 | 552B MoE | 11-C1": 83.97483389221095,
+    "Sub-A | Acc-2 | 552B MoE | 11-C1": 397.2269201330147,
+    "Sub-A | Acc-2 | 35B MoE (3B active) | 11-C1": 1089.2229703924163,
+    "Sub-E | Acc-1 | largest MoE | 11-C1": 111.99621693411063,
+    "Sub-F | Acc-4 | 120B MoE | 12-C0": 125.87901199503418,
+    "Sub-B | Acc-4 | 552B MoE | 12-C0 | pkg 2": 94.13281723728657,
+    "Sub-B | Acc-4 | 552B MoE | 12-C0 | pkg 3": 86.09037968573946,
+    "Sub-B | Acc-4 | 552B MoE | 12-C0 | pkg 4": 59.6264639493452,
+    "Sub-B | Acc-3 | 552B MoE | 12-C0 | pkg 1": 129.70485780347116,
+    "Sub-B | Acc-3 | 552B MoE | 12-C0 | pkg 2": 94.64719610836976,
+    "Sub-A | Acc-2 | 552B MoE | 12-C0": 532.6050616983082
    },
    "kind": "measured",
    "formula": "max e2e_avg_interactivity over the curve's frontier (= max over all points)",
@@ -887,15 +1240,15 @@
       "x_at_max": 279.64792833965834,
       "min_at": "vertex",
       "max_at": "vertex",
-      "min_vertex_curve": "Sub-A | Acc-1 | 552B MoE | C0",
+      "min_vertex_curve": "Sub-A | Acc-1 | 552B MoE | 11-C0",
       "min_vertex_concurrency": 1024,
-      "max_vertex_curve": "Sub-A | Acc-2 | 552B MoE | C1",
+      "max_vertex_curve": "Sub-A | Acc-2 | 552B MoE | 11-C1",
       "max_vertex_concurrency": 64,
       "vertices": 15
      },
      "peak_ratio": 1.8777877266587808,
-     "acc1_curve": "Sub-A | Acc-1 | 552B MoE | C0",
-     "acc2_curve": "Sub-A | Acc-2 | 552B MoE | C1",
+     "acc1_curve": "Sub-A | Acc-1 | 552B MoE | 11-C0",
+     "acc2_curve": "Sub-A | Acc-2 | 552B MoE | 11-C1",
      "dataset_label": "mlperf_agentic_inference_dataset",
      "rated_kw": [
       7.5,
@@ -998,13 +1351,13 @@
       "max_at": "vertex",
       "min_vertex_curve": null,
       "min_vertex_concurrency": null,
-      "max_vertex_curve": "Sub-A | Acc-2 | largest MoE | C0",
+      "max_vertex_curve": "Sub-A | Acc-2 | largest MoE | 11-C0",
       "max_vertex_concurrency": 192,
       "vertices": 21
      },
      "peak_ratio": 1.8334393408215313,
-     "acc1_curve": "Sub-A | Acc-1 | largest MoE | C0",
-     "acc2_curve": "Sub-A | Acc-2 | largest MoE | C0",
+     "acc1_curve": "Sub-A | Acc-1 | largest MoE | 11-C0",
+     "acc2_curve": "Sub-A | Acc-2 | largest MoE | 11-C0",
      "dataset_label": "agentic_combined",
      "rated_kw": [
       90.0,
@@ -1116,13 +1469,13 @@
       "max_at": "vertex",
       "min_vertex_curve": null,
       "min_vertex_concurrency": null,
-      "max_vertex_curve": "Sub-A | Acc-1 | 35B MoE (3B active) | C0",
+      "max_vertex_curve": "Sub-A | Acc-1 | 35B MoE (3B active) | 11-C0",
       "max_vertex_concurrency": 32,
       "vertices": 13
      },
      "peak_ratio": 1.8258131684148724,
-     "acc1_curve": "Sub-A | Acc-1 | 35B MoE (3B active) | C0",
-     "acc2_curve": "Sub-A | Acc-2 | 35B MoE (3B active) | C1",
+     "acc1_curve": "Sub-A | Acc-1 | 35B MoE (3B active) | 11-C0",
+     "acc2_curve": "Sub-A | Acc-2 | 35B MoE (3B active) | 11-C1",
      "dataset_label": "agentic_coding",
      "rated_kw": [
       7.5,
@@ -1303,13 +1656,13 @@
      "552B MoE": {
       "interp": {
        "min": 0.9322374712096475,
-       "max": 0.9322374712096475,
-       "n": 1
+       "max": 0.9805309814319267,
+       "n": 2
       },
       "step": {
        "min": 0.8530196731383726,
-       "max": 0.8530196731383726,
-       "n": 1
+       "max": 0.9225759421178749,
+       "n": 2
       }
      },
      "largest MoE": {
@@ -1325,13 +1678,13 @@
      "552B MoE": {
       "interp": {
        "min": 0.6864954182788819,
-       "max": 0.6864954182788819,
-       "n": 1
+       "max": 0.8891176359389765,
+       "n": 6
       },
       "step": {
        "min": 0.5534491999272726,
-       "max": 0.5534491999272726,
-       "n": 1
+       "max": 0.8363663465438583,
+       "n": 6
       }
      },
      "largest MoE": {
@@ -1355,13 +1708,13 @@
      "552B MoE": {
       "interp": {
        "min": 0.39801522839640424,
-       "max": 0.9222274374277066,
-       "n": 4
+       "max": 0.9677848539587434,
+       "n": 10
       },
       "step": {
-       "min": 0.39214059225746606,
+       "min": 0.3487099809504069,
        "max": 0.9102855398449515,
-       "n": 4
+       "n": 10
       }
      },
      "largest MoE": {
@@ -1392,14 +1745,14 @@
      },
      "552B MoE": {
       "interp": {
-       "min": 0.3812074928207222,
-       "max": 0.6503014996367904,
-       "n": 3
+       "min": 0.32688599822728054,
+       "max": 0.8678889133281203,
+       "n": 5
       },
       "step": {
        "min": 0.25232752654052065,
-       "max": 0.5194453521116269,
-       "n": 3
+       "max": 0.8528272463887828,
+       "n": 5
       }
      },
      "largest MoE": {
@@ -1431,13 +1784,13 @@
      "552B MoE": {
       "interp": {
        "min": 0.11326031416806968,
-       "max": 0.24087512925730956,
-       "n": 3
+       "max": 0.5319262616913758,
+       "n": 4
       },
       "step": {
        "min": 0.0915775949571455,
-       "max": 0.19609134947873835,
-       "n": 3
+       "max": 0.41334507924862196,
+       "n": 4
       }
      },
      "largest MoE": {
@@ -1459,7 +1812,7 @@
   },
   "dataset_identity_per_curve": {
    "value": {
-    "Sub-B | Acc-1 | 552B MoE | C0": {
+    "Sub-C | Acc-1 | 552B MoE | 11-C0": {
      "D1_official_sha_files": 20,
      "D1": true,
      "D1_where": [
@@ -1503,7 +1856,7 @@
       "registry.gitlab.com/nvidia/mlperf-inference-partner/nv-mlpinf-partner/centml-rubin-vllm@sha256:141b04dc8fb0461f9875bd116cf831aa5876b655ff210465e4bca8e21f004dcb"
      ]
     },
-    "Sub-B | Acc-1 | largest MoE | C0": {
+    "Sub-C | Acc-1 | largest MoE | 11-C0": {
      "D1_official_sha_files": 108,
      "D1": true,
      "D1_where": [
@@ -1549,7 +1902,7 @@
       "kimi-k3-dynamo@sha256:985260a01a2dfb66bdd0c68f0bd482e78f69c1b101120c7341782d101e2602a4 (built from public sources via src/trtllm-dynamo-gke/container/build.sh: https://github.com/NVIDIA/TensorRT-LLM.git feat/k3_26.08 @ 45c5ae41 + https://github.com/ai-dynamo/dynamo.git @ a9792dbe + PyPI ai-dynamo==1.6.0.dev20260918)"
      ]
     },
-    "Sub-B | Acc-1 | 35B MoE (3B active) | C0": {
+    "Sub-C | Acc-1 | 35B MoE (3B active) | 11-C0": {
      "D1_official_sha_files": 21,
      "D1": true,
      "D1_where": [
@@ -1593,7 +1946,7 @@
       "registry.gitlab.com/nvidia/mlperf-inference-partner/nv-mlpinf-partner/centml-gb300-rubin@sha256:cb0b77df93c0f9d89b8bca7f59a2520e582b9dbebdd606f7d9f36f57632a8b71"
      ]
     },
-    "Sub-C | CPU | 35B MoE (3B active) | C0": {
+    "Sub-D | CPU | 35B MoE (3B active) | 11-C0": {
      "D1_official_sha_files": 1,
      "D1": true,
      "D1_where": [
@@ -1633,7 +1986,7 @@
       "None"
      ]
     },
-    "Sub-A | Acc-1 | 552B MoE | C0": {
+    "Sub-A | Acc-1 | 552B MoE | 11-C0": {
      "D1_official_sha_files": 1,
      "D1": true,
      "D1_where": [
@@ -1675,7 +2028,7 @@
       "registry.gitlab.com/nvidia/mlperf-inference-partner/nv-mlpinf-partner/centml-rubin-vllm:dsv41-rubin-7cf5542c25-r1"
      ]
     },
-    "Sub-A | Acc-1 | largest MoE | C0": {
+    "Sub-A | Acc-1 | largest MoE | 11-C0": {
      "D1_official_sha_files": 1,
      "D1": true,
      "D1_where": [
@@ -1718,7 +2071,7 @@
       "kimi-k3-dynamo@sha256:796bbbb499a61221fc04930179763f8be3c9af412782843bc9ec763cf2e4c2c8"
      ]
     },
-    "Sub-A | Acc-2 | largest MoE | C0": {
+    "Sub-A | Acc-2 | largest MoE | 11-C0": {
      "D1_official_sha_files": 1,
      "D1": true,
      "D1_where": [
@@ -1762,7 +2115,7 @@
       "kimi-k3-dynamo@sha256:796bbbb499a61221fc04930179763f8be3c9af412782843bc9ec763cf2e4c2c8"
      ]
     },
-    "Sub-A | Acc-1 | 35B MoE (3B active) | C0": {
+    "Sub-A | Acc-1 | 35B MoE (3B active) | 11-C0": {
      "D1_official_sha_files": 2,
      "D1": true,
      "D1_where": [
@@ -1806,7 +2159,7 @@
       "qwen3.6-vllm-dynamo@sha256:cb0b77df93c0f9d89b8bca7f59a2520e582b9dbebdd606f7d9f36f57632a8b71"
      ]
     },
-    "Sub-D | Acc-3 | 552B MoE | C1": {
+    "Sub-B | Acc-3 | 552B MoE | 11-C1": {
      "D1_official_sha_files": 1,
      "D1": true,
      "D1_where": [
@@ -1848,7 +2201,7 @@
       "https://hub.docker.com/r/wongcannan/vllm-v0.30.0-nsys-withsrc (v1.0@sha256:6518e146fd3255a7649e8443f8a4057b8a978292bbc3bc23644ea68cf0dcccb6), https://hub.docker.com/r/wongcannan/mlperf-endpoints (v1.1@sha256:514e6360b981f2f59300a796f84585edaa4c6401dad352b062d4038dd9b32ea4), https://hub.docker.com/_/nginx (1.27-alpine)"
      ]
     },
-    "Sub-A | Acc-2 | 552B MoE | C1": {
+    "Sub-A | Acc-2 | 552B MoE | 11-C1": {
      "D1_official_sha_files": 1,
      "D1": true,
      "D1_where": [
@@ -1893,7 +2246,7 @@
       "centml-rubin-vllm:dsv41-rubin-7cf5542c25@sha256:f141ad7ef6fb3c823c62bc87a988bdf2ac7f33f143743c6313cb4f08c0c1c53e"
      ]
     },
-    "Sub-A | Acc-2 | 35B MoE (3B active) | C1": {
+    "Sub-A | Acc-2 | 35B MoE (3B active) | 11-C1": {
      "D1_official_sha_files": 2,
      "D1": true,
      "D1_where": [
@@ -1939,7 +2292,7 @@
       "None"
      ]
     },
-    "Sub-E | Acc-1 | largest MoE | C1": {
+    "Sub-E | Acc-1 | largest MoE | 11-C1": {
      "D1_official_sha_files": 0,
      "D1": false,
      "D1_where": [],
@@ -1977,6 +2330,263 @@
      "containers": [
       "registry.gitlab.com/nvidia/mlperf-inference-partner/nv-mlpinf-partner/kimi-k3-dynamo@sha256:985260a01a2dfb66bdd0c68f0bd482e78f69c1b101120c7341782d101e2602a4"
      ]
+    },
+    "Sub-B | Acc-4 | 552B MoE | 12-C0 | pkg 2": {
+     "D1_official_sha_files": 11,
+     "D1": true,
+     "D1_where": [
+      "docs",
+      "results",
+      "src/"
+     ],
+     "D2_path_basenames": [
+      "dataset.jsonl"
+     ],
+     "D2_basename_bound_to_sha_in_point_yaml": [],
+     "D3": true,
+     "D3_trajectories": [
+      613,
+      1226,
+      2452
+     ],
+     "D3_missing": 0,
+     "D4_sampling": [
+      "{\"chat_template_kwargs\": {\"reasoning_effort\": \"max\", \"thinking\": true}, \"max_new_tokens\": 8192, \"min_new_tokens\": 1, \"presence_penalty\": null, \"repetition_penalty\": null, \"temperature\": 1.0, \"top_k\": 0, \"top_p\": 0.95}"
+     ],
+     "D4_flags": [
+      "{\"enable_salt\": true, \"inject_tool_delay\": true, \"stop_issuing_on_first_user_complete\": false, \"turn_timeout_s\": 86400.0}"
+     ],
+     "D4_values_unique_within_curve": true,
+     "spec_yaml_sampling_differences": {},
+     "dataset_label_config": [
+      "agentic_combined"
+     ],
+     "dataset_label_point_yaml": [
+      "agentic_combined"
+     ],
+     "dataset_label_csv": [
+      "agentic_combined"
+     ],
+     "package_label": "agentic_combined",
+     "docs_dataset_md_sha256": null,
+     "containers": [
+      "Base image vllm/vllm-openai-rocm@sha256:e7d4d8643501172acc5e9a6fcc3739680359613c2904ec977cde9e721e798e82 (https://hub.docker.com/r/vllm/vllm-openai-rocm, tag nightly-rocm100-5555a2d8f7116b2b4877f66516f4128176cf722a); submission image built FROM that digest with the Dockerfile and patch overlay in shared/src/mi300x_vllm/docker (tag krai/vllm-openai-rocm-dsv41:frozen-20261028-ada2334c9f02). Client https://hub.docker.com/r/wongcannan/mlperf-endpoints (v1.1@sha256:514e6360b981f2f59300a796f84585edaa4c6401dad352b062d4038dd9b32ea4)."
+     ]
+    },
+    "Sub-B | Acc-4 | 552B MoE | 12-C0 | pkg 3": {
+     "D1_official_sha_files": 10,
+     "D1": true,
+     "D1_where": [
+      "docs",
+      "results",
+      "src/"
+     ],
+     "D2_path_basenames": [
+      "dataset.jsonl"
+     ],
+     "D2_basename_bound_to_sha_in_point_yaml": [],
+     "D3": true,
+     "D3_trajectories": [
+      613,
+      1226,
+      2452
+     ],
+     "D3_missing": 0,
+     "D4_sampling": [
+      "{\"chat_template_kwargs\": {\"reasoning_effort\": \"max\", \"thinking\": true}, \"max_new_tokens\": 8192, \"min_new_tokens\": 1, \"presence_penalty\": null, \"repetition_penalty\": null, \"temperature\": 1.0, \"top_k\": 0, \"top_p\": 0.95}"
+     ],
+     "D4_flags": [
+      "{\"enable_salt\": true, \"inject_tool_delay\": true, \"stop_issuing_on_first_user_complete\": false, \"turn_timeout_s\": 86400.0}"
+     ],
+     "D4_values_unique_within_curve": true,
+     "spec_yaml_sampling_differences": {},
+     "dataset_label_config": [
+      "agentic_combined"
+     ],
+     "dataset_label_point_yaml": [
+      "agentic_combined"
+     ],
+     "dataset_label_csv": [
+      "agentic_combined"
+     ],
+     "package_label": "agentic_combined",
+     "docs_dataset_md_sha256": null,
+     "containers": [
+      "Base image vllm/vllm-openai-rocm@sha256:e7d4d8643501172acc5e9a6fcc3739680359613c2904ec977cde9e721e798e82 (https://hub.docker.com/r/vllm/vllm-openai-rocm, tag nightly-rocm100-5555a2d8f7116b2b4877f66516f4128176cf722a); submission image built FROM that digest with the Dockerfile and patch overlay in shared/src/mi300x_vllm/docker (tag krai/vllm-openai-rocm-dsv41:frozen-20261023-c1fd5fa09d8f). Client https://hub.docker.com/r/wongcannan/mlperf-endpoints (v1.1@sha256:514e6360b981f2f59300a796f84585edaa4c6401dad352b062d4038dd9b32ea4)."
+     ]
+    },
+    "Sub-B | Acc-4 | 552B MoE | 12-C0 | pkg 4": {
+     "D1_official_sha_files": 10,
+     "D1": true,
+     "D1_where": [
+      "docs",
+      "results",
+      "src/"
+     ],
+     "D2_path_basenames": [
+      "mlperf_agentic_inference_dataset.jsonl"
+     ],
+     "D2_basename_bound_to_sha_in_point_yaml": [],
+     "D3": true,
+     "D3_trajectories": [
+      613,
+      1226,
+      1839,
+      2452,
+      3065
+     ],
+     "D3_missing": 0,
+     "D4_sampling": [
+      "{\"chat_template_kwargs\": {\"reasoning_effort\": \"max\", \"thinking\": true}, \"max_new_tokens\": 8192, \"min_new_tokens\": 1, \"presence_penalty\": null, \"repetition_penalty\": null, \"temperature\": 1.0, \"top_k\": 0, \"top_p\": 0.95}"
+     ],
+     "D4_flags": [
+      "{\"enable_salt\": true, \"inject_tool_delay\": true, \"stop_issuing_on_first_user_complete\": false, \"turn_timeout_s\": 86400.0}"
+     ],
+     "D4_values_unique_within_curve": true,
+     "spec_yaml_sampling_differences": {},
+     "dataset_label_config": [
+      "agentic_combined"
+     ],
+     "dataset_label_point_yaml": [
+      "agentic_combined"
+     ],
+     "dataset_label_csv": [
+      "agentic_combined"
+     ],
+     "package_label": "agentic_combined",
+     "docs_dataset_md_sha256": null,
+     "containers": [
+      "vllm/vllm-openai-rocm:nightly-rocm100-5555a2d8f7116b2b4877f66516f4128176cf722a, pulled by digest sha256:e7d4d8643501172acc5e9a6fcc3739680359613c2904ec977cde9e721e798e82 (https://hub.docker.com/r/vllm/vllm-openai-rocm); used unmodified"
+     ]
+    },
+    "Sub-B | Acc-3 | 552B MoE | 12-C0 | pkg 1": {
+     "D1_official_sha_files": 1,
+     "D1": true,
+     "D1_where": [
+      "src/"
+     ],
+     "D2_path_basenames": [
+      "mlperf_agentic_inference_dataset.jsonl"
+     ],
+     "D2_basename_bound_to_sha_in_point_yaml": [],
+     "D3": true,
+     "D3_trajectories": [
+      613,
+      1226,
+      2452,
+      4904
+     ],
+     "D3_missing": 0,
+     "D4_sampling": [
+      "{\"chat_template_kwargs\": {\"reasoning_effort\": \"max\", \"thinking\": true}, \"max_new_tokens\": 8192, \"min_new_tokens\": 1, \"presence_penalty\": null, \"repetition_penalty\": null, \"temperature\": 1.0, \"top_k\": 0, \"top_p\": 0.95}"
+     ],
+     "D4_flags": [
+      "{\"enable_salt\": true, \"inject_tool_delay\": true, \"stop_issuing_on_first_user_complete\": false, \"turn_timeout_s\": 86400.0}"
+     ],
+     "D4_values_unique_within_curve": true,
+     "spec_yaml_sampling_differences": {},
+     "dataset_label_config": [
+      "agentic_combined"
+     ],
+     "dataset_label_point_yaml": [
+      "agentic_combined"
+     ],
+     "dataset_label_csv": [
+      "agentic_combined"
+     ],
+     "package_label": "agentic_combined",
+     "docs_dataset_md_sha256": null,
+     "containers": [
+      "https://hub.docker.com/r/wongcannan/vllm-v0.32.0-patched-nsys-withsrc (v1.0@sha256:e554ced380fe37cc4fa9be6f6ffa7a0a8f79f675f0e21f1ecb8e1b095a8e9adf), https://hub.docker.com/r/wongcannan/mlperf-endpoints (v1.1@sha256:514e6360b981f2f59300a796f84585edaa4c6401dad352b062d4038dd9b32ea4), https://hub.docker.com/_/nginx (1.27-alpine)"
+     ]
+    },
+    "Sub-B | Acc-3 | 552B MoE | 12-C0 | pkg 2": {
+     "D1_official_sha_files": 1,
+     "D1": true,
+     "D1_where": [
+      "src/"
+     ],
+     "D2_path_basenames": [
+      "mlperf_agentic_inference_dataset.jsonl"
+     ],
+     "D2_basename_bound_to_sha_in_point_yaml": [],
+     "D3": true,
+     "D3_trajectories": [
+      613,
+      1226,
+      2452,
+      4904
+     ],
+     "D3_missing": 0,
+     "D4_sampling": [
+      "{\"chat_template_kwargs\": {\"reasoning_effort\": \"max\", \"thinking\": true}, \"max_new_tokens\": 8192, \"min_new_tokens\": 1, \"presence_penalty\": null, \"repetition_penalty\": null, \"temperature\": 1.0, \"top_k\": 0, \"top_p\": 0.95}"
+     ],
+     "D4_flags": [
+      "{\"enable_salt\": true, \"inject_tool_delay\": true, \"stop_issuing_on_first_user_complete\": false, \"turn_timeout_s\": 86400.0}"
+     ],
+     "D4_values_unique_within_curve": true,
+     "spec_yaml_sampling_differences": {},
+     "dataset_label_config": [
+      "agentic_combined"
+     ],
+     "dataset_label_point_yaml": [
+      "agentic_combined"
+     ],
+     "dataset_label_csv": [
+      "agentic_combined"
+     ],
+     "package_label": "agentic_combined",
+     "docs_dataset_md_sha256": null,
+     "containers": [
+      "https://hub.docker.com/r/wongcannan/vllm-v0.32.0-nsys-withsrc (v1.0@sha256:aa029202b157c4d320ed4d3e0a2bd098c8861482ead1cab7d506a64e63a0c3ea), https://hub.docker.com/r/wongcannan/mlperf-endpoints (v1.1@sha256:514e6360b981f2f59300a796f84585edaa4c6401dad352b062d4038dd9b32ea4), https://hub.docker.com/_/nginx (1.27-alpine)"
+     ]
+    },
+    "Sub-A | Acc-2 | 552B MoE | 12-C0": {
+     "D1_official_sha_files": 1,
+     "D1": true,
+     "D1_where": [
+      "src/"
+     ],
+     "D2_path_basenames": [
+      "mlperf_agentic_inference_dataset.jsonl"
+     ],
+     "D2_basename_bound_to_sha_in_point_yaml": [],
+     "D3": true,
+     "D3_trajectories": [
+      613,
+      1226,
+      3678,
+      12260,
+      18390,
+      24520,
+      38006,
+      38619,
+      59461,
+      88272
+     ],
+     "D3_missing": 0,
+     "D4_sampling": [
+      "{\"chat_template_kwargs\": {\"reasoning_effort\": \"max\", \"thinking\": true}, \"max_new_tokens\": 8192, \"min_new_tokens\": 1, \"presence_penalty\": null, \"repetition_penalty\": null, \"temperature\": 1.0, \"top_k\": 0, \"top_p\": 0.95}"
+     ],
+     "D4_flags": [
+      "{\"enable_salt\": true, \"inject_tool_delay\": true, \"stop_issuing_on_first_user_complete\": false, \"turn_timeout_s\": 86400.0}"
+     ],
+     "D4_values_unique_within_curve": true,
+     "spec_yaml_sampling_differences": {},
+     "dataset_label_config": [
+      "mlperf_agentic_inference_dataset"
+     ],
+     "dataset_label_point_yaml": [
+      "mlperf_agentic_inference_dataset"
+     ],
+     "dataset_label_csv": [
+      "mlperf_agentic_inference_dataset"
+     ],
+     "package_label": "mlperf_agentic_inference_dataset",
+     "docs_dataset_md_sha256": null,
+     "containers": [
+      "https://github.com/zihaok/vllm/tree/d63b8107b7081598c098bb34f1acc995f7ff36f5"
+     ]
     }
    },
    "kind": "metadata",
@@ -1984,14 +2594,14 @@
    "note": "the dataset file is not in data/raw; identity is declared by the submitter, not verified by hashing the file. Container strings may name products: audit use only, not for print"
   },
   "official_dataset_hash_curves": {
-   "value": 11,
+   "value": 17,
    "kind": "count",
-   "N": 12,
+   "N": 18,
    "formula": "multi-turn curves whose package carries the official dataset SHA-256 (D1 of dataset_identity_per_curve)"
   },
   "overlays": {
    "value": {
-    "Sub-A | Acc-1 | 35B MoE (3B active) | C0  vs  Sub-B | Acc-1 | 35B MoE (3B active) | C0": {
+    "Sub-A | Acc-1 | 35B MoE (3B active) | 11-C0  vs  Sub-C | Acc-1 | 35B MoE (3B active) | 11-C0": {
      "model": "35B MoE (3B active)",
      "acc": "Acc-1",
      "dataset_verdict": "shared (declared)",
@@ -2033,9 +2643,9 @@
       "x_at_max": 555.837720820927,
       "min_at": "vertex",
       "max_at": "vertex",
-      "min_vertex_curve": "Sub-A | Acc-1 | 35B MoE (3B active) | C0",
+      "min_vertex_curve": "Sub-A | Acc-1 | 35B MoE (3B active) | 11-C0",
       "min_vertex_concurrency": 768,
-      "max_vertex_curve": "Sub-A | Acc-1 | 35B MoE (3B active) | C0",
+      "max_vertex_curve": "Sub-A | Acc-1 | 35B MoE (3B active) | 11-C0",
       "max_vertex_concurrency": 32,
       "vertices": 15
      },
@@ -2059,7 +2669,7 @@
       "identical_container_digests": 1
      }
     },
-    "Sub-A | Acc-1 | 552B MoE | C0  vs  Sub-B | Acc-1 | 552B MoE | C0": {
+    "Sub-A | Acc-1 | 552B MoE | 11-C0  vs  Sub-C | Acc-1 | 552B MoE | 11-C0": {
      "model": "552B MoE",
      "acc": "Acc-1",
      "dataset_verdict": "shared (declared)",
@@ -2103,7 +2713,7 @@
       "max_at": "vertex",
       "min_vertex_curve": null,
       "min_vertex_concurrency": null,
-      "max_vertex_curve": "Sub-B | Acc-1 | 552B MoE | C0",
+      "max_vertex_curve": "Sub-C | Acc-1 | 552B MoE | 11-C0",
       "max_vertex_concurrency": 1024,
       "vertices": 16
      },
@@ -2127,7 +2737,7 @@
       "identical_container_digests": 0
      }
     },
-    "Sub-A | Acc-1 | largest MoE | C0  vs  Sub-B | Acc-1 | largest MoE | C0": {
+    "Sub-A | Acc-1 | largest MoE | 11-C0  vs  Sub-C | Acc-1 | largest MoE | 11-C0": {
      "model": "largest MoE",
      "acc": "Acc-1",
      "dataset_verdict": "shared (declared)",
@@ -2169,7 +2779,7 @@
       "x_at_max": 16.81595748763086,
       "min_at": "vertex",
       "max_at": "grid",
-      "min_vertex_curve": "Sub-A | Acc-1 | largest MoE | C0",
+      "min_vertex_curve": "Sub-A | Acc-1 | largest MoE | 11-C0",
       "min_vertex_concurrency": 192,
       "max_vertex_curve": null,
       "max_vertex_concurrency": null,
@@ -2195,12 +2805,12 @@
       "identical_container_digests": 0
      }
     },
-    "Sub-A | Acc-1 | largest MoE | C0  vs  Sub-E | Acc-1 | largest MoE | C1": {
+    "Sub-A | Acc-1 | largest MoE | 11-C0  vs  Sub-E | Acc-1 | largest MoE | 11-C1": {
      "model": "largest MoE",
      "acc": "Acc-1",
      "dataset_verdict": "not established",
      "dataset_fails": [
-      "D1 (Sub-E | Acc-1 | largest MoE | C1 declares no official SHA-256)"
+      "D1 (Sub-E | Acc-1 | largest MoE | 11-C1 declares no official SHA-256)"
      ],
      "labels": [
       "agentic_combined",
@@ -2239,9 +2849,9 @@
       "x_at_max": 24.724635486681667,
       "min_at": "vertex",
       "max_at": "vertex",
-      "min_vertex_curve": "Sub-A | Acc-1 | largest MoE | C0",
+      "min_vertex_curve": "Sub-A | Acc-1 | largest MoE | 11-C0",
       "min_vertex_concurrency": 640,
-      "max_vertex_curve": "Sub-A | Acc-1 | largest MoE | C0",
+      "max_vertex_curve": "Sub-A | Acc-1 | largest MoE | 11-C0",
       "max_vertex_concurrency": 448,
       "vertices": 20
      },
@@ -2265,12 +2875,12 @@
       "identical_container_digests": 0
      }
     },
-    "Sub-B | Acc-1 | largest MoE | C0  vs  Sub-E | Acc-1 | largest MoE | C1": {
+    "Sub-C | Acc-1 | largest MoE | 11-C0  vs  Sub-E | Acc-1 | largest MoE | 11-C1": {
      "model": "largest MoE",
      "acc": "Acc-1",
      "dataset_verdict": "not established",
      "dataset_fails": [
-      "D1 (Sub-E | Acc-1 | largest MoE | C1 declares no official SHA-256)"
+      "D1 (Sub-E | Acc-1 | largest MoE | 11-C1 declares no official SHA-256)"
      ],
      "labels": [
       "agentic_combined",
@@ -2309,9 +2919,9 @@
       "x_at_max": 35.76810218784844,
       "min_at": "vertex",
       "max_at": "vertex",
-      "min_vertex_curve": "Sub-B | Acc-1 | largest MoE | C0",
+      "min_vertex_curve": "Sub-C | Acc-1 | largest MoE | 11-C0",
       "min_vertex_concurrency": 640,
-      "max_vertex_curve": "Sub-E | Acc-1 | largest MoE | C1",
+      "max_vertex_curve": "Sub-E | Acc-1 | largest MoE | 11-C1",
       "max_vertex_concurrency": 192,
       "vertices": 15
      },
@@ -2342,7 +2952,7 @@
   },
   "prefill_ratio_per_curve": {
    "value": {
-    "Sub-B | Acc-1 | 671B MoE, reasoning | C0": {
+    "Sub-C | Acc-1 | 671B MoE, reasoning | 11-C0": {
      "model": "671B MoE, reasoning",
      "acc": "Acc-1",
      "agentic": false,
@@ -2362,7 +2972,7 @@
       0.03071078963517664
      ]
     },
-    "Sub-B | Acc-1 | 552B MoE | C0": {
+    "Sub-C | Acc-1 | 552B MoE | 11-C0": {
      "model": "552B MoE",
      "acc": "Acc-1",
      "agentic": true,
@@ -2382,7 +2992,7 @@
       0.48418103999938084
      ]
     },
-    "Sub-B | Acc-1 | 120B MoE | C0": {
+    "Sub-C | Acc-1 | 120B MoE | 11-C0": {
      "model": "120B MoE",
      "acc": "Acc-1",
      "agentic": false,
@@ -2402,7 +3012,7 @@
       0.05902257934683459
      ]
     },
-    "Sub-B | Acc-1 | largest MoE | C0": {
+    "Sub-C | Acc-1 | largest MoE | 11-C0": {
      "model": "largest MoE",
      "acc": "Acc-1",
      "agentic": true,
@@ -2422,7 +3032,7 @@
       0.3518443525634937
      ]
     },
-    "Sub-B | Acc-1 | 35B MoE (3B active) | C0": {
+    "Sub-C | Acc-1 | 35B MoE (3B active) | 11-C0": {
      "model": "35B MoE (3B active)",
      "acc": "Acc-1",
      "agentic": true,
@@ -2442,7 +3052,7 @@
       0.07318210763157078
      ]
     },
-    "Sub-C | CPU | 35B MoE (3B active) | C0": {
+    "Sub-D | CPU | 35B MoE (3B active) | 11-C0": {
      "model": "35B MoE (3B active)",
      "acc": "CPU",
      "agentic": true,
@@ -2462,7 +3072,7 @@
       0.10566001828011314
      ]
     },
-    "Sub-A | Acc-1 | 552B MoE | C0": {
+    "Sub-A | Acc-1 | 552B MoE | 11-C0": {
      "model": "552B MoE",
      "acc": "Acc-1",
      "agentic": true,
@@ -2482,7 +3092,7 @@
       0.4842093176039628
      ]
     },
-    "Sub-A | Acc-1 | largest MoE | C0": {
+    "Sub-A | Acc-1 | largest MoE | 11-C0": {
      "model": "largest MoE",
      "acc": "Acc-1",
      "agentic": true,
@@ -2502,7 +3112,7 @@
       0.3459461466652976
      ]
     },
-    "Sub-A | Acc-2 | largest MoE | C0": {
+    "Sub-A | Acc-2 | largest MoE | 11-C0": {
      "model": "largest MoE",
      "acc": "Acc-2",
      "agentic": true,
@@ -2522,7 +3132,7 @@
       0.5583160084417724
      ]
     },
-    "Sub-A | Acc-1 | 35B MoE (3B active) | C0": {
+    "Sub-A | Acc-1 | 35B MoE (3B active) | 11-C0": {
      "model": "35B MoE (3B active)",
      "acc": "Acc-1",
      "agentic": true,
@@ -2542,7 +3152,7 @@
       0.06834785420680288
      ]
     },
-    "Sub-D | Acc-3 | 552B MoE | C1": {
+    "Sub-B | Acc-3 | 552B MoE | 11-C1": {
      "model": "552B MoE",
      "acc": "Acc-3",
      "agentic": true,
@@ -2562,7 +3172,7 @@
       0.027465241424000305
      ]
     },
-    "Sub-A | Acc-2 | 552B MoE | C1": {
+    "Sub-A | Acc-2 | 552B MoE | 11-C1": {
      "model": "552B MoE",
      "acc": "Acc-2",
      "agentic": true,
@@ -2582,7 +3192,7 @@
       0.21855543871754102
      ]
     },
-    "Sub-A | Acc-2 | 35B MoE (3B active) | C1": {
+    "Sub-A | Acc-2 | 35B MoE (3B active) | 11-C1": {
      "model": "35B MoE (3B active)",
      "acc": "Acc-2",
      "agentic": true,
@@ -2602,7 +3212,7 @@
       0.09884286141210352
      ]
     },
-    "Sub-E | Acc-1 | largest MoE | C1": {
+    "Sub-E | Acc-1 | largest MoE | 11-C1": {
      "model": "largest MoE",
      "acc": "Acc-1",
      "agentic": true,
@@ -2621,6 +3231,146 @@
       0.24407032544635882,
       0.36046931294345486
      ]
+    },
+    "Sub-F | Acc-4 | 120B MoE | 12-C0": {
+     "model": "120B MoE",
+     "acc": "Acc-4",
+     "agentic": false,
+     "Q": [
+      0.1926252755503359,
+      0.9931815252777081,
+      0.9999014439526989
+     ],
+     "Q90": [
+      0.19968008731230574,
+      1.0379780600665758,
+      1.0527552868831282
+     ],
+     "S": [
+      0.006865912478537198,
+      0.009856236175329384,
+      0.8112019456164908
+     ]
+    },
+    "Sub-B | Acc-4 | 552B MoE | 12-C0 | pkg 2": {
+     "model": "552B MoE",
+     "acc": "Acc-4",
+     "agentic": true,
+     "Q": [
+      0.7920547626547815,
+      0.8097228608638657,
+      0.8227717168566528
+     ],
+     "Q90": [
+      1.112009782689788,
+      1.1332070917439925,
+      1.1518008255283607
+     ],
+     "S": [
+      0.028451695176850658,
+      0.04002096644882459,
+      0.04727746237095022
+     ]
+    },
+    "Sub-B | Acc-4 | 552B MoE | 12-C0 | pkg 3": {
+     "model": "552B MoE",
+     "acc": "Acc-4",
+     "agentic": true,
+     "Q": [
+      0.7709652034892813,
+      0.8072363697017964,
+      0.8249935377409157
+     ],
+     "Q90": [
+      1.1324338643671952,
+      1.1399707852145586,
+      1.183827523227048
+     ],
+     "S": [
+      0.02656937915692277,
+      0.03407656864441347,
+      0.044969048273332514
+     ]
+    },
+    "Sub-B | Acc-4 | 552B MoE | 12-C0 | pkg 4": {
+     "model": "552B MoE",
+     "acc": "Acc-4",
+     "agentic": true,
+     "Q": [
+      0.6187140422762185,
+      0.7688731412464007,
+      0.7913912646783109
+     ],
+     "Q90": [
+      0.862317538818782,
+      1.194240483696042,
+      1.2189242656517851
+     ],
+     "S": [
+      0.03471322850564978,
+      0.0409748596115106,
+      0.2695860489066641
+     ]
+    },
+    "Sub-B | Acc-3 | 552B MoE | 12-C0 | pkg 1": {
+     "model": "552B MoE",
+     "acc": "Acc-3",
+     "agentic": true,
+     "Q": [
+      0.8228166801658279,
+      0.8884722482396309,
+      0.8972291566233676
+     ],
+     "Q90": [
+      1.1102621001330781,
+      1.1266646376255822,
+      1.1410463446560524
+     ],
+     "S": [
+      0.020274161949919312,
+      0.021905681392571725,
+      0.025169604645050206
+     ]
+    },
+    "Sub-B | Acc-3 | 552B MoE | 12-C0 | pkg 2": {
+     "model": "552B MoE",
+     "acc": "Acc-3",
+     "agentic": true,
+     "Q": [
+      0.8245730293305845,
+      0.8313042621701319,
+      0.8331099173171591
+     ],
+     "Q90": [
+      1.1203180701481101,
+      1.1312218633868185,
+      1.1471550436912117
+     ],
+     "S": [
+      0.021019136825386687,
+      0.021870029573485036,
+      0.02369202619893748
+     ]
+    },
+    "Sub-A | Acc-2 | 552B MoE | 12-C0": {
+     "model": "552B MoE",
+     "acc": "Acc-2",
+     "agentic": true,
+     "Q": [
+      0.5579518694757691,
+      0.682140511762312,
+      0.7076598255685318
+     ],
+     "Q90": [
+      0.8814493943523145,
+      1.0783069937860645,
+      1.1190352421543415
+     ],
+     "S": [
+      0.051599816033021814,
+      0.09011615175414862,
+      0.2564072520230814
+     ]
     }
    },
    "kind": "derived",
@@ -2628,32 +3378,39 @@
    "source": "result_summary.json per point (path from CSV source_path)"
   },
   "Q90_above_1_points": {
-   "value": 112,
+   "value": 161,
    "kind": "count",
-   "N": 137,
+   "N": 190,
    "formula": "points with e2e_avg_interactivity > 1000 / (tpot p90 ms), i.e. tps_per_user below the whole-turn rate"
   },
   "Q_vs_S_spearman_multiturn": {
-   "value": -0.18850591083891186,
+   "value": -0.12811883612422292,
    "kind": "derived",
-   "N": 119,
+   "N": 164,
    "formula": "Spearman rank correlation of Q with S over all multi-turn points"
   },
   "H3": {
    "value": {
     "holds": false,
     "552B_multiturn_median_Q": {
-     "Sub-B | Acc-1 | 552B MoE | C0": 0.7361213835740391,
-     "Sub-A | Acc-1 | 552B MoE | C0": 0.7310690397630185,
-     "Sub-D | Acc-3 | 552B MoE | C1": 0.8287854934818412,
-     "Sub-A | Acc-2 | 552B MoE | C1": 0.7207411833668926
+     "Sub-C | Acc-1 | 552B MoE | 11-C0": 0.7361213835740391,
+     "Sub-A | Acc-1 | 552B MoE | 11-C0": 0.7310690397630185,
+     "Sub-B | Acc-3 | 552B MoE | 11-C1": 0.8287854934818412,
+     "Sub-A | Acc-2 | 552B MoE | 11-C1": 0.7207411833668926,
+     "Sub-B | Acc-4 | 552B MoE | 12-C0 | pkg 2": 0.8097228608638657,
+     "Sub-B | Acc-4 | 552B MoE | 12-C0 | pkg 3": 0.8072363697017964,
+     "Sub-B | Acc-4 | 552B MoE | 12-C0 | pkg 4": 0.7688731412464007,
+     "Sub-B | Acc-3 | 552B MoE | 12-C0 | pkg 1": 0.8884722482396309,
+     "Sub-B | Acc-3 | 552B MoE | 12-C0 | pkg 2": 0.8313042621701319,
+     "Sub-A | Acc-2 | 552B MoE | 12-C0": 0.682140511762312
     },
     "control_median_Q": {
-     "Sub-B | Acc-1 | 671B MoE, reasoning | C0": 1.002504364975426,
-     "Sub-B | Acc-1 | 120B MoE | C0": 0.9727689469488625,
-     "Sub-B | Acc-1 | 35B MoE (3B active) | C0": 0.947827454002044,
-     "Sub-A | Acc-1 | 35B MoE (3B active) | C0": 0.9475845701396197,
-     "Sub-A | Acc-2 | 35B MoE (3B active) | C1": 0.9036379591128733
+     "Sub-C | Acc-1 | 671B MoE, reasoning | 11-C0": 1.002504364975426,
+     "Sub-C | Acc-1 | 120B MoE | 11-C0": 0.9727689469488625,
+     "Sub-C | Acc-1 | 35B MoE (3B active) | 11-C0": 0.947827454002044,
+     "Sub-A | Acc-1 | 35B MoE (3B active) | 11-C0": 0.9475845701396197,
+     "Sub-A | Acc-2 | 35B MoE (3B active) | 11-C1": 0.9036379591128733,
+     "Sub-F | Acc-4 | 120B MoE | 12-C0": 0.9931815252777081
     },
     "cpu_35B_Q": [
      0.8447498036002495,
@@ -2662,22 +3419,22 @@
     ],
     "552B_Q_range_all_points": [
      0.39395798725526904,
-     0.83060292163488
+     0.8972291566233676
     ],
     "control_Q_range_all_points": [
-     0.8688553185486931,
+     0.1926252755503359,
      1.006543930270597
     ],
     "scratch_552B_range_in_[0.35,0.80]": false,
-    "scratch_control_range_in_[0.85,1.05]": true
+    "scratch_control_range_in_[0.85,1.05]": false
    },
    "kind": "derived",
    "formula": "holds when every 552B multi-turn curve has median Q < 0.80 and every control curve (single-turn; 35B multi-turn on accelerators) has median Q >= 0.85"
   },
   "H3_counts": {
    "value": {
-    "curves_552B": 4,
-    "curves_552B_below_max": 3,
+    "curves_552B": 10,
+    "curves_552B_below_max": 5,
     "q_max_552B": 0.8,
     "q_min_controls": 0.85,
     "controls_hold": true
@@ -2688,13 +3445,13 @@
   "x_vs_client_token_rate_max_abs_rel_diff": {
    "value": 0.0,
    "kind": "derived",
-   "N": 137,
+   "N": 190,
    "formula": "max over points |e2e_avg_interactivity - output_sequence_lengths.total / (latency.total/1e9)| / e2e_avg_interactivity",
    "note": "post-hoc check: whether the published scalar equals total output tokens over total client-observed turn latency"
   },
   "Q_decomposition_post_hoc": {
    "value": {
-    "Sub-B | Acc-1 | 671B MoE, reasoning | C0": {
+    "Sub-C | Acc-1 | 671B MoE, reasoning | 11-C0": {
      "model": "671B MoE, reasoning",
      "acc": "Acc-1",
      "agentic": false,
@@ -2710,7 +3467,7 @@
      ],
      "identity_max_abs_err": 2.220446049250313e-16
     },
-    "Sub-B | Acc-1 | 552B MoE | C0": {
+    "Sub-C | Acc-1 | 552B MoE | 11-C0": {
      "model": "552B MoE",
      "acc": "Acc-1",
      "agentic": true,
@@ -2726,7 +3483,7 @@
      ],
      "identity_max_abs_err": 1.1102230246251565e-16
     },
-    "Sub-B | Acc-1 | 120B MoE | C0": {
+    "Sub-C | Acc-1 | 120B MoE | 11-C0": {
      "model": "120B MoE",
      "acc": "Acc-1",
      "agentic": false,
@@ -2742,7 +3499,7 @@
      ],
      "identity_max_abs_err": 2.220446049250313e-16
     },
-    "Sub-B | Acc-1 | largest MoE | C0": {
+    "Sub-C | Acc-1 | largest MoE | 11-C0": {
      "model": "largest MoE",
      "acc": "Acc-1",
      "agentic": true,
@@ -2758,7 +3515,7 @@
      ],
      "identity_max_abs_err": 2.220446049250313e-16
     },
-    "Sub-B | Acc-1 | 35B MoE (3B active) | C0": {
+    "Sub-C | Acc-1 | 35B MoE (3B active) | 11-C0": {
      "model": "35B MoE (3B active)",
      "acc": "Acc-1",
      "agentic": true,
@@ -2774,7 +3531,7 @@
      ],
      "identity_max_abs_err": 3.3306690738754696e-16
     },
-    "Sub-C | CPU | 35B MoE (3B active) | C0": {
+    "Sub-D | CPU | 35B MoE (3B active) | 11-C0": {
      "model": "35B MoE (3B active)",
      "acc": "CPU",
      "agentic": true,
@@ -2790,7 +3547,7 @@
      ],
      "identity_max_abs_err": 1.1102230246251565e-16
     },
-    "Sub-A | Acc-1 | 552B MoE | C0": {
+    "Sub-A | Acc-1 | 552B MoE | 11-C0": {
      "model": "552B MoE",
      "acc": "Acc-1",
      "agentic": true,
@@ -2806,7 +3563,7 @@
      ],
      "identity_max_abs_err": 2.220446049250313e-16
     },
-    "Sub-A | Acc-1 | largest MoE | C0": {
+    "Sub-A | Acc-1 | largest MoE | 11-C0": {
      "model": "largest MoE",
      "acc": "Acc-1",
      "agentic": true,
@@ -2822,7 +3579,7 @@
      ],
      "identity_max_abs_err": 3.3306690738754696e-16
     },
-    "Sub-A | Acc-2 | largest MoE | C0": {
+    "Sub-A | Acc-2 | largest MoE | 11-C0": {
      "model": "largest MoE",
      "acc": "Acc-2",
      "agentic": true,
@@ -2838,7 +3595,7 @@
      ],
      "identity_max_abs_err": 3.3306690738754696e-16
     },
-    "Sub-A | Acc-1 | 35B MoE (3B active) | C0": {
+    "Sub-A | Acc-1 | 35B MoE (3B active) | 11-C0": {
      "model": "35B MoE (3B active)",
      "acc": "Acc-1",
      "agentic": true,
@@ -2854,7 +3611,7 @@
      ],
      "identity_max_abs_err": 2.220446049250313e-16
     },
-    "Sub-D | Acc-3 | 552B MoE | C1": {
+    "Sub-B | Acc-3 | 552B MoE | 11-C1": {
      "model": "552B MoE",
      "acc": "Acc-3",
      "agentic": true,
@@ -2870,7 +3627,7 @@
      ],
      "identity_max_abs_err": 2.220446049250313e-16
     },
-    "Sub-A | Acc-2 | 552B MoE | C1": {
+    "Sub-A | Acc-2 | 552B MoE | 11-C1": {
      "model": "552B MoE",
      "acc": "Acc-2",
      "agentic": true,
@@ -2886,7 +3643,7 @@
      ],
      "identity_max_abs_err": 2.220446049250313e-16
     },
-    "Sub-A | Acc-2 | 35B MoE (3B active) | C1": {
+    "Sub-A | Acc-2 | 35B MoE (3B active) | 11-C1": {
      "model": "35B MoE (3B active)",
      "acc": "Acc-2",
      "agentic": true,
@@ -2902,7 +3659,7 @@
      ],
      "identity_max_abs_err": 2.220446049250313e-16
     },
-    "Sub-E | Acc-1 | largest MoE | C1": {
+    "Sub-E | Acc-1 | largest MoE | 11-C1": {
      "model": "largest MoE",
      "acc": "Acc-1",
      "agentic": true,
@@ -2915,6 +3672,118 @@
       0.9940738333395298,
       1.063231705276725,
       1.0889177258125804
+     ],
+     "identity_max_abs_err": 2.220446049250313e-16
+    },
+    "Sub-F | Acc-4 | 120B MoE | 12-C0": {
+     "model": "120B MoE",
+     "acc": "Acc-4",
+     "agentic": false,
+     "one_minus_S": [
+      0.18879805438350916,
+      0.9901437638246706,
+      0.9931340875214628
+     ],
+     "D": [
+      0.9991012627621138,
+      1.0035333990557431,
+      1.022223203845482
+     ],
+     "identity_max_abs_err": 2.220446049250313e-16
+    },
+    "Sub-B | Acc-4 | 552B MoE | 12-C0 | pkg 2": {
+     "model": "552B MoE",
+     "acc": "Acc-4",
+     "agentic": true,
+     "one_minus_S": [
+      0.9527225376290498,
+      0.9599790335511754,
+      0.9715483048231494
+     ],
+     "D": [
+      0.83135932170335,
+      0.8373987217246766,
+      0.8526600483756541
+     ],
+     "identity_max_abs_err": 2.220446049250313e-16
+    },
+    "Sub-B | Acc-4 | 552B MoE | 12-C0 | pkg 3": {
+     "model": "552B MoE",
+     "acc": "Acc-4",
+     "agentic": true,
+     "one_minus_S": [
+      0.9550309517266675,
+      0.9659234313555866,
+      0.9734306208430772
+     ],
+     "D": [
+      0.798163890079052,
+      0.8348995544730237,
+      0.8475113891798454
+     ],
+     "identity_max_abs_err": 2.220446049250313e-16
+    },
+    "Sub-B | Acc-4 | 552B MoE | 12-C0 | pkg 4": {
+     "model": "552B MoE",
+     "acc": "Acc-4",
+     "agentic": true,
+     "one_minus_S": [
+      0.7304139510933358,
+      0.9590251403884894,
+      0.9652867714943503
+     ],
+     "D": [
+      0.7965230270959957,
+      0.7991928323095079,
+      0.8470731444136342
+     ],
+     "identity_max_abs_err": 2.220446049250313e-16
+    },
+    "Sub-B | Acc-3 | 552B MoE | 12-C0 | pkg 1": {
+     "model": "552B MoE",
+     "acc": "Acc-3",
+     "agentic": true,
+     "one_minus_S": [
+      0.9748303953549498,
+      0.9780943186074282,
+      0.9797258380500807
+     ],
+     "D": [
+      0.8440613711744479,
+      0.9104381945566247,
+      0.9157961562074305
+     ],
+     "identity_max_abs_err": 2.220446049250313e-16
+    },
+    "Sub-B | Acc-3 | 552B MoE | 12-C0 | pkg 2": {
+     "model": "552B MoE",
+     "acc": "Acc-3",
+     "agentic": true,
+     "one_minus_S": [
+      0.9763079738010625,
+      0.978129970426515,
+      0.9789808631746133
+     ],
+     "D": [
+      0.8436193304734361,
+      0.8493792205887685,
+      0.8533269620585089
+     ],
+     "identity_max_abs_err": 2.220446049250313e-16
+    },
+    "Sub-A | Acc-2 | 552B MoE | 12-C0": {
+     "model": "552B MoE",
+     "acc": "Acc-2",
+     "agentic": true,
+     "one_minus_S": [
+      0.7435927479769187,
+      0.9098838482458513,
+      0.9484001839669782
+     ],
+     "D": [
+      0.7461616283207843,
+      0.7503501724060457,
+      0.7522518370332818
      ],
      "identity_max_abs_err": 2.220446049250313e-16
     }
@@ -3014,26 +3883,26 @@
        "10": null,
        "25": null,
        "50": null,
-       "100": 1.0692106010412945,
-       "200": 2.2160981990223374
+       "100": 1.5155027330490878,
+       "200": 1.058314030125026
       },
       "higher": {
        "10": null,
        "25": null,
        "50": null,
        "100": "552B MoE",
-       "200": "35B MoE (3B active)"
+       "200": "552B MoE"
       },
       "accelerators": [
        4,
-       4
+       24
       ],
       "sensitivity_per_engaged_accelerator": {
        "10": null,
        "25": null,
        "50": null,
-       "100": 1.0692106010412945,
-       "200": 2.2160981990223374
+       "100": 1.5155027330490887,
+       "200": 1.2439302355274513
       }
      },
      "35B MoE (3B active) : largest MoE": {
@@ -3067,8 +3936,8 @@
       "per_acc_ratio_higher_over_lower": {
        "10": null,
        "25": null,
-       "50": 91.8541827924401,
-       "100": 168.55170548672257,
+       "50": 103.07603834694731,
+       "100": 238.9057591427187,
        "200": null
       },
       "higher": {
@@ -3079,19 +3948,19 @@
        "200": null
       },
       "accelerators": [
-       4,
+       24,
        48
       ],
       "sensitivity_per_engaged_accelerator": {
        "10": null,
        "25": null,
-       "50": 61.23612186162664,
-       "100": 139.80652931184292,
+       "50": 68.7173588979648,
+       "100": 198.1622489188381,
        "200": null
       }
      }
     },
-    "Sub-B Acc-1": {
+    "Sub-C Acc-1": {
      "35B MoE (3B active) : 552B MoE": {
       "per_acc_ratio_higher_over_lower": {
        "10": null,
@@ -3236,7 +4105,8 @@
     "raw_manifest_pinned_upstream": {
      "endpoints_results_v0.7": "b5328511abb79c84b520e3c7775fb2336b773f37",
      "endpoints_results_2026_11_C0": "4e45d3263f9c8aa6a92dedc9f9735c405ce79256",
-     "endpoints_results_2026_11_C1": "2c114431cf82db291b7af134a6a685cfa9c15d79"
+     "endpoints_results_2026_11_C1": "2c114431cf82db291b7af134a6a685cfa9c15d79",
+     "endpoints_results_2026_12_C0": "7f958efd790338afd9a2d10f0211fb007e17764f"
     },
     "note": "raw_manifest calls these values pinned_upstream_commits; each equals the root tree SHA returned by the trees API, so they identify the tree content. The commit SHA that points at each tree is not in data/raw."
    },
@@ -3263,10 +4133,10 @@
   },
   "dominated_points_drawn": {
    "value": {
-    "points": 4,
-    "curves": 2,
-    "curves_drawn": 11,
-    "curves_multiturn": 12
+    "points": 5,
+    "curves": 3,
+    "curves_drawn": 17,
+    "curves_multiturn": 18
    },
    "kind": "count",
    "formula": "dominated (non-frontier) points among the curves drawn in Fig. 6a to c; the CPU curve is not drawn"
@@ -3274,11 +4144,11 @@
   "fig_series": {
    "value": [
     {
-     "id": "Sub-A | Acc-1 | 35B MoE (3B active) | C0",
+     "id": "Sub-A | Acc-1 | 35B MoE (3B active) | 11-C0",
      "sub": "Sub-A",
      "acc": "Acc-1",
      "model": "35B MoE (3B active)",
-     "cohort": "C0",
+     "cohort": "11-C0",
      "ds_label": "agentic_coding",
      "accelerators": 4,
      "rated_kw": 7.5,
@@ -3387,11 +4257,11 @@
      ]
     },
     {
-     "id": "Sub-B | Acc-1 | 35B MoE (3B active) | C0",
-     "sub": "Sub-B",
+     "id": "Sub-C | Acc-1 | 35B MoE (3B active) | 11-C0",
+     "sub": "Sub-C",
      "acc": "Acc-1",
      "model": "35B MoE (3B active)",
-     "cohort": "C0",
+     "cohort": "11-C0",
      "ds_label": "agentic_coding",
      "accelerators": 4,
      "rated_kw": 8.4344,
@@ -3500,11 +4370,11 @@
      ]
     },
     {
-     "id": "Sub-A | Acc-2 | 35B MoE (3B active) | C1",
+     "id": "Sub-A | Acc-2 | 35B MoE (3B active) | 11-C1",
      "sub": "Sub-A",
      "acc": "Acc-2",
      "model": "35B MoE (3B active)",
-     "cohort": "C1",
+     "cohort": "11-C1",
      "ds_label": "agentic_coding",
      "accelerators": 4,
      "rated_kw": 12.61111111111111,
@@ -3635,11 +4505,11 @@
      ]
     },
     {
-     "id": "Sub-C | CPU | 35B MoE (3B active) | C0",
-     "sub": "Sub-C",
+     "id": "Sub-D | CPU | 35B MoE (3B active) | 11-C0",
+     "sub": "Sub-D",
      "acc": "CPU",
      "model": "35B MoE (3B active)",
-     "cohort": "C0",
+     "cohort": "11-C0",
      "ds_label": "agentic_combined",
      "accelerators": 0,
      "rated_kw": 1.5,
@@ -3726,11 +4596,11 @@
      ]
     },
     {
-     "id": "Sub-A | Acc-1 | 552B MoE | C0",
+     "id": "Sub-A | Acc-1 | 552B MoE | 11-C0",
      "sub": "Sub-A",
      "acc": "Acc-1",
      "model": "552B MoE",
-     "cohort": "C0",
+     "cohort": "11-C0",
      "ds_label": "mlperf_agentic_inference_dataset",
      "accelerators": 4,
      "rated_kw": 7.5,
@@ -3839,11 +4709,11 @@
      ]
     },
     {
-     "id": "Sub-B | Acc-1 | 552B MoE | C0",
-     "sub": "Sub-B",
+     "id": "Sub-C | Acc-1 | 552B MoE | 11-C0",
+     "sub": "Sub-C",
      "acc": "Acc-1",
      "model": "552B MoE",
-     "cohort": "C0",
+     "cohort": "11-C0",
      "ds_label": "mlperf_agentic_inference_dataset",
      "accelerators": 4,
      "rated_kw": 8.4344,
@@ -3952,11 +4822,11 @@
      ]
     },
     {
-     "id": "Sub-A | Acc-2 | 552B MoE | C1",
+     "id": "Sub-A | Acc-2 | 552B MoE | 11-C1",
      "sub": "Sub-A",
      "acc": "Acc-2",
      "model": "552B MoE",
-     "cohort": "C1",
+     "cohort": "11-C1",
      "ds_label": "mlperf_agentic_inference_dataset",
      "accelerators": 4,
      "rated_kw": 12.61111111111111,
@@ -4076,11 +4946,135 @@
      ]
     },
     {
-     "id": "Sub-D | Acc-3 | 552B MoE | C1",
-     "sub": "Sub-D",
+     "id": "Sub-A | Acc-2 | 552B MoE | 12-C0",
+     "sub": "Sub-A",
+     "acc": "Acc-2",
+     "model": "552B MoE",
+     "cohort": "12-C0",
+     "ds_label": "mlperf_agentic_inference_dataset",
+     "accelerators": 24,
+     "rated_kw": 75.66666666666667,
+     "points": [
+      {
+       "x": 532.6050616983082,
+       "tps": 4392.209613751509,
+       "frontier": true,
+       "c": 16,
+       "Q": 0.7046665951533841
+      },
+      {
+       "x": 509.70994510774057,
+       "tps": 8639.944171727855,
+       "frontier": true,
+       "c": 32,
+       "Q": 0.7033162628859561
+      },
+      {
+       "x": 453.5656932995164,
+       "tps": 32483.714310332147,
+       "frontier": true,
+       "c": 128,
+       "Q": 0.7017184777940496
+      },
+      {
+       "x": 379.85143335495064,
+       "tps": 117192.5030177447,
+       "frontier": true,
+       "c": 512,
+       "Q": 0.672841081032452
+      },
+      {
+       "x": 307.35712863985407,
+       "tps": 204207.66271287194,
+       "frontier": true,
+       "c": 1024,
+       "Q": 0.6615910216981252
+      },
+      {
+       "x": 294.4852260162238,
+       "tps": 272711.68749849853,
+       "frontier": true,
+       "c": 1408,
+       "Q": 0.6764156545076039
+      },
+      {
+       "x": 190.31897355676864,
+       "tps": 362484.28807640966,
+       "frontier": true,
+       "c": 2560,
+       "Q": 0.5579518694757691
+      },
+      {
+       "x": 173.637152260238,
+       "tps": 404045.224590655,
+       "frontier": true,
+       "c": 3072,
+       "Q": 0.5584107990037253
+      },
+      {
+       "x": 111.78229052488696,
+       "tps": 562667.7785306141,
+       "frontier": true,
+       "c": 6144,
+       "Q": 0.6878653690170201
+      },
+      {
+       "x": 40.59669287586696,
+       "tps": 659767.5917522314,
+       "frontier": true,
+       "c": 18432,
+       "Q": 0.7076598255685318
+      }
+     ],
+     "frontier": [
+      [
+       40.59669287586696,
+       659767.5917522314
+      ],
+      [
+       111.78229052488696,
+       562667.7785306141
+      ],
+      [
+       173.637152260238,
+       404045.224590655
+      ],
+      [
+       190.31897355676864,
+       362484.28807640966
+      ],
+      [
+       294.4852260162238,
+       272711.68749849853
+      ],
+      [
+       307.35712863985407,
+       204207.66271287194
+      ],
+      [
+       379.85143335495064,
+       117192.5030177447
+      ],
+      [
+       453.5656932995164,
+       32483.714310332147
+      ],
+      [
+       509.70994510774057,
+       8639.944171727855
+      ],
+      [
+       532.6050616983082,
+       4392.209613751509
+      ]
+     ]
+    },
+    {
+     "id": "Sub-B | Acc-3 | 552B MoE | 11-C1",
+     "sub": "Sub-B",
      "acc": "Acc-3",
      "model": "552B MoE",
-     "cohort": "C1",
+     "cohort": "11-C1",
      "ds_label": "agentic_combined",
      "accelerators": 8,
      "rated_kw": 9.732,
@@ -4189,11 +5183,462 @@
      ]
     },
     {
-     "id": "Sub-A | Acc-1 | largest MoE | C0",
+     "id": "Sub-B | Acc-3 | 552B MoE | 12-C0 | pkg 1",
+     "sub": "Sub-B",
+     "acc": "Acc-3",
+     "model": "552B MoE",
+     "cohort": "12-C0",
+     "ds_label": "agentic_combined",
+     "accelerators": 8,
+     "rated_kw": 9.732,
+     "points": [
+      {
+       "x": 129.70485780347116,
+       "tps": 3307.9490670856994,
+       "frontier": true,
+       "c": 32,
+       "Q": 0.8228166801658279
+      },
+      {
+       "x": 115.9398843300564,
+       "tps": 3780.6025100608367,
+       "frontier": true,
+       "c": 40,
+       "Q": 0.8260274687935338
+      },
+      {
+       "x": 84.97781725002876,
+       "tps": 4598.954065441176,
+       "frontier": true,
+       "c": 64,
+       "Q": 0.8273691322849539
+      },
+      {
+       "x": 49.83241380832631,
+       "tps": 5588.747960719032,
+       "frontier": true,
+       "c": 128,
+       "Q": 0.8884722482396309
+      },
+      {
+       "x": 33.148390803667965,
+       "tps": 7653.705938709821,
+       "frontier": true,
+       "c": 256,
+       "Q": 0.8930661876143255
+      },
+      {
+       "x": 21.422216500057658,
+       "tps": 10076.896295504803,
+       "frontier": true,
+       "c": 512,
+       "Q": 0.8950292855813707
+      },
+      {
+       "x": 13.294842065457576,
+       "tps": 12696.268139970449,
+       "frontier": true,
+       "c": 1024,
+       "Q": 0.8972291566233676
+      }
+     ],
+     "frontier": [
+      [
+       13.294842065457576,
+       12696.268139970449
+      ],
+      [
+       21.422216500057658,
+       10076.896295504803
+      ],
+      [
+       33.148390803667965,
+       7653.705938709821
+      ],
+      [
+       49.83241380832631,
+       5588.747960719032
+      ],
+      [
+       84.97781725002876,
+       4598.954065441176
+      ],
+      [
+       115.9398843300564,
+       3780.6025100608367
+      ],
+      [
+       129.70485780347116,
+       3307.9490670856994
+      ]
+     ]
+    },
+    {
+     "id": "Sub-B | Acc-3 | 552B MoE | 12-C0 | pkg 2",
+     "sub": "Sub-B",
+     "acc": "Acc-3",
+     "model": "552B MoE",
+     "cohort": "12-C0",
+     "ds_label": "agentic_combined",
+     "accelerators": 8,
+     "rated_kw": 9.732,
+     "points": [
+      {
+       "x": 94.64719610836976,
+       "tps": 2557.7263675227314,
+       "frontier": true,
+       "c": 32,
+       "Q": 0.8261348268088129
+      },
+      {
+       "x": 85.42796157333093,
+       "tps": 2917.03043704429,
+       "frontier": true,
+       "c": 40,
+       "Q": 0.8245730293305845
+      },
+      {
+       "x": 62.006501287540274,
+       "tps": 3475.998179493864,
+       "frontier": true,
+       "c": 64,
+       "Q": 0.8266351118336721
+      },
+      {
+       "x": 42.15081719717226,
+       "tps": 4763.2788261446685,
+       "frontier": true,
+       "c": 128,
+       "Q": 0.8331099173171591
+      },
+      {
+       "x": 27.940842444597767,
+       "tps": 6503.4376519151465,
+       "frontier": true,
+       "c": 256,
+       "Q": 0.8313042621701319
+      },
+      {
+       "x": 17.321949224329828,
+       "tps": 8209.637984233794,
+       "frontier": true,
+       "c": 512,
+       "Q": 0.8318646564699255
+      },
+      {
+       "x": 10.412796878407718,
+       "tps": 9968.163715933948,
+       "frontier": true,
+       "c": 1024,
+       "Q": 0.8314697597348437
+      }
+     ],
+     "frontier": [
+      [
+       10.412796878407718,
+       9968.163715933948
+      ],
+      [
+       17.321949224329828,
+       8209.637984233794
+      ],
+      [
+       27.940842444597767,
+       6503.4376519151465
+      ],
+      [
+       42.15081719717226,
+       4763.2788261446685
+      ],
+      [
+       62.006501287540274,
+       3475.998179493864
+      ],
+      [
+       85.42796157333093,
+       2917.03043704429
+      ],
+      [
+       94.64719610836976,
+       2557.7263675227314
+      ]
+     ]
+    },
+    {
+     "id": "Sub-B | Acc-4 | 552B MoE | 12-C0 | pkg 2",
+     "sub": "Sub-B",
+     "acc": "Acc-4",
+     "model": "552B MoE",
+     "cohort": "12-C0",
+     "ds_label": "agentic_combined",
+     "accelerators": 8,
+     "rated_kw": 9.9,
+     "points": [
+      {
+       "x": 94.13281723728657,
+       "tps": 2526.8114126573505,
+       "frontier": true,
+       "c": 32,
+       "Q": 0.7920547626547815
+      },
+      {
+       "x": 83.99456589168204,
+       "tps": 2848.429535510567,
+       "frontier": true,
+       "c": 40,
+       "Q": 0.7952734741875844
+      },
+      {
+       "x": 65.06001669426412,
+       "tps": 3608.209273285121,
+       "frontier": true,
+       "c": 64,
+       "Q": 0.8038852155782448
+      },
+      {
+       "x": 42.592929592291576,
+       "tps": 4784.423016964277,
+       "frontier": true,
+       "c": 128,
+       "Q": 0.8097228608638657
+      },
+      {
+       "x": 26.780618697538255,
+       "tps": 6203.37767351566,
+       "frontier": true,
+       "c": 256,
+       "Q": 0.8180447413057922
+      },
+      {
+       "x": 19.35294228734419,
+       "tps": 6580.483604358279,
+       "frontier": true,
+       "c": 384,
+       "Q": 0.8227717168566528
+      },
+      {
+       "x": 15.728280022356673,
+       "tps": 7417.057966464173,
+       "frontier": true,
+       "c": 512,
+       "Q": 0.8176236959653594
+      }
+     ],
+     "frontier": [
+      [
+       15.728280022356673,
+       7417.057966464173
+      ],
+      [
+       19.35294228734419,
+       6580.483604358279
+      ],
+      [
+       26.780618697538255,
+       6203.37767351566
+      ],
+      [
+       42.592929592291576,
+       4784.423016964277
+      ],
+      [
+       65.06001669426412,
+       3608.209273285121
+      ],
+      [
+       83.99456589168204,
+       2848.429535510567
+      ],
+      [
+       94.13281723728657,
+       2526.8114126573505
+      ]
+     ]
+    },
+    {
+     "id": "Sub-B | Acc-4 | 552B MoE | 12-C0 | pkg 3",
+     "sub": "Sub-B",
+     "acc": "Acc-4",
+     "model": "552B MoE",
+     "cohort": "12-C0",
+     "ds_label": "agentic_combined",
+     "accelerators": 8,
+     "rated_kw": 9.9,
+     "points": [
+      {
+       "x": 86.09037968573946,
+       "tps": 2342.2399726316135,
+       "frontier": true,
+       "c": 32,
+       "Q": 0.796085788097509
+      },
+      {
+       "x": 76.40779808516011,
+       "tps": 2617.7063637880024,
+       "frontier": true,
+       "c": 40,
+       "Q": 0.799844175363143
+      },
+      {
+       "x": 57.64056280671682,
+       "tps": 3242.673593300787,
+       "frontier": true,
+       "c": 64,
+       "Q": 0.8103454313635835
+      },
+      {
+       "x": 36.15403441991416,
+       "tps": 4127.7273952497835,
+       "frontier": true,
+       "c": 128,
+       "Q": 0.8072363697017964
+      },
+      {
+       "x": 22.125314748785563,
+       "tps": 5159.162816440618,
+       "frontier": true,
+       "c": 256,
+       "Q": 0.8173428069058414
+      },
+      {
+       "x": 15.937769318465678,
+       "tps": 5489.387614300242,
+       "frontier": true,
+       "c": 384,
+       "Q": 0.8249935377409157
+      },
+      {
+       "x": 11.663974422428831,
+       "tps": 5476.449260222635,
+       "frontier": false,
+       "c": 512,
+       "Q": 0.7709652034892813
+      }
+     ],
+     "frontier": [
+      [
+       15.937769318465678,
+       5489.387614300242
+      ],
+      [
+       22.125314748785563,
+       5159.162816440618
+      ],
+      [
+       36.15403441991416,
+       4127.7273952497835
+      ],
+      [
+       57.64056280671682,
+       3242.673593300787
+      ],
+      [
+       76.40779808516011,
+       2617.7063637880024
+      ],
+      [
+       86.09037968573946,
+       2342.2399726316135
+      ]
+     ]
+    },
+    {
+     "id": "Sub-B | Acc-4 | 552B MoE | 12-C0 | pkg 4",
+     "sub": "Sub-B",
+     "acc": "Acc-4",
+     "model": "552B MoE",
+     "cohort": "12-C0",
+     "ds_label": "agentic_combined",
+     "accelerators": 8,
+     "rated_kw": 9.9,
+     "points": [
+      {
+       "x": 59.6264639493452,
+       "tps": 1695.3754793557703,
+       "frontier": true,
+       "c": 32,
+       "Q": 0.7656957938161789
+      },
+      {
+       "x": 52.64471715336288,
+       "tps": 1889.2961331699958,
+       "frontier": true,
+       "c": 40,
+       "Q": 0.7684121739414151
+      },
+      {
+       "x": 39.219264468224075,
+       "tps": 2282.157977216097,
+       "frontier": true,
+       "c": 64,
+       "Q": 0.7693269394186668
+      },
+      {
+       "x": 23.968214308846505,
+       "tps": 2879.0357184780187,
+       "frontier": true,
+       "c": 128,
+       "Q": 0.7688731412464007
+      },
+      {
+       "x": 13.736593195519912,
+       "tps": 3341.1185108239915,
+       "frontier": true,
+       "c": 256,
+       "Q": 0.7837888592291633
+      },
+      {
+       "x": 9.764209506573618,
+       "tps": 3567.300820768827,
+       "frontier": true,
+       "c": 384,
+       "Q": 0.7913912646783109
+      },
+      {
+       "x": 7.420386764922058,
+       "tps": 3621.510553542167,
+       "frontier": true,
+       "c": 512,
+       "Q": 0.6187140422762185
+      }
+     ],
+     "frontier": [
+      [
+       7.420386764922058,
+       3621.510553542167
+      ],
+      [
+       9.764209506573618,
+       3567.300820768827
+      ],
+      [
+       13.736593195519912,
+       3341.1185108239915
+      ],
+      [
+       23.968214308846505,
+       2879.0357184780187
+      ],
+      [
+       39.219264468224075,
+       2282.157977216097
+      ],
+      [
+       52.64471715336288,
+       1889.2961331699958
+      ],
+      [
+       59.6264639493452,
+       1695.3754793557703
+      ]
+     ]
+    },
+    {
+     "id": "Sub-A | Acc-1 | largest MoE | 11-C0",
      "sub": "Sub-A",
      "acc": "Acc-1",
      "model": "largest MoE",
-     "cohort": "C0",
+     "cohort": "11-C0",
      "ds_label": "agentic_combined",
      "accelerators": 48,
      "rated_kw": 90.0,
@@ -4375,11 +5820,11 @@
      ]
     },
     {
-     "id": "Sub-B | Acc-1 | largest MoE | C0",
-     "sub": "Sub-B",
+     "id": "Sub-C | Acc-1 | largest MoE | 11-C0",
+     "sub": "Sub-C",
      "acc": "Acc-1",
      "model": "largest MoE",
-     "cohort": "C0",
+     "cohort": "11-C0",
      "ds_label": "agentic_combined",
      "accelerators": 32,
      "rated_kw": 67.4752,
@@ -4499,11 +5944,11 @@
      ]
     },
     {
-     "id": "Sub-E | Acc-1 | largest MoE | C1",
+     "id": "Sub-E | Acc-1 | largest MoE | 11-C1",
      "sub": "Sub-E",
      "acc": "Acc-1",
      "model": "largest MoE",
-     "cohort": "C1",
+     "cohort": "11-C1",
      "ds_label": "agentic_combined",
      "accelerators": 48,
      "rated_kw": 101.22666666666666,
@@ -4590,11 +6035,11 @@
      ]
     },
     {
-     "id": "Sub-A | Acc-2 | largest MoE | C0",
+     "id": "Sub-A | Acc-2 | largest MoE | 11-C0",
      "sub": "Sub-A",
      "acc": "Acc-2",
      "model": "largest MoE",
-     "cohort": "C0",
+     "cohort": "11-C0",
      "ds_label": "agentic_combined",
      "accelerators": 48,
      "rated_kw": 151.33333333333334,
@@ -5000,8 +6445,8 @@
        3.5449166793656754
       ]
      ],
-     "acc1": "Sub-A | Acc-1 | 552B MoE | C0",
-     "acc2": "Sub-A | Acc-2 | 552B MoE | C1",
+     "acc1": "Sub-A | Acc-1 | 552B MoE | 11-C0",
+     "acc2": "Sub-A | Acc-2 | 552B MoE | 11-C1",
      "peak_ratio": 1.8777877266587808,
      "kw_ratio": 1.6814814814814814
     },
@@ -5264,8 +6709,8 @@
        4.556020703442678
       ]
      ],
-     "acc1": "Sub-A | Acc-1 | largest MoE | C0",
-     "acc2": "Sub-A | Acc-2 | largest MoE | C0",
+     "acc1": "Sub-A | Acc-1 | largest MoE | 11-C0",
+     "acc2": "Sub-A | Acc-2 | largest MoE | 11-C0",
      "peak_ratio": 1.8334393408215313,
      "kw_ratio": 1.6814814814814816
     },
@@ -5528,8 +6973,8 @@
        4.487003894262853
       ]
      ],
-     "acc1": "Sub-A | Acc-1 | 35B MoE (3B active) | C0",
-     "acc2": "Sub-A | Acc-2 | 35B MoE (3B active) | C1",
+     "acc1": "Sub-A | Acc-1 | 35B MoE (3B active) | 11-C0",
+     "acc2": "Sub-A | Acc-2 | 35B MoE (3B active) | 11-C1",
      "peak_ratio": 1.8258131684148724,
      "kw_ratio": 1.6814814814814814
     }
@@ -5539,103 +6984,152 @@
   },
   "audit_curve_raw_ids": {
    "value": {
-    "Sub-B | Acc-1 | 671B MoE, reasoning | C0": {
+    "Sub-C | Acc-1 | 671B MoE, reasoning | 11-C0": {
      "submitter": "Google",
      "package": "1.0.0.deepseek-r1.deepseek_r1_eval.1",
      "system": "GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM",
      "pdir0": "endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.deepseek-r1.deepseek_r1_eval.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/deepseek-r1/r32",
      "package_root": "endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.deepseek-r1.deepseek_r1_eval.1"
     },
-    "Sub-B | Acc-1 | 552B MoE | C0": {
+    "Sub-C | Acc-1 | 552B MoE | 11-C0": {
      "submitter": "Google",
      "package": "1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.2",
      "system": "GB300-NVL72_GB300-288GB_aarch64x4_vLLM-Dynamo",
      "pdir0": "endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.2/results/GB300-NVL72_GB300-288GB_aarch64x4_vLLM-Dynamo/deepseek-v4_1-flash/r16",
      "package_root": "endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.2"
     },
-    "Sub-B | Acc-1 | 120B MoE | C0": {
+    "Sub-C | Acc-1 | 120B MoE | 11-C0": {
      "submitter": "Google",
      "package": "1.0.0.gpt-oss-120b.mlperf_gpt_oss_performance.1",
      "system": "GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM",
      "pdir0": "endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.gpt-oss-120b.mlperf_gpt_oss_performance.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/gpt-oss-120b/r17",
      "package_root": "endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.gpt-oss-120b.mlperf_gpt_oss_performance.1"
     },
-    "Sub-B | Acc-1 | largest MoE | C0": {
+    "Sub-C | Acc-1 | largest MoE | 11-C0": {
      "submitter": "Google",
      "package": "1.0.0.kimi-k3.mlperf_agentic_inference_dataset.1",
      "system": "GB300-NVL72_GB300-288GB_aarch64x32_TRTLLM-Dynamo",
      "pdir0": "endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.kimi-k3.mlperf_agentic_inference_dataset.1/results/GB300-NVL72_GB300-288GB_aarch64x32_TRTLLM-Dynamo/kimi-k3/r13",
      "package_root": "endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.kimi-k3.mlperf_agentic_inference_dataset.1"
     },
-    "Sub-B | Acc-1 | 35B MoE (3B active) | C0": {
+    "Sub-C | Acc-1 | 35B MoE (3B active) | 11-C0": {
      "submitter": "Google",
      "package": "1.0.0.qwen3_6-35b-a3b.mlperf_agentic_inference_dataset.1",
      "system": "GB300-NVL72_GB300-288GB_aarch64x4_vLLM-Dynamo",
      "pdir0": "endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.qwen3_6-35b-a3b.mlperf_agentic_inference_dataset.1/results/GB300-NVL72_GB300-288GB_aarch64x4_vLLM-Dynamo/qwen3_6-35b-a3b/r32",
      "package_root": "endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.qwen3_6-35b-a3b.mlperf_agentic_inference_dataset.1"
     },
-    "Sub-C | CPU | 35B MoE (3B active) | C0": {
+    "Sub-D | CPU | 35B MoE (3B active) | 11-C0": {
      "submitter": "Intel",
      "package": "1.0.0.qwen3_6-35b-a3b.agentic_combined.1",
      "system": "1-node-2S-GNR_128C",
      "pdir0": "endpoints/endpoints_results_v1.0/2026-11-C0/Intel/1.0.0.qwen3_6-35b-a3b.agentic_combined.1/results/1-node-2S-GNR_128C/qwen3_6-35b-a3b/r8",
      "package_root": "endpoints/endpoints_results_v1.0/2026-11-C0/Intel/1.0.0.qwen3_6-35b-a3b.agentic_combined.1"
     },
-    "Sub-A | Acc-1 | 552B MoE | C0": {
+    "Sub-A | Acc-1 | 552B MoE | 11-C0": {
      "submitter": "NVIDIA",
      "package": "1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.1",
      "system": "NVIDIA GB300 NVL72 (4-GPU SUT)",
      "pdir0": "endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.1/results/NVIDIA_GB300_NVL72_(4-GPU_SUT)/deepseek-v4_1-flash/r16",
      "package_root": "endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.1"
     },
-    "Sub-A | Acc-1 | largest MoE | C0": {
+    "Sub-A | Acc-1 | largest MoE | 11-C0": {
      "submitter": "NVIDIA",
      "package": "1.0.0.kimi-k3.agentic_combined.1",
      "system": "NVIDIA GB300 NVL72 (TRT-LLM + Dynamo)",
      "pdir0": "endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.kimi-k3.agentic_combined.1/results/NVIDIA_GB300_NVL72_(TRT-LLM_+_Dynamo)/kimi-k3/r12",
      "package_root": "endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.kimi-k3.agentic_combined.1"
     },
-    "Sub-A | Acc-2 | largest MoE | C0": {
+    "Sub-A | Acc-2 | largest MoE | 11-C0": {
      "submitter": "NVIDIA",
      "package": "1.0.0.kimi-k3.agentic_combined.2",
      "system": "NVIDIA Vera Rubin NVL72 (TRT-LLM + Dynamo)",
      "pdir0": "endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.kimi-k3.agentic_combined.2/results/NVIDIA_Vera_Rubin_NVL72_(TRT-LLM_+_Dynamo)/kimi-k3/r15",
      "package_root": "endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.kimi-k3.agentic_combined.2"
     },
-    "Sub-A | Acc-1 | 35B MoE (3B active) | C0": {
+    "Sub-A | Acc-1 | 35B MoE (3B active) | 11-C0": {
      "submitter": "NVIDIA",
      "package": "1.0.0.qwen3_6-35b-a3b.agentic_coding.1",
      "system": "NVIDIA GB300 NVL72 (4-GPU SUT)",
      "pdir0": "endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.qwen3_6-35b-a3b.agentic_coding.1/results/NVIDIA_GB300_NVL72_(4-GPU_SUT)/qwen3_6-35b-a3b/r32",
      "package_root": "endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.qwen3_6-35b-a3b.agentic_coding.1"
     },
-    "Sub-D | Acc-3 | 552B MoE | C1": {
+    "Sub-B | Acc-3 | 552B MoE | 11-C1": {
      "submitter": "Krai",
      "package": "1.0.0.deepseek-v4_1-flash.agentic_combined.1",
      "system": "HPE Cray XD670 (8x H200-SXM-141GB, vLLM)",
      "pdir0": "endpoints/endpoints_results_v1.0/2026-11-C1/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.1/results/HPE_Cray_XD670_(8x_H200-SXM-141GB,_vLLM)/deepseek-v4_1-flash/r32",
      "package_root": "endpoints/endpoints_results_v1.0/2026-11-C1/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.1"
     },
-    "Sub-A | Acc-2 | 552B MoE | C1": {
+    "Sub-A | Acc-2 | 552B MoE | 11-C1": {
      "submitter": "NVIDIA",
      "package": "1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.3",
      "system": "NVIDIA Vera Rubin NVL72 (4-GPU SUT)",
      "pdir0": "endpoints/endpoints_results_v1.0/2026-11-C1/NVIDIA/1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.3/results/NVIDIA_Vera_Rubin_NVL72_(4-GPU_SUT)/deepseek-v4_1-flash/r16",
      "package_root": "endpoints/endpoints_results_v1.0/2026-11-C1/NVIDIA/1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.3"
     },
-    "Sub-A | Acc-2 | 35B MoE (3B active) | C1": {
+    "Sub-A | Acc-2 | 35B MoE (3B active) | 11-C1": {
      "submitter": "NVIDIA",
      "package": "1.0.0.qwen3_6-35b-a3b.agentic_coding.2",
      "system": "NVIDIA Vera Rubin NVL72 (4-GPU SUT)",
      "pdir0": "endpoints/endpoints_results_v1.0/2026-11-C1/NVIDIA/1.0.0.qwen3_6-35b-a3b.agentic_coding.2/results/NVIDIA_Vera_Rubin_NVL72_(4-GPU_SUT)/qwen3_6-35b-a3b/r32",
      "package_root": "endpoints/endpoints_results_v1.0/2026-11-C1/NVIDIA/1.0.0.qwen3_6-35b-a3b.agentic_coding.2"
     },
-    "Sub-E | Acc-1 | largest MoE | C1": {
+    "Sub-E | Acc-1 | largest MoE | 11-C1": {
      "submitter": "org",
      "package": "1.0.1.kimi-k3.agentic_combined.2",
      "system": "Azure ND GB300-v6",
      "pdir0": "endpoints/endpoints_results_v1.0/2026-11-C1/org/1.0.1.kimi-k3.agentic_combined.2/results/Azure_ND_GB300-v6/kimi-k3/r12",
      "package_root": "endpoints/endpoints_results_v1.0/2026-11-C1/org/1.0.1.kimi-k3.agentic_combined.2"
+    },
+    "Sub-F | Acc-4 | 120B MoE | 12-C0": {
+     "submitter": "Azure",
+     "package": "1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2",
+     "system": "ND MI300X-v5",
+     "pdir0": "endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/results/ND_MI300X-v5/gpt-oss-120b/r32",
+     "package_root": "endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2"
+    },
+    "Sub-B | Acc-4 | 552B MoE | 12-C0 | pkg 2": {
+     "submitter": "Krai",
+     "package": "1.0.0.deepseek-v4_1-flash.agentic_combined.2",
+     "system": "Dell PowerEdge XE9680 (8x MI300X-OAM-192GB, vLLM + Krai MoE+sparseMLA kernels)",
+     "pdir0": "endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.2/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_vLLM_+_Krai_MoE+sparseMLA_kernels)/deepseek-v4_1-flash/r32",
+     "package_root": "endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.2"
+    },
+    "Sub-B | Acc-4 | 552B MoE | 12-C0 | pkg 3": {
+     "submitter": "Krai",
+     "package": "1.0.0.deepseek-v4_1-flash.agentic_combined.3",
+     "system": "Dell PowerEdge XE9680 (8x MI300X-OAM-192GB, vLLM + Krai MoE kernels)",
+     "pdir0": "endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.3/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_vLLM_+_Krai_MoE_kernels)/deepseek-v4_1-flash/r32",
+     "package_root": "endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.3"
+    },
+    "Sub-B | Acc-4 | 552B MoE | 12-C0 | pkg 4": {
+     "submitter": "Krai",
+     "package": "1.0.0.deepseek-v4_1-flash.agentic_combined.4",
+     "system": "Dell PowerEdge XE9680 (8x MI300X-OAM-192GB, stock vLLM)",
+     "pdir0": "endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.4/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_stock_vLLM)/deepseek-v4_1-flash/r32",
+     "package_root": "endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.4"
+    },
+    "Sub-B | Acc-3 | 552B MoE | 12-C0 | pkg 1": {
+     "submitter": "Krai",
+     "package": "1.0.1.deepseek-v4_1-flash.agentic_combined.1",
+     "system": "HPE Cray XD670 (8x H200-SXM-141GB, vLLM)",
+     "pdir0": "endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.1.deepseek-v4_1-flash.agentic_combined.1/results/HPE_Cray_XD670_(8x_H200-SXM-141GB,_vLLM)/deepseek-v4_1-flash/r32",
+     "package_root": "endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.1.deepseek-v4_1-flash.agentic_combined.1"
+    },
+    "Sub-B | Acc-3 | 552B MoE | 12-C0 | pkg 2": {
+     "submitter": "Krai",
+     "package": "1.0.1.deepseek-v4_1-flash.agentic_combined.2",
+     "system": "HPE Cray XD670 (8x H200-SXM-141GB, vLLM)",
+     "pdir0": "endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.1.deepseek-v4_1-flash.agentic_combined.2/results/HPE_Cray_XD670_(8x_H200-SXM-141GB,_vLLM)/deepseek-v4_1-flash/r32",
+     "package_root": "endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.1.deepseek-v4_1-flash.agentic_combined.2"
+    },
+    "Sub-A | Acc-2 | 552B MoE | 12-C0": {
+     "submitter": "NVIDIA",
+     "package": "1.0.1.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.1",
+     "system": "NVIDIA Vera Rubin NVL72 (vLLM + Dynamo)",
+     "pdir0": "endpoints/endpoints_results_v1.0/2026-12-C0/NVIDIA/1.0.1.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.1/results/NVIDIA_Vera_Rubin_NVL72_(vLLM_+_Dynamo)/deepseek-v4_1-flash/r16",
+     "package_root": "endpoints/endpoints_results_v1.0/2026-12-C0/NVIDIA/1.0.1.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.1"
     }
    },
    "kind": "metadata",

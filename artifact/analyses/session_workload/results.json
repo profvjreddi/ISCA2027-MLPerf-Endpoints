@@ -1,11 +1,11 @@
 {
  "manifest": {
   "script": "artifact/analyses/session_workload/analysis.py",
-  "script_sha256": "eea325252f19b04a08b0899b20ef020a859c10f865caad222616b924ce40bcb0",
+  "script_sha256": "e32b2533146454d68c9b453547fbe819d49abebd4865d3eb558cacb3ba844e11",
   "code_git_sha": null,
   "code_git_note": "folder is not a git repository; script_sha256 identifies the code",
   "command": "/usr/local/bin/python3 analysis.py",
-  "run_utc": "2026-12-10T14:55:03+00:00",
+  "run_utc": "2026-12-10T21:37:43+00:00",
   "python": "3.14.3",
   "pyyaml": "6.0.3",
   "pandas": "3.0.5",
@@ -14,7 +14,7 @@
   "inputs": {
    "endpoints_v1.0_public": {
     "path": "endpoints/mlperf_endpoints_v1.0_public.csv",
-    "sha256": "7d2663ed8598a2589ecbc1640114d55308d6d2d1f37a2d57bf5a86dec833b358"
+    "sha256": "8a3975447d9fca570b3856a99e2859685559a418e54a323a90cb21ccf9846b9c"
    },
    "endpoints_rules": {
     "path": "endpoints/endpoints_policies_endpoints_rules.md",
@@ -26,38 +26,38 @@
    }
   },
   "cross_checked_against": {
-   "analysis/endpoints/results.json": "a816120fd37d9c2086f166b588c7767da32d78a8c2d03fc41d0d7bd9cdd67ad9"
+   "analysis/endpoints/results.json": "ba802d9fed787ff4a60fea5bd3302890e573b33ac8b281dae8791ef546e17071"
   },
   "point_trees": {
    "paths": [
     "endpoints/endpoints_results_v1.0/"
    ],
-   "files_read": 435,
-   "files_read_listing_sha256": "b4c26357c2a644f76bff1bd165e1a9d79a64c1114ccc81b72426638a1e328451"
+   "files_read": 622,
+   "files_read_listing_sha256": "c65f193ba915284ba83550da0c1f36398d0bc081d89891be5acd0c6cb67da73d"
   }
  },
  "results": {
   "n_points": {
-   "value": 137,
+   "value": 190,
    "kind": "count",
    "source": "endpoints/mlperf_endpoints_v1.0_public.csv"
   },
   "n_curves": {
-   "value": 14,
+   "value": 21,
    "kind": "count"
   },
   "n_multiturn_points": {
-   "value": 119,
+   "value": 164,
    "kind": "count",
    "filter": "dataset not in ['deepseek_r1_eval', 'mlperf_gpt_oss_performance']"
   },
   "n_multiturn_curves": {
-   "value": 12,
+   "value": 18,
    "kind": "count"
   },
   "repro_single_server_c1024": {
    "value": {
-    "curve_sub": "Sub-D",
+    "curve_sub": "Sub-B",
     "concurrency": 1024,
     "total_accelerators": 8.0,
     "nodes": 1,
@@ -72,8 +72,8 @@
   },
   "single_turn_drain_turns": {
    "value": {
-    "n_points": 18,
-    "n_points_full_eq_timed": 17,
+    "n_points": 26,
+    "n_points_full_eq_timed": 25,
     "min": -2,
     "max": 0
    },
@@ -367,8 +367,8 @@
      ]
     },
     {
-     "curve": "2026-11-C0|Sub-B|1.0.0.deepseek-r1.deepseek_r1_eval.1|GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM",
-     "sub": "Sub-B",
+     "curve": "2026-11-C0|Sub-C|1.0.0.deepseek-r1.deepseek_r1_eval.1|GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM",
+     "sub": "Sub-C",
      "model": "671B MoE, reasoning",
      "multi_turn": false,
      "total_accelerators": 72,
@@ -431,8 +431,8 @@
      ]
     },
     {
-     "curve": "2026-11-C0|Sub-B|1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.2|GB300-NVL72_GB300-288GB_aarch64x4_vLLM-Dynamo",
-     "sub": "Sub-B",
+     "curve": "2026-11-C0|Sub-C|1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.2|GB300-NVL72_GB300-288GB_aarch64x4_vLLM-Dynamo",
+     "sub": "Sub-C",
      "model": "552B MoE",
      "multi_turn": true,
      "total_accelerators": 4,
@@ -491,8 +491,8 @@
      ]
     },
     {
-     "curve": "2026-11-C0|Sub-B|1.0.0.gpt-oss-120b.mlperf_gpt_oss_performance.1|GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM",
-     "sub": "Sub-B",
+     "curve": "2026-11-C0|Sub-C|1.0.0.gpt-oss-120b.mlperf_gpt_oss_performance.1|GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM",
+     "sub": "Sub-C",
      "model": "120B MoE",
      "multi_turn": false,
      "total_accelerators": 72,
@@ -547,8 +547,8 @@
      ]
     },
     {
-     "curve": "2026-11-C0|Sub-B|1.0.0.kimi-k3.mlperf_agentic_inference_dataset.1|GB300-NVL72_GB300-288GB_aarch64x32_TRTLLM-Dynamo",
-     "sub": "Sub-B",
+     "curve": "2026-11-C0|Sub-C|1.0.0.kimi-k3.mlperf_agentic_inference_dataset.1|GB300-NVL72_GB300-288GB_aarch64x32_TRTLLM-Dynamo",
+     "sub": "Sub-C",
      "model": "largest MoE",
      "multi_turn": true,
      "total_accelerators": 32,
@@ -611,8 +611,8 @@
      ]
     },
     {
-     "curve": "2026-11-C0|Sub-B|1.0.0.qwen3_6-35b-a3b.mlperf_agentic_inference_dataset.1|GB300-NVL72_GB300-288GB_aarch64x4_vLLM-Dynamo",
-     "sub": "Sub-B",
+     "curve": "2026-11-C0|Sub-C|1.0.0.qwen3_6-35b-a3b.mlperf_agentic_inference_dataset.1|GB300-NVL72_GB300-288GB_aarch64x4_vLLM-Dynamo",
+     "sub": "Sub-C",
      "model": "35B MoE (3B active)",
      "multi_turn": true,
      "total_accelerators": 4,
@@ -671,8 +671,8 @@
      ]
     },
     {
-     "curve": "2026-11-C0|Sub-C|1.0.0.qwen3_6-35b-a3b.agentic_combined.1|1-node-2S-GNR_128C",
-     "sub": "Sub-C",
+     "curve": "2026-11-C0|Sub-D|1.0.0.qwen3_6-35b-a3b.agentic_combined.1|1-node-2S-GNR_128C",
+     "sub": "Sub-D",
      "model": "35B MoE (3B active)",
      "multi_turn": true,
      "total_accelerators": null,
@@ -855,8 +855,8 @@
      ]
     },
     {
-     "curve": "2026-11-C1|Sub-D|1.0.0.deepseek-v4_1-flash.agentic_combined.1|HPE Cray XD670 (8x H200-SXM-141GB, vLLM)",
-     "sub": "Sub-D",
+     "curve": "2026-11-C1|Sub-B|1.0.0.deepseek-v4_1-flash.agentic_combined.1|HPE Cray XD670 (8x H200-SXM-141GB, vLLM)",
+     "sub": "Sub-B",
      "model": "552B MoE",
      "multi_turn": true,
      "total_accelerators": 8,
@@ -965,6 +965,386 @@
        0.430942
       ]
      ]
+    },
+    {
+     "curve": "2026-12-C0|Sub-A|1.0.1.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.1|NVIDIA Vera Rubin NVL72 (vLLM + Dynamo)",
+     "sub": "Sub-A",
+     "model": "552B MoE",
+     "multi_turn": true,
+     "total_accelerators": 24,
+     "nodes": 6,
+     "rack_scale": false,
+     "multi_node": true,
+     "n_points": 10,
+     "c_range": [
+      16,
+      18432
+     ],
+     "drain_min": 0.018330637651325785,
+     "drain_median": 0.04740356810272999,
+     "drain_max": 0.204536233778257,
+     "c_at_max": 18432,
+     "drain_at_highest_c": 0.204536233778257,
+     "pooled_drain_share": 0.11321369037549296,
+     "spearman_c_vs_drain": 0.9272727272727272,
+     "points": [
+      [
+       16,
+       0.0397
+      ],
+      [
+       32,
+       0.018331
+      ],
+      [
+       128,
+       0.027986
+      ],
+      [
+       512,
+       0.032802
+      ],
+      [
+       1024,
+       0.046322
+      ],
+      [
+       1408,
+       0.048486
+      ],
+      [
+       2560,
+       0.069488
+      ],
+      [
+       3072,
+       0.082733
+      ],
+      [
+       6144,
+       0.097334
+      ],
+      [
+       18432,
+       0.204536
+      ]
+     ]
+    },
+    {
+     "curve": "2026-12-C0|Sub-B|1.0.0.deepseek-v4_1-flash.agentic_combined.2|Dell PowerEdge XE9680 (8x MI300X-OAM-192GB, vLLM + Krai MoE+sparseMLA kernels)",
+     "sub": "Sub-B",
+     "model": "552B MoE",
+     "multi_turn": true,
+     "total_accelerators": 8,
+     "nodes": 1,
+     "rack_scale": false,
+     "multi_node": false,
+     "n_points": 7,
+     "c_range": [
+      32,
+      512
+     ],
+     "drain_min": 0.08400725383522031,
+     "drain_median": 0.20776356418173797,
+     "drain_max": 0.3248051757094545,
+     "c_at_max": 384,
+     "drain_at_highest_c": 0.21249326079498113,
+     "pooled_drain_share": 0.20513731640771782,
+     "spearman_c_vs_drain": 0.8928571428571429,
+     "points": [
+      [
+       32,
+       0.084007
+      ],
+      [
+       40,
+       0.09332
+      ],
+      [
+       64,
+       0.126207
+      ],
+      [
+       128,
+       0.207764
+      ],
+      [
+       256,
+       0.225384
+      ],
+      [
+       384,
+       0.324805
+      ],
+      [
+       512,
+       0.212493
+      ]
+     ]
+    },
+    {
+     "curve": "2026-12-C0|Sub-B|1.0.0.deepseek-v4_1-flash.agentic_combined.3|Dell PowerEdge XE9680 (8x MI300X-OAM-192GB, vLLM + Krai MoE kernels)",
+     "sub": "Sub-B",
+     "model": "552B MoE",
+     "multi_turn": true,
+     "total_accelerators": 8,
+     "nodes": 1,
+     "rack_scale": false,
+     "multi_node": false,
+     "n_points": 7,
+     "c_range": [
+      32,
+      512
+     ],
+     "drain_min": 0.07670440621477234,
+     "drain_median": 0.20374454737048472,
+     "drain_max": 0.3126746066754889,
+     "c_at_max": 384,
+     "drain_at_highest_c": 0.20575405577611136,
+     "pooled_drain_share": 0.1988923197568985,
+     "spearman_c_vs_drain": 0.8928571428571429,
+     "points": [
+      [
+       32,
+       0.076704
+      ],
+      [
+       40,
+       0.095672
+      ],
+      [
+       64,
+       0.122482
+      ],
+      [
+       128,
+       0.203745
+      ],
+      [
+       256,
+       0.21987
+      ],
+      [
+       384,
+       0.312675
+      ],
+      [
+       512,
+       0.205754
+      ]
+     ]
+    },
+    {
+     "curve": "2026-12-C0|Sub-B|1.0.0.deepseek-v4_1-flash.agentic_combined.4|Dell PowerEdge XE9680 (8x MI300X-OAM-192GB, stock vLLM)",
+     "sub": "Sub-B",
+     "model": "552B MoE",
+     "multi_turn": true,
+     "total_accelerators": 8,
+     "nodes": 1,
+     "rack_scale": false,
+     "multi_node": false,
+     "n_points": 7,
+     "c_range": [
+      32,
+      512
+     ],
+     "drain_min": 0.08096848502671176,
+     "drain_median": 0.12331519874528256,
+     "drain_max": 0.20435230113218644,
+     "c_at_max": 512,
+     "drain_at_highest_c": 0.20435230113218644,
+     "pooled_drain_share": 0.1483835998742976,
+     "spearman_c_vs_drain": 0.9642857142857145,
+     "points": [
+      [
+       32,
+       0.080968
+      ],
+      [
+       40,
+       0.09528
+      ],
+      [
+       64,
+       0.123315
+      ],
+      [
+       128,
+       0.095819
+      ],
+      [
+       256,
+       0.129867
+      ],
+      [
+       384,
+       0.154989
+      ],
+      [
+       512,
+       0.204352
+      ]
+     ]
+    },
+    {
+     "curve": "2026-12-C0|Sub-B|1.0.1.deepseek-v4_1-flash.agentic_combined.1|HPE Cray XD670 (8x H200-SXM-141GB, vLLM)",
+     "sub": "Sub-B",
+     "model": "552B MoE",
+     "multi_turn": true,
+     "total_accelerators": 8,
+     "nodes": 1,
+     "rack_scale": false,
+     "multi_node": false,
+     "n_points": 7,
+     "c_range": [
+      32,
+      1024
+     ],
+     "drain_min": 0.07518502181051806,
+     "drain_median": 0.2031073861687007,
+     "drain_max": 0.22398666862716268,
+     "c_at_max": 256,
+     "drain_at_highest_c": 0.21205214919374601,
+     "pooled_drain_share": 0.19178279882588073,
+     "spearman_c_vs_drain": 0.8214285714285715,
+     "points": [
+      [
+       32,
+       0.075185
+      ],
+      [
+       40,
+       0.090722
+      ],
+      [
+       64,
+       0.120374
+      ],
+      [
+       128,
+       0.208989
+      ],
+      [
+       256,
+       0.223987
+      ],
+      [
+       512,
+       0.203107
+      ],
+      [
+       1024,
+       0.212052
+      ]
+     ]
+    },
+    {
+     "curve": "2026-12-C0|Sub-B|1.0.1.deepseek-v4_1-flash.agentic_combined.2|HPE Cray XD670 (8x H200-SXM-141GB, vLLM)",
+     "sub": "Sub-B",
+     "model": "552B MoE",
+     "multi_turn": true,
+     "total_accelerators": 8,
+     "nodes": 1,
+     "rack_scale": false,
+     "multi_node": false,
+     "n_points": 7,
+     "c_range": [
+      32,
+      1024
+     ],
+     "drain_min": 0.07317551340489144,
+     "drain_median": 0.19856148605597215,
+     "drain_max": 0.2135470273979317,
+     "c_at_max": 256,
+     "drain_at_highest_c": 0.2040570014213596,
+     "pooled_drain_share": 0.18593943156507486,
+     "spearman_c_vs_drain": 0.7142857142857144,
+     "points": [
+      [
+       32,
+       0.073176
+      ],
+      [
+       40,
+       0.093418
+      ],
+      [
+       64,
+       0.120031
+      ],
+      [
+       128,
+       0.206489
+      ],
+      [
+       256,
+       0.213547
+      ],
+      [
+       512,
+       0.198561
+      ],
+      [
+       1024,
+       0.204057
+      ]
+     ]
+    },
+    {
+     "curve": "2026-12-C0|Sub-F|1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2|ND MI300X-v5",
+     "sub": "Sub-F",
+     "model": "120B MoE",
+     "multi_turn": false,
+     "total_accelerators": 8,
+     "nodes": 1,
+     "rack_scale": false,
+     "multi_node": false,
+     "n_points": 8,
+     "c_range": [
+      32,
+      6396
+     ],
+     "drain_min": 0.0,
+     "drain_median": 0.0,
+     "drain_max": 0.0,
+     "c_at_max": 32,
+     "drain_at_highest_c": 0.0,
+     "pooled_drain_share": 0.0,
+     "spearman_c_vs_drain": null,
+     "points": [
+      [
+       32,
+       0.0
+      ],
+      [
+       48,
+       0.0
+      ],
+      [
+       128,
+       0.0
+      ],
+      [
+       256,
+       0.0
+      ],
+      [
+       1024,
+       0.0
+      ],
+      [
+       2048,
+       0.0
+      ],
+      [
+       4096,
+       0.0
+      ],
+      [
+       6396,
+       0.0
+      ]
+     ]
     }
    ],
    "kind": "derived",
@@ -975,16 +1355,16 @@
     "values": [
      20403
     ],
-    "n_points": 119
+    "n_points": 164
    },
    "kind": "declared",
    "source": "accuracy_results.json accuracy_scores[performance].unit_samples"
   },
   "windowed_turns_ending_at_length_cap": {
    "value": {
-    "n_points": 119,
+    "n_points": 164,
     "min": 0.0005604752830400179,
-    "median": 0.005130572702970371,
+    "median": 0.0224414098700913,
     "max": 0.06797368285333275
    },
    "kind": "derived",
@@ -1003,13 +1383,15 @@
   },
   "multinode_multiturn_curves_drain": {
    "value": {
-    "n_curves": 4,
-    "n_points": 46,
+    "n_curves": 5,
+    "n_points": 56,
     "accelerators": [
+     24,
      32,
      48
     ],
     "nodes": [
+     6,
      8,
      12
     ],
@@ -1033,7 +1415,7 @@
       1536
      ],
      [
-      "Sub-B",
+      "Sub-C",
       32,
       8,
       0.044111160123511246,
@@ -1049,6 +1431,15 @@
       0.4309415282066363,
       1024,
       1024
+     ],
+     [
+      "Sub-A",
+      24,
+      6,
+      0.018330637651325785,
+      0.204536233778257,
+      18432,
+      18432
      ]
     ],
     "per_curve_range_columns": [
@@ -1060,34 +1451,34 @@
      "c_at_max",
      "c_highest"
     ],
-    "max_at_highest_c": 4,
-    "overall_min": 0.036318188501690926,
+    "max_at_highest_c": 5,
+    "overall_min": 0.018330637651325785,
     "overall_max": 0.43263163054000076,
     "per_curve_max_range": [
-     0.3931691279874226,
+     0.204536233778257,
      0.43263163054000076
     ],
-    "points_ge_0p20": 7
+    "points_ge_0p20": 8
    },
    "kind": "derived",
    "filter": "multi-turn curves with CSV nodes > 1 (all on the largest MoE)"
   },
   "multiturn_drain_summary": {
    "value": {
-    "n_curves": 12,
-    "n_points": 119,
+    "n_curves": 18,
+    "n_points": 164,
     "point_min": 0.006016272116845562,
-    "point_median": 0.07596922021271382,
+    "point_median": 0.08919950497475862,
     "point_max": 0.44613128788250095,
-    "points_ge_0p20": 19,
+    "points_ge_0p20": 36,
     "points_ge_0p40": 5,
-    "curves_max_ge_0p20": 9,
-    "curves_spearman_positive": 12,
+    "curves_max_ge_0p20": 15,
+    "curves_spearman_positive": 18,
     "spearman_range": [
      0.65,
      1.0
     ],
-    "single_server_c1024_rank_among_points": 16
+    "single_server_c1024_rank_among_points": 28
    },
    "kind": "derived"
   },
@@ -1103,31 +1494,38 @@
   },
   "multiturn_dataset_basenames": {
    "value": {
-    "mlperf_agentic_inference_dataset.jsonl": 53,
+    "mlperf_agentic_inference_dataset.jsonl": 84,
     "agentic_combined_v6.jsonl": 46,
-    "${{ variables.DATASET_PATH }}": 20
+    "${{ variables.DATASET_PATH }}": 20,
+    "dataset.jsonl": 14
    },
    "kind": "count",
-   "N": 119,
+   "N": 164,
    "note": "config.yaml datasets[type=performance].path basename; templated paths keep the template text"
   },
   "multiturn_curves_declaring_dataset_sha": {
    "value": {
-    "n": 11,
-    "of": 12,
+    "n": 17,
+    "of": 18,
     "per_curve": {
      "2026-11-C0|Sub-A|1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.1|NVIDIA GB300 NVL72 (4-GPU SUT)": true,
      "2026-11-C0|Sub-A|1.0.0.kimi-k3.agentic_combined.1|NVIDIA GB300 NVL72 (TRT-LLM + Dynamo)": true,
      "2026-11-C0|Sub-A|1.0.0.kimi-k3.agentic_combined.2|NVIDIA Vera Rubin NVL72 (TRT-LLM + Dynamo)": true,
      "2026-11-C0|Sub-A|1.0.0.qwen3_6-35b-a3b.agentic_coding.1|NVIDIA GB300 NVL72 (4-GPU SUT)": true,
-     "2026-11-C0|Sub-B|1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.2|GB300-NVL72_GB300-288GB_aarch64x4_vLLM-Dynamo": true,
-     "2026-11-C0|Sub-B|1.0.0.kimi-k3.mlperf_agentic_inference_dataset.1|GB300-NVL72_GB300-288GB_aarch64x32_TRTLLM-Dynamo": true,
-     "2026-11-C0|Sub-B|1.0.0.qwen3_6-35b-a3b.mlperf_agentic_inference_dataset.1|GB300-NVL72_GB300-288GB_aarch64x4_vLLM-Dynamo": true,
-     "2026-11-C0|Sub-C|1.0.0.qwen3_6-35b-a3b.agentic_combined.1|1-node-2S-GNR_128C": true,
+     "2026-11-C0|Sub-C|1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.2|GB300-NVL72_GB300-288GB_aarch64x4_vLLM-Dynamo": true,
+     "2026-11-C0|Sub-C|1.0.0.kimi-k3.mlperf_agentic_inference_dataset.1|GB300-NVL72_GB300-288GB_aarch64x32_TRTLLM-Dynamo": true,
+     "2026-11-C0|Sub-C|1.0.0.qwen3_6-35b-a3b.mlperf_agentic_inference_dataset.1|GB300-NVL72_GB300-288GB_aarch64x4_vLLM-Dynamo": true,
+     "2026-11-C0|Sub-D|1.0.0.qwen3_6-35b-a3b.agentic_combined.1|1-node-2S-GNR_128C": true,
      "2026-11-C1|Sub-A|1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.3|NVIDIA Vera Rubin NVL72 (4-GPU SUT)": true,
      "2026-11-C1|Sub-A|1.0.0.qwen3_6-35b-a3b.agentic_coding.2|NVIDIA Vera Rubin NVL72 (4-GPU SUT)": true,
-     "2026-11-C1|Sub-D|1.0.0.deepseek-v4_1-flash.agentic_combined.1|HPE Cray XD670 (8x H200-SXM-141GB, vLLM)": true,
-     "2026-11-C1|Sub-E|1.0.1.kimi-k3.agentic_combined.2|Azure ND GB300-v6": false
+     "2026-11-C1|Sub-B|1.0.0.deepseek-v4_1-flash.agentic_combined.1|HPE Cray XD670 (8x H200-SXM-141GB, vLLM)": true,
+     "2026-11-C1|Sub-E|1.0.1.kimi-k3.agentic_combined.2|Azure ND GB300-v6": false,
+     "2026-12-C0|Sub-A|1.0.1.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.1|NVIDIA Vera Rubin NVL72 (vLLM + Dynamo)": true,
+     "2026-12-C0|Sub-B|1.0.0.deepseek-v4_1-flash.agentic_combined.2|Dell PowerEdge XE9680 (8x MI300X-OAM-192GB, vLLM + Krai MoE+sparseMLA kernels)": true,
+     "2026-12-C0|Sub-B|1.0.0.deepseek-v4_1-flash.agentic_combined.3|Dell PowerEdge XE9680 (8x MI300X-OAM-192GB, vLLM + Krai MoE kernels)": true,
+     "2026-12-C0|Sub-B|1.0.0.deepseek-v4_1-flash.agentic_combined.4|Dell PowerEdge XE9680 (8x MI300X-OAM-192GB, stock vLLM)": true,
+     "2026-12-C0|Sub-B|1.0.1.deepseek-v4_1-flash.agentic_combined.1|HPE Cray XD670 (8x H200-SXM-141GB, vLLM)": true,
+     "2026-12-C0|Sub-B|1.0.1.deepseek-v4_1-flash.agentic_combined.2|HPE Cray XD670 (8x H200-SXM-141GB, vLLM)": true
     }
    },
    "kind": "declared",
@@ -1135,21 +1533,21 @@
   },
   "turns_per_pass": {
    "value": {
-    "single_pass_points": 32,
+    "single_pass_points": 52,
     "single_pass_full_run_turns_mode": 20403,
-    "single_pass_points_equal_mode": 32,
+    "single_pass_points_equal_mode": 52,
     "all_points_turns_per_pass_min": 20402.5,
     "all_points_turns_per_pass_max": 20403.0,
-    "all_points_within_0p01pct_of_mode": 119,
-    "n_points": 119
+    "all_points_within_0p01pct_of_mode": 164,
+    "n_points": 164
    },
    "kind": "measured",
    "note": "full_run.n_turns_counted counts completed assistant turns; one dataset pass = 613 trajectories"
   },
   "curves_with_single_pass_turn_count": {
    "value": {
-    "n": 12,
-    "of": 12,
+    "n": 18,
+    "of": 18,
     "curves_without_sha_declaration_consistent": 1
    },
    "kind": "derived",
@@ -1163,28 +1561,28 @@
   "passes_issued_per_point": {
    "value": {
     "min": 1,
-    "median": 4.0,
-    "max": 25
+    "median": 3.5,
+    "max": 144
    },
    "kind": "declared",
-   "N": 119,
+   "N": 164,
    "note": "config.yaml agentic_inference.num_trajectories_to_issue / 613"
   },
   "output_tokens_per_turn_full_run": {
    "value": {
     "552B MoE": {
-     "n_points": 37,
-     "median_of_point_medians": 169.0,
+     "n_points": 82,
+     "median_of_point_medians": 151.0,
      "point_median_range": [
-      148.0,
+      147.0,
       172.0
      ],
-     "median_of_point_p90": 2337.0,
+     "median_of_point_p90": 2230.0,
      "point_p90_range": [
-      2089.0,
+      2021.0,
       2424.0
      ],
-     "median_of_point_means": 907.7435364897319
+     "median_of_point_means": 872.3833504876734
     },
     "largest MoE": {
      "n_points": 46,
@@ -1220,26 +1618,26 @@
   },
   "input_tokens_per_turn_windowed": {
    "value": {
-    "n_points": 16,
-    "of": 119,
-    "n_curves": 2,
+    "n_points": 51,
+    "of": 164,
+    "n_curves": 7,
     "by_model": {
      "552B MoE": {
-      "n_points": 9,
-      "n_curves": 1,
-      "median_of_point_medians": 51671.0,
+      "n_points": 44,
+      "n_curves": 6,
+      "median_of_point_medians": 52296.5,
       "point_median_range": [
-       39970.0,
-       62022.0
+       39127.0,
+       62771.0
       ],
-      "median_of_point_p90": 141196.0,
+      "median_of_point_p90": 141479.5,
       "point_p90_range": [
-       122892.0,
-       155229.0
+       120607.0,
+       156111.0
       ],
       "point_p10_range": [
-       17381.0,
-       22685.0
+       17022.0,
+       22980.0
       ],
       "min_turn": 1116.0,
       "max_turn": 253269.0
@@ -1271,16 +1669,16 @@
   },
   "tool_delay_injected_points": {
    "value": {
-    "true": 119,
-    "n": 119
+    "true": 164,
+    "n": 164
    },
    "kind": "declared",
    "note": "config.yaml inject_tool_delay; the per-row delay_seconds values live in the dataset file. Tool-delay distribution: not stated in source"
   },
   "salt_enabled_points": {
    "value": {
-    "true": 119,
-    "n": 119
+    "true": 164,
+    "n": 164
    },
    "kind": "declared"
   },
@@ -1308,88 +1706,94 @@
      1.0460153969623192
     ],
     "points_full_gt_windowed": 50,
-    "n": 119,
-    "spearman_vs_drain_share": 0.011704214870515983
+    "n": 164,
+    "spearman_vs_drain_share": -0.3324777011928874
    },
    "kind": "derived",
    "note": "ratio > 1 means drained turns generate more tokens per turn than timed turns; output side only, input not measured over the full run"
   },
   "nonloopback_points": {
-   "value": 75,
+   "value": 86,
    "kind": "count",
-   "N": 137
+   "N": 190
   },
   "nonloopback_split_points": {
    "value": {
-    "templated (address set at launch)": 39,
-    "host address": 36
+    "templated (address set at launch)": 49,
+    "host address": 37
    },
    "kind": "count",
-   "N": 75,
+   "N": 86,
    "filter": "config.yaml endpoint_config.endpoints; rule as analysis/endpoints"
   },
   "nonloopback_split_curves": {
    "value": {
-    "host address": 4,
-    "templated (address set at launch)": 4
+    "host address": 5,
+    "templated (address set at launch)": 5
    },
    "kind": "count",
-   "N": 8
+   "N": 10
   },
   "host_address_classes_points": {
    "value": {
-    "private IPv4 (RFC 1918)": 36
+    "private IPv4 (RFC 1918)": 37
    },
    "kind": "count",
-   "N": 36,
+   "N": 37,
    "note": "private = Python ipaddress is_private (RFC 1918 etc.); addresses themselves not printed"
   },
   "nonloopback_by_multiturn": {
    "value": {
     "multi-turn": {
-     "templated (address set at launch)": 39,
+     "templated (address set at launch)": 49,
      "host address": 18
     },
     "single-turn": {
-     "host address": 18
+     "host address": 19
     }
    },
    "kind": "count",
-   "N": 75
+   "N": 86
   },
   "nonloopback_by_nodes": {
    "value": {
     "nodes=1": {
      "templated (address set at launch)": 39,
-     "host address": 18
+     "host address": 19
+    },
+    "nodes=6": {
+     "templated (address set at launch)": 10
     },
     "nodes=18": {
      "host address": 18
     }
    },
    "kind": "count",
-   "N": 75
+   "N": 86
   },
   "nonloopback_by_sub": {
    "value": {
     "Sub-A": {
-     "templated (address set at launch)": 39
+     "templated (address set at launch)": 49
     },
-    "Sub-B": {
+    "Sub-C": {
      "host address": 36
+    },
+    "Sub-F": {
+     "host address": 1
     }
    },
    "kind": "count",
-   "N": 75,
+   "N": 86,
    "note": "anonymized submitter labels, audit only"
   },
   "templated_declared_client_placement": {
    "value": {
     "same node (declared)": 25,
-    "second node (declared)": 14
+    "second node (declared)": 24
    },
    "kind": "declared",
-   "N": 39,
+   "N": 49,
    "source": "each templated package's docs/software_disclosure.md, 'Client and server (rules s2.1.1)'",
    "note": "same node = client on the server node via the host network stack, no switch hops; second node = client on another node of the same job/rack over the cluster network. Declared text, not measured."
   },
@@ -1408,6 +1812,9 @@
     "2026-11-C1|1.0.0.qwen3_6-35b-a3b.agentic_coding.2": {
      "second node (declared)": 10,
      "same node (declared)": 1
+    },
+    "2026-12-C0|1.0.1.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.1": {
+     "second node (declared)": 10
     }
    },
    "kind": "declared"
@@ -1416,12 +1823,12 @@
    "value": {
     "P1_tps_eq_timed_tokens_over_timed_duration_max_rel_diff": 0.0,
     "P1_holds": true,
-    "P2_points_with_snapshot": 37,
+    "P2_points_with_snapshot": 72,
     "P2_max_abs_diff_accuracy_vs_snapshot_total_duration_s": 0.0011143940000692965,
     "P2_max_abs_diff_timed_vs_snapshot_tracked_duration_s": 0.0,
     "P2_holds": true,
     "P3_whole_run_duration_and_tokens_ge_timed": true,
-    "n_points": 119
+    "n_points": 164
    },
    "kind": "derived",
    "source": "result_summary.json; accuracy_results.json (performance duration_s); metrics/final_snapshot.json",
@@ -1429,18 +1836,18 @@
   },
   "drain_bias_throughput": {
    "value": {
-    "n_points": 119,
+    "n_points": 164,
     "duration_source": "accuracy_results.json performance duration_s",
-    "points_W_below_1": 119,
+    "points_W_below_1": 164,
     "points_W_at_or_above_1": 0,
     "W_min": 0.6883873607939732,
-    "W_median": 0.9519292139286416,
+    "W_median": 0.9400197672189594,
     "W_max": 0.9920786800942473,
     "H_E1_holds": true,
-    "spearman_W_vs_drain_share": -0.8242231314079151,
-    "spearman_W_vs_concurrency": -0.6778915241444597,
+    "spearman_W_vs_drain_share": -0.7420534355201667,
+    "spearman_W_vs_concurrency": -0.620901849142749,
     "untimed_time_share_min": 0.021935084973856545,
-    "untimed_time_share_median": 0.12707056543131845,
+    "untimed_time_share_median": 0.14300004806034677,
     "untimed_time_share_max": 0.6225639571679862,
     "W_at_repro_single_server_c1024": 0.9836091010371246
    },
@@ -1453,9 +1860,9 @@
    "value": {
     "points_with_any_whole_run_latency_field": 0,
     "whole_run_latency_fields_seen": [],
-    "snapshot_sample_latency_count_equals_timed_turns": 37,
-    "snapshot_sample_latency_count_below_full_run_turns": 37,
-    "points_with_snapshot": 37,
+    "snapshot_sample_latency_count_equals_timed_turns": 72,
+    "snapshot_sample_latency_count_below_full_run_turns": 72,
+    "points_with_snapshot": 72,
     "verdict": "not established: no published field carries turn latency for drain turns; the final_snapshot series cover the timed turns only"
    },
    "kind": "metadata",
@@ -1463,9 +1870,9 @@
   },
   "drain_bias_window_inside_run": {
    "value": {
-    "points_with_legacy_window_duration": 37,
-    "steady_state_null_points": 137,
-    "n_points": 137,
+    "points_with_legacy_window_duration": 72,
+    "steady_state_null_points": 183,
+    "n_points": 190,
     "verdict": "not established: no steady-state block and no time series; the legacy window gives a duration without the tokens or latencies inside it"
    },
    "kind": "metadata",

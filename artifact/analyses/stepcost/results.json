@@ -4,16 +4,16 @@
   "script_sha256": "c466846498cf8c74b0623d1055a6a6a5e2850be5d43cb943920fe9d7c92a14f0",
   "command": "/usr/local/bin/python3 analysis.py",
   "cwd": "artifact/analyses/stepcost",
-  "run_utc": "2026-12-10T14:55:08+00:00",
+  "run_utc": "2026-12-10T21:37:48+00:00",
   "python": "3.14.3",
   "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
   "numpy": "2.5.3",
   "pandas": "3.0.5",
   "pyyaml": "6.0.3",
   "inputs_sha256": {
-   "csv": "7d2663ed8598a2589ecbc1640114d55308d6d2d1f37a2d57bf5a86dec833b358",
-   "interactivity_results": "476bcba403ccef9e19432329d60bf837dfdeafdf029ee5effab42a77d3574216",
-   "findings_curves_prefix": "0edad6f17e182f7ad84bcec8ae5bb8aa421241df9b0aed7b850c8ff4561f8968"
+   "csv": "8a3975447d9fca570b3856a99e2859685559a418e54a323a90cb21ccf9846b9c",
+   "interactivity_results": "66c76b11c3ede109f2912e847719e31f398f945ac4868b1b78e14f5fdfb4d956",
+   "findings_curves_prefix": "a451de0033a20b4ae7f729a96010e07fd6c859f3233cca20c96bb10440cf97db"
   },
   "prereg_sha256": "78812afc6e2fee52ff5d6fea66942e8f865c463225d6e6f14a937596ba50f8c7",
   "seeds": "none (nothing sampled)"
@@ -152,7 +152,7 @@
   },
   "curves": {
    "value": {
-    "Sub-A | Acc-1 | 35B MoE (3B active) | C0": {
+    "Sub-A | Acc-1 | 35B MoE (3B active) | 11-C0": {
      "pair": "G1",
      "side": "acc1",
      "n_points": 9,
@@ -169,7 +169,7 @@
      ],
      "n_declared_configs": 1
     },
-    "Sub-A | Acc-2 | 35B MoE (3B active) | C1": {
+    "Sub-A | Acc-2 | 35B MoE (3B active) | 11-C1": {
      "pair": "G1",
      "side": "acc2",
      "n_points": 11,
@@ -188,7 +188,7 @@
      ],
      "n_declared_configs": 2
     },
-    "Sub-A | Acc-1 | 552B MoE | C0": {
+    "Sub-A | Acc-1 | 552B MoE | 11-C0": {
      "pair": "G2",
      "side": "acc1",
      "n_points": 9,
@@ -205,7 +205,7 @@
      ],
      "n_declared_configs": 1
     },
-    "Sub-A | Acc-2 | 552B MoE | C1": {
+    "Sub-A | Acc-2 | 552B MoE | 11-C1": {
      "pair": "G2",
      "side": "acc2",
      "n_points": 10,
@@ -223,7 +223,7 @@
      ],
      "n_declared_configs": 1
     },
-    "Sub-A | Acc-1 | largest MoE | C0": {
+    "Sub-A | Acc-1 | largest MoE | 11-C0": {
      "pair": "G3",
      "side": "acc1",
      "n_points": 16,
@@ -247,7 +247,7 @@
      ],
      "n_declared_configs": 5
     },
-    "Sub-A | Acc-2 | largest MoE | C0": {
+    "Sub-A | Acc-2 | largest MoE | 11-C0": {
      "pair": "G3",
      "side": "acc2",
      "n_points": 13,
@@ -274,7 +274,7 @@
   },
   "points": {
    "value": {
-    "Sub-A | Acc-1 | 35B MoE (3B active) | C0": [
+    "Sub-A | Acc-1 | 35B MoE (3B active) | 11-C0": [
      {
       "C": 32,
       "tpot_median_ms": 1.6418421680000002,
@@ -384,7 +384,7 @@
       ]
      }
     ],
-    "Sub-A | Acc-2 | 35B MoE (3B active) | C1": [
+    "Sub-A | Acc-2 | 35B MoE (3B active) | 11-C1": [
      {
       "C": 32,
       "tpot_median_ms": 0.7976836168224299,
@@ -518,7 +518,7 @@
       ]
      }
     ],
-    "Sub-A | Acc-1 | 552B MoE | C0": [
+    "Sub-A | Acc-1 | 552B MoE | 11-C0": [
      {
       "C": 16,
       "tpot_median_ms": 2.580467907317073,
@@ -628,7 +628,7 @@
       ]
      }
     ],
-    "Sub-A | Acc-2 | 552B MoE | C1": [
+    "Sub-A | Acc-2 | 552B MoE | 11-C1": [
      {
       "C": 16,
       "tpot_median_ms": 1.8302471720257234,
@@ -750,7 +750,7 @@
       ]
      }
     ],
-    "Sub-A | Acc-1 | largest MoE | C0": [
+    "Sub-A | Acc-1 | largest MoE | 11-C0": [
      {
       "C": 12,
       "tpot_median_ms": 7.04022671797153,
@@ -944,7 +944,7 @@
       ]
      }
     ],
-    "Sub-A | Acc-2 | largest MoE | C0": [
+    "Sub-A | Acc-2 | largest MoE | 11-C0": [
      {
       "C": 15,
       "tpot_median_ms": 5.329595833333333,
@@ -1109,7 +1109,7 @@
   "fits": {
    "value": {
     "primary": {
-     "Sub-A | Acc-1 | 35B MoE (3B active) | C0": {
+     "Sub-A | Acc-1 | 35B MoE (3B active) | 11-C0": {
       "a": 1.1600015834443334,
       "b": 0.018962954991481155,
       "se_a": 0.058041768576305365,
@@ -1122,7 +1122,7 @@
       "fitted": true,
       "form": "linear"
      },
-     "Sub-A | Acc-2 | 35B MoE (3B active) | C1": {
+     "Sub-A | Acc-2 | 35B MoE (3B active) | 11-C1": {
       "a": 0.2609352524943512,
       "b": 0.009179423813318693,
       "se_a": 0.12815423583950472,
@@ -1135,7 +1135,7 @@
       "fitted": true,
       "form": "linear"
      },
-     "Sub-A | Acc-1 | 552B MoE | C0": {
+     "Sub-A | Acc-1 | 552B MoE | 11-C0": {
       "a": 4.11722075206909,
       "b": 0.005087449911909053,
       "se_a": 0.6862005843123913,
@@ -1148,7 +1148,7 @@
       "fitted": true,
       "form": "linear"
      },
-     "Sub-A | Acc-2 | 552B MoE | C1": {
+     "Sub-A | Acc-2 | 552B MoE | 11-C1": {
       "a": 2.481361244087214,
       "b": 0.004367184382153421,
       "se_a": 0.24552488852076704,
@@ -1161,7 +1161,7 @@
       "fitted": true,
       "form": "linear"
      },
-     "Sub-A | Acc-1 | largest MoE | C0": {
+     "Sub-A | Acc-1 | largest MoE | 11-C0": {
       "a": 12.505151776434946,
       "b": 0.03574734138228159,
       "se_a": 1.1978064183196535,
@@ -1174,7 +1174,7 @@
       "fitted": true,
       "form": "linear"
      },
-     "Sub-A | Acc-2 | largest MoE | C0": {
+     "Sub-A | Acc-2 | largest MoE | 11-C0": {
       "a": 9.206265369699477,
       "b": 0.011833842752672458,
       "se_a": 1.0547892881321164,
@@ -1189,7 +1189,7 @@
      }
     },
     "R1_p90": {
-     "Sub-A | Acc-1 | 35B MoE (3B active) | C0": {
+     "Sub-A | Acc-1 | 35B MoE (3B active) | 11-C0": {
       "a": 1.6264903734180614,
       "b": 0.025559722817615562,
       "se_a": 0.08169470702394674,
@@ -1202,7 +1202,7 @@
       "fitted": true,
       "form": "linear"
      },
-     "Sub-A | Acc-2 | 35B MoE (3B active) | C1": {
+     "Sub-A | Acc-2 | 35B MoE (3B active) | 11-C1": {
       "a": 0.29418439660502216,
       "b": 0.013660724396384417,
       "se_a": 0.2617885317357136,
@@ -1215,7 +1215,7 @@
       "fitted": true,
       "form": "linear"
      },
-     "Sub-A | Acc-1 | 552B MoE | C0": {
+     "Sub-A | Acc-1 | 552B MoE | 11-C0": {
       "a": 6.62251404705245,
       "b": 0.007945364303803368,
       "se_a": 1.1762372248313298,
@@ -1228,7 +1228,7 @@
       "fitted": true,
       "form": "linear"
      },
-     "Sub-A | Acc-2 | 552B MoE | C1": {
+     "Sub-A | Acc-2 | 552B MoE | 11-C1": {
       "a": 3.933616256335366,
       "b": 0.007326035892311252,
       "se_a": 0.5101093346587223,
@@ -1241,7 +1241,7 @@
       "fitted": true,
       "form": "linear"
      },
-     "Sub-A | Acc-1 | largest MoE | C0": {
+     "Sub-A | Acc-1 | largest MoE | 11-C0": {
       "a": 15.662084992256212,
       "b": 0.04300161255483737,
       "se_a": 1.3415533362156402,
@@ -1254,7 +1254,7 @@
       "fitted": true,
       "form": "linear"
      },
-     "Sub-A | Acc-2 | largest MoE | C0": {
+     "Sub-A | Acc-2 | largest MoE | 11-C0": {
       "a": 11.225018315216374,
       "b": 0.014062580069675836,
       "se_a": 1.1971551287851305,
@@ -1269,7 +1269,7 @@
      }
     },
     "R2_log": {
-     "Sub-A | Acc-1 | 35B MoE (3B active) | C0": {
+     "Sub-A | Acc-1 | 35B MoE (3B active) | 11-C0": {
       "alpha": -2.053416006424235,
       "beta": 0.7059783367810015,
       "se_alpha": 0.13939318757834412,
@@ -1280,7 +1280,7 @@
       "fitted": true,
       "form": "power"
      },
-     "Sub-A | Acc-2 | 35B MoE (3B active) | C1": {
+     "Sub-A | Acc-2 | 35B MoE (3B active) | 11-C1": {
       "alpha": -2.760971757900355,
       "beta": 0.6813939155084061,
       "se_alpha": 0.2624297492257614,
@@ -1291,7 +1291,7 @@
       "fitted": true,
       "form": "power"
      },
-     "Sub-A | Acc-1 | 552B MoE | C0": {
+     "Sub-A | Acc-1 | 552B MoE | 11-C0": {
       "alpha": -0.023231027833805703,
       "beta": 0.34715391832146,
       "se_alpha": 0.044871928357784405,
@@ -1302,7 +1302,7 @@
       "fitted": true,
       "form": "power"
      },
-     "Sub-A | Acc-2 | 552B MoE | C1": {
+     "Sub-A | Acc-2 | 552B MoE | 11-C1": {
       "alpha": -0.615784345860413,
       "beta": 0.3924757037140544,
       "se_alpha": 0.12553545285627607,
@@ -1313,7 +1313,7 @@
       "fitted": true,
       "form": "power"
      },
-     "Sub-A | Acc-1 | largest MoE | C0": {
+     "Sub-A | Acc-1 | largest MoE | 11-C0": {
       "alpha": 1.2904212419925989,
       "beta": 0.35361671607558126,
       "se_alpha": 0.0818192431110957,
@@ -1324,7 +1324,7 @@
       "fitted": true,
       "form": "power"
      },
-     "Sub-A | Acc-2 | largest MoE | C0": {
+     "Sub-A | Acc-2 | largest MoE | 11-C0": {
       "alpha": 0.8190740060084959,
       "beta": 0.3382720151057756,
       "se_alpha": 0.09595540200380852,
@@ -1337,7 +1337,7 @@
      }
     },
     "R3_config": {
-     "Sub-A | Acc-1 | 35B MoE (3B active) | C0": {
+     "Sub-A | Acc-1 | 35B MoE (3B active) | 11-C0": {
       "a": 1.1600015834443334,
       "b": 0.018962954991481155,
       "se_a": 0.058041768576305365,
@@ -1356,7 +1356,7 @@
       "fitted": true,
       "form": "linear"
      },
-     "Sub-A | Acc-2 | 35B MoE (3B active) | C1": {
+     "Sub-A | Acc-2 | 35B MoE (3B active) | 11-C1": {
       "a": 0.5927509892022653,
       "b": 0.007154432304537719,
       "se_a": 0.019141762746588492,
@@ -1375,7 +1375,7 @@
       "fitted": true,
       "form": "linear"
      },
-     "Sub-A | Acc-1 | 552B MoE | C0": {
+     "Sub-A | Acc-1 | 552B MoE | 11-C0": {
       "a": 4.11722075206909,
       "b": 0.005087449911909053,
       "se_a": 0.6862005843123913,
@@ -1394,7 +1394,7 @@
       "fitted": true,
       "form": "linear"
      },
-     "Sub-A | Acc-2 | 552B MoE | C1": {
+     "Sub-A | Acc-2 | 552B MoE | 11-C1": {
       "a": 2.481361244087214,
       "b": 0.004367184382153421,
       "se_a": 0.24552488852076704,
@@ -1413,7 +1413,7 @@
       "fitted": true,
       "form": "linear"
      },
-     "Sub-A | Acc-1 | largest MoE | C0": {
+     "Sub-A | Acc-1 | largest MoE | 11-C0": {
       "a": 8.698971128653012,
       "b": 0.1322213062923903,
       "se_a": 0.7225585325911313,
@@ -1432,7 +1432,7 @@
       "fitted": true,
       "form": "linear"
      },
-     "Sub-A | Acc-2 | largest MoE | C0": {
+     "Sub-A | Acc-2 | largest MoE | 11-C0": {
       "a": 17.211279305438545,
       "b": 0.004598649616740298,
       "se_a": 0.481163919116857,
@@ -1453,7 +1453,7 @@
      }
     },
     "R4_wholeturn": {
-     "Sub-A | Acc-1 | 35B MoE (3B active) | C0": {
+     "Sub-A | Acc-1 | 35B MoE (3B active) | 11-C0": {
       "a": 1.2683536080927347,
       "b": 0.019850672336904882,
       "se_a": 0.05245371229994569,
@@ -1466,7 +1466,7 @@
       "fitted": true,
       "form": "linear"
      },
-     "Sub-A | Acc-2 | 35B MoE (3B active) | C1": {
+     "Sub-A | Acc-2 | 35B MoE (3B active) | 11-C1": {
       "a": 0.30640703721956397,
       "b": 0.010048337692909104,
       "se_a": 0.15190076913273348,
@@ -1479,7 +1479,7 @@
       "fitted": true,
       "form": "linear"
      },
-     "Sub-A | Acc-1 | 552B MoE | C0": {
+     "Sub-A | Acc-1 | 552B MoE | 11-C0": {
       "a": 4.446910407469604,
       "b": 0.013767449193171521,
       "se_a": 0.4199233245259741,
@@ -1492,7 +1492,7 @@
       "fitted": true,
       "form": "linear"
      },
-     "Sub-A | Acc-2 | 552B MoE | C1": {
+     "Sub-A | Acc-2 | 552B MoE | 11-C1": {
       "a": 3.1651902825221354,
       "b": 0.007570117641908608,
       "se_a": 0.22222604976816088,
@@ -1505,7 +1505,7 @@
       "fitted": true,
       "form": "linear"
      },
-     "Sub-A | Acc-1 | largest MoE | C0": {
+     "Sub-A | Acc-1 | largest MoE | 11-C0": {
       "a": 14.57250571535525,
       "b": 0.049784228188497724,
       "se_a": 1.3701999974536891,
@@ -1518,7 +1518,7 @@
       "fitted": true,
       "form": "linear"
      },
-     "Sub-A | Acc-2 | largest MoE | C0": {
+     "Sub-A | Acc-2 | largest MoE | 11-C0": {
       "a": 8.571728795356552,
       "b": 0.028392589819069367,
       "se_a": 0.6911236205647716,

@@ -1,11 +1,11 @@
 {
  "manifest": {
   "script": "artifact/analyses/findings-work/analysis.py",
-  "script_sha256": "e75eca6c805f15de5e3d96a57cb9cf366118343a189845b06604b7aa3c33c0fa",
+  "script_sha256": "62dae02206f22ca1e750583db0de48aac3fd7c3596fa17c04129e5d0aa0db19b",
   "code_git_sha": null,
   "code_git_note": "folder is not a git repository; script_sha256 identifies the code",
   "command": "/usr/local/bin/python3 analysis.py",
-  "run_utc": "2026-12-10T14:52:32+00:00",
+  "run_utc": "2026-12-10T21:35:33+00:00",
   "python": "3.14.3",
   "pyyaml": "6.0.3",
   "pandas": "3.0.5",
@@ -14,11 +14,11 @@
   "inputs": {
    "endpoints_v1.0_public": {
     "path": "endpoints/mlperf_endpoints_v1.0_public.csv",
-    "sha256": "7d2663ed8598a2589ecbc1640114d55308d6d2d1f37a2d57bf5a86dec833b358"
+    "sha256": "8a3975447d9fca570b3856a99e2859685559a418e54a323a90cb21ccf9846b9c"
    },
    "endpoints_v1.0_system_power": {
     "path": "endpoints/endpoints_v1.0_system_power.json",
-    "sha256": "6f626c35cc13bce078e732e4dca0b06cb2437d684c0fc3ff196ce543f7deed13"
+    "sha256": "d90bfd87fb19259f6192f008a31537914793bf5c7aa542a07f14ce93abfb1d5f"
    },
    "endpoints_rules": {
     "path": "endpoints/endpoints_policies_endpoints_rules.md",
@@ -33,46 +33,47 @@
    "paths": [
     "endpoints/endpoints_results_v1.0/"
    ],
-   "files_read": 1129,
-   "files_read_listing_sha256": "f08a02ce7549ec56cce3a75ddc969e609d83e4fc36742f2498f43dc57740ebb0"
+   "files_read": 1338,
+   "files_read_listing_sha256": "5b39e92bf58708ae2d5c6fecf773305d49d1026e80a92621baddd8027656335e"
   }
  },
  "results": {
   "n_points_v10": {
-   "value": 137,
+   "value": 190,
    "kind": "count",
    "source": "endpoints_results_v1.0/*/*/*/results/*/*/*/result_summary.json"
   },
   "n_curves_v10": {
-   "value": 14,
+   "value": 21,
    "kind": "count",
    "note": "curve = (cohort, submitter, package)"
   },
   "check_reported_vs_derived_tps_max_rel_err": {
    "value": 0.0,
    "kind": "derived",
-   "N": 137,
+   "N": 190,
    "note": "result_summary 'tps' vs output_sequence_lengths.total / duration"
   },
   "check_qps_equals_completed_over_duration_max_rel_err": {
    "value": 0.0,
    "kind": "derived",
-   "N": 137,
+   "N": 190,
    "note": "result_summary qps vs n_samples_completed / duration; qps is the completed-sample (turn) rate"
   },
   "check_osl_avg_equals_total_over_completed_max_rel_err": {
    "value": 2.628673571316121e-05,
    "kind": "derived",
-   "N": 137,
+   "N": 190,
    "note": "output_sequence_lengths.avg vs total / n_samples_completed; tokens/s = turns/s x tokens/turn"
   },
   "submitter_anonymization": {
    "value": {
     "NVIDIA": "Sub-A",
-    "Google": "Sub-B",
-    "Intel": "Sub-C",
-    "Krai": "Sub-D",
-    "org": "Sub-E"
+    "Krai": "Sub-B",
+    "Google": "Sub-C",
+    "Intel": "Sub-D",
+    "org": "Sub-E",
+    "Azure": "Sub-F"
    },
    "kind": "metadata",
    "note": "audit only; the paper prints Sub-X. Rule: most curves first, then earliest cohort, then name (same rule as analysis/endpoints and analysis/findings-curves)"
@@ -127,7 +128,7 @@
       2048
      ]
     },
-    "Sub-B|35B MoE (3B active)": {
+    "Sub-C|35B MoE (3B active)": {
      "accelerator": "NVIDIA GB300",
      "total_accelerators": 4.0,
      "nodes_used": [
@@ -146,7 +147,7 @@
       768
      ]
     },
-    "Sub-B|552B MoE": {
+    "Sub-C|552B MoE": {
      "accelerator": "NVIDIA GB300",
      "total_accelerators": 4.0,
      "nodes_used": [
@@ -167,7 +168,7 @@
     }
    },
    "kind": "metadata",
-   "note": "accelerator string is audit-only; paper says 'the same 4-accelerator node'. nodes_used 'None' means point.yaml omits the field (Sub-B); see e3_rated_power_declared for its node count"
+   "note": "accelerator string is audit-only; paper says 'the same 4-accelerator node'. nodes_used 'None' means point.yaml omits the field (Sub-C); see e3_rated_power_declared for its node count"
   },
   "e3_dataset_sha256_by_curve": {
    "value": {
@@ -181,12 +182,12 @@
      "file": "endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.1/docs/dataset.md",
      "field": "'Its SHA-256 must be'"
     },
-    "Sub-B|35B MoE (3B active)": {
+    "Sub-C|35B MoE (3B active)": {
      "sha256": "1beb24c882122df96571cf11b390acbea388944038bc55c78b891475459014ae",
      "file": "point.yaml of each point",
      "field": "dataset_name text"
     },
-    "Sub-B|552B MoE": {
+    "Sub-C|552B MoE": {
      "sha256": "1beb24c882122df96571cf11b390acbea388944038bc55c78b891475459014ae",
      "file": "point.yaml of each point",
      "field": "dataset_name text"
@@ -213,7 +214,7 @@
      "spec_method": "DSpark",
      "spec_num_tokens": 5
     },
-    "Sub-B|35B MoE (3B active)": {
+    "Sub-C|35B MoE (3B active)": {
      "chat_template_kwargs": {
       "preserve_thinking": true
      },
@@ -221,7 +222,7 @@
      "spec_method": "qwen3_next_mtp",
      "spec_num_tokens": 3
     },
-    "Sub-B|552B MoE": {
+    "Sub-C|552B MoE": {
      "chat_template_kwargs": {
       "reasoning_effort": "max",
       "thinking": true
@@ -264,7 +265,7 @@
      "nodes_provisioned": 1,
      "file": "endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.1/results/NVIDIA_GB300_NVL72_(4-GPU_SUT)/system_power.json"
     },
-    "Sub-B|35B MoE (3B active)": {
+    "Sub-C|35B MoE (3B active)": {
      "power_method": "component_sum",
      "provisioned_power_kw": null,
      "accelerators_in_descriptor": 4,
@@ -272,7 +273,7 @@
      "nodes_provisioned": 1,
      "file": "endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.qwen3_6-35b-a3b.mlperf_agentic_inference_dataset.1/results/GB300-NVL72_GB300-288GB_aarch64x4_vLLM-Dynamo/system_power.json"
     },
-    "Sub-B|552B MoE": {
+    "Sub-C|552B MoE": {
      "power_method": "component_sum",
      "provisioned_power_kw": null,
      "accelerators_in_descriptor": 4,
@@ -282,7 +283,7 @@
     }
    },
    "kind": "rated",
-   "note": "provisioned_power_kw is null where the submitter left the rating to the rule (component sum); see E7. nodes_provisioned and accelerators_in_descriptor (accelerator count_per_node x nodes_provisioned) come from the same system_power.json; with total_accelerators from the public CSV they carry the single-node evidence for Sub-B, whose point.yaml files omit nodes_used"
+   "note": "provisioned_power_kw is null where the submitter left the rating to the rule (component sum); see E7. nodes_provisioned and accelerators_in_descriptor (accelerator count_per_node x nodes_provisioned) come from the same system_power.json; with total_accelerators from the public CSV they carry the single-node evidence for Sub-C, whose point.yaml files omit nodes_used"
   },
   "e3_matched_concurrency": {
    "value": [
@@ -345,7 +346,7 @@
       2.187961521014905
      ]
     },
-    "Sub-B": {
+    "Sub-C": {
      "concurrency": [
       32,
       64,
@@ -370,7 +371,7 @@
     }
    },
    "kind": "derived",
-   "note": "Sub-B repeats the comparison on its own two curves as a check; same pass rule"
+   "note": "Sub-C repeats the comparison on its own two curves as a check; same pass rule"
   },
   "e3_subB_tok_ratio_range": {
    "value": [
@@ -432,7 +433,7 @@
      "tok_ratio": 0.8894807905471727
     },
     {
-     "sub": "Sub-B",
+     "sub": "Sub-C",
      "concurrency": 512,
      "tok_ratio": 0.9685517727379295
     }
@@ -476,22 +477,22 @@
        "score": 0.72
       },
       {
-       "sub": "Sub-B",
+       "sub": "Sub-C",
        "conc": 32,
        "score": 0.71
       },
       {
-       "sub": "Sub-B",
+       "sub": "Sub-C",
        "conc": 36,
        "score": 0.725
       },
       {
-       "sub": "Sub-B",
+       "sub": "Sub-C",
        "conc": 64,
        "score": 0.69
       },
       {
-       "sub": "Sub-B",
+       "sub": "Sub-C",
        "conc": 192,
        "score": 0.725
       }
@@ -532,22 +533,22 @@
        "score": 0.975
       },
       {
-       "sub": "Sub-B",
+       "sub": "Sub-C",
        "conc": 16,
        "score": 0.975
       },
       {
-       "sub": "Sub-B",
+       "sub": "Sub-C",
        "conc": 24,
        "score": 0.975
       },
       {
-       "sub": "Sub-B",
+       "sub": "Sub-C",
        "conc": 128,
        "score": 0.985
       },
       {
-       "sub": "Sub-B",
+       "sub": "Sub-C",
        "conc": 256,
        "score": 0.985
       }
@@ -555,7 +556,7 @@
     }
    },
    "kind": "submitter-reported",
-   "filters": "both submitters' curves pooled (Sub-A and Sub-B), every point that carries a swe_bench score",
+   "filters": "both submitters' curves pooled (Sub-A and Sub-C), every point that carries a swe_bench score",
    "note": "submitter-reported score from the submitter's SWE-bench harness on the first 200 pinned SWE-bench Verified tasks (agentic README); no per-task receipts (response_counts.scored=0, duration_s=0.0), so not an independent label and not recomputable. Only some points per curve carry a score."
   },
   "e3_swebench_record_fields": {
@@ -593,7 +594,7 @@
      "max_point_mean": 377.98243681461497,
      "by_submitter": {
       "Sub-A": 374.54912497857674,
-      "Sub-B": 373.9939538201557
+      "Sub-C": 373.9939538201557
      },
      "points_above_1000": [],
      "range_excluding_c2048": [
@@ -619,7 +620,7 @@
      "max_point_mean": 1101.5974175374427,
      "by_submitter": {
       "Sub-A": 921.3229581706938,
-      "Sub-B": 923.5636529876836
+      "Sub-C": 923.5636529876836
      },
      "points_above_1000": [
       [
@@ -628,7 +629,7 @@
        1101.5974175374427
       ],
       [
-       "Sub-B",
+       "Sub-C",
        2048,
        1098.0425406508557
       ]
@@ -660,41 +661,41 @@
    "note": "larger MoE over 35B MoE"
   },
   "e4_multiturn_points": {
-   "value": 119,
+   "value": 164,
    "kind": "count",
    "filters": "v1.0 points with finish_reason_counts.tool_calls > 0"
   },
   "e4_multiturn_curves": {
-   "value": 12,
+   "value": 18,
    "kind": "count"
   },
   "e4_metrics_isl_setting": {
    "value": {
-    "False": 103,
-    "True": 16
+    "False": 113,
+    "True": 51
    },
    "kind": "count",
-   "N": 119,
+   "N": 164,
    "source": "config.yaml settings.metrics_isl per point"
   },
   "e4_points_with_input_length": {
-   "value": 16,
+   "value": 51,
    "kind": "count",
-   "N": 119,
+   "N": 164,
    "filters": "result_summary input_sequence_lengths.avg present and > 0"
   },
   "e4_points_without_input_length": {
-   "value": 103,
+   "value": 113,
    "kind": "count",
-   "N": 119
+   "N": 164
   },
   "e4_curves_with_input_length": {
-   "value": 2,
+   "value": 7,
    "kind": "count"
   },
   "e4_input_length_by_curve": {
    "value": {
-    "Sub-C|35B MoE (3B active)": {
+    "Sub-D|35B MoE (3B active)": {
      "accelerator_string_audit_only": null,
      "total_accelerators": null,
      "n": 7,
@@ -736,54 +737,46 @@
       170.8939036825234
      ]
     },
-    "Sub-D|552B MoE": {
+    "Sub-B|552B MoE": {
      "accelerator_string_audit_only": "NVIDIA H200-SXM-141GB",
      "total_accelerators": 8.0,
-     "n": 9,
+     "n": 7,
      "concurrency": [
       32,
       40,
       64,
       128,
       256,
-      384,
       512,
-      768,
       1024
      ],
      "isl_mean": [
-      76759.7608008994,
-      76242.71557951483,
-      75269.92507636768,
-      68971.79803812008,
-      69088.50578461538,
-      60513.7311667023,
-      69226.59093481819,
-      69000.08697573558,
-      68738.5536344716
+      77032.63590692755,
+      76404.69573444342,
+      75147.67544836806,
+      69166.72100061766,
+      68963.09896547426,
+      69271.82992646047,
+      69002.84062131976
      ],
-     "spearman_conc_vs_isl_mean": -0.7333333333333333,
+     "spearman_conc_vs_isl_mean": -0.8214285714285714,
      "osl_mean": [
-      873.9668611810054,
-      872.6651752021563,
-      868.2336573174118,
-      887.9516359346868,
-      911.8562153846154,
-      908.9010761884399,
-      885.0033195147696,
-      892.6338036853952,
-      884.5849919062669
+      884.6359069275516,
+      899.3371898145646,
+      882.0895065166536,
+      888.5305744286596,
+      907.3193630811418,
+      891.2853364318804,
+      893.1594787441212
      ],
      "isl_over_osl": [
-      87.8291434267573,
-      87.36766144226267,
-      86.69316657100089,
-      77.6751742402255,
-      75.76688585214531,
-      66.57900705814123,
-      78.22184325000477,
-      77.29943308314857,
-      77.70712171629894
+      87.07835088276181,
+      84.95667320307014,
+      85.19280060945752,
+      77.8439403113315,
+      76.00752477196596,
+      77.72127184744143,
+      77.25702101750655
      ]
     }
    },
@@ -796,7 +789,7 @@
     911.8562153846154
    ],
    "kind": "measured",
-   "N": 16,
+   "N": 51,
    "note": "mean output tokens per turn on the same points that measure input length"
   },
   "e4_input_over_output_range": {
@@ -805,28 +798,28 @@
     207.4225645595622
    ],
    "kind": "derived",
-   "N": 16,
+   "N": 51,
    "note": "per point, mean input tokens per turn over mean output tokens per turn, same point"
   },
   "e4_input_length_range": {
    "value": [
-    60513.7311667023,
+    59565.99339430894,
     80250.48605858922
    ],
    "kind": "measured",
-   "N": 16,
+   "N": 51,
    "note": "range of per-point mean input tokens per turn over the points that measure it"
   },
   "e4_check_csv_input_tokens_zero": {
-   "value": 103,
+   "value": 113,
    "kind": "count",
-   "N": 119,
+   "N": 164,
    "note": "public CSV input_tokens_mean is 0.0 where not measured; 0.0 means not measured, not zero tokens"
   },
   "e4_curves_288GB_trays_with_input_length": {
    "value": 0,
    "kind": "count",
-   "N": 10,
+   "N": 11,
    "note": "multi-turn curves on the 288 GB accelerator trays (GB300 and Rubin strings, audit only) that measure input length"
   },
   "e6_kimi_config_files": {
@@ -885,31 +878,31 @@
    "note": "quote section 4.5 as the v1.0 draft rule"
   },
   "e7_descriptor_files": {
-   "value": 14,
+   "value": 21,
    "kind": "count"
   },
   "e7_distinct_systems": {
-   "value": 8,
+   "value": 13,
    "kind": "count",
    "note": "distinct system_desc_id"
   },
   "e7_power_methods": {
    "value": {
-    "component_sum": 8,
-    "node_scaling": 6
+    "component_sum": 14,
+    "node_scaling": 7
    },
    "kind": "count",
-   "N": 14
+   "N": 21
   },
   "e7_measured_descriptors": {
    "value": 0,
    "kind": "count",
-   "N": 14
+   "N": 21
   },
   "e7_check_rule_matches_stated_kw": {
-   "value": 7,
+   "value": 10,
    "kind": "count",
-   "N": 14,
+   "N": 21,
    "note": "descriptors that state provisioned_power_kw; the rule recomputation matches each to 0.01 kW"
   },
   "e7_same_tray": {
@@ -920,7 +913,7 @@
     "component_sum_kw": 8.4344,
     "node_scaling_kw": 7.5,
     "component_sum_by": [
-     "Sub-B"
+     "Sub-C"
     ],
     "node_scaling_by": [
      "Sub-A"
@@ -938,14 +931,14 @@
   "e7_largest_ratings": {
    "value": [
     {
-     "sub": "Sub-B",
+     "sub": "Sub-C",
      "accelerators": 72,
      "kw": 151.81920000000002,
      "method": "component_sum",
      "rubin": false
     },
     {
-     "sub": "Sub-B",
+     "sub": "Sub-C",
      "accelerators": 72,
      "kw": 151.81920000000002,
      "method": "component_sum",
@@ -972,11 +965,11 @@
   "e7_per_point_power_files": {
    "value": 0,
    "kind": "count",
-   "N": 137,
+   "N": 190,
    "note": "files with 'power' in the name inside point directories"
   },
   "e7_results_level_power_files": {
-   "value": 14,
+   "value": 21,
    "kind": "count"
   },
   "e7_rule_point_power_scales_with_nodes_used": {
@@ -998,60 +991,66 @@
     "Sub-E|1.0.1.kimi-k3.agentic_combined.2": [
      8,
      12
+    ],
+    "Sub-A|1.0.1.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.1": [
+     5,
+     6
     ]
    },
    "kind": "count",
-   "N": 14,
+   "N": 21,
    "note": "curves whose point.yaml nodes_used total takes more than one value; on these the s4.5.3 denominator changes in whole-node steps between points. Labels: Sub-X|package"
   },
   "e7_n_curves_with_varying_nodes_used": {
-   "value": 3,
+   "value": 4,
    "kind": "count",
-   "N": 14
+   "N": 21
   },
   "e7_varying_nodes_used_models": {
    "value": [
+    "552B MoE",
     "largest MoE"
    ],
    "kind": "metadata"
   },
   "e8_curves_by_accelerator_vendor_string": {
    "value": {
-    "NVIDIA": 13,
+    "NVIDIA": 16,
+    "AMD": 4,
     "none (CPU only)": 1
    },
    "kind": "count",
-   "N": 14,
+   "N": 21,
    "note": "rule: first word of accelerator_model in the public CSV; NaN = CPU-only system. Vendor name is audit only"
   },
   "e8_curves_top_vendor": {
-   "value": 13,
+   "value": 16,
    "kind": "count",
-   "N": 14
+   "N": 21
   },
   "e8_submitters": {
-   "value": 5,
+   "value": 6,
    "kind": "count"
   },
   "e8_curves_top_submitter": {
    "value": {
     "sub": "Sub-A",
-    "curves": 6
+    "curves": 7
    },
    "kind": "count",
-   "N": 14,
+   "N": 21,
    "note": "same rule as analysis/endpoints corpus_concentration.curves_top_submitter"
   },
   "obs_loopback_points": {
-   "value": 62,
+   "value": 104,
    "kind": "count",
-   "N": 137,
+   "N": 190,
    "filters": "config.yaml endpoint_config.endpoints all name 127.0.0.1 or localhost (same rule as analysis/endpoints endpoint_url_kinds_points.loopback)"
   },
   "obs_loopback_multinode_points": {
    "value": 46,
    "kind": "count",
-   "N": 62,
+   "N": 104,
    "filters": "loopback points (obs_loopback_points rule) whose curve has public-CSV nodes > 1",
    "note": "loopback shows only that the load client and the serving front end share a host; on these points the serving system spans several nodes, so inter-node traffic occurs inside the measurement"
   },
@@ -1059,7 +1058,7 @@
    "value": [
     "Sub-A|1.0.0.kimi-k3.agentic_combined.1|nodes=12",
     "Sub-A|1.0.0.kimi-k3.agentic_combined.2|nodes=12",
-    "Sub-B|1.0.0.kimi-k3.mlperf_agentic_inference_dataset.1|nodes=8",
+    "Sub-C|1.0.0.kimi-k3.mlperf_agentic_inference_dataset.1|nodes=8",
     "Sub-E|1.0.1.kimi-k3.agentic_combined.2|nodes=12"
    ],
    "kind": "metadata",
@@ -1072,7 +1071,7 @@
      "total_accelerators": 4.0,
      "subs": [
       "Sub-A",
-      "Sub-B"
+      "Sub-C"
      ],
      "n_matched": 9,
      "median_gap": 0.04275218212049212,
@@ -1083,7 +1082,7 @@
      ],
      "shared_src_contents": 29,
      "subs_in_src_order": [
-      "Sub-B",
+      "Sub-C",
       "Sub-A"
      ]
     },
@@ -1112,7 +1111,7 @@
      "total_accelerators": 4.0,
      "subs": [
       "Sub-A",
-      "Sub-B"
+      "Sub-C"
      ],
      "n_matched": 9,
      "median_gap": 0.017576902020083798,
@@ -1123,7 +1122,7 @@
      ],
      "shared_src_contents": 8,
      "subs_in_src_order": [
-      "Sub-B",
+      "Sub-C",
       "Sub-A"
      ]
     }
@@ -1159,7 +1158,7 @@
   "obs_repeated_points": {
    "value": 0,
    "kind": "count",
-   "N": 137,
+   "N": 190,
    "note": "points sharing (curve, concurrency); 0 = one run per point"
   },
   "obs_max_total_accelerators": {
@@ -1170,7 +1169,7 @@
   "obs_scale_out_present": {
    "value": 0,
    "kind": "count",
-   "N": 14,
+   "N": 21,
    "note": "system_power descriptors with scale_out.present true"
   },
   "fig7_series": {
@@ -1256,7 +1255,7 @@
       ]
      },
      {
-      "sub": "Sub-B",
+      "sub": "Sub-C",
       "model": "qwen3_6-35b-a3b",
       "label": "35B MoE (3B active)",
       "points": [
@@ -1303,7 +1302,7 @@
       ]
      },
      {
-      "sub": "Sub-B",
+      "sub": "Sub-C",
       "model": "deepseek-v4_1-flash",
       "label": "552B MoE",
       "points": [

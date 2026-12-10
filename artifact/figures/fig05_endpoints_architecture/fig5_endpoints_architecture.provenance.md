@@ -9,7 +9,7 @@
 - **Input Artifacts and SHA-256 Hashes:**
   - `data/raw/endpoints/endpoints_policies_endpoints_rules.md` (commit `2c114431cf82db291b7af134a6a685cfa9c15d79`, SHA-256 `47aec0ea8687ba6fd16f34f513f1375bd5de8859912040a8dac6069379e35845`)
   - `data/raw/endpoints/agentic_specs/endpoints_10_Agentic_Inference_README.md` (commit `2c114431cf82db291b7af134a6a685cfa9c15d79`, SHA-256 `f1f1877f115031006d6b10cc3feb1f2c98c215fb1ad7f7137765ed828c273297`)
-  - `data/raw/endpoints/mlperf_endpoints_v1.0_public.csv` (commit `2c114431cf82db291b7af134a6a685cfa9c15d79`, SHA-256 `7d2663ed8598a2589ecbc1640114d55308d6d2d1f37a2d57bf5a86dec833b358`)
+  - `data/raw/endpoints/mlperf_endpoints_v1.0_public.csv` (commit `2c114431cf82db291b7af134a6a685cfa9c15d79`, SHA-256 `8a3975447d9fca570b3856a99e2859685559a418e54a323a90cb21ccf9846b9c`)
   - `data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.kimi-k3.agentic_combined.1/results/NVIDIA_GB300_NVL72_(TRT-LLM_+_Dynamo)/kimi-k3/r1024/point.yaml` (commit `4e45d3263f9c8aa6a92dedc9f9735c405ce79256`, SHA-256 `b6652d838ca354241caf2424c727f7c369e38027d30dbceedff040eacb6dc390`)
   - `data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.kimi-k3.agentic_combined.1/results/NVIDIA_GB300_NVL72_(TRT-LLM_+_Dynamo)/kimi-k3/r12/point.yaml` (commit `4e45d3263f9c8aa6a92dedc9f9735c405ce79256`, SHA-256 `9dd6fa573afc243614d197f66760ba0151ea8118a5e0b2a335fd6c24d26ad8ef`)
   - `data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.kimi-k3.agentic_combined.1/results/NVIDIA_GB300_NVL72_(TRT-LLM_+_Dynamo)/kimi-k3/r13/point.yaml` (commit `4e45d3263f9c8aa6a92dedc9f9735c405ce79256`, SHA-256 `5839874befa788394d41184b9ae2740eeba6ea51a550735e1dee37f095e52802`)
@@ -38,7 +38,7 @@
   - `artifact/figures/fig05_endpoints_architecture/fig5_endpoints_architecture.pdf` (SHA-256 `9a1204fb8e19dab4f30ec9331dd38696112fc45b29141673c5dffe28063016e0`)
   - `artifact/figures/fig05_endpoints_architecture/fig5_endpoints_architecture.svg` (SHA-256 `75619e445b6d840d7866865bcc5c882b455ea9c0b92392bb9f18278fcdff6c80`)
   - `artifact/figures/fig05_endpoints_architecture/fig5_endpoints_architecture.png` (SHA-256 `381cd3bcd73d9c9254b5cbc0cd4f8ecdd80ed00a8dfc8184a2e2631c75e72be9`)
-  - `artifact/figures/fig05_endpoints_architecture/fig5_endpoints_architecture.provenance.yml` (SHA-256 `92596df0c48fdff38448c6328dd25be7fed17988a53d611eb0908eec4b7ad7ca`)
+  - `artifact/figures/fig05_endpoints_architecture/fig5_endpoints_architecture.provenance.yml` (SHA-256 `e5c08992118cdda18f401515e846beb8f46bdeadaab0501382a27719102ec27e`)
 
 ### 2. Cohort Filters and Exclusions
 - **Division Gate:** `Standardized` `Client-on-Prem` (`CoP`) division (`endpoints_rules.md` §2.9.5, §4.3, §4.5, §5.3) and `2026-11-C1` `agentic_combined` `r1024` submission.
@@ -52,7 +52,7 @@
 | Panel | Plotted Label | Displayed Text | Exact Value | N | Algebraic Formula and Raw Inputs | Source File Path and Row/Key Filter |
 | :--- | :--- | :--- | ---: | ---: | :--- | :--- |
 | `a` | `Endpoints per-query tag entropy floor` | `not drawn (Session tags box; single-turn 64-bit tag)` | `64.000000` | `1` | `min_bytes * bits_per_byte` (`min_bytes=8, bits_per_byte=8`) | `data/raw/endpoints/endpoints_policies_endpoints_rules.md` (Normative Rule (§2.9.5.1)) |
-| `a` | `Endpoints v1.0 minimum submitted curve points (observed)` | `not drawn: 7 to 16 points per curve` | `7.000000` | `14` | `min(curve_point_counts)` (`curve_point_counts=[7.0, 7.0, 8.0, 9.0, 9.0, 9.0, 9.0, 9.0, 10.0, 10.0, 10.0, 11.0, 13.0, 16.0], rule_minimum_agentic_pts=7`) | `data/raw/endpoints/mlperf_endpoints_v1.0_public.csv` (Standardized / Available) |
+| `a` | `Endpoints v1.0 minimum submitted curve points (observed)` | `not drawn: 7 to 16 points per curve` | `7.000000` | `21` | `min(curve_point_counts)` (`curve_point_counts=[7.0, 7.0, 7.0, 7.0, 7.0, 7.0, 7.0, 8.0, 8.0, 9.0, 9.0, 9.0, 9.0, 9.0, 10.0, 10.0, 10.0, 10.0, 11.0, 13.0, 16.0], rule_minimum_agentic_pts=7`) | `data/raw/endpoints/mlperf_endpoints_v1.0_public.csv` (Standardized / Available) |
 | `a` | `Endpoints v1.0 maximum submitted curve points` | `not drawn: 7 to 16 points per curve` | `16.000000` | `14` | `low_lat_pts + low_c_pts + med_c_pts + high_c_pts` (`low_lat_pts=1, low_c_pts=2, med_c_pts=5, high_c_pts=8`) | `data/raw/endpoints/mlperf_endpoints_v1.0_public.csv` (Standardized / Available) |
 | `b` | `C=1024 timed window duration (hours), previously labeled steady-state duration` | `not drawn (panel b cut): Timed window, 4.31 h` | `4.311030` | `1` | `duration_ns / 3600000000000.0` (`duration_ns=15519707636050`) | `data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.1/results/HPE_Cray_XD670_(8x_H200-SXM-141GB,_vLLM)/deepseek-v4_1-flash/r1024/result_summary.json` (Standardized / Available) |
 | `b` | `C=1024 pre-stop tracked turns` | `not drawn (panel b cut): not printed` | `129730.000000` | `1` | `stop_turns + length_turns + tool_turns` (`stop_turns=12759, length_turns=6018, tool_turns=110953`) | `data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.1/results/HPE_Cray_XD670_(8x_H200-SXM-141GB,_vLLM)/deepseek-v4_1-flash/r1024/result_summary.json` (Standardized / Available) |

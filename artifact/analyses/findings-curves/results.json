@@ -1,11 +1,11 @@
 {
  "manifest": {
   "script": "artifact/analyses/findings-curves/analysis.py",
-  "script_sha256": "0921d3177afc9d3f9d1c6b2575cd2a946e6f45905c83bace7eb648282097408d",
+  "script_sha256": "6d901d08249e7222f23e40bde4801235a11e468362311e98e3d1feef9d8f29ff",
   "code_git_sha": null,
   "code_git_note": "folder is not a git repository; script_sha256 identifies the code",
   "command": "/usr/local/bin/python3 analysis.py",
-  "run_utc": "2026-12-10T14:52:27+00:00",
+  "run_utc": "2026-12-10T21:35:31+00:00",
   "python": "3.14.3",
   "pyyaml": "6.0.3",
   "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
@@ -17,7 +17,7 @@
    },
    "endpoints_v1.0_public": {
     "path": "endpoints/mlperf_endpoints_v1.0_public.csv",
-    "sha256": "7d2663ed8598a2589ecbc1640114d55308d6d2d1f37a2d57bf5a86dec833b358"
+    "sha256": "8a3975447d9fca570b3856a99e2859685559a418e54a323a90cb21ccf9846b9c"
    },
    "workload_matrix": {
     "path": "hardware_specs/master_workload_pruning_matrix.csv",
@@ -33,8 +33,8 @@
     "endpoints/endpoints_results_v0.7/",
     "endpoints/endpoints_results_v1.0/"
    ],
-   "files_read": 735,
-   "files_read_listing_sha256": "3143067a8dc9667a8ebc2743101816a3999e5475e5bf8409147b75bb5b6a55cc"
+   "files_read": 894,
+   "files_read_listing_sha256": "e48f631c6b6bd08323c1cc6e8949a6c99921a413a01e7a6342c6380bdfbb66ab"
   }
  },
  "results": {
@@ -44,7 +44,7 @@
    "source": "endpoints_results_v0.7/*/*/*/results/*/results_summary.json"
   },
   "n_points_v10": {
-   "value": 137,
+   "value": 190,
    "kind": "count",
    "source": "endpoints_results_v1.0/*/*/*/results/*/*/*/result_summary.json"
   },
@@ -53,19 +53,19 @@
    "kind": "count"
   },
   "n_curves_v10": {
-   "value": 14,
+   "value": 21,
    "kind": "count"
   },
   "check_csv_vs_tree_tps_max_rel_err": {
    "value": 1.9377853131363716e-07,
    "kind": "derived",
-   "N": 137,
+   "N": 190,
    "note": "public CSV system_tps vs output_sequence_lengths.total / duration from the point tree"
   },
   "check_reported_vs_derived_tps_max_rel_err": {
    "value": 0.0,
    "kind": "derived",
-   "N": 137,
+   "N": 190,
    "note": "v1.0 result_summary 'tps' vs total output tokens / duration; v0.7 summaries carry no tps field"
   },
   "inference_bounds_ms": {
@@ -242,41 +242,59 @@
      "Interactive_n_pass": 7,
      "Interactive_best_c": 3840,
      "Interactive_frac_of_peak": 0.4699997463321865
+    },
+    {
+     "curve": "v1.0|2026-12-C0|Azure|1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2",
+     "release": "v1.0",
+     "submitter": "Azure",
+     "model": "gpt-oss-120b",
+     "accelerators": 8,
+     "n_points": 8,
+     "c_min": 32,
+     "c_max": 6396,
+     "peak_c": 4096,
+     "peak_tps": 36723.90460033538,
+     "Server_n_pass": 4,
+     "Server_best_c": 256,
+     "Server_frac_of_peak": 0.31459244369049355,
+     "Interactive_n_pass": 3,
+     "Interactive_best_c": 128,
+     "Interactive_frac_of_peak": 0.2221591447143826
     }
    ],
    "kind": "derived",
-   "N": 8,
+   "N": 9,
    "filter": "v0.7 + v1.0 curves whose model has Inference bounds (DeepSeek-R1, gpt-oss-120b)",
    "note": "frac_of_peak = best passing point's sys_tps / the curve's max sys_tps"
   },
   "e1_interactive_implies_server": {
    "value": true,
    "kind": "derived",
-   "N": 83,
+   "N": 91,
    "note": "checked per point: no point passes Interactive while failing Server"
   },
   "e1_n_points": {
-   "value": 83,
+   "value": 91,
    "kind": "count"
   },
   "e1_curves_passing_both": {
-   "value": 7,
+   "value": 8,
    "kind": "count",
-   "N": 8
+   "N": 9
   },
   "e1_same_point_both_bounds": {
    "value": 6,
    "kind": "derived",
-   "N": 7
+   "N": 8
   },
   "e1_server_fail_breakdown": {
    "value": {
-    "ttft_only": 35,
+    "ttft_only": 37,
     "tpot_only": 0,
-    "both": 3
+    "both": 5
    },
    "kind": "derived",
-   "N": 38,
+   "N": 42,
    "note": "points failing Server, by which p99 bound they exceed"
   },
   "e1_server_fail_by_curve": {
@@ -352,10 +370,19 @@
      "ttft_only": 1,
      "tpot_only": 0,
      "both": 0
+    },
+    {
+     "curve": "v1.0|2026-12-C0|Azure|1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2",
+     "release": "v1.0",
+     "model": "gpt-oss-120b",
+     "accelerators": 8,
+     "ttft_only": 2,
+     "tpot_only": 0,
+     "both": 2
     }
    ],
    "kind": "derived",
-   "N": 38,
+   "N": 42,
    "rack_curves": {
     "ttft_only": 35,
     "tpot_only": 0,
@@ -363,11 +390,11 @@
    },
    "N_rack_curves": 7,
    "small_curves": {
-    "ttft_only": 0,
+    "ttft_only": 2,
     "tpot_only": 0,
-    "both": 3
+    "both": 5
    },
-   "N_small_curves": 1,
+   "N_small_curves": 2,
    "filter": "same points as e1_server_fail_breakdown, split by curve; rack = >= 64 accelerators",
    "note": "a Server failure means a p99 bound is exceeded: the slowest 1% of first tokens (TTFT) or of per-token gaps (TPOT) is above the bound, not every request"
   },
@@ -451,16 +478,19 @@
   },
   "e1_gptoss_small_server_frac": {
    "value": [
-    0.6062512952071675
+    0.6062512952071675,
+    0.31459244369049355
    ],
    "kind": "derived",
-   "N": 1,
+   "N": 2,
    "filter": "gpt-oss-120b curves on < 64 accelerators",
    "accelerators": [
-    4
+    4,
+    8
    ],
    "interactive_n_pass": [
-    0
+    0,
+    3
    ]
   },
   "e1_server_frac_all": {
@@ -468,6 +498,7 @@
     0.02373715616920446,
     0.06692067339187902,
     0.2383567311639142,
+    0.31459244369049355,
     0.3243997335060502,
     0.332300629231467,
     0.4623704888537665,
@@ -475,18 +506,18 @@
     0.6062512952071675
    ],
    "kind": "derived",
-   "N": 8
+   "N": 9
   },
   "e2_spec_points_v10": {
-   "value": 122,
+   "value": 167,
    "kind": "count",
-   "N": 137,
+   "N": 190,
    "filter": "point.yaml speculative_decoding is a non-empty mapping"
   },
   "e2_spec_curves_v10": {
-   "value": 12,
+   "value": 18,
    "kind": "count",
-   "N": 14
+   "N": 21
   },
   "e2_partition_lo_hi_differs_v07": {
    "value": 4,
@@ -496,11 +527,11 @@
    "n_curves_total": 10
   },
   "e2_partition_lo_hi_differs_v10": {
-   "value": 7,
+   "value": 11,
    "kind": "count",
-   "N": 14,
+   "N": 21,
    "filter": "v1.0 curves whose lowest- and highest-load points both declare partitioning",
-   "n_curves_total": 14
+   "n_curves_total": 21
   },
   "e2_partition_lo_hi_table": {
    "value": {
@@ -783,6 +814,89 @@
        3,
        5
       ]
+     },
+     {
+      "curve": "v1.0|2026-12-C0|Azure|1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2",
+      "declared": true,
+      "partition_lo": "TP8 PP1 EP1 DP1",
+      "partition_hi": "TP8 PP1 EP1 DP1",
+      "differs": false,
+      "source": "system_desc.json config_summary",
+      "n_distinct_partitions": 1,
+      "drafter_lengths": []
+     },
+     {
+      "curve": "v1.0|2026-12-C0|Krai|1.0.0.deepseek-v4_1-flash.agentic_combined.2",
+      "declared": true,
+      "partition_lo": "TP4 PP1 EP1 DP2 (2 replicas)",
+      "partition_hi": "TP4 PP1 EP1 DP2 (2 replicas)",
+      "differs": false,
+      "source": "system_desc.json config_summary",
+      "n_distinct_partitions": 1,
+      "drafter_lengths": [
+       5
+      ]
+     },
+     {
+      "curve": "v1.0|2026-12-C0|Krai|1.0.0.deepseek-v4_1-flash.agentic_combined.3",
+      "declared": true,
+      "partition_lo": "TP4 PP1 EP1 DP2 (2 replicas)",
+      "partition_hi": "TP2 PP1 EP1 DP4 (4 replicas)",
+      "differs": true,
+      "source": "system_desc.json config_summary",
+      "n_distinct_partitions": 2,
+      "drafter_lengths": [
+       5
+      ]
+     },
+     {
+      "curve": "v1.0|2026-12-C0|Krai|1.0.0.deepseek-v4_1-flash.agentic_combined.4",
+      "declared": true,
+      "partition_lo": "TP4 PP1 EP1 DP2 (2 replicas)",
+      "partition_hi": "TP4 PP1 EP1 DP2 (2 replicas)",
+      "differs": false,
+      "source": "system_desc.json config_summary",
+      "n_distinct_partitions": 1,
+      "drafter_lengths": [
+       5
+      ]
+     },
+     {
+      "curve": "v1.0|2026-12-C0|Krai|1.0.1.deepseek-v4_1-flash.agentic_combined.1",
+      "declared": true,
+      "partition_lo": "TP8 PP1 EP8 DP1",
+      "partition_hi": "TP2 PP1 EP8 DP4",
+      "differs": true,
+      "source": "system_desc.json config_summary",
+      "n_distinct_partitions": 2,
+      "drafter_lengths": [
+       3,
+       5
+      ]
+     },
+     {
+      "curve": "v1.0|2026-12-C0|Krai|1.0.1.deepseek-v4_1-flash.agentic_combined.2",
+      "declared": true,
+      "partition_lo": "TP8 PP1 EP8 DP1",
+      "partition_hi": "TP2 PP1 EP8 DP4",
+      "differs": true,
+      "source": "system_desc.json config_summary",
+      "n_distinct_partitions": 2,
+      "drafter_lengths": [
+       5
+      ]
+     },
+     {
+      "curve": "v1.0|2026-12-C0|NVIDIA|1.0.1.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.1",
+      "declared": true,
+      "partition_lo": "2x prefill DEP2, 1x decode DEP16, Dynamo router",
+      "partition_hi": "6x aggregated DEP4, Dynamo router",
+      "differs": true,
+      "source": "system_desc.json config_summary",
+      "n_distinct_partitions": 3,
+      "drafter_lengths": [
+       5
+      ]
      }
     ]
    },
@@ -876,12 +990,12 @@
     ]
    },
    "kind": "count",
-   "note": "declared prefill accelerators (workers x accelerators per worker) at the lowest- and highest-concurrency point of each curve declaring a prefill pool at both ends in its per-point records, v0.7 and v1.0; Sub-B src/ README and recipe partitions are excluded (not shown to be the run configuration)"
+   "note": "declared prefill accelerators (workers x accelerators per worker) at the lowest- and highest-concurrency point of each curve declaring a prefill pool at both ends in its per-point records, v0.7 and v1.0; Sub-C src/ README and recipe partitions are excluded (not shown to be the run configuration)"
   },
   "e2_drafter_lo_hi_v10": {
    "value": {
-    "n": 12,
-    "shorter_at_hi": 5,
+    "n": 18,
+    "shorter_at_hi": 6,
     "longer_at_hi": 0,
     "rows": [
      {
@@ -943,6 +1057,36 @@
       "curve": "v1.0|2026-11-C1|org|1.0.1.kimi-k3.agentic_combined.2",
       "drafter_lo": 5,
       "drafter_hi": 3
+     },
+     {
+      "curve": "v1.0|2026-12-C0|Krai|1.0.0.deepseek-v4_1-flash.agentic_combined.2",
+      "drafter_lo": 5,
+      "drafter_hi": 5
+     },
+     {
+      "curve": "v1.0|2026-12-C0|Krai|1.0.0.deepseek-v4_1-flash.agentic_combined.3",
+      "drafter_lo": 5,
+      "drafter_hi": 5
+     },
+     {
+      "curve": "v1.0|2026-12-C0|Krai|1.0.0.deepseek-v4_1-flash.agentic_combined.4",
+      "drafter_lo": 5,
+      "drafter_hi": 5
+     },
+     {
+      "curve": "v1.0|2026-12-C0|Krai|1.0.1.deepseek-v4_1-flash.agentic_combined.1",
+      "drafter_lo": 5,
+      "drafter_hi": 3
+     },
+     {
+      "curve": "v1.0|2026-12-C0|Krai|1.0.1.deepseek-v4_1-flash.agentic_combined.2",
+      "drafter_lo": 5,
+      "drafter_hi": 5
+     },
+     {
+      "curve": "v1.0|2026-12-C0|NVIDIA|1.0.1.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.1",
+      "drafter_lo": 5,
+      "drafter_hi": 5
      }
     ]
    },
@@ -972,33 +1116,35 @@
    ],
    "kind": "metadata",
    "N": 1,
-   "note": "Sub-B points where the src README per-point table and point.yaml declare different drafter lengths; recipe values are every max_draft_len found in that point's serving recipes"
+   "note": "Sub-C points where the src README per-point table and point.yaml declare different drafter lengths; recipe values are every max_draft_len found in that point's serving recipes"
   },
   "e2_drafter_len_varies_v10": {
-   "value": 5,
+   "value": 6,
    "kind": "count",
-   "N": 14,
+   "N": 21,
    "curves": [
     "v1.0|2026-11-C0|Google|1.0.0.kimi-k3.mlperf_agentic_inference_dataset.1",
     "v1.0|2026-11-C0|NVIDIA|1.0.0.kimi-k3.agentic_combined.1",
     "v1.0|2026-11-C0|NVIDIA|1.0.0.kimi-k3.agentic_combined.2",
     "v1.0|2026-11-C1|NVIDIA|1.0.0.qwen3_6-35b-a3b.agentic_coding.2",
-    "v1.0|2026-11-C1|org|1.0.1.kimi-k3.agentic_combined.2"
+    "v1.0|2026-11-C1|org|1.0.1.kimi-k3.agentic_combined.2",
+    "v1.0|2026-12-C0|Krai|1.0.1.deepseek-v4_1-flash.agentic_combined.1"
    ],
-   "if_readme_taken_over_point_yaml": 4,
+   "if_readme_taken_over_point_yaml": 5,
    "curves_if_readme_taken": [
     "v1.0|2026-11-C0|NVIDIA|1.0.0.kimi-k3.agentic_combined.1",
     "v1.0|2026-11-C0|NVIDIA|1.0.0.kimi-k3.agentic_combined.2",
     "v1.0|2026-11-C1|NVIDIA|1.0.0.qwen3_6-35b-a3b.agentic_coding.2",
-    "v1.0|2026-11-C1|org|1.0.1.kimi-k3.agentic_combined.2"
+    "v1.0|2026-11-C1|org|1.0.1.kimi-k3.agentic_combined.2",
+    "v1.0|2026-12-C0|Krai|1.0.1.deepseek-v4_1-flash.agentic_combined.1"
    ],
    "point_yaml_agrees_with_recipes": true,
-   "note": "point.yaml is treated as authoritative. On 1 Sub-B point(s) the src README table disagrees with point.yaml, and on every such point the per-point serving recipes agree with point.yaml; the README is a hand-written summary table. If the README is taken over point.yaml, the drafter length varies on 4 of 14 v1.0 curves instead of 5."
+   "note": "point.yaml is treated as authoritative. On 1 Sub-C point(s) the src README table disagrees with point.yaml, and on every such point the per-point serving recipes agree with point.yaml; the README is a hand-written summary table. If the README is taken over point.yaml, the drafter length varies on 5 of 21 v1.0 curves instead of 6."
   },
   "e2_partition_lo_hi_differs_v10_accelerator": {
-   "value": 7,
+   "value": 11,
    "kind": "count",
-   "N": 13,
+   "N": 20,
    "excluded_curves": [
     "v1.0|2026-11-C0|Intel|1.0.0.qwen3_6-35b-a3b.agentic_combined.1"
    ],
@@ -1072,7 +1218,7 @@
     }
    },
    "kind": "metadata",
-   "note": "verbatim title and 'Cluster runs' table row of each Sub-B src README; these documents describe a GKE port of the submitter's recipe and do not show that the recipe produced the published points"
+   "note": "verbatim title and 'Cluster runs' table row of each Sub-C src README; these documents describe a GKE port of the submitter's recipe and do not show that the recipe produced the published points"
   },
   "e2_figb_curve": {
    "value": {
@@ -1135,19 +1281,19 @@
    "filter": "Fig. 6b curve, adjacent points (sorted by concurrency) whose prefill pool, decode pool, drafter length and trays in use are all declared and all equal"
   },
   "e2_curves_declared_config_varies": {
-   "value": 12,
+   "value": 16,
    "kind": "count",
-   "N": 18,
-   "N_curves": 24,
-   "constant_at_every_point": 6,
+   "N": 25,
+   "N_curves": 31,
+   "constant_at_every_point": 9,
    "excluding_src_doc_partition": {
-    "value": 9,
-    "N": 13
+    "value": 13,
+    "N": 20
    },
    "excluding_src_doc_partition_and_no_accel_partition": {
-    "value": 9,
-    "N": 12,
-    "partition_varies": 8,
+    "value": 13,
+    "N": 19,
+    "partition_varies": 12,
     "split_declared": 7,
     "split_declared_varies": 7,
     "split_declared_curves": [
@@ -1165,8 +1311,8 @@
     "note": "also leaves out curves that declare no accelerator partitioning (the CPU curve: config_summary has every standard parallel field null and only a cpu_topology block)"
    },
    "per_point_files_only": {
-    "value": 10,
-    "N": 17,
+    "value": 14,
+    "N": 24,
     "rows": [
      {
       "curve": "v0.7|CoreWeave|NVIDIA_GB200_NVL72|deepseek_r1-torch-fp4",
@@ -1365,6 +1511,72 @@
       ],
       "varying_settings": [
        "drafter_len",
+       "nodes_used",
+       "partition"
+      ]
+     },
+     {
+      "curve": "v1.0|2026-12-C0|Azure|1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2",
+      "declared_settings": [
+       "partition"
+      ],
+      "varying_settings": []
+     },
+     {
+      "curve": "v1.0|2026-12-C0|Krai|1.0.0.deepseek-v4_1-flash.agentic_combined.2",
+      "declared_settings": [
+       "drafter_len",
+       "partition"
+      ],
+      "varying_settings": []
+     },
+     {
+      "curve": "v1.0|2026-12-C0|Krai|1.0.0.deepseek-v4_1-flash.agentic_combined.3",
+      "declared_settings": [
+       "drafter_len",
+       "partition"
+      ],
+      "varying_settings": [
+       "partition"
+      ]
+     },
+     {
+      "curve": "v1.0|2026-12-C0|Krai|1.0.0.deepseek-v4_1-flash.agentic_combined.4",
+      "declared_settings": [
+       "drafter_len",
+       "partition"
+      ],
+      "varying_settings": []
+     },
+     {
+      "curve": "v1.0|2026-12-C0|Krai|1.0.1.deepseek-v4_1-flash.agentic_combined.1",
+      "declared_settings": [
+       "drafter_len",
+       "partition"
+      ],
+      "varying_settings": [
+       "drafter_len",
+       "partition"
+      ]
+     },
+     {
+      "curve": "v1.0|2026-12-C0|Krai|1.0.1.deepseek-v4_1-flash.agentic_combined.2",
+      "declared_settings": [
+       "drafter_len",
+       "partition"
+      ],
+      "varying_settings": [
+       "partition"
+      ]
+     },
+     {
+      "curve": "v1.0|2026-12-C0|NVIDIA|1.0.1.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.1",
+      "declared_settings": [
+       "drafter_len",
+       "nodes_used",
+       "partition"
+      ],
+      "varying_settings": [
        "nodes_used",
        "partition"
       ]
@@ -1632,19 +1844,99 @@
      ],
      "src_doc_partition": false,
      "no_accel_partition": false
+    },
+    {
+     "curve": "v1.0|2026-12-C0|Azure|1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2",
+     "declared_settings": [
+      "partition"
+     ],
+     "varying_settings": [],
+     "src_doc_partition": false,
+     "no_accel_partition": false
+    },
+    {
+     "curve": "v1.0|2026-12-C0|Krai|1.0.0.deepseek-v4_1-flash.agentic_combined.2",
+     "declared_settings": [
+      "drafter_len",
+      "partition"
+     ],
+     "varying_settings": [],
+     "src_doc_partition": false,
+     "no_accel_partition": false
+    },
+    {
+     "curve": "v1.0|2026-12-C0|Krai|1.0.0.deepseek-v4_1-flash.agentic_combined.3",
+     "declared_settings": [
+      "drafter_len",
+      "partition"
+     ],
+     "varying_settings": [
+      "partition"
+     ],
+     "src_doc_partition": false,
+     "no_accel_partition": false
+    },
+    {
+     "curve": "v1.0|2026-12-C0|Krai|1.0.0.deepseek-v4_1-flash.agentic_combined.4",
+     "declared_settings": [
+      "drafter_len",
+      "partition"
+     ],
+     "varying_settings": [],
+     "src_doc_partition": false,
+     "no_accel_partition": false
+    },
+    {
+     "curve": "v1.0|2026-12-C0|Krai|1.0.1.deepseek-v4_1-flash.agentic_combined.1",
+     "declared_settings": [
+      "drafter_len",
+      "partition"
+     ],
+     "varying_settings": [
+      "drafter_len",
+      "partition"
+     ],
+     "src_doc_partition": false,
+     "no_accel_partition": false
+    },
+    {
+     "curve": "v1.0|2026-12-C0|Krai|1.0.1.deepseek-v4_1-flash.agentic_combined.2",
+     "declared_settings": [
+      "drafter_len",
+      "partition"
+     ],
+     "varying_settings": [
+      "partition"
+     ],
+     "src_doc_partition": false,
+     "no_accel_partition": false
+    },
+    {
+     "curve": "v1.0|2026-12-C0|NVIDIA|1.0.1.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.1",
+     "declared_settings": [
+      "drafter_len",
+      "nodes_used",
+      "partition"
+     ],
+     "varying_settings": [
+      "nodes_used",
+      "partition"
+     ],
+     "src_doc_partition": false,
+     "no_accel_partition": false
     }
    ],
    "filter": "curves declaring at least one per-point setting (partitioning, drafter length, nodes in use); varies = some declared setting takes more than one value along the curve",
    "note": "declared, not measured"
   },
   "e2_curves_config_repeated": {
-   "value": 15,
+   "value": 21,
    "kind": "count",
-   "N": 24,
-   "N_declaring_full_config": 15,
+   "N": 31,
+   "N_declaring_full_config": 21,
    "excluding_src_doc_partition": {
-    "value": 11,
-    "N": 19
+    "value": 17,
+    "N": 26
    },
    "rows": [
     {
@@ -1986,25 +2278,135 @@
       ]
      ],
      "src_doc_partition": false
+    },
+    {
+     "curve": "v1.0|2026-12-C0|Azure|1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2",
+     "declares_full_config": false,
+     "repeated_at_concurrencies": [],
+     "src_doc_partition": false
+    },
+    {
+     "curve": "v1.0|2026-12-C0|Krai|1.0.0.deepseek-v4_1-flash.agentic_combined.2",
+     "declares_full_config": true,
+     "repeated_at_concurrencies": [
+      [
+       32,
+       40,
+       64,
+       128,
+       256,
+       384,
+       512
+      ]
+     ],
+     "src_doc_partition": false
+    },
+    {
+     "curve": "v1.0|2026-12-C0|Krai|1.0.0.deepseek-v4_1-flash.agentic_combined.3",
+     "declares_full_config": true,
+     "repeated_at_concurrencies": [
+      [
+       32,
+       40,
+       64,
+       128,
+       256,
+       384
+      ]
+     ],
+     "src_doc_partition": false
+    },
+    {
+     "curve": "v1.0|2026-12-C0|Krai|1.0.0.deepseek-v4_1-flash.agentic_combined.4",
+     "declares_full_config": true,
+     "repeated_at_concurrencies": [
+      [
+       32,
+       40,
+       64,
+       128,
+       256,
+       384,
+       512
+      ]
+     ],
+     "src_doc_partition": false
+    },
+    {
+     "curve": "v1.0|2026-12-C0|Krai|1.0.1.deepseek-v4_1-flash.agentic_combined.1",
+     "declares_full_config": true,
+     "repeated_at_concurrencies": [
+      [
+       32,
+       40,
+       64
+      ],
+      [
+       128,
+       256,
+       512,
+       1024
+      ]
+     ],
+     "src_doc_partition": false
+    },
+    {
+     "curve": "v1.0|2026-12-C0|Krai|1.0.1.deepseek-v4_1-flash.agentic_combined.2",
+     "declares_full_config": true,
+     "repeated_at_concurrencies": [
+      [
+       32,
+       40,
+       64
+      ],
+      [
+       128,
+       256,
+       512,
+       1024
+      ]
+     ],
+     "src_doc_partition": false
+    },
+    {
+     "curve": "v1.0|2026-12-C0|NVIDIA|1.0.1.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.1",
+     "declares_full_config": true,
+     "repeated_at_concurrencies": [
+      [
+       16,
+       32,
+       128,
+       512,
+       1024,
+       2560,
+       3072
+      ],
+      [
+       1408,
+       6144
+      ]
+     ],
+     "src_doc_partition": false
     }
    ],
    "filter": "curves on which one full declared configuration (partitioning, drafter length, trays in use where declared) appears at two or more concurrencies; points lacking a declared partitioning or drafter length are skipped",
    "note": "declared, not measured; shows the record does contain same-configuration points at different loads"
   },
   "e2_nodes_used_below_provisioned": {
-   "value": 26,
+   "value": 33,
    "kind": "count",
-   "N": 85,
+   "N": 95,
    "filter": "v1.0 points declaring nodes_used"
   },
   "e2_curves_nodes_used_varies": {
-   "value": 3,
+   "value": 4,
    "kind": "count",
-   "N": 8,
+   "N": 9,
    "curves": [
     "v1.0|2026-11-C0|NVIDIA|1.0.0.kimi-k3.agentic_combined.1",
     "v1.0|2026-11-C0|NVIDIA|1.0.0.kimi-k3.agentic_combined.2",
-    "v1.0|2026-11-C1|org|1.0.1.kimi-k3.agentic_combined.2"
+    "v1.0|2026-11-C1|org|1.0.1.kimi-k3.agentic_combined.2",
+    "v1.0|2026-12-C0|NVIDIA|1.0.1.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.1"
    ]
   },
   "e2_ttft_drops": {
@@ -2274,34 +2676,88 @@
      "drafter_changed": false,
      "nodes_used_changed": false,
      "any_declared_change": false
+    },
+    {
+     "curve": "v1.0|2026-12-C0|Krai|1.0.0.deepseek-v4_1-flash.agentic_combined.2",
+     "c_from": 384,
+     "c_to": 512,
+     "partition_source": [
+      "system_desc.json config_summary"
+     ],
+     "ttft_p99_from_ms": 16599.170788,
+     "ttft_p99_to_ms": 10269.337067,
+     "ratio": 0.6186656669876539,
+     "partition_declared": true,
+     "partition_changed": false,
+     "partition_from": "TP4 PP1 EP1 DP2 (2 replicas)",
+     "partition_to": "TP4 PP1 EP1 DP2 (2 replicas)",
+     "drafter_changed": false,
+     "nodes_used_changed": null,
+     "any_declared_change": false
+    },
+    {
+     "curve": "v1.0|2026-12-C0|NVIDIA|1.0.1.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.1",
+     "c_from": 1024,
+     "c_to": 1408,
+     "partition_source": [
+      "system_desc.json config_summary"
+     ],
+     "ttft_p99_from_ms": 828.132649,
+     "ttft_p99_to_ms": 616.224885,
+     "ratio": 0.7441137428214112,
+     "partition_declared": true,
+     "partition_changed": true,
+     "partition_from": "2x prefill DEP2, 1x decode DEP16, Dynamo router",
+     "partition_to": "4x prefill DEP2, 1x decode DEP16, Dynamo router",
+     "drafter_changed": false,
+     "nodes_used_changed": true,
+     "any_declared_change": true
+    },
+    {
+     "curve": "v1.0|2026-12-C0|NVIDIA|1.0.1.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.1",
+     "c_from": 3072,
+     "c_to": 6144,
+     "partition_source": [
+      "system_desc.json config_summary"
+     ],
+     "ttft_p99_from_ms": 1889.279516,
+     "ttft_p99_to_ms": 1340.087021,
+     "ratio": 0.7093111472659401,
+     "partition_declared": true,
+     "partition_changed": true,
+     "partition_from": "2x prefill DEP2, 1x decode DEP16, Dynamo router",
+     "partition_to": "4x prefill DEP2, 1x decode DEP16, Dynamo router",
+     "drafter_changed": false,
+     "nodes_used_changed": true,
+     "any_declared_change": true
     }
    ],
    "kind": "derived",
-   "N": 15,
+   "N": 18,
    "filter": "adjacent points on one curve (sorted by concurrency) with p99 TTFT(next) < 0.75 x p99 TTFT(current); all 24 curves"
   },
   "e2_drops_total": {
-   "value": 15,
+   "value": 18,
    "kind": "count",
-   "N_curves_with_drop": 9,
-   "N_curves": 24
+   "N_curves_with_drop": 11,
+   "N_curves": 31
   },
   "e2_drops_partition_declared": {
-   "value": 13,
+   "value": 16,
    "kind": "count",
-   "N": 15
+   "N": 18
   },
   "e2_drops_partition_changed": {
-   "value": 8,
+   "value": 10,
    "kind": "count",
-   "N": 13,
+   "N": 16,
    "excluding_recipe_sourced": {
-    "value": 7,
-    "N": 11
+    "value": 9,
+    "N": 14
    },
    "excluding_readme_or_recipe_sourced": {
-    "value": 6,
-    "N": 10
+    "value": 8,
+    "N": 13
    },
    "drops_with_src_doc_partition": [
     "v1.0|2026-11-C0|Google|1.0.0.deepseek-r1.deepseek_r1_eval.1 256->512",
@@ -2309,33 +2765,34 @@
     "v1.0|2026-11-C0|Google|1.0.0.gpt-oss-120b.mlperf_gpt_oss_performance.1 272->1024"
    ],
    "excluding_only_changed_recipe_sourced": {
-    "value": 7,
-    "N": 12,
+    "value": 9,
+    "N": 15,
     "note": "the auditor's variant: drop only the recipe-sourced drop that coincides with a partition change"
    },
-   "note": "Sub-B partitioning (DeepSeek-R1 from a src README table, gpt-oss from per-point recipe variables) comes from documents describing a GKE port of the submitter's recipe. The gpt-oss README states that no cluster runs exist yet for v1.0.2 and the DeepSeek-R1 README says cluster runs are in progress (e2_subB_src_cluster_run_status), so these recipes are not shown to be the configuration that produced the published points. Excluding drops whose partitioning comes from recipe variables, or from a README table or recipe, gives the two alternative counts recorded here."
+   "note": "Sub-C partitioning (DeepSeek-R1 from a src README table, gpt-oss from per-point recipe variables) comes from documents describing a GKE port of the submitter's recipe. The gpt-oss README states that no cluster runs exist yet for v1.0.2 and the DeepSeek-R1 README says cluster runs are in progress (e2_subB_src_cluster_run_status), so these recipes are not shown to be the configuration that produced the published points. Excluding drops whose partitioning comes from recipe variables, or from a README table or recipe, gives the two alternative counts recorded here."
   },
   "e2_drops_any_declared_change": {
-   "value": 8,
+   "value": 10,
    "kind": "count",
-   "N": 13,
+   "N": 16,
    "note": "partition, drafter length, or nodes in use differs between the two points"
   },
   "e2_drops_partition_unchanged": {
-   "value": 5,
+   "value": 6,
    "kind": "count",
-   "N": 13,
-   "no_declared_change_at_all": 5,
+   "N": 16,
+   "no_declared_change_at_all": 6,
    "excluding_readme_or_recipe_sourced": {
-    "value": 4,
-    "N": 10
+    "value": 5,
+    "N": 13
    },
    "drops": [
     "v0.7|NVIDIA|GB300-NVL72_GB300-288GB_aarch64x72_TRT|gpt-oss-120b 35->70",
     "v0.7|NVIDIA|GB300-NVL72_GB300-288GB_aarch64x72_TRT|gpt-oss-120b 272->544",
     "v1.0|2026-11-C0|Google|1.0.0.gpt-oss-120b.mlperf_gpt_oss_performance.1 17->35",
     "v1.0|2026-11-C1|Krai|1.0.0.deepseek-v4_1-flash.agentic_combined.1 384->512",
-    "v1.0|2026-11-C1|NVIDIA|1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.3 32->64"
+    "v1.0|2026-11-C1|NVIDIA|1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.3 32->64",
+    "v1.0|2026-12-C0|Krai|1.0.0.deepseek-v4_1-flash.agentic_combined.2 384->512"
    ],
    "note": "drops with the same declared partitioning at both ends; no_declared_change_at_all also requires the same drafter length and nodes in use where declared. Each is one run per point with no variance estimate, and undeclared settings may differ, so these show only that the declared settings do not account for every drop; they do not show what caused it."
   },
@@ -2344,7 +2801,7 @@
     4
    ],
    "kind": "count",
-   "N": 85,
+   "N": 95,
    "note": "accelerators per provisioned node on every v1.0 point declaring nodes_used (system_desc.json node_types)"
   },
   "e2_drops_by_model": {
@@ -2358,12 +2815,12 @@
      "partition_changed": 2
     },
     "other": {
-     "declared_drops": 2,
-     "partition_changed": 0
+     "declared_drops": 5,
+     "partition_changed": 2
     }
    },
    "kind": "count",
-   "N": 13,
+   "N": 16,
    "note": "model family 'other' = agentic models without Inference bounds"
   },
   "e2_drops_undeclared_curves": {
@@ -2373,21 +2830,21 @@
    "kind": "metadata"
   },
   "e5_multitray_points": {
-   "value": 64,
+   "value": 74,
    "kind": "count",
-   "N": 137,
+   "N": 190,
    "filter": "public CSV nodes > 1 (node = accelerator tray)"
   },
   "e5_multitray_disaggregated": {
-   "value": 64,
+   "value": 73,
    "kind": "count",
-   "N": 64,
+   "N": 74,
    "filter": "system_desc.json disaggregated == true"
   },
   "e5_multitray_within_one_domain": {
-   "value": 64,
+   "value": 74,
    "kind": "count",
-   "N": 64,
+   "N": 74,
    "filter": "CSV total_accelerators <= scale-up domain size parsed from system_desc accelerator_interconnect"
   },
   "e5_scaleup_domain_sizes": {
@@ -2397,19 +2854,19 @@
    "kind": "count"
   },
   "e5_singletray_points": {
-   "value": 73,
+   "value": 116,
    "kind": "count",
-   "N": 137
+   "N": 190
   },
   "e5_singletray_disaggregated": {
    "value": 0,
    "kind": "count",
-   "N": 73
+   "N": 116
   },
   "e5_multitray_curves": {
-   "value": 6,
+   "value": 7,
    "kind": "count",
-   "N": 14
+   "N": 21
   },
   "label_models": {
    "value": {
@@ -2857,7 +3314,7 @@
    },
    "kind": "derived",
    "N": 9,
-   "note": "v1.0 Sub-B 671B curve vs v0.7 671B curve on the 288 GB rack; max_*_rel_gap use the v0.7 value as denominator (|v1.0 - v0.7| / v0.7), max_sys_tps_rel_gap_rel_v10 uses v1.0, and max_sys_tps_rel_gap_either_denominator takes the smaller of the two values as denominator (the larger gap)"
+   "note": "v1.0 Sub-C 671B curve vs v0.7 671B curve on the 288 GB rack; max_*_rel_gap use the v0.7 value as denominator (|v1.0 - v0.7| / v0.7), max_sys_tps_rel_gap_rel_v10 uses v1.0, and max_sys_tps_rel_gap_either_denominator takes the smaller of the two values as denominator (the larger gap)"
   },
   "fig6a_v07_frac_if_peak_capped_at_v10_cmax": {
    "value": 0.3292681602727152,

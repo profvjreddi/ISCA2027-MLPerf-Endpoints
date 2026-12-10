@@ -4,14 +4,14 @@
   "script_sha256": "6568ac66d6a1ee82de4f4802814632a21be1127062bf8423a51945a1450cd05c",
   "code_git_note": "script_sha256 identifies the code",
   "command": "/usr/local/bin/python3 analysis.py",
-  "run_utc": "2026-12-10T14:55:09+00:00",
+  "run_utc": "2026-12-10T21:37:49+00:00",
   "python": "3.14.3",
   "inputs": {
-   "artifact/analyses/endpoints/results.json": "a816120fd37d9c2086f166b588c7767da32d78a8c2d03fc41d0d7bd9cdd67ad9"
+   "artifact/analyses/endpoints/results.json": "ba802d9fed787ff4a60fea5bd3302890e573b33ac8b281dae8791ef546e17071"
   },
   "raw_result_summaries": {
-   "files": 137,
-   "sha256_of_sorted_file_sha256": "3a8397e091db030ad4e37950711d99ef63fb8aba0f25f5b3a727e4bd3163e2d8",
+   "files": 190,
+   "sha256_of_sorted_file_sha256": "b92b8d33e7433aa772b3922a8af772c1740f33c1c28e82278c67ea6ad03484ce",
    "note": "result_summary.json files read; paths are in inputs.json"
   }
  },
@@ -91,7 +91,91 @@
      "longest_point_hours": 1.3417743830758333
     },
     {
+     "sub": "Sub-A",
+     "cohort": "C0",
+     "model": "DeepSeek-V4.1-Flash",
+     "workload": "multi-turn tool use",
+     "accelerator_class": "HBM4 tray",
+     "accelerators": 24,
+     "points": 10,
+     "timed_hours": 8.925839322613612,
+     "accelerator_hours": 214.2201437427267,
+     "longest_point_hours": 1.1705216773897222
+    },
+    {
      "sub": "Sub-B",
+     "cohort": "C1",
+     "model": "DeepSeek-V4.1-Flash",
+     "workload": "multi-turn tool use",
+     "accelerator_class": "HBM3e server",
+     "accelerators": 8,
+     "points": 9,
+     "timed_hours": 19.31270031312889,
+     "accelerator_hours": 154.50160250503112,
+     "longest_point_hours": 4.3110298989027775
+    },
+    {
+     "sub": "Sub-B",
+     "cohort": "C0",
+     "model": "DeepSeek-V4.1-Flash",
+     "workload": "multi-turn tool use",
+     "accelerator_class": "HBM3e server",
+     "accelerators": 8,
+     "points": 7,
+     "timed_hours": 9.511955806177777,
+     "accelerator_hours": 76.09564644942222,
+     "longest_point_hours": 2.544589606038333
+    },
+    {
+     "sub": "Sub-B",
+     "cohort": "C0",
+     "model": "DeepSeek-V4.1-Flash",
+     "workload": "multi-turn tool use",
+     "accelerator_class": "HBM3e server",
+     "accelerators": 8,
+     "points": 7,
+     "timed_hours": 11.955057519360556,
+     "accelerator_hours": 95.64046015488445,
+     "longest_point_hours": 3.233533257220278
+    },
+    {
+     "sub": "Sub-B",
+     "cohort": "C0",
+     "model": "DeepSeek-V4.1-Flash",
+     "workload": "multi-turn tool use",
+     "accelerator_class": "HBM3 server",
+     "accelerators": 8,
+     "points": 7,
+     "timed_hours": 9.641192407704722,
+     "accelerator_hours": 77.12953926163777,
+     "longest_point_hours": 2.085667713974722
+    },
+    {
+     "sub": "Sub-B",
+     "cohort": "C0",
+     "model": "DeepSeek-V4.1-Flash",
+     "workload": "multi-turn tool use",
+     "accelerator_class": "HBM3 server",
+     "accelerators": 8,
+     "points": 7,
+     "timed_hours": 11.48486437655639,
+     "accelerator_hours": 91.87891501245112,
+     "longest_point_hours": 2.8383868685811113
+    },
+    {
+     "sub": "Sub-B",
+     "cohort": "C0",
+     "model": "DeepSeek-V4.1-Flash",
+     "workload": "multi-turn tool use",
+     "accelerator_class": "HBM3 server",
+     "accelerators": 8,
+     "points": 7,
+     "timed_hours": 23.49029330257861,
+     "accelerator_hours": 187.92234642062888,
+     "longest_point_hours": 5.4476490733444445
+    },
+    {
+     "sub": "Sub-C",
      "cohort": "C0",
      "model": "DeepSeek-R1",
      "workload": "single-turn",
@@ -103,7 +187,7 @@
      "longest_point_hours": 1.8060924845638888
     },
     {
-     "sub": "Sub-B",
+     "sub": "Sub-C",
      "cohort": "C0",
      "model": "DeepSeek-V4.1-Flash",
      "workload": "multi-turn tool use",
@@ -115,7 +199,7 @@
      "longest_point_hours": 1.7040069854233333
     },
     {
-     "sub": "Sub-B",
+     "sub": "Sub-C",
      "cohort": "C0",
      "model": "GPT-OSS-120B",
      "workload": "single-turn",
@@ -127,7 +211,7 @@
      "longest_point_hours": 1.0276176259444445
     },
     {
-     "sub": "Sub-B",
+     "sub": "Sub-C",
      "cohort": "C0",
      "model": "Kimi K3",
      "workload": "multi-turn tool use",
@@ -139,7 +223,7 @@
      "longest_point_hours": 2.861919818200555
     },
     {
-     "sub": "Sub-B",
+     "sub": "Sub-C",
      "cohort": "C0",
      "model": "Qwen3.6-35B-A3B",
      "workload": "multi-turn tool use",
@@ -151,7 +235,7 @@
      "longest_point_hours": 1.543643538186111
     },
     {
-     "sub": "Sub-C",
+     "sub": "Sub-D",
      "cohort": "C0",
      "model": "Qwen3.6-35B-A3B",
      "workload": "multi-turn tool use",
@@ -161,18 +245,6 @@
      "timed_hours": 72.50559393693416,
      "accelerator_hours": 0.0,
      "longest_point_hours": 15.18653159129889
-    },
-    {
-     "sub": "Sub-D",
-     "cohort": "C1",
-     "model": "DeepSeek-V4.1-Flash",
-     "workload": "multi-turn tool use",
-     "accelerator_class": "HBM3e server",
-     "accelerators": 8,
-     "points": 9,
-     "timed_hours": 19.31270031312889,
-     "accelerator_hours": 154.50160250503112,
-     "longest_point_hours": 4.3110298989027775
     },
     {
      "sub": "Sub-E",
@@ -185,10 +257,22 @@
      "timed_hours": 13.308038851487778,
      "accelerator_hours": 638.7858648714133,
      "longest_point_hours": 2.6635425755794446
+    },
+    {
+     "sub": "Sub-F",
+     "cohort": "C0",
+     "model": "GPT-OSS-120B",
+     "workload": "single-turn",
+     "accelerator_class": "HBM3 server",
+     "accelerators": 8,
+     "points": 8,
+     "timed_hours": 10.312247662705833,
+     "accelerator_hours": 82.49798130164666,
+     "longest_point_hours": 3.066071994723611
     }
    ],
    "kind": "derived",
-   "N": 14,
+   "N": 21,
    "filter": "v1.0 curves (endpoints table2_rows); sum of result_summary duration_ns per curve",
    "note": "lower bound: drain, warm-up, accuracy runs and setup excluded"
   },
@@ -198,17 +282,17 @@
     72.50559393693416
    ],
    "kind": "derived",
-   "N": 14
+   "N": 21
   },
   "timed_hours_median": {
-   "value": 11.230304811654166,
+   "value": 10.916131325943333,
    "kind": "derived",
-   "N": 14
+   "N": 21
   },
   "timed_hours_total": {
-   "value": 245.94223334769526,
+   "value": 331.26368374539277,
    "kind": "derived",
-   "N": 14
+   "N": 21
   },
   "accelerator_hours_range": {
    "value": [
@@ -216,13 +300,13 @@
     1499.1296427914133
    ],
    "kind": "derived",
-   "N": 13,
+   "N": 20,
    "filter": "accelerator curves only"
   },
   "accelerator_hours_total": {
-   "value": 4979.576194227337,
+   "value": 5804.961226570735,
    "kind": "derived",
-   "N": 13
+   "N": 20
   }
  }
 }

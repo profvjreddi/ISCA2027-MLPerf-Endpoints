@@ -1,11 +1,11 @@
 {
  "manifest": {
-  "generated_utc": "2026-12-10T14:55:09+00:00",
+  "generated_utc": "2026-12-10T21:37:49+00:00",
   "script": "artifact/analyses/suites_state/analysis.py",
   "script_sha256": "45dbfeef0c752aa3494979ef42ea268d2805c81c618b4ed52f2b917f53ec4a94",
   "prereg": "artifact/analyses/suites_state/PREREG.md",
   "prereg_sha256": "66004062168caecd3351a2d4c3c822cc7156a34d95348877194863fafda239a9",
-  "code_sha": "92018b181d9e04edddc5d2c14a83547e34b82a19",
+  "code_sha": "5b7c830319b9cb4758ac5346d434ef639667a17d",
   "dirty": true,
   "command": "cd artifact/analyses/suites_state && /usr/local/bin/python3 analysis.py",
   "python": "3.14.3",
@@ -54,11 +54,11 @@
    }
   },
   "derived_inputs": {
-   "artifact/analyses/corpus/results.json": "2d3c1aef8dd0ea17a506248f1b597c2a3ee6ce23d53f0c3023502cfcb3d15b51",
-   "artifact/analyses/lesson1/results.json": "9211c8c875860c5035e5c501b83632df06f64ecf35ec804f5c1b36e74f3d6a87",
-   "artifact/analyses/endpoints/results.json": "a816120fd37d9c2086f166b588c7767da32d78a8c2d03fc41d0d7bd9cdd67ad9",
-   "artifact/analyses/session_workload/results.json": "0d541021b900d315f0a5a27e5864a24e6c91217682060c562c10899a338c3e04",
-   "artifact/analyses/findings-work/results.json": "3c8787a9c6b6f4469b368f86fd3ecd1d1f5c6138d82afb736dbe40dd8d83fe52"
+   "artifact/analyses/corpus/results.json": "72d241284a3fcd025809aa7cde00cf596e0e5c4938eef8a95034ad2c3c891d72",
+   "artifact/analyses/lesson1/results.json": "1032eedc4e878b7b2b0341184915721950b457830f94bd97fa7cf2d9b2096359",
+   "artifact/analyses/endpoints/results.json": "ba802d9fed787ff4a60fea5bd3302890e573b33ac8b281dae8791ef546e17071",
+   "artifact/analyses/session_workload/results.json": "00e3fc73ec7379cf73af8c15b8e51a31d7d82fed951bb4e7438bb5a2555a3f6b",
+   "artifact/analyses/findings-work/results.json": "51dab2a51c88f888b5e381c31632e3e7eb58318c20cf8d4fbbc83a484d346f6d"
   }
  },
  "results": {
@@ -315,8 +315,8 @@
      },
      "v1.0": {
       "predictive": 0,
-      "generative": 2,
-      "stateful": 12
+      "generative": 3,
+      "stateful": 18
      }
     }
    },
@@ -768,7 +768,7 @@
      "stateful": {
       "round": "v1.0",
       "date": "2026-11",
-      "results_in_round": 12
+      "results_in_round": 18
      }
     }
    },
@@ -809,7 +809,7 @@
       "suite": "endpoints",
       "round": "v1.0",
       "date": "2026-11",
-      "results_in_round": 12
+      "results_in_round": 18
      },
      {
       "suite": "training",
@@ -1262,11 +1262,11 @@
     "endpoints_sessions": {
      "assistant_turns_per_session_mean": 33.28384991843393,
      "context_tokens_at_turn_median_of_point_medians": {
-      "552B MoE": 51671.0,
+      "552B MoE": 52296.5,
       "35B MoE (3B active)": 58870.0
      },
      "context_tokens_per_turn_point_mean_range": [
-      60513.7,
+      59566.0,
       80250.5
      ],
      "context_tokens_single_turn_range": [
@@ -1278,13 +1278,13 @@
       207.4225645595622
      ],
      "output_tokens_per_turn_median_of_point_medians": {
-      "552B MoE": 169.0,
+      "552B MoE": 151.0,
       "largest MoE": 120.0,
       "35B MoE (3B active)": 104.0
      },
-     "curves_measuring_context": 2,
-     "points_measuring_context": 16,
-     "multiturn_curves": 12,
+     "curves_measuring_context": 7,
+     "points_measuring_context": 51,
+     "multiturn_curves": 18,
      "keys": [
       "session_workload mean_assistant_turns_per_session",
       "session_workload input_tokens_per_turn_windowed",
@@ -1295,8 +1295,8 @@
     },
     "context_over_gen2_max_input": {
      "552B MoE": {
-      "over_llama2_70b_max_input": 50.4599609375,
-      "over_largest_llm_max_input": 2.58355
+      "over_llama2_70b_max_input": 51.07080078125,
+      "over_largest_llm_max_input": 2.614825
      },
      "35B MoE (3B active)": {
       "over_llama2_70b_max_input": 57.490234375,

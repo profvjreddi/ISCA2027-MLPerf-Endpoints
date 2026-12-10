@@ -5,7 +5,7 @@
   "code_git_sha": null,
   "code_git_note": "folder is not a git repository; script_sha256 identifies the code",
   "command": "/usr/local/bin/python3 analysis.py",
-  "run_utc": "2026-12-10T14:54:46+00:00",
+  "run_utc": "2026-12-10T21:37:27+00:00",
   "python": "3.14.3",
   "pandas": "3.0.5",
   "numpy": "2.5.3",
@@ -50,8 +50,8 @@
    },
    "endpoints_v1.0_desc_and_config": {
     "path": "endpoints/endpoints_results_v1.0/**/{system_desc,serving_config}.json",
-    "n_files": 145,
-    "sha256_of_sorted_path_and_file_hashes": "cb065a800cef7e67bd52e1e5ceb8f6a806acf184b1db08df66ea8f5c6cf067b2"
+    "n_files": 200,
+    "sha256_of_sorted_path_and_file_hashes": "f79aafaa505781ea998427e1cd620bbcd196779fd618f9fd173d6e3aa468e92b"
    }
   }
  },
@@ -2851,48 +2851,49 @@
    "source": "inference/inference_v5.0|v5.1|v6.0_summary_results.json; inference/inference_v6.1.csv"
   },
   "ep_v10_system_desc_files": {
-   "value": 138,
+   "value": 193,
    "kind": "count",
    "source": "endpoints/endpoints_results_v1.0/**/system_desc.json",
    "note": "one system description per submitted point"
   },
   "ep_v10_weight_precision_values": {
    "value": {
-    "<none>": 55,
+    "<none>": 100,
     "INT8": 7,
     "fp8/mxfp4": 10,
+    "mxfp4": 10,
     "mxfp8": 20,
     "nvfp4": 37,
     "unspecified": 9
    },
    "kind": "count",
-   "n": 138,
+   "n": 193,
    "source": "endpoints/endpoints_results_v1.0/**/system_desc.json",
    "note": "weights.weight_dtype, else model_precision; raw strings (free text); <none> = neither present"
   },
   "ep_v10_weight_precision_distinct": {
-   "value": 5,
+   "value": 6,
    "kind": "count",
-   "n": 138,
+   "n": 193,
    "source": "endpoints/endpoints_results_v1.0/**/system_desc.json"
   },
   "ep_v10_desc_no_precision": {
-   "value": 64,
+   "value": 109,
    "kind": "count",
-   "n": 138,
+   "n": 193,
    "source": "endpoints/endpoints_results_v1.0/**/system_desc.json",
    "note": "neither field present, or the value 'unspecified'"
   },
   "ep_v10_submissions": {
-   "value": 14,
+   "value": 21,
    "kind": "count",
    "source": "endpoints/endpoints_results_v1.0/**/system_desc.json",
    "note": "distinct <round>/<submitter>/<submission> directories holding a system description"
   },
   "ep_v10_submissions_no_precision": {
-   "value": 7,
+   "value": 13,
    "kind": "count",
-   "n": 14,
+   "n": 21,
    "source": "endpoints/endpoints_results_v1.0/**/system_desc.json",
    "note": "submissions none of whose system descriptions state a weight precision"
   },

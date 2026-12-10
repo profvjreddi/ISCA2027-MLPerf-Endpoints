@@ -5,7 +5,7 @@
   "code_git_sha": null,
   "code_git_note": "folder is not a git repository; script_sha256 identifies the code",
   "command": "/usr/local/bin/python3 analysis.py",
-  "run_utc": "2026-12-10T14:54:50+00:00",
+  "run_utc": "2026-12-10T21:37:31+00:00",
   "python": "3.14.3",
   "pandas": "3.0.5",
   "numpy": "2.5.3",
@@ -30,11 +30,11 @@
    },
    "endpoints_v1.0_public": {
     "path": "endpoints/mlperf_endpoints_v1.0_public.csv",
-    "sha256": "7d2663ed8598a2589ecbc1640114d55308d6d2d1f37a2d57bf5a86dec833b358"
+    "sha256": "8a3975447d9fca570b3856a99e2859685559a418e54a323a90cb21ccf9846b9c"
    },
    "endpoints_v1.0_system_power": {
     "path": "endpoints/endpoints_v1.0_system_power.json",
-    "sha256": "6f626c35cc13bce078e732e4dca0b06cb2437d684c0fc3ff196ce543f7deed13"
+    "sha256": "d90bfd87fb19259f6192f008a31537914793bf5c7aa542a07f14ce93abfb1d5f"
    }
   }
  },
@@ -2320,11 +2320,11 @@
   },
   "ep_power_descriptors": {
    "value": {
-    "files": 14,
-    "distinct_systems": 8,
+    "files": 21,
+    "distinct_systems": 13,
     "methods": {
-     "component_sum": 8,
-     "node_scaling": 6
+     "component_sum": 14,
+     "node_scaling": 7
     },
     "measured": 0
    },
@@ -2347,13 +2347,13 @@
   },
   "ep_curves": {
    "value": {
-    "curves": 14,
-    "points": 137,
+    "curves": 21,
+    "points": 190,
     "points_per_curve_min": 7,
     "points_per_curve_max": 16,
-    "concurrency_span_min": 24.0,
+    "concurrency_span_min": 16.0,
     "concurrency_span_max": 1325.176,
-    "curves_with_one_power_method": 14
+    "curves_with_one_power_method": 21
    },
    "kind": "count",
    "filter": "curve = (submission_package, system); span = max/min concurrency on a curve",
@@ -2369,8 +2369,8 @@
   },
   "ep_power_files": {
    "value": {
-    "power_files_total": 15,
-    "system_level_under_results": 14,
+    "power_files_total": 25,
+    "system_level_under_results": 21,
     "inside_point_directories": 0
    },
    "kind": "count",
@@ -2381,7 +2381,8 @@
   "ep_cohort_month": {
    "value": [
     "2026-11-C0",
-    "2026-11-C1"
+    "2026-11-C1",
+    "2026-12-C0"
    ],
    "kind": "metadata",
    "source": "endpoints/mlperf_endpoints_v1.0_public.csv",

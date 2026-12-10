@@ -4,11 +4,11 @@
   "script_sha256": "b9a0a98e823b1fe605dd791aeda4f5b86778b449f029cdc526acf3358ff4a8c2",
   "code_git_note": "script_sha256 identifies the code",
   "command": "/usr/local/bin/python3 analysis.py",
-  "run_utc": "2026-12-10T14:55:09+00:00",
+  "run_utc": "2026-12-10T21:37:49+00:00",
   "python": "3.14.3",
   "inputs": {
-   "artifact/analyses/endpoints/results.json": "a816120fd37d9c2086f166b588c7767da32d78a8c2d03fc41d0d7bd9cdd67ad9",
-   "artifact/analyses/interactivity/results.json": "476bcba403ccef9e19432329d60bf837dfdeafdf029ee5effab42a77d3574216"
+   "artifact/analyses/endpoints/results.json": "ba802d9fed787ff4a60fea5bd3302890e573b33ac8b281dae8791ef546e17071",
+   "artifact/analyses/interactivity/results.json": "66c76b11c3ede109f2912e847719e31f398f945ac4868b1b78e14f5fdfb4d956"
   }
  },
  "results": {
@@ -16,8 +16,8 @@
    "value": [
     {
      "model": "Qwen3.6-35B-A3B",
-     "a": "Sub-A | Acc-1 | 35B MoE (3B active) | C0",
-     "b": "Sub-B | Acc-1 | 35B MoE (3B active) | C0",
+     "a": "Sub-A | Acc-1 | 35B MoE (3B active) | 11-C0",
+     "b": "Sub-C | Acc-1 | 35B MoE (3B active) | 11-C0",
      "same_accelerator_class": true,
      "accelerators": [
       4,
@@ -39,8 +39,8 @@
     },
     {
      "model": "Qwen3.6-35B-A3B",
-     "a": "Sub-A | Acc-2 | 35B MoE (3B active) | C1",
-     "b": "Sub-B | Acc-1 | 35B MoE (3B active) | C0",
+     "a": "Sub-A | Acc-2 | 35B MoE (3B active) | 11-C1",
+     "b": "Sub-C | Acc-1 | 35B MoE (3B active) | 11-C0",
      "same_accelerator_class": false,
      "accelerators": [
       4,
@@ -60,29 +60,8 @@
     },
     {
      "model": "DeepSeek-V4.1-Flash",
-     "a": "Sub-A | Acc-1 | 552B MoE | C0",
-     "b": "Sub-B | Acc-1 | 552B MoE | C0",
-     "same_accelerator_class": true,
-     "accelerators": [
-      4,
-      4
-     ],
-     "shared_range": [
-      30.65613348827022,
-      270.44620520277834
-     ],
-     "crosses": false,
-     "flip_rates": [],
-     "n_grid": 16,
-     "rel_gap_min": 0.007272319443080599,
-     "rel_gap_max": 0.7919650306393162,
-     "a_leads_at_low_rate": true,
-     "a_leads_at_high_rate": true
-    },
-    {
-     "model": "DeepSeek-V4.1-Flash",
-     "a": "Sub-A | Acc-1 | 552B MoE | C0",
-     "b": "Sub-D | Acc-3 | 552B MoE | C1",
+     "a": "Sub-A | Acc-1 | 552B MoE | 11-C0",
+     "b": "Sub-B | Acc-3 | 552B MoE | 11-C1",
      "same_accelerator_class": false,
      "accelerators": [
       4,
@@ -102,29 +81,134 @@
     },
     {
      "model": "DeepSeek-V4.1-Flash",
-     "a": "Sub-A | Acc-2 | 552B MoE | C1",
-     "b": "Sub-B | Acc-1 | 552B MoE | C0",
+     "a": "Sub-A | Acc-1 | 552B MoE | 11-C0",
+     "b": "Sub-B | Acc-3 | 552B MoE | 12-C0 | pkg 1",
      "same_accelerator_class": false,
      "accelerators": [
       4,
-      4
+      8
      ],
      "shared_range": [
-      38.55530065373129,
-      270.44620520277834
+      30.65613348827022,
+      129.70485780347116
      ],
      "crosses": false,
      "flip_rates": [],
-     "n_grid": 14,
-     "rel_gap_min": 0.5202113887324145,
-     "rel_gap_max": 4.072713112093054,
+     "n_grid": 9,
+     "rel_gap_min": 2.7790413205922793,
+     "rel_gap_max": 9.807191170851722,
      "a_leads_at_low_rate": true,
      "a_leads_at_high_rate": true
     },
     {
      "model": "DeepSeek-V4.1-Flash",
-     "a": "Sub-A | Acc-2 | 552B MoE | C1",
-     "b": "Sub-D | Acc-3 | 552B MoE | C1",
+     "a": "Sub-A | Acc-1 | 552B MoE | 11-C0",
+     "b": "Sub-B | Acc-3 | 552B MoE | 12-C0 | pkg 2",
+     "same_accelerator_class": false,
+     "accelerators": [
+      4,
+      8
+     ],
+     "shared_range": [
+      30.65613348827022,
+      94.64719610836976
+     ],
+     "crosses": false,
+     "flip_rates": [],
+     "n_grid": 7,
+     "rel_gap_min": 6.574056684362885,
+     "rel_gap_max": 13.298562083374142,
+     "a_leads_at_low_rate": true,
+     "a_leads_at_high_rate": true
+    },
+    {
+     "model": "DeepSeek-V4.1-Flash",
+     "a": "Sub-A | Acc-1 | 552B MoE | 11-C0",
+     "b": "Sub-B | Acc-4 | 552B MoE | 12-C0 | pkg 2",
+     "same_accelerator_class": false,
+     "accelerators": [
+      4,
+      8
+     ],
+     "shared_range": [
+      30.65613348827022,
+      94.13281723728657
+     ],
+     "crosses": false,
+     "flip_rates": [],
+     "n_grid": 7,
+     "rel_gap_min": 6.7564684696422015,
+     "rel_gap_max": 12.774637779237553,
+     "a_leads_at_low_rate": true,
+     "a_leads_at_high_rate": true
+    },
+    {
+     "model": "DeepSeek-V4.1-Flash",
+     "a": "Sub-A | Acc-1 | 552B MoE | 11-C0",
+     "b": "Sub-B | Acc-4 | 552B MoE | 12-C0 | pkg 3",
+     "same_accelerator_class": false,
+     "accelerators": [
+      4,
+      8
+     ],
+     "shared_range": [
+      30.65613348827022,
+      86.09037968573946
+     ],
+     "crosses": false,
+     "flip_rates": [],
+     "n_grid": 7,
+     "rel_gap_min": 8.432745635948631,
+     "rel_gap_max": 14.327406333425005,
+     "a_leads_at_low_rate": true,
+     "a_leads_at_high_rate": true
+    },
+    {
+     "model": "DeepSeek-V4.1-Flash",
+     "a": "Sub-A | Acc-1 | 552B MoE | 11-C0",
+     "b": "Sub-B | Acc-4 | 552B MoE | 12-C0 | pkg 4",
+     "same_accelerator_class": false,
+     "accelerators": [
+      4,
+      8
+     ],
+     "shared_range": [
+      30.65613348827022,
+      59.6264639493452
+     ],
+     "crosses": false,
+     "flip_rates": [],
+     "n_grid": 5,
+     "rel_gap_min": 19.753641568505603,
+     "rel_gap_max": 28.316087425114112,
+     "a_leads_at_low_rate": true,
+     "a_leads_at_high_rate": true
+    },
+    {
+     "model": "DeepSeek-V4.1-Flash",
+     "a": "Sub-A | Acc-1 | 552B MoE | 11-C0",
+     "b": "Sub-C | Acc-1 | 552B MoE | 11-C0",
+     "same_accelerator_class": true,
+     "accelerators": [
+      4,
+      4
+     ],
+     "shared_range": [
+      30.65613348827022,
+      270.44620520277834
+     ],
+     "crosses": false,
+     "flip_rates": [],
+     "n_grid": 16,
+     "rel_gap_min": 0.007272319443080599,
+     "rel_gap_max": 0.7919650306393162,
+     "a_leads_at_low_rate": true,
+     "a_leads_at_high_rate": true
+    },
+    {
+     "model": "DeepSeek-V4.1-Flash",
+     "a": "Sub-A | Acc-2 | 552B MoE | 11-C1",
+     "b": "Sub-B | Acc-3 | 552B MoE | 11-C1",
      "same_accelerator_class": false,
      "accelerators": [
       4,
@@ -144,12 +228,285 @@
     },
     {
      "model": "DeepSeek-V4.1-Flash",
-     "a": "Sub-B | Acc-1 | 552B MoE | C0",
-     "b": "Sub-D | Acc-3 | 552B MoE | C1",
+     "a": "Sub-A | Acc-2 | 552B MoE | 11-C1",
+     "b": "Sub-B | Acc-3 | 552B MoE | 12-C0 | pkg 1",
      "same_accelerator_class": false,
      "accelerators": [
       4,
       8
+     ],
+     "shared_range": [
+      38.55530065373129,
+      129.70485780347116
+     ],
+     "crosses": false,
+     "flip_rates": [],
+     "n_grid": 7,
+     "rel_gap_min": 13.225727719221757,
+     "rel_gap_max": 19.236224149080744,
+     "a_leads_at_low_rate": true,
+     "a_leads_at_high_rate": true
+    },
+    {
+     "model": "DeepSeek-V4.1-Flash",
+     "a": "Sub-A | Acc-2 | 552B MoE | 11-C1",
+     "b": "Sub-B | Acc-3 | 552B MoE | 12-C0 | pkg 2",
+     "same_accelerator_class": false,
+     "accelerators": [
+      4,
+      8
+     ],
+     "shared_range": [
+      38.55530065373129,
+      94.64719610836976
+     ],
+     "crosses": false,
+     "flip_rates": [],
+     "n_grid": 7,
+     "rel_gap_min": 18.538109927299736,
+     "rel_gap_max": 28.32749081402747,
+     "a_leads_at_low_rate": true,
+     "a_leads_at_high_rate": true
+    },
+    {
+     "model": "DeepSeek-V4.1-Flash",
+     "a": "Sub-A | Acc-2 | 552B MoE | 11-C1",
+     "b": "Sub-B | Acc-4 | 552B MoE | 12-C0 | pkg 2",
+     "same_accelerator_class": false,
+     "accelerators": [
+      4,
+      8
+     ],
+     "shared_range": [
+      38.55530065373129,
+      94.13281723728657
+     ],
+     "crosses": false,
+     "flip_rates": [],
+     "n_grid": 7,
+     "rel_gap_min": 18.451763564720068,
+     "rel_gap_max": 28.686305900222223,
+     "a_leads_at_low_rate": true,
+     "a_leads_at_high_rate": true
+    },
+    {
+     "model": "DeepSeek-V4.1-Flash",
+     "a": "Sub-A | Acc-2 | 552B MoE | 11-C1",
+     "b": "Sub-B | Acc-4 | 552B MoE | 12-C0 | pkg 3",
+     "same_accelerator_class": false,
+     "accelerators": [
+      4,
+      8
+     ],
+     "shared_range": [
+      38.55530065373129,
+      86.09037968573946
+     ],
+     "crosses": false,
+     "flip_rates": [],
+     "n_grid": 5,
+     "rel_gap_min": 22.1326695055862,
+     "rel_gap_max": 31.02562394323742,
+     "a_leads_at_low_rate": true,
+     "a_leads_at_high_rate": true
+    },
+    {
+     "model": "DeepSeek-V4.1-Flash",
+     "a": "Sub-A | Acc-2 | 552B MoE | 11-C1",
+     "b": "Sub-B | Acc-4 | 552B MoE | 12-C0 | pkg 4",
+     "same_accelerator_class": false,
+     "accelerators": [
+      4,
+      8
+     ],
+     "shared_range": [
+      38.55530065373129,
+      59.6264639493452
+     ],
+     "crosses": false,
+     "flip_rates": [],
+     "n_grid": 5,
+     "rel_gap_min": 39.77958942751203,
+     "rel_gap_max": 53.89371909222018,
+     "a_leads_at_low_rate": true,
+     "a_leads_at_high_rate": true
+    },
+    {
+     "model": "DeepSeek-V4.1-Flash",
+     "a": "Sub-A | Acc-2 | 552B MoE | 11-C1",
+     "b": "Sub-C | Acc-1 | 552B MoE | 11-C0",
+     "same_accelerator_class": false,
+     "accelerators": [
+      4,
+      4
+     ],
+     "shared_range": [
+      38.55530065373129,
+      270.44620520277834
+     ],
+     "crosses": false,
+     "flip_rates": [],
+     "n_grid": 14,
+     "rel_gap_min": 0.5202113887324145,
+     "rel_gap_max": 4.072713112093054,
+     "a_leads_at_low_rate": true,
+     "a_leads_at_high_rate": true
+    },
+    {
+     "model": "DeepSeek-V4.1-Flash",
+     "a": "Sub-A | Acc-2 | 552B MoE | 12-C0",
+     "b": "Sub-B | Acc-3 | 552B MoE | 11-C1",
+     "same_accelerator_class": false,
+     "accelerators": [
+      24,
+      8
+     ],
+     "shared_range": [
+      40.59669287586696,
+      83.97483389221095
+     ],
+     "crosses": false,
+     "flip_rates": [],
+     "n_grid": 4,
+     "rel_gap_min": 193.0500666127918,
+     "rel_gap_max": 243.51610039073728,
+     "a_leads_at_low_rate": true,
+     "a_leads_at_high_rate": true
+    },
+    {
+     "model": "DeepSeek-V4.1-Flash",
+     "a": "Sub-A | Acc-2 | 552B MoE | 12-C0",
+     "b": "Sub-B | Acc-3 | 552B MoE | 12-C0 | pkg 1",
+     "same_accelerator_class": false,
+     "accelerators": [
+      24,
+      8
+     ],
+     "shared_range": [
+      40.59669287586696,
+      129.70485780347116
+     ],
+     "crosses": false,
+     "flip_rates": [],
+     "n_grid": 6,
+     "rel_gap_min": 99.67868196693968,
+     "rel_gap_max": 147.83018699618853,
+     "a_leads_at_low_rate": true,
+     "a_leads_at_high_rate": true
+    },
+    {
+     "model": "DeepSeek-V4.1-Flash",
+     "a": "Sub-A | Acc-2 | 552B MoE | 12-C0",
+     "b": "Sub-B | Acc-3 | 552B MoE | 12-C0 | pkg 2",
+     "same_accelerator_class": false,
+     "accelerators": [
+      24,
+      8
+     ],
+     "shared_range": [
+      40.59669287586696,
+      94.64719610836976
+     ],
+     "crosses": false,
+     "flip_rates": [],
+     "n_grid": 5,
+     "rel_gap_min": 117.12614777918209,
+     "rel_gap_max": 218.98748016019485,
+     "a_leads_at_low_rate": true,
+     "a_leads_at_high_rate": true
+    },
+    {
+     "model": "DeepSeek-V4.1-Flash",
+     "a": "Sub-A | Acc-2 | 552B MoE | 12-C0",
+     "b": "Sub-B | Acc-4 | 552B MoE | 12-C0 | pkg 2",
+     "same_accelerator_class": false,
+     "accelerators": [
+      24,
+      8
+     ],
+     "shared_range": [
+      40.59669287586696,
+      94.13281723728657
+     ],
+     "crosses": false,
+     "flip_rates": [],
+     "n_grid": 5,
+     "rel_gap_min": 116.6041032608416,
+     "rel_gap_max": 221.67897624337465,
+     "a_leads_at_low_rate": true,
+     "a_leads_at_high_rate": true
+    },
+    {
+     "model": "DeepSeek-V4.1-Flash",
+     "a": "Sub-A | Acc-2 | 552B MoE | 12-C0",
+     "b": "Sub-B | Acc-4 | 552B MoE | 12-C0 | pkg 3",
+     "same_accelerator_class": false,
+     "accelerators": [
+      24,
+      8
+     ],
+     "shared_range": [
+      40.59669287586696,
+      86.09037968573946
+     ],
+     "crosses": false,
+     "flip_rates": [],
+     "n_grid": 4,
+     "rel_gap_min": 172.51970907372842,
+     "rel_gap_max": 239.2263581465699,
+     "a_leads_at_low_rate": true,
+     "a_leads_at_high_rate": true
+    },
+    {
+     "model": "DeepSeek-V4.1-Flash",
+     "a": "Sub-A | Acc-2 | 552B MoE | 12-C0",
+     "b": "Sub-B | Acc-4 | 552B MoE | 12-C0 | pkg 4",
+     "same_accelerator_class": false,
+     "accelerators": [
+      24,
+      8
+     ],
+     "shared_range": [
+      40.59669287586696,
+      59.6264639493452
+     ],
+     "crosses": false,
+     "flip_rates": [],
+     "n_grid": 3,
+     "rel_gap_min": 296.81873188219043,
+     "rel_gap_max": 348.21343465898394,
+     "a_leads_at_low_rate": true,
+     "a_leads_at_high_rate": true
+    },
+    {
+     "model": "DeepSeek-V4.1-Flash",
+     "a": "Sub-A | Acc-2 | 552B MoE | 12-C0",
+     "b": "Sub-C | Acc-1 | 552B MoE | 11-C0",
+     "same_accelerator_class": false,
+     "accelerators": [
+      24,
+      4
+     ],
+     "shared_range": [
+      40.59669287586696,
+      270.44620520277834
+     ],
+     "crosses": false,
+     "flip_rates": [],
+     "n_grid": 12,
+     "rel_gap_min": 10.40320782431602,
+     "rel_gap_max": 92.11383481234522,
+     "a_leads_at_low_rate": true,
+     "a_leads_at_high_rate": true
+    },
+    {
+     "model": "DeepSeek-V4.1-Flash",
+     "a": "Sub-B | Acc-3 | 552B MoE | 11-C1",
+     "b": "Sub-C | Acc-1 | 552B MoE | 11-C0",
+     "same_accelerator_class": false,
+     "accelerators": [
+      8,
+      4
      ],
      "shared_range": [
       30.19936345388733,
@@ -158,15 +515,120 @@
      "crosses": false,
      "flip_rates": [],
      "n_grid": 7,
-     "rel_gap_min": 8.155305364251184,
-     "rel_gap_max": 18.331683175042148,
-     "a_leads_at_low_rate": true,
-     "a_leads_at_high_rate": true
+     "rel_gap_min": -0.9482714468809921,
+     "rel_gap_max": -0.8907737142329833,
+     "a_leads_at_low_rate": false,
+     "a_leads_at_high_rate": false
+    },
+    {
+     "model": "DeepSeek-V4.1-Flash",
+     "a": "Sub-B | Acc-3 | 552B MoE | 12-C0 | pkg 1",
+     "b": "Sub-C | Acc-1 | 552B MoE | 11-C0",
+     "same_accelerator_class": false,
+     "accelerators": [
+      8,
+      4
+     ],
+     "shared_range": [
+      30.19936345388733,
+      129.70485780347116
+     ],
+     "crosses": false,
+     "flip_rates": [],
+     "n_grid": 9,
+     "rel_gap_min": -0.9067961042310593,
+     "rel_gap_max": -0.7235930075971417,
+     "a_leads_at_low_rate": false,
+     "a_leads_at_high_rate": false
+    },
+    {
+     "model": "DeepSeek-V4.1-Flash",
+     "a": "Sub-B | Acc-3 | 552B MoE | 12-C0 | pkg 2",
+     "b": "Sub-C | Acc-1 | 552B MoE | 11-C0",
+     "same_accelerator_class": false,
+     "accelerators": [
+      8,
+      4
+     ],
+     "shared_range": [
+      30.19936345388733,
+      94.64719610836976
+     ],
+     "crosses": false,
+     "flip_rates": [],
+     "n_grid": 7,
+     "rel_gap_min": -0.9295542926925288,
+     "rel_gap_max": -0.8615402504861451,
+     "a_leads_at_low_rate": false,
+     "a_leads_at_high_rate": false
+    },
+    {
+     "model": "DeepSeek-V4.1-Flash",
+     "a": "Sub-B | Acc-4 | 552B MoE | 12-C0 | pkg 2",
+     "b": "Sub-C | Acc-1 | 552B MoE | 11-C0",
+     "same_accelerator_class": false,
+     "accelerators": [
+      8,
+      4
+     ],
+     "shared_range": [
+      30.19936345388733,
+      94.13281723728657
+     ],
+     "crosses": false,
+     "flip_rates": [],
+     "n_grid": 7,
+     "rel_gap_min": -0.92687485975411,
+     "rel_gap_max": -0.8647964604735898,
+     "a_leads_at_low_rate": false,
+     "a_leads_at_high_rate": false
+    },
+    {
+     "model": "DeepSeek-V4.1-Flash",
+     "a": "Sub-B | Acc-4 | 552B MoE | 12-C0 | pkg 3",
+     "b": "Sub-C | Acc-1 | 552B MoE | 11-C0",
+     "same_accelerator_class": false,
+     "accelerators": [
+      8,
+      4
+     ],
+     "shared_range": [
+      30.19936345388733,
+      86.09037968573946
+     ],
+     "crosses": false,
+     "flip_rates": [],
+     "n_grid": 7,
+     "rel_gap_min": -0.9342829244862852,
+     "rel_gap_max": -0.875747965181274,
+     "a_leads_at_low_rate": false,
+     "a_leads_at_high_rate": false
+    },
+    {
+     "model": "DeepSeek-V4.1-Flash",
+     "a": "Sub-B | Acc-4 | 552B MoE | 12-C0 | pkg 4",
+     "b": "Sub-C | Acc-1 | 552B MoE | 11-C0",
+     "same_accelerator_class": false,
+     "accelerators": [
+      8,
+      4
+     ],
+     "shared_range": [
+      30.19936345388733,
+      59.6264639493452
+     ],
+     "crosses": false,
+     "flip_rates": [],
+     "n_grid": 5,
+     "rel_gap_min": -0.9656409702687616,
+     "rel_gap_max": -0.9485435829753188,
+     "a_leads_at_low_rate": false,
+     "a_leads_at_high_rate": false
     },
     {
      "model": "Kimi K3",
-     "a": "Sub-A | Acc-1 | largest MoE | C0",
-     "b": "Sub-B | Acc-1 | largest MoE | C0",
+     "a": "Sub-A | Acc-1 | largest MoE | 11-C0",
+     "b": "Sub-C | Acc-1 | largest MoE | 11-C0",
      "same_accelerator_class": true,
      "accelerators": [
       48,
@@ -186,8 +648,8 @@
     },
     {
      "model": "Kimi K3",
-     "a": "Sub-A | Acc-1 | largest MoE | C0",
-     "b": "Sub-E | Acc-1 | largest MoE | C1",
+     "a": "Sub-A | Acc-1 | largest MoE | 11-C0",
+     "b": "Sub-E | Acc-1 | largest MoE | 11-C1",
      "same_accelerator_class": true,
      "accelerators": [
       48,
@@ -213,8 +675,8 @@
     },
     {
      "model": "Kimi K3",
-     "a": "Sub-A | Acc-2 | largest MoE | C0",
-     "b": "Sub-B | Acc-1 | largest MoE | C0",
+     "a": "Sub-A | Acc-2 | largest MoE | 11-C0",
+     "b": "Sub-C | Acc-1 | largest MoE | 11-C0",
      "same_accelerator_class": false,
      "accelerators": [
       48,
@@ -234,8 +696,8 @@
     },
     {
      "model": "Kimi K3",
-     "a": "Sub-A | Acc-2 | largest MoE | C0",
-     "b": "Sub-E | Acc-1 | largest MoE | C1",
+     "a": "Sub-A | Acc-2 | largest MoE | 11-C0",
+     "b": "Sub-E | Acc-1 | largest MoE | 11-C1",
      "same_accelerator_class": false,
      "accelerators": [
       48,
@@ -255,8 +717,8 @@
     },
     {
      "model": "Kimi K3",
-     "a": "Sub-B | Acc-1 | largest MoE | C0",
-     "b": "Sub-E | Acc-1 | largest MoE | C1",
+     "a": "Sub-C | Acc-1 | largest MoE | 11-C0",
+     "b": "Sub-E | Acc-1 | largest MoE | 11-C1",
      "same_accelerator_class": true,
      "accelerators": [
       32,
@@ -285,18 +747,18 @@
     }
    ],
    "kind": "derived",
-   "N": 12,
+   "N": 34,
    "filter": "v1.0 multi-turn accelerator curves (interactivity fig_series, CPU excluded); pairs on the same model from different submitters",
    "note": "rel_gap = f_a/f_b - 1 on the shared range; a and b are curve ids 'Sub | Acc | model label | cohort'"
   },
   "n_pairs": {
-   "value": 12,
+   "value": 34,
    "kind": "count"
   },
   "n_pairs_crossing": {
    "value": 3,
    "kind": "count",
-   "N": 12
+   "N": 34
   },
   "n_pairs_crossing_same_accelerator_class": {
    "value": 3,

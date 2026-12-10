@@ -5,7 +5,7 @@
   "code_git_sha": null,
   "code_git_note": "folder is not a git repository; script_sha256 identifies the code",
   "command": "/usr/local/bin/python3 analysis.py",
-  "run_utc": "2026-12-10T14:52:41+00:00",
+  "run_utc": "2026-12-10T21:35:34+00:00",
   "python": "3.14.3",
   "pandas": "3.0.5",
   "numpy": "2.5.3",
@@ -47,7 +47,7 @@
    },
    "endpoints_all": {
     "path": "endpoints/mlperf_endpoints_all_versions.csv",
-    "sha256": "3769fc887795516b2047c5b672bacf67801b175849597a89e96e71afc7bf046b"
+    "sha256": "e9afc6c44b2c17cd97780bbdfc639927b5490e939ca8a9570e218084832a10ce"
    },
    "endpoints_v07": {
     "path": "endpoints/mlperf_endpoints_v0.7_public.csv",
@@ -55,11 +55,11 @@
    },
    "endpoints_v10": {
     "path": "endpoints/mlperf_endpoints_v1.0_public.csv",
-    "sha256": "7d2663ed8598a2589ecbc1640114d55308d6d2d1f37a2d57bf5a86dec833b358"
+    "sha256": "8a3975447d9fca570b3856a99e2859685559a418e54a323a90cb21ccf9846b9c"
    },
    "endpoints_power": {
     "path": "endpoints/endpoints_v1.0_system_power.json",
-    "sha256": "6f626c35cc13bce078e732e4dca0b06cb2437d684c0fc3ff196ce543f7deed13"
+    "sha256": "d90bfd87fb19259f6192f008a31537914793bf5c7aa542a07f14ce93abfb1d5f"
    },
    "endpoints_rules": {
     "path": "endpoints/endpoints_policies_endpoints_rules.md",
@@ -449,7 +449,7 @@
   },
   "ep_all": {
    "value": {
-    "points": 237,
+    "points": 290,
     "releases": [
      "v0.7",
      "v1.0"
@@ -469,12 +469,13 @@
   },
   "ep_v10": {
    "value": {
-    "points": 137,
-    "curves": 14,
-    "submitters": 5,
+    "points": 190,
+    "curves": 21,
+    "submitters": 6,
     "cohorts": [
      "2026-11-C0",
-     "2026-11-C1"
+     "2026-11-C1",
+     "2026-12-C0"
     ]
    },
    "kind": "count",
@@ -484,8 +485,8 @@
   },
   "ep_total": {
    "value": {
-    "points": 237,
-    "curves": 24
+    "points": 290,
+    "curves": 31
    },
    "kind": "count",
    "note": "v0.7 + v1.0",
@@ -493,23 +494,23 @@
   },
   "ep_multiturn_points": {
    "value": {
-    "by_tool_calls": 119,
-    "by_dataset": 119,
-    "curves": 12
+    "by_tool_calls": 164,
+    "by_dataset": 164,
+    "curves": 18
    },
    "kind": "count",
-   "n": 137,
+   "n": 190,
    "filter": "tool_calls_count > 0 (cross-check: dataset not single-turn)",
    "source": "endpoints/mlperf_endpoints_v1.0_public.csv",
    "used_in": "intro"
   },
   "ep_isl_measured": {
    "value": {
-    "points": 16,
-    "of": 119,
-    "curves": 2,
-    "of_curves": 12,
-    "mean_min": 60513.73,
+    "points": 51,
+    "of": 164,
+    "curves": 7,
+    "of_curves": 18,
+    "mean_min": 59565.99,
     "mean_max": 80250.49
    },
    "kind": "measured",
@@ -519,21 +520,21 @@
   },
   "ep_multitray_points": {
    "value": {
-    "points": 64,
+    "points": 74,
     "max_total_accelerators": 72.0
    },
    "kind": "count",
-   "n": 137,
+   "n": 190,
    "filter": "nodes > 1 (a node is one accelerator tray)",
    "source": "endpoints/mlperf_endpoints_v1.0_public.csv",
    "used_in": "intro"
   },
   "ep_multitray_disaggregated": {
    "value": {
-    "multitray_disaggregated": 64,
-    "multitray": 64,
+    "multitray_disaggregated": 73,
+    "multitray": 74,
     "singletray_disaggregated": 0,
-    "singletray": 73
+    "singletray": 116
    },
    "kind": "count",
    "filter": "system_desc.json 'disaggregated' per point",
@@ -541,9 +542,9 @@
    "used_in": "intro"
   },
   "ep_loopback_points": {
-   "value": 62,
+   "value": 105,
    "kind": "count",
-   "n": 137,
+   "n": 190,
    "filter": "config.yaml endpoint_config.endpoints host is 127.0.0.1 or localhost",
    "source": "endpoints/endpoints_results_v1.0/",
    "used_in": "conclusion"
@@ -592,27 +593,28 @@
     "deepseek_min": 0.02373715616920446,
     "deepseek_max": 0.3323006292575899,
     "gptoss_values": [
+     0.3145924439635975,
      0.4623704888537665,
      0.46999974634025643,
      0.6062512952071674
     ]
    },
    "kind": "derived",
-   "n": 83,
+   "n": 91,
    "filter": "v0.7 + v1.0 curves of the two models that carry Inference bounds; best point meeting both Server p99 bounds over the curve's maximum system_tps (public CSVs)",
    "source": "endpoints/mlperf_endpoints_v0.7_public.csv; endpoints/mlperf_endpoints_v1.0_public.csv",
    "used_in": "abstract, intro"
   },
   "e1_server_fail_breakdown": {
    "value": {
-    "ttft_only": 35,
+    "ttft_only": 37,
     "tpot_only": 0,
-    "both": 3,
-    "n_points": 83,
-    "n_curves": 8
+    "both": 5,
+    "n_points": 91,
+    "n_curves": 9
    },
    "kind": "derived",
-   "n": 38,
+   "n": 42,
    "filter": "pooled over the v0.7 + v1.0 curves of both models that carry Inference bounds (deepseek-r1, Server 2000/80 ms; gpt-oss-120b, Server 3000/80 ms), each point tested against its own model's Server p99 bounds; n = failing points, n_points = all points on those curves",
    "source": "endpoints/mlperf_endpoints_v0.7_public.csv; endpoints/mlperf_endpoints_v1.0_public.csv",
    "note": "not cited in prose; the intro cites e1_server_fail_breakdown_reasoning"
@@ -633,21 +635,21 @@
   },
   "e1_server_fail_breakdown_120b": {
    "value": {
-    "ttft_only": 5,
+    "ttft_only": 7,
     "tpot_only": 0,
-    "both": 3,
-    "n_points": 29,
-    "n_curves": 3
+    "both": 5,
+    "n_points": 37,
+    "n_curves": 4
    },
    "kind": "derived",
-   "n": 8,
+   "n": 12,
    "filter": "v0.7 + v1.0 curves of the 120B MoE (gpt-oss-120b) only, Server p99 bounds 3000/80 ms",
    "source": "endpoints/mlperf_endpoints_v0.7_public.csv; endpoints/mlperf_endpoints_v1.0_public.csv"
   },
   "e2_spec_points": {
-   "value": 122,
+   "value": 167,
    "kind": "count",
-   "n": 137,
+   "n": 190,
    "filter": "point.yaml speculative_decoding is a non-empty mapping",
    "source": "endpoints/endpoints_results_v1.0/",
    "note": "declared configuration, not measured"
@@ -737,10 +739,10 @@
   },
   "e7_descriptors": {
    "value": {
-    "files": 14,
+    "files": 21,
     "methods": {
-     "component_sum": 8,
-     "node_scaling": 6
+     "component_sum": 14,
+     "node_scaling": 7
     },
     "measured_method": 0
    },
@@ -778,8 +780,8 @@
   },
   "e8_curves_top_vendor": {
    "value": {
-    "top": 13,
-    "curves": 14,
+    "top": 16,
+    "curves": 21,
     "cpu_only": 1
    },
    "kind": "count",
@@ -842,7 +844,7 @@
   "ep_repeated_points": {
    "value": 0,
    "kind": "count",
-   "n": 137,
+   "n": 190,
    "filter": "points sharing (curve, concurrency)",
    "note": "0 means every point is one run",
    "used_in": "conclusion"

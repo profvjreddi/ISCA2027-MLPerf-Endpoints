@@ -1,9 +1,9 @@
 {
  "manifest": {
   "script": "artifact/analyses/corpus/analysis.py",
-  "script_sha256": "01a97e9b69d64798921830551f9e513187b85a6ea9cd686024bb454a222b3ff6",
+  "script_sha256": "779c36d28e56f0cd95d139cb1d60e7329fed1281d0cbf7e9de42bd4a817d9a2c",
   "command": "/usr/local/bin/python3 analysis.py",
-  "run_utc": "2026-12-10T14:52:24+00:00",
+  "run_utc": "2026-12-10T21:35:27+00:00",
   "python": "Python 3.14.3",
   "pandas": "3.0.5",
   "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
@@ -54,7 +54,11 @@
    },
    "endpoints": {
     "path": "endpoints/mlperf_endpoints_all_versions.csv",
-    "sha256": "3769fc887795516b2047c5b672bacf67801b175849597a89e96e71afc7bf046b"
+    "sha256": "e9afc6c44b2c17cd97780bbdfc639927b5490e939ca8a9570e218084832a10ce"
+   },
+   "endpoints_v10_points": {
+    "path": "endpoints/mlperf_endpoints_v1.0_public.csv",
+    "sha256": "8a3975447d9fca570b3856a99e2859685559a418e54a323a90cb21ccf9846b9c"
    },
    "client": {
     "path": "client/mlperf_client_releases_v0.5_v2.0.json",
@@ -1438,19 +1442,20 @@
      ]
     },
     "v1.0": {
-     "points": 137,
-     "curves": 14,
-     "submitters": 5,
+     "points": 190,
+     "curves": 21,
+     "submitters": 6,
      "models": 5,
      "cohort_labels": [
       "2026-11-C0",
-      "2026-11-C1"
+      "2026-11-C1",
+      "2026-12-C0"
      ]
     }
    },
    "kind": "count",
    "source": "endpoints/mlperf_endpoints_all_versions.csv",
-   "note": "curve = (cohort, submitter, system, model); 'org' is one anonymous submitter"
+   "note": "curve = (cohort, submitter, system, model, v1.0 package); 'org' is one anonymous submitter"
   },
   "ep_model_map": {
    "value": {
@@ -1466,17 +1471,17 @@
    "source": "endpoints/mlperf_endpoints_all_versions.csv"
   },
   "ep_points_total": {
-   "value": 237,
+   "value": 290,
    "kind": "count",
    "source": "endpoints/mlperf_endpoints_all_versions.csv"
   },
   "ep_curves_total": {
-   "value": 24,
+   "value": 31,
    "kind": "count",
    "source": "endpoints/mlperf_endpoints_all_versions.csv"
   },
   "ep_submitters_distinct": {
-   "value": 6,
+   "value": 7,
    "kind": "count",
    "source": "endpoints/mlperf_endpoints_all_versions.csv"
   },
@@ -1506,7 +1511,7 @@
   "ep_points_incomplete": {
    "value": {
     "n": 1,
-    "of": 237
+    "of": 290
    },
    "kind": "count",
    "filter": "complete == False",
@@ -1515,8 +1520,8 @@
   },
   "ep_submitters_in_closed_dc_inference": {
    "value": {
-    "n": 5,
-    "of": 6,
+    "n": 6,
+    "of": 7,
     "not_found": [
      "org"
     ]
@@ -1528,9 +1533,9 @@
   },
   "ep_power_method_points": {
    "value": {
+    "component_sum": 112,
     "NONE": 100,
-    "component_sum": 69,
-    "node_scaling": 68
+    "node_scaling": 78
    },
    "kind": "count",
    "source": "endpoints/mlperf_endpoints_all_versions.csv"
@@ -2074,7 +2079,7 @@
     },
     "endpoints": {
      "v0.7": 10,
-     "v1.0": 14
+     "v1.0": 21
     }
    },
    "kind": "count",
@@ -2087,7 +2092,7 @@
     "storage": 508,
     "mobile": 215,
     "tiny": 432,
-    "endpoints": 24
+    "endpoints": 31
    },
    "filter": "Closed division, reference implementations excluded; distinct RESULT_KEYS per suite (see METHOD.md); HPC carry-over results (hpc_carryover_results) left out; Inference lanes by track as for submitters (dual-tagged rows in edge); Endpoints = curves (no division field)",
    "source": "inference, training (deduplicated), hpc, storage, mobile, tiny, endpoints",
@@ -2196,7 +2201,7 @@
     },
     "endpoints": {
      "v0.7": 10,
-     "v1.0": 14
+     "v1.0": 21
     }
    },
    "kind": "count",
@@ -2209,7 +2214,7 @@
     "storage": 519,
     "mobile": 226,
     "tiny": 447,
-    "endpoints": 24
+    "endpoints": 31
    },
    "filter": "all divisions (Closed + Open + Network), each counted with distinct RESULT_KEYS and summed; HPC carry-over results left out; Closed excludes reference implementations, Open and Network keep all rows (as results_by_suite_division); Inference lanes by track (dual-tagged rows in edge); Endpoints = curves (no division field)",
    "source": "inference, training (deduplicated), hpc, storage, mobile, tiny, endpoints",
@@ -2323,8 +2328,8 @@
     "mobile_open": 11,
     "tiny_closed": 432,
     "tiny_open": 15,
-    "endpoints_curves_all": 24,
-    "endpoints_load_points_all": 237
+    "endpoints_curves_all": 31,
+    "endpoints_load_points_all": 290
    },
    "kind": "count",
    "filter": "distinct RESULT_KEYS per suite; Closed excludes reference implementations; Open and Network keep all rows; HPC carry-over results (hpc_carryover_results) left out in both divisions",
@@ -2563,9 +2568,9 @@
       "date": "2026-11-15",
       "dated": false,
       "label_date": true,
-      "closed_submitters": 5,
-      "closed_results": 14,
-      "all_results": 14
+      "closed_submitters": 6,
+      "closed_results": 21,
+      "all_results": 21
      }
     ],
     "inference_trunk_v05": [
@@ -3081,8 +3086,8 @@
      "automotive": 2,
      "algoperf": 7
     },
-    "endpoints_raw_distinct": 6,
-    "endpoints_normalized": 6,
+    "endpoints_raw_distinct": 7,
+    "endpoints_normalized": 7,
     "endpoints_not_in_other_suites": 1,
     "in_2_or_more_suites": 51,
     "in_3_or_more_suites": 18,
@@ -3109,7 +3114,7 @@
    "value": {
     "overall_names": 2277,
     "overall_org_name_pairs": 2380,
-    "overall_org_name_pairs_incl_endpoints": 2395,
+    "overall_org_name_pairs_incl_endpoints": 2400,
     "by_suite_names": {
      "inference": 1121,
      "training": 789,
@@ -3128,8 +3133,8 @@
      "tiny": 104,
      "automotive": 3
     },
-    "endpoints_names": 16,
-    "endpoints_org_name_pairs": 17,
+    "endpoints_names": 21,
+    "endpoints_org_name_pairs": 22,
     "pairs_in_2_or_more_suites": 27
    },
    "kind": "count",

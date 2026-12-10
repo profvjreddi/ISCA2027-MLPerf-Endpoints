@@ -7,9 +7,9 @@ records:
     path: artifact/figures/fig03_bytes_per_token/plot.py
     sha256: e507b20dd7acb1574938c12bc3d99dd238d1f6f71b12fe520c60c86fdbfad526
   command: cd artifact/figures/fig03_bytes_per_token && python3 plot.py
-  generated_utc: '2026-12-10T14:55:21+00:00'
+  generated_utc: '2026-12-10T21:38:01+00:00'
   git:
-    commit: 92018b181d9e04edddc5d2c14a83547e34b82a19
+    commit: 5b7c830319b9cb4758ac5346d434ef639667a17d
     dirty: true
   python: 3.14.3
   packages:
@@ -22,7 +22,7 @@ records:
   results_read:
   - unit: lesson2
     path: artifact/analyses/lesson2/results.json
-    sha256: f24e45284291ef1ba30f5239cedef2f6016dde1d0582cb131165af24f939546b
+    sha256: e169b93d8d8b5b40bea88a96fa649f5ad0938ad5bfffd32f113b49888047021e
     keys_read:
     - capacity_ratio
     - cdc_rows_by_round
@@ -39,8 +39,8 @@ records:
   - unit: lesson2
     via: script reads artifact/analyses/lesson2/results.json
     ledger: artifact/analyses/lesson2/inputs.json
-    ledger_sha256: 3a6a45e32188d328ffe6b1d0175ad822209554a69032b2da7cd8bedbe49f7f13
-  raw_inputs_count: 154
+    ledger_sha256: e0b8afc86e7a34a387d4c528a73ccd819d0bac410b29e97a898f7a0e5d39ef75
+  raw_inputs_count: 209
   raw_inputs:
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.deepseek-r1.deepseek_r1_eval.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/deepseek-r1/r1024/system_desc.json
     sha256: a3b78d2b8f663efef5507d564877e8453e250b41f2ffd5716a27ba9f8fc51054
@@ -620,6 +620,226 @@ records:
     - lesson2
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/org/1.0.1.kimi-k3.agentic_combined.2/src/kimi-k3/submission/GB300-NVL72_GB300-288GB_aarch64x48_TRTLLM-Dynamo/system_desc.json
     sha256: dcc857e1c4c538b9c5dccf601171c9a866070d0b217decfe8947d0205bb766bc
+    read_by:
+    - lesson2
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/results/ND_MI300X-v5/gpt-oss-120b/r1024/system_desc.json
+    sha256: 98f32b3404aeac314a742dec997ee05ac0c5a458081d3956e8b6f2c7dd4e83f9
+    read_by:
+    - lesson2
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/results/ND_MI300X-v5/gpt-oss-120b/r128/system_desc.json
+    sha256: 98f32b3404aeac314a742dec997ee05ac0c5a458081d3956e8b6f2c7dd4e83f9
+    read_by:
+    - lesson2
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/results/ND_MI300X-v5/gpt-oss-120b/r2048/system_desc.json
+    sha256: 98f32b3404aeac314a742dec997ee05ac0c5a458081d3956e8b6f2c7dd4e83f9
+    read_by:
+    - lesson2
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/results/ND_MI300X-v5/gpt-oss-120b/r256/system_desc.json
+    sha256: 98f32b3404aeac314a742dec997ee05ac0c5a458081d3956e8b6f2c7dd4e83f9
+    read_by:
+    - lesson2
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/results/ND_MI300X-v5/gpt-oss-120b/r32/system_desc.json
+    sha256: 98f32b3404aeac314a742dec997ee05ac0c5a458081d3956e8b6f2c7dd4e83f9
+    read_by:
+    - lesson2
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/results/ND_MI300X-v5/gpt-oss-120b/r4096/system_desc.json
+    sha256: 98f32b3404aeac314a742dec997ee05ac0c5a458081d3956e8b6f2c7dd4e83f9
+    read_by:
+    - lesson2
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/results/ND_MI300X-v5/gpt-oss-120b/r48/system_desc.json
+    sha256: 98f32b3404aeac314a742dec997ee05ac0c5a458081d3956e8b6f2c7dd4e83f9
+    read_by:
+    - lesson2
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/results/ND_MI300X-v5/gpt-oss-120b/r6396/system_desc.json
+    sha256: 98f32b3404aeac314a742dec997ee05ac0c5a458081d3956e8b6f2c7dd4e83f9
+    read_by:
+    - lesson2
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.2/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_vLLM_+_Krai_MoE+sparseMLA_kernels)/deepseek-v4_1-flash/r128/system_desc.json
+    sha256: ae4cc976be678c826b5ec10662cd6c8df1da21376ec3bf0edbcd15766aba02c8
+    read_by:
+    - lesson2
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.2/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_vLLM_+_Krai_MoE+sparseMLA_kernels)/deepseek-v4_1-flash/r256/system_desc.json
+    sha256: b95d75664b605067b843ee851149375d804f9913d1d665597d9d487d76377853
+    read_by:
+    - lesson2
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.2/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_vLLM_+_Krai_MoE+sparseMLA_kernels)/deepseek-v4_1-flash/r32/system_desc.json
+    sha256: beca53cf3db540599aac5e50f36cc9ebc6a5a860f4c80d0ca62b13f6da2948d5
+    read_by:
+    - lesson2
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.2/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_vLLM_+_Krai_MoE+sparseMLA_kernels)/deepseek-v4_1-flash/r384/system_desc.json
+    sha256: f9c6f52a09ed2c898103a105114bb1a3b46572bffdc2975a2bdaf1b14028e2cf
+    read_by:
+    - lesson2
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.2/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_vLLM_+_Krai_MoE+sparseMLA_kernels)/deepseek-v4_1-flash/r40/system_desc.json
+    sha256: 43029f76a8044f2e4d3bb7134e82ba9152a93ca837035f8e1822b54fef41326e
+    read_by:
+    - lesson2
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.2/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_vLLM_+_Krai_MoE+sparseMLA_kernels)/deepseek-v4_1-flash/r512/system_desc.json
+    sha256: ff8c6d9b3fb4e682dd422cfb809331dae0ffed4d46a0df55f2ca7113ec88e00f
+    read_by:
+    - lesson2
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.2/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_vLLM_+_Krai_MoE+sparseMLA_kernels)/deepseek-v4_1-flash/r64/system_desc.json
+    sha256: ae301bc58763ef4a1e51c2b15140a8dd1567e1e04d7ecb9ad649c0ee2450d5bb
+    read_by:
+    - lesson2
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.2/src/mi300x_vllm/templates/system_desc.json
+    sha256: 2521b9fd3b8a3b768b77c658340d0b4fd9da152072562b3d97dd1e1ac9c60f8a
+    read_by:
+    - lesson2
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.3/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_vLLM_+_Krai_MoE_kernels)/deepseek-v4_1-flash/r128/system_desc.json
+    sha256: c030467881a9c2179ff37adba4d3e6f7e70b6807f4116b86f9f94cf8335e4a89
+    read_by:
+    - lesson2
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.3/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_vLLM_+_Krai_MoE_kernels)/deepseek-v4_1-flash/r256/system_desc.json
+    sha256: 87035775050d8e9371cf99157efcf64f1007291c92042cef4e246b4252aa4b5b
+    read_by:
+    - lesson2
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.3/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_vLLM_+_Krai_MoE_kernels)/deepseek-v4_1-flash/r32/system_desc.json
+    sha256: 1bc16cdac4cb076df219a4a0d7d73fba0a1663ac55f2451f984cdd7a93ff94a1
+    read_by:
+    - lesson2
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.3/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_vLLM_+_Krai_MoE_kernels)/deepseek-v4_1-flash/r384/system_desc.json
+    sha256: 072360a5f72994a8b2246d2ca12f00959e6a99907134684e743a4fdccf6f9b0b
+    read_by:
+    - lesson2
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.3/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_vLLM_+_Krai_MoE_kernels)/deepseek-v4_1-flash/r40/system_desc.json
+    sha256: 39d3a8335702ab332d1ba09d18beb4e77206913dcc627273b06da29295af24dd
+    read_by:
+    - lesson2
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.3/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_vLLM_+_Krai_MoE_kernels)/deepseek-v4_1-flash/r512/system_desc.json
+    sha256: d05c15acda8d7b51e7ab632cb425a9c7d910be22f00b93374c11e626ad1ad4eb
+    read_by:
+    - lesson2
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.3/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_vLLM_+_Krai_MoE_kernels)/deepseek-v4_1-flash/r64/system_desc.json
+    sha256: 45b6fd0ef439cf09b90c99a548f857d1fcb06d9866e8857be45a421e277e3391
+    read_by:
+    - lesson2
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.3/src/mi300x_vllm/templates/system_desc.json
+    sha256: 9de09b798386c98a8210e8ef0a086e435a3e5ba026955543c887f2a8c90f4d78
+    read_by:
+    - lesson2
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.4/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_stock_vLLM)/deepseek-v4_1-flash/r128/system_desc.json
+    sha256: 38bfd20eb6f27dbdb60dd45b19d32270852b3f611fe1fa86293ab4194d13822e
+    read_by:
+    - lesson2
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.4/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_stock_vLLM)/deepseek-v4_1-flash/r256/system_desc.json
+    sha256: 9a3a0f9549e1a16ce8bfa6499e4d650984e53fa1dcd36b5b3281a48b227d21e3
+    read_by:
+    - lesson2
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.4/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_stock_vLLM)/deepseek-v4_1-flash/r32/system_desc.json
+    sha256: 07ee07534e5dcaaf2f4bd6b1ec6bb06f15bda31985d642cde76e29a0accd18fe
+    read_by:
+    - lesson2
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.4/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_stock_vLLM)/deepseek-v4_1-flash/r384/system_desc.json
+    sha256: e2fb152eca10ae9ebd48dab8937dbc648a63f64d77d3a597927c6e304ed843cd
+    read_by:
+    - lesson2
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.4/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_stock_vLLM)/deepseek-v4_1-flash/r40/system_desc.json
+    sha256: f98bf698cccf0d7e9e45a86173637a6c6284d3b411729acc6c8937ebbb60d1a9
+    read_by:
+    - lesson2
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.4/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_stock_vLLM)/deepseek-v4_1-flash/r512/system_desc.json
+    sha256: 759e46a0452f3485033715e1cfbf3379ae91b218ede4f037a1f5d2ed6bd231d4
+    read_by:
+    - lesson2
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.4/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_stock_vLLM)/deepseek-v4_1-flash/r64/system_desc.json
+    sha256: ebeaaa0beeff58fb412b65bc26f86863416250e2cdcfe683cbcf1fca4ec55405
+    read_by:
+    - lesson2
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.1.deepseek-v4_1-flash.agentic_combined.1/results/HPE_Cray_XD670_(8x_H200-SXM-141GB,_vLLM)/deepseek-v4_1-flash/r1024/system_desc.json
+    sha256: a06bae9368e9978a537306401015203a1b4ab880d5fe154673c995c1beab8c37
+    read_by:
+    - lesson2
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.1.deepseek-v4_1-flash.agentic_combined.1/results/HPE_Cray_XD670_(8x_H200-SXM-141GB,_vLLM)/deepseek-v4_1-flash/r128/system_desc.json
+    sha256: 044f7807a4f504898f81bffa9a46ac82f7e7f264e244b7c47b4cf2b44b18e2bd
+    read_by:
+    - lesson2
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.1.deepseek-v4_1-flash.agentic_combined.1/results/HPE_Cray_XD670_(8x_H200-SXM-141GB,_vLLM)/deepseek-v4_1-flash/r256/system_desc.json
+    sha256: 809dc50f70dd24deff456f9a09263b44c1ae596212c3c8bc5d01a4a87617850b
+    read_by:
+    - lesson2
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.1.deepseek-v4_1-flash.agentic_combined.1/results/HPE_Cray_XD670_(8x_H200-SXM-141GB,_vLLM)/deepseek-v4_1-flash/r32/system_desc.json
+    sha256: a661d6984153153771ff3b65909851daabb023cd140abfabb473227e9fba76d1
+    read_by:
+    - lesson2
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.1.deepseek-v4_1-flash.agentic_combined.1/results/HPE_Cray_XD670_(8x_H200-SXM-141GB,_vLLM)/deepseek-v4_1-flash/r40/system_desc.json
+    sha256: 1ecc16e24f0c7e1faca2b69fcf860f9e525eb03a3074e5606184542b19f4c49f
+    read_by:
+    - lesson2
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.1.deepseek-v4_1-flash.agentic_combined.1/results/HPE_Cray_XD670_(8x_H200-SXM-141GB,_vLLM)/deepseek-v4_1-flash/r512/system_desc.json
+    sha256: 55a791553adedd486d02fa04b82d117d9343f58c690321733befa36c914afc18
+    read_by:
+    - lesson2
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.1.deepseek-v4_1-flash.agentic_combined.1/results/HPE_Cray_XD670_(8x_H200-SXM-141GB,_vLLM)/deepseek-v4_1-flash/r64/system_desc.json
+    sha256: 87f1bd8cc36cb5595c4126fc990316422a7bd051728ada8dace5dbcc92d41b30
+    read_by:
+    - lesson2
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.1.deepseek-v4_1-flash.agentic_combined.2/results/HPE_Cray_XD670_(8x_H200-SXM-141GB,_vLLM)/deepseek-v4_1-flash/r1024/system_desc.json
+    sha256: 024d91e062d72df457fc6c5c4792ca6eeb6bd0014ba2903a295bef17fd6ff4a1
+    read_by:
+    - lesson2
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.1.deepseek-v4_1-flash.agentic_combined.2/results/HPE_Cray_XD670_(8x_H200-SXM-141GB,_vLLM)/deepseek-v4_1-flash/r128/system_desc.json
+    sha256: a946a9cdfca68051f5c5cbdf7e1ae0af3ee089f096cb2d74b5c1862d820f88fa
+    read_by:
+    - lesson2
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.1.deepseek-v4_1-flash.agentic_combined.2/results/HPE_Cray_XD670_(8x_H200-SXM-141GB,_vLLM)/deepseek-v4_1-flash/r256/system_desc.json
+    sha256: ededf545936e88daf3461d3e35c79f862fda57d383e5c84b9c308c1a73ce75a5
+    read_by:
+    - lesson2
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.1.deepseek-v4_1-flash.agentic_combined.2/results/HPE_Cray_XD670_(8x_H200-SXM-141GB,_vLLM)/deepseek-v4_1-flash/r32/system_desc.json
+    sha256: 777ccbee91ae0e552c8cab3594824e8cf4d984fdb432b95a4dc52f5ce613131d
+    read_by:
+    - lesson2
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.1.deepseek-v4_1-flash.agentic_combined.2/results/HPE_Cray_XD670_(8x_H200-SXM-141GB,_vLLM)/deepseek-v4_1-flash/r40/system_desc.json
+    sha256: 31e300db9eb5678110b5df4c0a411bddc4b33095294ca28dd1adcbb4c12c2422
+    read_by:
+    - lesson2
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.1.deepseek-v4_1-flash.agentic_combined.2/results/HPE_Cray_XD670_(8x_H200-SXM-141GB,_vLLM)/deepseek-v4_1-flash/r512/system_desc.json
+    sha256: b268e4dc0920c504ad3b74b00f0e86861d14da34d9347935284a1e0b25e155de
+    read_by:
+    - lesson2
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.1.deepseek-v4_1-flash.agentic_combined.2/results/HPE_Cray_XD670_(8x_H200-SXM-141GB,_vLLM)/deepseek-v4_1-flash/r64/system_desc.json
+    sha256: 940668372630abad9eea8dc0db0831a85bd58bd936654bccf0b76c62c941f1a0
+    read_by:
+    - lesson2
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/NVIDIA/1.0.1.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.1/results/NVIDIA_Vera_Rubin_NVL72_(vLLM_+_Dynamo)/deepseek-v4_1-flash/r1024/system_desc.json
+    sha256: 80c35b59dc14e1e7ddd2f90b3a03618c2705933a541739f2eca52a33be8767f6
+    read_by:
+    - lesson2
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/NVIDIA/1.0.1.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.1/results/NVIDIA_Vera_Rubin_NVL72_(vLLM_+_Dynamo)/deepseek-v4_1-flash/r128/system_desc.json
+    sha256: 01f37c667ab34a2679211f4e547272608aa7b0f9c3d2a948d65a3a0f00cf6801
+    read_by:
+    - lesson2
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/NVIDIA/1.0.1.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.1/results/NVIDIA_Vera_Rubin_NVL72_(vLLM_+_Dynamo)/deepseek-v4_1-flash/r1408/system_desc.json
+    sha256: c591ce4c260ce57a264e857d116b846eebdb8eeeb0e5d3ac603c1837012c1587
+    read_by:
+    - lesson2
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/NVIDIA/1.0.1.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.1/results/NVIDIA_Vera_Rubin_NVL72_(vLLM_+_Dynamo)/deepseek-v4_1-flash/r16/system_desc.json
+    sha256: b365d3061469436707886813e25697d0c14312407755d4380c1917548e61f5f3
+    read_by:
+    - lesson2
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/NVIDIA/1.0.1.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.1/results/NVIDIA_Vera_Rubin_NVL72_(vLLM_+_Dynamo)/deepseek-v4_1-flash/r18432/system_desc.json
+    sha256: 067cf32bbc8825fd92f64abd4857f6c35295f5acdd4d7d7699ba1d64134ed766
+    read_by:
+    - lesson2
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/NVIDIA/1.0.1.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.1/results/NVIDIA_Vera_Rubin_NVL72_(vLLM_+_Dynamo)/deepseek-v4_1-flash/r2560/system_desc.json
+    sha256: 61724f9ea21c18c761fd7ccbcfd1c8513f79ebfce9c73ff1915265b917b461f1
+    read_by:
+    - lesson2
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/NVIDIA/1.0.1.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.1/results/NVIDIA_Vera_Rubin_NVL72_(vLLM_+_Dynamo)/deepseek-v4_1-flash/r3072/system_desc.json
+    sha256: b8086e119df1dcd1d82d4fef0249175f10fea71fadc8ee08c5279c4f8637fa2f
+    read_by:
+    - lesson2
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/NVIDIA/1.0.1.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.1/results/NVIDIA_Vera_Rubin_NVL72_(vLLM_+_Dynamo)/deepseek-v4_1-flash/r32/system_desc.json
+    sha256: 5d4306de7f6483827be8a94ddfce8c2006958a0d0cdf0935dc5a6addebdc451d
+    read_by:
+    - lesson2
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/NVIDIA/1.0.1.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.1/results/NVIDIA_Vera_Rubin_NVL72_(vLLM_+_Dynamo)/deepseek-v4_1-flash/r512/system_desc.json
+    sha256: be54b900f762159be6969f99622cc5597f69fe7956dfe607420e544ac780846a
+    read_by:
+    - lesson2
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/NVIDIA/1.0.1.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.1/results/NVIDIA_Vera_Rubin_NVL72_(vLLM_+_Dynamo)/deepseek-v4_1-flash/r6144/system_desc.json
+    sha256: e3e568b305870ba2e933c861d56f6f235b84a545899854f565de5aef7b5a52ce
     read_by:
     - lesson2
   - path: data/raw/hardware_specs/epoch_nvidia_sxm_specs.csv
