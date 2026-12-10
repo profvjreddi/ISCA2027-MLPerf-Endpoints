@@ -665,6 +665,14 @@
   unit: endpoints
   path: 'multitray_scaleup_domain_sizes.value[0]'
   what: accelerators in the scale-up domain of every multi-tray point
+- key: multitray-points
+  unit: endpoints
+  path: multitray_points.value
+  what: v1.0 load points that span more than one accelerator tray
+- key: multitray-disagg-points
+  unit: endpoints
+  path: multitray_disaggregated.value
+  what: multi-tray v1.0 load points whose system_desc.json declares disaggregated serving
 
 # Section IV-F
 - key: ep-rated-kw-min
@@ -960,6 +968,10 @@
   unit: findings-work
   path: e4_curves_with_input_length.value
   what: curves whose points count input tokens
+- key: input-length-points
+  unit: findings-work
+  path: e4_points_with_input_length.value
+  what: multi-turn v1.0 points whose result summary counts input tokens (input_sequence_lengths.avg > 0)
 - key: input-over-output-min
   unit: findings-work
   path: 'e4_input_over_output_range.value[0]'

@@ -1,5 +1,11 @@
 # Method: timed machine time per Endpoints v1.0 curve
 
+> **Cohorts.** Counts written in this note describe the two November cohorts (2026-11-C0, 2026-11-C1:
+> 137 points on 14 curves) unless a passage says otherwise. Since 2026-12-10 the unit also reads cohort
+> 2026-12-C0 (190 points on 21 curves in all); `results.json` holds the current values, and the paper prints
+> only those. Submitter labels follow the three-cohort order (Sub-B, Sub-C and Sub-D were Sub-D, Sub-B and
+> Sub-C before; pre-registration files keep the labels of their date).
+
 Script `analysis.py` reads `artifact/analyses/endpoints/results.json` (`table2_rows`, `submitter_anonymization`, `display_names`) and, for each of the 14 v1.0 curves, the per-point `result_summary.json` files in `data/raw/endpoints/endpoints_results_v1.0/<cohort>/<submitter>/<package>/results/*/*/r*/`. It asserts that the file count equals the curve's point count.
 
 ## Measure

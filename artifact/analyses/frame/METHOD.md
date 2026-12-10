@@ -1,5 +1,11 @@
 # Frame unit: method
 
+> **Cohorts.** Counts written in this note describe the two November cohorts (2026-11-C0, 2026-11-C1:
+> 137 points on 14 curves) unless a passage says otherwise. Since 2026-12-10 the unit also reads cohort
+> 2026-12-C0 (190 points on 21 curves in all); `results.json` holds the current values, and the paper prints
+> only those. Submitter labels follow the three-cohort order (Sub-B, Sub-C and Sub-D were Sub-D, Sub-B and
+> Sub-C before; pre-registration files keep the labels of their date).
+
 This unit owns the abstract (`sections/abstract.tex`), the introduction (`sections/sec1_intro.tex`), and the conclusion (`sections/sec8_conclusion.tex`). It draws no figure. Every number those three files print is recomputed from `data/raw` by `analysis.py`, which writes `results.json`. The script does not import or read any other unit's code or output. Where possible it reaches each number through a different raw file than the unit that first reported it. For example, it takes Endpoints throughput, latency, and turn rates from the public CSV files instead of the per-point `result_summary.json` files. Counts must match exactly, and floats must agree to a relative 1e-3. On the run recorded in the manifest, all 70 matched.
 
 Kinds follow the paper's convention. A count is a number of rows, points, files, or names. A derived value is computed from other values (ratios, medians, shares). Measured means the submitter's harness recorded the value during a run. Rated means a provisioned or datasheet figure. Submitter-reported marks a score that the raw data holds only as a single number with no per-task record. Rule means a constant parsed from a rule document.

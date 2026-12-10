@@ -1,5 +1,11 @@
 # Method: what an Endpoints curve shows (Section 5a, Fig. 6)
 
+> **Cohorts.** Counts written in this note describe the two November cohorts (2026-11-C0, 2026-11-C1:
+> 137 points on 14 curves) unless a passage says otherwise. Since 2026-12-10 the unit also reads cohort
+> 2026-12-C0 (190 points on 21 curves in all); `results.json` holds the current values, and the paper prints
+> only those. Submitter labels follow the three-cohort order (Sub-B, Sub-C and Sub-D were Sub-D, Sub-B and
+> Sub-C before; pre-registration files keep the labels of their date).
+
 `analysis.py` reads only `data/raw` and writes `results.json`. Command: `/usr/local/bin/python3 analysis.py`. The manifest block in `results.json` records the script hash, the input-file hashes, and a hash of the list of every per-point file read.
 
 ## Points and the measurement path

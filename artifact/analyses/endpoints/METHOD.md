@@ -1,5 +1,11 @@
 # Endpoints unit method: MLPerf Endpoints as the benchmark the lessons call for
 
+> **Cohorts.** Counts written in this note describe the two November cohorts (2026-11-C0, 2026-11-C1:
+> 137 points on 14 curves) unless a passage says otherwise. Since 2026-12-10 the unit also reads cohort
+> 2026-12-C0 (190 points on 21 curves in all); `results.json` holds the current values, and the paper prints
+> only those. Submitter labels follow the three-cohort order (Sub-B, Sub-C and Sub-D were Sub-D, Sub-B and
+> Sub-C before; pre-registration files keep the labels of their date).
+
 `analysis.py` reads only `data/raw` and writes every number used by `sections/sec4_endpoints.tex`
 and Table 2 to `results.json` (key names in brackets). `artifact/tables/tab02_endpoints/table.py` reads only `results.json` and
 writes `artifact/tables/tab02_endpoints/table_endpoints.tex`. The manifest block in `results.json` records the script hash,
@@ -16,7 +22,7 @@ thresholds), parsed rather than tallied; metadata is a label or date.
 - `endpoints/mlperf_endpoints_v1.0_public.csv`: one row per published load point (137 rows). Its
   `source_path` column names each point's `result_summary.json`; the point directory is the folder
   that holds it.
-- `endpoints/endpoints_results_v1.0/` (cohorts `2026-11-C0` and `2026-11-C1`): for every point the
+- `endpoints/endpoints_results_v1.0/` (cohorts `2026-11-C0`, `2026-11-C1` and `2026-12-C0`): for every point the
   script opens `point.yaml`, `config.yaml`, `system_desc.json`, `result_summary.json` and
   `accuracy_results.json`; for every curve it opens `results/<system>/system_power.json` and the
   submitted `src/` tree.

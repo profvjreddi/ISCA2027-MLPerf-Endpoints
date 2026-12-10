@@ -210,9 +210,12 @@ The pinned values are commit SHAs: the repository host's commits API resolves ea
 trees API, given a commit SHA, returns that commit's tree but echoes the commit SHA in its `sha`
 field, which is why the saved `*_tree.json` listings show the commit SHA. The tree SHAs and dates
 in the table come from the re-pull check below (run 2026-11-24, report and raw API responses in
-its `--out` folder), not from `data/raw`. The derived files (`mlperf_endpoints_v1.0_public.csv`,
-`endpoints_v1.0_all137.json`, `endpoints_v1.0_system_power.json`) are built from these folders by
-the harvest script.
+its `--out` folder), not from `data/raw`. The derived files `mlperf_endpoints_v1.0_public.csv`, `mlperf_endpoints_all_versions.csv` (its v1.0 rows)
+and `endpoints_v1.0_system_power.json` are rebuilt from these folders by
+`artifact/repro/build_endpoints_index.py`; `reproduce.sh` runs it with `--check` before the analyses and
+fails if any file differs from the rebuild. The rebuild reproduces the 137 rows of the two November cohorts
+byte for byte and adds the rows of cohort 2026-12-C0. `endpoints_v1.0_all137.json` is the November harvest's
+listing and is read by no unit.
 
 `artifact/analyses/interactivity/analysis.py` (key `data_freeze`) checks offline that every local file's
 git blob SHA-1 equals the entry in the saved listing for its cohort. Its note says the pinned

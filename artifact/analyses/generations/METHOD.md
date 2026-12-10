@@ -1,5 +1,11 @@
 # Generations unit: method
 
+> **Cohorts.** Counts written in this note describe the two November cohorts (2026-11-C0, 2026-11-C1:
+> 137 points on 14 curves) unless a passage says otherwise. Since 2026-12-10 the unit also reads cohort
+> 2026-12-C0 (190 points on 21 curves in all); `results.json` holds the current values, and the paper prints
+> only those. Submitter labels follow the three-cohort order (Sub-B, Sub-C and Sub-D were Sub-D, Sub-B and
+> Sub-C before; pre-registration files keep the labels of their date).
+
 Run with `/usr/local/bin/python3` from each script's folder, or through `artifact/reproduce.sh` (stage 2c, after every unit this one reads). The pre-registration is `PREREG.md`; `analysis.py` asserts its SHA-256.
 
 ## Generations

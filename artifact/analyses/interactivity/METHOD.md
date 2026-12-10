@@ -1,5 +1,11 @@
 # Interactivity unit method: the Endpoints Model view (system_tps vs e2e_avg_interactivity)
 
+> **Cohorts.** Counts written in this note describe the two November cohorts (2026-11-C0, 2026-11-C1:
+> 137 points on 14 curves) unless a passage says otherwise. Since 2026-12-10 the unit also reads cohort
+> 2026-12-C0 (190 points on 21 curves in all); `results.json` holds the current values, and the paper prints
+> only those. Submitter labels follow the three-cohort order (Sub-B, Sub-C and Sub-D were Sub-D, Sub-B and
+> Sub-C before; pre-registration files keep the labels of their date).
+
 `analysis.py` reads `data/raw` and writes every number in this note to `results.json` (key names in brackets). `artifact/figures/fig06_endpoints_modelview/plot.py` reads only `results.json` and writes `artifact/figures/fig06_endpoints_modelview/fig_endpoints_modelview.{pdf,png}`. The tests were fixed in `PREREG.md` before any outcome was computed; its SHA-256 is in `results.json` [`prereg_sha256`]. PREREG was written with preliminary numbers in view (disclosed there). Nothing is sampled; there are no seeds.
 
 Kinds: measured = a value in a `result_summary.json` (or a log-log interpolation between two

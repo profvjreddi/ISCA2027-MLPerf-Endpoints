@@ -1,5 +1,11 @@
 # rules_changelog: MLPerf Endpoints v0.7 -> v1.0 rule changelog
 
+> **Cohorts.** Counts written in this note describe the two November cohorts (2026-11-C0, 2026-11-C1:
+> 137 points on 14 curves) unless a passage says otherwise. Since 2026-12-10 the unit also reads cohort
+> 2026-12-C0 (190 points on 21 curves in all); `results.json` holds the current values, and the paper prints
+> only those. Submitter labels follow the three-cohort order (Sub-B, Sub-C and Sub-D were Sub-D, Sub-B and
+> Sub-C before; pre-registration files keep the labels of their date).
+
 `analysis.py` reads only `data/raw` and writes `results.json` (key names in brackets below). The manifest block records script SHA-256, command, run time, library versions, and the SHA-256 of the six inputs. Nothing is sampled.
 
 Kinds: **rule_text** = a sentence located in a rule or README file (file:line); **count** = a tally

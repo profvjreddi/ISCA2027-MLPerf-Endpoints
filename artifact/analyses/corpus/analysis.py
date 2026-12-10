@@ -39,6 +39,7 @@ INPUTS = {
     "automotive": "automotive_and_algoperf/mlperf_automotive_v0.5.csv",
     "algoperf": "automotive_and_algoperf/mlperf_algoperf_v0.5.csv",
     "endpoints": "endpoints/mlperf_endpoints_all_versions.csv",
+    "endpoints_v10_points": "endpoints/mlperf_endpoints_v1.0_public.csv",
     "client": "client/mlperf_client_releases_v0.5_v2.0.json",
 }
 
@@ -532,15 +533,28 @@ put("algoperf_rows", int(len(ap)), "count", source=INPUTS["algoperf"], note="row
 e = pd.read_csv(RAW + INPUTS["endpoints"])
 e["fam"] = e.model.map(ep_family)
 src_e = INPUTS["endpoints"]
+# A v1.0 curve is one submission package, as in every other unit. The combined file has no package column, so the
+# package comes from the per-point v1.0 file; in cohort 2026-12-C0 one submitter ran two packages under one system
+# name. v0.7 has no packages: its curve key stays (cohort, submitter, system, model).
+# Two packages can share (cohort, submitter, system, model, point), so rows are aligned by position:
+# artifact/repro/build_endpoints_index.py writes the v1.0 rows of both files in one order, checked here.
+_v10 = pd.read_csv(RAW + INPUTS["endpoints_v10_points"])
+_e10 = e.index[e.release == "v1.0"]
+assert len(_e10) == len(_v10)
+for _c in ("cohort", "submitter", "system", "model", "point", "concurrency", "system_tps"):
+    assert (e.loc[_e10, _c].to_numpy() == _v10[_c].to_numpy()).all(), _c
+e["package"] = ""
+e.loc[_e10, "package"] = _v10.submission_package.to_numpy()
+EP_CURVE = ["cohort", "submitter", "system", "model", "package"]
 ep = {}
 for rel, g in e.groupby("release"):
-    ep[rel] = {"points": int(len(g)), "curves": int(g.groupby(["cohort", "submitter", "system", "model"]).ngroups),
+    ep[rel] = {"points": int(len(g)), "curves": int(g.groupby(EP_CURVE).ngroups),
                "submitters": int(g.submitter.nunique()), "models": int(g.fam.nunique()),
                "cohort_labels": sorted(g.cohort.unique().tolist())}
-put("ep_by_release", ep, "count", source=src_e, note="curve = (cohort, submitter, system, model); 'org' is one anonymous submitter")
+put("ep_by_release", ep, "count", source=src_e, note="curve = (cohort, submitter, system, model, v1.0 package); 'org' is one anonymous submitter")
 put("ep_model_map", {str(k): v for k, v in sorted(set(zip(e.model, e.fam)))}, "count", source=src_e)
 put("ep_points_total", int(len(e)), "count", source=src_e)
-put("ep_curves_total", int(e.groupby(["release", "cohort", "submitter", "system", "model"]).ngroups), "count", source=src_e)
+put("ep_curves_total", int(e.groupby(["release"] + EP_CURVE).ngroups), "count", source=src_e)
 put("ep_submitters_distinct", int(e.submitter.nunique()), "count", source=src_e)
 put("ep_models_distinct", int(e.fam.nunique()), "count", source=src_e, note="model strings normalized (case, _/-, -instruct, -torch-fp4)")
 # how the per-release model counts combine (3 in v0.7 + 5 in v1.0 is not 8 distinct models)

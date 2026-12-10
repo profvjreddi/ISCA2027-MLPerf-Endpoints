@@ -1,5 +1,11 @@
 # Method: the multi-turn session workload, the untimed drain, and the non-loopback network path
 
+> **Cohorts.** Counts written in this note describe the two November cohorts (2026-11-C0, 2026-11-C1:
+> 137 points on 14 curves) unless a passage says otherwise. Since 2026-12-10 the unit also reads cohort
+> 2026-12-C0 (190 points on 21 curves in all); `results.json` holds the current values, and the paper prints
+> only those. Submitter labels follow the three-cohort order (Sub-B, Sub-C and Sub-D were Sub-D, Sub-B and
+> Sub-C before; pre-registration files keep the labels of their date).
+
 `analysis.py` reads only `data/raw` and writes `results.json`. Command: `/usr/local/bin/python3 analysis.py` from this folder. The manifest in `results.json` records the script hash, input hashes, the hash of `artifact/analyses/endpoints/results.json` (cross-checked, not read for values except two assertions), and a hash of the list of per-point files read. Deterministic; no sampling, no seed. It ran in the author of the analysis, so it is a consistency check, not verification.
 
 Loaders and rules are reused from `artifact/analyses/endpoints` (public CSV, per-point `result_summary.json` and `config.yaml`, the loopback set, the URL-kind rule, submitter anonymization Sub-A to Sub-E, model labels). The script asserts that its URL-kind counts equal `artifact/analyses/endpoints` `endpoint_url_kinds_points` and that the model labels match. The rack rule (total accelerators >= 64) is `artifact/analyses/rack_bound`'s.
