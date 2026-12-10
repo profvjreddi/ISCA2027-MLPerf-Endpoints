@@ -35,6 +35,11 @@ subsection at a time; each key below names the subsection that prints it.
 - `worked_pair`: Sub-A DeepSeek-V4.1-Flash on HBM4 trays, 4 accelerators (2026-11-C1) and 24 (2026-12-C0); larger
   over smaller per kW at peak and at each target; also records that the two packages differ in serving framework
   and declared precision.
+- `peak_order_changes_same_hw_other_rating_path`: of the order changes, those between curves of one accelerator class
+  and size whose ratings take different Tier-3 paths (each curve's `rating_path` is endpoints `power_method`).
+- `best_tray_over_best_server_same_memory_per_kw`: the tray-over-server comparison within one memory type.
+- `worked_pair_frontier_points`: the point each side's step frontier rests on at each target, with its concurrency
+  (sessions in flight), accelerators engaged, and their ratio.
 - `worked_pair_joint` (not yet printed): the same pair under a joint target, E2E interactivity at the fastest
   preset target and TTFT P90 at most 0.2 s, an illustrative bound.
 

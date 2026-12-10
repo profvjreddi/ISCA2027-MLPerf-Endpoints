@@ -9,8 +9,8 @@ For the ten DeepSeek-V4.1-Flash multi-turn curves, throughput per point-rated ki
 `e2e_avg_interactivity`, both on log axes. Each curve is drawn as its step frontier, the best throughput per kW at
 each E2E interactivity or faster, through submitted points only, with every point marked. Sub-A's two HBM4
 deployments (24 accelerators red, 4 blue) are the worked pair; other four-accelerator tray curves are gray solid,
-eight-accelerator server curves gray dashed. Dotted lines mark the two fastest preset targets, and the arrow
-gives the worked pair's ratio at the fastest one.
+eight-accelerator server curves gray dashed. Dotted lines mark the three fastest preset targets (50, 100, 200), and
+arrows give the worked pair's ratio at 100 and 200. The x range covers every point.
 
 ## Inputs
 

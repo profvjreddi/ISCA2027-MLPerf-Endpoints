@@ -6,7 +6,7 @@ and artifact/analyses/interactivity/results.json (targets_tok_s_user). Computes 
 each curve's step frontier: at every E2E interactivity x*, the best throughput per point kW among the curve's
 points at x* or faster, drawn from the curve's slowest to its fastest point. Log axes.
 The worked pair (Sub-A, HBM4 trays, 4 and 24 accelerators) is drawn in color, other curves in gray, servers
-dashed. Dotted guides mark the two fastest preset targets. The script asserts that labels do not overlap.
+dashed. Dotted guides mark the three fastest preset targets, and arrows give the worked pair's ratio at the two fastest. The script asserts that labels do not overlap.
 Writes artifact/figures/fig08_views/fig_views.{pdf,png}.
 Run: python3 plot.py
 """
@@ -71,20 +71,27 @@ def draw():
         ax.plot(xs, ys, color=col, ls=ls, lw=lw, zorder=z, solid_joinstyle="miter")
         ax.scatter([p["x"] for p in pts], [p["tps_per_kw"] for p in pts], s=(9 if z == 4 else 4), color=col,
                    zorder=z + 1, linewidths=0)
-    for t in TGT[-2:]:
+    for t in TGT[-3:]:
         ax.axvline(t, color=S.SLATE, lw=S.LW_REF, ls=":", zorder=1)
         ax.text(t, 1.0, " %d" % t, transform=ax.get_xaxis_transform(), fontsize=S.FONT_TICK, color=S.MUTED,
                 ha="left", va="top")
-    # worked-pair ratio at the fastest preset target
-    t = TGT[-1]
-    r = WP["large_over_small_per_kw"][str(t)]
-    ylarge = max(p["tps_per_kw"] for p in PTS[WP["large"]] if p["x"] >= t)
-    ysmall = max(p["tps_per_kw"] for p in PTS[WP["small"]] if p["x"] >= t)
-    ax.annotate("", xy=(t * 1.06, ylarge), xytext=(t * 1.06, ysmall),
-                arrowprops=dict(arrowstyle="<->", lw=S.LW_LEADER, color=S.INK, shrinkA=0, shrinkB=0))
-    S.halo_text(ax, t * 1.12, (ylarge * ysmall) ** 0.5, "%.2f$\\times$" % r, fontsize=S.FONT_LABEL, color=S.INK,
-                ha="left", va="center")
-    ax.set_xlim(8, 700)
+    # worked-pair ratio on the step frontiers at the two fastest preset targets, drawn on the guide line
+    for t in TGT[-2:]:
+        r = WP["large_over_small_per_kw"][str(t)]
+        ylarge = max(p["tps_per_kw"] for p in PTS[WP["large"]] if p["x"] >= t)
+        ysmall = max(p["tps_per_kw"] for p in PTS[WP["small"]] if p["x"] >= t)
+        ax.annotate("", xy=(t, ylarge), xytext=(t, ysmall),
+                    arrowprops=dict(arrowstyle="<->", lw=S.LW_LEADER, color=S.INK, shrinkA=0, shrinkB=0), zorder=6)
+        # label placement checked by eye on the rendered PNG: right of the arrow just above the blue step at the
+        # middle target; right of the arrow just above the red step at the fastest, where the plot is empty
+        if t == TGT[-1]:
+            ax.text(t * 1.03, ylarge * 1.06, "%.2f$\\times$" % r, fontsize=S.FONT_LABEL, color=S.INK, ha="left",
+                    va="bottom", zorder=7)
+        else:
+            ax.text(t * 1.04, ysmall * 1.03, "%.2f$\\times$" % r, fontsize=S.FONT_LABEL, color=S.INK, ha="left",
+                    va="bottom", zorder=7)
+    xs_all = [p["x"] for c in CURVES for p in PTS[c["id"]]]
+    ax.set_xlim(min(xs_all) / 1.2, max(xs_all) * 1.3)
     lo = min(p["tps_per_kw"] for c in CURVES for p in PTS[c["id"]])
     hi = max(p["tps_per_kw"] for c in CURVES for p in PTS[c["id"]])
     ax.set_ylim(lo / 1.6, hi * 1.6)

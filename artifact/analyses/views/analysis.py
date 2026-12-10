@@ -105,7 +105,7 @@ for r in E["table2_rows"]["value"]:
     C.append(dict(id=cid, sub=r["sub"], model=MPUB[r["model"]], cls=ASHORT[r["accel_class"]],
                   form=("server" if "server" in ASHORT[r["accel_class"]] else "tray"),
                   cpu=(r["accelerators"] == 0), accelerators=r["accelerators"], trays=r["trays"],
-                  rated_kw=r["rated_kw"], cohort=r["cohort"][5:], serving_framework=sorted(sw),
+                  rated_kw=r["rated_kw"], rating_path=r["power_method"], cohort=r["cohort"][5:], serving_framework=sorted(sw),
                   precision=sorted(prec), points=pts))
 # one submitter can publish several packages of one model on one platform in one cohort: those curves add a package
 # tag (release prefix and trailing index of the package name, e.g. "1.0.1-2")
@@ -140,7 +140,8 @@ for m in sorted({c["model"] for c in C}):
     cm = [c for c in C if c["model"] == m]
     raw_pk = [peak(c, "tps") for c in cm]
     kw_pk = [peak(c, "tps_per_kw") for c in cm]
-    spread[m] = dict(curves=len(cm), raw_max_over_min=max(raw_pk) / min(raw_pk),
+    spread[m] = dict(curves=len(cm), accelerators=sorted({c["accelerators"] for c in cm}),
+                     raw_max_over_min=max(raw_pk) / min(raw_pk),
                      per_kw_max_over_min=max(kw_pk) / min(kw_pk))
 put("peak_spread_by_model", spread, "derived",
     note="max over min across a model's curves of each curve's peak (best point), raw tps and tps per point kW")
@@ -154,11 +155,17 @@ for a, b in itertools.combinations(C, 2):
     r_raw = peak(a, "tps") / peak(b, "tps")
     r_kw = peak(a, "tps_per_kw") / peak(b, "tps_per_kw")
     if (r_raw > 1) != (r_kw > 1):
-        flips.append(dict(pair=[a["id"], b["id"]], raw_ratio=r_raw, per_kw_ratio=r_kw))
+        flips.append(dict(pair=[a["id"], b["id"]], raw_ratio=r_raw, per_kw_ratio=r_kw,
+                          same_class_and_accelerators=(a["cls"] == b["cls"] and a["accelerators"] == b["accelerators"]),
+                          same_rating_path=(a["rating_path"].split(",")[0] == b["rating_path"].split(",")[0])))
 put("peak_order_changes_per_kw", len(flips), "derived", n=pairs, note="same-model curve pairs whose order by peak "
     "throughput differs from their order by peak throughput per point kW",
     filt="all same-model pairs of multi-turn curves")
 put("peak_order_changes_rows", flips, "derived")
+put("peak_order_changes_same_hw_other_rating_path",
+    sum(f["same_class_and_accelerators"] and not f["same_rating_path"] for f in flips), "derived", n=len(flips),
+    note="order changes between curves of one accelerator class and count whose ratings take different Tier-3 paths "
+         "(rack scaling vs component sum)")
 put("peak_order_changes_max_raw_gap", max(max(f["raw_ratio"], 1 / f["raw_ratio"]) for f in flips) - 1 if flips else None,
     "derived", note="largest raw-peak gap among the pairs that change order, as a fraction")
 
@@ -192,6 +199,25 @@ for m in sorted({c["model"] for c in acc_c}):
         row["servers_reaching_%d" % t] = len(bs)
     row["server_curves"], row["tray_curves"] = len(srv), len(tr)
     lead[m] = row
+same_mem = {}
+for m in sorted({c["model"] for c in acc_c}):
+    for mem in sorted({c["cls"].split()[0] for c in acc_c if c["model"] == m}):
+        srv = [c for c in acc_c if c["model"] == m and c["form"] == "server" and c["cls"].split()[0] == mem]
+        tr = [c for c in acc_c if c["model"] == m and c["form"] == "tray" and c["cls"].split()[0] == mem]
+        if not srv or not tr:
+            continue
+        row = {"peak": max(peak(c, "tps_per_kw") for c in tr) / max(peak(c, "tps_per_kw") for c in srv),
+               "server_curves": len(srv), "tray_curves": len(tr),
+               "tray_accelerators": sorted({c["accelerators"] for c in tr}),
+               "server_accelerators": sorted({c["accelerators"] for c in srv})}
+        for t in TARGETS:
+            bs = [v for v in (step(c, t) for c in srv) if v is not None]
+            bt = [v for v in (step(c, t) for c in tr) if v is not None]
+            row[str(t)] = (max(bt) / max(bs)) if bs and bt else None
+            row["servers_reaching_%d" % t] = len(bs)
+        same_mem["%s | %s" % (m, mem)] = row
+put("best_tray_over_best_server_same_memory_per_kw", same_mem, "derived",
+    note="as best_tray_over_best_server_per_kw, restricted to tray and server curves of one memory type")
 put("best_tray_over_best_server_per_kw", lead, "derived",
     note="best tray curve over best server curve of one model, throughput per point kW, at peak and on the step "
          "frontier at each preset E2E interactivity; None where no server curve reaches the target")
@@ -204,6 +230,17 @@ ratios = {"peak": peak(large, "tps_per_kw") / peak(small, "tps_per_kw")}
 for t in TARGETS:
     a, b = step(large, t), step(small, t)
     ratios[str(t)] = (a / b) if a and b else None
+def frontier_point(c, t):
+    v = [p for p in c["points"] if p["x"] >= t]
+    p = max(v, key=lambda p: p["tps_per_kw"]) if v else None
+    return None if p is None else dict(conc=p["conc"], acc_engaged=p["acc_engaged"], x=p["x"],
+                                       sessions_per_accelerator=p["conc"] / p["acc_engaged"])
+
+
+fp = {side: {str(t): frontier_point(c, t) for t in TARGETS} for side, c in (("small", small), ("large", large))}
+put("worked_pair_frontier_points", fp, "measured",
+    note="the point each side of the worked pair's step frontier rests on at each preset target: concurrency "
+         "(sessions in flight), accelerators engaged, and their ratio")
 put("worked_pair", dict(small=small["id"], large=large["id"], small_accelerators=small["accelerators"],
                         large_accelerators=large["accelerators"],
                         large_acc_engaged=sorted({p["acc_engaged"] for p in large["points"]}),

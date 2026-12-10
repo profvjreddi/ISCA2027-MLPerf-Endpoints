@@ -1294,7 +1294,7 @@
 - key: views-order-max-gap-pct
   unit: views
   path: peak_order_changes_max_raw_gap.value
-  format: {decimals: 1, scale: 100}
+  format: {decimals: 2, scale: 100}
   what: largest raw-peak gap, percent, among pairs whose order changes per kW
 - key: views-ds-servers
   unit: views
@@ -1367,3 +1367,93 @@
   path: worked_pair.value.large_over_small_per_kw["200"]
   format: {decimals: 2}
   what: worked pair, larger over smaller per kW at 200 tok/s per user (step frontier)
+- key: views-curves
+  unit: views
+  path: curves.N
+  what: v1.0 multi-turn curves
+- key: views-kimi-acc-min
+  unit: views
+  path: peak_spread_by_model.value["Kimi K3"].accelerators[0]
+  what: fewest provisioned accelerators among Kimi K3 curves
+- key: views-kimi-curves
+  unit: views
+  path: peak_spread_by_model.value["Kimi K3"].curves
+  what: Kimi K3 multi-turn curves
+- key: views-kimi-raw-spread
+  unit: views
+  path: peak_spread_by_model.value["Kimi K3"].raw_max_over_min
+  format: {decimals: 1}
+  what: highest over lowest peak throughput across Kimi K3 curves
+- key: views-kimi-kw-spread
+  unit: views
+  path: peak_spread_by_model.value["Kimi K3"].per_kw_max_over_min
+  format: {decimals: 1}
+  what: highest over lowest peak throughput per point kW across Kimi K3 curves
+- key: views-order-same-hw
+  unit: views
+  path: peak_order_changes_same_hw_other_rating_path.value
+  what: order changes between same-class, same-size curves rated by different Tier-3 paths
+- key: views-mem-lead-peak
+  unit: views
+  path: best_tray_over_best_server_same_memory_per_kw.value["DeepSeek-V4.1-Flash | HBM3e"].peak
+  format: {decimals: 1}
+  what: best HBM3e tray over best HBM3e server per kW at peak, DeepSeek-V4.1-Flash
+- key: views-mem-lead-50
+  unit: views
+  path: best_tray_over_best_server_same_memory_per_kw.value["DeepSeek-V4.1-Flash | HBM3e"]["50"]
+  format: {decimals: 1}
+  what: best HBM3e tray over best HBM3e server per kW at 50 tok/s per user
+- key: views-mem-lead-100
+  unit: views
+  path: best_tray_over_best_server_same_memory_per_kw.value["DeepSeek-V4.1-Flash | HBM3e"]["100"]
+  format: {decimals: 1}
+  what: best HBM3e tray over best HBM3e server per kW at 100 tok/s per user
+- key: views-mem-servers
+  unit: views
+  path: best_tray_over_best_server_same_memory_per_kw.value["DeepSeek-V4.1-Flash | HBM3e"].server_curves
+  what: DeepSeek-V4.1-Flash HBM3e server curves
+- key: views-mem-servers-100
+  unit: views
+  path: best_tray_over_best_server_same_memory_per_kw.value["DeepSeek-V4.1-Flash | HBM3e"].servers_reaching_100
+  what: DeepSeek-V4.1-Flash HBM3e server curves reaching 100 tok/s per user
+- key: views-mem-tray-acc
+  unit: views
+  path: best_tray_over_best_server_same_memory_per_kw.value["DeepSeek-V4.1-Flash | HBM3e"].tray_accelerators[0]
+  what: accelerators of the HBM3e tray curves of DeepSeek-V4.1-Flash
+- key: views-mem-server-acc
+  unit: views
+  path: best_tray_over_best_server_same_memory_per_kw.value["DeepSeek-V4.1-Flash | HBM3e"].server_accelerators[0]
+  what: accelerators of the HBM3e server curves of DeepSeek-V4.1-Flash
+- key: wp-small-max-x
+  unit: views
+  path: worked_pair.value.small_max_x
+  what: fastest E2E interactivity among the smaller deployment's points, tok/s per user
+- key: wp-large-max-x
+  unit: views
+  path: worked_pair.value.large_max_x
+  what: fastest E2E interactivity among the larger deployment's points, tok/s per user
+- key: wp-large-conc-200
+  unit: views
+  path: worked_pair_frontier_points.value.large["200"].conc
+  format: {sep: "{,}"}
+  what: sessions in flight at the larger deployment's frontier point at 200 tok/s per user
+- key: wp-large-acc-200
+  unit: views
+  path: worked_pair_frontier_points.value.large["200"].acc_engaged
+  what: accelerators engaged at that point
+- key: wp-large-spa-200
+  unit: views
+  path: worked_pair_frontier_points.value.large["200"].sessions_per_accelerator
+  what: sessions per engaged accelerator at that point
+- key: wp-small-conc-200
+  unit: views
+  path: worked_pair_frontier_points.value.small["200"].conc
+  what: sessions in flight at the smaller deployment's frontier point at 200 tok/s per user
+- key: wp-small-acc-200
+  unit: views
+  path: worked_pair_frontier_points.value.small["200"].acc_engaged
+  what: accelerators engaged at that point
+- key: wp-small-spa-200
+  unit: views
+  path: worked_pair_frontier_points.value.small["200"].sessions_per_accelerator
+  what: sessions per engaged accelerator at that point
