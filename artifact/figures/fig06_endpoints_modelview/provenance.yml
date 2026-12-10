@@ -7,9 +7,9 @@ records:
     path: artifact/figures/fig06_endpoints_modelview/plot.py
     sha256: bb72030e9f09a32d1d1bc68cb0f27643dbc7fe5f750cc4eaf44b99757c77d47e
   command: cd artifact/figures/fig06_endpoints_modelview && python3 plot.py
-  generated_utc: '2026-12-10T13:50:22+00:00'
+  generated_utc: '2026-12-10T14:40:06+00:00'
   git:
-    commit: 0924b8b6360c7a0d28c1654401069b9b56d0cd08
+    commit: 6d07a8a50f275da6771b7b0e9b8af1b35976e0db
     dirty: true
   python: 3.14.3
   packages:
@@ -22,13 +22,13 @@ records:
   results_read:
   - unit: endpoints
     path: artifact/analyses/endpoints/results.json
-    sha256: fb50eb8f42907b2f29b784f0dadf269da9a574c03d2c13b1fcf6d86f2e815bbb
+    sha256: 8c64cd4932fe79f62fda6903d94e8d6f8599bdee397f1cf7db68c4035b7e5ccb
     keys_read:
     - display_names
     - model_labels
   - unit: interactivity
     path: artifact/analyses/interactivity/results.json
-    sha256: 9340d03bfdbf793221e497fbc3aac54ba0ebd52e6be2b37725d2e9cef2f39a20
+    sha256: 512186450dd515ee515139b1d52496e147cb51ca05d87bab96c979a4931f4d61
     keys_read:
     - fig_gen_ratio_series
     - fig_series
@@ -37,7 +37,7 @@ records:
     - targets_tok_s_user
   - unit: stepcost
     path: artifact/analyses/stepcost/results.json
-    sha256: ab7950d2c79fe0cbf2f35737d1a7a4087ff404dab3938dc8a231afcb82883d9f
+    sha256: 73941e05f0d4093645cb07f96a71788a1a83ccfbc769df21518c812b1449f18d
     keys_read:
     - curves
     - fig7d_series
@@ -45,19 +45,19 @@ records:
   - unit: endpoints
     via: script reads artifact/analyses/endpoints/results.json
     ledger: artifact/analyses/endpoints/inputs.json
-    ledger_sha256: 9841c2da1b4ec7b3cc29e029804a64ebcb32aee846ac2580c192d1880b3d97ff
+    ledger_sha256: 8668469d83d0c5400896d93006851cce3d3fa8b5d9aa7a40f649ce287a6c2ee8
   - unit: interactivity
     via: script reads artifact/analyses/interactivity/results.json
     ledger: artifact/analyses/interactivity/inputs.json
-    ledger_sha256: fca27c371d4c76e6f686d4214bb43879f7b5f4c24f653adf5257e165749b6560
+    ledger_sha256: 21eb6d5c1ace0e2d6e0c445ce052e00f65f84fbcaf927909796b6023c4c95cca
   - unit: stepcost
     via: script reads artifact/analyses/stepcost/results.json
     ledger: artifact/analyses/stepcost/inputs.json
-    ledger_sha256: 3083876ba1b268371b65cabcde6fa7b63ca0ac8dd2fa25bc3f41f2857a06898d
+    ledger_sha256: 1805c9200eeb7e8cdea199982f34a249e308211a702c2947cc5c3c4431c21322
   - unit: findings-curves
     via: stepcost reads artifact/analyses/findings-curves/analysis.py
     ledger: artifact/analyses/findings-curves/inputs.json
-    ledger_sha256: fa4c8c49ab0353e6d8fb7f3c1cd5026cc2208d63b50cbaa83bcd0228d69dd18b
+    ledger_sha256: a79bb4afbee4e771e906183013bedfd6207d33f5c92dbb1c90d119e2f4d5aac1
   raw_inputs_count: 2929
   raw_inputs:
   - path: data/raw/endpoints/agentic_specs/dsv4_agentic_benchmark.yaml

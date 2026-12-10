@@ -9,7 +9,7 @@ meta:
   numbers_matched_in_file_units: 0
   numbers_unmatched_discriminating: 0
   numbers_from_registry: 253
-  numbers_from_registry_unit_not_in_paragraph_pointers: 7
+  numbers_from_registry_unit_not_in_paragraph_pointers: 0
   macros_undefined: 0
 units:
   corpus:
@@ -18617,8 +18617,8 @@ claims:
   line: 42
   text: MLPerf Inference~, the benchmark that recorded this shift, has made serving results comparable since 2019. It fixes
     reference models and accuracy targets, runs every submission through a common load generator, and requires full disclosure
-    and peer review. It became the shared yardstick of what we call the predictive generation (Gen~I, from 2019), when models
-    such as ResNet-50, BERT, and 3D-UNet an
+    and peer review. MLCommons judges a benchmark by four principles. A benchmark must be \textit{relevant} to the workloads,
+    hardware, and needs of the industry, \t
   numbers:
   - printed: '3'
     unit: generations
@@ -18636,7 +18636,7 @@ claims:
   - generations/representative_workloads
 - id: sec1_intro:p7
   file: sections/sec1_intro.tex
-  line: 54
+  line: 58
   text: Serving has since moved through two more generations. The generative generation (Gen~II, from 2023) brought large
     language models (LLMs), diffusion models, and mixture-of-experts (MoE) models, which generate their output over many steps
     within one request. The first LLM in MLPerf Inference, GPT-J, entered in September 2023, about nine months after ChatGPT~,
@@ -18651,7 +18651,7 @@ claims:
   - lesson1/llm_first_most_submitted
 - id: sec1_intro:p8
   file: sections/sec1_intro.tex
-  line: 57
+  line: 61
   text: To bring that work back into the measurement, we built MLPerf Endpoints in 2026 to measure AI serving as a network
     service~, and it is now the successor to MLPerf Inference in the datacenter. This paper shows how MLPerf's own record
     shaped that design and what its first results reveal, through three contributions.
@@ -18662,7 +18662,7 @@ claims:
   evidence_pointers: []
 - id: sec1_intro:p9
   file: sections/sec1_intro.tex
-  line: 59
+  line: 63
   text: First, we characterize nearly eight years of MLPerf's published results (Section~) and draw four lessons, three testing
     the assumptions that held when Inference was designed and one on the rules and review that make its results trusted (Section~).
     Measured by model half-life, which applies to any benchmark with a dated workload list, MLPerf's workloads turn over within
@@ -18688,7 +18688,7 @@ claims:
   - lesson4/multinode_power_rows_any_division
 - id: sec1_intro:p10
   file: sections/sec1_intro.tex
-  line: 64
+  line: 68
   text: Second, we describe the design of Endpoints that answers these lessons (Section~). Endpoints is built for buyers,
     around three goals, results that are current, comprehensive, and comparable across systems of any scale. Submissions arrive
     continuously and are published twice a month, and the working group can add models to a round while it runs. The benchmark
@@ -18718,7 +18718,7 @@ claims:
   - findings-curves/e2_curves_declared_config_varies.excluding_src_doc_partition_and_no_accel_partition
 - id: sec1_intro:p11
   file: sections/sec1_intro.tex
-  line: 70
+  line: 74
   text: Third, we report the first two releases of Endpoints results, 24 load curves with 237 load points, and measure how
     far a comparison between platforms moves along a load curve timed at the client, the result format the open InferenceX
     benchmark already publishes~ (Section~). One submitter ran each of three models on an older system and a newer one that
@@ -19241,9 +19241,9 @@ claims:
   - spread/within_org_spread.power_rows_removed.ratio_median
   - spread/spread_all_ratio_median_ci95
   - spread/groups_k_ge2
-- id: sec3_lesson1:p5
+- id: sec3_lesson1:p6
   file: sections/sec3_lesson1.tex
-  line: 25
+  line: 27
   text: 'To measure that pace, we define \emph{model half-life}, the time after which half of the workloads a suite measures
     on a given date are no longer measured. For each date, we track the share of its workloads still measured after a given
     delay, counting a workload still in the suite only at the delays observed so far, average that share over dates, and take
@@ -19327,9 +19327,9 @@ claims:
   - halflife/headline
   - halflife/spec_summary
   - halflife/tpc_summary
-- id: sec3_lesson1:p6
+- id: sec3_lesson1:p7
   file: sections/sec3_lesson1.tex
-  line: 29
+  line: 31
   text: Submitters moved to new models as soon as the suite offered them. GPT-OSS-120B, added in v6.0, drew 23 of the 29 Closed
     datacenter submitters in v6.1, the most of any model, against 17 for Llama 2 70B, in the suite since v4.0, and DeepSeek-R1
     grew from 5 submitters in its first round to 15 two rounds later (Figure~a). Submitters also spread their effort over
@@ -19404,9 +19404,9 @@ claims:
   - lesson1/submitters_matrix
   - corpus/inf_closed_dc_submitters_by_round
   - lesson1/median_families_per_submitter_by_round
-- id: sec3_lesson1:p7
+- id: sec3_lesson1:p8
   file: sections/sec3_lesson1.tex
-  line: 33
+  line: 35
   text: 'The suite also fixes when results on existing models are reported. An MLPerf result describes a system, not a chip,
     the hardware together with its drivers, libraries, kernels, and serving software, and the configuration in which they
     are deployed, which is why the best results of different submitters on the same accelerator span a median of 4.1\% (Section~).
@@ -19471,13 +19471,13 @@ claims:
   - lesson3/trn_systems_by_round
   - lesson3/first_multinode_round
   - lesson3/max_system_values
-- id: sec3_lesson3:p3
+- id: sec3_lesson3:p4
   file: sections/sec3_lesson3.tex
-  line: 26
-  text: 'The second and third assumptions, that queries carry no state and that the system under test is a single server,
-    held through Gen~I. Gen~III breaks the second. A tool-using session accumulates context over many turns, and a system
-    serving many sessions must hold their growing KV caches beside the weights or move them to host memory and back. Inference''s
-    clock covers the memory traffic inside each '
+  line: 28
+  text: The second and third assumptions, that queries carry no state and that the system under test is a single server, held
+    through Gen~I. Gen~III sessions break the first of them. A tool-using session accumulates context over many turns, and
+    a system serving many sessions must hold their growing KV caches beside the weights or move them to host memory and back.
+    Inference's clock covers the memory traff
   numbers:
   - printed: '18'
     macro: kimi-host-kv-configs
@@ -19508,9 +19508,9 @@ claims:
   evidence_pointers:
   - lesson2/wdt_distinct_strings
   - findings-work/e6_distinct_configs_with_host_kv
-- id: sec3_lesson3:p4
+- id: sec3_lesson3:p5
   file: sections/sec3_lesson3.tex
-  line: 29
+  line: 31
   text: The single-server assumption held until the large LLMs and MoE models of Gen~II spread across machines and into racks.
     Once a model and its KV cache outgrow a server's HBM, serving systems split prefill and decode across machines~ and spread
     MoE models over many accelerators~, which puts the interconnect on the serving path. MLPerf's Inference results show the
@@ -19561,9 +19561,9 @@ claims:
   - lesson3/median_system_range_v07_v61
   - lesson3/max_system_values
   - generations/ge72_by_type_and_era
-- id: sec3_lesson3:p5
+- id: sec3_lesson3:p6
   file: sections/sec3_lesson3.tex
-  line: 41
+  line: 43
   text: How these large systems are built is harder to see. The result schema records scale only as a node count, so a rack
     that reports each of its compute trays as a node looks the same as a cluster of servers joined by a network. In v6.1,
     16 of the 26 multi-node systems are trays inside one rack, and the rest, including the largest, are network-linked clusters.\footnote{A
@@ -19597,9 +19597,9 @@ claims:
   - lesson3/multinode_systems_last_round
   - lesson3/multinode_decomposition
   - lesson3/multinode_systems_last_round
-- id: sec3_lesson3:p6
+- id: sec3_lesson3:p7
   file: sections/sec3_lesson3.tex
-  line: 49
+  line: 51
   text: Admitting multi-node systems did not by itself let them show what they can do. Inference accepted multi-node submissions
     from v4.1, but its reference models could each be served within one server, so in our experience most multi-node results
     replicated a single-node deployment across nodes and scaled its throughput by data parallelism. Of the 184 multi-node
@@ -19649,9 +19649,9 @@ claims:
   source_files: []
   evidence_pointers:
   - multinode_scaling/multinode_rows
-- id: sec3_lesson3:p7
+- id: sec3_lesson3:p8
   file: sections/sec3_lesson3.tex
-  line: 53
+  line: 55
   text: The range of scale also strained how Inference judged latency. Its Server and Interactive scenarios fix one bound
     per model on the 99th-percentile time to first token and time per output token, and each bound had to suit every system
     that might run the model, from a single CPU server to a multi-accelerator node and, from v4.1, racks of many nodes, built
@@ -19703,9 +19703,9 @@ claims:
   evidence_pointers:
   - findings-curves/inference_bounds_ms
   - corpus/feat_interactive_scenario_first
-- id: sec3_lesson3:p8
+- id: sec3_lesson3:p9
   file: sections/sec3_lesson3.tex
-  line: 56
+  line: 58
   text: 'One bound also reads systems of different scales at very different parts of their range. Applied to the 8 single-turn
     Endpoints curves of these two models, the Server bound selects a point at 2 to 33\% of peak throughput on the DeepSeek-R1
     racks, 46 to 47\% on the GPT-OSS-120B racks, and 61\% on a four-accelerator system. The comparison is an analogy, since
@@ -19763,9 +19763,9 @@ claims:
   source_files: []
   evidence_pointers:
   - findings-curves/e1_curves
-- id: sec3_lesson4:p2
+- id: sec3_lesson4:p3
   file: sections/sec3_lesson4.tex
-  line: 8
+  line: 10
   text: Under Inference's fourth assumption, one operating point describes a system, and power is an optional measurement
     taken at that point~. Throughput alone cannot compare a single CPU server with a multi-rack deployment, since the larger
     system trivially wins, so a serving benchmark needs a normalization factor, and one that every submitter accepts. For
@@ -19775,9 +19775,9 @@ claims:
   - tschand2025mlperfpower
   source_files: []
   evidence_pointers: []
-- id: sec3_lesson4:p3
+- id: sec3_lesson4:p4
   file: sections/sec3_lesson4.tex
-  line: 14
+  line: 16
   text: Measured power proved hard to sustain. The red labels on Figure~'s datacenter Inference lane mark the first and last
     rounds that carried it. The metered share of Closed datacenter results peaked at 15.2\% in v2.0, began to fall while every
     system still ran on one node, and has been zero since v6.0, in both the public results and the official result files.
@@ -19827,9 +19827,9 @@ claims:
   - lesson4/cdc_power_share_pct_by_round
   - lesson4/v60_official_power_rows
   - lesson4/v61_official_power_rows
-- id: sec3_lesson4:p4
+- id: sec3_lesson4:p5
   file: sections/sec3_lesson4.tex
-  line: 17
+  line: 19
   text: 'The method also stopped describing the systems being built. Metered Inference systems reached at most 18 accelerators
     on one node, and no multi-node Inference result in any division carried power, even as performance submissions grew past
     a rack (Section~). A wall-plug meter on one server has no simple counterpart for a rack whose trays share power delivery,
@@ -19857,9 +19857,9 @@ claims:
   - lesson4/max_metered_acc_range
   - lesson4/multinode_power_rows_any_division
   - lesson4/so_all
-- id: sec3_lesson4:p5
+- id: sec3_lesson4:p6
   file: sections/sec3_lesson4.tex
-  line: 20
+  line: 22
   text: Provisioned power is easier to agree on. It is a key figure in designing AI data centers and smaller deployments alike,
     since operators are typically limited by the power they can provision rather than by floor space, it approximates total
     cost of ownership, and it can be stated or estimated for any system from published ratings. Cloud providers that evaluated
@@ -19869,13 +19869,13 @@ claims:
   - mlcommons2026endpointsrules
   source_files: []
   evidence_pointers: []
-- id: sec3_lesson5:p2
+- id: sec3_lesson5:p3
   file: sections/sec3_lesson5.tex
-  line: 11
-  text: The first three lessons concern what Inference measured. The fourth concerns why its results matter. MLPerf results
-    are valuable because they are trusted. Buyers cite them in requests for proposals, and the industry treats them as a reference
-    for what a system actually delivers. That trust rests on principles Inference held from the start, that results be relevant,
-    fair, reproducible, and inclusiv
+  line: 14
+  text: The first three lessons concern what Inference measured. The fourth concerns why its results matter. Buyers cite MLPerf
+    results in requests for proposals, and the industry treats them as a reference for what a system actually delivers. That
+    trust rests on the principles of Section~ and on review by competing submitters under clearly defined rules~. Submitters
+    examine and challenge one another's re
   numbers:
   - printed: 68{,}247
     macro: corpus-results
@@ -19884,7 +19884,7 @@ claims:
     value: 68247
     transform: 'format {"sep": "{,}"}'
     match_scope: registry
-    unit_in_paragraph_pointers: false
+    unit_in_paragraph_pointers: true
   - printed: '188'
     macro: corpus-submitters
     unit: corpus
@@ -19892,14 +19892,16 @@ claims:
     value: 188
     transform: format {}
     match_scope: registry
-    unit_in_paragraph_pointers: false
+    unit_in_paragraph_pointers: true
   citations:
   - reddi2020mlperfinference
   source_files: []
-  evidence_pointers: []
-- id: sec3_lesson5:p4
+  evidence_pointers:
+  - corpus/corpus_results_total.all_divisions
+  - corpus/div_orgs.overall_normalized
+- id: sec3_lesson5:p5
   file: sections/sec3_lesson5.tex
-  line: 15
+  line: 19
   text: Endpoints therefore changed how review runs, not what it requires. It keeps peer review, reproducibility, transparency,
     and availability, but reviews each submission on its own schedule. Reviewers and submitters work asynchronously, through
     issues filed on the submission, with no standing review meetings, so each reviewer takes the time a result needs within
@@ -19912,7 +19914,7 @@ claims:
     value: 21.0
     transform: format {}
     match_scope: registry
-    unit_in_paragraph_pointers: false
+    unit_in_paragraph_pointers: true
   - printed: '42'
     macro: rule-objection-resolution-days
     unit: source_facts
@@ -19920,11 +19922,13 @@ claims:
     value: 42.0
     transform: format {}
     match_scope: registry
-    unit_in_paragraph_pointers: false
+    unit_in_paragraph_pointers: true
   citations:
   - mlcommons2026endpointsrules
   source_files: []
-  evidence_pointers: []
+  evidence_pointers:
+  - source_facts/review_window_days
+  - source_facts/objection_resolution_days
 - id: sec4_endpoints:p3
   file: sections/sec4_endpoints.tex
   line: 28
@@ -20254,23 +20258,25 @@ claims:
   - source_facts/per_query_tag_min_bits
 - id: sec4_endpoints:p19
   file: sections/sec4_endpoints.tex
-  line: 83
-  text: Accuracy is checked twice, inline on the timed run and in separate SWE-bench Verified runs~. The inline score matches
-    each completed turn to the dataset's expected assistant turn, by an intent code in workflow turns and by normalized executable
-    names in coding turns, and every agentic point must pass it~. Each curve also runs SWE-bench, separately from its load
-    points, exactly four times, once per
+  line: 84
+  text: 'Accuracy is checked three ways, inline on the timed run, by the mean output length per turn, and in separate SWE-bench
+    Verified runs~. The inline score matches each completed turn to the dataset''s expected assistant turn, by an intent code
+    in workflow turns and by normalized executable names in coding turns, and every agentic point must pass it~. Every agentic
+    point must also keep its mean output '
   numbers: []
   citations:
   - jimenez2024swebench
   - mlcommons2026endpointsclient
+  - mlcommons2026endpointsmultiturn
   - mlcommons2026endpointsrules
   - openai2024swebenchverified
-  source_files: []
+  source_files:
+  - artifact/sources/repo_cache/EP/examples/10_Agentic_Inference/README.md
   evidence_pointers:
   - source_facts/swe_bench_runs_agentic
 - id: sec4_endpoints:p20
   file: sections/sec4_endpoints.tex
-  line: 88
+  line: 89
   text: \begin{figure*}[t] \centering \includegraphics[width=0.93\textwidth]{artifact/figures/fig06_endpoints_modelview/fig_endpoints_modelview.pdf}
     \caption{A newer system's advantage is larger when each user needs faster replies. Sub-A's HBM4 platform serves 1.83 to
     1.88$\times$ the throughput of its HBM3e platform at peak, and 2.8 to 4.7$\times$ at the fastest preset per-user rate
@@ -20331,7 +20337,7 @@ claims:
   - findings-curves/e2_nodes_are_4acc_trays
 - id: sec4_endpoints:p22
   file: sections/sec4_endpoints.tex
-  line: 102
+  line: 103
   text: Lesson~2 showed serving outgrowing one server, so we time the service where a user sits. The clock starts when a client
     issues a request and stops as tokens arrive back at that client, so routing, queueing, cache lookup, and the network hop
     all fall inside the measurement. The client sends each turn over HTTP with a session-ID header~, and the submitter configures
@@ -20344,7 +20350,7 @@ claims:
   evidence_pointers: []
 - id: sec4_endpoints:p23
   file: sections/sec4_endpoints.tex
-  line: 105
+  line: 106
   text: A client outside the service must never become the bottleneck. The reference client spreads requests from one load-generating
     process over worker processes pinned to CPU cores and takes every timestamp in the load-generating process, so TTFT carries
     a small fixed bias that its documentation gives as 20 to 100 microseconds. Against a test server with no compute, the
@@ -20378,7 +20384,7 @@ claims:
   - source_facts/ttft_zmq_bias_us
 - id: sec4_endpoints:p24
   file: sections/sec4_endpoints.tex
-  line: 109
+  line: 110
   text: 'The rules define two client scenarios, and both include network latency in every timing~. In Client on Prem (CoP),
     the submitter runs the reference client and the server, co-located or joined by a local network, and documents the topology
     and baseline latency~. In Client over Network (CoN), MLCommons runs the client and reaches the endpoint across the public
@@ -20393,7 +20399,7 @@ claims:
   - endpoints/rules_system_desc_fields_scenario
 - id: sec4_endpoints:p25
   file: sections/sec4_endpoints.tex
-  line: 112
+  line: 113
   text: A timer outside the service measures the whole deployment but cannot see how it is built, so every v1.0 accelerator
     load point declares its serving setup. Each states whether it uses disaggregated serving and which scale-up interconnect
     joins its accelerators. In the published results, every multi-tray point runs disaggregated within one 72-accelerator
@@ -20415,7 +20421,7 @@ claims:
   - endpoints/multitray_within_one_domain
 - id: sec4_endpoints:p27
   file: sections/sec4_endpoints.tex
-  line: 120
+  line: 121
   text: A CPU server and a rack cannot be compared on raw throughput, since the larger system would trivially win, so Endpoints
     divides each point's throughput by the power provisioned for the hardware that point engages~. The v1.0 ratings run from
     1.5~kW for the CPU server to 152~kW for a full rack. Measured energy per unit of work would be the ideal denominator,
@@ -20444,7 +20450,7 @@ claims:
   - endpoints/rated_kw_range
 - id: sec4_endpoints:p28
   file: sections/sec4_endpoints.tex
-  line: 125
+  line: 126
   text: Tier~3 offers two paths. A submitter can declare the provisioned power its system is actually rated for, from an official
     published reference such as a rack rating, scaled by whole nodes for a partial rack. Endpoints prefers this path, because
     it keeps results transparent and reproducible. A submitter whose system has no published rating, such as a non-standard
@@ -20499,7 +20505,7 @@ claims:
   - findings-work/e7_same_tray_ratio_minus_1
 - id: sec4_endpoints:p29
   file: sections/sec4_endpoints.tex
-  line: 129
+  line: 130
   text: Every submitter-supplied value must cite a public, verifiable source, because a self-declared figure counts as no
     value, and a result that relies on MLCommons defaults is tagged as estimated. A submitter that finds the formula or a
     default materially different from its system's actual provisioned power must report the divergence, whether the estimate
@@ -20541,7 +20547,7 @@ claims:
   - endpoints/overhead_fraction
 - id: sec4_endpoints:p31
   file: sections/sec4_endpoints.tex
-  line: 138
+  line: 139
   text: Endpoints keeps what made Inference comparable. It inherits fixed models, per-model accuracy targets, published for
     the agentic models and carried over from Inference for the single-turn ones, and peer review, which the cross-submitter
     spread of Section~ makes necessary. Every multi-turn point cleared its per-model inline accuracy threshold (Section~)~.
@@ -20556,7 +20562,7 @@ claims:
   - spread/spread_all
 - id: sec4_endpoints:p32
   file: sections/sec4_endpoints.tex
-  line: 142
+  line: 143
   text: Endpoints defines each result by division, client scenario, workload type, and model. Standardized plays the role
     of Inference's Closed division and requires what the rules call model equivalence, full software disclosure, and whitebox
     transparency. Serviced, not yet open in v1.0, is defined for commercial API services reached over the public Internet
@@ -20569,7 +20575,7 @@ claims:
   - endpoints/point_division_by_release
 - id: sec4_endpoints:p33
   file: sections/sec4_endpoints.tex
-  line: 145
+  line: 146
   text: The review process and measurement rules keep results comparable across submitters~. After an automated compliance
     check, reviewers from competing submitters have 21 days to file typed objections, such as methodology or reproducibility.
     A result cannot be edited during review, and an unanswered objection withdraws the submission~. Each submitter chooses
@@ -21851,7 +21857,7 @@ claims:
   evidence_pointers: []
 - id: sec8_conclusion:p3
   file: sections/sec8_conclusion.tex
-  line: 17
+  line: 18
   text: The first two Endpoints releases show what a result timed at the client and reported as a curve reveals. In v1.0,
     one submitter's newer platform, which also runs different software, serves about 1.8 times the throughput of its predecessor
     at peak and 2.8 to 4.7 times as much at the fastest preset per-user rate both reach. Most curves that record their setup
@@ -21864,7 +21870,7 @@ claims:
     value: 1.8258131684148724
     transform: 'format {"decimals": 1}'
     match_scope: registry
-    unit_in_paragraph_pointers: false
+    unit_in_paragraph_pointers: true
   - printed: '2.8'
     macro: gen-fast-ratio-min
     unit: interactivity
@@ -21872,7 +21878,7 @@ claims:
     value: 2.834545982045785
     transform: 'format {"decimals": 1}'
     match_scope: registry
-    unit_in_paragraph_pointers: false
+    unit_in_paragraph_pointers: true
   - printed: '4.7'
     macro: gen-fast-ratio-max
     unit: interactivity
@@ -21880,7 +21886,10 @@ claims:
     value: 4.701943547215674
     transform: 'format {"decimals": 1}'
     match_scope: registry
-    unit_in_paragraph_pointers: false
+    unit_in_paragraph_pointers: true
   citations: []
   source_files: []
-  evidence_pointers: []
+  evidence_pointers:
+  - interactivity/gen_pairs_range.peak_ratio.min
+  - interactivity/gen_pairs_range.R_at_largest_shared_target
+  - findings-curves/e2_curves_declared_config_varies.excluding_src_doc_partition_and_no_accel_partition
