@@ -7,9 +7,9 @@ records:
     path: artifact/figures/fig08_views/plot.py
     sha256: f7c29258ba44f03fcc0308236985bfbdadcb51265569ee000b8cbc247b406b4b
   command: cd artifact/figures/fig08_views && python3 plot.py
-  generated_utc: '2026-12-10T23:12:40+00:00'
+  generated_utc: '2026-12-10T23:19:29+00:00'
   git:
-    commit: b8c7c6c5d075a6c2deeb2a993e821b7918ad9200
+    commit: e93b53b02256eb6592be08dbe44d7e673c053cec
     dirty: true
   python: 3.14.3
   packages:
@@ -22,12 +22,12 @@ records:
   results_read:
   - unit: interactivity
     path: artifact/analyses/interactivity/results.json
-    sha256: d31ef2403437a8d2aa5ab1f147bfb51e713032f4933faf492ad0d5860bb58045
+    sha256: 80731c580a40b6cf545d03406103324ef1db055db1dcdd0b3a052071ed230e40
     keys_read:
     - targets_tok_s_user
   - unit: views
     path: artifact/analyses/views/results.json
-    sha256: dd88cf88f6b76a494e13bc2144615b1b45b5b0153b79b2871fc441d5d7c453f8
+    sha256: 4528e790590c569fa7e77fa8b8c5b1291e2936f38105732478caeda6499fe9ed
     keys_read:
     - curves
     - points
@@ -36,15 +36,15 @@ records:
   - unit: interactivity
     via: script reads artifact/analyses/interactivity/results.json
     ledger: artifact/analyses/interactivity/inputs.json
-    ledger_sha256: ab6e2b586f31b9c0c7a0f11e179596303e38c56b5d77793855297264f5e5f49f
+    ledger_sha256: edec00a78183f26ff737660eea0bee9e9a04ff942d508f50fc88b59a00ec4ab0
   - unit: endpoints
     via: interactivity reads artifact/analyses/endpoints/results.json
     ledger: artifact/analyses/endpoints/inputs.json
-    ledger_sha256: f7b8169a99e79a211371a8b27583a261e43c5e9643a0f1cde580060978692b92
+    ledger_sha256: 4571e9efd5bfaf0f2cec2e070c1a91eaea3e2317b11a57e458c34db78bd9cdd0
   - unit: views
     via: script reads artifact/analyses/views/results.json
     ledger: artifact/analyses/views/inputs.json
-    ledger_sha256: 56a283fd7d58241d016da251ff1405621bacbe03e89f6f6dff072386a4bd5a03
+    ledger_sha256: 50a21a52371ca7b1327d25a9847b338b898e863b5ca3aafe95343888be253976
   raw_inputs_count: 3973
   raw_inputs:
   - path: data/raw/endpoints/agentic_specs/dsv4_agentic_benchmark.yaml

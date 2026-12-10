@@ -9,7 +9,7 @@ meta:
   numbers_matched_in_file_units: 0
   numbers_unmatched_discriminating: 0
   numbers_from_registry: 280
-  numbers_from_registry_unit_not_in_paragraph_pointers: 2
+  numbers_from_registry_unit_not_in_paragraph_pointers: 0
   macros_undefined: 0
 units:
   corpus:
@@ -27429,87 +27429,9 @@ claims:
   - findings-work/
   - corpus/ep_by_release
   - corpus/ep_curves_total
-- id: sec5a_findings:p4
+- id: sec5a_findings:p5
   file: sections/sec5a_findings.tex
-  line: 15
-  text: \begin{figure}[t] \centering \includegraphics[width=\columnwidth]{artifact/figures/fig08_views/fig_views.pdf} \caption{Throughput
-    per provisioned kilowatt of the 10 DeepSeek-V4.1-Flash curves against E2E interactivity, on log axes. Each line steps
-    through the best throughput per kilowatt at each E2E interactivity or faster, using submitted points only, and each point
-    is rated for the trays it enga
-  numbers:
-  - printed: '10'
-    macro: views-ds-curves
-    unit: views
-    key: peak_spread_by_model.value["DeepSeek-V4.1-Flash"].curves
-    value: 10
-    transform: format {}
-    match_scope: registry
-    unit_in_paragraph_pointers: true
-  - printed: '24'
-    macro: wp-large-acc
-    unit: views
-    key: worked_pair.value.large_accelerators
-    value: 24
-    transform: format {}
-    match_scope: registry
-    unit_in_paragraph_pointers: true
-  - printed: '4'
-    macro: wp-small-acc
-    unit: views
-    key: worked_pair.value.small_accelerators
-    value: 4
-    transform: format {}
-    match_scope: registry
-    unit_in_paragraph_pointers: true
-  - printed: '1.06'
-    macro: wp-peak
-    unit: views
-    key: worked_pair.value.large_over_small_per_kw.peak
-    value: 1.0619074942040252
-    transform: 'format {"decimals": 2}'
-    match_scope: registry
-    unit_in_paragraph_pointers: true
-  - printed: '2.24'
-    macro: wp-200
-    unit: views
-    key: worked_pair.value.large_over_small_per_kw["200"]
-    value: 2.238417138304516
-    transform: 'format {"decimals": 2}'
-    match_scope: registry
-    unit_in_paragraph_pointers: true
-  - printed: '200'
-    macro: gen-target-top-tok-s
-    unit: interactivity
-    key: targets_top_tok_s_user.value
-    value: 200
-    transform: format {}
-    match_scope: registry
-    unit_in_paragraph_pointers: true
-  - printed: '100'
-    macro: gen-target-4-tok-s
-    unit: interactivity
-    key: targets_tok_s_user.value[3]
-    value: 100
-    transform: format {}
-    match_scope: registry
-    unit_in_paragraph_pointers: true
-  - printed: '200'
-    macro: gen-target-top-tok-s
-    unit: interactivity
-    key: targets_top_tok_s_user.value
-    value: 200
-    transform: format {}
-    match_scope: registry
-    unit_in_paragraph_pointers: true
-  citations: []
-  source_files: []
-  evidence_pointers:
-  - views/points
-  - interactivity/targets_tok_s_user
-  - views/peak_spread_by_model
-- id: sec5a_findings:p6
-  file: sections/sec5a_findings.tex
-  line: 27
+  line: 18
   text: Throughput per provisioned kilowatt places the CPU server, the eight-accelerator servers, and deployments of 4 to
     48 accelerators on one axis. Taking each curve at its peak, raw throughput across the curves of one model spans 182$\times$
     for DeepSeek-V4.1-Flash and 162$\times$ for Qwen3.6-35B-A3B, while throughput per kilowatt spans 24$\times$ and 19$\times$.
@@ -27591,6 +27513,84 @@ claims:
   source_files: []
   evidence_pointers:
   - views/accelerator_range
+- id: sec5a_findings:p6
+  file: sections/sec5a_findings.tex
+  line: 21
+  text: \begin{figure}[t] \centering \includegraphics[width=\columnwidth]{artifact/figures/fig08_views/fig_views.pdf} \caption{Throughput
+    per provisioned kilowatt of the 10 DeepSeek-V4.1-Flash curves against E2E interactivity, on log axes. Each line steps
+    through the best throughput per kilowatt at each E2E interactivity or faster, using submitted points only, and each point
+    is rated for the trays it enga
+  numbers:
+  - printed: '10'
+    macro: views-ds-curves
+    unit: views
+    key: peak_spread_by_model.value["DeepSeek-V4.1-Flash"].curves
+    value: 10
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '24'
+    macro: wp-large-acc
+    unit: views
+    key: worked_pair.value.large_accelerators
+    value: 24
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '4'
+    macro: wp-small-acc
+    unit: views
+    key: worked_pair.value.small_accelerators
+    value: 4
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '1.06'
+    macro: wp-peak
+    unit: views
+    key: worked_pair.value.large_over_small_per_kw.peak
+    value: 1.0619074942040252
+    transform: 'format {"decimals": 2}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '2.24'
+    macro: wp-200
+    unit: views
+    key: worked_pair.value.large_over_small_per_kw["200"]
+    value: 2.238417138304516
+    transform: 'format {"decimals": 2}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '200'
+    macro: gen-target-top-tok-s
+    unit: interactivity
+    key: targets_top_tok_s_user.value
+    value: 200
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '100'
+    macro: gen-target-4-tok-s
+    unit: interactivity
+    key: targets_tok_s_user.value[3]
+    value: 100
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '200'
+    macro: gen-target-top-tok-s
+    unit: interactivity
+    key: targets_top_tok_s_user.value
+    value: 200
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  citations: []
+  source_files: []
+  evidence_pointers:
+  - views/points
+  - interactivity/targets_tok_s_user
+  - views/peak_spread_by_model
 - id: sec5a_findings:p7
   file: sections/sec5a_findings.tex
   line: 30
@@ -27763,7 +27763,7 @@ claims:
     value: 50
     transform: format {}
     match_scope: registry
-    unit_in_paragraph_pointers: false
+    unit_in_paragraph_pointers: true
   - printed: '19.1'
     macro: views-lead-100
     unit: views
@@ -27779,7 +27779,7 @@ claims:
     value: 100
     transform: format {}
     match_scope: registry
-    unit_in_paragraph_pointers: false
+    unit_in_paragraph_pointers: true
   - printed: '1'
     macro: views-servers-reaching-100
     unit: views
@@ -27800,6 +27800,7 @@ claims:
   source_files: []
   evidence_pointers:
   - views/max_interactivity_by_form
+  - interactivity/targets_tok_s_user
 - id: sec5a_findings:p10
   file: sections/sec5a_findings.tex
   line: 39
