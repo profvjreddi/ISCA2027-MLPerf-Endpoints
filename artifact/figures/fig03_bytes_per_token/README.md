@@ -50,6 +50,18 @@ Every operation between a `results.json` value and the page. None changes a stor
 - `plot.py:304-306`: the panel (b) title prints the first and latest rounds' 4-bit shares with `.1f`.
 - `plot.py:312-321`: asserts that every drawn point array and stacked share equals its `results.json` value, and prints a PASS line.
 
+## Precision before v5.0 (extracted, not plotted)
+
+The dashed top bar of panel (b) says the *public exports* carry no precision before v5.0, which stays true. The
+results repositories do record a declared weight type for every round from v0.7 (v0.5 has no datacenter category),
+and [`artifact/analyses/precision_history/`](../../analyses/precision_history/METHOD.md) extracts it. Its v5.0 and
+v5.1 counts equal the official exports row for row. The figure does not use it, because before v5.0 the field often
+names the starting weights rather than the precision that ran: one submitter's v4.1 Llama 2 70B rows declare fp16
+while its own code README quantizes to FP8 (`v41_llama2_declared_fp16_but_readme_fp8`). Pre-v5.0 bars would therefore
+not mean what the v5.0 to v6.1 bars mean. The paper uses the extraction for one bound only, in the Lesson 2 text
+beside this figure: from v0.7 to v4.1, no round had more than `prec-early-max-wide-pct` percent of results declaring
+32-bit or unchanged reference weights (`early_max_32bit_or_unchanged_pct`).
+
 ## Caveats
 
 - **Computation in plot.** `plot.py` computes the lane medians (`np.median`) and the per-lane counts (`len`) that panel (a) draws and prints, and the large-LLM median in its title, from the per-cell ratios in results. The plot does not read these summaries from `results.json`; the paper prints the large-LLM median from `bvb_large_llm.median` there.

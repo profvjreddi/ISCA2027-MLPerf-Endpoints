@@ -201,6 +201,7 @@ step suites_state/analysis      artifact/analyses/suites_state/analysis.py      
 step crossings/analysis         artifact/analyses/crossings/analysis.py         # interactivity, endpoints results.json (read)
 step curve_cost/analysis        artifact/analyses/curve_cost/analysis.py        # endpoints results.json + data/raw result_summary.json
 step pools_inuse/analysis       artifact/analyses/pools_inuse/analysis.py       # findings-curves, endpoints results.json
+step precision_history/analysis artifact/analyses/precision_history/analysis.py # lesson2/results.json (asserts v5.0, v5.1 counts)
 step generations/analysis       artifact/analyses/generations/analysis.py       # lesson1, lesson2, halflife, endpoints, corpus, suites_state results.json (read), by type
 # 2d. Per-unit raw-input ledgers from the file trace (read by the provenance writer in stage 3).
 step ledgers artifact/repro/write_unit_inputs.py "" --trace "$TRACE"

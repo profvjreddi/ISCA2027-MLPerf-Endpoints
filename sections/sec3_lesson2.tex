@@ -25,6 +25,8 @@ Software and batch size can differ within a comparison, and bandwidth and capaci
 
 Lower weight precision cuts memory traffic from the model side, since 4-bit weights read half the bytes of 8-bit weights for each token.
 The share of Closed datacenter results naming 4-bit as their lowest weight precision rose from \val{fp4-share-v50-pct}\% in v5.0 to \val{fp4-share-v61-pct}\% in v6.1 (Figure~\ref{fig:bytes}b).
+The results repositories record a weight type for earlier rounds too, often that of the starting weights rather than of the weights that ran, and from v0.7 to v4.1 no more than \val{prec-early-max-wide-pct}\% of Closed datacenter results in any round declared 32-bit or unchanged reference weights, so the move to 4-bit began from 8 bits, not from 32.
+% source: artifact/analyses/precision_history/ early_max_32bit_or_unchanged_pct, artifact/analyses/precision_history/ v41_llama2_declared_fp16_but_readme_fp8, artifact/analyses/precision_history/ matches_official_exports
 % source: artifact/analyses/lesson2/ fp4_share_first_pct, artifact/analyses/lesson2/ fp4_share_last_pct, artifact/analyses/lesson2/ rules_v61_dc_accuracy_targets, artifact/analyses/lesson2/ acc70b_v61_rows
 % source: artifact/analyses/lesson2/ fp4_share_last_pct
 Even on Llama 2 70B, whose sole Closed target in v6.1 is \val{llama2-70b-v61-target-pct}\% of reference quality, nearly every result named 4-bit weights and all cleared the target, so at that accuracy target, the bytes each token moves became the submitter's choice.
