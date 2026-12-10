@@ -17,6 +17,20 @@
 \usepackage[switch,mathlines]{lineno}
 \usepackage[hyphens]{url}
 \usepackage[hidelinks]{hyperref}
+\usepackage{xspace}
+
+% Benchmark names. Restyle every mention of the two suites by changing \benchname alone.
+% \xspace supplies the space after a macro in running text; in a \section title, write \Endpoints{}
+% before a following word so the PDF bookmark keeps that space too.
+% Times has no small-caps italic, so inside a small-caps \section heading the name stays upright.
+\makeatletter
+\def\benchname@sc{sc}
+\DeclareRobustCommand{\benchname}[1]{\ifx\f@shape\benchname@sc #1\else\emph{#1}\fi}
+\makeatother
+\newcommand{\MLPerfInference}{\texorpdfstring{\benchname{MLPerf Inference}\xspace}{MLPerf Inference}}
+\newcommand{\MLPerfEndpoints}{\texorpdfstring{\benchname{MLPerf Endpoints}\xspace}{MLPerf Endpoints}}
+\newcommand{\Inference}{\texorpdfstring{\benchname{Inference}\xspace}{Inference}}
+\newcommand{\Endpoints}{\texorpdfstring{\benchname{Endpoints}\xspace}{Endpoints}}
 
 % Numbers from the analyses (artifact/numbers/README.md). \val{key} prints a number that
 % artifact/numbers/build_numbers.py wrote to artifact/numbers/numbers.tex from registry.yml and the
@@ -66,6 +80,17 @@
     \par\noindent{\small\color{red}\textbf{[Review note.} #1\textbf{]}}\par
   \fi}
 
+% Inline review note: \note[RK]{text the note is about}{comment}. Drafts show the text in blue and the
+% comment in red brackets; with line numbers off (submission build) only the text prints, so notes
+% cannot leak into the submission. \note{}{comment} leaves a comment without marking any text.
+\DeclareRobustCommand{\note}[3][]{%
+  \ifdraftlinenumbers
+    {\color{blue}#2}%
+    {\color{red}\footnotesize\,[\if\relax\detokenize{#1}\relax\else\textbf{#1:}~\fi#3]}%
+  \else
+    #2%
+  \fi}
+
 % Standard ISCA two-column float packing tolerances (1 full-width float/page, raggedbottom)
 \renewcommand{\topfraction}{0.90}
 \renewcommand{\bottomfraction}{0.80}
@@ -91,7 +116,7 @@
 \newif\ifdraftlinenumbers
 \draftlinenumberstrue
 
-\title{From MLPerf Inference to MLPerf Endpoints: Lessons from Benchmarking AI Serving}
+\title{From \MLPerfInference to \MLPerfEndpoints: Lessons from Benchmarking AI Serving}
 
 \author{\normalsize{ISCA 2027 Industry Track. Internal review draft, please do not distribute.}}
 
