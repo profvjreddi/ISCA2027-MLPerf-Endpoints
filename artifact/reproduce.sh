@@ -203,6 +203,7 @@ step stepcost/analysis          artifact/analyses/stepcost/analysis.py          
 step suites_state/analysis      artifact/analyses/suites_state/analysis.py      # corpus, lesson1, endpoints, session_workload, findings-work results.json (read)
 step crossings/analysis         artifact/analyses/crossings/analysis.py         # interactivity, endpoints results.json (read)
 step curve_cost/analysis        artifact/analyses/curve_cost/analysis.py        # endpoints results.json + data/raw result_summary.json
+step views/analysis             artifact/analyses/views/analysis.py             # endpoints, interactivity results.json + data/raw per-point files (Section V)
 step pools_inuse/analysis       artifact/analyses/pools_inuse/analysis.py       # findings-curves, endpoints results.json
 step precision_history/analysis artifact/analyses/precision_history/analysis.py # lesson2/results.json (asserts v5.0, v5.1 counts)
 step generations/analysis       artifact/analyses/generations/analysis.py       # lesson1, lesson2, halflife, endpoints, corpus, suites_state results.json (read), by type
@@ -218,6 +219,7 @@ step fig03/plot    $F/fig03_bytes_per_token/plot.py            # fig:bytes
 step fig04/plot    $F/fig04_system_scale/plot.py               # fig:scale
 step fig06/plot    $F/fig06_endpoints_modelview/plot.py           # fig:endpoints-modelview
 step fig07/plot    $F/fig07_endpoints_config/plot.py           # fig:endpoints-config
+step fig08/plot    $F/fig08_views/plot.py                      # fig:views
 step tab02/table   artifact/tables/tab02_endpoints/table.py    # tab:endpoints
 step tab01/table   artifact/tables/tab01_generations/table.py  # tab:generations
 # the printed text of every \val{key} number (artifact/numbers/README.md); after every analysis, before

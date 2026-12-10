@@ -532,6 +532,7 @@ for _k, _v in _caps.items():
         _names = set(T.accel_model_raw[_capkey == _k])
         assert all(" " in n for n in _names) and len({n.rsplit(" ", 1)[0] for n in _names}) == 1, (_k, _names)
 T["accel_class"] = T.accel_class.map(_merged_class)
+T = T.drop(columns="accel_model_raw")  # used only by the guard above
 put("accel_classes_merged_on_capacity", {k: sorted(v) for k, v in _caps.items() if len(v) > 1}, "metadata",
     note="classes equal in memory type, accelerators per node and domain, differing only in stated capacity (GB)")
 # Ledger row 1: each curve covers one model, so no curve compares models; models carry 1 or 4 curves

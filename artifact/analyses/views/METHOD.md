@@ -1,0 +1,45 @@
+# Views unit method: the Section V reading of the v1.0 multi-turn curves per provisioned kilowatt
+
+`analysis.py` writes every number printed in the Section V subsections built on this unit. It is extended one
+subsection at a time; each key below names the subsection that prints it.
+
+## Inputs
+
+- `artifact/analyses/endpoints/results.json`: `table2_rows` (cohort, Sub-label, package, model, accelerator class,
+  trays, accelerators, `rated_kw`, the Table II rating), `submitter_anonymization` (resolves Sub-labels to result
+  folders; folder names are not written), `display_names`.
+- `artifact/analyses/interactivity/results.json`: `targets_tok_s_user` (the preset per-user targets of
+  `interactivity/PREREG.md` s2).
+- Per point, under `data/raw/endpoints/endpoints_results_v1.0/<cohort>/<submitter>/<package>/results/<system>/<model>/r<C>/`:
+  `result_summary.json` (`tps`, `e2e_avg_interactivity`, `ttft.percentiles["90.0"]`), `point.yaml` (`concurrency`,
+  `nodes_used`, `model_precision`, `runtime_settings.load_pattern`), `system_desc.json` (`serving_framework`).
+  Per curve, `results/<system>/system_power.json` (`nodes_provisioned`).
+
+## Definitions
+
+- Curves: the 18 v1.0 curves whose workload is multi-turn tool use (every point asserts load pattern
+  `agentic_inference`). Single-turn curves are left out because their per-user axis is a per-token rate.
+- Measured: `tps` (output tokens of counted turns over the timed window), `e2e_avg_interactivity`, TTFT P90.
+- Rated: `point_kw = rated_kw x Y / N` (rules s4.5.3), N = provisioned nodes, Y = declared `nodes_used` summed over
+  ensembles, Y = N when a point declares none. No point carries metered power.
+- Derived: `tps_per_kw = tps / point_kw`; peak = best over a curve's points; step frontier at x* = best over points
+  with `e2e_avg_interactivity >= x*` (no interpolation); every ratio and count.
+- Form: `server` = eight accelerators per server; `tray` = four-accelerator trays in a 72-way scale-up domain.
+
+## Keys printed in Section V-A (Throughput per Kilowatt and E2E Interactivity)
+
+- `accelerator_range`, `peak_spread_by_model`: spread of curve peaks across a model's curves, raw and per kW.
+- `peak_order_changes_per_kw` (+ `_rows`, `_max_raw_gap`): same-model pairs whose order at peak changes per kW.
+- `max_interactivity_by_form`: fastest E2E interactivity per curve, range by model and form.
+- `best_tray_over_best_server_per_kw`: best tray curve over best server curve per kW, at peak and at each target.
+- `worked_pair`: Sub-A DeepSeek-V4.1-Flash on HBM4 trays, 4 accelerators (2026-11-C1) and 24 (2026-12-C0); larger
+  over smaller per kW at peak and at each target; also records that the two packages differ in serving framework
+  and declared precision.
+- `worked_pair_joint` (not yet printed): the same pair under a joint target, E2E interactivity at the fastest
+  preset target and TTFT P90 at most 0.2 s, an illustrative bound.
+
+## Caveats
+
+- Ratings are provisioned capacity, not energy; rack-scaled ratings divide a rack figure evenly across trays.
+- `nodes_used` declarations are reviewable but not verifiable from the published files.
+- The step frontier depends on where submitters placed points; it never credits a curve with an unmeasured point.

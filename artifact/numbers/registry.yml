@@ -1254,3 +1254,116 @@
   unit: source_facts
   path: 'repro_margin_same_system_pct.value[0]'
   what: reproducibility margin on the same system, percent (policies)
+# ---------------------------------------------------------------- Section V views (unit views)
+- key: views-acc-min
+  unit: views
+  path: accelerator_range.value.min
+  what: fewest provisioned accelerators among multi-turn curves on accelerators
+- key: views-acc-max
+  unit: views
+  path: accelerator_range.value.max
+  what: most provisioned accelerators among multi-turn curves
+- key: views-ds-curves
+  unit: views
+  path: peak_spread_by_model.value["DeepSeek-V4.1-Flash"].curves
+  what: DeepSeek-V4.1-Flash multi-turn curves
+- key: views-ds-raw-spread
+  unit: views
+  path: peak_spread_by_model.value["DeepSeek-V4.1-Flash"].raw_max_over_min
+  what: highest over lowest peak throughput across DeepSeek-V4.1-Flash curves
+- key: views-ds-kw-spread
+  unit: views
+  path: peak_spread_by_model.value["DeepSeek-V4.1-Flash"].per_kw_max_over_min
+  what: highest over lowest peak throughput per point kW across DeepSeek-V4.1-Flash curves
+- key: views-qwen-raw-spread
+  unit: views
+  path: peak_spread_by_model.value["Qwen3.6-35B-A3B"].raw_max_over_min
+  what: highest over lowest peak throughput across Qwen3.6-35B-A3B curves
+- key: views-qwen-kw-spread
+  unit: views
+  path: peak_spread_by_model.value["Qwen3.6-35B-A3B"].per_kw_max_over_min
+  what: highest over lowest peak throughput per point kW across Qwen3.6-35B-A3B curves
+- key: views-order-pairs
+  unit: views
+  path: peak_order_changes_per_kw.N
+  what: same-model pairs of multi-turn curves
+- key: views-order-changes
+  unit: views
+  path: peak_order_changes_per_kw.value
+  what: same-model pairs whose peak order changes per kW
+- key: views-order-max-gap-pct
+  unit: views
+  path: peak_order_changes_max_raw_gap.value
+  format: {decimals: 1, scale: 100}
+  what: largest raw-peak gap, percent, among pairs whose order changes per kW
+- key: views-ds-servers
+  unit: views
+  path: max_interactivity_by_form.value["DeepSeek-V4.1-Flash"].server.curves
+  what: DeepSeek-V4.1-Flash curves on eight-accelerator servers
+- key: views-ds-server-max-x
+  unit: views
+  path: max_interactivity_by_form.value["DeepSeek-V4.1-Flash"].server.max
+  what: fastest E2E interactivity on any DeepSeek-V4.1-Flash server curve, tok/s per user
+- key: views-ds-trays
+  unit: views
+  path: max_interactivity_by_form.value["DeepSeek-V4.1-Flash"].tray.curves
+  what: DeepSeek-V4.1-Flash curves on four-accelerator trays
+- key: views-ds-tray-max-x-min
+  unit: views
+  path: max_interactivity_by_form.value["DeepSeek-V4.1-Flash"].tray.min
+  what: lowest per-curve fastest E2E interactivity among DeepSeek-V4.1-Flash tray curves
+- key: views-ds-tray-max-x-max
+  unit: views
+  path: max_interactivity_by_form.value["DeepSeek-V4.1-Flash"].tray.max
+  what: highest per-curve fastest E2E interactivity among DeepSeek-V4.1-Flash tray curves
+- key: views-lead-peak
+  unit: views
+  path: best_tray_over_best_server_per_kw.value["DeepSeek-V4.1-Flash"].peak
+  format: {decimals: 1}
+  what: best tray curve over best server curve per kW at peak, DeepSeek-V4.1-Flash
+- key: views-lead-50
+  unit: views
+  path: best_tray_over_best_server_per_kw.value["DeepSeek-V4.1-Flash"]["50"]
+  format: {decimals: 1}
+  what: best tray over best server per kW on the step frontier at 50 tok/s per user
+- key: views-lead-100
+  unit: views
+  path: best_tray_over_best_server_per_kw.value["DeepSeek-V4.1-Flash"]["100"]
+  format: {decimals: 1}
+  what: best tray over best server per kW on the step frontier at 100 tok/s per user
+- key: views-servers-reaching-100
+  unit: views
+  path: best_tray_over_best_server_per_kw.value["DeepSeek-V4.1-Flash"].servers_reaching_100
+  what: DeepSeek-V4.1-Flash server curves with a point at 100 tok/s per user or faster
+- key: wp-small-acc
+  unit: views
+  path: worked_pair.value.small_accelerators
+  what: accelerators of the smaller deployment in the worked pair
+- key: wp-large-acc
+  unit: views
+  path: worked_pair.value.large_accelerators
+  what: accelerators of the larger deployment in the worked pair
+- key: wp-large-engaged-min
+  unit: views
+  path: worked_pair.value.large_acc_engaged[0]
+  what: fewest accelerators any point of the larger deployment engages
+- key: wp-peak
+  unit: views
+  path: worked_pair.value.large_over_small_per_kw.peak
+  format: {decimals: 2}
+  what: worked pair, larger over smaller per kW at peak
+- key: wp-50
+  unit: views
+  path: worked_pair.value.large_over_small_per_kw["50"]
+  format: {decimals: 2}
+  what: worked pair, larger over smaller per kW at 50 tok/s per user (step frontier)
+- key: wp-100
+  unit: views
+  path: worked_pair.value.large_over_small_per_kw["100"]
+  format: {decimals: 2}
+  what: worked pair, larger over smaller per kW at 100 tok/s per user (step frontier)
+- key: wp-200
+  unit: views
+  path: worked_pair.value.large_over_small_per_kw["200"]
+  format: {decimals: 2}
+  what: worked pair, larger over smaller per kW at 200 tok/s per user (step frontier)
