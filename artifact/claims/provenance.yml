@@ -4,8 +4,8 @@ meta:
   matching_rule: printed value p with d decimals matches f(v) within 0.5*10^-d, f in {v, 100v, v/1000, 1000v, 100(v-1), 100(1-v)}
     (each match names its transform); paragraph pointers first, then every key of the units the file cites
   claims: 78
-  numbers: 267
-  numbers_matched_in_paragraph_pointers: 18
+  numbers: 268
+  numbers_matched_in_paragraph_pointers: 19
   numbers_matched_in_file_units: 0
   numbers_unmatched_discriminating: 0
   numbers_from_registry: 249
@@ -14488,9 +14488,9 @@ units:
     method: artifact/analyses/pools_inuse/METHOD.md
   precision_history:
     results: artifact/analyses/precision_history/results.json
-    results_values_sha256: d38b7147cf6f66ffbee177eb889bc66660c0083e9c268e88522318600591e5e7
+    results_values_sha256: fe688c6b92880b699151b3d48e8c7abfdc84cc060c8e4eb3edfeb0d3eb804c29
     script: artifact/analyses/precision_history/analysis.py
-    script_sha256: 97260a8c642c7e50b51fc1a96537bee0189a2ef32e3f8f37d34e01d39fdb045f
+    script_sha256: cf65062c63e89b70688832a0ee96aaebdbba702e4a678ada839ccdbc93afec44
     raw_inputs:
       data/raw/inference/mlperf_inference_all_14_rounds_tableau.csv.gz: 80e5298406f4a786e95ccf6e0efdb0f5b21df714a44a62e6419aae4fb579ac8c
       data/raw/inference/results_repos_precision/SOURCE.json: 81169ebe4f9feb57ae02dd41e0e07bc90221e6df4b5fd89bf89dac73698fe18a
@@ -19360,8 +19360,8 @@ claims:
   line: 26
   text: Lower weight precision cuts memory traffic from the model side, since 4-bit weights read half the bytes of 8-bit weights
     for each token. The share of Closed datacenter results naming 4-bit as their lowest weight precision rose from 6.1\% in
-    v5.0 to 70.9\% in v6.1 (Figure~b). The results repositories record a declared weight type for earlier rounds as well,
-    though it can describe the weights before
+    v5.0 to 70.9\% in v6.1 (Figure~b). The MLCommons results repositories also record a declared weight type for v0.7 through
+    v4.1, but that field can name the wei
   numbers:
   - printed: '6.1'
     macro: fp4-share-v50-pct
@@ -19379,19 +19379,19 @@ claims:
     transform: 'format {"decimals": 1}'
     match_scope: registry
     unit_in_paragraph_pointers: true
-  - printed: '3.8'
+  - printed: '3.9'
     macro: prec-early-max-wide-pct
     unit: precision_history
-    key: early_max_32bit_or_unchanged_pct.value
-    value: 3.821656050955414
-    transform: 'format {"decimals": 1}'
+    key: early_max_wide_both_pct.value
+    value: 3.889585947302384
+    transform: 'format {"ceil_to": 0.1, "decimals": 1}'
     match_scope: registry
     unit_in_paragraph_pointers: true
-  - printed: '55'
+  - printed: '53'
     macro: prec-early-min-narrow-pct
     unit: precision_history
-    key: early_min_8bit_or_narrower_pct.value
-    value: 55.92286501377411
+    key: early_min_narrow_both_pct.value
+    value: 53.450439146800505
     transform: 'format {"decimals": 0, "floor_to": 1}'
     match_scope: registry
     unit_in_paragraph_pointers: true
@@ -19403,16 +19403,22 @@ claims:
     transform: 'format {"decimals": 1}'
     match_scope: registry
     unit_in_paragraph_pointers: true
+  - printed: '32'
+    unit: precision_history
+    key: early_max_wide_both_pct.note(text)
+    value: 32.0
+    transform: none
+    match_scope: paragraph
   - printed: '8'
     unit: precision_history
-    key: early_min_8bit_or_narrower_pct.note(text)
+    key: early_min_narrow_both_pct.note(text)
     value: 8.0
     transform: none
     match_scope: paragraph
     non_discriminating: true
   - printed: '2'
     unit: precision_history
-    key: v41_llama2_declared_fp16_but_readme_fp8.value.nvidia_llama2_rows_v41(key)
+    key: v41_llama2_declared_fp16_but_readme_fp8.source(text)
     value: 2.0
     transform: none
     match_scope: paragraph
@@ -19420,8 +19426,8 @@ claims:
   citations: []
   source_files: []
   evidence_pointers:
-  - precision_history/early_max_32bit_or_unchanged_pct
-  - precision_history/early_min_8bit_or_narrower_pct
+  - precision_history/early_max_wide_both_pct
+  - precision_history/early_min_narrow_both_pct
   - precision_history/v41_llama2_declared_fp16_but_readme_fp8
   - lesson2/fp4_share_first_pct
   - lesson2/fp4_share_last_pct
