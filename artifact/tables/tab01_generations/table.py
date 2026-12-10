@@ -81,7 +81,8 @@ def tex(s):
 assert not any(REP[g]["tie_at_third"] or NEW[g]["tie_at_third"] for g in ("gen1", "gen2"))
 assert NEW["gen1"]["families"] == REP["gen1"]["families"]
 g3_models = REP["gen3"]["families"]
-assert len({f["score"] for f in g3_models}) == 1
+# Gen III families are the v1.0 multi-turn models ranked by curve count; counts differ by model once cohort
+# 2026-12-C0 is in, so each model prints its own count.
 p2, p3 = PREC["gen2"], PREC["gen3"]
 assert not PREC["gen1"]["recorded"] and len(p2["classes"]) == 1 and len(p3["classes"]) == 1
 
@@ -120,7 +121,7 @@ groups = [
                                                               FE["inference"]["stateful"]["round"])]),
         ("Most-run workloads", [
             names(RT["predictive"]["families"]), names(RT["generative"]["families"]),
-            "%s (%d curves each)" % (names(g3_models), g3_models[0]["score"])]),
+            ", ".join("%s (%d curves)" % (f["public_name"], f["score"]) for f in g3_models)]),
         ("Input per request", [
             "one input, such as a %d$\\times$%d image (%s) or a %d-token passage (%s)"
             % (SP["resnet50"]["image_pixels"][0], SP["resnet50"]["image_pixels"][1], PUBN["resnet50"],

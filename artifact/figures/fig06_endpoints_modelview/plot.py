@@ -36,7 +36,9 @@ from matplotlib.ticker import FixedLocator, FuncFormatter, NullLocator  # noqa: 
 import matplotlib.transforms as mtransforms  # noqa: E402
 
 R = json.load(open(os.path.join(ROOT, "artifact", "analyses", "interactivity", "results.json")))["results"]
-SER = R["fig_series"]["value"]
+# Interim: drawn from the two November cohorts only, as before cohort 2026-12-C0 entered the analysis. The
+# Section V figure that replaces this one draws all three cohorts.
+SER = [s for s in R["fig_series"]["value"] if s["cohort"] in ("11-C0", "11-C1")]
 GEN = R["fig_gen_ratio_series"]["value"]
 GP = R["gen_pairs"]["value"]
 # panel d draws ratios of measured points only (step rule), from the stepcost unit
@@ -200,8 +202,9 @@ MODELS = ["35B MoE (3B active)", "552B MoE", "largest MoE"]
 TITLE = {m: mname(m) for m in MODELS}
 # accelerator -> hue and line dash (two channels, grayscale-safe); submitter -> marker
 ACC = {"Acc-1": dict(color=S.BLUE, ls="-"), "Acc-2": dict(color=S.VERMILION, ls=(0, (4.0, 1.5))),
-       "Acc-3": dict(color=S.TEAL, ls=(0, (4.0, 1.2, 1.0, 1.2))), "CPU": dict(color=S.SLATE, ls=(0, (3.0, 1.2, 0.8, 1.2)))}  # Acc-3 dash-dot, so dotted means only the 100 tok/s guide
-MK = {"Sub-A": "o", "Sub-C": "s", "Sub-D": "D", "Sub-B": "^", "Sub-E": "v"}
+       "Acc-3": dict(color=S.TEAL, ls=(0, (4.0, 1.2, 1.0, 1.2))), "Acc-4": dict(color=S.CONTEXT, ls=(0, (1.6, 1.0))),
+       "CPU": dict(color=S.SLATE, ls=(0, (3.0, 1.2, 0.8, 1.2)))}  # Acc-3 dash-dot; Acc-4 (HBM3 server, cohort 2026-12-C0) short dash in context gray
+MK = {"Sub-A": "o", "Sub-C": "s", "Sub-D": "D", "Sub-B": "^", "Sub-E": "v", "Sub-F": "P"}
 DOUBLE_W, SINGLE_W = 7.16, 3.5
 XLAB = "Whole-turn per-user rate (tok/s)"  # names the quantity (E2E average interactivity)
 
