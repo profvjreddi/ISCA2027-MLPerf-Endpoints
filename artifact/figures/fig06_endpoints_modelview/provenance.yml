@@ -7,9 +7,9 @@ records:
     path: artifact/figures/fig06_endpoints_modelview/plot.py
     sha256: 54521cddee091f965c242a9b0ef9ad9dc992ba892bc58358472ccc2a5a3bbd3f
   command: cd artifact/figures/fig06_endpoints_modelview && python3 plot.py
-  generated_utc: '2026-12-10T21:47:57+00:00'
+  generated_utc: '2026-12-10T22:12:25+00:00'
   git:
-    commit: f2eaf949d08d41780f5234d508af26ae795d3bf0
+    commit: 1a384b6c7a05ec22c8efb95b976af17967411b18
     dirty: true
   python: 3.14.3
   packages:
@@ -22,13 +22,13 @@ records:
   results_read:
   - unit: endpoints
     path: artifact/analyses/endpoints/results.json
-    sha256: 2b5174b6c8b33c8fec5f0609afa0a201a06de3bc93d3e5f38efe8e46eecc56b9
+    sha256: 021412391aa70941ee082743b5899cc75696ce27cd8865edbce909f334fc88a1
     keys_read:
     - display_names
     - model_labels
   - unit: interactivity
     path: artifact/analyses/interactivity/results.json
-    sha256: 5ea0a51fb855e789f5e75a92c96ac0a14e24e1adc37cc45b62cb02b9983d6327
+    sha256: dcd6cf9dbf4c347bbdfdd8ea0cd2b89dfc1ee80d77b0591f762f7e96b66fd59f
     keys_read:
     - fig_gen_ratio_series
     - fig_series
@@ -37,7 +37,7 @@ records:
     - targets_tok_s_user
   - unit: stepcost
     path: artifact/analyses/stepcost/results.json
-    sha256: 055e1c0263fe7be40b6ecd6e0f06820955e14f1252f72b1599700ddbae208125
+    sha256: 772387a15370a88296fa58c5f3a9d6fb46bd80a8e7a52fc4f6b3d77f68483dc4
     keys_read:
     - curves
     - fig7d_series
@@ -45,20 +45,20 @@ records:
   - unit: endpoints
     via: script reads artifact/analyses/endpoints/results.json
     ledger: artifact/analyses/endpoints/inputs.json
-    ledger_sha256: cce005f8e43deeec9bdc396e7669131aefbb0c23d684718cc42bbadd99ccd237
+    ledger_sha256: 079d7f997d39285900678a10480ce62d55457dbc40fcce30e0815125265135f2
   - unit: interactivity
     via: script reads artifact/analyses/interactivity/results.json
     ledger: artifact/analyses/interactivity/inputs.json
-    ledger_sha256: f77073af8ddc9dad84268e3d70b2a97f13906094e4dba4bd47013ee3fe6c1a88
+    ledger_sha256: c34059b9b7471367bb1acb69d51f923e4107e3ca18f1dd5a908731595f0e73ff
   - unit: stepcost
     via: script reads artifact/analyses/stepcost/results.json
     ledger: artifact/analyses/stepcost/inputs.json
-    ledger_sha256: 6735cf8e38040a2aed4ecb891d52cea3106a21428646a312ea7a87c3d37d09bc
+    ledger_sha256: 1c4fd4b48dd5b48b943af447650489b400cdd46e63ec6c40b7b86ae836dd0c56
   - unit: findings-curves
     via: stepcost reads artifact/analyses/findings-curves/analysis.py
     ledger: artifact/analyses/findings-curves/inputs.json
-    ledger_sha256: 092108444f3300f88844f51bf06e7231984ab6d3f7632091c68a86138a9e7fba
-  raw_inputs_count: 3892
+    ledger_sha256: f799f5bf829c41156028752c4a323659cb2e89478591569337d09b115159a716
+  raw_inputs_count: 3974
   raw_inputs:
   - path: data/raw/endpoints/agentic_specs/dsv4_agentic_benchmark.yaml
     sha256: c8789562699577f4684f86d386a56a04d20b5dc29547d298d846722060dd2126
@@ -93,6 +93,10 @@ records:
     - interactivity
   - path: data/raw/endpoints/endpoints_results_2026_11_C1_tree.json
     sha256: a1c1cb5ebd0c833e65de7ef26a581794e696c7c5720053b09c69ac2605c16e70
+    read_by:
+    - interactivity
+  - path: data/raw/endpoints/endpoints_results_2026_12_C0_tree.json
+    sha256: 0cc4848378b8b52799720e5726192a41d9b146670b107b3e809f0b117207ab7a
     read_by:
     - interactivity
   - path: data/raw/endpoints/endpoints_results_v0.7/CoreWeave/NVIDIA_GB200_NVL72/deepseek_r1-torch-fp4/points/point_1024.yaml
@@ -15658,6 +15662,22 @@ records:
     read_by:
     - endpoints
     - interactivity
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/cli_metadata.json
+    sha256: 856674b8f08e4d85f2a1a9a16d94dcbc423ac6d794b4c282652ecf6da7f75332
+    read_by:
+    - interactivity
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/docs/calibration.adoc
+    sha256: b762125a43d2ee523829c63bc758918cae45f48aaa1e302356bcd0f3f715aabb
+    read_by:
+    - interactivity
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/docs/loopback_baseline.json
+    sha256: a01599698f7fd89f940024e6e9cb1380d9797a348e0029af545aa65a9277ce11
+    read_by:
+    - interactivity
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/docs/software_disclosure.md
+    sha256: 6edaa2e8b9418584458da743017156dea3392001eedd184bd205783106b0355a
+    read_by:
+    - interactivity
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/results/ND_MI300X-v5/gpt-oss-120b/r1024/config.yaml
     sha256: cd9f21ba3ef90c45327891f3004ae7204402d00245fafeaa269a7991cecb17e4
     read_by:
@@ -15667,6 +15687,7 @@ records:
     sha256: 014d40d589218037fde877a648146398e620650b7db05a72cb56a6d916ce035e
     read_by:
     - endpoints
+    - interactivity
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/results/ND_MI300X-v5/gpt-oss-120b/r1024/point.yaml
     sha256: b629fd2ac3207cefb59c733c7d3bcd5b5bc92c54deb94e113b13dbfb72dbc097
     read_by:
@@ -15674,6 +15695,10 @@ records:
     - findings-curves
     - interactivity
     - stepcost
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/results/ND_MI300X-v5/gpt-oss-120b/r1024/report.txt
+    sha256: 902c53c44600fe856bddec77dcedefe8830180272fa747873e35d16fc42471a5
+    read_by:
+    - interactivity
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/results/ND_MI300X-v5/gpt-oss-120b/r1024/result_summary.json
     sha256: df96dca14e0684ce2273dd97f190814bd89633088cf7d3422ef6112b8f708e86
     read_by:
@@ -15681,6 +15706,14 @@ records:
     - findings-curves
     - interactivity
     - stepcost
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/results/ND_MI300X-v5/gpt-oss-120b/r1024/server_configs/servers_from_logs.json
+    sha256: 0c4e1214491808bfe39f8e71cd150d2db3ddc3741dda9645838cf57f8113d386
+    read_by:
+    - interactivity
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/results/ND_MI300X-v5/gpt-oss-120b/r1024/server_configs/servers_reconstructed.json
+    sha256: 90ba69c350000b1278511e40cf1179a2bac6917a478b4335ff515b6e266efe46
+    read_by:
+    - interactivity
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/results/ND_MI300X-v5/gpt-oss-120b/r1024/system_desc.json
     sha256: 98f32b3404aeac314a742dec997ee05ac0c5a458081d3956e8b6f2c7dd4e83f9
     read_by:
@@ -15692,6 +15725,7 @@ records:
     sha256: 257486536cfa0d8d4f44fb580fb20cd46e89f742f0befaef31f689bec6038fa5
     read_by:
     - endpoints
+    - interactivity
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/results/ND_MI300X-v5/gpt-oss-120b/r128/config.yaml
     sha256: f57335d56091b8b470a170e7d8a56850af412aaf9d95648928000eb866b2d86e
     read_by:
@@ -15701,6 +15735,7 @@ records:
     sha256: dcc10ab5bf75654521fea5b42bbb00ece592d196b873b577ea17a422d1b20265
     read_by:
     - endpoints
+    - interactivity
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/results/ND_MI300X-v5/gpt-oss-120b/r128/point.yaml
     sha256: 4936f6ad2c0587a7e39bf0aca5248cb63cfb7a795b7dddc4dd68dc177d9f8047
     read_by:
@@ -15708,6 +15743,10 @@ records:
     - findings-curves
     - interactivity
     - stepcost
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/results/ND_MI300X-v5/gpt-oss-120b/r128/report.txt
+    sha256: 741dcef0d14d73ec803f6aeff43ee81624e995e2b368dfa1b59e786bfbf4c31f
+    read_by:
+    - interactivity
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/results/ND_MI300X-v5/gpt-oss-120b/r128/result_summary.json
     sha256: 46e4d2a19fde2ff426e4bc10a7436034bbc68ff6a8f86c12ed47246ec9abbc23
     read_by:
@@ -15715,6 +15754,14 @@ records:
     - findings-curves
     - interactivity
     - stepcost
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/results/ND_MI300X-v5/gpt-oss-120b/r128/server_configs/servers_from_logs.json
+    sha256: 41bb1819eff5ff8173f362d335e8364aa42dbcd7e03e28dba9e011b7cb586585
+    read_by:
+    - interactivity
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/results/ND_MI300X-v5/gpt-oss-120b/r128/server_configs/servers_reconstructed.json
+    sha256: 90ba69c350000b1278511e40cf1179a2bac6917a478b4335ff515b6e266efe46
+    read_by:
+    - interactivity
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/results/ND_MI300X-v5/gpt-oss-120b/r128/system_desc.json
     sha256: 98f32b3404aeac314a742dec997ee05ac0c5a458081d3956e8b6f2c7dd4e83f9
     read_by:
@@ -15731,6 +15778,7 @@ records:
     sha256: 262fc6111d79a0396c3d5418b6d01a0929e7ac01ca503c70daa70a61b8fe6d18
     read_by:
     - endpoints
+    - interactivity
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/results/ND_MI300X-v5/gpt-oss-120b/r2048/point.yaml
     sha256: aa8c6b519f355e183443f8a7d8e74c7885c0cc52f0035c2c1e11124a39b842e2
     read_by:
@@ -15738,6 +15786,10 @@ records:
     - findings-curves
     - interactivity
     - stepcost
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/results/ND_MI300X-v5/gpt-oss-120b/r2048/report.txt
+    sha256: 1148716383979db5069299e428ed74d46ff0ffea10ee58135a81695d7abc2241
+    read_by:
+    - interactivity
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/results/ND_MI300X-v5/gpt-oss-120b/r2048/result_summary.json
     sha256: 35cc593860ac39518b9f37d5ca60530bb29032d202bc2255b2505882871cfbc6
     read_by:
@@ -15745,6 +15797,14 @@ records:
     - findings-curves
     - interactivity
     - stepcost
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/results/ND_MI300X-v5/gpt-oss-120b/r2048/server_configs/servers_from_logs.json
+    sha256: 240c3eacb6bc5eda612a1745bc659dfd855050ba7c5ee9a71ddbf0bc51c01265
+    read_by:
+    - interactivity
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/results/ND_MI300X-v5/gpt-oss-120b/r2048/server_configs/servers_reconstructed.json
+    sha256: 90ba69c350000b1278511e40cf1179a2bac6917a478b4335ff515b6e266efe46
+    read_by:
+    - interactivity
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/results/ND_MI300X-v5/gpt-oss-120b/r2048/system_desc.json
     sha256: 98f32b3404aeac314a742dec997ee05ac0c5a458081d3956e8b6f2c7dd4e83f9
     read_by:
@@ -15761,6 +15821,7 @@ records:
     sha256: 2fec65220e411ac39a633044aeaf94b66545c7a9e32508e9266d8ac1b6cb0beb
     read_by:
     - endpoints
+    - interactivity
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/results/ND_MI300X-v5/gpt-oss-120b/r256/point.yaml
     sha256: 0be5134db2c062105b98677d54124cc70670b90ded725bc38a303c128a7cf898
     read_by:
@@ -15768,6 +15829,10 @@ records:
     - findings-curves
     - interactivity
     - stepcost
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/results/ND_MI300X-v5/gpt-oss-120b/r256/report.txt
+    sha256: f3a2b91c98631dc24f72b570856ad80736f97db2145b14321ffff3d0237802b9
+    read_by:
+    - interactivity
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/results/ND_MI300X-v5/gpt-oss-120b/r256/result_summary.json
     sha256: 36cb302a82eeb8ad6cc48e59ae243f157d9e1e41b18e7566a44b9b11d97c99d2
     read_by:
@@ -15775,6 +15840,14 @@ records:
     - findings-curves
     - interactivity
     - stepcost
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/results/ND_MI300X-v5/gpt-oss-120b/r256/server_configs/servers_from_logs.json
+    sha256: 7f80186a0b80e6d29c853474356a9856cc53f39ec3321cecb976163d0b390fb3
+    read_by:
+    - interactivity
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/results/ND_MI300X-v5/gpt-oss-120b/r256/server_configs/servers_reconstructed.json
+    sha256: 90ba69c350000b1278511e40cf1179a2bac6917a478b4335ff515b6e266efe46
+    read_by:
+    - interactivity
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/results/ND_MI300X-v5/gpt-oss-120b/r256/system_desc.json
     sha256: 98f32b3404aeac314a742dec997ee05ac0c5a458081d3956e8b6f2c7dd4e83f9
     read_by:
@@ -15786,6 +15859,7 @@ records:
     sha256: 3a8ffd322de11673d9a7f42b24880acfd63299534d393b9840aea8e454ba14ad
     read_by:
     - endpoints
+    - interactivity
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/results/ND_MI300X-v5/gpt-oss-120b/r32/config.yaml
     sha256: 3e9358b707c8b486db4f125898b60ce7aa48910324e51ef9bf237d792d547a2a
     read_by:
@@ -15795,6 +15869,7 @@ records:
     sha256: 540e3a471cf052319e5daf90b86f3f88e66fa1553ed081926b67c7b0a58353e3
     read_by:
     - endpoints
+    - interactivity
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/results/ND_MI300X-v5/gpt-oss-120b/r32/point.yaml
     sha256: b22e842053926b029d6f1c923f7f51e60dba4c8df2d73c07637431be46fd2c44
     read_by:
@@ -15802,6 +15877,10 @@ records:
     - findings-curves
     - interactivity
     - stepcost
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/results/ND_MI300X-v5/gpt-oss-120b/r32/report.txt
+    sha256: d86523b8f7dc2b32298022cd95350357624df353b2bb5fe30859c6f31ea7e97d
+    read_by:
+    - interactivity
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/results/ND_MI300X-v5/gpt-oss-120b/r32/result_summary.json
     sha256: 816d15b09c725904bab86049f521474305019d95433d8f71c3c83b65672883d7
     read_by:
@@ -15809,6 +15888,14 @@ records:
     - findings-curves
     - interactivity
     - stepcost
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/results/ND_MI300X-v5/gpt-oss-120b/r32/server_configs/servers_from_logs.json
+    sha256: 0fc19e7df30d34bb4878f952c14e6b7bbba6af2b71a3dab7059b21d57416b31a
+    read_by:
+    - interactivity
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/results/ND_MI300X-v5/gpt-oss-120b/r32/server_configs/servers_reconstructed.json
+    sha256: 895ac241d0a1386b0d1455cbd8ebe6b067a438896dcb61e78258bd7f86ea78b2
+    read_by:
+    - interactivity
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/results/ND_MI300X-v5/gpt-oss-120b/r32/system_desc.json
     sha256: 98f32b3404aeac314a742dec997ee05ac0c5a458081d3956e8b6f2c7dd4e83f9
     read_by:
@@ -15820,6 +15907,7 @@ records:
     sha256: 73c38ff86d976084487a957432db906249738db44b78af76eb83df5311a9aa5b
     read_by:
     - endpoints
+    - interactivity
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/results/ND_MI300X-v5/gpt-oss-120b/r4096/config.yaml
     sha256: 4b6f6edcfebbc352741693e93c89563dbc6defd1dbae082458d44c4d1aed6d86
     read_by:
@@ -15829,6 +15917,7 @@ records:
     sha256: 43347af95db77942de99f1e0c00e0592144392528f2d6c726ab5b4d6b6bd61a3
     read_by:
     - endpoints
+    - interactivity
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/results/ND_MI300X-v5/gpt-oss-120b/r4096/point.yaml
     sha256: 3f35b1638f098f690f1daf24c3216847f05cb0353401fe09f928b3318f067b3d
     read_by:
@@ -15836,6 +15925,10 @@ records:
     - findings-curves
     - interactivity
     - stepcost
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/results/ND_MI300X-v5/gpt-oss-120b/r4096/report.txt
+    sha256: aa1b3712f91a8db2e8bb996489747d433f7744afadfc00fdbc41c5bfd59835a8
+    read_by:
+    - interactivity
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/results/ND_MI300X-v5/gpt-oss-120b/r4096/result_summary.json
     sha256: 5dfd80939f44fc89b7c0d995967c3dd8c9c0e69c39c22f7cc6c1f59ee0a26911
     read_by:
@@ -15843,6 +15936,14 @@ records:
     - findings-curves
     - interactivity
     - stepcost
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/results/ND_MI300X-v5/gpt-oss-120b/r4096/server_configs/servers_from_logs.json
+    sha256: 5cd2b9f6b37d9ddac3290750c4eda98544e1aef1fe8a904988b9c4f3830981ef
+    read_by:
+    - interactivity
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/results/ND_MI300X-v5/gpt-oss-120b/r4096/server_configs/servers_reconstructed.json
+    sha256: 90ba69c350000b1278511e40cf1179a2bac6917a478b4335ff515b6e266efe46
+    read_by:
+    - interactivity
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/results/ND_MI300X-v5/gpt-oss-120b/r4096/system_desc.json
     sha256: 98f32b3404aeac314a742dec997ee05ac0c5a458081d3956e8b6f2c7dd4e83f9
     read_by:
@@ -15854,6 +15955,7 @@ records:
     sha256: b1058ee436de0d4a5c6fb5208908460e42ba7e4528774a9464dbcad91c78d204
     read_by:
     - endpoints
+    - interactivity
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/results/ND_MI300X-v5/gpt-oss-120b/r48/config.yaml
     sha256: e062fd554a6d42f67a36dc1771159cbe44ae9284c0fb1334824212cc790bb9dc
     read_by:
@@ -15863,6 +15965,7 @@ records:
     sha256: 2a3ab21d8abed256b86c3ab71629df7cb39c6a18286270eca53a187499f15e88
     read_by:
     - endpoints
+    - interactivity
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/results/ND_MI300X-v5/gpt-oss-120b/r48/point.yaml
     sha256: 2f96a8aa0d25b02a77a4598d0ea9dad719f2649f720315b6e6dfd8c9718c4d25
     read_by:
@@ -15870,6 +15973,10 @@ records:
     - findings-curves
     - interactivity
     - stepcost
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/results/ND_MI300X-v5/gpt-oss-120b/r48/report.txt
+    sha256: 7fbf7349e18674c416163fecb904a00d53e4664f3d53a3aef152a314d81a8488
+    read_by:
+    - interactivity
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/results/ND_MI300X-v5/gpt-oss-120b/r48/result_summary.json
     sha256: 1d57698a0cffd22bafc9cf5ce6dfc64d2b377c70aa97cd5371af992a67b92851
     read_by:
@@ -15877,6 +15984,14 @@ records:
     - findings-curves
     - interactivity
     - stepcost
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/results/ND_MI300X-v5/gpt-oss-120b/r48/server_configs/servers_from_logs.json
+    sha256: d26e76e4f81fb38d9f8fed043d39256042a25c1b57ffec644ebf0ca03000db02
+    read_by:
+    - interactivity
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/results/ND_MI300X-v5/gpt-oss-120b/r48/server_configs/servers_reconstructed.json
+    sha256: 90ba69c350000b1278511e40cf1179a2bac6917a478b4335ff515b6e266efe46
+    read_by:
+    - interactivity
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/results/ND_MI300X-v5/gpt-oss-120b/r48/system_desc.json
     sha256: 98f32b3404aeac314a742dec997ee05ac0c5a458081d3956e8b6f2c7dd4e83f9
     read_by:
@@ -15888,6 +16003,7 @@ records:
     sha256: 958950477fa8e25f148372141c819ae772660662b62f097061e32c2e685dc60f
     read_by:
     - endpoints
+    - interactivity
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/results/ND_MI300X-v5/gpt-oss-120b/r6396/config.yaml
     sha256: f5992a93ec6dfd02917347fe3b90fd403607b5fd318734dcd7107cf6322539a3
     read_by:
@@ -15897,6 +16013,7 @@ records:
     sha256: 4f0a009333f6a65b2634e289e95e60ee78019285039f02e107141ddc325d6d88
     read_by:
     - endpoints
+    - interactivity
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/results/ND_MI300X-v5/gpt-oss-120b/r6396/point.yaml
     sha256: a73d0de6e653cc35eb5112d6b458ad5a18a24ee1106b70307acf447fd544ddcf
     read_by:
@@ -15904,6 +16021,10 @@ records:
     - findings-curves
     - interactivity
     - stepcost
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/results/ND_MI300X-v5/gpt-oss-120b/r6396/report.txt
+    sha256: 15797512bab8640bc062c2c4f3e543e51883960b7e22e2845b7f14f09d38343f
+    read_by:
+    - interactivity
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/results/ND_MI300X-v5/gpt-oss-120b/r6396/result_summary.json
     sha256: 9a615bcea7ac36837da8f6c0bd10e6999741de645e4b4da918fdeb12401cb626
     read_by:
@@ -15911,6 +16032,14 @@ records:
     - findings-curves
     - interactivity
     - stepcost
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/results/ND_MI300X-v5/gpt-oss-120b/r6396/server_configs/servers_from_logs.json
+    sha256: cf09073020617f0c2efbd697c7a162247813f1597633cd25572b94607081665d
+    read_by:
+    - interactivity
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/results/ND_MI300X-v5/gpt-oss-120b/r6396/server_configs/servers_reconstructed.json
+    sha256: 90ba69c350000b1278511e40cf1179a2bac6917a478b4335ff515b6e266efe46
+    read_by:
+    - interactivity
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/results/ND_MI300X-v5/gpt-oss-120b/r6396/system_desc.json
     sha256: 98f32b3404aeac314a742dec997ee05ac0c5a458081d3956e8b6f2c7dd4e83f9
     read_by:
@@ -15923,62 +16052,92 @@ records:
     read_by:
     - endpoints
     - interactivity
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/src/vllm/README.md
+    sha256: 3a32fee526160ea39353560d31a8b5d2161c5004a2bcfb6e970a43498a8c8fc3
+    read_by:
+    - interactivity
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/src/vllm/SETUP_README.md
+    sha256: 19d186c0e0c03d66b56aa9917452320bae43c2e08eea017374d1a9606d49d109
+    read_by:
+    - interactivity
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/src/vllm/configs/gpt_oss_120b_accuracy.yaml
     sha256: a3c07a621b2e0ee87b93380be4b4e73f005f73812fe32c35bb5a166db305b663
     read_by:
     - endpoints
+    - interactivity
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/src/vllm/configs/gpt_oss_120b_perf.yaml
     sha256: 8522935838aa508f367cd7701ea4f0ba5ae06435c5edf5fbfca11303badbf2e3
     read_by:
     - endpoints
+    - interactivity
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/src/vllm/gpt_oss_120b_accuracy.yaml
     sha256: a3c07a621b2e0ee87b93380be4b4e73f005f73812fe32c35bb5a166db305b663
     read_by:
     - endpoints
+    - interactivity
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/src/vllm/gpt_oss_120b_perf.yaml
     sha256: 8522935838aa508f367cd7701ea4f0ba5ae06435c5edf5fbfca11303badbf2e3
     read_by:
     - endpoints
+    - interactivity
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/src/vllm/moe_configs/E=128,N=2880,device_name=AMD_Instinct_MI300X,dtype=fp8_w8a8.json
     sha256: 5d0ec7185c288d8376ec87c82649d651be9726e1442bd6cc8f8b5a4b5f4f4b8e
     read_by:
     - endpoints
+    - interactivity
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/src/vllm/scripts/check_bundle.py
     sha256: a2372a5f410a6fe7398b2c93dea1b46c070f440616867e55c79fdb3fc2928b4b
     read_by:
     - endpoints
+    - interactivity
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/src/vllm/scripts/mlc_download.sh
     sha256: b7cd393702513999fd66e90b3983895c226e79a8ac4eae4854079b78453af5da
     read_by:
     - endpoints
+    - interactivity
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/src/vllm/scripts/patch_quark_mlperf_calib.py
     sha256: 62a37fd7f29d8b48a0946e2f05a873619ef6dba876af9d383cc32012a0db00bf
     read_by:
     - endpoints
+    - interactivity
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/src/vllm/scripts/quantize_fp8.sh
     sha256: 23d73c16ae7cdef7b524284bb3c0cb60ea8ecc3f11cf2947d75f80eaf2e7e513
     read_by:
     - endpoints
+    - interactivity
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/src/vllm/scripts/record_servers.py
     sha256: 81123b7aaa0421a77a0b7de8eec94a264c215c9744e340f8c594cefc53009e99
     read_by:
     - endpoints
+    - interactivity
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/src/vllm/scripts/run_benchmark.sh
     sha256: b6d38b71df03be3f9cba6d14dd82f203f4f510f2c92f924dc39875e9b6e3b6e1
     read_by:
     - endpoints
+    - interactivity
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/src/vllm/scripts/run_pareto.sh
     sha256: 7dd4c4921d4e312ed4c8ab15f36f046e6d50a6ea198a714b607492e5036c9866
     read_by:
     - endpoints
+    - interactivity
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/src/vllm/scripts/site.env.example
+    sha256: 84fdf896e47093bb1bded63e67f88f643120f4a1d0e4ca24a070b0eb90dfc513
+    read_by:
+    - interactivity
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/src/vllm/scripts/tune_moe_triton.sh
     sha256: 9613e1fede8b27848633bf6a5e01fc7c0ad51b563349d7c76294b398de5e8b10
     read_by:
     - endpoints
+    - interactivity
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/src/vllm/scripts/write_disclosures.py
     sha256: 06ef29f396dcde8a77d5c5c11df822a4511b7c34e32cc1d03658ba8e91a18e99
     read_by:
     - endpoints
+    - interactivity
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/CONTRIBUTING.md
+    sha256: 2c542fddf22071acb414a7e6ade060ef91a188835d0b8848f96a770496d6d06c
+    read_by:
+    - interactivity
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.2/cli_metadata.json
     sha256: 62afaa3b37f35d51391d92f6f57378e500551d5f4c01214522a8db65d82d2ca1
     read_by:
@@ -16040,6 +16199,10 @@ records:
     sha256: 24efb75ab32a04d0a25c1db7599ad32207fa9b235889a7c9823908b4c1564f58
     read_by:
     - interactivity
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.2/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_vLLM_+_Krai_MoE+sparseMLA_kernels)/deepseek-v4_1-flash/r128/server_configs/nginx_dp_router.conf
+    sha256: bfc4480c8d6ffb3f05bdc0313fce860a89ec0a68f09631437bac6c6dd744ec83
+    read_by:
+    - interactivity
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.2/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_vLLM_+_Krai_MoE+sparseMLA_kernels)/deepseek-v4_1-flash/r128/server_configs/provenance.txt
     sha256: 390b42ab6c8c9dc6f967d2d26d22c4b92e5ebc4c9f7d3f105f51d81f251c64ee
     read_by:
@@ -16050,6 +16213,10 @@ records:
     - interactivity
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.2/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_vLLM_+_Krai_MoE+sparseMLA_kernels)/deepseek-v4_1-flash/r128/server_configs/server_config_resolved.yaml
     sha256: 1a1c059b8245afc88a28655196a570a1309b68a2e5a97a80595b2851fd13ac6d
+    read_by:
+    - interactivity
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.2/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_vLLM_+_Krai_MoE+sparseMLA_kernels)/deepseek-v4_1-flash/r128/server_configs/warmup_requests.jsonl
+    sha256: b8a360dad781f99784458e3b1e7c658049c707be1317e9eab1efa1152e082b4c
     read_by:
     - interactivity
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.2/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_vLLM_+_Krai_MoE+sparseMLA_kernels)/deepseek-v4_1-flash/r128/server_configs/warmup_summary.json
@@ -16108,6 +16275,10 @@ records:
     sha256: 89f82cb8fc22440fbddd971f4dba9d2678fb36e5e38115b41628cf01018770e9
     read_by:
     - interactivity
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.2/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_vLLM_+_Krai_MoE+sparseMLA_kernels)/deepseek-v4_1-flash/r256/server_configs/nginx_dp_router.conf
+    sha256: bfc4480c8d6ffb3f05bdc0313fce860a89ec0a68f09631437bac6c6dd744ec83
+    read_by:
+    - interactivity
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.2/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_vLLM_+_Krai_MoE+sparseMLA_kernels)/deepseek-v4_1-flash/r256/server_configs/provenance.txt
     sha256: b76608a91526dc865380fde112d5584424619657f63d0c8323024f7595e864cc
     read_by:
@@ -16118,6 +16289,10 @@ records:
     - interactivity
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.2/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_vLLM_+_Krai_MoE+sparseMLA_kernels)/deepseek-v4_1-flash/r256/server_configs/server_config_resolved.yaml
     sha256: 1a1c059b8245afc88a28655196a570a1309b68a2e5a97a80595b2851fd13ac6d
+    read_by:
+    - interactivity
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.2/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_vLLM_+_Krai_MoE+sparseMLA_kernels)/deepseek-v4_1-flash/r256/server_configs/warmup_requests.jsonl
+    sha256: a7358488d7404ee0e9db2985363e8a07e438fbb6168e5100b8e0e96d4024956e
     read_by:
     - interactivity
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.2/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_vLLM_+_Krai_MoE+sparseMLA_kernels)/deepseek-v4_1-flash/r256/server_configs/warmup_summary.json
@@ -16176,6 +16351,10 @@ records:
     sha256: d278791c2c7600ead5c78d1819a1c224e999e36d56aa10fe39afaabb71e405a1
     read_by:
     - interactivity
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.2/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_vLLM_+_Krai_MoE+sparseMLA_kernels)/deepseek-v4_1-flash/r32/server_configs/nginx_dp_router.conf
+    sha256: bfc4480c8d6ffb3f05bdc0313fce860a89ec0a68f09631437bac6c6dd744ec83
+    read_by:
+    - interactivity
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.2/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_vLLM_+_Krai_MoE+sparseMLA_kernels)/deepseek-v4_1-flash/r32/server_configs/provenance.txt
     sha256: 527061bb1731372a7cccb445b9c4cb24dae41cc887d52e295c79be188cca8e14
     read_by:
@@ -16186,6 +16365,10 @@ records:
     - interactivity
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.2/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_vLLM_+_Krai_MoE+sparseMLA_kernels)/deepseek-v4_1-flash/r32/server_configs/server_config_resolved.yaml
     sha256: 1a1c059b8245afc88a28655196a570a1309b68a2e5a97a80595b2851fd13ac6d
+    read_by:
+    - interactivity
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.2/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_vLLM_+_Krai_MoE+sparseMLA_kernels)/deepseek-v4_1-flash/r32/server_configs/warmup_requests.jsonl
+    sha256: 11fd233ee21c3042589164746d380ba2ac8ea6c32b0e8a3f7a63f69d739a5f2f
     read_by:
     - interactivity
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.2/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_vLLM_+_Krai_MoE+sparseMLA_kernels)/deepseek-v4_1-flash/r32/server_configs/warmup_summary.json
@@ -16244,6 +16427,10 @@ records:
     sha256: 5434902160b7e11ae31731ce0e3b205dc5f7c2ef84f39f722e753b063ade9078
     read_by:
     - interactivity
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.2/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_vLLM_+_Krai_MoE+sparseMLA_kernels)/deepseek-v4_1-flash/r384/server_configs/nginx_dp_router.conf
+    sha256: bfc4480c8d6ffb3f05bdc0313fce860a89ec0a68f09631437bac6c6dd744ec83
+    read_by:
+    - interactivity
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.2/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_vLLM_+_Krai_MoE+sparseMLA_kernels)/deepseek-v4_1-flash/r384/server_configs/provenance.txt
     sha256: a4f9e2f6ecd018f68dc82e20f1680e58134ca9d3dd0a9baab04a213e7120f855
     read_by:
@@ -16254,6 +16441,10 @@ records:
     - interactivity
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.2/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_vLLM_+_Krai_MoE+sparseMLA_kernels)/deepseek-v4_1-flash/r384/server_configs/server_config_resolved.yaml
     sha256: 1a1c059b8245afc88a28655196a570a1309b68a2e5a97a80595b2851fd13ac6d
+    read_by:
+    - interactivity
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.2/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_vLLM_+_Krai_MoE+sparseMLA_kernels)/deepseek-v4_1-flash/r384/server_configs/warmup_requests.jsonl
+    sha256: f6fbe1a8cbafad9957ea00baf8eb09a34490aa0cc365c4b3fc7c7da40d37dd57
     read_by:
     - interactivity
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.2/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_vLLM_+_Krai_MoE+sparseMLA_kernels)/deepseek-v4_1-flash/r384/server_configs/warmup_summary.json
@@ -16312,6 +16503,10 @@ records:
     sha256: d8a518252582652a9f419c6f59382e34d9de3a2b49e905dff8279d43963a517d
     read_by:
     - interactivity
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.2/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_vLLM_+_Krai_MoE+sparseMLA_kernels)/deepseek-v4_1-flash/r40/server_configs/nginx_dp_router.conf
+    sha256: bfc4480c8d6ffb3f05bdc0313fce860a89ec0a68f09631437bac6c6dd744ec83
+    read_by:
+    - interactivity
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.2/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_vLLM_+_Krai_MoE+sparseMLA_kernels)/deepseek-v4_1-flash/r40/server_configs/provenance.txt
     sha256: de64851b5020e44150eba9f81cd94c581675094130d0288dac692cb84265accb
     read_by:
@@ -16322,6 +16517,10 @@ records:
     - interactivity
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.2/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_vLLM_+_Krai_MoE+sparseMLA_kernels)/deepseek-v4_1-flash/r40/server_configs/server_config_resolved.yaml
     sha256: 1a1c059b8245afc88a28655196a570a1309b68a2e5a97a80595b2851fd13ac6d
+    read_by:
+    - interactivity
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.2/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_vLLM_+_Krai_MoE+sparseMLA_kernels)/deepseek-v4_1-flash/r40/server_configs/warmup_requests.jsonl
+    sha256: f08ba0a20ae1bfb82723956d6014d28a2164e504623d26d3451ed3465958edc1
     read_by:
     - interactivity
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.2/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_vLLM_+_Krai_MoE+sparseMLA_kernels)/deepseek-v4_1-flash/r40/server_configs/warmup_summary.json
@@ -16380,6 +16579,10 @@ records:
     sha256: 9b623acd9b9da48644d957781c0043347bffef0af9b074ea0b84d549fdf4e06f
     read_by:
     - interactivity
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.2/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_vLLM_+_Krai_MoE+sparseMLA_kernels)/deepseek-v4_1-flash/r512/server_configs/nginx_dp_router.conf
+    sha256: bfc4480c8d6ffb3f05bdc0313fce860a89ec0a68f09631437bac6c6dd744ec83
+    read_by:
+    - interactivity
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.2/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_vLLM_+_Krai_MoE+sparseMLA_kernels)/deepseek-v4_1-flash/r512/server_configs/provenance.txt
     sha256: ec34e90085ca1948704f01872bdd55bb21972ec3e2db3bcab8a4997047be8f28
     read_by:
@@ -16390,6 +16593,10 @@ records:
     - interactivity
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.2/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_vLLM_+_Krai_MoE+sparseMLA_kernels)/deepseek-v4_1-flash/r512/server_configs/server_config_resolved.yaml
     sha256: 1a1c059b8245afc88a28655196a570a1309b68a2e5a97a80595b2851fd13ac6d
+    read_by:
+    - interactivity
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.2/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_vLLM_+_Krai_MoE+sparseMLA_kernels)/deepseek-v4_1-flash/r512/server_configs/warmup_requests.jsonl
+    sha256: 23f96d655ca9a1bca2e5a2b8510b5bc64963881e62647e2a987a6c363d1201c3
     read_by:
     - interactivity
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.2/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_vLLM_+_Krai_MoE+sparseMLA_kernels)/deepseek-v4_1-flash/r512/server_configs/warmup_summary.json
@@ -16448,6 +16655,10 @@ records:
     sha256: 0d0a7055de553f8fe677a2003d209c4d304f287c031070250144646c4d638236
     read_by:
     - interactivity
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.2/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_vLLM_+_Krai_MoE+sparseMLA_kernels)/deepseek-v4_1-flash/r64/server_configs/nginx_dp_router.conf
+    sha256: bfc4480c8d6ffb3f05bdc0313fce860a89ec0a68f09631437bac6c6dd744ec83
+    read_by:
+    - interactivity
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.2/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_vLLM_+_Krai_MoE+sparseMLA_kernels)/deepseek-v4_1-flash/r64/server_configs/provenance.txt
     sha256: b15826fc8651bc9c4599b3abb768e4f56116d196dafe46e4fd0ff3939b189e01
     read_by:
@@ -16458,6 +16669,10 @@ records:
     - interactivity
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.2/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_vLLM_+_Krai_MoE+sparseMLA_kernels)/deepseek-v4_1-flash/r64/server_configs/server_config_resolved.yaml
     sha256: 1a1c059b8245afc88a28655196a570a1309b68a2e5a97a80595b2851fd13ac6d
+    read_by:
+    - interactivity
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.2/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_vLLM_+_Krai_MoE+sparseMLA_kernels)/deepseek-v4_1-flash/r64/server_configs/warmup_requests.jsonl
+    sha256: d9a6d97b517aec5490a20fd9b6f2aa4472fe32e1f615adb94cf99fc9f1d61aac
     read_by:
     - interactivity
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.2/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_vLLM_+_Krai_MoE+sparseMLA_kernels)/deepseek-v4_1-flash/r64/server_configs/warmup_summary.json
@@ -16907,8 +17122,16 @@ records:
     sha256: 1c2a85229b2f602fe4370644f453c08e382408d017e6ef90a73c5ee7f3c7a583
     read_by:
     - interactivity
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.3/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_vLLM_+_Krai_MoE_kernels)/deepseek-v4_1-flash/r128/server_configs/fast_bench.log
+    sha256: 39dcd431987eee427249a0dd410d0983e8ee512bd375c335b6f1d4cdf94c181b
+    read_by:
+    - interactivity
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.3/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_vLLM_+_Krai_MoE_kernels)/deepseek-v4_1-flash/r128/server_configs/net_baseline_s.txt
     sha256: 664e8964031ab4cb9d66c550bd1f334954ccfe2d6efeaa3e35a13b343e30c2fd
+    read_by:
+    - interactivity
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.3/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_vLLM_+_Krai_MoE_kernels)/deepseek-v4_1-flash/r128/server_configs/nginx_dp_router.conf
+    sha256: 1bed6247434fbd080cb919eca8958ce37b386d540c18d803934670a68bb14b18
     read_by:
     - interactivity
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.3/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_vLLM_+_Krai_MoE_kernels)/deepseek-v4_1-flash/r128/server_configs/provenance.txt
@@ -16975,8 +17198,16 @@ records:
     sha256: b98cda51c6606410891e0387e0f9fcacfc7b31bd5b81769eefe4138f47128ae7
     read_by:
     - interactivity
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.3/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_vLLM_+_Krai_MoE_kernels)/deepseek-v4_1-flash/r256/server_configs/fast_bench.log
+    sha256: 643247036b710575941433f7d283143ab538cc6f1dad8fa20555316085c310de
+    read_by:
+    - interactivity
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.3/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_vLLM_+_Krai_MoE_kernels)/deepseek-v4_1-flash/r256/server_configs/net_baseline_s.txt
     sha256: 855b00fbf5a43669062cf8d7bb5817721b2dde59c605140eac9d271af0c575a1
+    read_by:
+    - interactivity
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.3/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_vLLM_+_Krai_MoE_kernels)/deepseek-v4_1-flash/r256/server_configs/nginx_dp_router.conf
+    sha256: bfc4480c8d6ffb3f05bdc0313fce860a89ec0a68f09631437bac6c6dd744ec83
     read_by:
     - interactivity
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.3/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_vLLM_+_Krai_MoE_kernels)/deepseek-v4_1-flash/r256/server_configs/provenance.txt
@@ -17043,8 +17274,16 @@ records:
     sha256: f9804fbcd32e8087527d8a60b05bb5cceeb44df8aba67c959afbb9cd0570220b
     read_by:
     - interactivity
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.3/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_vLLM_+_Krai_MoE_kernels)/deepseek-v4_1-flash/r32/server_configs/fast_bench.log
+    sha256: b7c65827bc7e7935d36dc2000d416504a2697e07fb5af41ff2dec8e2599731f2
+    read_by:
+    - interactivity
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.3/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_vLLM_+_Krai_MoE_kernels)/deepseek-v4_1-flash/r32/server_configs/net_baseline_s.txt
     sha256: 184a758da5b2ee10b8024fb291c65b614e4c2c552376e2d70263f224b4a60d63
+    read_by:
+    - interactivity
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.3/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_vLLM_+_Krai_MoE_kernels)/deepseek-v4_1-flash/r32/server_configs/nginx_dp_router.conf
+    sha256: 1bed6247434fbd080cb919eca8958ce37b386d540c18d803934670a68bb14b18
     read_by:
     - interactivity
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.3/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_vLLM_+_Krai_MoE_kernels)/deepseek-v4_1-flash/r32/server_configs/provenance.txt
@@ -17111,8 +17350,16 @@ records:
     sha256: c74370ae38aa99ec2bd9d01ca468a95e4c8f9ad7c0ecd211d57404d5e3a8a88c
     read_by:
     - interactivity
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.3/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_vLLM_+_Krai_MoE_kernels)/deepseek-v4_1-flash/r384/server_configs/fast_bench.log
+    sha256: 1bad474fda4943748451becbb3d1a27d50202e13847d50d5f34a210e5183c1af
+    read_by:
+    - interactivity
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.3/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_vLLM_+_Krai_MoE_kernels)/deepseek-v4_1-flash/r384/server_configs/net_baseline_s.txt
     sha256: 7de2ac9972f3def414519984fb5bcee5b07d091c38f8aafe85296e8cec11711c
+    read_by:
+    - interactivity
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.3/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_vLLM_+_Krai_MoE_kernels)/deepseek-v4_1-flash/r384/server_configs/nginx_dp_router.conf
+    sha256: 1bed6247434fbd080cb919eca8958ce37b386d540c18d803934670a68bb14b18
     read_by:
     - interactivity
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.3/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_vLLM_+_Krai_MoE_kernels)/deepseek-v4_1-flash/r384/server_configs/provenance.txt
@@ -17179,8 +17426,16 @@ records:
     sha256: 22ac5bd5ceae27e155bc6c8ac356e28a9d743ddc84cdc3d099ddfc954564594a
     read_by:
     - interactivity
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.3/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_vLLM_+_Krai_MoE_kernels)/deepseek-v4_1-flash/r40/server_configs/fast_bench.log
+    sha256: 541a047cae8427da79a60117d695a34f176642f0f11131b30777a7e0b3fff6ad
+    read_by:
+    - interactivity
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.3/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_vLLM_+_Krai_MoE_kernels)/deepseek-v4_1-flash/r40/server_configs/net_baseline_s.txt
     sha256: 35c6fb2e12ba213948e0912088da22cfb893418f131557fef4a6bfd54f876513
+    read_by:
+    - interactivity
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.3/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_vLLM_+_Krai_MoE_kernels)/deepseek-v4_1-flash/r40/server_configs/nginx_dp_router.conf
+    sha256: 1bed6247434fbd080cb919eca8958ce37b386d540c18d803934670a68bb14b18
     read_by:
     - interactivity
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.3/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_vLLM_+_Krai_MoE_kernels)/deepseek-v4_1-flash/r40/server_configs/provenance.txt
@@ -17245,6 +17500,10 @@ records:
     - interactivity
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.3/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_vLLM_+_Krai_MoE_kernels)/deepseek-v4_1-flash/r512/server_configs/bench_config_resolved.yaml
     sha256: a5dcc8f7da44f11916cc973ee11badffbf1f6bcb5c3e9c4929777642554414a4
+    read_by:
+    - interactivity
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.3/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_vLLM_+_Krai_MoE_kernels)/deepseek-v4_1-flash/r512/server_configs/fast_bench.log
+    sha256: 0c1d9155d47a19485e509fc536425c457242fb963f2217ec1fd5b9318d57630c
     read_by:
     - interactivity
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.3/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_vLLM_+_Krai_MoE_kernels)/deepseek-v4_1-flash/r512/server_configs/haproxy_router.cfg
@@ -17319,8 +17578,16 @@ records:
     sha256: 4f009ba2863555b469ddc7ee9c88ae9c986cf810e96a6209b660a81b0adf7061
     read_by:
     - interactivity
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.3/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_vLLM_+_Krai_MoE_kernels)/deepseek-v4_1-flash/r64/server_configs/fast_bench.log
+    sha256: c32930792f1864be80837c44bae73bf2f789273ed2705aab0f3d43e407368a57
+    read_by:
+    - interactivity
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.3/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_vLLM_+_Krai_MoE_kernels)/deepseek-v4_1-flash/r64/server_configs/net_baseline_s.txt
     sha256: 0d2e5be20d462b79d0acc513b574b39cab41f18e6f65a354c475b0e49c803c7b
+    read_by:
+    - interactivity
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.3/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_vLLM_+_Krai_MoE_kernels)/deepseek-v4_1-flash/r64/server_configs/nginx_dp_router.conf
+    sha256: 1bed6247434fbd080cb919eca8958ce37b386d540c18d803934670a68bb14b18
     read_by:
     - interactivity
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.3/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_vLLM_+_Krai_MoE_kernels)/deepseek-v4_1-flash/r64/server_configs/provenance.txt
@@ -17732,8 +17999,20 @@ records:
     sha256: fb898215b4ad163f8f48f28f15b329e2d8c30b71cbf28570b9ae7f15316d2771
     read_by:
     - interactivity
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.4/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_stock_vLLM)/deepseek-v4_1-flash/r128/server_configs/model_server_tp4_dp1_nr2_0.startup.log
+    sha256: 9446e11a965429e1ad00bd115b0b37998b9bcc0a755a17c33e4d7281ee0588e4
+    read_by:
+    - interactivity
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.4/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_stock_vLLM)/deepseek-v4_1-flash/r128/server_configs/model_server_tp4_dp1_nr2_1.startup.log
+    sha256: 8d265a0d91b96657cdda4159751bf7ee94ecc573402230f871fa8379a54d5676
+    read_by:
+    - interactivity
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.4/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_stock_vLLM)/deepseek-v4_1-flash/r128/server_configs/net_baseline_s.txt
     sha256: 3eabf218a28ffff9871b066fe88882f65f10d4b6d118c32bd108921a8d400a48
+    read_by:
+    - interactivity
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.4/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_stock_vLLM)/deepseek-v4_1-flash/r128/server_configs/nginx_dp_router.conf
+    sha256: 818f527c4ac93a03dc3f2320ee104a332a72fad9424f089eb86528d304d002ab
     read_by:
     - interactivity
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.4/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_stock_vLLM)/deepseek-v4_1-flash/r128/server_configs/provenance.txt
@@ -17796,8 +18075,20 @@ records:
     sha256: 10180e3f79887ee633eb81945029fa28a488de48a474cffc89df49d402db1778
     read_by:
     - interactivity
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.4/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_stock_vLLM)/deepseek-v4_1-flash/r256/server_configs/model_server_tp4_dp1_nr2_0.startup.log
+    sha256: 9446e11a965429e1ad00bd115b0b37998b9bcc0a755a17c33e4d7281ee0588e4
+    read_by:
+    - interactivity
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.4/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_stock_vLLM)/deepseek-v4_1-flash/r256/server_configs/model_server_tp4_dp1_nr2_1.startup.log
+    sha256: 8d265a0d91b96657cdda4159751bf7ee94ecc573402230f871fa8379a54d5676
+    read_by:
+    - interactivity
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.4/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_stock_vLLM)/deepseek-v4_1-flash/r256/server_configs/net_baseline_s.txt
     sha256: 24bd143abaf13944ed7b754f9ba5363fef4dc855d374aae97715038d9715e43a
+    read_by:
+    - interactivity
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.4/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_stock_vLLM)/deepseek-v4_1-flash/r256/server_configs/nginx_dp_router.conf
+    sha256: 818f527c4ac93a03dc3f2320ee104a332a72fad9424f089eb86528d304d002ab
     read_by:
     - interactivity
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.4/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_stock_vLLM)/deepseek-v4_1-flash/r256/server_configs/provenance.txt
@@ -17860,8 +18151,20 @@ records:
     sha256: 2ef23e5f3ca618dff9b23ac942955e9bc090c5298e39560a8f25f76aa7f200e9
     read_by:
     - interactivity
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.4/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_stock_vLLM)/deepseek-v4_1-flash/r32/server_configs/model_server_tp4_dp1_nr2_0.startup.log
+    sha256: 9446e11a965429e1ad00bd115b0b37998b9bcc0a755a17c33e4d7281ee0588e4
+    read_by:
+    - interactivity
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.4/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_stock_vLLM)/deepseek-v4_1-flash/r32/server_configs/model_server_tp4_dp1_nr2_1.startup.log
+    sha256: 8d265a0d91b96657cdda4159751bf7ee94ecc573402230f871fa8379a54d5676
+    read_by:
+    - interactivity
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.4/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_stock_vLLM)/deepseek-v4_1-flash/r32/server_configs/net_baseline_s.txt
     sha256: 3f1df0cb604fc21518785530becaceb40f1c1136adecceffd6840026735cb002
+    read_by:
+    - interactivity
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.4/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_stock_vLLM)/deepseek-v4_1-flash/r32/server_configs/nginx_dp_router.conf
+    sha256: 818f527c4ac93a03dc3f2320ee104a332a72fad9424f089eb86528d304d002ab
     read_by:
     - interactivity
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.4/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_stock_vLLM)/deepseek-v4_1-flash/r32/server_configs/provenance.txt
@@ -17924,8 +18227,20 @@ records:
     sha256: dcb4e116cf83df1295cdc67b71e01484515130a30e28989068724fb10a1fe685
     read_by:
     - interactivity
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.4/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_stock_vLLM)/deepseek-v4_1-flash/r384/server_configs/model_server_tp4_dp1_nr2_0.startup.log
+    sha256: f9661fea6bb68b31be72df27d2c9af94c3c742a464f7f34284a5ef5de982ab5f
+    read_by:
+    - interactivity
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.4/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_stock_vLLM)/deepseek-v4_1-flash/r384/server_configs/model_server_tp4_dp1_nr2_1.startup.log
+    sha256: 427152aa659a461297895b5954a230727e432601b1a0dc06face9433c547c629
+    read_by:
+    - interactivity
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.4/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_stock_vLLM)/deepseek-v4_1-flash/r384/server_configs/net_baseline_s.txt
     sha256: 4908fffe3e3fd80bb2a5a8c92c0e417cdcc2be34fbf535ac2aecb4fa2e615d5f
+    read_by:
+    - interactivity
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.4/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_stock_vLLM)/deepseek-v4_1-flash/r384/server_configs/nginx_dp_router.conf
+    sha256: 818f527c4ac93a03dc3f2320ee104a332a72fad9424f089eb86528d304d002ab
     read_by:
     - interactivity
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.4/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_stock_vLLM)/deepseek-v4_1-flash/r384/server_configs/provenance.txt
@@ -17988,8 +18303,20 @@ records:
     sha256: 88b3dc21704787c51099e636de73d89aae0d4a24f06947b64c6d2c79fcf4636a
     read_by:
     - interactivity
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.4/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_stock_vLLM)/deepseek-v4_1-flash/r40/server_configs/model_server_tp4_dp1_nr2_0.startup.log
+    sha256: 9446e11a965429e1ad00bd115b0b37998b9bcc0a755a17c33e4d7281ee0588e4
+    read_by:
+    - interactivity
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.4/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_stock_vLLM)/deepseek-v4_1-flash/r40/server_configs/model_server_tp4_dp1_nr2_1.startup.log
+    sha256: 8d265a0d91b96657cdda4159751bf7ee94ecc573402230f871fa8379a54d5676
+    read_by:
+    - interactivity
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.4/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_stock_vLLM)/deepseek-v4_1-flash/r40/server_configs/net_baseline_s.txt
     sha256: 6ae7e581bf25d6d2bf23e96b43009a3156c6a59dcd07f79d6e785ae8bf1c0e65
+    read_by:
+    - interactivity
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.4/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_stock_vLLM)/deepseek-v4_1-flash/r40/server_configs/nginx_dp_router.conf
+    sha256: 818f527c4ac93a03dc3f2320ee104a332a72fad9424f089eb86528d304d002ab
     read_by:
     - interactivity
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.4/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_stock_vLLM)/deepseek-v4_1-flash/r40/server_configs/provenance.txt
@@ -18052,8 +18379,20 @@ records:
     sha256: 8078bef068badd03e59d1a16fcd0591ff3b9adc5713adea585005c2f60ecb726
     read_by:
     - interactivity
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.4/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_stock_vLLM)/deepseek-v4_1-flash/r512/server_configs/model_server_tp4_dp1_nr2_0.startup.log
+    sha256: f9661fea6bb68b31be72df27d2c9af94c3c742a464f7f34284a5ef5de982ab5f
+    read_by:
+    - interactivity
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.4/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_stock_vLLM)/deepseek-v4_1-flash/r512/server_configs/model_server_tp4_dp1_nr2_1.startup.log
+    sha256: 427152aa659a461297895b5954a230727e432601b1a0dc06face9433c547c629
+    read_by:
+    - interactivity
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.4/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_stock_vLLM)/deepseek-v4_1-flash/r512/server_configs/net_baseline_s.txt
     sha256: 5575b1834bdf714bfb9dc38466f294d05c5250a5ce435e138014d53eca6bb7a7
+    read_by:
+    - interactivity
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.4/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_stock_vLLM)/deepseek-v4_1-flash/r512/server_configs/nginx_dp_router.conf
+    sha256: 818f527c4ac93a03dc3f2320ee104a332a72fad9424f089eb86528d304d002ab
     read_by:
     - interactivity
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.4/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_stock_vLLM)/deepseek-v4_1-flash/r512/server_configs/provenance.txt
@@ -18116,8 +18455,20 @@ records:
     sha256: 8b54cbabc598afa4ffcdccef33efc79aab9838d7bccc84416f4526339181fd46
     read_by:
     - interactivity
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.4/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_stock_vLLM)/deepseek-v4_1-flash/r64/server_configs/model_server_tp4_dp1_nr2_0.startup.log
+    sha256: 9446e11a965429e1ad00bd115b0b37998b9bcc0a755a17c33e4d7281ee0588e4
+    read_by:
+    - interactivity
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.4/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_stock_vLLM)/deepseek-v4_1-flash/r64/server_configs/model_server_tp4_dp1_nr2_1.startup.log
+    sha256: 8d265a0d91b96657cdda4159751bf7ee94ecc573402230f871fa8379a54d5676
+    read_by:
+    - interactivity
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.4/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_stock_vLLM)/deepseek-v4_1-flash/r64/server_configs/net_baseline_s.txt
     sha256: 50dc1cec670f2135417de8a03f6213375ca04eeb9afb16f0d0d5ef3236702084
+    read_by:
+    - interactivity
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.4/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_stock_vLLM)/deepseek-v4_1-flash/r64/server_configs/nginx_dp_router.conf
+    sha256: 818f527c4ac93a03dc3f2320ee104a332a72fad9424f089eb86528d304d002ab
     read_by:
     - interactivity
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.4/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_stock_vLLM)/deepseek-v4_1-flash/r64/server_configs/provenance.txt
@@ -19624,6 +19975,10 @@ records:
     sha256: cf4c65421663244dcfc9c6b2a7f716c3e7a6bde49a53389137eaa8f78e366918
     read_by:
     - interactivity
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/LICENSE.md
+    sha256: 0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594
+    read_by:
+    - interactivity
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/NVIDIA/1.0.1.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.1/cli_metadata.json
     sha256: 3f09adaac7d9c7eb258e07d071e1089c66f3299593d9abb024cb9f6454eda3c8
     read_by:
@@ -20444,7 +20799,7 @@ records:
     read_by:
     - findings-curves
   - path: data/raw/raw_manifest.json
-    sha256: c78ccf44a220d689c6a4adb46263b54db69e8d8c3e79cdf03384c763bd85fc6e
+    sha256: c31a3d63a7178f411899de53f68f1b7de743c6d53a309332ce318e1aabba1991
     read_by:
     - interactivity
   outputs:

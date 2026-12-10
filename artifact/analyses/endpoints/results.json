@@ -1,11 +1,11 @@
 {
  "manifest": {
   "script": "artifact/analyses/endpoints/analysis.py",
-  "script_sha256": "985b5d8ca3153e1e114cf02e16e9cff102b6bc1e7ef171aaef81aaf63a4e4950",
+  "script_sha256": "922ea534156cb5e9c44e2741626892f5e2782204846a4ab969d9fb0cf18f4ead",
   "code_git_sha": null,
   "code_git_note": "folder is not a git repository; script_sha256 identifies the code",
   "command": "/usr/local/bin/python3 analysis.py",
-  "run_utc": "2026-12-10T21:45:22+00:00",
+  "run_utc": "2026-12-10T22:09:51+00:00",
   "python": "3.14.3",
   "pandas": "3.0.5",
   "pyyaml": "6.0.3",
@@ -236,19 +236,19 @@
   },
   "endpoint_url_kinds_points": {
    "value": {
-    "loopback": 104,
+    "loopback": 105,
     "templated (address set at launch)": 49,
-    "host address": 37
+    "host address": 36
    },
    "kind": "count",
    "N": 190,
-   "filter": "config.yaml endpoint_config.endpoints; loopback = 127.0.0.1 or localhost"
+   "filter": "config.yaml endpoint_config.endpoints; loopback = host in 127.0.0.0/8, localhost or ::1"
   },
   "endpoint_url_kinds_curves": {
    "value": {
     "loopback": 12,
-    "host address": 5,
-    "templated (address set at launch)": 5
+    "templated (address set at launch)": 5,
+    "host address": 4
    },
    "kind": "count",
    "N": 21
@@ -435,6 +435,17 @@
    "kind": "count",
    "N": 190,
    "filter": "result_summary.json steady_state not null"
+  },
+  "single_turn_points_steady_state_found": {
+   "value": 7,
+   "kind": "count",
+   "N": 26,
+   "filter": "single-turn points whose result_summary.json steady_state has found: true (a detected window published beside the whole-run statistics)"
+  },
+  "single_turn_curves_steady_state_found": {
+   "value": 1,
+   "kind": "count",
+   "filter": "curves of single_turn_points_steady_state_found"
   },
   "result_summary_files_per_point": {
    "value": [
@@ -736,6 +747,16 @@
    "N": 21,
    "note": "descriptor states provisioned_power_kw; complement of curves_without_stated_kw"
   },
+  "curves_rating_by_path": {
+   "value": {
+    "rack_scaling": 7,
+    "component_sum": 14,
+    "component_sum_total_stated": 3
+   },
+   "kind": "count",
+   "N": 21,
+   "note": "rating path per curve (system_power.json power_method); component_sum_total_stated = component-sum curves whose descriptor also states the summed provisioned_power_kw"
+  },
   "same_tray_rated_kw": {
    "value": {
     "component_sum": [
@@ -943,6 +964,7 @@
      "model_label": "552B MoE",
      "workload": "multi-turn tool use",
      "accel_class": "288~GB HBM3e, 4 per tray, 72-way domain",
+     "accel_model_raw": "NVIDIA GB300",
      "trays": 1,
      "accelerators": 4,
      "trays_used_range": [
@@ -954,6 +976,7 @@
      "points": 9,
      "cmin": 16,
      "cmax": 2048,
+     "offline_points": 0,
      "isl_points": 0.0,
      "power_method": "rack scaling",
      "cooling": "liquid",
@@ -973,6 +996,7 @@
      "model_label": "largest MoE",
      "workload": "multi-turn tool use",
      "accel_class": "288~GB HBM3e, 4 per tray, 72-way domain",
+     "accel_model_raw": "NVIDIA GB300",
      "trays": 12,
      "accelerators": 48,
      "trays_used_range": [
@@ -984,6 +1008,7 @@
      "points": 16,
      "cmin": 12,
      "cmax": 1024,
+     "offline_points": 0,
      "isl_points": 0.0,
      "power_method": "rack scaling",
      "cooling": "liquid",
@@ -1003,6 +1028,7 @@
      "model_label": "largest MoE",
      "workload": "multi-turn tool use",
      "accel_class": "288~GB HBM4, 4 per tray, 72-way domain",
+     "accel_model_raw": "NVIDIA Rubin GPU",
      "trays": 12,
      "accelerators": 48,
      "trays_used_range": [
@@ -1014,6 +1040,7 @@
      "points": 13,
      "cmin": 15,
      "cmax": 1536,
+     "offline_points": 0,
      "isl_points": 0.0,
      "power_method": "rack scaling",
      "cooling": "liquid",
@@ -1033,6 +1060,7 @@
      "model_label": "35B MoE (3B active)",
      "workload": "multi-turn tool use",
      "accel_class": "288~GB HBM3e, 4 per tray, 72-way domain",
+     "accel_model_raw": "NVIDIA GB300",
      "trays": 1,
      "accelerators": 4,
      "trays_used_range": [
@@ -1044,6 +1072,7 @@
      "points": 9,
      "cmin": 32,
      "cmax": 768,
+     "offline_points": 0,
      "isl_points": 0.0,
      "power_method": "rack scaling",
      "cooling": "liquid",
@@ -1063,6 +1092,7 @@
      "model_label": "552B MoE",
      "workload": "multi-turn tool use",
      "accel_class": "288~GB HBM4, 4 per tray, 72-way domain",
+     "accel_model_raw": "NVIDIA Rubin GPU",
      "trays": 1,
      "accelerators": 4,
      "trays_used_range": [
@@ -1074,6 +1104,7 @@
      "points": 10,
      "cmin": 16,
      "cmax": 3072,
+     "offline_points": 0,
      "isl_points": 0.0,
      "power_method": "rack scaling",
      "cooling": "liquid",
@@ -1093,6 +1124,7 @@
      "model_label": "35B MoE (3B active)",
      "workload": "multi-turn tool use",
      "accel_class": "288~GB HBM4, 4 per tray, 72-way domain",
+     "accel_model_raw": "NVIDIA Rubin GPU",
      "trays": 1,
      "accelerators": 4,
      "trays_used_range": [
@@ -1104,6 +1136,7 @@
      "points": 11,
      "cmin": 32,
      "cmax": 1024,
+     "offline_points": 0,
      "isl_points": 0.0,
      "power_method": "rack scaling",
      "cooling": "liquid",
@@ -1123,6 +1156,7 @@
      "model_label": "552B MoE",
      "workload": "multi-turn tool use",
      "accel_class": "288~GB HBM4, 4 per tray, 72-way domain",
+     "accel_model_raw": "NVIDIA Rubin GPU",
      "trays": 6,
      "accelerators": 24,
      "trays_used_range": [
@@ -1134,6 +1168,7 @@
      "points": 10,
      "cmin": 16,
      "cmax": 18432,
+     "offline_points": 0,
      "isl_points": 0.0,
      "power_method": "rack scaling",
      "cooling": "liquid",
@@ -1153,6 +1188,7 @@
      "model_label": "552B MoE",
      "workload": "multi-turn tool use",
      "accel_class": "141~GB HBM3e, 8 per server",
+     "accel_model_raw": "NVIDIA H200-SXM-141GB",
      "trays": 1,
      "accelerators": 8,
      "trays_used_range": null,
@@ -1161,6 +1197,7 @@
      "points": 9,
      "cmin": 32,
      "cmax": 1024,
+     "offline_points": 0,
      "isl_points": 9.0,
      "power_method": "component sum, submitter-cited TDPs",
      "cooling": "air",
@@ -1180,6 +1217,7 @@
      "model_label": "552B MoE",
      "workload": "multi-turn tool use",
      "accel_class": "141~GB HBM3e, 8 per server",
+     "accel_model_raw": "NVIDIA H200-SXM-141GB",
      "trays": 1,
      "accelerators": 8,
      "trays_used_range": null,
@@ -1188,6 +1226,7 @@
      "points": 7,
      "cmin": 32,
      "cmax": 1024,
+     "offline_points": 0,
      "isl_points": 7.0,
      "power_method": "component sum, submitter-cited TDPs",
      "cooling": "air",
@@ -1207,6 +1246,7 @@
      "model_label": "552B MoE",
      "workload": "multi-turn tool use",
      "accel_class": "141~GB HBM3e, 8 per server",
+     "accel_model_raw": "NVIDIA H200-SXM-141GB",
      "trays": 1,
      "accelerators": 8,
      "trays_used_range": null,
@@ -1215,6 +1255,7 @@
      "points": 7,
      "cmin": 32,
      "cmax": 1024,
+     "offline_points": 0,
      "isl_points": 7.0,
      "power_method": "component sum, submitter-cited TDPs",
      "cooling": "air",
@@ -1234,6 +1275,7 @@
      "model_label": "552B MoE",
      "workload": "multi-turn tool use",
      "accel_class": "191--192~GB HBM3, 8 per server",
+     "accel_model_raw": "AMD Instinct MI300X OAM",
      "trays": 1,
      "accelerators": 8,
      "trays_used_range": null,
@@ -1242,6 +1284,7 @@
      "points": 7,
      "cmin": 32,
      "cmax": 512,
+     "offline_points": 0,
      "isl_points": 7.0,
      "power_method": "component sum, submitter-cited TDPs",
      "cooling": "air",
@@ -1261,6 +1304,7 @@
      "model_label": "552B MoE",
      "workload": "multi-turn tool use",
      "accel_class": "191--192~GB HBM3, 8 per server",
+     "accel_model_raw": "AMD Instinct MI300X OAM",
      "trays": 1,
      "accelerators": 8,
      "trays_used_range": null,
@@ -1269,6 +1313,7 @@
      "points": 7,
      "cmin": 32,
      "cmax": 512,
+     "offline_points": 0,
      "isl_points": 7.0,
      "power_method": "component sum, submitter-cited TDPs",
      "cooling": "air",
@@ -1288,6 +1333,7 @@
      "model_label": "552B MoE",
      "workload": "multi-turn tool use",
      "accel_class": "191--192~GB HBM3, 8 per server",
+     "accel_model_raw": "AMD Instinct MI300X OAM",
      "trays": 1,
      "accelerators": 8,
      "trays_used_range": null,
@@ -1296,6 +1342,7 @@
      "points": 7,
      "cmin": 32,
      "cmax": 512,
+     "offline_points": 0,
      "isl_points": 7.0,
      "power_method": "component sum, submitter-cited TDPs",
      "cooling": "air",
@@ -1315,6 +1362,7 @@
      "model_label": "671B MoE, reasoning",
      "workload": "single-turn",
      "accel_class": "288~GB HBM3e, 4 per tray, 72-way domain",
+     "accel_model_raw": "NVIDIA GB300",
      "trays": 18,
      "accelerators": 72,
      "trays_used_range": null,
@@ -1323,6 +1371,7 @@
      "points": 10,
      "cmin": 32,
      "cmax": 8192,
+     "offline_points": 0,
      "isl_points": null,
      "power_method": "component sum, default TDPs",
      "cooling": "liquid",
@@ -1342,6 +1391,7 @@
      "model_label": "552B MoE",
      "workload": "multi-turn tool use",
      "accel_class": "288~GB HBM3e, 4 per tray, 72-way domain",
+     "accel_model_raw": "NVIDIA GB300",
      "trays": 1,
      "accelerators": 4,
      "trays_used_range": null,
@@ -1350,6 +1400,7 @@
      "points": 9,
      "cmin": 16,
      "cmax": 2048,
+     "offline_points": 0,
      "isl_points": 0.0,
      "power_method": "component sum, default TDPs",
      "cooling": "liquid",
@@ -1369,6 +1420,7 @@
      "model_label": "120B MoE",
      "workload": "single-turn",
      "accel_class": "288~GB HBM3e, 4 per tray, 72-way domain",
+     "accel_model_raw": "NVIDIA GB300",
      "trays": 18,
      "accelerators": 72,
      "trays_used_range": null,
@@ -1377,6 +1429,7 @@
      "points": 8,
      "cmin": 17,
      "cmax": 22528,
+     "offline_points": 0,
      "isl_points": null,
      "power_method": "component sum, default TDPs",
      "cooling": "liquid",
@@ -1396,6 +1449,7 @@
      "model_label": "largest MoE",
      "workload": "multi-turn tool use",
      "accel_class": "288~GB HBM3e, 4 per tray, 72-way domain",
+     "accel_model_raw": "NVIDIA GB300",
      "trays": 8,
      "accelerators": 32,
      "trays_used_range": [
@@ -1407,6 +1461,7 @@
      "points": 10,
      "cmin": 13,
      "cmax": 1024,
+     "offline_points": 0,
      "isl_points": 0.0,
      "power_method": "component sum, default TDPs",
      "cooling": "liquid",
@@ -1426,6 +1481,7 @@
      "model_label": "35B MoE (3B active)",
      "workload": "multi-turn tool use",
      "accel_class": "288~GB HBM3e, 4 per tray, 72-way domain",
+     "accel_model_raw": "NVIDIA GB300",
      "trays": 1,
      "accelerators": 4,
      "trays_used_range": null,
@@ -1434,6 +1490,7 @@
      "points": 9,
      "cmin": 32,
      "cmax": 768,
+     "offline_points": 0,
      "isl_points": 0.0,
      "power_method": "component sum, default TDPs",
      "cooling": "liquid",
@@ -1453,6 +1510,7 @@
      "model_label": "35B MoE (3B active)",
      "workload": "multi-turn tool use",
      "accel_class": "CPU only (2 sockets)",
+     "accel_model_raw": "",
      "trays": 1,
      "accelerators": 0,
      "trays_used_range": null,
@@ -1461,6 +1519,7 @@
      "points": 7,
      "cmin": 8,
      "cmax": 256,
+     "offline_points": 0,
      "isl_points": 7.0,
      "power_method": "component sum, submitter-cited TDPs",
      "cooling": "air",
@@ -1480,6 +1539,7 @@
      "model_label": "largest MoE",
      "workload": "multi-turn tool use",
      "accel_class": "288~GB HBM3e, 4 per tray, 72-way domain",
+     "accel_model_raw": "NVIDIA GB300",
      "trays": 12,
      "accelerators": 48,
      "trays_used_range": [
@@ -1491,6 +1551,7 @@
      "points": 7,
      "cmin": 12,
      "cmax": 1024,
+     "offline_points": 0,
      "isl_points": 0.0,
      "power_method": "component sum, mixed cited/default TDPs",
      "cooling": "liquid",
@@ -1510,6 +1571,7 @@
      "model_label": "120B MoE",
      "workload": "single-turn",
      "accel_class": "191--192~GB HBM3, 8 per server",
+     "accel_model_raw": "AMD Instinct MI300X VF",
      "trays": 1,
      "accelerators": 8,
      "trays_used_range": null,
@@ -1517,7 +1579,8 @@
      "spec_points": 0,
      "points": 8,
      "cmin": 32,
-     "cmax": 6396,
+     "cmax": 4096,
+     "offline_points": 1,
      "isl_points": null,
      "power_method": "component sum, mixed cited/default TDPs",
      "cooling": "air",
@@ -1541,7 +1604,7 @@
     "max_cmax_accelerators": 72
    },
    "kind": "measured",
-   "note": "cmax is the highest concurrency among a curve's published points (table2_rows cmax)"
+   "note": "cmax is the highest concurrency among a curve's published concurrency-pattern points (table2_rows cmax); Offline points excluded"
   },
   "table2_submitter_raw_for_audit": {
    "value": {

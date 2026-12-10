@@ -1,10 +1,10 @@
 {
  "manifest": {
   "script": "artifact/analyses/interactivity/analysis.py",
-  "script_sha256": "bb85c891b85a57f53593d97f4c0a9ad7cc14e4670242ca1d9d11d1b5baa6ce8e",
+  "script_sha256": "004bb2040b5bdb27a8040db2010ecd6cd4453060d15082e407d81513f6ce61a5",
   "command": "/usr/local/bin/python3 analysis.py",
   "cwd": "artifact/analyses/interactivity",
-  "run_utc": "2026-12-10T21:47:39+00:00",
+  "run_utc": "2026-12-10T22:12:06+00:00",
   "python": "3.14.3",
   "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
   "numpy": "2.5.3",
@@ -17,9 +17,10 @@
    "agentic_readme": "f1f1877f115031006d6b10cc3feb1f2c98c215fb1ad7f7137765ed828c273297",
    "tree_C0": "cdccc1c4f25d7fa79caea4d4a827d7603f121d6c305073b3e3461a4b8908b94d",
    "tree_C1": "a1c1cb5ebd0c833e65de7ef26a581794e696c7c5720053b09c69ac2605c16e70",
-   "raw_manifest": "c78ccf44a220d689c6a4adb46263b54db69e8d8c3e79cdf03384c763bd85fc6e"
+   "tree_12C0": "0cc4848378b8b52799720e5726192a41d9b146670b107b3e809f0b117207ab7a",
+   "raw_manifest": "c31a3d63a7178f411899de53f68f1b7de743c6d53a309332ce318e1aabba1991"
   },
-  "upstream_labels_sha256": "2b5174b6c8b33c8fec5f0609afa0a201a06de3bc93d3e5f38efe8e46eecc56b9",
+  "upstream_labels_sha256": "021412391aa70941ee082743b5899cc75696ce27cd8865edbce909f334fc88a1",
   "point_files_sha256_of_sorted_listing": "61ba254e138930818c9990f0cbaed4d8d5cff069a1d816250d1ed6daba5e2c24",
   "prereg_sha256": "25f2e17d1adbf95cdbc6ab4cd14b8f1e6595fe5813a3c07f8dba04f806249226",
   "seeds": "none (nothing sampled)"
@@ -3883,26 +3884,26 @@
        "10": null,
        "25": null,
        "50": null,
-       "100": 1.5155027330490878,
-       "200": 1.058314030125026
+       "100": 1.0692106010412945,
+       "200": 2.2160981990223374
       },
       "higher": {
        "10": null,
        "25": null,
        "50": null,
        "100": "552B MoE",
-       "200": "552B MoE"
+       "200": "35B MoE (3B active)"
       },
       "accelerators": [
        4,
-       24
+       4
       ],
       "sensitivity_per_engaged_accelerator": {
        "10": null,
        "25": null,
        "50": null,
-       "100": 1.5155027330490887,
-       "200": 1.2439302355274513
+       "100": 1.0692106010412945,
+       "200": 2.2160981990223374
       }
      },
      "35B MoE (3B active) : largest MoE": {
@@ -3936,8 +3937,8 @@
       "per_acc_ratio_higher_over_lower": {
        "10": null,
        "25": null,
-       "50": 103.07603834694731,
-       "100": 238.9057591427187,
+       "50": 91.8541827924401,
+       "100": 168.55170548672257,
        "200": null
       },
       "higher": {
@@ -3948,14 +3949,14 @@
        "200": null
       },
       "accelerators": [
-       24,
+       4,
        48
       ],
       "sensitivity_per_engaged_accelerator": {
        "10": null,
        "25": null,
-       "50": 68.7173588979648,
-       "100": 198.1622489188381,
+       "50": 61.23612186162664,
+       "100": 139.80652931184292,
        "200": null
       }
      }
@@ -4100,6 +4101,28 @@
       },
       "result_summary_points": 37,
       "result_summary_match": 37
+     },
+     "2026-12-C0": {
+      "tree_sha": "7f958efd790338afd9a2d10f0211fb007e17764f",
+      "truncated": false,
+      "local_files": 1044,
+      "tree_blobs": 1231,
+      "blob_sha1_match": 1044,
+      "mismatch": 0,
+      "local_only": 0,
+      "tree_only": 187,
+      "tree_only_by_basename": {
+       "*.log": 136,
+       "sample_idx_map.json": 43,
+       ".python-version": 2,
+       "tokenizer.json": 2,
+       "CODEOWNERS": 1,
+       "cla.yml": 1,
+       "parity_issue201.json": 1,
+       ".gitignore": 1
+      },
+      "result_summary_points": 53,
+      "result_summary_match": 53
      }
     },
     "raw_manifest_pinned_upstream": {
@@ -4112,7 +4135,7 @@
    },
    "kind": "metadata",
    "formula": "git blob SHA-1 = sha1('blob <len>\\0' + bytes) of each local file vs the tree listing entry",
-   "source": "endpoints/endpoints_results_2026_11_C0_tree.json, endpoints/endpoints_results_2026_11_C1_tree.json"
+   "source": "endpoints/endpoints_results_2026_11_C0_tree.json, endpoints/endpoints_results_2026_11_C1_tree.json, endpoints/endpoints_results_2026_12_C0_tree.json"
   },
   "rule_lines": {
    "value": {

@@ -24,8 +24,8 @@
 \defval{config-varies-split-curves}{13}% findings-curves: e2_curves_declared_config_varies.excluding_src_doc_partition_and_no_accel_partition.value = 13
 \defval{split-recorded-curves}{19}% findings-curves: e2_curves_declared_config_varies.excluding_src_doc_partition_and_no_accel_partition.N = 19
 \defval{split-varies-curves}{12}% findings-curves: e2_curves_declared_config_varies.excluding_src_doc_partition_and_no_accel_partition.partition_varies = 12
-\defval{split-declared-curves}{7}% findings-curves: e2_curves_declared_config_varies.excluding_src_doc_partition_and_no_accel_partition.split_declared = 7
-\defval{split-declared-varies-curves}{7}% findings-curves: e2_curves_declared_config_varies.excluding_src_doc_partition_and_no_accel_partition.split_declared_varies = 7
+\defval{split-declared-curves}{8}% findings-curves: e2_curves_declared_config_varies.excluding_src_doc_partition_and_no_accel_partition.split_declared = 8
+\defval{split-declared-varies-curves}{8}% findings-curves: e2_curves_declared_config_varies.excluding_src_doc_partition_and_no_accel_partition.split_declared_varies = 8
 \defval{coverage-min-through-v50}{0.65}% lesson1: coverage_mean_frac_min_through_v5_0.value = 0.653
 \defval{coverage-v51}{0.41}% lesson1: coverage_mean_frac_after_v5_0.value["v5.1"] = 0.414
 \defval{families-offered-v50}{10}% lesson1: families_offered_by_round.value["v5.0"] = 10
@@ -106,6 +106,9 @@
 \defval{e1-gptoss-rack-server-frac-min-pct}{46}% findings-curves: e1_gptoss_rack_server_frac_range.value[0] = 0.4623704888537665
 \defval{e1-gptoss-rack-server-frac-max-pct}{47}% findings-curves: e1_gptoss_rack_server_frac_range.value[1] = 0.4699997463321865
 \defval{e1-gptoss-small-server-frac-pct}{61}% findings-curves: e1_gptoss_small_server_frac.value[0] = 0.6062512952071675
+\defval{e1-gptoss-small2-server-frac-pct}{31}% findings-curves: e1_gptoss_small_server_frac.value[1] = 0.31459244369049355
+\defval{e1-gptoss-small-acc}{4}% findings-curves: e1_gptoss_small_server_frac.accelerators[0] = 4
+\defval{e1-gptoss-small2-acc}{8}% findings-curves: e1_gptoss_small_server_frac.accelerators[1] = 8
 \defval{e1-curves}{9}% findings-curves: e1_curves.N = 9
 \defval{power-share-peak-pct}{15.2}% lesson4: cdc_power_share_peak.value.pct = 15.2
 \defval{inf-dc-submitters-v20}{14}% corpus: inf_closed_dc_submitters_by_round.value["v2.0"] = 14
@@ -148,6 +151,9 @@
 \defval{ep-rated-kw-min}{1.5}% endpoints: rated_kw_range.value[0] = 1.5
 \defval{ep-rated-kw-max}{152}% endpoints: rated_kw_range.value[1] = 151.82
 \defval{curves-point-power-varies}{4}% endpoints: curves_point_power_varies.value = 4
+\defval{curves-rack-scaling}{7}% endpoints: curves_rating_by_path.value.rack_scaling = 7
+\defval{curves-component-sum}{14}% endpoints: curves_rating_by_path.value.component_sum = 14
+\defval{curves-component-sum-stated}{3}% endpoints: curves_rating_by_path.value.component_sum_total_stated = 3
 \defval{curves-stated-kw}{10}% endpoints: curves_with_stated_kw.value = 10
 \defval{curves-computed-kw}{11}% endpoints: curves_without_stated_kw.value = 11
 \defval{rule-overhead-liquid-pct}{30}% endpoints: overhead_percent.value.liquid = 30
@@ -214,7 +220,7 @@
 \defval{input-over-output-max}{207}% findings-work: e4_input_over_output_range.value[1] = 207.4225645595622
 \defval{kimi-worker-configs}{19}% findings-work: e6_distinct_configs_with_host_kv.N = 19
 \defval{kimi-host-kv-configs}{18}% findings-work: e6_distinct_configs_with_host_kv.value = 18
-\defval{loopback-points}{104}% endpoints: endpoint_url_kinds_points.value.loopback = 104
+\defval{loopback-points}{105}% endpoints: endpoint_url_kinds_points.value.loopback = 105
 \defval{multiturn-max-accelerators}{48}% generations: gen3_ge72_curves.value.max_accelerators = 48.0
 \defval{multiturn-curves-72-domain}{11}% generations: gen3_curves_on_72way_domain_hardware.value.k = 11
 \defval{multiturn-curves-gen3}{18}% generations: gen3_curves_on_72way_domain_hardware.value.n = 18
@@ -250,6 +256,9 @@
 \defval{swe-runs-workers-equal}{9}% swebench_provenance: all_runs_duration_and_workers.value.n_workers_equal_target = 9
 \defval{swe-tasks}{200}% swebench_provenance: swe_entry_field_counts.value.unit_samples_values[0] = 200
 \defval{swe-tasks-top-repo}{178}% swebench_provenance: receipt_task_repositories.value["django/django"] = 178
+\defval{steady-state-found-points}{7}% endpoints: single_turn_points_steady_state_found.value = 7
+\defval{steady-state-found-curves}{1}% endpoints: single_turn_curves_steady_state_found.value = 1
+\defval{pinned-revision-points}{182}% endpoints: points_with_pinned_revision.value = 182
 \defval{steady-state-unset-points}{18}% endpoints: single_turn_points_steady_state_setting_absent.value = 18
 \defval{git-sha-null-points}{113}% endpoints: result_summary_git_sha_null_points.value = 113
 \defval{git-sha-points-total}{190}% endpoints: result_summary_git_sha_null_points.N = 190

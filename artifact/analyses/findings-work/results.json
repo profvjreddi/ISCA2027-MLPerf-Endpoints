@@ -1,11 +1,11 @@
 {
  "manifest": {
   "script": "artifact/analyses/findings-work/analysis.py",
-  "script_sha256": "62dae02206f22ca1e750583db0de48aac3fd7c3596fa17c04129e5d0aa0db19b",
+  "script_sha256": "165373ac3d558462eb9c5b4448679ba39e98f2a64a2c63f5333f89f9c9b1d215",
   "code_git_sha": null,
   "code_git_note": "folder is not a git repository; script_sha256 identifies the code",
   "command": "/usr/local/bin/python3 analysis.py",
-  "run_utc": "2026-12-10T21:45:24+00:00",
+  "run_utc": "2026-12-10T22:09:53+00:00",
   "python": "3.14.3",
   "pyyaml": "6.0.3",
   "pandas": "3.0.5",
@@ -373,7 +373,7 @@
    "kind": "derived",
    "note": "Sub-C repeats the comparison on its own two curves as a check; same pass rule"
   },
-  "e3_subB_tok_ratio_range": {
+  "e3_subC_tok_ratio_range": {
    "value": [
     0.9685517727379295,
     1.175966113465054
@@ -381,7 +381,7 @@
    "kind": "derived",
    "N": 5
   },
-  "e3_subB_turn_ratio_range": {
+  "e3_subC_turn_ratio_range": {
    "value": [
     2.3691722603080603,
     2.8937984194873
@@ -695,7 +695,7 @@
   },
   "e4_input_length_by_curve": {
    "value": {
-    "Sub-D|35B MoE (3B active)": {
+    "Sub-D|35B MoE (3B active)|11-C0|1.0.0.qwen3_6-35b-a3b.agentic_combined.1": {
      "accelerator_string_audit_only": null,
      "total_accelerators": null,
      "n": 7,
@@ -737,7 +737,225 @@
       170.8939036825234
      ]
     },
-    "Sub-B|552B MoE": {
+    "Sub-B|552B MoE|11-C1|1.0.0.deepseek-v4_1-flash.agentic_combined.1": {
+     "accelerator_string_audit_only": "NVIDIA H200-SXM-141GB",
+     "total_accelerators": 8.0,
+     "n": 9,
+     "concurrency": [
+      32,
+      40,
+      64,
+      128,
+      256,
+      384,
+      512,
+      768,
+      1024
+     ],
+     "isl_mean": [
+      76759.7608008994,
+      76242.71557951483,
+      75269.92507636768,
+      68971.79803812008,
+      69088.50578461538,
+      60513.7311667023,
+      69226.59093481819,
+      69000.08697573558,
+      68738.5536344716
+     ],
+     "spearman_conc_vs_isl_mean": -0.7333333333333333,
+     "osl_mean": [
+      873.9668611810054,
+      872.6651752021563,
+      868.2336573174118,
+      887.9516359346868,
+      911.8562153846154,
+      908.9010761884399,
+      885.0033195147696,
+      892.6338036853952,
+      884.5849919062669
+     ],
+     "isl_over_osl": [
+      87.8291434267573,
+      87.36766144226267,
+      86.69316657100089,
+      77.6751742402255,
+      75.76688585214531,
+      66.57900705814123,
+      78.22184325000477,
+      77.29943308314857,
+      77.70712171629894
+     ]
+    },
+    "Sub-B|552B MoE|12-C0|1.0.0.deepseek-v4_1-flash.agentic_combined.2": {
+     "accelerator_string_audit_only": "AMD Instinct MI300X OAM",
+     "total_accelerators": 8.0,
+     "n": 7,
+     "concurrency": [
+      32,
+      40,
+      64,
+      128,
+      256,
+      384,
+      512
+     ],
+     "isl_mean": [
+      76747.09144416502,
+      76212.99032380129,
+      75100.92910029167,
+      68547.74969067062,
+      67835.88129962985,
+      59565.99339430894,
+      68195.84213474405
+     ],
+     "spearman_conc_vs_isl_mean": -0.8928571428571429,
+     "osl_mean": [
+      861.3657231526566,
+      852.2935834369425,
+      854.5627103432803,
+      870.4512496906706,
+      867.7816128317884,
+      885.8344584785134,
+      866.5048389606349
+     ],
+     "isl_over_osl": [
+      89.09930983005162,
+      89.42105373651444,
+      87.88229136528017,
+      78.74967117920758,
+      78.1716048099526,
+      67.24280459423306,
+      78.7022057678805
+     ]
+    },
+    "Sub-B|552B MoE|12-C0|1.0.0.deepseek-v4_1-flash.agentic_combined.3": {
+     "accelerator_string_audit_only": "AMD Instinct MI300X OAM",
+     "total_accelerators": 8.0,
+     "n": 7,
+     "concurrency": [
+      32,
+      40,
+      64,
+      128,
+      256,
+      384,
+      512
+     ],
+     "isl_mean": [
+      76902.62039494638,
+      76187.5399165357,
+      75152.64521894549,
+      69491.23267265789,
+      67848.0040208582,
+      60209.766855635185,
+      68299.36161678494
+     ],
+     "spearman_conc_vs_isl_mean": -0.8928571428571429,
+     "osl_mean": [
+      859.8943624588597,
+      842.4903799252073,
+      861.0684204647006,
+      884.6269851040256,
+      882.0623861280392,
+      899.2256212785682,
+      863.3047516198704
+     ],
+     "isl_over_osl": [
+      89.43263702188263,
+      90.4313470300982,
+      87.27836654186804,
+      78.5542763704933,
+      76.91973389624786,
+      66.95735244957282,
+      79.11384883337055
+     ]
+    },
+    "Sub-B|552B MoE|12-C0|1.0.0.deepseek-v4_1-flash.agentic_combined.4": {
+     "accelerator_string_audit_only": "AMD Instinct MI300X OAM",
+     "total_accelerators": 8.0,
+     "n": 7,
+     "concurrency": [
+      32,
+      40,
+      64,
+      128,
+      256,
+      384,
+      512
+     ],
+     "isl_mean": [
+      76978.8870993547,
+      76391.8330353757,
+      75245.37345558226,
+      76206.16088464874,
+      74297.70043184378,
+      71914.79897916273,
+      69138.5223240686
+     ],
+     "spearman_conc_vs_isl_mean": -0.9642857142857143,
+     "osl_mean": [
+      840.1324729347768,
+      852.3054336637954,
+      846.3218538603455,
+      845.6271953599306,
+      845.2472024033045,
+      847.8223975175094,
+      875.0170880149813
+     ],
+     "isl_over_osl": [
+      91.62708213199957,
+      89.62964451252061,
+      88.90869722005165,
+      90.11791638537895,
+      87.90055763638374,
+      84.82295253078347,
+      79.0139110093412
+     ]
+    },
+    "Sub-B|552B MoE|12-C0|1.0.1.deepseek-v4_1-flash.agentic_combined.1": {
+     "accelerator_string_audit_only": "NVIDIA H200-SXM-141GB",
+     "total_accelerators": 8.0,
+     "n": 7,
+     "concurrency": [
+      32,
+      40,
+      64,
+      128,
+      256,
+      512,
+      1024
+     ],
+     "isl_mean": [
+      77011.9529386825,
+      76959.37095730919,
+      75560.98094389035,
+      68572.41811760332,
+      68461.78800606329,
+      68397.94512270128,
+      68340.32381892826
+     ],
+     "spearman_conc_vs_isl_mean": -1.0,
+     "osl_mean": [
+      884.0767396258414,
+      904.0703428201812,
+      880.153674708865,
+      911.5210979614599,
+      910.034484936525,
+      894.1944615289993,
+      904.3048160358287
+     ],
+     "isl_over_osl": [
+      87.11003184098642,
+      85.1254236669683,
+      85.8497590990394,
+      75.2285583635527,
+      75.22988319595218,
+      76.49113035854235,
+      75.57222145350225
+     ]
+    },
+    "Sub-B|552B MoE|12-C0|1.0.1.deepseek-v4_1-flash.agentic_combined.2": {
      "accelerator_string_audit_only": "NVIDIA H200-SXM-141GB",
      "total_accelerators": 8.0,
      "n": 7,
@@ -1042,15 +1260,15 @@
    "note": "same rule as analysis/endpoints corpus_concentration.curves_top_submitter"
   },
   "obs_loopback_points": {
-   "value": 104,
+   "value": 105,
    "kind": "count",
    "N": 190,
-   "filters": "config.yaml endpoint_config.endpoints all name 127.0.0.1 or localhost (same rule as analysis/endpoints endpoint_url_kinds_points.loopback)"
+   "filters": "config.yaml endpoint_config.endpoints all name a host in 127.0.0.0/8, localhost or ::1 (same rule as analysis/endpoints endpoint_url_kinds_points.loopback)"
   },
   "obs_loopback_multinode_points": {
    "value": 46,
    "kind": "count",
-   "N": 104,
+   "N": 105,
    "filters": "loopback points (obs_loopback_points rule) whose curve has public-CSV nodes > 1",
    "note": "loopback shows only that the load client and the serving front end share a host; on these points the serving system spans several nodes, so inter-node traffic occurs inside the measurement"
   },

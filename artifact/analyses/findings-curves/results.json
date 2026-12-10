@@ -1,11 +1,11 @@
 {
  "manifest": {
   "script": "artifact/analyses/findings-curves/analysis.py",
-  "script_sha256": "6d901d08249e7222f23e40bde4801235a11e468362311e98e3d1feef9d8f29ff",
+  "script_sha256": "ccdfa05e58c3c3ea1c25cccfff0c5395a0c8939e5e93e2e87e12555a6d441374",
   "code_git_sha": null,
   "code_git_note": "folder is not a git repository; script_sha256 identifies the code",
   "command": "/usr/local/bin/python3 analysis.py",
-  "run_utc": "2026-12-10T21:45:22+00:00",
+  "run_utc": "2026-12-10T22:09:51+00:00",
   "python": "3.14.3",
   "pyyaml": "6.0.3",
   "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
@@ -889,7 +889,7 @@
      {
       "curve": "v1.0|2026-12-C0|NVIDIA|1.0.1.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.1",
       "declared": true,
-      "partition_lo": "2x prefill DEP2, 1x decode DEP16, Dynamo router",
+      "partition_lo": "prefill 2xDEP2 | decode 1xDEP16",
       "partition_hi": "6x aggregated DEP4, Dynamo router",
       "differs": true,
       "source": "system_desc.json config_summary",
@@ -1150,7 +1150,7 @@
    ],
    "note": "same as e2_partition_lo_hi_differs_v10 but excluding curves whose config_summary object has every standard parallel field null (the CPU curve declares only a cpu_topology block)"
   },
-  "e2_subB_src_cluster_run_status": {
+  "e2_subC_src_cluster_run_status": {
    "value": {
     "v1.0|2026-11-C0|Google|1.0.0.deepseek-r1.deepseek_r1_eval.1": {
      "partition_sources": [
@@ -1294,8 +1294,8 @@
     "value": 13,
     "N": 19,
     "partition_varies": 12,
-    "split_declared": 7,
-    "split_declared_varies": 7,
+    "split_declared": 8,
+    "split_declared_varies": 8,
     "split_declared_curves": [
      "v0.7|Google|GB300-NVL72_GB300-288GB_aarch64x72_TRT|deepseek-r1",
      "v0.7|NVIDIA|GB200-NVL72_GB200-186GB_aarch64x72_TRT|deepseek-r1",
@@ -1303,7 +1303,8 @@
      "v0.7|NVIDIA|GB300-NVL72_GB300-288GB_aarch64x72_TRT|gpt-oss-120b",
      "v1.0|2026-11-C0|NVIDIA|1.0.0.kimi-k3.agentic_combined.1",
      "v1.0|2026-11-C0|NVIDIA|1.0.0.kimi-k3.agentic_combined.2",
-     "v1.0|2026-11-C1|org|1.0.1.kimi-k3.agentic_combined.2"
+     "v1.0|2026-11-C1|org|1.0.1.kimi-k3.agentic_combined.2",
+     "v1.0|2026-12-C0|NVIDIA|1.0.1.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.1"
     ],
     "excluded_curves": [
      "v1.0|2026-11-C0|Intel|1.0.0.qwen3_6-35b-a3b.agentic_combined.1"
@@ -2707,8 +2708,8 @@
      "ratio": 0.7441137428214112,
      "partition_declared": true,
      "partition_changed": true,
-     "partition_from": "2x prefill DEP2, 1x decode DEP16, Dynamo router",
-     "partition_to": "4x prefill DEP2, 1x decode DEP16, Dynamo router",
+     "partition_from": "prefill 2xDEP2 | decode 1xDEP16",
+     "partition_to": "prefill 4xDEP2 | decode 1xDEP16",
      "drafter_changed": false,
      "nodes_used_changed": true,
      "any_declared_change": true
@@ -2725,8 +2726,8 @@
      "ratio": 0.7093111472659401,
      "partition_declared": true,
      "partition_changed": true,
-     "partition_from": "2x prefill DEP2, 1x decode DEP16, Dynamo router",
-     "partition_to": "4x prefill DEP2, 1x decode DEP16, Dynamo router",
+     "partition_from": "prefill 2xDEP2 | decode 1xDEP16",
+     "partition_to": "prefill 4xDEP2 | decode 1xDEP16",
      "drafter_changed": false,
      "nodes_used_changed": true,
      "any_declared_change": true
@@ -2769,7 +2770,7 @@
     "N": 15,
     "note": "the auditor's variant: drop only the recipe-sourced drop that coincides with a partition change"
    },
-   "note": "Sub-C partitioning (DeepSeek-R1 from a src README table, gpt-oss from per-point recipe variables) comes from documents describing a GKE port of the submitter's recipe. The gpt-oss README states that no cluster runs exist yet for v1.0.2 and the DeepSeek-R1 README says cluster runs are in progress (e2_subB_src_cluster_run_status), so these recipes are not shown to be the configuration that produced the published points. Excluding drops whose partitioning comes from recipe variables, or from a README table or recipe, gives the two alternative counts recorded here."
+   "note": "Sub-C partitioning (DeepSeek-R1 from a src README table, gpt-oss from per-point recipe variables) comes from documents describing a GKE port of the submitter's recipe. The gpt-oss README states that no cluster runs exist yet for v1.0.2 and the DeepSeek-R1 README says cluster runs are in progress (e2_subC_src_cluster_run_status), so these recipes are not shown to be the configuration that produced the published points. Excluding drops whose partitioning comes from recipe variables, or from a README table or recipe, gives the two alternative counts recorded here."
   },
   "e2_drops_any_declared_change": {
    "value": 10,
@@ -2879,7 +2880,7 @@
    "note": "Kimi parameter count deliberately not printed (memo section 5)"
   },
   "label_submitters": {
-   "value": "Sub-A..Sub-E by curve count then cohort then name (matches analysis/endpoints)",
+   "value": "Sub-A..Sub-F by curve count then cohort then name (matches analysis/endpoints)",
    "kind": "metadata"
   },
   "fig6a_series": {

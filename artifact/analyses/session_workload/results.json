@@ -1,11 +1,11 @@
 {
  "manifest": {
   "script": "artifact/analyses/session_workload/analysis.py",
-  "script_sha256": "e32b2533146454d68c9b453547fbe819d49abebd4865d3eb558cacb3ba844e11",
+  "script_sha256": "a343facc68014116e6f53a55766642c35314f1333df6361976cd34627655e752",
   "code_git_sha": null,
   "code_git_note": "folder is not a git repository; script_sha256 identifies the code",
   "command": "/usr/local/bin/python3 analysis.py",
-  "run_utc": "2026-12-10T21:47:35+00:00",
+  "run_utc": "2026-12-10T22:12:03+00:00",
   "python": "3.14.3",
   "pyyaml": "6.0.3",
   "pandas": "3.0.5",
@@ -26,7 +26,7 @@
    }
   },
   "cross_checked_against": {
-   "analysis/endpoints/results.json": "2b5174b6c8b33c8fec5f0609afa0a201a06de3bc93d3e5f38efe8e46eecc56b9"
+   "analysis/endpoints/results.json": "021412391aa70941ee082743b5899cc75696ce27cd8865edbce909f334fc88a1"
   },
   "point_trees": {
    "paths": [
@@ -1713,33 +1713,33 @@
    "note": "ratio > 1 means drained turns generate more tokens per turn than timed turns; output side only, input not measured over the full run"
   },
   "nonloopback_points": {
-   "value": 86,
+   "value": 85,
    "kind": "count",
    "N": 190
   },
   "nonloopback_split_points": {
    "value": {
     "templated (address set at launch)": 49,
-    "host address": 37
+    "host address": 36
    },
    "kind": "count",
-   "N": 86,
+   "N": 85,
    "filter": "config.yaml endpoint_config.endpoints; rule as analysis/endpoints"
   },
   "nonloopback_split_curves": {
    "value": {
-    "host address": 5,
-    "templated (address set at launch)": 5
+    "templated (address set at launch)": 5,
+    "host address": 4
    },
    "kind": "count",
-   "N": 10
+   "N": 9
   },
   "host_address_classes_points": {
    "value": {
-    "private IPv4 (RFC 1918)": 37
+    "private IPv4 (RFC 1918)": 36
    },
    "kind": "count",
-   "N": 37,
+   "N": 36,
    "note": "private = Python ipaddress is_private (RFC 1918 etc.); addresses themselves not printed"
   },
   "nonloopback_by_multiturn": {
@@ -1749,17 +1749,17 @@
      "host address": 18
     },
     "single-turn": {
-     "host address": 19
+     "host address": 18
     }
    },
    "kind": "count",
-   "N": 86
+   "N": 85
   },
   "nonloopback_by_nodes": {
    "value": {
     "nodes=1": {
      "templated (address set at launch)": 39,
-     "host address": 19
+     "host address": 18
     },
     "nodes=6": {
      "templated (address set at launch)": 10
@@ -1769,7 +1769,7 @@
     }
    },
    "kind": "count",
-   "N": 86
+   "N": 85
   },
   "nonloopback_by_sub": {
    "value": {
@@ -1778,13 +1778,10 @@
     },
     "Sub-C": {
      "host address": 36
-    },
-    "Sub-F": {
-     "host address": 1
     }
    },
    "kind": "count",
-   "N": 86,
+   "N": 85,
    "note": "anonymized submitter labels, audit only"
   },
   "templated_declared_client_placement": {
