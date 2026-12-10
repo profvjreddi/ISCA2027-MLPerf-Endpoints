@@ -95,7 +95,12 @@
   unit: precision_history
   path: early_max_32bit_or_unchanged_pct.value
   format: {decimals: 1}
-  what: highest share, over rounds v0.7 to v4.1, of Closed datacenter results declaring 32-bit weights or unchanged reference weights in the results repositories, percent
+  what: highest share, over rounds v0.7 to v4.1, of Closed datacenter results whose lowest declared weight precision is 32 bits or that declare unchanged reference weights, in the results repositories, percent
+- key: prec-early-min-narrow-pct
+  unit: precision_history
+  path: early_min_8bit_or_narrower_pct.value
+  format: {floor_to: 1, decimals: 0}
+  what: lowest share, over rounds v0.7 to v4.1, of Closed datacenter results whose lowest declared weight precision is 8 bits or fewer, in the results repositories, percent
 - key: inf-max-system-accelerators
   unit: lesson3
   path: 'systems_by_round.value["v6.1"].max'

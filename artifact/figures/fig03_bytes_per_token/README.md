@@ -55,12 +55,12 @@ Every operation between a `results.json` value and the page. None changes a stor
 The dashed top bar of panel (b) says the *public exports* carry no precision before v5.0, which stays true. The
 results repositories do record a declared weight type for every round from v0.7 (v0.5 has no datacenter category),
 and [`artifact/analyses/precision_history/`](../../analyses/precision_history/METHOD.md) extracts it. Its v5.0 and
-v5.1 counts equal the official exports row for row. The figure does not use it, because before v5.0 the field often
-names the starting weights rather than the precision that ran: one submitter's v4.1 Llama 2 70B rows declare fp16
-while its own code README quantizes to FP8 (`v41_llama2_declared_fp16_but_readme_fp8`). Pre-v5.0 bars would therefore
-not mean what the v5.0 to v6.1 bars mean. The paper uses the extraction for one bound only, in the Lesson 2 text
-beside this figure: from v0.7 to v4.1, no round had more than `prec-early-max-wide-pct` percent of results declaring
-32-bit or unchanged reference weights (`early_max_32bit_or_unchanged_pct`).
+v5.1 counts equal the official exports row for row. The figure does not use it, because before v5.0 the field can name the weights before quantization rather than the
+weights that were served: one submitter's v4.1 Llama 2 70B rows declare fp16 while its own code README quantizes to FP8
+(`v41_llama2_declared_fp16_but_readme_fp8`). Pre-v5.0 bars would therefore not mean what the v5.0 to v6.1 bars mean.
+The paper uses the extraction only for two statements about declarations, in the Lesson 2 text beside this figure:
+from v0.7 through v4.1, the share declaring 32-bit or unchanged weights peaked at `prec-early-max-wide-pct` percent,
+and at least `prec-early-min-narrow-pct` percent in every round declared 8 bits or fewer.
 
 ## Caveats
 

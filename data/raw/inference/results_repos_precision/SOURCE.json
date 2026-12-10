@@ -1,6 +1,7 @@
 {
  "what": "Subset of the MLCommons inference_results_<round> repositories, one deterministic tar.gz per round",
  "fetched_by": "artifact/repro/fetch_results_repos_precision.sh (network; not part of reproduce.sh)",
+ "read_from": "git tree objects at the commit below (ls-tree + cat-file), so case-variant paths stay distinct",
  "upstream": {
   "v0.5": {
    "repo": "https://github.com/mlcommons/inference_results_v0.5",

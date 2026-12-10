@@ -42,11 +42,11 @@ TABLEAU = "inference/mlperf_inference_all_14_rounds_tableau.csv.gz"
 EVIDENCE = SUB + "evidence/v4.1_NVIDIA_code_llama2-70b_tensorrt_README.md"
 L2 = os.path.join(ROOT, "artifact/analyses/lesson2/results.json")
 CLASSES = [
-    ("4-bit", r"fp4|int4|uint4|nvfp4|mxfp4|4[- ]?bit"),
-    ("6-bit", r"fp6|mxfp6|6[- ]?bit"),
-    ("8-bit", r"int8|uint8|fp8|float8|mxfp8|e4m3|e5m2|\bi8\b|\bu8\b|\bf8\b|8[- ]?bit"),
-    ("16-bit", r"fp16|bf16|bfloat16|float16|\bhalf\b|16[- ]?bit|\bint16\b"),
-    ("32-bit", r"fp32|float32|\bf32\b|32[- ]?bit|\bfloat\b|\bsingle\b|\bint32\b"),
+    ("4-bit", r"fp4|int4|uint4|nvfp4|mxfp4|(?<!\d)4[- ]?bit"),
+    ("6-bit", r"fp6|mxfp6|(?<!\d)6[- ]?bit"),
+    ("8-bit", r"int8|uint8|fp8|float8|mxfp8|e4m3|e5m2|\bi8\b|\bu8\b|\bf8\b|(?<!\d)8[- ]?bit"),
+    ("16-bit", r"fp16|bf16|bfloat16|float16|\bhalf\b|(?<!\d)16[- ]?bit|\bint16\b"),
+    ("32-bit", r"fp32|float32|\bf32\b|(?<!\d)32[- ]?bit|\bfloat\b|\bsingle\b|\bint32\b"),
 ]
 UNCHANGED = r"no change|unchanged|same as (the )?reference"
 FILT = ("closed results with a performance run_1 summary whose systems/<system>.json has system_type exactly "
@@ -191,6 +191,9 @@ with gzip.open(RAW + TABLEAU, "rt", newline="") as fh:
 put("coverage_vs_published_table", {r: {"repo": totals[r], "table_nonpower": tab[r],
                                         "pct": (100.0 * totals[r] / tab[r]) if tab[r] else None} for r in ROUNDS},
     "derived", source=TABLEAU, note="table rows: division closed, track datacenter, units not Watts")
+put("table_gap_recovered_by_datacenter_edge",
+    {r: {"gap": tab[r] - totals[r], "added_by_widening": len(dce[r]) - totals[r]} for r in ROUNDS if tab[r] > totals[r]},
+    "count", source=TABLEAU, note="rounds where the repository count falls short of the published table")
 put("sensitivity_with_datacenter_edge", {r: {"N": len(dce[r]), "shares_pct": shares(dce[r])[1]} for r in ROUNDS},
     "derived", note="population widened to system_type values that include datacenter")
 
@@ -216,6 +219,10 @@ for r in EARLY:
         b16[r][b] = c
 put("early_16bit_rows_by_benchmark", dict(b16), "count", filt=FILT)
 
+put("early_4bit_transformations", {r: dict(Counter(x["transform"] for x in dc[r] if x["class"] == "4-bit"))
+                                   for r in EARLY if any(x["class"] == "4-bit" for x in dc[r])}, "label", filt=FILT,
+    note="the first 4-bit rows describe quantizing a 32-bit model, so a declared width says nothing about the "
+         "width a later submission started from")
 # Why the pre-v5.0 field is not plotted: it can name the starting weights rather than the precision that ran.
 READ.append(EVIDENCE)
 ev = open(RAW + EVIDENCE, encoding="utf-8").read()
@@ -236,6 +243,7 @@ put("wide_rows_with_quantization_transform", q, "count", filt=FILT,
     note="16- or 32-bit rows whose weight_transformations names quantization; the declared type may be the "
          "starting weights")
 put("use_in_paper", "Not plotted. Fig. 3b keeps v5.0 onward, where the field matches the official exports. "
-    "The paper may state only bounds that survive the field naming starting weights: declared 32-bit is an upper "
-    "bound on 32-bit execution, and declared 8-bit or narrower a lower bound.", "label")
+    "The paper states only what was declared: the peak share declaring 32 bits or unchanged weights, and the lowest "
+    "share declaring 8 bits or fewer, over v0.7 to v4.1. It draws no conclusion about what ran or about the width "
+    "later submissions started from.", "label")
 write()
