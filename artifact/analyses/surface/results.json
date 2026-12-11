@@ -1,10 +1,10 @@
 {
  "manifest": {
   "script": "artifact/analyses/surface/analysis.py",
-  "script_sha256": "c72142cc6dc41fa5cabfc7c645ab7383ed4eaacab900b4516af94ee9f215cbd6",
+  "script_sha256": "634742b207861723ffedc8c84a767b5f9bf68cef7eff5d1e5defaeecdc2f2a6e",
   "code_git_note": "script_sha256 identifies the code",
   "command": "/usr/local/bin/python3 analysis.py",
-  "run_utc": "2026-12-11T01:41:48+00:00",
+  "run_utc": "2026-12-11T01:47:07+00:00",
   "python": "3.14.3",
   "inputs": {
    "data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.deepseek-r1.deepseek_r1_eval.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/deepseek-r1/r1024/point.yaml": "030bc7f0c1ad1e9779159138c5f138fe6c311574481c4ff80a8f3dfaa2055fde",
@@ -391,17 +391,17 @@
    "data/raw/endpoints/mlperf_endpoints_v1.0_public.csv": "8a3975447d9fca570b3856a99e2859685559a418e54a323a90cb21ccf9846b9c"
   },
   "artifact_inputs": {
-   "artifact/analyses/corpus/results.json": "b2f9bc2ce3149b8be17e8b63a33c73d2a8450af973d0ce9437598add2e12e944",
-   "artifact/analyses/crossings/results.json": "45d38ba9d1179214d5c8ee6754dca4dedf7c3c60d0fcb5e7acf1d8bcddcdc3fc",
-   "artifact/analyses/endpoints/results.json": "aacfe50c18065effd19b270c9d7dc38514f90e737ed13ce89b3d9ff4f0760f03",
-   "artifact/analyses/interactivity/results.json": "3396ec936d450639bc1aa7c0c1154d459a462dee70b12ee55c1a038562da2f26"
+   "artifact/analyses/corpus/results.json": "afdb17e3c385182a63c35747f5dbbd7f13415f2854a5ad0fde208fc61a4d995b",
+   "artifact/analyses/crossings/results.json": "7d84456157007f8e4a1cba5a72d1a08e302d5decd720a4bd2424bc05f069a1ed",
+   "artifact/analyses/endpoints/results.json": "2a010ff38acc45e48ced4ecfa654218ee0a5a6b53dd2bbfe6ff6c41ec8b64bfc",
+   "artifact/analyses/interactivity/results.json": "e32a92efbfa81fad5320b196ff82ba7e958e2f2709468609ed84c3c88d033a26"
   }
  },
  "results": {
   "deployment_curves": {
    "value": {
-    "cloud": 8,
-    "on_prem": 23
+    "cloud": 9,
+    "on_prem": 22
    },
    "kind": "count",
    "N": 31,
@@ -410,8 +410,8 @@
   },
   "deployment_points": {
    "value": {
-    "cloud": 72,
-    "on_prem": 218
+    "cloud": 80,
+    "on_prem": 210
    },
    "kind": "count",
    "N": 290,
@@ -419,8 +419,8 @@
   },
   "deployment_submitters": {
    "value": {
-    "cloud": 3,
-    "on_prem": 4
+    "cloud": 4,
+    "on_prem": 3
    },
    "kind": "count",
    "N": 7,
@@ -431,11 +431,11 @@
    "value": {
     "cloud": {
      "v0.7": 2,
-     "v1.0": 6
+     "v1.0": 7
     },
     "on_prem": {
      "v0.7": 8,
-     "v1.0": 15
+     "v1.0": 14
     }
    },
    "kind": "count",
@@ -698,8 +698,8 @@
      "system": "ND MI300X-v5",
      "model": "gpt-oss-120b",
      "points": 8,
-     "deployment": "on_prem",
-     "evidence": null
+     "deployment": "cloud",
+     "evidence": "submitter is a cloud provider; its system description names a cloud virtual-machine size (ND MI300X-v5)"
     },
     {
      "release": "v1.0",
@@ -795,6 +795,11 @@
    "value": 4,
    "kind": "count",
    "N": 5
+  },
+  "offline_points_set_aside": {
+   "value": 1,
+   "kind": "count",
+   "filter": "point.yaml runtime_settings.load_pattern == max_throughput; excluded from B1-B3, C, D"
   },
   "n_curves": {
    "value": 21,
@@ -2021,8 +2026,8 @@
     },
     "Sub-F | Acc-4 | 120B MoE | 12-C0": {
      "cmin": 32,
-     "cmax": 6396,
-     "points": 8,
+     "cmax": 4096,
+     "points": 7,
      "regions_covered": 4,
      "peak_tps": 36723.90460033538,
      "low_tps": 4026.4487226365773,

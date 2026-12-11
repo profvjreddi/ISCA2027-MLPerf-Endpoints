@@ -33915,9 +33915,9 @@ units:
     method: artifact/analyses/suites_state/METHOD.md
   surface:
     results: artifact/analyses/surface/results.json
-    results_values_sha256: f1a5885146215069e68fb88ef943adeb57629e3dcec4f52b3d4ef1861883f6a9
+    results_values_sha256: fca9605e06a453bad39d8e37824cba4d9715688cb8d722627a5f8e457e6d66cd
     script: artifact/analyses/surface/analysis.py
-    script_sha256: c72142cc6dc41fa5cabfc7c645ab7383ed4eaacab900b4516af94ee9f215cbd6
+    script_sha256: 634742b207861723ffedc8c84a767b5f9bf68cef7eff5d1e5defaeecdc2f2a6e
     raw_inputs:
       ? data/raw/endpoints/endpoints_results_v0.7/Google/GB300-NVL72_GB300-288GB_aarch64x72_TRT/deepseek-r1/results/point_1024/system_desc.json
       : 4f42ffa09dd247f9155e23cedca639b2a4773f038be640d87ec9ec8129a6315a
@@ -38318,9 +38318,9 @@ claims:
   file: sections/sec5a_findings.tex
   line: 16
   text: The same client and rules measure any system that serves a model behind an HTTP endpoint, whether the buyer owns it
-    or rents it. Of the 31 curves, 8, with 72 load points from 3 of the 7 submitters, measure systems rented from cloud providers,
-    and the other 23 measure on-premises systems. No result yet measures a managed service, since the Serviced division does
-    not open in v1.0 (Section~)~.
+    or rents it. Of the 31 curves, 9, with 80 load points from 4 of the 7 submitters, measure systems that a cloud provider
+    submitted or that run on a named cloud instance, and the other 22 declare no cloud hosting. Every point is in the Standardized
+    division, so no result yet measures a
   numbers:
   - printed: '31'
     macro: ep-curves
@@ -38330,27 +38330,27 @@ claims:
     transform: format {}
     match_scope: registry
     unit_in_paragraph_pointers: true
-  - printed: '8'
+  - printed: '9'
     macro: deploy-cloud-curves
     unit: surface
     key: deployment_curves.value.cloud
-    value: 8
+    value: 9
     transform: format {}
     match_scope: registry
     unit_in_paragraph_pointers: true
-  - printed: '72'
+  - printed: '80'
     macro: deploy-cloud-points
     unit: surface
     key: deployment_points.value.cloud
-    value: 72
+    value: 80
     transform: format {}
     match_scope: registry
     unit_in_paragraph_pointers: true
-  - printed: '3'
+  - printed: '4'
     macro: deploy-cloud-submitters
     unit: surface
     key: deployment_submitters.value.cloud
-    value: 3
+    value: 4
     transform: format {}
     match_scope: registry
     unit_in_paragraph_pointers: true
@@ -38362,11 +38362,11 @@ claims:
     transform: format {}
     match_scope: registry
     unit_in_paragraph_pointers: true
-  - printed: '23'
+  - printed: '22'
     macro: deploy-onprem-curves
     unit: surface
     key: deployment_curves.value.on_prem
-    value: 23
+    value: 22
     transform: format {}
     match_scope: registry
     unit_in_paragraph_pointers: true
@@ -38376,14 +38376,15 @@ claims:
   evidence_pointers:
   - surface/deployment_curves
   - corpus/ep_submitters_distinct
+  - endpoints/divisions
   - surface/analysis.py
 - id: sec5a_findings:p6
   file: sections/sec5a_findings.tex
   line: 22
   text: Since Gen~III serving, a system's performance is no longer one number (Section~). It is a surface over the dimensions
-    that \Endpoints publishes at every load point, concurrency, system throughput, E2E interactivity, and P90 time to first
-    token, with throughput per provisioned kilowatt as its normalized form~. \Inference read this surface at a few latency
-    bounds fixed in advance and reported one th
+    that \Endpoints publishes at every fixed-concurrency load point, concurrency, system throughput, E2E interactivity, and
+    P90 time to first token, with throughput per provisioned kilowatt as its normalized form~. \Inference read this surface
+    at a few latency bounds fixed in advance a
   numbers:
   - printed: '6'
     macro: surf-peak-ttft-p90-median-s
@@ -39016,9 +39017,9 @@ claims:
   file: sections/sec5a_findings.tex
   line: 48
   text: Concurrency is the one dimension every submitter sweeps, and each submitter chooses where. A fixed set of concurrencies
-    would favor the systems it happened to fit, so the rules sample each curve from an Ultra Low region, where a submitter
-    shows its best latency, through Low, Medium, and High regions spaced logarithmically up to the submitter's own $C_{max}$,
-    with a point in each region and up to 3
+    would favor the systems it happened to fit, so the rules sample each curve from an Ultra Low region at the lightest load
+    through Low, Medium, and High regions spaced logarithmically up to the submitter's own $C_{max}$, with a point in each
+    region and up to 32 in all (Section~). F
   numbers:
   - printed: '32'
     macro: rule-curve-max-points
@@ -39906,9 +39907,9 @@ claims:
   file: sections/sec5b_findings.tex
   line: 16
   text: A frontier belongs to a system, its hardware and its software together, which is what makes \Endpoints a system benchmark.
-    Accelerator generations arrive every one to two years, while the serving software, the split between prefill and decode,
-    and the parallelism of a deployment can change from week to week, and rolling cohorts let a submitter publish such a gain
-    as soon as it is reviewed (Section
+    In the working group's experience, accelerator generations arrive every one to two years, while the serving software,
+    the split between prefill and decode, and the parallelism of a deployment can change from week to week, and rolling cohorts
+    let a submitter publish such a gain
   numbers:
   - printed: '1.32'
     macro: overlay-largest-max-fold
