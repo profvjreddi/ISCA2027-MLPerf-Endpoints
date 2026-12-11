@@ -7,9 +7,9 @@ records:
     path: artifact/figures/fig08_views/plot.py
     sha256: 113ae8cf17546ff7cb2fbd6ddbeb17aa9036059d200e4e9ae17da10f7e384115
   command: cd artifact/figures/fig08_views && python3 plot.py
-  generated_utc: '2026-12-11T01:50:34+00:00'
+  generated_utc: '2026-12-11T01:56:19+00:00'
   git:
-    commit: a638477311a4e12c5ac1638d2fc10f6e7ecb41e8
+    commit: e441fbc651e1f78bce1e1f4f499e25206cab48dc
     dirty: true
   python: 3.14.3
   packages:
@@ -22,19 +22,19 @@ records:
   results_read:
   - unit: endpoints
     path: artifact/analyses/endpoints/results.json
-    sha256: d5575ba364ef3ee1d195adffb8b7282e5b2b66fe0dd96b7924b97bf791447ed9
+    sha256: d242a378c37867e998884cb23136f9257fb3a12543fbf3e4ef1126e566c493b2
     keys_read:
     - display_names
     - model_labels
   - unit: interactivity
     path: artifact/analyses/interactivity/results.json
-    sha256: c10334be34676673944e0c9cf398495591c2aff033d080b5d376bc6dbcc850cf
+    sha256: 35b1979016b276cf90ae5f47620c0776e94f12697d4bfbbc594130e0ddf689a0
     keys_read:
     - gen_pairs
     - targets_tok_s_user
   - unit: views
     path: artifact/analyses/views/results.json
-    sha256: 0b030b3489e9f4d54fce32e563c834e44bacc37587bc64acaa4925f215d3d01f
+    sha256: d74494e40e2fd02174a8afd2934f4913aa624b921c74536e787187bcd57a1ace
     keys_read:
     - curves
     - points
@@ -44,15 +44,15 @@ records:
   - unit: endpoints
     via: script reads artifact/analyses/endpoints/results.json
     ledger: artifact/analyses/endpoints/inputs.json
-    ledger_sha256: 290621427a778b9285b78fcdd21ca44c3c690413a3a81210acaf96102e9cd43e
+    ledger_sha256: cd4d1ce075f3d3ee8c26f0fd9f1137950c3960ce45967ce4bd70bd1b4244662e
   - unit: interactivity
     via: script reads artifact/analyses/interactivity/results.json
     ledger: artifact/analyses/interactivity/inputs.json
-    ledger_sha256: 9dd6d133fbdd6c2e0c800026107de7446b3dc760b4b0f12267255d3a45f03efc
+    ledger_sha256: 55dbaee9d2e48b9b2fe0f3be0d631641664160573cd6a6335c46ab00d65cdaf9
   - unit: views
     via: script reads artifact/analyses/views/results.json
     ledger: artifact/analyses/views/inputs.json
-    ledger_sha256: b63b25c54de5281bedb22c0fe77f510a7a4752d9cd0f4c7d454bb73d589340d6
+    ledger_sha256: 120a2482b104d2c92f2fbc4e3e5fc72a25bbb730e36e1290ae247a87615bf47e
   raw_inputs_count: 3988
   raw_inputs:
   - path: data/raw/endpoints/agentic_specs/dsv4_agentic_benchmark.yaml
