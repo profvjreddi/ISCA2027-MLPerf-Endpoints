@@ -1,7 +1,7 @@
 {
  "manifest": {
   "script": "artifact/analyses/software/analysis.py",
-  "script_sha256": "f23b45cef864dc5bad4a5f7e1c53d0879becc2c913b67090faccdb4744d9578c",
+  "script_sha256": "7de75d2093b088fd23194d285759d79b8f40d69b24a3a5089f70343402bba4f3",
   "python": "3.14.3",
   "numpy": "2.5.3",
   "command": "python -I artifact/analyses/software/analysis.py",
@@ -1268,10 +1268,10 @@
        2.245857694905921,
        2.2555506425136875
       ],
-      "grid_min": 2.1593697659917894,
+      "grid_min": 2.1586024779960744,
       "grid_max": 2.301777185800376,
       "grid_geomean": 2.2176395519500884,
-      "x_at_min": 19.433344680977168,
+      "x_at_min": 19.35294228734419,
       "x_at_max": 15.728280022356673,
       "targets": {
        "10": null,
@@ -1667,11 +1667,11 @@
        1.2694923398883486,
        1.2795960689499295
       ],
-      "grid_min": 1.2400645494328544,
-      "grid_max": 1.4838173402988486,
+      "grid_min": 1.2398770994615596,
+      "grid_max": 1.4876142019660286,
       "grid_geomean": 1.3713781393091529,
-      "x_at_min": 73.55097039929007,
-      "x_at_max": 16.558843795372088,
+      "x_at_min": 73.6054910676813,
+      "x_at_max": 16.377849579993804,
       "targets": {
        "10": null,
        "25": 1.3525223997697369,
@@ -1984,11 +1984,11 @@
        1.9826529329243456,
        2.007232633300727
       ],
-      "grid_min": 1.7621738128625934,
-      "grid_max": 2.0353093732928538,
+      "grid_min": 1.7609954434072699,
+      "grid_max": 2.0355902662489997,
       "grid_geomean": 1.8845328987683727,
-      "x_at_min": 35.94849313670379,
-      "x_at_max": 16.316381304632124,
+      "x_at_min": 35.838734203602534,
+      "x_at_max": 16.377849579993804,
       "targets": {
        "10": null,
        "25": 1.8010764520984441,
@@ -2338,7 +2338,7 @@
    "kind": "derived"
   },
   "hbm3_all_matched_min": {
-   "value": 2.1593697659917894,
+   "value": 2.1586024779960744,
    "kind": "derived"
   },
   "hbm3_all_matched_max": {
@@ -2415,11 +2415,11 @@
    "kind": "derived"
   },
   "hbm3e_upgrade_matched_min": {
-   "value": 1.2400645494328544,
+   "value": 1.2398770994615596,
    "kind": "derived"
   },
   "hbm3e_upgrade_matched_max": {
-   "value": 1.4838173402988486,
+   "value": 1.4876142019660286,
    "kind": "derived"
   },
   "hbm3e_upgrade_matched_range": {
@@ -2482,11 +2482,11 @@
    "kind": "derived"
   },
   "hbm3e_opt_matched_min": {
-   "value": 1.7621738128625934,
+   "value": 1.7609954434072699,
    "kind": "derived"
   },
   "hbm3e_opt_matched_max": {
-   "value": 2.0353093732928538,
+   "value": 2.0355902662489997,
    "kind": "derived"
   },
   "hbm3e_opt_matched_range": {
@@ -2631,7 +2631,7 @@
   "cross_hbm3stock_over_hbm3efirst": {
    "value": {
     "grid_min": 0.4887971614017835,
-    "grid_max": 0.6666849480079232,
+    "grid_max": 0.6670225766294323,
     "grid_geomean": 0.5629993111618562,
     "shared_range": [
      7.694188882095431,
@@ -2642,8 +2642,8 @@
   },
   "cross_hbm3best_over_hbm3efirst": {
    "value": {
-    "grid_min": 1.1911285803075797,
-    "grid_max": 1.4673328923184088,
+    "grid_min": 1.1901791850238055,
+    "grid_max": 1.4681417982233251,
     "grid_geomean": 1.3004498944806604,
     "shared_range": [
      15.728280022356673,
@@ -2654,7 +2654,7 @@
   },
   "cross_hbm3elast_over_hbm3best": {
    "value": {
-    "grid_min": 1.2992048791244186,
+    "grid_min": 1.2968585045029266,
     "grid_max": 1.7063219425785496,
     "grid_geomean": 1.4526741330088517,
     "shared_range": [
@@ -2691,7 +2691,7 @@
     "Sub-A | HBM3e tray platform | kimi-k3 | 2026-11-C0 | 1.0.0.kimi-k3.agentic_combined.1  vs  Sub-E | HBM3e tray platform | kimi-k3 | 2026-11-C1 | 1.0.1.kimi-k3.agentic_combined.2": {
      "serving_framework": "TensorRT-LLM 1.3.0rc25.post1 + Dynamo 1.6.0.dev20260918",
      "official_sha_both": false,
-     "max_fold": 1.0764548098136564,
+     "max_fold": 1.0771570976694251,
      "geomean_fold": 1.0181181615649957,
      "shared_range": [
       16.944787484735972,
@@ -2741,7 +2741,7 @@
      "peak_per_engaged_ratio": 1.0620478467673615,
      "matched_per_engaged": {
       "grid_min": 1.0807210687402415,
-      "grid_max": 5.095732160496295,
+      "grid_max": 5.238202356230081,
       "grid_geomean": 1.9801357147778504,
       "shared_range": [
        40.59669287586696,
@@ -3736,6 +3736,11 @@
    },
    "kind": "derived",
    "note": "what plot.py draws; it computes nothing"
+  },
+  "matched_min_over_later_curves": {
+   "value": 1.2398770994615596,
+   "kind": "derived",
+   "note": "smallest matched-rate gain of the four later curves (extrema over the grid and frontier breakpoints)"
   },
   "step_ratios_within_control_spread": {
    "value": {

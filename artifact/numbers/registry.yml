@@ -2071,7 +2071,7 @@
 - key: ag-checks-pass
   unit: agentic
   path: all_three_checks_pass_points.value
-  what: points passing all three accuracy checks
+  what: points passing the two point-level accuracy checks (the third, SWE-bench, is per curve)
 - key: ag-inline-margin
   unit: agentic
   path: inline_margin_min_pct_points.value
@@ -2084,8 +2084,8 @@
 - key: ag-turns-lo
   unit: agentic
   path: turns_per_pass_range.value[0]
-  format: {decimals: 1, sep: "{,}"}
-  what: fewest completed turns per pass
+  format: {decimals: 0, sep: "{,}"}
+  what: completed turns per pass, empty replies included (asserted equal at every point)
 - key: ag-turns-hi
   unit: agentic
   path: turns_per_pass_range.value[1]
@@ -2172,3 +2172,8 @@
   path: ttft_near_tie_cutoffs.value[3]
   format: {scale: 100, decimals: 0}
   what: largest closeness cutoff, percent
+- key: soft-matched-min-all
+  unit: software
+  path: matched_min_over_later_curves.value
+  format: {decimals: 2}
+  what: smallest matched-rate gain over the four later curves

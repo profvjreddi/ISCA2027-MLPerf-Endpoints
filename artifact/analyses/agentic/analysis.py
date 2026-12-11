@@ -261,7 +261,7 @@ for k, ps in curves.items():
         q["lat_s_per_turn"] = lat / n
         q["e2e_over_tpot_rate"] = rs["e2e_avg_interactivity"] * q["tpot_med_s"]
         q["window_share"] = n / frr["n_turns_counted"]
-        q["turns_per_pass"] = frr["n_turns_counted"] / q["passes"]
+        q["turns_per_pass"] = (frr["n_turns_counted"] + frr["n_empty"]) / q["passes"]   # n_turns_counted excludes empty replies
         q["in_over_out"] = isl_avg / q["osl_avg_win"] if isl_avg else None
         MT.append(q)
 
@@ -450,6 +450,7 @@ put("official_sha_missing_curves", [clabel(k) for k, v in d1.items() if not v],
 tpp = sorted({round(q["turns_per_pass"], 1) for q in MT})
 put("turns_per_pass_values", tpp, "measured", note="full-run turns counted / dataset passes issued, per point")
 put("turns_per_pass_range", [min(R["turns_per_pass_values"]["value"]), max(R["turns_per_pass_values"]["value"])], "derived")
+assert R["turns_per_pass_range"]["value"][0] == R["turns_per_pass_range"]["value"][1], "turns per pass now differ across points; revise the Section V-E sentence"
 put("turns_per_pass_points_exact", sum(1 for q in MT if abs(q["turns_per_pass"] - round(q["turns_per_pass"])) < 1e-9),
     "count", N=len(MT))
 put("passes_range", rng([q["passes"] for q in MT]), "declared")

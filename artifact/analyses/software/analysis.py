@@ -286,8 +286,11 @@ def matched(ka, kb, per_acc_a=None, per_acc_b=None):
         return out
     xs = [float(v) for v in np.clip(np.exp(np.linspace(math.log(lo), math.log(hi), GRID_N)), lo, hi)]
     r = [interp(fb, x) / interp(fa, x) for x in xs]
-    out.update(shared_range=[lo, hi], grid_x=xs, grid_ratio=r, grid_min=min(r), grid_max=max(r), grid_geomean=gm(r),
-               x_at_min=xs[r.index(min(r))], x_at_max=xs[r.index(max(r))],
+    # extrema of the interpolated ratio fall at frontier breakpoints, which the log grid can step over
+    xe = sorted(set(xs) | {p[0] for p in fa + fb if lo <= p[0] <= hi})
+    re_ = [interp(fb, x) / interp(fa, x) for x in xe]
+    out.update(shared_range=[lo, hi], grid_x=xs, grid_ratio=r, grid_min=min(re_), grid_max=max(re_), grid_geomean=gm(r),
+               x_at_min=xe[re_.index(min(re_))], x_at_max=xe[re_.index(max(re_))],
                targets={str(t): (interp(fb, t) / interp(fa, t) if lo <= t <= hi else None) for t in TARGETS})
     # step rule, no interpolation: each a-frontier point vs the best b-frontier throughput at >= its rate
     st = []
@@ -716,6 +719,8 @@ def v(k):
 
 _stepmins = {n: v(n + "_step_min") for n in ("hbm3_moe", "hbm3_all", "hbm3e_upgrade", "hbm3e_opt")}
 _ctrl = v("control_max_fold")
+put("matched_min_over_later_curves", min(v(n + "_matched_min") for n in _stepmins), "derived",
+    note="smallest matched-rate gain of the four later curves (extrema over the grid and frontier breakpoints)")
 _below = {}
 for _pid, _pr in PAIRS.items():
     for _s in _pr["matched_e2e"]["step"]:

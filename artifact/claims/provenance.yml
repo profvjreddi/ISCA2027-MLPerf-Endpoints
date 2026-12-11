@@ -4,17 +4,17 @@ meta:
   matching_rule: printed value p with d decimals matches f(v) within 0.5*10^-d, f in {v, 100v, v/1000, 1000v, 100(v-1), 100(1-v)}
     (each match names its transform); paragraph pointers first, then every key of the units the file cites
   claims: 88
-  numbers: 469
+  numbers: 467
   numbers_matched_in_paragraph_pointers: 18
   numbers_matched_in_file_units: 0
   numbers_unmatched_discriminating: 0
-  numbers_from_registry: 451
+  numbers_from_registry: 449
   numbers_from_registry_unit_not_in_paragraph_pointers: 0
   macros_undefined: 0
 units:
   agentic:
     results: artifact/analyses/agentic/results.json
-    results_values_sha256: 5bc2160cdad06ed702f345aae071ff6726353dff7e6774ac76a9210f1f77bb0a
+    results_values_sha256: 71fcbf38e7be3e7cea98a240eee0cd6be0c72c4d880f030d699d061c80cad5c5
     script: artifact/analyses/agentic/analysis.py
     script_sha256: 14f03e4329a80b767c4cab2b6a5fdf1156aef384f1ce1237229c8b9d05e39da4
     raw_inputs:
@@ -29637,7 +29637,7 @@ units:
     method: artifact/analyses/session_workload/METHOD.md
   software:
     results: artifact/analyses/software/results.json
-    results_values_sha256: e1dd04afbcd9c1dcdd9484b21b5c44681a4f14f69394ecb8518c3ada13072a5d
+    results_values_sha256: 04f63798219a54008fbce08d50434ba17f4c322aa22f72afd2bcd083300173fa
     script: artifact/analyses/software/analysis.py
     script_sha256: f23b45cef864dc5bad4a5f7e1c53d0879becc2c913b67090faccdb4744d9578c
     raw_inputs:
@@ -38730,7 +38730,7 @@ claims:
     macro: soft-hbm3-all-min
     unit: software
     key: hbm3_all_matched_min.value
-    value: 2.1593697659917894
+    value: 2.1586024779960744
     transform: 'format {"decimals": 2}'
     match_scope: registry
     unit_in_paragraph_pointers: true
@@ -38778,15 +38778,15 @@ claims:
     macro: soft-hbm3e-min
     unit: software
     key: hbm3e_upgrade_matched_min.value
-    value: 1.2400645494328544
+    value: 1.2398770994615596
     transform: 'format {"decimals": 2}'
     match_scope: registry
     unit_in_paragraph_pointers: true
-  - printed: '1.48'
+  - printed: '1.49'
     macro: soft-hbm3e-max
     unit: software
     key: hbm3e_upgrade_matched_max.value
-    value: 1.4838173402988486
+    value: 1.4876142019660286
     transform: 'format {"decimals": 2}'
     match_scope: registry
     unit_in_paragraph_pointers: true
@@ -38823,8 +38823,8 @@ claims:
   line: 20
   text: These shifts exceed what separates results that share a stack. The 2 pairs of different submitters' curves that declare
     one framework build and the official dataset hash on HBM3e trays lie at most 1.21$\times$ apart at matched E2E interactivity,
-    and 3 of the 32 step ratios, all from the release upgrade, fall within that spread. Those pairs run on a different platform,
-    so they bound the spread acro
+    less than the smallest matched gain of any later curve, 1.24$\times$. Those pairs run on a different platform, and one
+    run per point cannot measure run-to
   numbers:
   - printed: '2'
     macro: soft-control-pairs
@@ -38842,20 +38842,12 @@ claims:
     transform: 'format {"decimals": 2}'
     match_scope: registry
     unit_in_paragraph_pointers: true
-  - printed: '3'
-    macro: soft-step-within
+  - printed: '1.24'
+    macro: soft-matched-min-all
     unit: software
-    key: step_ratio_counts.value.within_control
-    value: 3
-    transform: format {}
-    match_scope: registry
-    unit_in_paragraph_pointers: true
-  - printed: '32'
-    macro: soft-step-total
-    unit: software
-    key: step_ratio_counts.value.total
-    value: 32
-    transform: format {}
+    key: matched_min_over_later_curves.value
+    value: 1.2398770994615596
+    transform: 'format {"decimals": 2}'
     match_scope: registry
     unit_in_paragraph_pointers: true
   - printed: '0.56'
@@ -38938,7 +38930,7 @@ claims:
     macro: soft-hbm3-all-min
     unit: software
     key: hbm3_all_matched_min.value
-    value: 2.1593697659917894
+    value: 2.1586024779960744
     transform: 'format {"decimals": 2}'
     match_scope: registry
     unit_in_paragraph_pointers: true
@@ -38970,15 +38962,15 @@ claims:
     macro: soft-hbm3e-min
     unit: software
     key: hbm3e_upgrade_matched_min.value
-    value: 1.2400645494328544
+    value: 1.2398770994615596
     transform: 'format {"decimals": 2}'
     match_scope: registry
     unit_in_paragraph_pointers: true
-  - printed: '1.48'
+  - printed: '1.49'
     macro: soft-hbm3e-max
     unit: software
     key: hbm3e_upgrade_matched_max.value
-    value: 1.4838173402988486
+    value: 1.4876142019660286
     transform: 'format {"decimals": 2}'
     match_scope: registry
     unit_in_paragraph_pointers: true
@@ -39002,7 +38994,7 @@ claims:
     macro: soft-hbm3e-opt-min
     unit: software
     key: hbm3e_opt_matched_min.value
-    value: 1.7621738128625934
+    value: 1.7609954434072699
     transform: 'format {"decimals": 2}'
     match_scope: registry
     unit_in_paragraph_pointers: true
@@ -39010,7 +39002,7 @@ claims:
     macro: soft-hbm3e-opt-max
     unit: software
     key: hbm3e_opt_matched_max.value
-    value: 2.0353093732928538
+    value: 2.0355902662489997
     transform: 'format {"decimals": 2}'
     match_scope: registry
     unit_in_paragraph_pointers: true
@@ -39139,10 +39131,10 @@ claims:
 - id: sec5b_findings:p9
   file: sections/sec5b_findings.tex
   line: 48
-  text: Comparing each curve's lowest and highest load points gives one direction. On all 10 curves whose attention split
-    differs between those two points, the highest-load point splits each request's attention over fewer accelerators, and
+  text: 'Comparing each curve''s lowest and highest load points gives one direction. On all 10 curves whose attention split
+    differs between those two points, the highest-load point splits each request''s attention over fewer accelerators, and
     on all 11 whose number of independent decode attention instances differs, it runs more instances. The 6 curves that change
-    drafter length all draft fewer tokens at thei
+    drafter length all set a shorter draft limit '
   numbers:
   - printed: '10'
     macro: cfg-attn-differs
@@ -39744,10 +39736,10 @@ claims:
 - id: sec5b_findings:p15
   file: sections/sec5b_findings.tex
   line: 67
-  text: All 164 points pass the three accuracy checks of Section~, the closest inline score by 0.03 percentage points, and
-    all 18 curves pass on the mean of their four submitter-reported SWE-bench Verified runs. Every point counts 20{,}402.5
-    to 20{,}403 completed turns per pass over the dataset, consistent with one dataset behind every curve, and 17 of the 18
-    packages include its official hash.
+  text: All 164 points pass the two point-level accuracy checks of Section~, the closest inline score by 0.03 percentage points,
+    and all 18 curves pass the third on the mean of their four submitter-reported SWE-bench Verified runs. Every point completes
+    20{,}403 turns per pass over the dataset, counting empty replies, consistent with one dataset behind every curve, and
+    17 of the 18 packages include its of
   numbers:
   - printed: '164'
     macro: ag-checks-pass
@@ -39773,18 +39765,10 @@ claims:
     transform: format {}
     match_scope: registry
     unit_in_paragraph_pointers: true
-  - printed: 20{,}402.5
+  - printed: 20{,}403
     macro: ag-turns-lo
     unit: agentic
     key: turns_per_pass_range.value[0]
-    value: 20402.5
-    transform: 'format {"decimals": 1, "sep": "{,}"}'
-    match_scope: registry
-    unit_in_paragraph_pointers: true
-  - printed: 20{,}403
-    macro: ag-turns-hi
-    unit: agentic
-    key: turns_per_pass_range.value[1]
     value: 20403.0
     transform: 'format {"decimals": 0, "sep": "{,}"}'
     match_scope: registry
@@ -39813,9 +39797,9 @@ claims:
   file: sections/sec5b_findings.tex
   line: 70
   text: Read together, these views show that a v1.0 result describes one deployment at one load on one software date, and
-    that the choice of Section~ turns on the latency target, favoring the 24-accelerator deployment when each user needs 200
-    tokens per second and the 4-accelerator deployment once a 0.2~s TTFT P90 bound joins that target, though the two also
-    differ in cohort, software build, and precision
+    that the choice of Section~ turns on the latency target, favoring the 24-accelerator deployment at a target of 200 tokens
+    per second per user and the 4-accelerator deployment once a 0.2~s TTFT P90 bound joins that target, though the two also
+    differ in cohort, software build, and precis
   numbers:
   - printed: '24'
     macro: wp-large-acc
