@@ -1,7 +1,7 @@
 {
  "unit": "interactivity",
  "script": "artifact/analyses/interactivity/analysis.py",
- "script_sha256": "004bb2040b5bdb27a8040db2010ecd6cd4453060d15082e407d81513f6ce61a5",
+ "script_sha256": "c9dbc5c500a21a4b72d53b9d2b2a0842fc3cbf19480ee423dab93a3afb471a61",
  "written_by": "artifact/repro/write_unit_inputs.py from the artifact/reproduce.sh file trace",
  "raw_inputs": {
   "data/raw/endpoints/agentic_specs/dsv4_agentic_benchmark.yaml": "c8789562699577f4684f86d386a56a04d20b5dc29547d298d846722060dd2126",
@@ -504,6 +504,8 @@
   "data/raw/endpoints/endpoints_results_v0.7/NVIDIA/GB300-NVL72_GB300-288GB_aarch64x72_TRT/gpt-oss-120b/results/point_8/run_metadata.json": "d0e15c4047fbed59584ee3edc9d4b870a1b96f6f38a7f3d84d65779c828dd9aa",
   "data/raw/endpoints/endpoints_results_v0.7/NVIDIA/GB300-NVL72_GB300-288GB_aarch64x72_TRT/gpt-oss-120b/results/point_8/system_desc.json": "e119194e5530a2868b2532472a5dc6fe7c043addb1a045ada2ce0d2b08d759bc",
   "data/raw/endpoints/endpoints_results_v0.7/NVIDIA/GB300-NVL72_GB300-288GB_aarch64x72_TRT/gpt-oss-120b/systems/GB300-NVL72_GB300-288GB_aarch64x72_TRT.json": "068abca58efa528df072395f78d28f9bcd463526ecd5a7b7f97b285786e2515c",
+  "data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/.github/CODEOWNERS": "6f6208d57cf27f9b011cf881e6975aabaf86f1f2233e1fda083a3225081575e7",
+  "data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/.github/workflows/cla.yml": "be87cba52b64b12b6766dd12624e118e322d619ef65a73565abd7a91c6311cd8",
   "data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/CONTRIBUTING.md": "2c542fddf22071acb414a7e6ade060ef91a188835d0b8848f96a770496d6d06c",
   "data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.deepseek-r1.deepseek_r1_eval.1/cli_metadata.json": "425f185ce123dccf73508ad672381087818a65f4873c59960550a2f7ba339ff8",
   "data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.deepseek-r1.deepseek_r1_eval.1/docs/README.md": "634dbb79929d0e0558441c72dfc59531f991c35951a47ccc80b1dccc1d42541e",
@@ -1705,6 +1707,8 @@
   "data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Intel/1.0.0.qwen3_6-35b-a3b.agentic_combined.1/results/1-node-2S-GNR_128C/qwen3_6-35b-a3b/r8/serving_config.json": "e1b28037e51eb15c220d29a7ae473848805d5b9b7e7383acbd5d24c6225965e3",
   "data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Intel/1.0.0.qwen3_6-35b-a3b.agentic_combined.1/results/1-node-2S-GNR_128C/qwen3_6-35b-a3b/r8/system_desc.json": "bfb8e56807bff4adf7d07771fb4ec8494f81dda50ff8d1acd3ccf67b3cf5ef2d",
   "data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Intel/1.0.0.qwen3_6-35b-a3b.agentic_combined.1/results/1-node-2S-GNR_128C/system_power.json": "c899ecee069f4f60ae187fde60ead26e09ad7e8fa734ae163b04b11887b6f551",
+  "data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Intel/1.0.0.qwen3_6-35b-a3b.agentic_combined.1/src/endpoints_agentic/.dockerignore": "ce3f66a3015b5de655d7f7488c673a504c5c878465ffdf82d87f4b8fec4568ae",
+  "data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Intel/1.0.0.qwen3_6-35b-a3b.agentic_combined.1/src/endpoints_agentic/.gitignore": "f6db4555df3395a4bc16651f512be1e9fcb440795be61c2cc8eac50d35e57d3f",
   "data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Intel/1.0.0.qwen3_6-35b-a3b.agentic_combined.1/src/endpoints_agentic/README.md": "80cc8a8d12a26048c090fb65c25c6f6364e2e32809ffa3bda0794ef31b00ab5d",
   "data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Intel/1.0.0.qwen3_6-35b-a3b.agentic_combined.1/src/endpoints_agentic/calibrate_model.sh": "cf94178d102810b298cf216804ae7c53791b5e472f9a8a469f6442826cc8939c",
   "data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Intel/1.0.0.qwen3_6-35b-a3b.agentic_combined.1/src/endpoints_agentic/collect_submission_runtime_metadata.sh": "f5bf8654cba4e129e42f528ed61c6252b46fb413d36c793053588ad197133925",
@@ -1824,7 +1828,9 @@
   "data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.1/results/NVIDIA_GB300_NVL72_(4-GPU_SUT)/deepseek-v4_1-flash/r64/result_summary.json": "bbfffb143fef2e88eda99c7ee689400f39ab5ee636adf69e6918990e11899689",
   "data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.1/results/NVIDIA_GB300_NVL72_(4-GPU_SUT)/deepseek-v4_1-flash/r64/system_desc.json": "89768427b81110f5ef896bd052acfe1088bf8280edadb9a9c60fc73888839173",
   "data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.1/results/NVIDIA_GB300_NVL72_(4-GPU_SUT)/system_power.json": "bab6673f6911a52d8aa4d03e699d15481fff31fedaaf74a35fb729a2aa1c1953",
+  "data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.1/src/deepseek-v4.1-flash/.gitignore": "0dc37682d66bf7af449e3ce60f4c7697a89784c5e4ac746d69e1a198117a3d35",
   "data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.1/src/deepseek-v4.1-flash/README.md": "d7f3d067f414f0727e2343031fcb4ac7c0b36447da029ee987ef23261c22c515",
+  "data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.1/src/deepseek-v4.1-flash/configs/GB300-NVL72_GB300-288GB_aarch64x4_vLLM-Dynamo/.gitignore": "01e88c4f57c38ddfa36f48e430d6166ad52466ad5a7c16760739b255ea53c5b9",
   "data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.1/src/deepseek-v4.1-flash/configs/GB300-NVL72_GB300-288GB_aarch64x4_vLLM-Dynamo/point_1024/client.yaml": "2a7c46b6582a055baadb9b7ad8a747077309913995d4baef423706e12bb508ae",
   "data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.1/src/deepseek-v4.1-flash/configs/GB300-NVL72_GB300-288GB_aarch64x4_vLLM-Dynamo/point_1024/dsv4.1_flash_config.yaml": "3a32bdf8a032a7ad91a2fc845c7a25e82d6b9341ba8b5a010372447296812aa4",
   "data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.1/src/deepseek-v4.1-flash/configs/GB300-NVL72_GB300-288GB_aarch64x4_vLLM-Dynamo/point_1024/dynamo_env.yaml": "b588a5b23637f8abb13301568b1f21b5367cdcf7add8477ef119093f9f549fe5",
@@ -2232,6 +2238,8 @@
   "data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.qwen3_6-35b-a3b.agentic_coding.1/src/qwen3.6-35b-a3b/configs/_shared/swe-service.py": "53864bff9ce360010e426d06306756adf7f6e2c9a3c3b0f8aebb760b17d54a1c",
   "data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.qwen3_6-35b-a3b.agentic_coding.1/src/qwen3.6-35b-a3b/configs/_shared/swe-service.sh": "e1d5f4654d6ea9fe49294643deff90c3d206e1f1395b7ce73217c78ccd500316",
   "data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.qwen3_6-35b-a3b.agentic_coding.1/src/qwen3.6-35b-a3b/configs/dependencies.json": "53b43737ea7d42cf76e6fb419c86fbe6cb17700b88c527ac7566d93b8a5ef460",
+  "data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/.github/CODEOWNERS": "6f6208d57cf27f9b011cf881e6975aabaf86f1f2233e1fda083a3225081575e7",
+  "data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/.github/workflows/cla.yml": "be87cba52b64b12b6766dd12624e118e322d619ef65a73565abd7a91c6311cd8",
   "data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/CONTRIBUTING.md": "2c542fddf22071acb414a7e6ade060ef91a188835d0b8848f96a770496d6d06c",
   "data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.1/cli_metadata.json": "dd3243310e3d292a0ee4de0d84eb5796afc2e38f1740da5cb5f87916de733796",
   "data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.1/docs/network_topology.md": "b8ab5b73b2d4522963da71b1d7216c4defaa69bd370916fa1fd086371292c2ec",
@@ -2346,6 +2354,7 @@
   "data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.1/results/HPE_Cray_XD670_(8x_H200-SXM-141GB,_vLLM)/deepseek-v4_1-flash/r768/server_configs/server_config_resolved.yaml": "c2b9637f7c3926bb830c6538609020cbb71f348c1d369b1f91650427d94c0389",
   "data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.1/results/HPE_Cray_XD670_(8x_H200-SXM-141GB,_vLLM)/deepseek-v4_1-flash/r768/system_desc.json": "dcfac9a5e6d77b3be9e2cc6c621964772737095ad65ccec34e17bda81dd59b7a",
   "data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.1/results/HPE_Cray_XD670_(8x_H200-SXM-141GB,_vLLM)/system_power.json": "d5692a9c938f26b1ba0306e8b6635bd778b665b7ef85eeb96f6021c6fddf9778",
+  "data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.1/src/gentic/.python-version": "a876e0b10411037a012498b9fe18d9bc1df32ed8b722a13564dc944ddcfd9135",
   "data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.1/src/gentic/LICENSE": "7ccb814cfd831a08b126057022a4e01f5f75553f0cc50d644a31b5428ea4f956",
   "data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.1/src/gentic/README.md": "0d78eb18c9077b34da299459e1ff6ef31f1f35e822258e4f48a19e3fc92e4dba",
   "data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.1/src/gentic/pyproject.toml": "864680f97b917da302e11d6dfac01e2dd2549c64649874428b4b4ffe7d052680",
@@ -2425,6 +2434,7 @@
   "data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/NVIDIA/1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.3/results/NVIDIA_Vera_Rubin_NVL72_(4-GPU_SUT)/system_power.json": "c6c8321e23fd6ed6f35014df903b8f8971e424ff9f58689b0d34e8439579386a",
   "data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/NVIDIA/1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.3/src/deepseek-v4.1-flash/BUILD.md": "d8243744ba4aa649912c1d96133b3b5c4b883ae59b719611ac113b84aae732bf",
   "data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/NVIDIA/1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.3/src/deepseek-v4.1-flash/README.md": "08d2142e104b8fc6feced2bc82920741373c49fe99d7a85989ef0eaac67ec100",
+  "data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/NVIDIA/1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.3/src/deepseek-v4.1-flash/configs/VR-NVL72_VR-288GB_aarch64x4_vLLM-Dynamo/.gitignore": "f61d05cbff841a0e0da17290e54cd275a0dad5a981acf504808e4834b0a77a9d",
   "data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/NVIDIA/1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.3/src/deepseek-v4.1-flash/configs/VR-NVL72_VR-288GB_aarch64x4_vLLM-Dynamo/point_1024/client.yaml": "85e2bd3836c1803b41bcddfff626009d10ad9869458310abab324921b2fa3d7e",
   "data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/NVIDIA/1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.3/src/deepseek-v4.1-flash/configs/VR-NVL72_VR-288GB_aarch64x4_vLLM-Dynamo/point_1024/dsv4.1_flash_config.yaml": "b1651309aee5542883b6632405b43b5a09cac9da6da4570ef08c9e793d5d6692",
   "data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/NVIDIA/1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.3/src/deepseek-v4.1-flash/configs/VR-NVL72_VR-288GB_aarch64x4_vLLM-Dynamo/point_1024/dynamo_env.yaml": "b588a5b23637f8abb13301568b1f21b5367cdcf7add8477ef119093f9f549fe5",
@@ -2727,6 +2737,8 @@
   "data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/org/1.0.1.kimi-k3.agentic_combined.2/src/sflow/tools/generate_master_yaml.py": "575d335e91aa8fb89a260e9a135f167cb82e37ee650e133eeb64efa594604fcf",
   "data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/org/1.0.1.kimi-k3.agentic_combined.2/src/sflow/tools/run_with_env.py": "21e6bc4beba621c6ed5e0df483b89245eb6e7727ea4cc2ef6bd4a3755b418a77",
   "data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/org/1.0.1.kimi-k3.agentic_combined.2/src/sflow/tools/setup_harmony_cache.sh": "a988d127dce358461643763f37dd75971fe6f3d3fef75142460b58d66f424a2b",
+  "data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/.github/CODEOWNERS": "6f6208d57cf27f9b011cf881e6975aabaf86f1f2233e1fda083a3225081575e7",
+  "data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/.github/workflows/cla.yml": "be87cba52b64b12b6766dd12624e118e322d619ef65a73565abd7a91c6311cd8",
   "data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/cli_metadata.json": "856674b8f08e4d85f2a1a9a16d94dcbc423ac6d794b4c282652ecf6da7f75332",
   "data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/docs/calibration.adoc": "b762125a43d2ee523829c63bc758918cae45f48aaa1e302356bcd0f3f715aabb",
   "data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/docs/loopback_baseline.json": "a01599698f7fd89f940024e6e9cb1380d9797a348e0029af545aa65a9277ce11",
@@ -3428,6 +3440,7 @@
   "data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.1.deepseek-v4_1-flash.agentic_combined.1/results/HPE_Cray_XD670_(8x_H200-SXM-141GB,_vLLM)/deepseek-v4_1-flash/r64/swe_bench_results.json": "491a3249da4a9b1e08fab274a52d9862d697062b70185e2c859f90a835ae358b",
   "data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.1.deepseek-v4_1-flash.agentic_combined.1/results/HPE_Cray_XD670_(8x_H200-SXM-141GB,_vLLM)/deepseek-v4_1-flash/r64/system_desc.json": "87f1bd8cc36cb5595c4126fc990316422a7bd051728ada8dace5dbcc92d41b30",
   "data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.1.deepseek-v4_1-flash.agentic_combined.1/results/HPE_Cray_XD670_(8x_H200-SXM-141GB,_vLLM)/system_power.json": "d5692a9c938f26b1ba0306e8b6635bd778b665b7ef85eeb96f6021c6fddf9778",
+  "data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.1.deepseek-v4_1-flash.agentic_combined.1/src/gentic/.python-version": "a876e0b10411037a012498b9fe18d9bc1df32ed8b722a13564dc944ddcfd9135",
   "data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.1.deepseek-v4_1-flash.agentic_combined.1/src/gentic/LICENSE": "7ccb814cfd831a08b126057022a4e01f5f75553f0cc50d644a31b5428ea4f956",
   "data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.1.deepseek-v4_1-flash.agentic_combined.1/src/gentic/README.md": "43a4543c1d3457b55db686115ae06ec96e21aae0f7b417e3d6c753e5b41c3608",
   "data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.1.deepseek-v4_1-flash.agentic_combined.1/src/gentic/pyproject.toml": "32cffb993843eb57a5360aa579a154bce7ebdb13f116d294d603f6a9c70e9bdb",
@@ -3573,6 +3586,7 @@
   "data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.1.deepseek-v4_1-flash.agentic_combined.2/results/HPE_Cray_XD670_(8x_H200-SXM-141GB,_vLLM)/deepseek-v4_1-flash/r64/swe_bench_results.json": "01e4019421d4ba99196440754bf53f95cb179a2ec58222b52d4ee7953a06fbbe",
   "data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.1.deepseek-v4_1-flash.agentic_combined.2/results/HPE_Cray_XD670_(8x_H200-SXM-141GB,_vLLM)/deepseek-v4_1-flash/r64/system_desc.json": "940668372630abad9eea8dc0db0831a85bd58bd936654bccf0b76c62c941f1a0",
   "data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.1.deepseek-v4_1-flash.agentic_combined.2/results/HPE_Cray_XD670_(8x_H200-SXM-141GB,_vLLM)/system_power.json": "d5692a9c938f26b1ba0306e8b6635bd778b665b7ef85eeb96f6021c6fddf9778",
+  "data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.1.deepseek-v4_1-flash.agentic_combined.2/src/gentic/.python-version": "a876e0b10411037a012498b9fe18d9bc1df32ed8b722a13564dc944ddcfd9135",
   "data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.1.deepseek-v4_1-flash.agentic_combined.2/src/gentic/LICENSE": "7ccb814cfd831a08b126057022a4e01f5f75553f0cc50d644a31b5428ea4f956",
   "data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.1.deepseek-v4_1-flash.agentic_combined.2/src/gentic/README.md": "d807e11635ca6542923ad7b0a789514cdb145ca3127ed31fe6376b99fb63acc7",
   "data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.1.deepseek-v4_1-flash.agentic_combined.2/src/gentic/pyproject.toml": "32cffb993843eb57a5360aa579a154bce7ebdb13f116d294d603f6a9c70e9bdb",
@@ -3678,6 +3692,7 @@
   "data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/NVIDIA/1.0.1.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.1/results/NVIDIA_Vera_Rubin_NVL72_(vLLM_+_Dynamo)/deepseek-v4_1-flash/r6144/system_desc.json": "e3e568b305870ba2e933c861d56f6f235b84a545899854f565de5aef7b5a52ce",
   "data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/NVIDIA/1.0.1.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.1/results/NVIDIA_Vera_Rubin_NVL72_(vLLM_+_Dynamo)/system_power.json": "3bfcecadeff506f832b9175cf906b9f4d15a75eb8e593ccdc40f69a42d06c959",
   "data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/NVIDIA/1.0.1.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.1/src/deepseek-v4.1-flash/README.md": "f9cf164dd99b889f938f9f6d4dce8d8cbb505234cdf66df04f30b3289203bfba",
+  "data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/NVIDIA/1.0.1.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.1/src/deepseek-v4.1-flash/configs/VR-NVL72_VR-288GB_aarch64x24_vLLM-Dynamo/.gitignore": "e313cca3d9a30ce361650d12c2d8eb282bbabd3389ac5eaca30482eb333df487",
   "data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/NVIDIA/1.0.1.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.1/src/deepseek-v4.1-flash/configs/VR-NVL72_VR-288GB_aarch64x24_vLLM-Dynamo/BUILD.md": "9f1d5f77460b1f9df5f30aa38fbbfc0b86a3e539e3a205f6e0854928e21ba402",
   "data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/NVIDIA/1.0.1.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.1/src/deepseek-v4.1-flash/configs/VR-NVL72_VR-288GB_aarch64x24_vLLM-Dynamo/README.md": "2cdacbf95041c5352968624e1b6d32f97d9e1834e3c1a6aae146e32819696631",
   "data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/NVIDIA/1.0.1.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.1/src/deepseek-v4.1-flash/configs/VR-NVL72_VR-288GB_aarch64x24_vLLM-Dynamo/point_1024/client.yaml": "2ee1fff26b9c6874e4c83d7b8dd523053706050d5a32f62ebd9edf109979cb2b",
@@ -3775,10 +3790,10 @@
   "data/raw/raw_manifest.json": "c31a3d63a7178f411899de53f68f1b7de743c6d53a309332ce318e1aabba1991"
  },
  "artifact_inputs": {
-  "artifact/analyses/endpoints/results.json": "22d68679546a1242a3376e8515e8d3dd9bf6f8e0cd981ef14a5db2cf4bad81bc",
+  "artifact/analyses/endpoints/results.json": "2b4bee8a39a4182d34ff47b74fcad08c479e3831e95bfe0dc11ab78cf35cc62c",
   "artifact/analyses/interactivity/PREREG.md": "25f2e17d1adbf95cdbc6ab4cd14b8f1e6595fe5813a3c07f8dba04f806249226"
  },
  "outputs": {
-  "artifact/analyses/interactivity/results.json": "57f741af2101f3c33f7ad387443fc9b16a85f9ea10e700a37cbf13f5b276f0a1"
+  "artifact/analyses/interactivity/results.json": "681191958cbee6543bb24ea14434324dd9b176690e7a7d7b2ae16982b216d4e2"
  }
 }

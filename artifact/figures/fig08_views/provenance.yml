@@ -7,9 +7,9 @@ records:
     path: artifact/figures/fig08_views/plot.py
     sha256: 113ae8cf17546ff7cb2fbd6ddbeb17aa9036059d200e4e9ae17da10f7e384115
   command: cd artifact/figures/fig08_views && python3 plot.py
-  generated_utc: '2026-12-11T00:08:51+00:00'
+  generated_utc: '2026-12-11T00:19:41+00:00'
   git:
-    commit: 90fdcefdd01bf8103af4064696d85d780ee789c9
+    commit: 877c3596dfd23bd3ec84ff98aa65fabddfe9e74b
     dirty: true
   python: 3.14.3
   packages:
@@ -22,19 +22,19 @@ records:
   results_read:
   - unit: endpoints
     path: artifact/analyses/endpoints/results.json
-    sha256: 22d68679546a1242a3376e8515e8d3dd9bf6f8e0cd981ef14a5db2cf4bad81bc
+    sha256: 2b4bee8a39a4182d34ff47b74fcad08c479e3831e95bfe0dc11ab78cf35cc62c
     keys_read:
     - display_names
     - model_labels
   - unit: interactivity
     path: artifact/analyses/interactivity/results.json
-    sha256: 57f741af2101f3c33f7ad387443fc9b16a85f9ea10e700a37cbf13f5b276f0a1
+    sha256: 681191958cbee6543bb24ea14434324dd9b176690e7a7d7b2ae16982b216d4e2
     keys_read:
     - gen_pairs
     - targets_tok_s_user
   - unit: views
     path: artifact/analyses/views/results.json
-    sha256: ba3beda70a8959088079fdfe55f9b17e127d5c4149e88a7bd4ae8d0b84bc1b14
+    sha256: f7821e4f9f43645a950a380b5d6a7eee37fb833a04e550b03f9dbecd5f6901bf
     keys_read:
     - curves
     - points
@@ -44,16 +44,16 @@ records:
   - unit: endpoints
     via: script reads artifact/analyses/endpoints/results.json
     ledger: artifact/analyses/endpoints/inputs.json
-    ledger_sha256: f3ff2867abf7cfe32323def7aed9a87848d59c646aca380b64d237843e2a2724
+    ledger_sha256: bbf7a1755ffcb428316f165779b3572d7cca921e90b929dddb41366d41a0b4b7
   - unit: interactivity
     via: script reads artifact/analyses/interactivity/results.json
     ledger: artifact/analyses/interactivity/inputs.json
-    ledger_sha256: 74b899f44259b6443860fecbdfd7119ae45350974381cb1f088772d408d83ce9
+    ledger_sha256: 50d1d6989a1da5c833508721e086ec0d0eea620153abbbbb9c8148de7893aac5
   - unit: views
     via: script reads artifact/analyses/views/results.json
     ledger: artifact/analyses/views/inputs.json
-    ledger_sha256: 26df9ce36241168a8f3ea9b87b13c050712817e4e61369e74fcd96417de86112
-  raw_inputs_count: 3973
+    ledger_sha256: 6f45279ef9480de3d7c0ce101c2ec59973c8d5c368cda0a8a076f20f9212da72
+  raw_inputs_count: 3988
   raw_inputs:
   - path: data/raw/endpoints/agentic_specs/dsv4_agentic_benchmark.yaml
     sha256: c8789562699577f4684f86d386a56a04d20b5dc29547d298d846722060dd2126
@@ -3352,6 +3352,14 @@ records:
     sha256: 068abca58efa528df072395f78d28f9bcd463526ecd5a7b7f97b285786e2515c
     read_by:
     - endpoints
+    - interactivity
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/.github/CODEOWNERS
+    sha256: 6f6208d57cf27f9b011cf881e6975aabaf86f1f2233e1fda083a3225081575e7
+    read_by:
+    - interactivity
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/.github/workflows/cla.yml
+    sha256: be87cba52b64b12b6766dd12624e118e322d619ef65a73565abd7a91c6311cd8
+    read_by:
     - interactivity
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/CONTRIBUTING.md
     sha256: 2c542fddf22071acb414a7e6ade060ef91a188835d0b8848f96a770496d6d06c
@@ -9407,6 +9415,14 @@ records:
     - endpoints
     - interactivity
     - views
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Intel/1.0.0.qwen3_6-35b-a3b.agentic_combined.1/src/endpoints_agentic/.dockerignore
+    sha256: ce3f66a3015b5de655d7f7488c673a504c5c878465ffdf82d87f4b8fec4568ae
+    read_by:
+    - interactivity
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Intel/1.0.0.qwen3_6-35b-a3b.agentic_combined.1/src/endpoints_agentic/.gitignore
+    sha256: f6db4555df3395a4bc16651f512be1e9fcb440795be61c2cc8eac50d35e57d3f
+    read_by:
+    - interactivity
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Intel/1.0.0.qwen3_6-35b-a3b.agentic_combined.1/src/endpoints_agentic/README.md
     sha256: 80cc8a8d12a26048c090fb65c25c6f6364e2e32809ffa3bda0794ef31b00ab5d
     read_by:
@@ -10003,8 +10019,16 @@ records:
     - endpoints
     - interactivity
     - views
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.1/src/deepseek-v4.1-flash/.gitignore
+    sha256: 0dc37682d66bf7af449e3ce60f4c7697a89784c5e4ac746d69e1a198117a3d35
+    read_by:
+    - interactivity
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.1/src/deepseek-v4.1-flash/README.md
     sha256: d7f3d067f414f0727e2343031fcb4ac7c0b36447da029ee987ef23261c22c515
+    read_by:
+    - interactivity
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.1/src/deepseek-v4.1-flash/configs/GB300-NVL72_GB300-288GB_aarch64x4_vLLM-Dynamo/.gitignore
+    sha256: 01e88c4f57c38ddfa36f48e430d6166ad52466ad5a7c16760739b255ea53c5b9
     read_by:
     - interactivity
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/NVIDIA/1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.1/src/deepseek-v4.1-flash/configs/GB300-NVL72_GB300-288GB_aarch64x4_vLLM-Dynamo/point_1024/client.yaml
@@ -12131,6 +12155,14 @@ records:
     read_by:
     - endpoints
     - interactivity
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/.github/CODEOWNERS
+    sha256: 6f6208d57cf27f9b011cf881e6975aabaf86f1f2233e1fda083a3225081575e7
+    read_by:
+    - interactivity
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/.github/workflows/cla.yml
+    sha256: be87cba52b64b12b6766dd12624e118e322d619ef65a73565abd7a91c6311cd8
+    read_by:
+    - interactivity
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/CONTRIBUTING.md
     sha256: 2c542fddf22071acb414a7e6ade060ef91a188835d0b8848f96a770496d6d06c
     read_by:
@@ -12670,6 +12702,10 @@ records:
     - endpoints
     - interactivity
     - views
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.1/src/gentic/.python-version
+    sha256: a876e0b10411037a012498b9fe18d9bc1df32ed8b722a13564dc944ddcfd9135
+    read_by:
+    - interactivity
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.1/src/gentic/LICENSE
     sha256: 7ccb814cfd831a08b126057022a4e01f5f75553f0cc50d644a31b5428ea4f956
     read_by:
@@ -13075,6 +13111,10 @@ records:
     - interactivity
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/NVIDIA/1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.3/src/deepseek-v4.1-flash/README.md
     sha256: 08d2142e104b8fc6feced2bc82920741373c49fe99d7a85989ef0eaac67ec100
+    read_by:
+    - interactivity
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/NVIDIA/1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.3/src/deepseek-v4.1-flash/configs/VR-NVL72_VR-288GB_aarch64x4_vLLM-Dynamo/.gitignore
+    sha256: f61d05cbff841a0e0da17290e54cd275a0dad5a981acf504808e4834b0a77a9d
     read_by:
     - interactivity
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/NVIDIA/1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.3/src/deepseek-v4.1-flash/configs/VR-NVL72_VR-288GB_aarch64x4_vLLM-Dynamo/point_1024/client.yaml
@@ -14619,6 +14659,14 @@ records:
     sha256: a988d127dce358461643763f37dd75971fe6f3d3fef75142460b58d66f424a2b
     read_by:
     - endpoints
+    - interactivity
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/.github/CODEOWNERS
+    sha256: 6f6208d57cf27f9b011cf881e6975aabaf86f1f2233e1fda083a3225081575e7
+    read_by:
+    - interactivity
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/.github/workflows/cla.yml
+    sha256: be87cba52b64b12b6766dd12624e118e322d619ef65a73565abd7a91c6311cd8
+    read_by:
     - interactivity
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/cli_metadata.json
     sha256: 856674b8f08e4d85f2a1a9a16d94dcbc423ac6d794b4c282652ecf6da7f75332
@@ -17898,6 +17946,10 @@ records:
     - endpoints
     - interactivity
     - views
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.1.deepseek-v4_1-flash.agentic_combined.1/src/gentic/.python-version
+    sha256: a876e0b10411037a012498b9fe18d9bc1df32ed8b722a13564dc944ddcfd9135
+    read_by:
+    - interactivity
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.1.deepseek-v4_1-flash.agentic_combined.1/src/gentic/LICENSE
     sha256: 7ccb814cfd831a08b126057022a4e01f5f75553f0cc50d644a31b5428ea4f956
     read_by:
@@ -18581,6 +18633,10 @@ records:
     - endpoints
     - interactivity
     - views
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.1.deepseek-v4_1-flash.agentic_combined.2/src/gentic/.python-version
+    sha256: a876e0b10411037a012498b9fe18d9bc1df32ed8b722a13564dc944ddcfd9135
+    read_by:
+    - interactivity
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.1.deepseek-v4_1-flash.agentic_combined.2/src/gentic/LICENSE
     sha256: 7ccb814cfd831a08b126057022a4e01f5f75553f0cc50d644a31b5428ea4f956
     read_by:
@@ -19118,6 +19174,10 @@ records:
     - views
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/NVIDIA/1.0.1.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.1/src/deepseek-v4.1-flash/README.md
     sha256: f9cf164dd99b889f938f9f6d4dce8d8cbb505234cdf66df04f30b3289203bfba
+    read_by:
+    - interactivity
+  - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/NVIDIA/1.0.1.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.1/src/deepseek-v4.1-flash/configs/VR-NVL72_VR-288GB_aarch64x24_vLLM-Dynamo/.gitignore
+    sha256: e313cca3d9a30ce361650d12c2d8eb282bbabd3389ac5eaca30482eb333df487
     read_by:
     - interactivity
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/NVIDIA/1.0.1.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.1/src/deepseek-v4.1-flash/configs/VR-NVL72_VR-288GB_aarch64x24_vLLM-Dynamo/BUILD.md

@@ -1,10 +1,10 @@
 {
  "manifest": {
   "script": "artifact/analyses/interactivity/analysis.py",
-  "script_sha256": "004bb2040b5bdb27a8040db2010ecd6cd4453060d15082e407d81513f6ce61a5",
+  "script_sha256": "c9dbc5c500a21a4b72d53b9d2b2a0842fc3cbf19480ee423dab93a3afb471a61",
   "command": "/usr/local/bin/python3 analysis.py",
   "cwd": "artifact/analyses/interactivity",
-  "run_utc": "2026-12-11T00:08:23+00:00",
+  "run_utc": "2026-12-11T00:19:11+00:00",
   "python": "3.14.3",
   "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
   "numpy": "2.5.3",
@@ -20,7 +20,7 @@
    "tree_12C0": "0cc4848378b8b52799720e5726192a41d9b146670b107b3e809f0b117207ab7a",
    "raw_manifest": "c31a3d63a7178f411899de53f68f1b7de743c6d53a309332ce318e1aabba1991"
   },
-  "upstream_labels_sha256": "22d68679546a1242a3376e8515e8d3dd9bf6f8e0cd981ef14a5db2cf4bad81bc",
+  "upstream_labels_sha256": "2b4bee8a39a4182d34ff47b74fcad08c479e3831e95bfe0dc11ab78cf35cc62c",
   "point_files_sha256_of_sorted_listing": "61ba254e138930818c9990f0cbaed4d8d5cff069a1d816250d1ed6daba5e2c24",
   "prereg_sha256": "25f2e17d1adbf95cdbc6ab4cd14b8f1e6595fe5813a3c07f8dba04f806249226",
   "seeds": "none (nothing sampled)"
@@ -4065,18 +4065,14 @@
      "2026-11-C0": {
       "tree_sha": "4e45d3263f9c8aa6a92dedc9f9735c405ce79256",
       "truncated": false,
-      "local_files": 1728,
+      "local_files": 1734,
       "tree_blobs": 1779,
-      "blob_sha1_match": 1728,
+      "blob_sha1_match": 1734,
       "mismatch": 0,
       "local_only": 0,
-      "tree_only": 51,
+      "tree_only": 45,
       "tree_only_by_basename": {
-       "sample_idx_map.json": 45,
-       ".gitignore": 3,
-       "CODEOWNERS": 1,
-       "cla.yml": 1,
-       ".dockerignore": 1
+       "sample_idx_map.json": 45
       },
       "result_summary_points": 100,
       "result_summary_match": 100
@@ -4084,20 +4080,16 @@
      "2026-11-C1": {
       "tree_sha": "2c114431cf82db291b7af134a6a685cfa9c15d79",
       "truncated": false,
-      "local_files": 495,
+      "local_files": 499,
       "tree_blobs": 518,
-      "blob_sha1_match": 495,
+      "blob_sha1_match": 499,
       "mismatch": 0,
       "local_only": 0,
-      "tree_only": 23,
+      "tree_only": 19,
       "tree_only_by_basename": {
        "sample_idx_map.json": 9,
        "*.log": 9,
-       "CODEOWNERS": 1,
-       "cla.yml": 1,
-       ".python-version": 1,
-       "tokenizer.json": 1,
-       ".gitignore": 1
+       "tokenizer.json": 1
       },
       "result_summary_points": 37,
       "result_summary_match": 37
@@ -4105,21 +4097,17 @@
      "2026-12-C0": {
       "tree_sha": "7f958efd790338afd9a2d10f0211fb007e17764f",
       "truncated": false,
-      "local_files": 1044,
+      "local_files": 1049,
       "tree_blobs": 1231,
-      "blob_sha1_match": 1044,
+      "blob_sha1_match": 1049,
       "mismatch": 0,
       "local_only": 0,
-      "tree_only": 187,
+      "tree_only": 182,
       "tree_only_by_basename": {
        "*.log": 136,
        "sample_idx_map.json": 43,
-       ".python-version": 2,
        "tokenizer.json": 2,
-       "CODEOWNERS": 1,
-       "cla.yml": 1,
-       "parity_issue201.json": 1,
-       ".gitignore": 1
+       "parity_issue201.json": 1
       },
       "result_summary_points": 53,
       "result_summary_match": 53
