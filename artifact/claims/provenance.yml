@@ -4,11 +4,11 @@ meta:
   matching_rule: printed value p with d decimals matches f(v) within 0.5*10^-d, f in {v, 100v, v/1000, 1000v, 100(v-1), 100(1-v)}
     (each match names its transform); paragraph pointers first, then every key of the units the file cites
   claims: 88
-  numbers: 454
+  numbers: 469
   numbers_matched_in_paragraph_pointers: 18
   numbers_matched_in_file_units: 0
   numbers_unmatched_discriminating: 0
-  numbers_from_registry: 436
+  numbers_from_registry: 451
   numbers_from_registry_unit_not_in_paragraph_pointers: 0
   macros_undefined: 0
 units:
@@ -5583,7 +5583,7 @@ units:
       ? data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/NVIDIA/1.0.1.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.1/src/sflow/tools/run_with_env.py
       : 21e6bc4beba621c6ed5e0df483b89245eb6e7727ea4cc2ef6bd4a3755b418a77
     upstream_inputs:
-      artifact/analyses/endpoints/results.json: results:600d7db94f6493f0747a7827ad86ffdf67f7a779fb41541e20f5051c9e35c4b0
+      artifact/analyses/endpoints/results.json: results:125a7358f7a247759f1aefec3755074994808aa1ee64914cb566df61186ee066
     method: artifact/analyses/agentic/METHOD.md
   config_load:
     results: artifact/analyses/config_load/results.json
@@ -7280,7 +7280,7 @@ units:
       ? data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/NVIDIA/1.0.1.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.1/src/deepseek-v4.1-flash/configs/VR-NVL72_VR-288GB_aarch64x24_vLLM-Dynamo/point_6144/disagg_config.yaml
       : 508bf6ee59aa2d007d0219be5b3f1bc371e487c3f11d073f3f2d38d74f7a95b4
     upstream_inputs:
-      artifact/analyses/endpoints/results.json: results:600d7db94f6493f0747a7827ad86ffdf67f7a779fb41541e20f5051c9e35c4b0
+      artifact/analyses/endpoints/results.json: results:125a7358f7a247759f1aefec3755074994808aa1ee64914cb566df61186ee066
     method: artifact/analyses/config_load/METHOD.md
   corpus:
     results: artifact/analyses/corpus/results.json
@@ -7311,7 +7311,7 @@ units:
     method: artifact/analyses/corpus/METHOD.md
   endpoints:
     results: artifact/analyses/endpoints/results.json
-    results_values_sha256: 600d7db94f6493f0747a7827ad86ffdf67f7a779fb41541e20f5051c9e35c4b0
+    results_values_sha256: 125a7358f7a247759f1aefec3755074994808aa1ee64914cb566df61186ee066
     script: artifact/analyses/endpoints/analysis.py
     script_sha256: f12f262afd217965ae3fcd056d6770e3c80b8856525f9b73680fc67bb41330a2
     raw_inputs:
@@ -18016,7 +18016,7 @@ units:
       data/raw/inference/mlperf_inference_all_14_rounds_public.csv.gz: 0e78368a20df560353c3ecdd3c0c135d1f4fe91dd39cca17aa0c50ed905a162e
     upstream_inputs:
       artifact/analyses/corpus/results.json: results:832dd691005f01dace146b1081b5eec1a9f2518e4e92726d247c964f88d39760
-      artifact/analyses/endpoints/results.json: results:600d7db94f6493f0747a7827ad86ffdf67f7a779fb41541e20f5051c9e35c4b0
+      artifact/analyses/endpoints/results.json: results:125a7358f7a247759f1aefec3755074994808aa1ee64914cb566df61186ee066
       artifact/analyses/generations/PREREG.md: fa6e9a5519acc04daef060cbb5188c4b7f5a42086871e6b8bd668e01feca9f0e
       artifact/analyses/halflife/results.json: results:8820707727f0afb0218de071b75dc0f96f6343d3831b01d740647d1f348afc1a
       artifact/analyses/lesson1/results.json: results:4c6a1c19bad10de9ddfbb02dc352801e96768b331a1d6aa9f849f64fef17585b
@@ -25473,7 +25473,7 @@ units:
       data/raw/endpoints/mlperf_endpoints_v1.0_public.csv: 8a3975447d9fca570b3856a99e2859685559a418e54a323a90cb21ccf9846b9c
       data/raw/raw_manifest.json: c31a3d63a7178f411899de53f68f1b7de743c6d53a309332ce318e1aabba1991
     upstream_inputs:
-      artifact/analyses/endpoints/results.json: results:600d7db94f6493f0747a7827ad86ffdf67f7a779fb41541e20f5051c9e35c4b0
+      artifact/analyses/endpoints/results.json: results:125a7358f7a247759f1aefec3755074994808aa1ee64914cb566df61186ee066
       artifact/analyses/interactivity/PREREG.md: 25f2e17d1adbf95cdbc6ab4cd14b8f1e6595fe5813a3c07f8dba04f806249226
     method: artifact/analyses/interactivity/METHOD.md
   lesson1:
@@ -25938,7 +25938,7 @@ units:
     script_sha256: fc1d97ccfbc3c8eff8b7452d2ff35d204390cc8bdf616f572114d1a8b73b8fd6
     raw_inputs: {}
     upstream_inputs:
-      artifact/analyses/endpoints/results.json: results:600d7db94f6493f0747a7827ad86ffdf67f7a779fb41541e20f5051c9e35c4b0
+      artifact/analyses/endpoints/results.json: results:125a7358f7a247759f1aefec3755074994808aa1ee64914cb566df61186ee066
       artifact/analyses/findings-curves/results.json: results:000737d65802a4d3f530a85cc5135e6fd9eac3b5c1a51b3853f8987916a99006
     method: artifact/analyses/pools_inuse/METHOD.md
   precision_history:
@@ -29632,7 +29632,7 @@ units:
       : 5239eadf537b71b7daf81440dad0585db0cb0330ff6fe225e375914481841ae7
       data/raw/endpoints/mlperf_endpoints_v1.0_public.csv: 8a3975447d9fca570b3856a99e2859685559a418e54a323a90cb21ccf9846b9c
     upstream_inputs:
-      artifact/analyses/endpoints/results.json: results:600d7db94f6493f0747a7827ad86ffdf67f7a779fb41541e20f5051c9e35c4b0
+      artifact/analyses/endpoints/results.json: results:125a7358f7a247759f1aefec3755074994808aa1ee64914cb566df61186ee066
       artifact/analyses/session_workload/PREREG_drain_bias.md: 545b44eda9f9f0642d84d78073d92f61c210a2ed833cf1195ddf9bd156dc79ce
     method: artifact/analyses/session_workload/METHOD.md
   software:
@@ -32189,7 +32189,7 @@ units:
       ? data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/NVIDIA/1.0.1.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.1/src/deepseek-v4.1-flash/configs/VR-NVL72_VR-288GB_aarch64x24_vLLM-Dynamo/point_6144/disagg_config.yaml
       : 508bf6ee59aa2d007d0219be5b3f1bc371e487c3f11d073f3f2d38d74f7a95b4
     upstream_inputs:
-      artifact/analyses/endpoints/results.json: results:600d7db94f6493f0747a7827ad86ffdf67f7a779fb41541e20f5051c9e35c4b0
+      artifact/analyses/endpoints/results.json: results:125a7358f7a247759f1aefec3755074994808aa1ee64914cb566df61186ee066
     method: artifact/analyses/software/METHOD.md
   source_facts:
     results: artifact/analyses/source_facts/results.json
@@ -32216,7 +32216,7 @@ units:
     method: artifact/analyses/spread/METHOD.md
   stepcost:
     results: artifact/analyses/stepcost/results.json
-    results_values_sha256: 082b6ee8944a0ffe38c480c346a906d7c6cacdc2f40db2e27ea5124e509e5aec
+    results_values_sha256: de83b1922f6c5c3158b664723333eb40303bc5fb91b9e8b7ac2def3b5f79b1c2
     script: artifact/analyses/stepcost/analysis.py
     script_sha256: c466846498cf8c74b0623d1055a6a6a5e2850be5d43cb943920fe9d7c92a14f0
     raw_inputs:
@@ -33906,7 +33906,7 @@ units:
       data/raw/training/training_llm_post_training_README.md: 6676a9a089c740d6a001ddcfb59b60182dd96d328a6aec68c53b825fc8e8ebec
     upstream_inputs:
       artifact/analyses/corpus/results.json: results:832dd691005f01dace146b1081b5eec1a9f2518e4e92726d247c964f88d39760
-      artifact/analyses/endpoints/results.json: results:600d7db94f6493f0747a7827ad86ffdf67f7a779fb41541e20f5051c9e35c4b0
+      artifact/analyses/endpoints/results.json: results:125a7358f7a247759f1aefec3755074994808aa1ee64914cb566df61186ee066
       artifact/analyses/findings-work/results.json: results:29f975bd9cc07ee887a3f46bd4515cf22e7aafcae14474bd9d8c4f4b45ef56bb
       artifact/analyses/lesson1/results.json: results:4c6a1c19bad10de9ddfbb02dc352801e96768b331a1d6aa9f849f64fef17585b
       artifact/analyses/session_workload/results.json: results:254cc1258ae0f1dcd197aabb0185006a97aac47af5fa7bab7f10656d94721377
@@ -33915,7 +33915,7 @@ units:
     method: artifact/analyses/suites_state/METHOD.md
   views:
     results: artifact/analyses/views/results.json
-    results_values_sha256: c3fccc47110d26cbd55548d79d5944cd254251f5cec6dd2a0da5785e8805eeff
+    results_values_sha256: 778d3183cd4c28cfc9296c3fbf21f9633b181c95c155b215e78f6add1fdccd0c
     script: artifact/analyses/views/analysis.py
     script_sha256: 2b50aa5e70c9e875462ec2589870a04bbad59197153cd223386f83b61a795fb3
     raw_inputs:
@@ -35102,7 +35102,7 @@ units:
       ? data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/NVIDIA/1.0.1.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.1/results/NVIDIA_Vera_Rubin_NVL72_(vLLM_+_Dynamo)/system_power.json
       : 3bfcecadeff506f832b9175cf906b9f4d15a75eb8e593ccdc40f69a42d06c959
     upstream_inputs:
-      artifact/analyses/endpoints/results.json: results:600d7db94f6493f0747a7827ad86ffdf67f7a779fb41541e20f5051c9e35c4b0
+      artifact/analyses/endpoints/results.json: results:125a7358f7a247759f1aefec3755074994808aa1ee64914cb566df61186ee066
       artifact/analyses/interactivity/results.json: results:ebb826e3640815fcde60baa7e2c85ab6910592a3386303cdc4df8f69f88fefe9
     method: artifact/analyses/views/METHOD.md
 claims:
@@ -37335,10 +37335,10 @@ claims:
 - id: sec5a_findings:p3
   file: sections/sec5a_findings.tex
   line: 12
-  text: 'Measuring serving this way changes what a result says about a system. The 31 load curves of Section~ hold 290 load
-    points in two releases, and this section reads the 21 v1.0 curves of Table~, since the 10 v0.7 curves are all single-turn.
-    Consider a choice between two deployments of one platform from one submitter, Sub-A''s HBM4 trays serving DeepSeek-V4.1-Flash
-    on 4 or on 24 accelerators. At their '
+  text: Measuring serving this way changes what a result says about a system. The 31 load curves of Section~ hold 290 load
+    points in two releases, and this section reads the 21 v1.0 curves of Table~, the release that adds the multi-turn agentic
+    workload, since the 10 v0.7 curves are all single-turn. Consider a choice between two deployments of one platform from
+    one submitter, Sub-A's HBM4 trays serving De
   numbers:
   - printed: '31'
     macro: ep-curves
@@ -37400,7 +37400,7 @@ claims:
     macro: wp-200
     unit: views
     key: worked_pair.value.large_over_small_per_kw["200"]
-    value: 2.238417138304516
+    value: 2.2387129904243026
     transform: 'format {"decimals": 2}'
     match_scope: registry
     unit_in_paragraph_pointers: true
@@ -37416,7 +37416,7 @@ claims:
     macro: wpj-lead
     unit: views
     key: worked_pair_joint.value.small_over_large
-    value: 3.125473349595647
+    value: 3.1250603096393115
     transform: 'format {"decimals": 2}'
     match_scope: registry
     unit_in_paragraph_pointers: true
@@ -37441,10 +37441,10 @@ claims:
 - id: sec5a_findings:p5
   file: sections/sec5a_findings.tex
   line: 18
-  text: \begin{figure*}[t] \centering \includegraphics[width=\textwidth]{artifact/figures/fig08_views/fig_views.pdf} \caption{Three
-    readings of the same submitted points. (a)~Throughput per provisioned kilowatt of the 10 DeepSeek-V4.1-Flash curves against
+  text: \begin{figure*}[t] \centering \includegraphics[width=\textwidth]{artifact/figures/fig08_views/fig_views.pdf} \caption{Comparisons
+    that change with the latency target. (a)~Throughput per provisioned kilowatt of the 10 DeepSeek-V4.1-Flash curves against
     E2E interactivity. Each line steps through the best throughput per kilowatt at each E2E interactivity or faster, using
-    submitted points only, and each p
+    submitted points only, and ea
   numbers:
   - printed: '10'
     macro: views-ds-curves
@@ -37474,7 +37474,7 @@ claims:
     macro: wp-peak
     unit: views
     key: worked_pair.value.large_over_small_per_kw.peak
-    value: 1.0619074942040252
+    value: 1.0620478467673615
     transform: 'format {"decimals": 2}'
     match_scope: registry
     unit_in_paragraph_pointers: true
@@ -37482,7 +37482,7 @@ claims:
     macro: wp-100
     unit: views
     key: worked_pair.value.large_over_small_per_kw["100"]
-    value: 1.7434435413082987
+    value: 1.7436739726513215
     transform: 'format {"decimals": 2}'
     match_scope: registry
     unit_in_paragraph_pointers: true
@@ -37498,7 +37498,7 @@ claims:
     macro: wp-200
     unit: views
     key: worked_pair.value.large_over_small_per_kw["200"]
-    value: 2.238417138304516
+    value: 2.2387129904243026
     transform: 'format {"decimals": 2}'
     match_scope: registry
     unit_in_paragraph_pointers: true
@@ -37510,11 +37510,11 @@ claims:
     transform: format {}
     match_scope: registry
     unit_in_paragraph_pointers: true
-  - printed: '5.17'
+  - printed: '5.16'
     macro: wpt-small-lead-02
     unit: views
     key: worked_pair_ttft.value.small_over_large["0.2"]
-    value: 5.165596100027413
+    value: 5.164913452201323
     transform: 'format {"decimals": 2}'
     match_scope: registry
     unit_in_paragraph_pointers: true
@@ -37530,7 +37530,7 @@ claims:
     macro: wpt-large-lead-1
     unit: views
     key: worked_pair_ttft.value.large_over_small["1"]
-    value: 1.7434435413082987
+    value: 1.7436739726513215
     transform: 'format {"decimals": 2}'
     match_scope: registry
     unit_in_paragraph_pointers: true
@@ -37617,7 +37617,7 @@ claims:
     macro: views-ds-kw-spread
     unit: views
     key: peak_spread_by_model.value["DeepSeek-V4.1-Flash"].per_kw_max_over_min
-    value: 23.834864338497294
+    value: 23.835914332521014
     transform: format {}
     match_scope: registry
     unit_in_paragraph_pointers: true
@@ -37625,7 +37625,7 @@ claims:
     macro: views-qwen-kw-spread
     unit: views
     key: peak_spread_by_model.value["Qwen3.6-35B-A3B"].per_kw_max_over_min
-    value: 19.318909631615767
+    value: 19.317207525040295
     transform: format {}
     match_scope: registry
     unit_in_paragraph_pointers: true
@@ -37665,7 +37665,7 @@ claims:
     macro: views-kimi-kw-spread
     unit: views
     key: peak_spread_by_model.value["Kimi K3"].per_kw_max_over_min
-    value: 1.2575552306674804
+    value: 1.2574380805291565
     transform: 'format {"decimals": 1}'
     match_scope: registry
     unit_in_paragraph_pointers: true
@@ -37708,10 +37708,10 @@ claims:
 - id: sec5a_findings:p7
   file: sections/sec5a_findings.tex
   line: 31
-  text: Consider a choice between two deployments of one platform by one submitter, Sub-A's HBM4 trays with 4 and with 24
-    accelerators (Figure~a). At peak, where each user's replies are slowest, the two deliver nearly the same throughput per
-    kilowatt, the larger 1.06$\times$ the smaller, and at 50 tokens per second per user, one of five preset targets from 10
-    to 200 that our pre-registration fixed, the ra
+  text: The two deployments of Sub-A's HBM4 trays in the opening, with 4 and with 24 accelerators, show how (Figure~a). At
+    peak, where each user's replies are slowest, the two deliver nearly the same throughput per kilowatt, the larger 1.06$\times$
+    the smaller, and at 50 tokens per second per user, one of five preset targets from 10 to 200 that our pre-registration
+    fixed, the ratio is 1.01$\times$. At 100
   numbers:
   - printed: '4'
     macro: wp-small-acc
@@ -37733,7 +37733,7 @@ claims:
     macro: wp-peak
     unit: views
     key: worked_pair.value.large_over_small_per_kw.peak
-    value: 1.0619074942040252
+    value: 1.0620478467673615
     transform: 'format {"decimals": 2}'
     match_scope: registry
     unit_in_paragraph_pointers: true
@@ -37765,7 +37765,7 @@ claims:
     macro: wp-50
     unit: views
     key: worked_pair.value.large_over_small_per_kw["50"]
-    value: 1.007522712630102
+    value: 1.0076558771440633
     transform: 'format {"decimals": 2}'
     match_scope: registry
     unit_in_paragraph_pointers: true
@@ -37781,7 +37781,7 @@ claims:
     macro: wp-100
     unit: views
     key: worked_pair.value.large_over_small_per_kw["100"]
-    value: 1.7434435413082987
+    value: 1.7436739726513215
     transform: 'format {"decimals": 2}'
     match_scope: registry
     unit_in_paragraph_pointers: true
@@ -37797,7 +37797,7 @@ claims:
     macro: wp-200
     unit: views
     key: worked_pair.value.large_over_small_per_kw["200"]
-    value: 2.238417138304516
+    value: 2.2387129904243026
     transform: 'format {"decimals": 2}'
     match_scope: registry
     unit_in_paragraph_pointers: true
@@ -37954,7 +37954,7 @@ claims:
     macro: views-mem-lead-peak
     unit: views
     key: best_tray_over_best_server_same_memory_per_kw.value["DeepSeek-V4.1-Flash | HBM3e"].peak
-    value: 5.634101160377605
+    value: 5.635259249002553
     transform: 'format {"decimals": 1}'
     match_scope: registry
     unit_in_paragraph_pointers: true
@@ -37962,7 +37962,7 @@ claims:
     macro: views-mem-lead-50
     unit: views
     key: best_tray_over_best_server_same_memory_per_kw.value["DeepSeek-V4.1-Flash | HBM3e"]["50"]
-    value: 14.020529345651633
+    value: 14.023411263297193
     transform: 'format {"decimals": 1}'
     match_scope: registry
     unit_in_paragraph_pointers: true
@@ -37978,7 +37978,7 @@ claims:
     macro: views-mem-lead-100
     unit: views
     key: best_tray_over_best_server_same_memory_per_kw.value["DeepSeek-V4.1-Flash | HBM3e"]["100"]
-    value: 7.581586080776795
+    value: 7.583144474626903
     transform: 'format {"decimals": 1}'
     match_scope: registry
     unit_in_paragraph_pointers: true
@@ -38010,7 +38010,7 @@ claims:
     macro: views-lead-peak
     unit: views
     key: best_tray_over_best_server_per_kw.value["DeepSeek-V4.1-Flash"].peak
-    value: 6.681961964951161
+    value: 6.6836298612664375
     transform: 'format {"decimals": 1}'
     match_scope: registry
     unit_in_paragraph_pointers: true
@@ -38018,7 +38018,7 @@ claims:
     macro: views-lead-100
     unit: views
     key: best_tray_over_best_server_per_kw.value["DeepSeek-V4.1-Flash"]["100"]
-    value: 19.1372765887791
+    value: 19.142053478152953
     transform: 'format {"decimals": 1}'
     match_scope: registry
     unit_in_paragraph_pointers: true
@@ -38108,8 +38108,8 @@ claims:
   line: 43
   text: The HBM4 platform's provisioned rating is about 1.7 times the older one's, both taken by the same rating path, so
     per kilowatt, with each point rated for the nodes it engages, its advantage is about 1.1 times at peak and 1.69 to 2.59
-    times at the fastest shared target. At a per-user rate both platforms reach, throughput is roughly that rate times the
-    sessions in flight, so the ratio tracks how man
+    times at the fastest shared target. At a per-user rate both platforms reach, throughput is that rate times the turns in
+    flight (Section~), so the ratio tracks how man
   numbers:
   - printed: '1.7'
     macro: gen-kw-ratio
@@ -38167,12 +38167,12 @@ claims:
     transform: 'format {"decimals": 2}'
     match_scope: registry
     unit_in_paragraph_pointers: true
-  - printed: '25'
-    macro: stepcost-threshold-pct
+  - printed: '1.25'
+    macro: stepcost-threshold-factor
     unit: stepcost
-    key: threshold_fraction.value
-    value: 0.25
-    transform: 'format {"scale": 100}'
+    key: threshold_factor.value
+    value: 1.25
+    transform: 'format {"decimals": 2}'
     match_scope: registry
     unit_in_paragraph_pointers: true
   citations: []
@@ -38184,9 +38184,9 @@ claims:
   file: sections/sec5a_findings.tex
   line: 46
   text: E2E interactivity is one latency target. A service can also bound the wait for a reply's first token, and the summaries
-    report TTFT percentiles at every point except the dedicated Offline run, which queues the whole dataset at once. Across
-    the 21 v1.0 curves, the lowest TTFT P90 a curve reaches ranges from 47~ms to 3.9~s, and 13, 17, and 20 curves have a point
-    at or below 0.5, 1, and 2~s. Such a b
+    report TTFT percentiles at every point. We leave out the dedicated Offline run, which queues the whole dataset at once,
+    so that its first tokens wait behind the queue. Across the 21 v1.0 curves, the lowest TTFT P90 a curve reaches ranges
+    from 47~ms to 3.9~s, and 13, 17, and 20 cu
   numbers:
   - printed: '21'
     macro: ttft-curves
@@ -38268,11 +38268,11 @@ claims:
     transform: 'format {"decimals": 1}'
     match_scope: registry
     unit_in_paragraph_pointers: true
-  - printed: '5.17'
+  - printed: '5.16'
     macro: wpt-small-lead-02
     unit: views
     key: worked_pair_ttft.value.small_over_large["0.2"]
-    value: 5.165596100027413
+    value: 5.164913452201323
     transform: 'format {"decimals": 2}'
     match_scope: registry
     unit_in_paragraph_pointers: true
@@ -38320,7 +38320,7 @@ claims:
     macro: wpt-small-lead-05
     unit: views
     key: worked_pair_ttft.value.small_over_large["0.5"]
-    value: 1.1834240938958882
+    value: 1.183267701125451
     transform: 'format {"decimals": 2}'
     match_scope: registry
     unit_in_paragraph_pointers: true
@@ -38344,7 +38344,7 @@ claims:
     macro: wpt-large-lead-1
     unit: views
     key: worked_pair_ttft.value.large_over_small["1"]
-    value: 1.7434435413082987
+    value: 1.7436739726513215
     transform: 'format {"decimals": 2}'
     match_scope: registry
     unit_in_paragraph_pointers: true
@@ -38364,17 +38364,42 @@ claims:
     transform: 'format {"decimals": 2}'
     match_scope: registry
     unit_in_paragraph_pointers: true
+  - printed: '200'
+    macro: gen-target-top-tok-s
+    unit: interactivity
+    key: targets_top_tok_s_user.value
+    value: 200
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '0.2'
+    macro: wpj-ttft
+    unit: views
+    key: worked_pair_joint.value.ttft_p90_max_s
+    value: 0.2
+    transform: 'format {"decimals": 1}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '3.13'
+    macro: wpj-lead
+    unit: views
+    key: worked_pair_joint.value.small_over_large
+    value: 3.1250603096393115
+    transform: 'format {"decimals": 2}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
   citations: []
   source_files: []
   evidence_pointers:
   - views/ttft_floor
+  - interactivity/targets_tok_s_user
 - id: sec5a_findings:p13
   file: sections/sec5a_findings.tex
   line: 49
   text: Across the 58 pairs of v1.0 curves that serve the same model, the 57 multi-turn pairs of Section~ and the single-turn
     GPT-OSS-120B pair, compared under bounds of 0.2, 0.5, 1, 2, 5, and 10~s and under none, the leader per kilowatt changes
-    in 10 pairs, some more than once. Of the 15 changes between adjacent bounds, 11 occur where the two curves lie within
-    10\% of each other at one of the two adjacen
+    in 10 pairs, some more than once. Of the 15 changes between adjacent bounds, 9 occur where the two curves lie within 10\%
+    of each other at one of the two adjacent
   numbers:
   - printed: '58'
     macro: ttft-pairs
@@ -38456,11 +38481,11 @@ claims:
     transform: format {}
     match_scope: registry
     unit_in_paragraph_pointers: true
-  - printed: '11'
+  - printed: '9'
     macro: ttft-switches-near-tie
     unit: views
     key: ttft_leader_switches.value.near_tie
-    value: 11
+    value: 9
     transform: format {}
     match_scope: registry
     unit_in_paragraph_pointers: true
@@ -38472,19 +38497,43 @@ claims:
     transform: 'format {"decimals": 0, "scale": 100}'
     match_scope: registry
     unit_in_paragraph_pointers: true
-  - printed: '4'
-    macro: ttft-switches-clear
+  - printed: '5'
+    macro: ttft-near-lo
     unit: views
-    key: ttft_leader_switches.value.not_near_tie
-    value: 4
+    key: ttft_near_tie_sensitivity.value["0.05"]
+    value: 5
     transform: format {}
     match_scope: registry
     unit_in_paragraph_pointers: true
-  - printed: '24'
-    macro: wp-large-acc
+  - printed: '12'
+    macro: ttft-near-hi
     unit: views
-    key: worked_pair.value.large_accelerators
-    value: 24
+    key: ttft_near_tie_sensitivity.value["0.2"]
+    value: 12
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '5'
+    macro: ttft-near-cut-lo
+    unit: views
+    key: ttft_near_tie_cutoffs.value[0]
+    value: 0.05
+    transform: 'format {"decimals": 0, "scale": 100}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '20'
+    macro: ttft-near-cut-hi
+    unit: views
+    key: ttft_near_tie_cutoffs.value[3]
+    value: 0.2
+    transform: 'format {"decimals": 0, "scale": 100}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '6'
+    macro: ttft-switches-clear
+    unit: views
+    key: ttft_leader_switches.value.not_near_tie
+    value: 6
     transform: format {}
     match_scope: registry
     unit_in_paragraph_pointers: true
@@ -38500,7 +38549,7 @@ claims:
     macro: kimi-ttft-2
     unit: views
     key: kimi_pair_ttft.value.ratio_by_bound["2"]
-    value: 3.2439141215503513
+    value: 3.243842669697454
     transform: 'format {"decimals": 2}'
     match_scope: registry
     unit_in_paragraph_pointers: true
@@ -38516,7 +38565,7 @@ claims:
     macro: kimi-ttft-5
     unit: views
     key: kimi_pair_ttft.value.ratio_by_bound["5"]
-    value: 3.174034271899653
+    value: 3.1739643592504923
     transform: 'format {"decimals": 2}'
     match_scope: registry
     unit_in_paragraph_pointers: true
@@ -38532,7 +38581,7 @@ claims:
     macro: kimi-ttft-10-rev
     unit: views
     key: kimi_pair_ttft.value.hbm3e_over_hbm4_by_bound["10"]
-    value: 1.257122457749568
+    value: 1.2571501482814686
     transform: 'format {"decimals": 2}'
     match_scope: registry
     unit_in_paragraph_pointers: true
@@ -38548,7 +38597,7 @@ claims:
     macro: kimi-ttft-none
     unit: views
     key: kimi_pair_ttft.value.ratio_by_bound.none
-    value: 1.090395431665485
+    value: 1.0903714141449634
     transform: 'format {"decimals": 2}'
     match_scope: registry
     unit_in_paragraph_pointers: true
@@ -38833,15 +38882,47 @@ claims:
   file: sections/sec5b_findings.tex
   line: 23
   text: \begin{table}[t] \caption{Software on fixed hardware. Sub-B's DeepSeek-V4.1-Flash curves on two eight-accelerator
-    servers, each later curve over its server's earliest. Matched rates interpolate between frontier points.} \centering \footnotesize
-    \setlength{\tabcolsep}{3pt} \begin{tabular}{@{}llrrr@{}} \toprule Server & Later stack & Days & Peak & Matched rate \\
-    \midrule HBM3 & MoE and attention ke
+    servers, each later curve over its server's earliest. Days is the median gap between the two curves' runs, and matched
+    rates interpolate between frontier points.} \centering \footnotesize \setlength{\tabcolsep}{3pt} \begin{tabular}{@{}llrrr@{}}
+    \toprule Server & Later stack & Days & Pe
   numbers:
-  - printed: '11'
-    macro: soft-hbm3-span-days
+  - printed: '2'
+    macro: soft-hbm3-moe-days
     unit: software
-    key: hbm3_run_span_days.value
-    value: 11.19226851851852
+    key: hbm3_moe_run_gap_days.value
+    value: 1.7895601851851852
+    transform: 'format {"decimals": 0}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '1.52'
+    macro: soft-hbm3-moe-peak
+    unit: software
+    key: hbm3_moe_peak_ratio.value
+    value: 1.5157729166165541
+    transform: 'format {"decimals": 2}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '1.71'
+    macro: soft-hbm3-moe-min
+    unit: software
+    key: hbm3_moe_matched_min.value
+    value: 1.7095903056154544
+    transform: 'format {"decimals": 2}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '1.86'
+    macro: soft-hbm3-moe-max
+    unit: software
+    key: hbm3_moe_matched_max.value
+    value: 1.8640732443648724
+    transform: 'format {"decimals": 2}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '10'
+    macro: soft-hbm3-all-days
+    unit: software
+    key: hbm3_all_run_gap_days.value
+    value: 10.489282407407407
     transform: 'format {"decimals": 0}'
     match_scope: registry
     unit_in_paragraph_pointers: true
@@ -38901,17 +38982,49 @@ claims:
     transform: 'format {"decimals": 2}'
     match_scope: registry
     unit_in_paragraph_pointers: true
+  - printed: '26'
+    macro: soft-hbm3e-opt-days
+    unit: software
+    key: hbm3e_opt_run_gap_days.value
+    value: 26.32472222222222
+    transform: 'format {"decimals": 0}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '1.72'
+    macro: soft-hbm3e-opt-peak
+    unit: software
+    key: hbm3e_opt_peak_ratio.value
+    value: 1.717036932879431
+    transform: 'format {"decimals": 2}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '1.76'
+    macro: soft-hbm3e-opt-min
+    unit: software
+    key: hbm3e_opt_matched_min.value
+    value: 1.7621738128625934
+    transform: 'format {"decimals": 2}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '2.04'
+    macro: soft-hbm3e-opt-max
+    unit: software
+    key: hbm3e_opt_matched_max.value
+    value: 2.0353093732928538
+    transform: 'format {"decimals": 2}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
   citations: []
   source_files: []
   evidence_pointers:
   - software/hbm3_all_
 - id: sec5b_findings:p8
   file: sections/sec5b_findings.tex
-  line: 43
-  text: Within a v1.0 curve, the model, dataset, software stack, benchmark seeds, and provisioned hardware with its power
-    rating stay fixed, and at each load point the submitter may change how the system divides work among its accelerators,
-    including whether a drafter runs and how many tokens it drafts~. Each load point thus declares its own deployment, and
-    on most curves larger than one tray the deployme
+  line: 45
+  text: 'Within a v1.0 curve, the model, dataset, software stack, benchmark seeds, and provisioned hardware with its power
+    rating stay fixed, while each point is rated for the nodes it engages, and at each load point the submitter may change
+    how the system divides work among its accelerators, including whether a drafter runs and how many tokens it drafts~. Each
+    load point thus declares its own deployment, '
   numbers:
   - printed: '6'
     macro: cfg-dims
@@ -39025,7 +39138,7 @@ claims:
   - corpus/ep_curves_v10
 - id: sec5b_findings:p9
   file: sections/sec5b_findings.tex
-  line: 46
+  line: 48
   text: Comparing each curve's lowest and highest load points gives one direction. On all 10 curves whose attention split
     differs between those two points, the highest-load point splits each request's attention over fewer accelerators, and
     on all 11 whose number of independent decode attention instances differs, it runs more instances. The 6 curves that change
@@ -39181,12 +39294,20 @@ claims:
   - config_load/curves_attn_shard_lo_hi_differs
 - id: sec5b_findings:p10
   file: sections/sec5b_findings.tex
-  line: 49
-  text: Disaggregation is itself a per-point choice. Sub-A's HBM4 DeepSeek-V4.1-Flash deployment of Section~ runs separate
-    prefill and decode workers at its first 9 points and serves from 6 aggregated engines of 4 accelerators at concurrency
-    18{,}432. The steps need not be monotone, and on 4 curves, including Sub-A's HBM4 Kimi K3 curve, a worker layout returns
-    after a different one. A configuration summar
+  line: 51
+  text: Disaggregation is itself a per-point choice. Sub-A's 24-accelerator HBM4 DeepSeek-V4.1-Flash deployment of Section~
+    runs separate prefill and decode workers at its first 9 points and serves from 6 aggregated engines of 4 accelerators
+    at concurrency 18{,}432. The steps need not be monotone, and on 4 curves, including Sub-A's HBM4 Kimi K3 curve, a worker
+    layout returns after a different one. A confi
   numbers:
+  - printed: '24'
+    macro: wp-large-acc
+    unit: views
+    key: worked_pair.value.large_accelerators
+    value: 24
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
   - printed: '9'
     macro: cfg-ms-disagg
     unit: config_load
@@ -39271,9 +39392,10 @@ claims:
   source_files: []
   evidence_pointers:
   - config_load/mode_switch_curve
+  - views/worked_pair_frontier_points
 - id: sec5b_findings:p12
   file: sections/sec5b_findings.tex
-  line: 56
+  line: 58
   text: 'In Gen~III agentic serving each turn carries the context of the turns before it, and decode reads the model weights
     and that cached context for every output token, adding to the per-token memory reads of Section~. The 164 multi-turn points
     of v1.0, on 18 curves, show what such a session asks of a server. Between 77\% and 87\% of timed turns end in a tool call.
@@ -39437,11 +39559,11 @@ claims:
   - agentic/multiturn_points
 - id: sec5b_findings:p13
   file: sections/sec5b_findings.tex
-  line: 59
+  line: 61
   text: A simulated user alternates between a turn in flight and a pause before its next turn. Throughput and E2E interactivity
-    divide the same output tokens by the timed window and by the summed turn time, so throughput over concurrency times E2E
-    interactivity is the share of users with a turn in flight. At each curve's lowest concurrency the pause averages 1.6 to
-    1.8~s per turn on all 18 curves, while t
+    divide the same output tokens by the timed window and by the summed turn time, so throughput divided by the product of
+    concurrency and E2E interactivity is the share of users with a turn in flight. At each curve's lowest concurrency the
+    pause averages 1.6 to 1.8~s per turn on all
   numbers:
   - printed: '1.6'
     macro: ag-pause-lo
@@ -39521,7 +39643,7 @@ claims:
   - agentic/lowest_C_points_between_s_per_turn_range
 - id: sec5b_findings:p14
   file: sections/sec5b_findings.tex
-  line: 62
+  line: 64
   text: Measured at the client, the time to first token, which includes queueing and prefill, takes 2 to 11\% of turn time
     on Qwen3.6-35B-A3B but 35 to 56\% at the highest concurrency of each Kimi K3 curve. E2E interactivity lies below the per-token
     rate implied by the median time per output token at all 164 points, at 39 to 99.9\% of it (median 82\%), and the wall-clock
@@ -39621,7 +39743,7 @@ claims:
   - agentic/ttft_share_turn_by_model
 - id: sec5b_findings:p15
   file: sections/sec5b_findings.tex
-  line: 65
+  line: 67
   text: All 164 points pass the three accuracy checks of Section~, the closest inline score by 0.03 percentage points, and
     all 18 curves pass on the mean of their four submitter-reported SWE-bench Verified runs. Every point counts 20{,}402.5
     to 20{,}403 completed turns per pass over the dataset, consistent with one dataset behind every curve, and 17 of the 18
@@ -39689,11 +39811,11 @@ claims:
   - agentic/all_three_checks_pass_points
 - id: sec5b_findings:p16
   file: sections/sec5b_findings.tex
-  line: 68
-  text: Read together, these views settle the choice of Section~ only once the latency target is fixed, favoring the 24-accelerator
-    deployment when each user needs 200 tokens per second and the 4-accelerator deployment once a 0.2~s TTFT P90 bound joins
-    that target. The published points measure such reversals but cannot explain them, and a per-point record of memory traffic
-    and of where each turn's time go
+  line: 70
+  text: Read together, these views show that a v1.0 result describes one deployment at one load on one software date, and
+    that the choice of Section~ turns on the latency target, favoring the 24-accelerator deployment when each user needs 200
+    tokens per second and the 4-accelerator deployment once a 0.2~s TTFT P90 bound joins that target, though the two also
+    differ in cohort, software build, and precision
   numbers:
   - printed: '24'
     macro: wp-large-acc

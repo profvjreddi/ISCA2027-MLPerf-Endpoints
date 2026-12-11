@@ -7,9 +7,9 @@ records:
     path: artifact/figures/fig08_views/plot.py
     sha256: 113ae8cf17546ff7cb2fbd6ddbeb17aa9036059d200e4e9ae17da10f7e384115
   command: cd artifact/figures/fig08_views && python3 plot.py
-  generated_utc: '2026-12-11T00:22:49+00:00'
+  generated_utc: '2026-12-11T00:23:55+00:00'
   git:
-    commit: b5d7362b0ce45fe32fab8ab38b70721302e33b38
+    commit: 2168599caf449af16001109b3fa0d6c8060e6f9c
     dirty: true
   python: 3.14.3
   packages:
@@ -22,7 +22,7 @@ records:
   results_read:
   - unit: endpoints
     path: artifact/analyses/endpoints/results.json
-    sha256: d14a8ccdccf78a242125a6ae4ce5f4bb5fad37cc4709032478916327c3538320
+    sha256: b2d9212b7ae4850fca605a69d8b117658f537a161aa5acc9bc5913ca093452a8
     keys_read:
     - display_names
     - model_labels
@@ -34,7 +34,7 @@ records:
     - targets_tok_s_user
   - unit: views
     path: artifact/analyses/views/results.json
-    sha256: c6f88b5e51003eba5d2bf1437277ffe776ec21630d27ca989cb08103ad6c32c0
+    sha256: 78992caca5bcbb6de5e56222c6a81c0a83f88c5cd7552d193831df40b89aacc2
     keys_read:
     - curves
     - points
@@ -19663,7 +19663,11 @@ records:
     - interactivity
   outputs:
   - path: artifact/figures/fig08_views/fig_views.pdf
-    sha256: 3ba1e19b406ae4884ea2736ddb0114f4a4a79cff9d20e18c5ac3bf66569fade3
+    sha256: 96aa7f801acce4b1783424c9538b1b4a04e5ce5727420962c1b4699614c2a6d9
   - path: artifact/figures/fig08_views/fig_views.png
-    sha256: a10e2c84aa2ad8d0273b339984cd9a5da6bfaedccbada48e75211e0518712db2
-  drift: []
+    sha256: 150734522fdf435fecfad8c36dcc90c22ade02901fab9161a43c3c5ca6153c07
+  drift:
+  - artifact/analyses/endpoints/results.json sha256 b2d9212b7ae4850fca605a69d8b117658f537a161aa5acc9bc5913ca093452a8 differs
+    from its ledger d14a8ccdccf78a242125a6ae4ce5f4bb5fad37cc4709032478916327c3538320 (rerun reproduce.sh)
+  - artifact/analyses/views/results.json sha256 78992caca5bcbb6de5e56222c6a81c0a83f88c5cd7552d193831df40b89aacc2 differs from
+    its ledger c6f88b5e51003eba5d2bf1437277ffe776ec21630d27ca989cb08103ad6c32c0 (rerun reproduce.sh)

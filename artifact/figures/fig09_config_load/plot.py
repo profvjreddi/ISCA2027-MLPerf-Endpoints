@@ -97,7 +97,9 @@ for d in DEPS:
 
 def rng(vals):
     vals = sorted(set(vals))
-    return f"{vals[0]}" if len(vals) == 1 else f"{vals[0]}\u2013{vals[-1]}"
+    if len(vals) == 1:
+        return f"{vals[0]}"
+    return f"{vals[0]} or {vals[1]}" if len(vals) == 2 else f"{vals[0]}\u2013{vals[-1]}"
 
 
 def glabel(g):
@@ -112,7 +114,7 @@ def glabel(g):
 
 assert [g["decode"] for g in groups] == list(TECH_COLOR), [g["decode"] for g in groups]
 pos = {"context parallel x8": (14.0, 0.76, "left", "bottom"),
-       "context parallel x16": (148.0, 4.6, "right", "center"),
+       "context parallel x16": (150.0, 4.1, "right", "top"),
        "attention data parallel x16": (14.0, 15.6, "left", "bottom")}
 for g in groups:
     x, y, ha, va = pos[g["decode"]]

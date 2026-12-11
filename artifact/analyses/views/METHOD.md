@@ -67,3 +67,5 @@ TTFT does not apply to a dedicated Offline run (rules), so the one Offline point
 - `kimi_pair_ttft`: Sub-A Kimi K3, HBM4 over HBM3e trays (48 accelerators each) under each bound, both TTFT floors,
   and the largest gap between consecutive TTFT P90 values of the HBM4 curve.
 - `ds_tray_over_server_ttft`: best DeepSeek-V4.1-Flash tray over best server per kW under each bound (not printed).
+
+Per-point ratings use the unrounded Tier 3 rating (`table2_rows.rated_kw_unrounded`); Table II prints it to 0.01 kW. The near-tie split of leader changes sits close to its 10% cutoff for one pair, so `ttft_near_tie_sensitivity` records the split under cutoffs of 5, 10, 15, and 20%.

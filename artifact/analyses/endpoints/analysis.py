@@ -707,7 +707,7 @@ put("fig5_label_checks", fig_checks, "derived", source="figures/fig5_endpoints_a
 
 # ---------------------------------------------------------------- Table 2 rows
 T = T.sort_values(["sub", "cohort", "model", "accel_class"]).reset_index(drop=True)
-put("table2_rows", T.drop(columns=["submitter_raw", "rated_kw_unrounded"]).to_dict(orient="records"), "mixed",
+put("table2_rows", T.drop(columns=["submitter_raw"]).to_dict(orient="records"), "mixed",
     n=int(len(T)), note="rated_kw is rated (Tier-3 rule); points/flags are counts of published declarations")
 # Highest concurrency per curve at the two ends of system size (Sec. IV-B): the CPU-only curve, and the curve
 # with the largest highest concurrency, with its accelerator count (replaces row-index keys into table2_rows).

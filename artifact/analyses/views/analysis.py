@@ -93,7 +93,7 @@ for r in E["table2_rows"]["value"]:
         prec.add(str(py.get("model_precision")))
         nu = py.get("nodes_used")
         y = sum(x["nodes"] for x in nu) if nu else n_prov
-        kw = r["rated_kw"] * y / n_prov
+        kw = r["rated_kw_unrounded"] * y / n_prov   # unrounded; Table II prints rated_kw to 0.01 kW
         lp = (py.get("runtime_settings") or {}).get("load_pattern")
         assert lp == ("agentic_inference" if multi else lp) and lp in ("agentic_inference", "concurrency", "max_throughput")
         pts.append(dict(conc=int(py["concurrency"]), x=float(rs.get("e2e_avg_interactivity") or 0), tps=float(rs["tps"]),
@@ -295,7 +295,7 @@ put("ttft_floor", dict(min_s=fl[0][0], max_s=fl[-1][0], min_curve=fl[0][1], max_
     note="per curve, the lowest TTFT P90 among its submitted points (Offline excluded); counts of curves whose "
          "lowest TTFT P90 is at or below each bound")
 
-def leader_rows(grid):
+def leader_rows(grid, near=NEAR_TIE):
   rows, changed = [], 0
   for a, b in itertools.combinations(CALL, 2):
     if a["model"] != b["model"]:
@@ -309,7 +309,7 @@ def leader_rows(grid):
     sw_ = [(seq[i], seq[i + 1]) for i in range(len(seq) - 1) if seq[i]["leader"] != seq[i + 1]["leader"]]
     changed += bool(sw_)
     rows.append(dict(pair=[a["id"], b["id"]], bounds_compared=len(seq), switches=len(sw_),
-                     switches_near_tie=sum(min(x["ratio"], y["ratio"]) < 1 + NEAR_TIE for x, y in sw_),
+                     switches_near_tie=sum(min(x["ratio"], y["ratio"]) < 1 + near for x, y in sw_),
                      switch_bounds=[[x["bound_s"], y["bound_s"]] for x, y in sw_],
                      max_ratio_at_switch=[max(x["ratio"], y["ratio"]) for x, y in sw_]))
   return rows, changed
@@ -326,6 +326,11 @@ for name, grid in (("from_1s", [1, 2, 5, 10, float("inf")]), ("from_0.5s", [0.5,
     rr, ch = leader_rows(grid)
     sens[name] = dict(changed=ch, switches=sum(r["switches"] for r in rr),
                       near_tie=sum(r["switches_near_tie"] for r in rr))
+NEAR_CUTS = (0.05, 0.10, 0.15, 0.20)
+sens_near = {str(f): sum(r["switches_near_tie"] for r in leader_rows(GRID_S, f)[0]) for f in NEAR_CUTS}
+put("ttft_near_tie_cutoffs", list(NEAR_CUTS), "parameter", note="closeness fractions tried for the near-tie count")
+put("ttft_near_tie_sensitivity", sens_near, "derived", n=sum(r["switches"] for r in rows),
+    note="switches counted as near ties under other closeness fractions, on the paper's bound grid")
 put("ttft_leader_grid_sensitivity", sens, "derived", n=len(rows),
     note="ttft_leader_changes recomputed under other bound grids")
 put("ttft_leader_changes", changed, "derived", n=len(rows),

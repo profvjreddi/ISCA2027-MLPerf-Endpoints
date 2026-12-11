@@ -318,6 +318,7 @@ put("primary_decision", {"passes_all_three": all(test["primary"][g]["passes"] fo
                          "per_pair": {g: test["primary"][g]["passes"] for g in PAIRS},
                          "threshold_ln": THRESH}, "modeled")
 put("threshold_fraction", 0.25, "declared", source="PREREG.md s3 (within 25%: MALE < ln 1.25)")
+put("threshold_factor", 1 + R["threshold_fraction"]["value"], "derived", note="the PREREG tolerance as a factor, |ln(model/measured)| < ln(threshold_factor)")
 
 # S1: measured-point ratios (step rule) at every frontier x of either curve in the shared range
 s1, s1_series = {}, {}

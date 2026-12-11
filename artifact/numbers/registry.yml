@@ -2114,3 +2114,61 @@
   unit: views
   path: worked_pair_joint.value.small_point.conc
   what: concurrency of both deployments' points under the joint target (asserted equal in the views unit)
+- key: soft-hbm3-moe-days
+  unit: software
+  path: hbm3_moe_run_gap_days.value
+  format: {decimals: 0}
+  what: median days between the HBM3 stock and MoE-kernel runs
+- key: soft-hbm3-moe-min
+  unit: software
+  path: hbm3_moe_matched_min.value
+  format: {decimals: 2}
+  what: HBM3 MoE-kernel stack over stock, matched E2E interactivity, lowest
+- key: soft-hbm3-moe-max
+  unit: software
+  path: hbm3_moe_matched_max.value
+  format: {decimals: 2}
+  what: same, highest
+- key: soft-hbm3-all-days
+  unit: software
+  path: hbm3_all_run_gap_days.value
+  format: {decimals: 0}
+  what: median days between the HBM3 stock and MoE-and-attention runs
+- key: soft-hbm3e-opt-days
+  unit: software
+  path: hbm3e_opt_run_gap_days.value
+  format: {decimals: 0}
+  what: median days between the HBM3e first and patched resubmission runs
+- key: soft-hbm3e-opt-min
+  unit: software
+  path: hbm3e_opt_matched_min.value
+  format: {decimals: 2}
+  what: HBM3e patched resubmission over first, matched E2E interactivity, lowest
+- key: soft-hbm3e-opt-max
+  unit: software
+  path: hbm3e_opt_matched_max.value
+  format: {decimals: 2}
+  what: same, highest
+- key: stepcost-threshold-factor
+  unit: stepcost
+  path: threshold_factor.value
+  format: {decimals: 2}
+  what: pre-registered tolerance of the linear step-cost model as a factor
+- key: ttft-near-lo
+  unit: views
+  path: ttft_near_tie_sensitivity.value["0.05"]
+  what: near-tie switches at the smallest closeness cutoff
+- key: ttft-near-hi
+  unit: views
+  path: ttft_near_tie_sensitivity.value["0.2"]
+  what: near-tie switches at the largest closeness cutoff
+- key: ttft-near-cut-lo
+  unit: views
+  path: ttft_near_tie_cutoffs.value[0]
+  format: {scale: 100, decimals: 0}
+  what: smallest closeness cutoff, percent
+- key: ttft-near-cut-hi
+  unit: views
+  path: ttft_near_tie_cutoffs.value[3]
+  format: {scale: 100, decimals: 0}
+  what: largest closeness cutoff, percent
