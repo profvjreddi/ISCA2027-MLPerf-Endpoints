@@ -5,11 +5,11 @@ records:
 - paper_label: fig:views
   script:
     path: artifact/figures/fig08_views/plot.py
-    sha256: 113ae8cf17546ff7cb2fbd6ddbeb17aa9036059d200e4e9ae17da10f7e384115
+    sha256: 43fe00891b0de33d172cc6aa7a9f29c005f6cdbda17013feff4538dce787af36
   command: cd artifact/figures/fig08_views && python3 plot.py
-  generated_utc: '2026-12-11T01:59:15+00:00'
+  generated_utc: '2026-12-11T02:06:57+00:00'
   git:
-    commit: a4084a89b5398e73bc06f0da415f911276e87dfa
+    commit: 342368e1cec42d09b924b4025ea5cc27b8f530a4
     dirty: true
   python: 3.14.3
   packages:
@@ -22,7 +22,7 @@ records:
   results_read:
   - unit: endpoints
     path: artifact/analyses/endpoints/results.json
-    sha256: f50e0741727890ffff2a792e82c30d757c9fd221e769f65b9b55feb1b07b790d
+    sha256: 459c621c74756a12aa141a4a7a9537607d597e3e2d8aeb52b67cde6a43bd7be0
     keys_read:
     - display_names
     - model_labels
@@ -19663,7 +19663,9 @@ records:
     - interactivity
   outputs:
   - path: artifact/figures/fig08_views/fig_views.pdf
-    sha256: 96aa7f801acce4b1783424c9538b1b4a04e5ce5727420962c1b4699614c2a6d9
+    sha256: e062fa1bbc7995da27671745b47b16e6432c9a600c986b6b6ab6149c7087751e
   - path: artifact/figures/fig08_views/fig_views.png
-    sha256: 150734522fdf435fecfad8c36dcc90c22ade02901fab9161a43c3c5ca6153c07
-  drift: []
+    sha256: 791e5083fdd6f4912a7cfc77be968e6d04212c092f7695b0113fe81102ec1fe7
+  drift:
+  - artifact/analyses/endpoints/results.json sha256 459c621c74756a12aa141a4a7a9537607d597e3e2d8aeb52b67cde6a43bd7be0 differs
+    from its ledger f50e0741727890ffff2a792e82c30d757c9fd221e769f65b9b55feb1b07b790d (rerun reproduce.sh)

@@ -767,10 +767,21 @@ for cls, flags in gpu_mention.items():
         words = {8: "eight"}
         ACCEL_DESC[cls] = ("%s-GPU %s server" % (words.get(n, str(n)), mem), "%s server" % mem)
 assert len({v[1] for v in ACCEL_DESC.values()}) == len(ACCEL_DESC), ACCEL_DESC
+# Paper labels: platforms named by form and a letter, with no memory type (coauthor meeting, 2026-12-10). Within
+# each form, letters follow memory generation (HBM3, HBM3e, HBM4), so Tray B is the newer tray generation.
+_GEN = {"HBM3": 0, "HBM3e": 1, "HBM4": 2}
+PAPER_LABEL = {}
+for _form, _word in (("72-way domain", "Tray"), ("per server", "Server")):
+    _cls = sorted((c for c in ACCEL_DESC if _form in c), key=lambda c: _GEN[re.search(r"(HBM\w+)", c).group(1)])
+    for _i, _c in enumerate(_cls):
+        PAPER_LABEL[_c] = "%s %s" % (_word, chr(ord("A") + _i))
+for _c in ACCEL_DESC:
+    PAPER_LABEL.setdefault(_c, "CPU server")
+assert len(set(PAPER_LABEL.values())) == len(PAPER_LABEL), PAPER_LABEL
 put("display_names", {
     "models": {m: {"public_name": p, "short": s, "label_before_round15": MODEL_LABEL[m], "source": src}
                for m, (p, s, src) in MODEL_PUBLIC.items()},
-    "accelerator_classes": {c: {"descriptor": d, "short": s,
+    "accelerator_classes": {c: {"descriptor": d, "short": s, "paper_label": PAPER_LABEL[c],
                                 "curves_with_gpu_in_every_system_desc": int(sum(gpu_mention[c])),
                                 "curves": len(gpu_mention[c])}
                             for c, (d, s) in ACCEL_DESC.items()},

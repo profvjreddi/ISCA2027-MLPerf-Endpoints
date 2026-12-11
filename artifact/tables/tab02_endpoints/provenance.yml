@@ -5,11 +5,11 @@ records:
 - paper_label: tab:endpoints
   script:
     path: artifact/tables/tab02_endpoints/table.py
-    sha256: 889179f035c8c7eda1bc916405617fb2b65514055712299a264164bcc8648bce
+    sha256: 5eb93206f91bcf553b921b62a46ab64e65d6d7e57b32451222acbfcaed64989e
   command: cd artifact/tables/tab02_endpoints && python3 table.py
-  generated_utc: '2026-12-11T01:59:16+00:00'
+  generated_utc: '2026-12-11T02:06:31+00:00'
   git:
-    commit: a4084a89b5398e73bc06f0da415f911276e87dfa
+    commit: 342368e1cec42d09b924b4025ea5cc27b8f530a4
     dirty: true
   python: 3.14.3
   packages:
@@ -22,7 +22,7 @@ records:
   results_read:
   - unit: endpoints
     path: artifact/analyses/endpoints/results.json
-    sha256: f50e0741727890ffff2a792e82c30d757c9fd221e769f65b9b55feb1b07b790d
+    sha256: 459c621c74756a12aa141a4a7a9537607d597e3e2d8aeb52b67cde6a43bd7be0
     keys_read:
     - curve_workload_type_by_release
     - dimension_cells
@@ -13112,5 +13112,7 @@ records:
     - endpoints
   outputs:
   - path: artifact/tables/tab02_endpoints/table_endpoints.tex
-    sha256: a6c91175e6074a125b6ef73c20286e640efa0ce13f550e70948473a269f0cf39
-  drift: []
+    sha256: deff5d3975e736e64a05308db5d6270121a322ccb0bdb0dcd85a28c82cf070fb
+  drift:
+  - artifact/analyses/endpoints/results.json sha256 459c621c74756a12aa141a4a7a9537607d597e3e2d8aeb52b67cde6a43bd7be0 differs
+    from its ledger f50e0741727890ffff2a792e82c30d757c9fd221e769f65b9b55feb1b07b790d (rerun reproduce.sh)

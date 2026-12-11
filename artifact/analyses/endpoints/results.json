@@ -1,11 +1,11 @@
 {
  "manifest": {
   "script": "artifact/analyses/endpoints/analysis.py",
-  "script_sha256": "4b105f855f70193d60ef8f4940aa2625c9496df04fb1f235174a3ec0df3c85b6",
+  "script_sha256": "0b2177044362ffa55fec91dd0ea51d16278c434a6a2d82e3c740d51aadac98dc",
   "code_git_sha": null,
   "code_git_note": "folder is not a git repository; script_sha256 identifies the code",
   "command": "/usr/local/bin/python3 analysis.py",
-  "run_utc": "2026-12-11T01:56:36+00:00",
+  "run_utc": "2026-12-11T02:06:31+00:00",
   "python": "3.14.3",
   "pandas": "3.0.5",
   "pyyaml": "6.0.3",
@@ -1671,30 +1671,35 @@
      "288~GB HBM3e, 4 per tray, 72-way domain": {
       "descriptor": "HBM3e rack-scale GPU tray",
       "short": "HBM3e tray",
+      "paper_label": "Tray A",
       "curves_with_gpu_in_every_system_desc": 9,
       "curves": 9
      },
      "288~GB HBM4, 4 per tray, 72-way domain": {
       "descriptor": "HBM4 rack-scale GPU tray",
       "short": "HBM4 tray",
+      "paper_label": "Tray B",
       "curves_with_gpu_in_every_system_desc": 4,
       "curves": 4
      },
      "CPU only (2 sockets)": {
       "descriptor": "two-socket CPU server",
       "short": "CPU server",
+      "paper_label": "CPU server",
       "curves_with_gpu_in_every_system_desc": 0,
       "curves": 1
      },
      "141~GB HBM3e, 8 per server": {
       "descriptor": "eight-GPU HBM3e server",
       "short": "HBM3e server",
+      "paper_label": "Server B",
       "curves_with_gpu_in_every_system_desc": 3,
       "curves": 3
      },
      "191--192~GB HBM3, 8 per server": {
       "descriptor": "eight-GPU HBM3 server",
       "short": "HBM3 server",
+      "paper_label": "Server A",
       "curves_with_gpu_in_every_system_desc": 4,
       "curves": 4
      }

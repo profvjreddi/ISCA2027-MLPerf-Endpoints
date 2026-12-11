@@ -33,6 +33,11 @@ EXC = R["example_curve"]["value"]
 PTS = R["example_points"]["value"]
 DEPS = R["example_deployments"]["value"]
 MAT = R["change_matrix"]["value"]
+# platform paper label (e.g. Tray A) from endpoints display_names: the unit's "<mem> tray platform" is short "<mem> tray"
+_CLS = json.load(open(os.path.join(ROOT, "artifact", "analyses", "endpoints", "results.json")))["results"][
+    "display_names"]["value"]["accelerator_classes"]
+_short = EXC["platform"].replace(" tray platform", " tray").replace(" eight-accelerator server", " server")
+PLAT = next(v["paper_label"] for v in _CLS.values() if v["short"] == _short)
 
 W, H = 3.4, 3.6
 fig = plt.figure(figsize=(W, H))
@@ -127,7 +132,7 @@ leg = axA.legend(hand, [f"{e} accelerators" for e in eng_vals], loc="upper right
                  frameon=False, fontsize=S.FONT_LABEL, handletextpad=0.2, borderaxespad=0.1, labelspacing=0.25)
 for t in leg.get_texts():
     t.set_color(S.MUTED)
-S.add_panel_header(fig, axA, "a", f"{EXC['anon']} {EXC['model']}, {EXC['platform'].replace(' tray platform', ' trays')}")
+S.add_panel_header(fig, axA, "a", f"{EXC['anon']} {EXC['model']}, {PLAT}")
 
 # ---------------------------------------------------------------- (b)
 GROUPS = list(MAT.keys())

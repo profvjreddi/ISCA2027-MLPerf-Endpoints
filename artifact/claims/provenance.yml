@@ -4,11 +4,11 @@ meta:
   matching_rule: printed value p with d decimals matches f(v) within 0.5*10^-d, f in {v, 100v, v/1000, 1000v, 100(v-1), 100(1-v)}
     (each match names its transform); paragraph pointers first, then every key of the units the file cites
   claims: 93
-  numbers: 509
+  numbers: 495
   numbers_matched_in_paragraph_pointers: 18
   numbers_matched_in_file_units: 0
   numbers_unmatched_discriminating: 0
-  numbers_from_registry: 491
+  numbers_from_registry: 477
   numbers_from_registry_unit_not_in_paragraph_pointers: 0
   macros_undefined: 0
 units:
@@ -5583,7 +5583,7 @@ units:
       ? data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/NVIDIA/1.0.1.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.1/src/sflow/tools/run_with_env.py
       : 21e6bc4beba621c6ed5e0df483b89245eb6e7727ea4cc2ef6bd4a3755b418a77
     upstream_inputs:
-      artifact/analyses/endpoints/results.json: results:125a7358f7a247759f1aefec3755074994808aa1ee64914cb566df61186ee066
+      artifact/analyses/endpoints/results.json: results:bd53770da8523b29d1d0b6832e5ef2789f8a63940569a3470747ea3c09a82973
     method: artifact/analyses/agentic/METHOD.md
   config_load:
     results: artifact/analyses/config_load/results.json
@@ -7280,7 +7280,7 @@ units:
       ? data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/NVIDIA/1.0.1.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.1/src/deepseek-v4.1-flash/configs/VR-NVL72_VR-288GB_aarch64x24_vLLM-Dynamo/point_6144/disagg_config.yaml
       : 508bf6ee59aa2d007d0219be5b3f1bc371e487c3f11d073f3f2d38d74f7a95b4
     upstream_inputs:
-      artifact/analyses/endpoints/results.json: results:125a7358f7a247759f1aefec3755074994808aa1ee64914cb566df61186ee066
+      artifact/analyses/endpoints/results.json: results:bd53770da8523b29d1d0b6832e5ef2789f8a63940569a3470747ea3c09a82973
     method: artifact/analyses/config_load/METHOD.md
   corpus:
     results: artifact/analyses/corpus/results.json
@@ -7311,7 +7311,7 @@ units:
     method: artifact/analyses/corpus/METHOD.md
   endpoints:
     results: artifact/analyses/endpoints/results.json
-    results_values_sha256: 125a7358f7a247759f1aefec3755074994808aa1ee64914cb566df61186ee066
+    results_values_sha256: bd53770da8523b29d1d0b6832e5ef2789f8a63940569a3470747ea3c09a82973
     script: artifact/analyses/endpoints/analysis.py
     script_sha256: 4b105f855f70193d60ef8f4940aa2625c9496df04fb1f235174a3ec0df3c85b6
     raw_inputs:
@@ -18016,7 +18016,7 @@ units:
       data/raw/inference/mlperf_inference_all_14_rounds_public.csv.gz: 0e78368a20df560353c3ecdd3c0c135d1f4fe91dd39cca17aa0c50ed905a162e
     upstream_inputs:
       artifact/analyses/corpus/results.json: results:832dd691005f01dace146b1081b5eec1a9f2518e4e92726d247c964f88d39760
-      artifact/analyses/endpoints/results.json: results:125a7358f7a247759f1aefec3755074994808aa1ee64914cb566df61186ee066
+      artifact/analyses/endpoints/results.json: results:bd53770da8523b29d1d0b6832e5ef2789f8a63940569a3470747ea3c09a82973
       artifact/analyses/generations/PREREG.md: fa6e9a5519acc04daef060cbb5188c4b7f5a42086871e6b8bd668e01feca9f0e
       artifact/analyses/halflife/results.json: results:8820707727f0afb0218de071b75dc0f96f6343d3831b01d740647d1f348afc1a
       artifact/analyses/lesson1/results.json: results:4c6a1c19bad10de9ddfbb02dc352801e96768b331a1d6aa9f849f64fef17585b
@@ -25473,7 +25473,7 @@ units:
       data/raw/endpoints/mlperf_endpoints_v1.0_public.csv: 8a3975447d9fca570b3856a99e2859685559a418e54a323a90cb21ccf9846b9c
       data/raw/raw_manifest.json: c31a3d63a7178f411899de53f68f1b7de743c6d53a309332ce318e1aabba1991
     upstream_inputs:
-      artifact/analyses/endpoints/results.json: results:125a7358f7a247759f1aefec3755074994808aa1ee64914cb566df61186ee066
+      artifact/analyses/endpoints/results.json: results:bd53770da8523b29d1d0b6832e5ef2789f8a63940569a3470747ea3c09a82973
       artifact/analyses/interactivity/PREREG.md: 25f2e17d1adbf95cdbc6ab4cd14b8f1e6595fe5813a3c07f8dba04f806249226
     method: artifact/analyses/interactivity/METHOD.md
   lesson1:
@@ -25938,7 +25938,7 @@ units:
     script_sha256: fc1d97ccfbc3c8eff8b7452d2ff35d204390cc8bdf616f572114d1a8b73b8fd6
     raw_inputs: {}
     upstream_inputs:
-      artifact/analyses/endpoints/results.json: results:125a7358f7a247759f1aefec3755074994808aa1ee64914cb566df61186ee066
+      artifact/analyses/endpoints/results.json: results:bd53770da8523b29d1d0b6832e5ef2789f8a63940569a3470747ea3c09a82973
       artifact/analyses/findings-curves/results.json: results:000737d65802a4d3f530a85cc5135e6fd9eac3b5c1a51b3853f8987916a99006
     method: artifact/analyses/pools_inuse/METHOD.md
   precision_history:
@@ -29632,7 +29632,7 @@ units:
       : 5239eadf537b71b7daf81440dad0585db0cb0330ff6fe225e375914481841ae7
       data/raw/endpoints/mlperf_endpoints_v1.0_public.csv: 8a3975447d9fca570b3856a99e2859685559a418e54a323a90cb21ccf9846b9c
     upstream_inputs:
-      artifact/analyses/endpoints/results.json: results:125a7358f7a247759f1aefec3755074994808aa1ee64914cb566df61186ee066
+      artifact/analyses/endpoints/results.json: results:bd53770da8523b29d1d0b6832e5ef2789f8a63940569a3470747ea3c09a82973
       artifact/analyses/session_workload/PREREG_drain_bias.md: 545b44eda9f9f0642d84d78073d92f61c210a2ed833cf1195ddf9bd156dc79ce
     method: artifact/analyses/session_workload/METHOD.md
   software:
@@ -32189,7 +32189,7 @@ units:
       ? data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/NVIDIA/1.0.1.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.1/src/deepseek-v4.1-flash/configs/VR-NVL72_VR-288GB_aarch64x24_vLLM-Dynamo/point_6144/disagg_config.yaml
       : 508bf6ee59aa2d007d0219be5b3f1bc371e487c3f11d073f3f2d38d74f7a95b4
     upstream_inputs:
-      artifact/analyses/endpoints/results.json: results:125a7358f7a247759f1aefec3755074994808aa1ee64914cb566df61186ee066
+      artifact/analyses/endpoints/results.json: results:bd53770da8523b29d1d0b6832e5ef2789f8a63940569a3470747ea3c09a82973
     method: artifact/analyses/software/METHOD.md
   source_facts:
     results: artifact/analyses/source_facts/results.json
@@ -33906,7 +33906,7 @@ units:
       data/raw/training/training_llm_post_training_README.md: 6676a9a089c740d6a001ddcfb59b60182dd96d328a6aec68c53b825fc8e8ebec
     upstream_inputs:
       artifact/analyses/corpus/results.json: results:832dd691005f01dace146b1081b5eec1a9f2518e4e92726d247c964f88d39760
-      artifact/analyses/endpoints/results.json: results:125a7358f7a247759f1aefec3755074994808aa1ee64914cb566df61186ee066
+      artifact/analyses/endpoints/results.json: results:bd53770da8523b29d1d0b6832e5ef2789f8a63940569a3470747ea3c09a82973
       artifact/analyses/findings-work/results.json: results:29f975bd9cc07ee887a3f46bd4515cf22e7aafcae14474bd9d8c4f4b45ef56bb
       artifact/analyses/lesson1/results.json: results:4c6a1c19bad10de9ddfbb02dc352801e96768b331a1d6aa9f849f64fef17585b
       artifact/analyses/session_workload/results.json: results:254cc1258ae0f1dcd197aabb0185006a97aac47af5fa7bab7f10656d94721377
@@ -34794,7 +34794,7 @@ units:
     upstream_inputs:
       artifact/analyses/corpus/results.json: results:832dd691005f01dace146b1081b5eec1a9f2518e4e92726d247c964f88d39760
       artifact/analyses/crossings/results.json: results:6265247de19d41a37cde879abcbc23c36ba71719b9bc774a065c82150fa88905
-      artifact/analyses/endpoints/results.json: results:125a7358f7a247759f1aefec3755074994808aa1ee64914cb566df61186ee066
+      artifact/analyses/endpoints/results.json: results:bd53770da8523b29d1d0b6832e5ef2789f8a63940569a3470747ea3c09a82973
       artifact/analyses/interactivity/results.json: results:ebb826e3640815fcde60baa7e2c85ab6910592a3386303cdc4df8f69f88fefe9
     method: artifact/analyses/surface/METHOD.md
   views:
@@ -35986,7 +35986,7 @@ units:
       ? data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/NVIDIA/1.0.1.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.1/results/NVIDIA_Vera_Rubin_NVL72_(vLLM_+_Dynamo)/system_power.json
       : 3bfcecadeff506f832b9175cf906b9f4d15a75eb8e593ccdc40f69a42d06c959
     upstream_inputs:
-      artifact/analyses/endpoints/results.json: results:125a7358f7a247759f1aefec3755074994808aa1ee64914cb566df61186ee066
+      artifact/analyses/endpoints/results.json: results:bd53770da8523b29d1d0b6832e5ef2789f8a63940569a3470747ea3c09a82973
       artifact/analyses/interactivity/results.json: results:ebb826e3640815fcde60baa7e2c85ab6910592a3386303cdc4df8f69f88fefe9
     method: artifact/analyses/views/METHOD.md
 claims:
@@ -36089,7 +36089,7 @@ claims:
   - findings-curves/e2_curves_declared_config_varies.excluding_src_doc_partition_and_no_accel_partition
 - id: sec1_intro:p2
   file: sections/sec1_intro.tex
-  line: 31
+  line: 39
   text: Benchmarks have steered processor and system design for decades~. A benchmark guides architects only while its workloads
     match the systems they build~, and for processors that match held for years. SPEC CPU released seven suites from CPU89
     to CPU2026~, and it renews by replacing its whole suite, most recently after about nine years. Database and supercomputing
@@ -36125,7 +36125,7 @@ claims:
   - impact/top500_first_year
 - id: sec1_intro:p4
   file: sections/sec1_intro.tex
-  line: 38
+  line: 46
   text: The stakes are high, because serving AI now steers some of the largest hardware investments in computing. The capital
     spending of the largest technology companies exceeded USD 400 billion in 2025 and is expected to rise by another 75\%
     in 2026, and the electricity used by AI-focused data centers grew 50\% in 2025~. That investment is already changing the
@@ -36192,7 +36192,7 @@ claims:
   - lesson3/max_system_values
 - id: sec1_intro:p5
   file: sections/sec1_intro.tex
-  line: 42
+  line: 50
   text: \MLPerfInference~, the benchmark that recorded this shift, has made serving results comparable since 2019. It fixes
     reference models and accuracy targets, runs every submission through a common load generator, and requires full disclosure
     and peer review. It became the shared yardstick of what we call the predictive generation (Gen~I, from 2019), when models
@@ -36214,7 +36214,7 @@ claims:
   - generations/representative_workloads
 - id: sec1_intro:p7
   file: sections/sec1_intro.tex
-  line: 54
+  line: 62
   text: Serving has since moved through two more generations. The generative generation (Gen~II, from 2023) brought large
     language models (LLMs), diffusion models, and mixture-of-experts (MoE) models, which generate their output over many steps
     within one request. The first LLM in \MLPerfInference, GPT-J, entered in September 2023, about nine months after ChatGPT~,
@@ -36229,7 +36229,7 @@ claims:
   - lesson1/llm_first_most_submitted
 - id: sec1_intro:p8
   file: sections/sec1_intro.tex
-  line: 57
+  line: 65
   text: To bring that work back into the measurement, we built \MLPerfEndpoints in 2026 to measure AI serving as a network
     service~, and it is now the successor to \MLPerfInference in the datacenter. This paper shows how MLPerf's own record
     shaped that design and what its initial results reveal, through three contributions.
@@ -36238,7 +36238,7 @@ claims:
   - mlcommons2026endpointspage
   source_files: []
   evidence_pointers: []
-- id: sec1_intro:p10
+- id: sec1_intro:p9
   file: sections/sec1_intro.tex
   line: 67
   text: 'First, we characterize nearly eight years of MLPerf''s published results (Section~) and draw four lessons. Three
@@ -36264,7 +36264,7 @@ claims:
   - lesson3/max_system_values
   - lesson4/cdc_power_share_pct_by_round
   - lesson4/multinode_power_rows_any_division
-- id: sec1_intro:p11
+- id: sec1_intro:p10
   file: sections/sec1_intro.tex
   line: 72
   text: Second, we describe the design of \Endpoints that answers these lessons (Section~). \Endpoints is built for buyers,
@@ -36294,7 +36294,7 @@ claims:
   - interactivity/gen_pairs.G1.R_interp
   - interactivity/gen_pairs.G3.R_interp
   - findings-curves/e2_curves_declared_config_varies.excluding_src_doc_partition_and_no_accel_partition
-- id: sec1_intro:p12
+- id: sec1_intro:p11
   file: sections/sec1_intro.tex
   line: 78
   text: Third, we report the first two releases of \Endpoints results, 31 load curves with 290 load points, and measure how
@@ -38157,6 +38157,7 @@ claims:
     and has no \Inference analog, and RDI (resea
   numbers: []
   citations:
+  - mlcommons2026endpointsguide
   - mlcommons2026endpointsrules
   source_files: []
   evidence_pointers:
@@ -38214,7 +38215,7 @@ claims:
   text: Measuring serving this way changes what a result says about a system. The 31 load curves of Section~ hold 290 load
     points in two releases, and this section reads the 21 v1.0 curves of Table~, the release that adds the multi-turn agentic
     workload, since the 10 v0.7 curves are all single-turn. Consider a choice between two deployments of one platform from
-    one submitter, Sub-A's HBM4 trays serving De
+    one submitter, Sub-A's Tray B platform (Tabl
   numbers:
   - printed: '31'
     macro: ep-curves
@@ -38529,22 +38530,6 @@ claims:
     transform: format {}
     match_scope: registry
     unit_in_paragraph_pointers: true
-  - printed: '1.83'
-    macro: gen-peak-ratio-min
-    unit: interactivity
-    key: gen_pairs_range.value.peak_ratio.min
-    value: 1.8258131684148724
-    transform: 'format {"decimals": 2}'
-    match_scope: registry
-    unit_in_paragraph_pointers: true
-  - printed: '1.88'
-    macro: gen-peak-ratio-max
-    unit: interactivity
-    key: gen_pairs_range.value.peak_ratio.max
-    value: 1.8777877266587808
-    transform: 'format {"decimals": 2}'
-    match_scope: registry
-    unit_in_paragraph_pointers: true
   citations: []
   source_files: []
   evidence_pointers:
@@ -38695,10 +38680,10 @@ claims:
 - id: sec5a_findings:p9
   file: sections/sec5a_findings.tex
   line: 38
-  text: The two deployments of Sub-A's HBM4 trays in the opening, with 4 and with 24 accelerators, show how (Figure~a). At
-    peak, where each user's replies are slowest, the two deliver nearly the same throughput per kilowatt, the larger 1.06$\times$
+  text: The two deployments of Sub-A's Tray B platform in the opening, with 4 and with 24 accelerators, show how (Figure~a).
+    At peak, where each user's replies are slowest, the two deliver nearly the same throughput per kilowatt, the larger 1.06$\times$
     the smaller, and at 50 tokens per second per user, one of five preset targets from 10 to 200 that our pre-registration
-    fixed, the ratio is 1.01$\times$. At 100
+    fixed, the ratio is 1.01$\times$. A
   numbers:
   - printed: '4'
     macro: wp-small-acc
@@ -38870,8 +38855,7 @@ claims:
   line: 41
   text: The 6 DeepSeek-V4.1-Flash curves on eight-accelerator servers, all from Sub-B, reach at most 130 tokens per second
     per user among their submitted points, and none reaches 200, while the 4 deployments on four-accelerator trays reach 270
-    to 533. Within one memory type, the best HBM3e tray deployment, with 4 accelerators, leads the best HBM3e server, with
-    8, by 5.6$\times$ per kilowatt at peak, 14.0$
+    to 533. The tray and server curves differ in accelerator generation, software, and submitter as well as in form.
   numbers:
   - printed: '6'
     macro: views-ds-servers
@@ -38918,102 +38902,6 @@ claims:
     unit: views
     key: max_interactivity_by_form.value["DeepSeek-V4.1-Flash"].tray.max
     value: 532.6050616983082
-    transform: format {}
-    match_scope: registry
-    unit_in_paragraph_pointers: true
-  - printed: '4'
-    macro: views-mem-tray-acc
-    unit: views
-    key: best_tray_over_best_server_same_memory_per_kw.value["DeepSeek-V4.1-Flash | HBM3e"].tray_accelerators[0]
-    value: 4
-    transform: format {}
-    match_scope: registry
-    unit_in_paragraph_pointers: true
-  - printed: '8'
-    macro: views-mem-server-acc
-    unit: views
-    key: best_tray_over_best_server_same_memory_per_kw.value["DeepSeek-V4.1-Flash | HBM3e"].server_accelerators[0]
-    value: 8
-    transform: format {}
-    match_scope: registry
-    unit_in_paragraph_pointers: true
-  - printed: '5.6'
-    macro: views-mem-lead-peak
-    unit: views
-    key: best_tray_over_best_server_same_memory_per_kw.value["DeepSeek-V4.1-Flash | HBM3e"].peak
-    value: 5.635259249002553
-    transform: 'format {"decimals": 1}'
-    match_scope: registry
-    unit_in_paragraph_pointers: true
-  - printed: '14.0'
-    macro: views-mem-lead-50
-    unit: views
-    key: best_tray_over_best_server_same_memory_per_kw.value["DeepSeek-V4.1-Flash | HBM3e"]["50"]
-    value: 14.023411263297193
-    transform: 'format {"decimals": 1}'
-    match_scope: registry
-    unit_in_paragraph_pointers: true
-  - printed: '50'
-    macro: gen-target-3-tok-s
-    unit: interactivity
-    key: targets_tok_s_user.value[2]
-    value: 50
-    transform: format {}
-    match_scope: registry
-    unit_in_paragraph_pointers: true
-  - printed: '7.6'
-    macro: views-mem-lead-100
-    unit: views
-    key: best_tray_over_best_server_same_memory_per_kw.value["DeepSeek-V4.1-Flash | HBM3e"]["100"]
-    value: 7.583144474626903
-    transform: 'format {"decimals": 1}'
-    match_scope: registry
-    unit_in_paragraph_pointers: true
-  - printed: '100'
-    macro: gen-target-4-tok-s
-    unit: interactivity
-    key: targets_tok_s_user.value[3]
-    value: 100
-    transform: format {}
-    match_scope: registry
-    unit_in_paragraph_pointers: true
-  - printed: '1'
-    macro: views-mem-servers-100
-    unit: views
-    key: best_tray_over_best_server_same_memory_per_kw.value["DeepSeek-V4.1-Flash | HBM3e"].servers_reaching_100
-    value: 1
-    transform: format {}
-    match_scope: registry
-    unit_in_paragraph_pointers: true
-  - printed: '3'
-    macro: views-mem-servers
-    unit: views
-    key: best_tray_over_best_server_same_memory_per_kw.value["DeepSeek-V4.1-Flash | HBM3e"].server_curves
-    value: 3
-    transform: format {}
-    match_scope: registry
-    unit_in_paragraph_pointers: true
-  - printed: '6.7'
-    macro: views-lead-peak
-    unit: views
-    key: best_tray_over_best_server_per_kw.value["DeepSeek-V4.1-Flash"].peak
-    value: 6.6836298612664375
-    transform: 'format {"decimals": 1}'
-    match_scope: registry
-    unit_in_paragraph_pointers: true
-  - printed: '19.1'
-    macro: views-lead-100
-    unit: views
-    key: best_tray_over_best_server_per_kw.value["DeepSeek-V4.1-Flash"]["100"]
-    value: 19.142053478152953
-    transform: 'format {"decimals": 1}'
-    match_scope: registry
-    unit_in_paragraph_pointers: true
-  - printed: '100'
-    macro: gen-target-4-tok-s
-    unit: interactivity
-    key: targets_tok_s_user.value[3]
-    value: 100
     transform: format {}
     match_scope: registry
     unit_in_paragraph_pointers: true
@@ -39236,9 +39124,9 @@ claims:
   file: sections/sec5a_findings.tex
   line: 57
   text: How much better a newer system is depends on how fast each user needs replies. Sub-A ran each of the three multi-turn
-    models on two of its tray platforms, an older one with HBM3e memory and a newer one with HBM4, with the same declared
-    dataset for each model. At peak throughput the HBM4 platform serves 1.83 to 1.88 times the tokens of the HBM3e platform
-    (Figure~c). At the fastest preset target bot
+    models on two generations of its tray platform, Tray A and the newer Tray B, with the same declared dataset for each model.
+    At peak throughput Tray B serves 1.83 to 1.88 times the tokens of Tray A. At the fastest preset target both curves reach,
+    it serves 2.8 to 4.7 times as many w
   numbers:
   - printed: '1.83'
     macro: gen-peak-ratio-min
@@ -39303,10 +39191,10 @@ claims:
 - id: sec5a_findings:p16
   file: sections/sec5a_findings.tex
   line: 60
-  text: The HBM4 platform's provisioned rating is about 1.7 times the older one's, both taken by the same rating path, so
-    per kilowatt, with each point rated for the nodes it engages, its advantage is about 1.1 times at peak and 1.69 to 2.59
-    times at the fastest shared target. At a per-user rate both platforms reach, throughput is that rate times the turns in
-    flight (Section~), so the ratio tracks how man
+  text: Tray B's provisioned rating is about 1.7 times the older one's, both taken by the same rating path, so per kilowatt,
+    with each point rated for the nodes it engages, its advantage is about 1.1 times at peak and 1.69 to 2.59 times at the
+    fastest shared target. At a per-user rate both platforms reach, throughput is that rate times the turns in flight (Section~),
+    so the ratio tracks how many more turn
   numbers:
   - printed: '1.7'
     macro: gen-kw-ratio
@@ -39880,9 +39768,9 @@ claims:
   file: sections/sec5b_findings.tex
   line: 3
   text: \begin{figure}[t] \centering \includegraphics[width=\columnwidth]{artifact/figures/fig09_config_load/fig_config.pdf}
-    \caption{Declared deployments along v1.0 load curves. (a)~Sub-A's Kimi K3 curve on HBM3e trays, system throughput against
-    E2E interactivity at its 16 load points (concurrency $C$), with lines joining measured points only. Color gives how each
-    point's decode workers spread one reques
+    \caption{Declared deployments along v1.0 load curves. (a)~Sub-A's Kimi K3 curve on Tray A, system throughput against E2E
+    interactivity at its 16 load points (concurrency $C$), with lines joining measured points only. Color gives how each point's
+    decode workers spread one request's a
   numbers:
   - printed: '16'
     macro: cfg-ex-points
@@ -39955,8 +39843,8 @@ claims:
   line: 22
   text: Lesson~1 held that serving software improves between rounds (Section~), and the rolling cohorts let the published
     record measure it. Of the 21 v1.0 curves, 6 form the only 2 families on fixed hardware, Sub-B's DeepSeek-V4.1-Flash curves
-    on an HBM3 and an HBM3e eight-accelerator server. Within a family the model checkpoint, declared dataset, client seeds
-    and sampling, provisioned rating, and use of
+    on two eight-accelerator servers, Server A and Server B (Table~). Within a family the model checkpoint, declared dataset,
+    client seeds and sampling, provisioned ra
   numbers:
   - printed: '21'
     macro: ep-curves-v10
@@ -39990,10 +39878,10 @@ claims:
 - id: sec5b_findings:p6
   file: sections/sec5b_findings.tex
   line: 25
-  text: The HBM3 server's three curves ran on one host over 11 days. Over the stock framework build, the stack with the submitter's
+  text: Server A's three curves ran on one host over 11 days. Over the stock framework build, the stack with the submitter's
     MoE kernels gives 1.52 times the peak, and the stack that also adds sparse-attention decode kernels gives 2.05 times,
     and 2.16 to 2.30 times at matched E2E interactivity. These stacks also change graph capture, warmup, the sequence cap,
-    and the conversations issued per point,
+    and the conversations issued per point, so eac
   numbers:
   - printed: '11'
     macro: soft-hbm3-span-days
@@ -40114,10 +40002,10 @@ claims:
 - id: sec5b_findings:p7
   file: sections/sec5b_findings.tex
   line: 28
-  text: These shifts exceed what separates results that share a stack. The 2 pairs of different submitters' curves that declare
-    one framework build and the official dataset hash on HBM3e trays lie at most 1.21$\times$ apart at matched E2E interactivity,
+  text: 'These shifts exceed what separates results that share a stack. The 2 pairs of different submitters'' curves that
+    declare one framework build and the official dataset hash on Tray A lie at most 1.21$\times$ apart at matched E2E interactivity,
     less than the smallest matched gain of any later curve, 1.24$\times$. Those pairs run on a different platform, and one
-    run per point cannot measure run-to
+    run per point cannot measure run-to-run '
   numbers:
   - printed: '2'
     macro: soft-control-pairs
@@ -40580,10 +40468,10 @@ claims:
 - id: sec5b_findings:p12
   file: sections/sec5b_findings.tex
   line: 59
-  text: Disaggregation is itself a per-point choice. Sub-A's 24-accelerator HBM4 DeepSeek-V4.1-Flash deployment of Section~
+  text: Disaggregation is itself a per-point choice. Sub-A's 24-accelerator Tray B DeepSeek-V4.1-Flash deployment of Section~
     runs separate prefill and decode workers at its first 9 points and serves from 6 aggregated engines of 4 accelerators
-    at concurrency 18{,}432. The steps need not be monotone, and on 4 curves, including Sub-A's HBM4 Kimi K3 curve, a worker
-    layout returns after a different one. A confi
+    at concurrency 18{,}432. The steps need not be monotone, and on 4 curves, including Sub-A's Tray B Kimi K3 curve, a worker
+    layout returns after a different one. A c
   numbers:
   - printed: '24'
     macro: wp-large-acc
@@ -41227,8 +41115,8 @@ claims:
   line: 29
   text: 'The evidence is concentrated. Across v1.0, 16 of the 21 curves run on one accelerator vendor, and all three platform
     pairs come from Sub-A. Each point is one run with a configuration and dataset the submitter declares, and 17 of the 18
-    multi-turn curves carry the official dataset hash. On the HBM3e platform, the three pairs of different submitters'' curves
-    that share a declared dataset lie at most '
+    multi-turn curves carry the official dataset hash. On Tray A, the three pairs of different submitters'' curves that share
+    a declared dataset lie at most 1.17, 1.21, '
   numbers:
   - printed: '16'
     macro: top-vendor-curves

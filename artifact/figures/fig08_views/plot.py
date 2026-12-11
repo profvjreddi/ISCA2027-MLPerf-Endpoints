@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Section V figure (figure*, three panels).
+"""Section V figure (figure*, two panels).
 
 (a) Throughput per provisioned kilowatt against E2E interactivity, DeepSeek-V4.1-Flash, log axes. Each curve is
     drawn as its step frontier: at every E2E interactivity x*, the best throughput per point kW among the curve's
@@ -7,9 +7,7 @@
     ratio at the two fastest.
 (b) The same curves against a bound on TTFT P90: at every bound b, the best throughput per point kW among the
     curve's points with TTFT P90 at or below b. Arrows give the worked pair's ratio at 0.2 s and 1 s.
-(c) Sub-A HBM4 over HBM3e throughput at each preset E2E interactivity target both curves reach, one line per
-    model, interpolated (gen_pairs R_interp, open diamonds) and read from the step frontiers (R_step, filled
-    dots), with the band of peak ratios.
+Platforms carry their paper labels (endpoints display_names paper_label, e.g. Tray B), not memory types.
 Reads only artifact/analyses/views/results.json (points, curves, worked_pair, worked_pair_ttft),
 artifact/analyses/interactivity/results.json (targets_tok_s_user, gen_pairs) and endpoints display_names.
 Computes nothing new except the drawing of each step frontier. The script asserts that the legends sit above the
@@ -101,10 +99,9 @@ def log_ticks(ax, axis, ticks, formatter):
 
 def draw():
     fig = plt.figure(figsize=(7.0, 2.55))
-    W, B, H = 0.255, 0.155, 0.59
+    W, B, H = 0.43, 0.155, 0.59
     axa = fig.add_axes([0.065, B, W, H])
     axb = fig.add_axes([0.065 + W + 0.035, B, W, H], sharey=axa)
-    axc = fig.add_axes([0.065 + 2 * W + 0.115, B, 0.98 - (0.065 + 2 * W + 0.115), H])
     for ax in (axa, axb):
         S.style_axes(ax, grid_axis="y")
         ax.set_xscale("log")
@@ -181,58 +178,25 @@ def draw():
     for ax in (axa, axb):
         ax.tick_params(labelsize=S.FONT_TICK, colors=S.MUTED)
 
-    # ---- (c) Sub-A HBM4 over HBM3e at preset targets
-    S.style_axes(axc, grid_axis="y")
-    axc.set_xscale("log")
-    cols = dict(zip(GEN_ORDER, (S.TEAL, S.INK, S.SLATE)))
-    dashes = dict(zip(GEN_ORDER, ("-", "-", (0, (3, 1.5)))))
-    peaks = []
-    for g in GEN_ORDER:
-        v = GP[g]
-        ti = [(float(t), r) for t, r in v["R_interp"].items() if r is not None]
-        ts_ = [(float(t), r) for t, r in v["R_step"].items() if r is not None]
-        axc.plot([t for t, _ in ti], [r for _, r in ti], color=cols[g], lw=1.2, ls=dashes[g], marker="D", ms=4, mfc=S.WHITE,
-                 mec=cols[g], mew=0.9, zorder=4)
-        axc.plot([t for t, _ in ts_], [r for _, r in ts_], ls="none", marker="o", ms=3.4, color=cols[g], zorder=5)
-        peaks.append(v["peak_ratio"])
-    axc.axhspan(min(peaks), max(peaks), color="#D5DCE4", zorder=1, lw=0)
-    axc.axhline(1, color=S.CONTEXT, lw=S.LW_REF, zorder=1)
-    S.halo_text(axc, 19, max(peaks) * 1.02, "ratio of peaks", fontsize=S.FONT_TICK, color=S.MUTED, ha="left",
-                va="bottom", zorder=3)
-    axc.set_xlim(17, 260)
-    axc.set_ylim(0.6, 5.6)
-    log_ticks(axc, "x", [t for t in TGT if t >= 25], lambda v, _: "%g" % v)
-    axc.yaxis.set_major_locator(FixedLocator([1, 2, 3, 4, 5]))
-    axc.yaxis.set_major_formatter(FuncFormatter(lambda v, _: "%g$\\times$" % v))
-    axc.tick_params(labelsize=S.FONT_TICK, colors=S.MUTED)
-    axc.set_xlabel("E2E interactivity target (tok/s per user)", fontsize=S.FONT_AXIS_LABEL, color=S.INK)
-    axc.set_ylabel("HBM4 / HBM3e throughput", fontsize=S.FONT_AXIS_LABEL, color=S.INK)
-
     # ---- headers and legends
     S.add_panel_header(fig, axa, "a", "E2E interactivity")
     S.add_panel_header(fig, axb, "b", "Time to first token")
-    S.add_panel_header(fig, axc, "c", "Sub-A HBM4 over HBM3e")
+    _cls = EPR["display_names"]["value"]["accelerator_classes"]
+    wp_label = next(v["paper_label"] for v in _cls.values() if v["short"].startswith("HBM4"))  # the worked pair's platform
     n_srv = sum(c["form"] == "server" for c in CURVES)
     n_tr = sum(c["form"] == "tray" for c in CURVES) - 2
-    h = [Line2D([], [], color=S.VERMILION, lw=S.LW_DATA, marker="o", ms=3, label="Sub-A HBM4, %d acc." % WP["large_accelerators"]),
-         Line2D([], [], color=S.BLUE, lw=S.LW_DATA, marker="o", ms=3, label="Sub-A HBM4, %d acc." % WP["small_accelerators"]),
+    h = [Line2D([], [], color=S.VERMILION, lw=S.LW_DATA, marker="o", ms=3, label="Sub-A %s, %d acc." % (wp_label, WP["large_accelerators"])),
+         Line2D([], [], color=S.BLUE, lw=S.LW_DATA, marker="o", ms=3, label="Sub-A %s, %d acc." % (wp_label, WP["small_accelerators"])),
          Line2D([], [], color=S.CONTEXT, lw=0.9, label="%d other trays, 4 acc." % n_tr),
          Line2D([], [], color=S.CONTEXT, lw=0.9, ls="--", label="%d servers, 8 acc." % n_srv)]
-    leg1 = fig.legend(handles=h, loc="upper left", bbox_to_anchor=(0.06, 1.0), ncol=2, frameon=False,
+    leg1 = fig.legend(handles=h, loc="upper left", bbox_to_anchor=(0.06, 1.0), ncol=4, frameon=False,
                       fontsize=S.FONT_LABEL, handlelength=1.8, columnspacing=1.2, handletextpad=0.5, labelspacing=0.2)
-    hc = [Line2D([], [], color=cols[g], lw=1.2, ls=dashes[g], label=GEN_MODEL[g]) for g in GEN_ORDER[::-1]]
-    hc += [Line2D([], [], color=S.MUTED, lw=1.2, marker="D", ms=4, mfc=S.WHITE, mec=S.MUTED, label="interpolated"),
-           Line2D([], [], color=S.MUTED, lw=0, marker="o", ms=3.6, label="step")]
-    leg2 = fig.legend(handles=hc, loc="upper right", bbox_to_anchor=(0.995, 1.0), ncol=2, frameon=False,
-                      fontsize=S.FONT_LABEL, handlelength=1.4, columnspacing=0.8, handletextpad=0.4,
-                      labelspacing=0.2)
     fig.canvas.draw()
     rd = fig.canvas.get_renderer()
-    top = max(ax.get_window_extent().y1 for ax in (axa, axb, axc))
-    for lg in (leg1, leg2):
+    top = max(ax.get_window_extent().y1 for ax in (axa, axb))
+    for lg in (leg1,):
         lb = lg.get_window_extent(rd)
         assert lb.x0 >= 0 and lb.x1 <= fig.bbox.width and lb.y0 >= top, "legend overlaps the axes"
-    assert leg1.get_window_extent(rd).x1 < leg2.get_window_extent(rd).x0, "legends overlap"
     for ext in ("pdf", "png"):
         fig.savefig(os.path.join(HERE, "fig_views.%s" % ext), dpi=200)
     plt.close(fig)

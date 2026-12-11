@@ -5,11 +5,11 @@ records:
 - paper_label: fig:endpoints-config
   script:
     path: artifact/figures/fig09_config_load/plot.py
-    sha256: 84ad573e4c2d876ded0dd20fe9be7900f57465db473fecd31955dd4b2c2105a7
+    sha256: e28c6ed587ac805bec56941b2633129f48ec713cd88b981cbdcf9a205f7456e6
   command: cd artifact/figures/fig09_config_load && python3 plot.py
-  generated_utc: '2026-12-11T01:59:13+00:00'
+  generated_utc: '2026-12-11T02:07:29+00:00'
   git:
-    commit: a4084a89b5398e73bc06f0da415f911276e87dfa
+    commit: 342368e1cec42d09b924b4025ea5cc27b8f530a4
     dirty: true
   python: 3.14.3
   packages:
@@ -28,6 +28,11 @@ records:
     - example_curve
     - example_deployments
     - example_points
+  - unit: endpoints
+    path: artifact/analyses/endpoints/results.json
+    sha256: 459c621c74756a12aa141a4a7a9537607d597e3e2d8aeb52b67cde6a43bd7be0
+    keys_read:
+    - display_names
   analysis_units:
   - unit: config_load
     via: script reads artifact/analyses/config_load/results.json
@@ -14130,7 +14135,9 @@ records:
     - endpoints
   outputs:
   - path: artifact/figures/fig09_config_load/fig_config.pdf
-    sha256: a8bf716ed6b1270a4985d7764325dd80085ed2ce69a7b8a9b8b39f265001e771
+    sha256: 33de63d90fde2b3e6c78f4cecdbc59dc5019ba86bfeaf23e17d9606103e6eddc
   - path: artifact/figures/fig09_config_load/fig_config.png
-    sha256: 9fabeca69f53c5347eab6aeb2ae8ec53a010ac4452e3be3bde50295596b2f75d
-  drift: []
+    sha256: 349a73ff8451980cca26caeb4a148a3c4251af1b946b3106c9f4354b14a1df38
+  drift:
+  - artifact/analyses/endpoints/results.json sha256 459c621c74756a12aa141a4a7a9537607d597e3e2d8aeb52b67cde6a43bd7be0 differs
+    from its ledger f50e0741727890ffff2a792e82c30d757c9fd221e769f65b9b55feb1b07b790d (rerun reproduce.sh)
