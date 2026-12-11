@@ -1,22 +1,388 @@
 {
  "manifest": {
   "script": "artifact/analyses/views/analysis.py",
-  "script_sha256": "6f31b6e6515c741523713e5547b2d3ddb7b8d65157fd81ba73d78eeb91aa9949",
+  "script_sha256": "eb6d4bf61e761b30d1343646b41f2e6c18fc2d1df49216d5a51524087a98dc94",
   "command": "python3 analysis.py",
-  "run_utc": "2026-12-10T23:40:34+00:00",
+  "run_utc": "2026-12-11T00:03:31+00:00",
   "python": "3.14.3",
   "inputs": {
-   "artifact/analyses/endpoints/results.json": "187ae907888470a821b54c6bafc50063acf9d109e57e0bbc67c08c9bd45d1ea5",
-   "artifact/analyses/interactivity/results.json": "ae8d79caa628f8fb4cd473548d95fc4890a36abeb87203452876224f8df9c09f"
+   "artifact/analyses/endpoints/results.json": "17f5535274d8d8ac0eccdba3ee2687580298922dc55ca52cbec8875003ef915f",
+   "artifact/analyses/interactivity/results.json": "aaca4db54906fa3fabeda07cde6954c9e9d40e99a9cb789d9368da5613910f4d"
   },
-  "raw_files": 510,
-  "raw_files_sha256_digest": "30b1e19f0f9e838268ddecfa559553a200757ade87c41406b60d309e9bae06ae"
+  "raw_files": 591,
+  "raw_files_sha256_digest": "fded34bcbbd12aed9b228f97bfcc4e3f221590a0c915aae75507e5f508c2183c"
  },
  "results": {
+  "curves_single_turn": {
+   "value": [
+    {
+     "id": "Sub-C | DeepSeek-R1 | HBM3e tray | 72 acc | 11-C0",
+     "multi": false,
+     "sub": "Sub-C",
+     "model": "DeepSeek-R1",
+     "cls": "HBM3e tray",
+     "form": "tray",
+     "cpu": false,
+     "accelerators": 72,
+     "trays": 18,
+     "rated_kw": 151.82,
+     "rating_path": "component sum, default TDPs",
+     "cohort": "11-C0",
+     "serving_framework": [
+      "TensorRT-LLM 1.3.0rc14 (disaggregated prefill/decode)"
+     ],
+     "precision": [
+      "NVFP4"
+     ]
+    },
+    {
+     "id": "Sub-C | GPT-OSS-120B | HBM3e tray | 72 acc | 11-C0",
+     "multi": false,
+     "sub": "Sub-C",
+     "model": "GPT-OSS-120B",
+     "cls": "HBM3e tray",
+     "form": "tray",
+     "cpu": false,
+     "accelerators": 72,
+     "trays": 18,
+     "rated_kw": 151.82,
+     "rating_path": "component sum, default TDPs",
+     "cohort": "11-C0",
+     "serving_framework": [
+      "TensorRT-LLM 1.3.0rc14 (disaggregated prefill/decode)"
+     ],
+     "precision": [
+      "MXFP4"
+     ]
+    },
+    {
+     "id": "Sub-F | GPT-OSS-120B | HBM3 server | 8 acc | 12-C0",
+     "multi": false,
+     "sub": "Sub-F",
+     "model": "GPT-OSS-120B",
+     "cls": "HBM3 server",
+     "form": "server",
+     "cpu": false,
+     "accelerators": 8,
+     "trays": 1,
+     "rated_kw": 10.05,
+     "rating_path": "component sum, mixed cited/default TDPs",
+     "cohort": "12-C0",
+     "serving_framework": [
+      "vLLM 0.31.0 (image vllm/vllm-openai-rocm@sha256:749f6f3f944f12af49966ac523c1f8573e4b229594b541954bd5f879b4496b1f)"
+     ],
+     "precision": [
+      "FP8"
+     ]
+    }
+   ],
+   "kind": "metadata",
+   "N": 3,
+   "filter": "v1.0 curves whose table2_rows workload is single-turn"
+  },
+  "points_single_turn": {
+   "value": {
+    "Sub-C | DeepSeek-R1 | HBM3e tray | 72 acc | 11-C0": [
+     {
+      "conc": 32,
+      "x": 214.27359696322506,
+      "tps": 6794.4980396475385,
+      "offline": false,
+      "trays_engaged": 18,
+      "acc_engaged": 72,
+      "point_kw": 151.82,
+      "tps_per_kw": 44.753642732495976,
+      "ttft_p90_s": 0.360422168
+     },
+     {
+      "conc": 48,
+      "x": 217.66241342114668,
+      "tps": 10334.770840349049,
+      "offline": false,
+      "trays_engaged": 18,
+      "acc_engaged": 72,
+      "point_kw": 151.82,
+      "tps_per_kw": 68.07252562474673,
+      "ttft_p90_s": 0.323986195
+     },
+     {
+      "conc": 64,
+      "x": 214.98172887358044,
+      "tps": 13605.453542051418,
+      "offline": false,
+      "trays_engaged": 18,
+      "acc_engaged": 72,
+      "point_kw": 151.82,
+      "tps_per_kw": 89.61568661606783,
+      "ttft_p90_s": 0.355210338
+     },
+     {
+      "conc": 128,
+      "x": 215.18707981160483,
+      "tps": 27256.034427098006,
+      "offline": false,
+      "trays_engaged": 18,
+      "acc_engaged": 72,
+      "point_kw": 151.82,
+      "tps_per_kw": 179.52861564417077,
+      "ttft_p90_s": 0.358181531
+     },
+     {
+      "conc": 256,
+      "x": 185.84865874938404,
+      "tps": 45933.106493163,
+      "offline": false,
+      "trays_engaged": 18,
+      "acc_engaged": 72,
+      "point_kw": 151.82,
+      "tps_per_kw": 302.54977271217894,
+      "ttft_p90_s": 1.61386326
+     },
+     {
+      "conc": 512,
+      "x": 164.93323088883028,
+      "tps": 82685.74975742966,
+      "offline": false,
+      "trays_engaged": 18,
+      "acc_engaged": 72,
+      "point_kw": 151.82,
+      "tps_per_kw": 544.6301525321411,
+      "ttft_p90_s": 0.355336541
+     },
+     {
+      "conc": 1024,
+      "x": 132.20287658600327,
+      "tps": 131440.43148407227,
+      "offline": false,
+      "trays_engaged": 18,
+      "acc_engaged": 72,
+      "point_kw": 151.82,
+      "tps_per_kw": 865.7649287582154,
+      "ttft_p90_s": 0.366815159
+     },
+     {
+      "conc": 2048,
+      "x": 99.8812652706711,
+      "tps": 198873.02323058437,
+      "offline": false,
+      "trays_engaged": 18,
+      "acc_engaged": 72,
+      "point_kw": 151.82,
+      "tps_per_kw": 1309.9263814423948,
+      "ttft_p90_s": 1.021826351
+     },
+     {
+      "conc": 4096,
+      "x": 78.3178520716602,
+      "tps": 308595.02943421336,
+      "offline": false,
+      "trays_engaged": 18,
+      "acc_engaged": 72,
+      "point_kw": 151.82,
+      "tps_per_kw": 2032.6375275603568,
+      "ttft_p90_s": 2.04646277
+     },
+     {
+      "conc": 8192,
+      "x": 51.710261075107574,
+      "tps": 395546.7426831631,
+      "offline": false,
+      "trays_engaged": 18,
+      "acc_engaged": 72,
+      "point_kw": 151.82,
+      "tps_per_kw": 2605.3665043022206,
+      "ttft_p90_s": 3.429249792
+     }
+    ],
+    "Sub-C | GPT-OSS-120B | HBM3e tray | 72 acc | 11-C0": [
+     {
+      "conc": 17,
+      "x": 394.8121335368417,
+      "tps": 6700.869027952998,
+      "offline": false,
+      "trays_engaged": 18,
+      "acc_engaged": 72,
+      "point_kw": 151.82,
+      "tps_per_kw": 44.13693207715056,
+      "ttft_p90_s": 0.089656826
+     },
+     {
+      "conc": 35,
+      "x": 364.8852255507406,
+      "tps": 12762.317046081362,
+      "offline": false,
+      "trays_engaged": 18,
+      "acc_engaged": 72,
+      "point_kw": 151.82,
+      "tps_per_kw": 84.06215943934502,
+      "ttft_p90_s": 0.08773524
+     },
+     {
+      "conc": 70,
+      "x": 331.9951654756621,
+      "tps": 23201.668863357765,
+      "offline": false,
+      "trays_engaged": 18,
+      "acc_engaged": 72,
+      "point_kw": 151.82,
+      "tps_per_kw": 152.82353354866135,
+      "ttft_p90_s": 0.102161452
+     },
+     {
+      "conc": 140,
+      "x": 295.273981721055,
+      "tps": 41220.60513930307,
+      "offline": false,
+      "trays_engaged": 18,
+      "acc_engaged": 72,
+      "point_kw": 151.82,
+      "tps_per_kw": 271.5097163700637,
+      "ttft_p90_s": 0.147612074
+     },
+     {
+      "conc": 272,
+      "x": 265.01403420678923,
+      "tps": 71891.26039669062,
+      "offline": false,
+      "trays_engaged": 18,
+      "acc_engaged": 72,
+      "point_kw": 151.82,
+      "tps_per_kw": 473.5295771090148,
+      "ttft_p90_s": 0.610886232
+     },
+     {
+      "conc": 1024,
+      "x": 188.68545984687918,
+      "tps": 192483.83210740148,
+      "offline": false,
+      "trays_engaged": 18,
+      "acc_engaged": 72,
+      "point_kw": 151.82,
+      "tps_per_kw": 1267.8423930141055,
+      "ttft_p90_s": 0.705927321
+     },
+     {
+      "conc": 3840,
+      "x": 116.85466660512091,
+      "tps": 445733.12027790776,
+      "offline": false,
+      "trays_engaged": 18,
+      "acc_engaged": 72,
+      "point_kw": 151.82,
+      "tps_per_kw": 2935.931499656882,
+      "ttft_p90_s": 0.849750484
+     },
+     {
+      "conc": 22528,
+      "x": 42.45827325787818,
+      "tps": 948368.8528692789,
+      "offline": false,
+      "trays_engaged": 18,
+      "acc_engaged": 72,
+      "point_kw": 151.82,
+      "tps_per_kw": 6246.66613667026,
+      "ttft_p90_s": 0.509022622
+     }
+    ],
+    "Sub-F | GPT-OSS-120B | HBM3 server | 8 acc | 12-C0": [
+     {
+      "conc": 32,
+      "x": 125.87901199503418,
+      "tps": 4026.4487226365773,
+      "offline": false,
+      "trays_engaged": 1,
+      "acc_engaged": 8,
+      "point_kw": 10.05,
+      "tps_per_kw": 400.641663943938,
+      "ttft_p90_s": 0.133082754
+     },
+     {
+      "conc": 48,
+      "x": 100.73186254723572,
+      "tps": 4832.219043461099,
+      "offline": false,
+      "trays_engaged": 1,
+      "acc_engaged": 8,
+      "point_kw": 10.05,
+      "tps_per_kw": 480.81781526976107,
+      "ttft_p90_s": 0.219599535
+     },
+     {
+      "conc": 128,
+      "x": 63.85961333942758,
+      "tps": 8158.551236583089,
+      "offline": false,
+      "trays_engaged": 1,
+      "acc_engaged": 8,
+      "point_kw": 10.05,
+      "tps_per_kw": 811.7961429435909,
+      "ttft_p90_s": 0.231099285
+     },
+     {
+      "conc": 256,
+      "x": 45.24314177226903,
+      "tps": 11553.062890076066,
+      "offline": false,
+      "trays_engaged": 1,
+      "acc_engaged": 8,
+      "point_kw": 10.05,
+      "tps_per_kw": 1149.5584965249816,
+      "ttft_p90_s": 0.243980972
+     },
+     {
+      "conc": 1024,
+      "x": 22.25682851541219,
+      "tps": 22543.6178264839,
+      "offline": false,
+      "trays_engaged": 1,
+      "acc_engaged": 8,
+      "point_kw": 10.05,
+      "tps_per_kw": 2243.1460523864575,
+      "ttft_p90_s": 0.297822356
+     },
+     {
+      "conc": 2048,
+      "x": 14.246721305421488,
+      "tps": 28690.802733065168,
+      "offline": false,
+      "trays_engaged": 1,
+      "acc_engaged": 8,
+      "point_kw": 10.05,
+      "tps_per_kw": 2854.8062420960364,
+      "ttft_p90_s": 0.373492009
+     },
+     {
+      "conc": 4096,
+      "x": 9.202888100957228,
+      "tps": 36723.90460033538,
+      "offline": false,
+      "trays_engaged": 1,
+      "acc_engaged": 8,
+      "point_kw": 10.05,
+      "tps_per_kw": 3654.1198607298884,
+      "ttft_p90_s": 11.851077045
+     },
+     {
+      "conc": 6396,
+      "x": 1.7094463821510646,
+      "tps": 36354.35634619538,
+      "offline": true,
+      "trays_engaged": 1,
+      "acc_engaged": 8,
+      "point_kw": 10.05,
+      "tps_per_kw": 3617.3488901686947,
+      "ttft_p90_s": 1260.278806557
+     }
+    ]
+   },
+   "kind": "measured",
+   "note": "offline = load_pattern max_throughput (the dedicated Offline run); TTFT does not apply to it (rules)"
+  },
   "curves": {
    "value": [
     {
      "id": "Sub-A | DeepSeek-V4.1-Flash | HBM3e tray | 4 acc | 11-C0",
+     "multi": true,
      "sub": "Sub-A",
      "model": "DeepSeek-V4.1-Flash",
      "cls": "HBM3e tray",
@@ -36,6 +402,7 @@
     },
     {
      "id": "Sub-A | Kimi K3 | HBM3e tray | 48 acc | 11-C0",
+     "multi": true,
      "sub": "Sub-A",
      "model": "Kimi K3",
      "cls": "HBM3e tray",
@@ -55,6 +422,7 @@
     },
     {
      "id": "Sub-A | Kimi K3 | HBM4 tray | 48 acc | 11-C0",
+     "multi": true,
      "sub": "Sub-A",
      "model": "Kimi K3",
      "cls": "HBM4 tray",
@@ -74,6 +442,7 @@
     },
     {
      "id": "Sub-A | Qwen3.6-35B-A3B | HBM3e tray | 4 acc | 11-C0",
+     "multi": true,
      "sub": "Sub-A",
      "model": "Qwen3.6-35B-A3B",
      "cls": "HBM3e tray",
@@ -93,6 +462,7 @@
     },
     {
      "id": "Sub-A | DeepSeek-V4.1-Flash | HBM4 tray | 4 acc | 11-C1",
+     "multi": true,
      "sub": "Sub-A",
      "model": "DeepSeek-V4.1-Flash",
      "cls": "HBM4 tray",
@@ -112,6 +482,7 @@
     },
     {
      "id": "Sub-A | Qwen3.6-35B-A3B | HBM4 tray | 4 acc | 11-C1",
+     "multi": true,
      "sub": "Sub-A",
      "model": "Qwen3.6-35B-A3B",
      "cls": "HBM4 tray",
@@ -131,6 +502,7 @@
     },
     {
      "id": "Sub-A | DeepSeek-V4.1-Flash | HBM4 tray | 24 acc | 12-C0",
+     "multi": true,
      "sub": "Sub-A",
      "model": "DeepSeek-V4.1-Flash",
      "cls": "HBM4 tray",
@@ -150,6 +522,7 @@
     },
     {
      "id": "Sub-B | DeepSeek-V4.1-Flash | HBM3e server | 8 acc | 11-C1",
+     "multi": true,
      "sub": "Sub-B",
      "model": "DeepSeek-V4.1-Flash",
      "cls": "HBM3e server",
@@ -169,6 +542,7 @@
     },
     {
      "id": "Sub-B | DeepSeek-V4.1-Flash | HBM3e server | 8 acc | 12-C0 | pkg 1.0.1-1",
+     "multi": true,
      "sub": "Sub-B",
      "model": "DeepSeek-V4.1-Flash",
      "cls": "HBM3e server",
@@ -188,6 +562,7 @@
     },
     {
      "id": "Sub-B | DeepSeek-V4.1-Flash | HBM3e server | 8 acc | 12-C0 | pkg 1.0.1-2",
+     "multi": true,
      "sub": "Sub-B",
      "model": "DeepSeek-V4.1-Flash",
      "cls": "HBM3e server",
@@ -207,6 +582,7 @@
     },
     {
      "id": "Sub-B | DeepSeek-V4.1-Flash | HBM3 server | 8 acc | 12-C0 | pkg 1.0.0-2",
+     "multi": true,
      "sub": "Sub-B",
      "model": "DeepSeek-V4.1-Flash",
      "cls": "HBM3 server",
@@ -226,6 +602,7 @@
     },
     {
      "id": "Sub-B | DeepSeek-V4.1-Flash | HBM3 server | 8 acc | 12-C0 | pkg 1.0.0-3",
+     "multi": true,
      "sub": "Sub-B",
      "model": "DeepSeek-V4.1-Flash",
      "cls": "HBM3 server",
@@ -245,6 +622,7 @@
     },
     {
      "id": "Sub-B | DeepSeek-V4.1-Flash | HBM3 server | 8 acc | 12-C0 | pkg 1.0.0-4",
+     "multi": true,
      "sub": "Sub-B",
      "model": "DeepSeek-V4.1-Flash",
      "cls": "HBM3 server",
@@ -264,6 +642,7 @@
     },
     {
      "id": "Sub-C | DeepSeek-V4.1-Flash | HBM3e tray | 4 acc | 11-C0",
+     "multi": true,
      "sub": "Sub-C",
      "model": "DeepSeek-V4.1-Flash",
      "cls": "HBM3e tray",
@@ -283,6 +662,7 @@
     },
     {
      "id": "Sub-C | Kimi K3 | HBM3e tray | 32 acc | 11-C0",
+     "multi": true,
      "sub": "Sub-C",
      "model": "Kimi K3",
      "cls": "HBM3e tray",
@@ -302,6 +682,7 @@
     },
     {
      "id": "Sub-C | Qwen3.6-35B-A3B | HBM3e tray | 4 acc | 11-C0",
+     "multi": true,
      "sub": "Sub-C",
      "model": "Qwen3.6-35B-A3B",
      "cls": "HBM3e tray",
@@ -321,6 +702,7 @@
     },
     {
      "id": "Sub-D | Qwen3.6-35B-A3B | CPU server | 0 acc | 11-C0",
+     "multi": true,
      "sub": "Sub-D",
      "model": "Qwen3.6-35B-A3B",
      "cls": "CPU server",
@@ -340,6 +722,7 @@
     },
     {
      "id": "Sub-E | Kimi K3 | HBM3e tray | 48 acc | 11-C1",
+     "multi": true,
      "sub": "Sub-E",
      "model": "Kimi K3",
      "cls": "HBM3e tray",
@@ -379,6 +762,7 @@
       "conc": 16,
       "x": 288.65097492202784,
       "tps": 3054.011337863175,
+      "offline": false,
       "trays_engaged": 1,
       "acc_engaged": 4,
       "point_kw": 7.5,
@@ -389,6 +773,7 @@
       "conc": 24,
       "x": 252.13342729370243,
       "tps": 4150.086485672947,
+      "offline": false,
       "trays_engaged": 1,
       "acc_engaged": 4,
       "point_kw": 7.5,
@@ -399,6 +784,7 @@
       "conc": 32,
       "x": 230.2678323048451,
       "tps": 5184.278605636482,
+      "offline": false,
       "trays_engaged": 1,
       "acc_engaged": 4,
       "point_kw": 7.5,
@@ -409,6 +795,7 @@
       "conc": 64,
       "x": 185.1324214769648,
       "tps": 8895.413205525023,
+      "offline": false,
       "trays_engaged": 1,
       "acc_engaged": 4,
       "point_kw": 7.5,
@@ -419,6 +806,7 @@
       "conc": 128,
       "x": 141.99000333119568,
       "tps": 14287.05310225479,
+      "offline": false,
       "trays_engaged": 1,
       "acc_engaged": 4,
       "point_kw": 7.5,
@@ -429,6 +817,7 @@
       "conc": 256,
       "x": 104.53360654472078,
       "tps": 22093.753880185293,
+      "offline": false,
       "trays_engaged": 1,
       "acc_engaged": 4,
       "point_kw": 7.5,
@@ -439,6 +828,7 @@
       "conc": 512,
       "x": 80.19881785570044,
       "tps": 35185.21502258303,
+      "offline": false,
       "trays_engaged": 1,
       "acc_engaged": 4,
       "point_kw": 7.5,
@@ -449,6 +839,7 @@
       "conc": 1024,
       "x": 56.65404826434499,
       "tps": 49701.775771188506,
+      "offline": false,
       "trays_engaged": 1,
       "acc_engaged": 4,
       "point_kw": 7.5,
@@ -459,6 +850,7 @@
       "conc": 2048,
       "x": 30.65613348827022,
       "tps": 55137.763920765196,
+      "offline": false,
       "trays_engaged": 1,
       "acc_engaged": 4,
       "point_kw": 7.5,
@@ -471,6 +863,7 @@
       "conc": 12,
       "x": 113.39601181774977,
       "tps": 975.1285167988375,
+      "offline": false,
       "trays_engaged": 12,
       "acc_engaged": 48,
       "point_kw": 90.0,
@@ -481,6 +874,7 @@
       "conc": 13,
       "x": 97.30200173154894,
       "tps": 945.1659685952743,
+      "offline": false,
       "trays_engaged": 8,
       "acc_engaged": 32,
       "point_kw": 60.0,
@@ -491,6 +885,7 @@
       "conc": 16,
       "x": 87.55657442671296,
       "tps": 1068.567594289232,
+      "offline": false,
       "trays_engaged": 8,
       "acc_engaged": 32,
       "point_kw": 60.0,
@@ -501,6 +896,7 @@
       "conc": 24,
       "x": 75.61991748600185,
       "tps": 1413.7720358213255,
+      "offline": false,
       "trays_engaged": 8,
       "acc_engaged": 32,
       "point_kw": 60.0,
@@ -511,6 +907,7 @@
       "conc": 32,
       "x": 68.15930022901485,
       "tps": 1720.2223851193462,
+      "offline": false,
       "trays_engaged": 8,
       "acc_engaged": 32,
       "point_kw": 60.0,
@@ -521,6 +918,7 @@
       "conc": 48,
       "x": 56.159480833969894,
       "tps": 2210.380231149855,
+      "offline": false,
       "trays_engaged": 8,
       "acc_engaged": 32,
       "point_kw": 60.0,
@@ -531,6 +929,7 @@
       "conc": 64,
       "x": 49.16452578212127,
       "tps": 2650.4327638275417,
+      "offline": false,
       "trays_engaged": 8,
       "acc_engaged": 32,
       "point_kw": 60.0,
@@ -541,6 +940,7 @@
       "conc": 80,
       "x": 44.72868872009769,
       "tps": 3030.263053542232,
+      "offline": false,
       "trays_engaged": 8,
       "acc_engaged": 32,
       "point_kw": 60.0,
@@ -551,6 +951,7 @@
       "conc": 192,
       "x": 35.40316330056184,
       "tps": 5897.106181788443,
+      "offline": false,
       "trays_engaged": 12,
       "acc_engaged": 48,
       "point_kw": 90.0,
@@ -561,6 +962,7 @@
       "conc": 288,
       "x": 29.52499294014001,
       "tps": 7514.6848663066,
+      "offline": false,
       "trays_engaged": 12,
       "acc_engaged": 48,
       "point_kw": 90.0,
@@ -571,6 +973,7 @@
       "conc": 384,
       "x": 26.638114334038764,
       "tps": 8938.266816786894,
+      "offline": false,
       "trays_engaged": 12,
       "acc_engaged": 48,
       "point_kw": 90.0,
@@ -581,6 +984,7 @@
       "conc": 448,
       "x": 24.724635486681667,
       "tps": 9567.672516712268,
+      "offline": false,
       "trays_engaged": 8,
       "acc_engaged": 32,
       "point_kw": 60.0,
@@ -591,6 +995,7 @@
       "conc": 512,
       "x": 23.888922713815298,
       "tps": 10614.304299394631,
+      "offline": false,
       "trays_engaged": 8,
       "acc_engaged": 32,
       "point_kw": 60.0,
@@ -601,6 +1006,7 @@
       "conc": 576,
       "x": 22.443994626201427,
       "tps": 11179.722238501985,
+      "offline": false,
       "trays_engaged": 8,
       "acc_engaged": 32,
       "point_kw": 60.0,
@@ -611,6 +1017,7 @@
       "conc": 640,
       "x": 22.236838655300105,
       "tps": 12091.203410591399,
+      "offline": false,
       "trays_engaged": 8,
       "acc_engaged": 32,
       "point_kw": 60.0,
@@ -621,6 +1028,7 @@
       "conc": 1024,
       "x": 16.815957487630858,
       "tps": 13905.782738109272,
+      "offline": false,
       "trays_engaged": 8,
       "acc_engaged": 32,
       "point_kw": 60.0,
@@ -633,6 +1041,7 @@
       "conc": 15,
       "x": 164.19564861243737,
       "tps": 1564.2610302714024,
+      "offline": false,
       "trays_engaged": 12,
       "acc_engaged": 48,
       "point_kw": 151.33,
@@ -643,6 +1052,7 @@
       "conc": 18,
       "x": 143.56453331685125,
       "tps": 1718.921565690757,
+      "offline": false,
       "trays_engaged": 8,
       "acc_engaged": 32,
       "point_kw": 100.88666666666667,
@@ -653,6 +1063,7 @@
       "conc": 40,
       "x": 131.86125341961878,
       "tps": 3589.5204067568843,
+      "offline": false,
       "trays_engaged": 12,
       "acc_engaged": 48,
       "point_kw": 151.33,
@@ -663,6 +1074,7 @@
       "conc": 48,
       "x": 103.74991580259079,
       "tps": 3607.4666178999214,
+      "offline": false,
       "trays_engaged": 8,
       "acc_engaged": 32,
       "point_kw": 100.88666666666667,
@@ -673,6 +1085,7 @@
       "conc": 56,
       "x": 112.68048335733648,
       "tps": 4482.63466532978,
+      "offline": false,
       "trays_engaged": 12,
       "acc_engaged": 48,
       "point_kw": 151.33,
@@ -683,6 +1096,7 @@
       "conc": 64,
       "x": 92.6891132939301,
       "tps": 4412.590495028011,
+      "offline": false,
       "trays_engaged": 8,
       "acc_engaged": 32,
       "point_kw": 100.88666666666667,
@@ -693,6 +1107,7 @@
       "conc": 96,
       "x": 76.5579238055018,
       "tps": 5569.614194819815,
+      "offline": false,
       "trays_engaged": 8,
       "acc_engaged": 32,
       "point_kw": 100.88666666666667,
@@ -703,6 +1118,7 @@
       "conc": 192,
       "x": 66.5743565516858,
       "tps": 9939.962546426532,
+      "offline": false,
       "trays_engaged": 12,
       "acc_engaged": 48,
       "point_kw": 151.33,
@@ -713,6 +1129,7 @@
       "conc": 193,
       "x": 61.81015968888802,
       "tps": 9382.886561093937,
+      "offline": false,
       "trays_engaged": 8,
       "acc_engaged": 32,
       "point_kw": 100.88666666666667,
@@ -723,6 +1140,7 @@
       "conc": 256,
       "x": 55.17964613338882,
       "tps": 11259.669687438587,
+      "offline": false,
       "trays_engaged": 8,
       "acc_engaged": 32,
       "point_kw": 100.88666666666667,
@@ -733,6 +1151,7 @@
       "conc": 512,
       "x": 37.98697075441246,
       "tps": 16172.399654510598,
+      "offline": false,
       "trays_engaged": 8,
       "acc_engaged": 32,
       "point_kw": 100.88666666666667,
@@ -743,6 +1162,7 @@
       "conc": 1024,
       "x": 27.102663302935333,
       "tps": 23260.78995870751,
+      "offline": false,
       "trays_engaged": 8,
       "acc_engaged": 32,
       "point_kw": 100.88666666666667,
@@ -753,6 +1173,7 @@
       "conc": 1536,
       "x": 19.655862598238066,
       "tps": 25495.409136966493,
+      "offline": false,
       "trays_engaged": 8,
       "acc_engaged": 32,
       "point_kw": 100.88666666666667,
@@ -765,6 +1186,7 @@
       "conc": 32,
       "x": 555.837720820927,
       "tps": 5357.938213819667,
+      "offline": false,
       "trays_engaged": 1,
       "acc_engaged": 4,
       "point_kw": 7.5,
@@ -775,6 +1197,7 @@
       "conc": 36,
       "x": 531.5644201623252,
       "tps": 5960.429794744283,
+      "offline": false,
       "trays_engaged": 1,
       "acc_engaged": 4,
       "point_kw": 7.5,
@@ -785,6 +1208,7 @@
       "conc": 64,
       "x": 407.7384619520524,
       "tps": 9606.833755307913,
+      "offline": false,
       "trays_engaged": 1,
       "acc_engaged": 4,
       "point_kw": 7.5,
@@ -795,6 +1219,7 @@
       "conc": 128,
       "x": 261.15665684207937,
       "tps": 15813.154431104434,
+      "offline": false,
       "trays_engaged": 1,
       "acc_engaged": 4,
       "point_kw": 7.5,
@@ -805,6 +1230,7 @@
       "conc": 144,
       "x": 238.2986737886513,
       "tps": 17029.234551475744,
+      "offline": false,
       "trays_engaged": 1,
       "acc_engaged": 4,
       "point_kw": 7.5,
@@ -815,6 +1241,7 @@
       "conc": 192,
       "x": 191.97327005266357,
       "tps": 20125.158150580082,
+      "offline": false,
       "trays_engaged": 1,
       "acc_engaged": 4,
       "point_kw": 7.5,
@@ -825,6 +1252,7 @@
       "conc": 256,
       "x": 154.4716118222273,
       "tps": 23467.84876371456,
+      "offline": false,
       "trays_engaged": 1,
       "acc_engaged": 4,
       "point_kw": 7.5,
@@ -835,6 +1263,7 @@
       "conc": 512,
       "x": 86.93449253749291,
       "tps": 31296.572873859404,
+      "offline": false,
       "trays_engaged": 1,
       "acc_engaged": 4,
       "point_kw": 7.5,
@@ -845,6 +1274,7 @@
       "conc": 768,
       "x": 61.002578207981664,
       "tps": 35185.79081446469,
+      "offline": false,
       "trays_engaged": 1,
       "acc_engaged": 4,
       "point_kw": 7.5,
@@ -857,6 +1287,7 @@
       "conc": 16,
       "x": 397.2269201330147,
       "tps": 3741.6306554957755,
+      "offline": false,
       "trays_engaged": 1,
       "acc_engaged": 4,
       "point_kw": 12.61,
@@ -867,6 +1298,7 @@
       "conc": 24,
       "x": 364.6888193635706,
       "tps": 5266.244514075969,
+      "offline": false,
       "trays_engaged": 1,
       "acc_engaged": 4,
       "point_kw": 12.61,
@@ -877,6 +1309,7 @@
       "conc": 32,
       "x": 335.45703698615455,
       "tps": 6643.813808454719,
+      "offline": false,
       "trays_engaged": 1,
       "acc_engaged": 4,
       "point_kw": 12.61,
@@ -887,6 +1320,7 @@
       "conc": 64,
       "x": 279.64792833965834,
       "tps": 12000.272226570705,
+      "offline": false,
       "trays_engaged": 1,
       "acc_engaged": 4,
       "point_kw": 12.61,
@@ -897,6 +1331,7 @@
       "conc": 128,
       "x": 221.29713140898926,
       "tps": 20302.713260176297,
+      "offline": false,
       "trays_engaged": 1,
       "acc_engaged": 4,
       "point_kw": 12.61,
@@ -907,6 +1342,7 @@
       "conc": 256,
       "x": 172.83611721592166,
       "tps": 33555.11460377982,
+      "offline": false,
       "trays_engaged": 1,
       "acc_engaged": 4,
       "point_kw": 12.61,
@@ -917,6 +1353,7 @@
       "conc": 512,
       "x": 132.2112623516208,
       "tps": 53781.8219227318,
+      "offline": false,
       "trays_engaged": 1,
       "acc_engaged": 4,
       "point_kw": 12.61,
@@ -927,6 +1364,7 @@
       "conc": 1024,
       "x": 87.43562868731571,
       "tps": 75011.69654831875,
+      "offline": false,
       "trays_engaged": 1,
       "acc_engaged": 4,
       "point_kw": 12.61,
@@ -937,6 +1375,7 @@
       "conc": 2048,
       "x": 52.863705109829105,
       "tps": 93065.46531959379,
+      "offline": false,
       "trays_engaged": 1,
       "acc_engaged": 4,
       "point_kw": 12.61,
@@ -947,6 +1386,7 @@
       "conc": 3072,
       "x": 38.55530065373129,
       "tps": 103537.01636582222,
+      "offline": false,
       "trays_engaged": 1,
       "acc_engaged": 4,
       "point_kw": 12.61,
@@ -959,6 +1399,7 @@
       "conc": 32,
       "x": 1089.2229703924163,
       "tps": 6278.694669482695,
+      "offline": false,
       "trays_engaged": 1,
       "acc_engaged": 4,
       "point_kw": 12.61,
@@ -969,6 +1410,7 @@
       "conc": 36,
       "x": 1045.9909659325895,
       "tps": 6975.404516898562,
+      "offline": false,
       "trays_engaged": 1,
       "acc_engaged": 4,
       "point_kw": 12.61,
@@ -979,6 +1421,7 @@
       "conc": 64,
       "x": 810.5185641177418,
       "tps": 11803.111660011444,
+      "offline": false,
       "trays_engaged": 1,
       "acc_engaged": 4,
       "point_kw": 12.61,
@@ -989,6 +1432,7 @@
       "conc": 128,
       "x": 591.4135232608552,
       "tps": 21687.594994393512,
+      "offline": false,
       "trays_engaged": 1,
       "acc_engaged": 4,
       "point_kw": 12.61,
@@ -999,6 +1443,7 @@
       "conc": 144,
       "x": 556.338668963672,
       "tps": 24012.376838565782,
+      "offline": false,
       "trays_engaged": 1,
       "acc_engaged": 4,
       "point_kw": 12.61,
@@ -1009,6 +1454,7 @@
       "conc": 192,
       "x": 469.0276143550277,
       "tps": 30115.389622513314,
+      "offline": false,
       "trays_engaged": 1,
       "acc_engaged": 4,
       "point_kw": 12.61,
@@ -1019,6 +1465,7 @@
       "conc": 256,
       "x": 372.57134003466865,
       "tps": 36753.61635175686,
+      "offline": false,
       "trays_engaged": 1,
       "acc_engaged": 4,
       "point_kw": 12.61,
@@ -1029,6 +1476,7 @@
       "conc": 320,
       "x": 312.80121328551127,
       "tps": 42840.90451043041,
+      "offline": false,
       "trays_engaged": 1,
       "acc_engaged": 4,
       "point_kw": 12.61,
@@ -1039,6 +1487,7 @@
       "conc": 384,
       "x": 261.7426283656673,
       "tps": 47245.75559262015,
+      "offline": false,
       "trays_engaged": 1,
       "acc_engaged": 4,
       "point_kw": 12.61,
@@ -1049,6 +1498,7 @@
       "conc": 512,
       "x": 204.476799845634,
       "tps": 55038.515431707085,
+      "offline": false,
       "trays_engaged": 1,
       "acc_engaged": 4,
       "point_kw": 12.61,
@@ -1059,6 +1509,7 @@
       "conc": 1024,
       "x": 89.93132582759016,
       "tps": 64242.680210140694,
+      "offline": false,
       "trays_engaged": 1,
       "acc_engaged": 4,
       "point_kw": 12.61,
@@ -1071,6 +1522,7 @@
       "conc": 16,
       "x": 532.6050616983082,
       "tps": 4392.209613751509,
+      "offline": false,
       "trays_engaged": 5,
       "acc_engaged": 20,
       "point_kw": 63.05833333333334,
@@ -1081,6 +1533,7 @@
       "conc": 32,
       "x": 509.70994510774057,
       "tps": 8639.944171727855,
+      "offline": false,
       "trays_engaged": 5,
       "acc_engaged": 20,
       "point_kw": 63.05833333333334,
@@ -1091,6 +1544,7 @@
       "conc": 128,
       "x": 453.5656932995164,
       "tps": 32483.714310332147,
+      "offline": false,
       "trays_engaged": 5,
       "acc_engaged": 20,
       "point_kw": 63.05833333333334,
@@ -1101,6 +1555,7 @@
       "conc": 512,
       "x": 379.85143335495064,
       "tps": 117192.5030177447,
+      "offline": false,
       "trays_engaged": 5,
       "acc_engaged": 20,
       "point_kw": 63.05833333333334,
@@ -1111,6 +1566,7 @@
       "conc": 1024,
       "x": 307.35712863985407,
       "tps": 204207.66271287194,
+      "offline": false,
       "trays_engaged": 5,
       "acc_engaged": 20,
       "point_kw": 63.05833333333334,
@@ -1121,6 +1577,7 @@
       "conc": 1408,
       "x": 294.4852260162238,
       "tps": 272711.68749849853,
+      "offline": false,
       "trays_engaged": 6,
       "acc_engaged": 24,
       "point_kw": 75.67,
@@ -1131,6 +1588,7 @@
       "conc": 2560,
       "x": 190.31897355676864,
       "tps": 362484.28807640966,
+      "offline": false,
       "trays_engaged": 5,
       "acc_engaged": 20,
       "point_kw": 63.05833333333334,
@@ -1141,6 +1599,7 @@
       "conc": 3072,
       "x": 173.637152260238,
       "tps": 404045.224590655,
+      "offline": false,
       "trays_engaged": 5,
       "acc_engaged": 20,
       "point_kw": 63.05833333333334,
@@ -1151,6 +1610,7 @@
       "conc": 6144,
       "x": 111.78229052488696,
       "tps": 562667.7785306141,
+      "offline": false,
       "trays_engaged": 6,
       "acc_engaged": 24,
       "point_kw": 75.67,
@@ -1161,6 +1621,7 @@
       "conc": 18432,
       "x": 40.59669287586696,
       "tps": 659767.5917522314,
+      "offline": false,
       "trays_engaged": 6,
       "acc_engaged": 24,
       "point_kw": 75.67,
@@ -1173,6 +1634,7 @@
       "conc": 32,
       "x": 83.97483389221095,
       "tps": 2301.148176465557,
+      "offline": false,
       "trays_engaged": 1,
       "acc_engaged": 8,
       "point_kw": 9.73,
@@ -1183,6 +1645,7 @@
       "conc": 40,
       "x": 73.6054910676813,
       "tps": 2552.4387977924875,
+      "offline": false,
       "trays_engaged": 1,
       "acc_engaged": 8,
       "point_kw": 9.73,
@@ -1193,6 +1656,7 @@
       "conc": 64,
       "x": 50.7566335097752,
       "tps": 2899.6010583874904,
+      "offline": false,
       "trays_engaged": 1,
       "acc_engaged": 8,
       "point_kw": 9.73,
@@ -1203,6 +1667,7 @@
       "conc": 128,
       "x": 35.838734203602534,
       "tps": 4092.363600091634,
+      "offline": false,
       "trays_engaged": 1,
       "acc_engaged": 8,
       "point_kw": 9.73,
@@ -1213,6 +1678,7 @@
       "conc": 256,
       "x": 22.76866148657349,
       "tps": 5368.103875430533,
+      "offline": false,
       "trays_engaged": 1,
       "acc_engaged": 8,
       "point_kw": 9.73,
@@ -1223,6 +1689,7 @@
       "conc": 384,
       "x": 16.377849579993804,
       "tps": 5637.8807069192135,
+      "offline": false,
       "trays_engaged": 1,
       "acc_engaged": 8,
       "point_kw": 9.73,
@@ -1233,6 +1700,7 @@
       "conc": 512,
       "x": 13.204340688820107,
       "tps": 6307.474400491076,
+      "offline": false,
       "trays_engaged": 1,
       "acc_engaged": 8,
       "point_kw": 9.73,
@@ -1243,6 +1711,7 @@
       "conc": 768,
       "x": 9.672170392623057,
       "tps": 6967.033970344457,
+      "offline": false,
       "trays_engaged": 1,
       "acc_engaged": 8,
       "point_kw": 9.73,
@@ -1253,6 +1722,7 @@
       "conc": 1024,
       "x": 7.694188882095431,
       "tps": 7394.289486061958,
+      "offline": false,
       "trays_engaged": 1,
       "acc_engaged": 8,
       "point_kw": 9.73,
@@ -1265,6 +1735,7 @@
       "conc": 32,
       "x": 129.70485780347116,
       "tps": 3307.9490670856994,
+      "offline": false,
       "trays_engaged": 1,
       "acc_engaged": 8,
       "point_kw": 9.73,
@@ -1275,6 +1746,7 @@
       "conc": 40,
       "x": 115.9398843300564,
       "tps": 3780.6025100608367,
+      "offline": false,
       "trays_engaged": 1,
       "acc_engaged": 8,
       "point_kw": 9.73,
@@ -1285,6 +1757,7 @@
       "conc": 64,
       "x": 84.97781725002876,
       "tps": 4598.954065441176,
+      "offline": false,
       "trays_engaged": 1,
       "acc_engaged": 8,
       "point_kw": 9.73,
@@ -1295,6 +1768,7 @@
       "conc": 128,
       "x": 49.83241380832631,
       "tps": 5588.747960719032,
+      "offline": false,
       "trays_engaged": 1,
       "acc_engaged": 8,
       "point_kw": 9.73,
@@ -1305,6 +1779,7 @@
       "conc": 256,
       "x": 33.148390803667965,
       "tps": 7653.705938709821,
+      "offline": false,
       "trays_engaged": 1,
       "acc_engaged": 8,
       "point_kw": 9.73,
@@ -1315,6 +1790,7 @@
       "conc": 512,
       "x": 21.422216500057658,
       "tps": 10076.896295504803,
+      "offline": false,
       "trays_engaged": 1,
       "acc_engaged": 8,
       "point_kw": 9.73,
@@ -1325,6 +1801,7 @@
       "conc": 1024,
       "x": 13.294842065457576,
       "tps": 12696.268139970449,
+      "offline": false,
       "trays_engaged": 1,
       "acc_engaged": 8,
       "point_kw": 9.73,
@@ -1337,6 +1814,7 @@
       "conc": 32,
       "x": 94.64719610836976,
       "tps": 2557.7263675227314,
+      "offline": false,
       "trays_engaged": 1,
       "acc_engaged": 8,
       "point_kw": 9.73,
@@ -1347,6 +1825,7 @@
       "conc": 40,
       "x": 85.42796157333093,
       "tps": 2917.03043704429,
+      "offline": false,
       "trays_engaged": 1,
       "acc_engaged": 8,
       "point_kw": 9.73,
@@ -1357,6 +1836,7 @@
       "conc": 64,
       "x": 62.006501287540274,
       "tps": 3475.998179493864,
+      "offline": false,
       "trays_engaged": 1,
       "acc_engaged": 8,
       "point_kw": 9.73,
@@ -1367,6 +1847,7 @@
       "conc": 128,
       "x": 42.15081719717226,
       "tps": 4763.2788261446685,
+      "offline": false,
       "trays_engaged": 1,
       "acc_engaged": 8,
       "point_kw": 9.73,
@@ -1377,6 +1858,7 @@
       "conc": 256,
       "x": 27.940842444597767,
       "tps": 6503.4376519151465,
+      "offline": false,
       "trays_engaged": 1,
       "acc_engaged": 8,
       "point_kw": 9.73,
@@ -1387,6 +1869,7 @@
       "conc": 512,
       "x": 17.321949224329828,
       "tps": 8209.637984233794,
+      "offline": false,
       "trays_engaged": 1,
       "acc_engaged": 8,
       "point_kw": 9.73,
@@ -1397,6 +1880,7 @@
       "conc": 1024,
       "x": 10.412796878407718,
       "tps": 9968.163715933948,
+      "offline": false,
       "trays_engaged": 1,
       "acc_engaged": 8,
       "point_kw": 9.73,
@@ -1409,6 +1893,7 @@
       "conc": 32,
       "x": 94.13281723728657,
       "tps": 2526.8114126573505,
+      "offline": false,
       "trays_engaged": 1,
       "acc_engaged": 8,
       "point_kw": 9.9,
@@ -1419,6 +1904,7 @@
       "conc": 40,
       "x": 83.99456589168204,
       "tps": 2848.429535510567,
+      "offline": false,
       "trays_engaged": 1,
       "acc_engaged": 8,
       "point_kw": 9.9,
@@ -1429,6 +1915,7 @@
       "conc": 64,
       "x": 65.06001669426412,
       "tps": 3608.209273285121,
+      "offline": false,
       "trays_engaged": 1,
       "acc_engaged": 8,
       "point_kw": 9.9,
@@ -1439,6 +1926,7 @@
       "conc": 128,
       "x": 42.592929592291576,
       "tps": 4784.423016964277,
+      "offline": false,
       "trays_engaged": 1,
       "acc_engaged": 8,
       "point_kw": 9.9,
@@ -1449,6 +1937,7 @@
       "conc": 256,
       "x": 26.780618697538255,
       "tps": 6203.37767351566,
+      "offline": false,
       "trays_engaged": 1,
       "acc_engaged": 8,
       "point_kw": 9.9,
@@ -1459,6 +1948,7 @@
       "conc": 384,
       "x": 19.35294228734419,
       "tps": 6580.483604358279,
+      "offline": false,
       "trays_engaged": 1,
       "acc_engaged": 8,
       "point_kw": 9.9,
@@ -1469,6 +1959,7 @@
       "conc": 512,
       "x": 15.728280022356673,
       "tps": 7417.057966464173,
+      "offline": false,
       "trays_engaged": 1,
       "acc_engaged": 8,
       "point_kw": 9.9,
@@ -1481,6 +1972,7 @@
       "conc": 32,
       "x": 86.09037968573946,
       "tps": 2342.2399726316135,
+      "offline": false,
       "trays_engaged": 1,
       "acc_engaged": 8,
       "point_kw": 9.9,
@@ -1491,6 +1983,7 @@
       "conc": 40,
       "x": 76.40779808516011,
       "tps": 2617.7063637880024,
+      "offline": false,
       "trays_engaged": 1,
       "acc_engaged": 8,
       "point_kw": 9.9,
@@ -1501,6 +1994,7 @@
       "conc": 64,
       "x": 57.64056280671682,
       "tps": 3242.673593300787,
+      "offline": false,
       "trays_engaged": 1,
       "acc_engaged": 8,
       "point_kw": 9.9,
@@ -1511,6 +2005,7 @@
       "conc": 128,
       "x": 36.15403441991416,
       "tps": 4127.7273952497835,
+      "offline": false,
       "trays_engaged": 1,
       "acc_engaged": 8,
       "point_kw": 9.9,
@@ -1521,6 +2016,7 @@
       "conc": 256,
       "x": 22.125314748785563,
       "tps": 5159.162816440618,
+      "offline": false,
       "trays_engaged": 1,
       "acc_engaged": 8,
       "point_kw": 9.9,
@@ -1531,6 +2027,7 @@
       "conc": 384,
       "x": 15.937769318465678,
       "tps": 5489.387614300242,
+      "offline": false,
       "trays_engaged": 1,
       "acc_engaged": 8,
       "point_kw": 9.9,
@@ -1541,6 +2038,7 @@
       "conc": 512,
       "x": 11.663974422428831,
       "tps": 5476.449260222635,
+      "offline": false,
       "trays_engaged": 1,
       "acc_engaged": 8,
       "point_kw": 9.9,
@@ -1553,6 +2051,7 @@
       "conc": 32,
       "x": 59.6264639493452,
       "tps": 1695.3754793557703,
+      "offline": false,
       "trays_engaged": 1,
       "acc_engaged": 8,
       "point_kw": 9.9,
@@ -1563,6 +2062,7 @@
       "conc": 40,
       "x": 52.64471715336288,
       "tps": 1889.2961331699958,
+      "offline": false,
       "trays_engaged": 1,
       "acc_engaged": 8,
       "point_kw": 9.9,
@@ -1573,6 +2073,7 @@
       "conc": 64,
       "x": 39.219264468224075,
       "tps": 2282.157977216097,
+      "offline": false,
       "trays_engaged": 1,
       "acc_engaged": 8,
       "point_kw": 9.9,
@@ -1583,6 +2084,7 @@
       "conc": 128,
       "x": 23.968214308846505,
       "tps": 2879.0357184780187,
+      "offline": false,
       "trays_engaged": 1,
       "acc_engaged": 8,
       "point_kw": 9.9,
@@ -1593,6 +2095,7 @@
       "conc": 256,
       "x": 13.736593195519912,
       "tps": 3341.1185108239915,
+      "offline": false,
       "trays_engaged": 1,
       "acc_engaged": 8,
       "point_kw": 9.9,
@@ -1603,6 +2106,7 @@
       "conc": 384,
       "x": 9.764209506573618,
       "tps": 3567.300820768827,
+      "offline": false,
       "trays_engaged": 1,
       "acc_engaged": 8,
       "point_kw": 9.9,
@@ -1613,6 +2117,7 @@
       "conc": 512,
       "x": 7.420386764922058,
       "tps": 3621.510553542167,
+      "offline": false,
       "trays_engaged": 1,
       "acc_engaged": 8,
       "point_kw": 9.9,
@@ -1625,6 +2130,7 @@
       "conc": 16,
       "x": 270.44620520277834,
       "tps": 2928.798798246272,
+      "offline": false,
       "trays_engaged": 1,
       "acc_engaged": 4,
       "point_kw": 8.43,
@@ -1635,6 +2141,7 @@
       "conc": 24,
       "x": 240.53317571403488,
       "tps": 4002.3381593916292,
+      "offline": false,
       "trays_engaged": 1,
       "acc_engaged": 4,
       "point_kw": 8.43,
@@ -1645,6 +2152,7 @@
       "conc": 32,
       "x": 217.41913154259262,
       "tps": 4964.0551313389315,
+      "offline": false,
       "trays_engaged": 1,
       "acc_engaged": 4,
       "point_kw": 8.43,
@@ -1655,6 +2163,7 @@
       "conc": 64,
       "x": 175.63235782875194,
       "tps": 8544.916510894394,
+      "offline": false,
       "trays_engaged": 1,
       "acc_engaged": 4,
       "point_kw": 8.43,
@@ -1665,6 +2174,7 @@
       "conc": 128,
       "x": 134.74191113090737,
       "tps": 13677.665956260169,
+      "offline": false,
       "trays_engaged": 1,
       "acc_engaged": 4,
       "point_kw": 8.43,
@@ -1675,6 +2185,7 @@
       "conc": 256,
       "x": 98.61051268857288,
       "tps": 21067.714243931943,
+      "offline": false,
       "trays_engaged": 1,
       "acc_engaged": 4,
       "point_kw": 8.43,
@@ -1685,6 +2196,7 @@
       "conc": 512,
       "x": 74.59565008261707,
       "tps": 32947.79499595898,
+      "offline": false,
       "trays_engaged": 1,
       "acc_engaged": 4,
       "point_kw": 8.43,
@@ -1695,6 +2207,7 @@
       "conc": 1024,
       "x": 54.227588481444016,
       "tps": 49342.93816260984,
+      "offline": false,
       "trays_engaged": 1,
       "acc_engaged": 4,
       "point_kw": 8.43,
@@ -1705,6 +2218,7 @@
       "conc": 2048,
       "x": 30.19936345388733,
       "tps": 54206.000208477875,
+      "offline": false,
       "trays_engaged": 1,
       "acc_engaged": 4,
       "point_kw": 8.43,
@@ -1717,6 +2231,7 @@
       "conc": 13,
       "x": 92.6023766340281,
       "tps": 912.2143490871327,
+      "offline": false,
       "trays_engaged": 8,
       "acc_engaged": 32,
       "point_kw": 67.48,
@@ -1727,6 +2242,7 @@
       "conc": 16,
       "x": 83.54920217742077,
       "tps": 1033.143978039796,
+      "offline": false,
       "trays_engaged": 8,
       "acc_engaged": 32,
       "point_kw": 67.48,
@@ -1737,6 +2253,7 @@
       "conc": 24,
       "x": 72.55556034632951,
       "tps": 1366.9198148372175,
+      "offline": false,
       "trays_engaged": 8,
       "acc_engaged": 32,
       "point_kw": 67.48,
@@ -1747,6 +2264,7 @@
       "conc": 32,
       "x": 64.9834949392823,
       "tps": 1650.8740656165712,
+      "offline": false,
       "trays_engaged": 8,
       "acc_engaged": 32,
       "point_kw": 67.48,
@@ -1757,6 +2275,7 @@
       "conc": 48,
       "x": 54.42484543741844,
       "tps": 2161.434743384655,
+      "offline": false,
       "trays_engaged": 8,
       "acc_engaged": 32,
       "point_kw": 67.48,
@@ -1767,6 +2286,7 @@
       "conc": 64,
       "x": 47.95381005146632,
       "tps": 2605.0352274132056,
+      "offline": false,
       "trays_engaged": 8,
       "acc_engaged": 32,
       "point_kw": 67.48,
@@ -1777,6 +2297,7 @@
       "conc": 80,
       "x": 43.59833679998517,
       "tps": 2976.120020660005,
+      "offline": false,
       "trays_engaged": 8,
       "acc_engaged": 32,
       "point_kw": 67.48,
@@ -1787,6 +2308,7 @@
       "conc": 448,
       "x": 24.16659017273093,
       "tps": 9351.836770171005,
+      "offline": false,
       "trays_engaged": 8,
       "acc_engaged": 32,
       "point_kw": 67.48,
@@ -1797,6 +2319,7 @@
       "conc": 640,
       "x": 20.723124206000808,
       "tps": 11807.068295875113,
+      "offline": false,
       "trays_engaged": 8,
       "acc_engaged": 32,
       "point_kw": 67.48,
@@ -1807,6 +2330,7 @@
       "conc": 1024,
       "x": 16.289150297450547,
       "tps": 13560.516098694789,
+      "offline": false,
       "trays_engaged": 8,
       "acc_engaged": 32,
       "point_kw": 67.48,
@@ -1819,6 +2343,7 @@
       "conc": 32,
       "x": 594.6682709411564,
       "tps": 5463.257734949445,
+      "offline": false,
       "trays_engaged": 1,
       "acc_engaged": 4,
       "point_kw": 8.43,
@@ -1829,6 +2354,7 @@
       "conc": 36,
       "x": 567.5135162610177,
       "tps": 6054.648081591986,
+      "offline": false,
       "trays_engaged": 1,
       "acc_engaged": 4,
       "point_kw": 8.43,
@@ -1839,6 +2365,7 @@
       "conc": 64,
       "x": 432.9035090765907,
       "tps": 9784.024967465964,
+      "offline": false,
       "trays_engaged": 1,
       "acc_engaged": 4,
       "point_kw": 8.43,
@@ -1849,6 +2376,7 @@
       "conc": 128,
       "x": 269.3366768017636,
       "tps": 16084.471675856552,
+      "offline": false,
       "trays_engaged": 1,
       "acc_engaged": 4,
       "point_kw": 8.43,
@@ -1859,6 +2387,7 @@
       "conc": 144,
       "x": 246.15000320334534,
       "tps": 17276.297071543166,
+      "offline": false,
       "trays_engaged": 1,
       "acc_engaged": 4,
       "point_kw": 8.43,
@@ -1869,6 +2398,7 @@
       "conc": 192,
       "x": 197.70078758553075,
       "tps": 20478.89608353152,
+      "offline": false,
       "trays_engaged": 1,
       "acc_engaged": 4,
       "point_kw": 8.43,
@@ -1879,6 +2409,7 @@
       "conc": 256,
       "x": 158.66458200300556,
       "tps": 23941.632505431397,
+      "offline": false,
       "trays_engaged": 1,
       "acc_engaged": 4,
       "point_kw": 8.43,
@@ -1889,6 +2420,7 @@
       "conc": 512,
       "x": 88.40590345359018,
       "tps": 31911.645251141956,
+      "offline": false,
       "trays_engaged": 1,
       "acc_engaged": 4,
       "point_kw": 8.43,
@@ -1899,6 +2431,7 @@
       "conc": 768,
       "x": 59.11295553109487,
       "tps": 35238.49163634786,
+      "offline": false,
       "trays_engaged": 1,
       "acc_engaged": 4,
       "point_kw": 8.43,
@@ -1911,6 +2444,7 @@
       "conc": 8,
       "x": 18.96758336033692,
       "tps": 140.352122644361,
+      "offline": false,
       "trays_engaged": 1,
       "acc_engaged": 0,
       "point_kw": 1.5,
@@ -1921,6 +2455,7 @@
       "conc": 12,
       "x": 15.401232236154666,
       "tps": 173.20931603426754,
+      "offline": false,
       "trays_engaged": 1,
       "acc_engaged": 0,
       "point_kw": 1.5,
@@ -1931,6 +2466,7 @@
       "conc": 16,
       "x": 13.28535895370033,
       "tps": 200.15461928530576,
+      "offline": false,
       "trays_engaged": 1,
       "acc_engaged": 0,
       "point_kw": 1.5,
@@ -1941,6 +2477,7 @@
       "conc": 32,
       "x": 8.177291168945619,
       "tps": 249.98605155807007,
+      "offline": false,
       "trays_engaged": 1,
       "acc_engaged": 0,
       "point_kw": 1.5,
@@ -1951,6 +2488,7 @@
       "conc": 64,
       "x": 5.285118773951058,
       "tps": 315.4643234490041,
+      "offline": false,
       "trays_engaged": 1,
       "acc_engaged": 0,
       "point_kw": 1.5,
@@ -1961,6 +2499,7 @@
       "conc": 128,
       "x": 2.904035197009377,
       "tps": 352.5985119776155,
+      "offline": false,
       "trays_engaged": 1,
       "acc_engaged": 0,
       "point_kw": 1.5,
@@ -1971,6 +2510,7 @@
       "conc": 256,
       "x": 1.6704232247942883,
       "tps": 395.5644126553077,
+      "offline": false,
       "trays_engaged": 1,
       "acc_engaged": 0,
       "point_kw": 1.5,
@@ -1983,6 +2523,7 @@
       "conc": 12,
       "x": 111.99621693411063,
       "tps": 970.1433268786445,
+      "offline": false,
       "trays_engaged": 12,
       "acc_engaged": 48,
       "point_kw": 101.23,
@@ -1993,6 +2534,7 @@
       "conc": 16,
       "x": 85.42088276180918,
       "tps": 1050.305571870639,
+      "offline": false,
       "trays_engaged": 8,
       "acc_engaged": 32,
       "point_kw": 67.48666666666666,
@@ -2003,6 +2545,7 @@
       "conc": 32,
       "x": 66.5664547637075,
       "tps": 1684.5298202700083,
+      "offline": false,
       "trays_engaged": 8,
       "acc_engaged": 32,
       "point_kw": 67.48666666666666,
@@ -2013,6 +2556,7 @@
       "conc": 80,
       "x": 44.077594522815495,
       "tps": 3008.6759814796787,
+      "offline": false,
       "trays_engaged": 8,
       "acc_engaged": 32,
       "point_kw": 67.48666666666666,
@@ -2023,6 +2567,7 @@
       "conc": 192,
       "x": 35.76810218784844,
       "tps": 5956.602432290873,
+      "offline": false,
       "trays_engaged": 12,
       "acc_engaged": 48,
       "point_kw": 101.23,
@@ -2033,6 +2578,7 @@
       "conc": 512,
       "x": 23.76047643183266,
       "tps": 10627.199235893584,
+      "offline": false,
       "trays_engaged": 8,
       "acc_engaged": 32,
       "point_kw": 67.48666666666666,
@@ -2043,6 +2589,7 @@
       "conc": 1024,
       "x": 16.944787484735972,
       "tps": 14050.096526374773,
+      "offline": false,
       "trays_engaged": 8,
       "acc_engaged": 32,
       "point_kw": 67.48666666666666,
@@ -2374,6 +2921,458 @@
    },
    "kind": "derived",
    "note": "best point per kW meeting both e2e_avg_interactivity >= x_min and TTFT P90 <= ttft_p90_max_s; the TTFT bound is illustrative"
+  },
+  "ttft_floor": {
+   "value": {
+    "min_s": 0.046810905,
+    "max_s": 3.906004924,
+    "min_curve": "Sub-A | Qwen3.6-35B-A3B | HBM4 tray | 4 acc | 11-C1",
+    "max_curve": "Sub-D | Qwen3.6-35B-A3B | CPU server | 0 acc | 11-C0",
+    "curves": 21,
+    "meeting": {
+     "0.5": 13,
+     "1": 17,
+     "2": 20
+    },
+    "offline_points_excluded": 1
+   },
+   "kind": "measured",
+   "note": "per curve, the lowest TTFT P90 among its submitted points (Offline excluded); counts of curves whose lowest TTFT P90 is at or below each bound"
+  },
+  "ttft_bounds_s": {
+   "value": {
+    "qualify": [
+     0.5,
+     1,
+     2
+    ],
+    "leader_grid": [
+     0.2,
+     0.5,
+     1,
+     2,
+     5,
+     10
+    ],
+    "leader_grid_includes_no_bound": true,
+    "near_tie_fraction": 0.1,
+    "worked_pair": [
+     0.2,
+     0.5,
+     1,
+     2
+    ]
+   },
+   "kind": "parameter",
+   "note": "illustrative bounds chosen by us; the rules set no TTFT bound"
+  },
+  "ttft_leader_grid_sensitivity": {
+   "value": {
+    "from_1s": {
+     "changed": 6,
+     "switches": 10,
+     "near_tie": 9
+    },
+    "from_0.5s": {
+     "changed": 10,
+     "switches": 14,
+     "near_tie": 10
+    },
+    "doubling_0.25s": {
+     "changed": 10,
+     "switches": 14,
+     "near_tie": 10
+    }
+   },
+   "kind": "derived",
+   "N": 58,
+   "note": "ttft_leader_changes recomputed under other bound grids"
+  },
+  "ttft_leader_changes": {
+   "value": 10,
+   "kind": "derived",
+   "N": 58,
+   "filter": "same-model pairs of v1.0 curves, leader by best throughput per point kW among points with TTFT P90 at or below each bound in GRID_S where both curves qualify",
+   "note": "GRID_S = 0.2, 0.5, 1, 2, 5, 10 s and no bound"
+  },
+  "ttft_leader_change_rows": {
+   "value": [
+    {
+     "pair": [
+      "Sub-A | DeepSeek-V4.1-Flash | HBM3e tray | 4 acc | 11-C0",
+      "Sub-A | DeepSeek-V4.1-Flash | HBM4 tray | 4 acc | 11-C1"
+     ],
+     "bounds_compared": 7,
+     "switches": 2,
+     "switches_near_tie": 2,
+     "switch_bounds": [
+      [
+       0.2,
+       0.5
+      ],
+      [
+       2,
+       5
+      ]
+     ],
+     "max_ratio_at_switch": [
+      1.3968901157381723,
+      1.1136861641023212
+     ]
+    },
+    {
+     "pair": [
+      "Sub-A | DeepSeek-V4.1-Flash | HBM3e tray | 4 acc | 11-C0",
+      "Sub-A | DeepSeek-V4.1-Flash | HBM4 tray | 24 acc | 12-C0"
+     ],
+     "bounds_compared": 7,
+     "switches": 1,
+     "switches_near_tie": 0,
+     "switch_bounds": [
+      [
+       0.5,
+       1
+      ]
+     ],
+     "max_ratio_at_switch": [
+      1.5850003620993087
+     ]
+    },
+    {
+     "pair": [
+      "Sub-A | Kimi K3 | HBM3e tray | 48 acc | 11-C0",
+      "Sub-A | Kimi K3 | HBM4 tray | 48 acc | 11-C0"
+     ],
+     "bounds_compared": 4,
+     "switches": 2,
+     "switches_near_tie": 1,
+     "switch_bounds": [
+      [
+       5,
+       10
+      ],
+      [
+       10,
+       null
+      ]
+     ],
+     "max_ratio_at_switch": [
+      3.174034271899653,
+      1.257122457749568
+     ]
+    },
+    {
+     "pair": [
+      "Sub-A | Kimi K3 | HBM4 tray | 48 acc | 11-C0",
+      "Sub-C | Kimi K3 | HBM3e tray | 32 acc | 11-C0"
+     ],
+     "bounds_compared": 4,
+     "switches": 2,
+     "switches_near_tie": 2,
+     "switch_bounds": [
+      [
+       5,
+       10
+      ],
+      [
+       10,
+       null
+      ]
+     ],
+     "max_ratio_at_switch": [
+      3.634672830697519,
+      1.2575552306674804
+     ]
+    },
+    {
+     "pair": [
+      "Sub-A | DeepSeek-V4.1-Flash | HBM4 tray | 4 acc | 11-C1",
+      "Sub-A | DeepSeek-V4.1-Flash | HBM4 tray | 24 acc | 12-C0"
+     ],
+     "bounds_compared": 7,
+     "switches": 1,
+     "switches_near_tie": 0,
+     "switch_bounds": [
+      [
+       0.5,
+       1
+      ]
+     ],
+     "max_ratio_at_switch": [
+      1.7434435413082987
+     ]
+    },
+    {
+     "pair": [
+      "Sub-A | DeepSeek-V4.1-Flash | HBM4 tray | 24 acc | 12-C0",
+      "Sub-C | DeepSeek-V4.1-Flash | HBM3e tray | 4 acc | 11-C0"
+     ],
+     "bounds_compared": 7,
+     "switches": 1,
+     "switches_near_tie": 1,
+     "switch_bounds": [
+      [
+       0.5,
+       1
+      ]
+     ],
+     "max_ratio_at_switch": [
+      1.9025213158995902
+     ]
+    },
+    {
+     "pair": [
+      "Sub-B | DeepSeek-V4.1-Flash | HBM3e server | 8 acc | 11-C1",
+      "Sub-B | DeepSeek-V4.1-Flash | HBM3 server | 8 acc | 12-C0 | pkg 1.0.0-2"
+     ],
+     "bounds_compared": 5,
+     "switches": 1,
+     "switches_near_tie": 1,
+     "switch_bounds": [
+      [
+       2,
+       5
+      ]
+     ],
+     "max_ratio_at_switch": [
+      1.2047988547040571
+     ]
+    },
+    {
+     "pair": [
+      "Sub-B | DeepSeek-V4.1-Flash | HBM3e server | 8 acc | 11-C1",
+      "Sub-B | DeepSeek-V4.1-Flash | HBM3 server | 8 acc | 12-C0 | pkg 1.0.0-3"
+     ],
+     "bounds_compared": 5,
+     "switches": 2,
+     "switches_near_tie": 2,
+     "switch_bounds": [
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       5
+      ]
+     ],
+     "max_ratio_at_switch": [
+      1.008754673331338,
+      1.370550067715669
+     ]
+    },
+    {
+     "pair": [
+      "Sub-C | GPT-OSS-120B | HBM3e tray | 72 acc | 11-C0",
+      "Sub-F | GPT-OSS-120B | HBM3 server | 8 acc | 12-C0"
+     ],
+     "bounds_compared": 7,
+     "switches": 1,
+     "switches_near_tie": 0,
+     "switch_bounds": [
+      [
+       0.5,
+       1
+      ]
+     ],
+     "max_ratio_at_switch": [
+      10.514563825793173
+     ]
+    },
+    {
+     "pair": [
+      "Sub-C | Kimi K3 | HBM3e tray | 32 acc | 11-C0",
+      "Sub-E | Kimi K3 | HBM3e tray | 48 acc | 11-C1"
+     ],
+     "bounds_compared": 4,
+     "switches": 2,
+     "switches_near_tie": 2,
+     "switch_bounds": [
+      [
+       5,
+       10
+      ],
+      [
+       10,
+       null
+      ]
+     ],
+     "max_ratio_at_switch": [
+      1.111133282588425,
+      1.111133282588425
+     ]
+    }
+   ],
+   "kind": "derived"
+  },
+  "ttft_leader_switches": {
+   "value": {
+    "total": 15,
+    "near_tie": 11,
+    "not_near_tie": 4,
+    "pairs_with_a_not_near_tie_switch": 4
+   },
+   "kind": "derived",
+   "note": "near tie: the two curves within 10 percent at one of the two bounds around the switch"
+  },
+  "kimi_pair_ttft": {
+   "value": {
+    "hbm4": "Sub-A | Kimi K3 | HBM4 tray | 48 acc | 11-C0",
+    "hbm3e": "Sub-A | Kimi K3 | HBM3e tray | 48 acc | 11-C0",
+    "ratio_by_bound": {
+     "0.2": null,
+     "0.5": null,
+     "1": null,
+     "2": 3.2439141215503513,
+     "5": 3.174034271899653,
+     "10": 0.7954674533379551,
+     "none": 1.090395431665485
+    },
+    "hbm3e_over_hbm4_by_bound": {
+     "0.2": null,
+     "0.5": null,
+     "1": null,
+     "2": 0.3082695664958214,
+     "5": 0.315056459488543,
+     "10": 1.257122457749568,
+     "none": 0.9170984864386182
+    },
+    "ttft_floor_s": {
+     "hbm4": 0.553007359,
+     "hbm3e": 1.232737609
+    },
+    "hbm4_largest_ttft_gap": {
+     "low_s": 4.897463769,
+     "high_s": 15.712703081
+    }
+   },
+   "kind": "derived",
+   "note": "Sub-A Kimi K3, HBM4 over HBM3e trays with equal accelerators, best throughput per point kW under each TTFT P90 bound; the largest gap between consecutive submitted TTFT P90 values of the HBM4 curve"
+  },
+  "ds_tray_over_server_ttft": {
+   "value": {
+    "0.2": {
+     "ratio": null,
+     "servers": 0,
+     "trays": 4
+    },
+    "0.5": {
+     "ratio": 9.925507330527953,
+     "servers": 3,
+     "trays": 4
+    },
+    "1": {
+     "ratio": 9.452993946545954,
+     "servers": 6,
+     "trays": 4
+    },
+    "2": {
+     "ratio": 7.179833332168112,
+     "servers": 6,
+     "trays": 4
+    },
+    "5": {
+     "ratio": 6.681961964951161,
+     "servers": 6,
+     "trays": 4
+    },
+    "10": {
+     "ratio": 6.681961964951161,
+     "servers": 6,
+     "trays": 4
+    },
+    "none": {
+     "ratio": 6.681961964951161,
+     "servers": 6,
+     "trays": 4
+    }
+   },
+   "kind": "derived",
+   "note": "DeepSeek-V4.1-Flash, best tray curve over best server curve, throughput per point kW under each TTFT P90 bound"
+  },
+  "worked_pair_ttft_points": {
+   "value": {
+    "small": {
+     "0.2": {
+      "conc": 256,
+      "acc_engaged": 4,
+      "ttft_p90_s": 0.196597485,
+      "sessions_per_accelerator": 64.0
+     },
+     "0.5": {
+      "conc": 512,
+      "acc_engaged": 4,
+      "ttft_p90_s": 0.32769716,
+      "sessions_per_accelerator": 128.0
+     },
+     "1": {
+      "conc": 512,
+      "acc_engaged": 4,
+      "ttft_p90_s": 0.32769716,
+      "sessions_per_accelerator": 128.0
+     },
+     "2": {
+      "conc": 512,
+      "acc_engaged": 4,
+      "ttft_p90_s": 0.32769716,
+      "sessions_per_accelerator": 128.0
+     }
+    },
+    "large": {
+     "0.2": {
+      "conc": 128,
+      "acc_engaged": 20,
+      "ttft_p90_s": 0.160467904,
+      "sessions_per_accelerator": 6.4
+     },
+     "0.5": {
+      "conc": 1408,
+      "acc_engaged": 24,
+      "ttft_p90_s": 0.426994892,
+      "sessions_per_accelerator": 58.666666666666664
+     },
+     "1": {
+      "conc": 6144,
+      "acc_engaged": 24,
+      "ttft_p90_s": 0.857120683,
+      "sessions_per_accelerator": 256.0
+     },
+     "2": {
+      "conc": 6144,
+      "acc_engaged": 24,
+      "ttft_p90_s": 0.857120683,
+      "sessions_per_accelerator": 256.0
+     }
+    }
+   },
+   "kind": "measured",
+   "note": "the point each side's best throughput per point kW rests on under each TTFT P90 bound"
+  },
+  "worked_pair_ttft": {
+   "value": {
+    "large_over_small": {
+     "0.2": 0.19358849988188065,
+     "0.5": 0.8450056113932518,
+     "1": 1.7434435413082987,
+     "2": 1.7434435413082987,
+     "none": 1.0619074942040252
+    },
+    "small_over_large": {
+     "0.2": 5.165596100027413,
+     "0.5": 1.1834240938958882,
+     "1": 0.5735775069891792,
+     "2": 0.5735775069891792,
+     "none": 0.9417016128599514
+    },
+    "small_ttft_floor_s": 0.10086947,
+    "large_ttft_floor_s": 0.120921352,
+    "joint_large_acc_engaged": 20,
+    "joint_small_acc_engaged": 4,
+    "joint_large_x": 453.5656932995164,
+    "joint_small_x": 221.29713140898926
+   },
+   "kind": "derived",
+   "note": "worked pair, larger over smaller per point kW under TTFT P90 bounds alone; accelerators engaged and E2E interactivity at the two points of the joint target"
   }
  }
 }

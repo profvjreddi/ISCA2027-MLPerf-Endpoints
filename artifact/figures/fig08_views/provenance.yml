@@ -5,11 +5,11 @@ records:
 - paper_label: fig:views
   script:
     path: artifact/figures/fig08_views/plot.py
-    sha256: 1de5cba54317bae8042a1fe42724a87baed014ba17108f8c77bc0968ac1dddc8
+    sha256: 113ae8cf17546ff7cb2fbd6ddbeb17aa9036059d200e4e9ae17da10f7e384115
   command: cd artifact/figures/fig08_views && python3 plot.py
-  generated_utc: '2026-12-10T23:40:55+00:00'
+  generated_utc: '2026-12-11T00:04:03+00:00'
   git:
-    commit: 49a3f830f1d02a83714437f6e2ed3f48ffcb0cfb
+    commit: 7998d4627af10f1a44dcce2c1d7eb84aa83d525b
     dirty: true
   python: 3.14.3
   packages:
@@ -20,31 +20,39 @@ records:
     PyYAML: 6.0.3
     Pillow: 12.2.0
   results_read:
+  - unit: endpoints
+    path: artifact/analyses/endpoints/results.json
+    sha256: 17f5535274d8d8ac0eccdba3ee2687580298922dc55ca52cbec8875003ef915f
+    keys_read:
+    - display_names
+    - model_labels
   - unit: interactivity
     path: artifact/analyses/interactivity/results.json
-    sha256: ae8d79caa628f8fb4cd473548d95fc4890a36abeb87203452876224f8df9c09f
+    sha256: aaca4db54906fa3fabeda07cde6954c9e9d40e99a9cb789d9368da5613910f4d
     keys_read:
+    - gen_pairs
     - targets_tok_s_user
   - unit: views
     path: artifact/analyses/views/results.json
-    sha256: 07f4ffe3e253f774d9215dc26c91e54fcb75d58c55e18b9f33f5dc8afb01df67
+    sha256: ef6089d5c3bc3241e91015ebdec2eafb4c699986de5dec3e7e03e72a6da2f9f1
     keys_read:
     - curves
     - points
     - worked_pair
+    - worked_pair_ttft
   analysis_units:
+  - unit: endpoints
+    via: script reads artifact/analyses/endpoints/results.json
+    ledger: artifact/analyses/endpoints/inputs.json
+    ledger_sha256: 9f941a9b24d9574a00c7315b12f3a1c73b82ebf0cfc77d2dec81b351bb88f891
   - unit: interactivity
     via: script reads artifact/analyses/interactivity/results.json
     ledger: artifact/analyses/interactivity/inputs.json
-    ledger_sha256: f292b54a63ff64fb555ea15bed751e3aa4b099dbbc575b7a46ce9a44ee6c0f7d
-  - unit: endpoints
-    via: interactivity reads artifact/analyses/endpoints/results.json
-    ledger: artifact/analyses/endpoints/inputs.json
-    ledger_sha256: ecc959828ff2e0d093a37c7877f068b3362b935597eb077547851a07099a34b4
+    ledger_sha256: 1a5dd6507a05672c3a87892ae3d134144ebc91fb80ff4e1e42b1a4bce0550c1b
   - unit: views
     via: script reads artifact/analyses/views/results.json
     ledger: artifact/analyses/views/inputs.json
-    ledger_sha256: ffb6f2c7dafd4611703030ec978d4b45cf708f312e2bfee3f37a2e49ad8fcb7c
+    ledger_sha256: 747d8d02d6894a82a32304ab37de5202c2520a137cdf627179b574ee1f8da280
   raw_inputs_count: 3973
   raw_inputs:
   - path: data/raw/endpoints/agentic_specs/dsv4_agentic_benchmark.yaml
@@ -3372,6 +3380,7 @@ records:
     read_by:
     - endpoints
     - interactivity
+    - views
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.deepseek-r1.deepseek_r1_eval.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/deepseek-r1/r1024/report.txt
     sha256: 84a9c401b8ec26c594dc0fb899e4ab0a1c50ca46f9b9ae0a18a227cff099f56b
     read_by:
@@ -3381,11 +3390,13 @@ records:
     read_by:
     - endpoints
     - interactivity
+    - views
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.deepseek-r1.deepseek_r1_eval.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/deepseek-r1/r1024/system_desc.json
     sha256: a3b78d2b8f663efef5507d564877e8453e250b41f2ffd5716a27ba9f8fc51054
     read_by:
     - endpoints
     - interactivity
+    - views
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.deepseek-r1.deepseek_r1_eval.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/deepseek-r1/r128/config.yaml
     sha256: 9ca11493be4df226a65a088b8d4fba82c3f9f1385383b4a5d6798a95d373e812
     read_by:
@@ -3401,6 +3412,7 @@ records:
     read_by:
     - endpoints
     - interactivity
+    - views
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.deepseek-r1.deepseek_r1_eval.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/deepseek-r1/r128/report.txt
     sha256: 8da706ed5036ded6d540f47ed251b5d10df0138dcef3f829f4d2e868ea45d278
     read_by:
@@ -3410,11 +3422,13 @@ records:
     read_by:
     - endpoints
     - interactivity
+    - views
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.deepseek-r1.deepseek_r1_eval.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/deepseek-r1/r128/system_desc.json
     sha256: 2e05e5b2c24f29315a2f16e4b8d8779ef554c90292ba1b55261e08999c42ecdd
     read_by:
     - endpoints
     - interactivity
+    - views
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.deepseek-r1.deepseek_r1_eval.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/deepseek-r1/r2048/config.yaml
     sha256: f16323d93051ac13f7551c8e2a84610cd7123661cb0107193fde1b225c7d1199
     read_by:
@@ -3430,6 +3444,7 @@ records:
     read_by:
     - endpoints
     - interactivity
+    - views
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.deepseek-r1.deepseek_r1_eval.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/deepseek-r1/r2048/report.txt
     sha256: 6fe7a1bfe08ce60078f491bc54be32f6e1808330b9cfdec2c1a0336e67348e42
     read_by:
@@ -3439,11 +3454,13 @@ records:
     read_by:
     - endpoints
     - interactivity
+    - views
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.deepseek-r1.deepseek_r1_eval.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/deepseek-r1/r2048/system_desc.json
     sha256: 1c79f579d7edcc5d6c0c15d7f9160d9d25dc6f9d2846a30f56064934882fc75e
     read_by:
     - endpoints
     - interactivity
+    - views
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.deepseek-r1.deepseek_r1_eval.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/deepseek-r1/r256/config.yaml
     sha256: c1a209c65e14cd7603a4cd1a679c683741db198e06afed26570166dbb501ba10
     read_by:
@@ -3459,6 +3476,7 @@ records:
     read_by:
     - endpoints
     - interactivity
+    - views
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.deepseek-r1.deepseek_r1_eval.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/deepseek-r1/r256/report.txt
     sha256: 3544394a4d1318bb02680a43abdb7eb2d1c88ec60cb176257f45096888e5f1d7
     read_by:
@@ -3468,11 +3486,13 @@ records:
     read_by:
     - endpoints
     - interactivity
+    - views
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.deepseek-r1.deepseek_r1_eval.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/deepseek-r1/r256/system_desc.json
     sha256: 3982f041202dae13c3d24a0f568fa5598f9cb57f5d01ec6d13cb5761d424b54c
     read_by:
     - endpoints
     - interactivity
+    - views
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.deepseek-r1.deepseek_r1_eval.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/deepseek-r1/r32/accuracy_results.json
     sha256: c5e821ecced6b1af59e5efb6b3ba813fe7fe9f2e3142b64b906ae5c59b3df645
     read_by:
@@ -3493,6 +3513,7 @@ records:
     read_by:
     - endpoints
     - interactivity
+    - views
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.deepseek-r1.deepseek_r1_eval.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/deepseek-r1/r32/report.txt
     sha256: b46521e147da6ec24d4e45395fe3fc291238d7fa5735f4e3df98b6544d0306b9
     read_by:
@@ -3502,11 +3523,13 @@ records:
     read_by:
     - endpoints
     - interactivity
+    - views
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.deepseek-r1.deepseek_r1_eval.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/deepseek-r1/r32/system_desc.json
     sha256: 82f5cf59c4766408c55b32bf67fbb34cb69b054d7aae0968e0e2c94ac0da3551
     read_by:
     - endpoints
     - interactivity
+    - views
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.deepseek-r1.deepseek_r1_eval.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/deepseek-r1/r4096/config.yaml
     sha256: f0b59e5f666fbd4e6623e0f556898865ecf3644f772991beb21b370f5d7c9695
     read_by:
@@ -3522,6 +3545,7 @@ records:
     read_by:
     - endpoints
     - interactivity
+    - views
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.deepseek-r1.deepseek_r1_eval.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/deepseek-r1/r4096/report.txt
     sha256: ca4418f16e4dca98a33db5a82ae2459f7f1bd05ba43ebeac7d52623e03eedd46
     read_by:
@@ -3531,11 +3555,13 @@ records:
     read_by:
     - endpoints
     - interactivity
+    - views
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.deepseek-r1.deepseek_r1_eval.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/deepseek-r1/r4096/system_desc.json
     sha256: b3595056b8d8242f5c7f41e2fba1f9efa0322036f8d662736ff41219db5e6262
     read_by:
     - endpoints
     - interactivity
+    - views
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.deepseek-r1.deepseek_r1_eval.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/deepseek-r1/r48/accuracy_results.json
     sha256: 898894292ca9fd4cfc477326f1bff05032fcb51f82023bcefadba138f4ffdd92
     read_by:
@@ -3556,6 +3582,7 @@ records:
     read_by:
     - endpoints
     - interactivity
+    - views
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.deepseek-r1.deepseek_r1_eval.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/deepseek-r1/r48/report.txt
     sha256: b6a92d2e1095474f3ca000521790d0c318a8568d1234eaa09d7ed4811e25434f
     read_by:
@@ -3565,11 +3592,13 @@ records:
     read_by:
     - endpoints
     - interactivity
+    - views
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.deepseek-r1.deepseek_r1_eval.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/deepseek-r1/r48/system_desc.json
     sha256: a1ea822882a03efc481f0322eae4c3f2652cce97e5e06ebd58620a2d96153a6b
     read_by:
     - endpoints
     - interactivity
+    - views
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.deepseek-r1.deepseek_r1_eval.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/deepseek-r1/r512/accuracy_results.json
     sha256: 0e7e1b92c48d235f0815064262aef264f5a1b6e00c0da378dbdc04adefd9bc00
     read_by:
@@ -3590,6 +3619,7 @@ records:
     read_by:
     - endpoints
     - interactivity
+    - views
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.deepseek-r1.deepseek_r1_eval.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/deepseek-r1/r512/report.txt
     sha256: 3b2fdeb3b6423d58f8e29a6376f74ff116e21693bf97a647e37f9c50cc1a5003
     read_by:
@@ -3599,11 +3629,13 @@ records:
     read_by:
     - endpoints
     - interactivity
+    - views
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.deepseek-r1.deepseek_r1_eval.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/deepseek-r1/r512/system_desc.json
     sha256: bd38837eecc542b98c415ec4c1a4dd32e3beafa4118b2e940b966491978be30b
     read_by:
     - endpoints
     - interactivity
+    - views
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.deepseek-r1.deepseek_r1_eval.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/deepseek-r1/r64/accuracy_results.json
     sha256: f265daa0cf6b05bb8ab9bbe445e0f1d676115ccc3abff9caca3579258d8a88f6
     read_by:
@@ -3624,6 +3656,7 @@ records:
     read_by:
     - endpoints
     - interactivity
+    - views
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.deepseek-r1.deepseek_r1_eval.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/deepseek-r1/r64/report.txt
     sha256: 47b95596335586a4a6e3d1248b042680c7611311f0a4e71c7676f339ccd0f356
     read_by:
@@ -3633,11 +3666,13 @@ records:
     read_by:
     - endpoints
     - interactivity
+    - views
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.deepseek-r1.deepseek_r1_eval.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/deepseek-r1/r64/system_desc.json
     sha256: fa2446dad95e50b593ed11565003ec778f9e5d278686368c13140221800b3fb7
     read_by:
     - endpoints
     - interactivity
+    - views
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.deepseek-r1.deepseek_r1_eval.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/deepseek-r1/r8192/accuracy_results.json
     sha256: 5b33db7ed1414f591cd185c10c7fbf26279db39affd6bad396101e18dba5ea9a
     read_by:
@@ -3658,6 +3693,7 @@ records:
     read_by:
     - endpoints
     - interactivity
+    - views
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.deepseek-r1.deepseek_r1_eval.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/deepseek-r1/r8192/report.txt
     sha256: 8b25c3363f67120015e4c2e702a001c074b1d6450b4c0a1d1f6534c4a0acd711
     read_by:
@@ -3667,16 +3703,19 @@ records:
     read_by:
     - endpoints
     - interactivity
+    - views
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.deepseek-r1.deepseek_r1_eval.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/deepseek-r1/r8192/system_desc.json
     sha256: b788fff1985e755286aa9cb8d6a3e61be8519a0d17790dea016db5231bf90fcd
     read_by:
     - endpoints
     - interactivity
+    - views
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.deepseek-r1.deepseek_r1_eval.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/system_power.json
     sha256: 3e7fc0ab9b43ce45ec0f6208dad90a719bfe9edb5b0ead2a686b9e73a5e7f085
     read_by:
     - endpoints
     - interactivity
+    - views
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.deepseek-r1.deepseek_r1_eval.1/src/trtllm-gke/18nodes/point_1024/deepseek_r1_gke_disagg_point1024.yaml
     sha256: 1bbd0ae95f9486372e42666324a8747b58724169f2b81e4aafe590b28e0cfbbd
     read_by:
@@ -5372,6 +5411,7 @@ records:
     read_by:
     - endpoints
     - interactivity
+    - views
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.gpt-oss-120b.mlperf_gpt_oss_performance.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/gpt-oss-120b/r1024/report.txt
     sha256: 63a5ed02c5d471da1ada21d7cdd2209efa36a2add75357f7c66ad127581e2b78
     read_by:
@@ -5381,11 +5421,13 @@ records:
     read_by:
     - endpoints
     - interactivity
+    - views
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.gpt-oss-120b.mlperf_gpt_oss_performance.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/gpt-oss-120b/r1024/system_desc.json
     sha256: a70c565c718a84235299f51affa079b67ca0906d950ab2cf304d332a1e40a3f8
     read_by:
     - endpoints
     - interactivity
+    - views
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.gpt-oss-120b.mlperf_gpt_oss_performance.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/gpt-oss-120b/r140/config.yaml
     sha256: 4cf38fa68a9cc06e20868bc5c3947da42e9f18af82b065aac3b833d88793a0ef
     read_by:
@@ -5401,6 +5443,7 @@ records:
     read_by:
     - endpoints
     - interactivity
+    - views
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.gpt-oss-120b.mlperf_gpt_oss_performance.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/gpt-oss-120b/r140/report.txt
     sha256: 2013f13d9685e2f1f4f9cd510848d3f5fc0fa0635ac07cc5de697e83562ff44b
     read_by:
@@ -5410,11 +5453,13 @@ records:
     read_by:
     - endpoints
     - interactivity
+    - views
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.gpt-oss-120b.mlperf_gpt_oss_performance.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/gpt-oss-120b/r140/system_desc.json
     sha256: a4258a0f3fab2a716f45edfda460d1b30a7c182f028975237fa7459336bb1a96
     read_by:
     - endpoints
     - interactivity
+    - views
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.gpt-oss-120b.mlperf_gpt_oss_performance.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/gpt-oss-120b/r17/accuracy_results.json
     sha256: 57eccfa27b1fbfb926a2c19769e77681af325a034e611fa06d3a16f11dd1268e
     read_by:
@@ -5435,6 +5480,7 @@ records:
     read_by:
     - endpoints
     - interactivity
+    - views
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.gpt-oss-120b.mlperf_gpt_oss_performance.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/gpt-oss-120b/r17/report.txt
     sha256: eb6af3be54e069d4b881c37da8b45b9add2c64a73f29f4858fa17b4fe73c28a0
     read_by:
@@ -5444,11 +5490,13 @@ records:
     read_by:
     - endpoints
     - interactivity
+    - views
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.gpt-oss-120b.mlperf_gpt_oss_performance.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/gpt-oss-120b/r17/system_desc.json
     sha256: 1979838b56e55add09bee8bc2660997e75e921187758a178b626f278435d0f7e
     read_by:
     - endpoints
     - interactivity
+    - views
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.gpt-oss-120b.mlperf_gpt_oss_performance.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/gpt-oss-120b/r22528/accuracy_results.json
     sha256: f04737637635e1fb604acc1bcdb0d3e7cec86734e145e0ea57029347f212a631
     read_by:
@@ -5469,6 +5517,7 @@ records:
     read_by:
     - endpoints
     - interactivity
+    - views
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.gpt-oss-120b.mlperf_gpt_oss_performance.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/gpt-oss-120b/r22528/report.txt
     sha256: 2a68786e87509f15c4e0302ab3a87ffa85db8f0867b1ff2fe72c8ec48c62b24b
     read_by:
@@ -5478,11 +5527,13 @@ records:
     read_by:
     - endpoints
     - interactivity
+    - views
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.gpt-oss-120b.mlperf_gpt_oss_performance.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/gpt-oss-120b/r22528/system_desc.json
     sha256: 07d5f2136663aab702f923a029cc6665f0a25d9af524042f5a3849a4b9280c68
     read_by:
     - endpoints
     - interactivity
+    - views
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.gpt-oss-120b.mlperf_gpt_oss_performance.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/gpt-oss-120b/r272/config.yaml
     sha256: 1c4d146f0c080a3dfecb2e2299e65bf102532bfa949068b26d2557512b3d918c
     read_by:
@@ -5498,6 +5549,7 @@ records:
     read_by:
     - endpoints
     - interactivity
+    - views
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.gpt-oss-120b.mlperf_gpt_oss_performance.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/gpt-oss-120b/r272/report.txt
     sha256: 43483740a4df7d655767ad890ad32b71567ff995f4f90ccfe866d4fd32c5041c
     read_by:
@@ -5507,11 +5559,13 @@ records:
     read_by:
     - endpoints
     - interactivity
+    - views
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.gpt-oss-120b.mlperf_gpt_oss_performance.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/gpt-oss-120b/r272/system_desc.json
     sha256: c9993508f96450eddc72f1a769b242f6b500823e35f524ae6b96b169581108bc
     read_by:
     - endpoints
     - interactivity
+    - views
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.gpt-oss-120b.mlperf_gpt_oss_performance.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/gpt-oss-120b/r35/accuracy_results.json
     sha256: 423ca4493ec65819edf415657fa16bdde28233433450f42a26d572d77202d258
     read_by:
@@ -5532,6 +5586,7 @@ records:
     read_by:
     - endpoints
     - interactivity
+    - views
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.gpt-oss-120b.mlperf_gpt_oss_performance.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/gpt-oss-120b/r35/report.txt
     sha256: cbedc0d85b450de1e7ff30a70b8c00f603550d858ffee87aeaf518830f0a0e54
     read_by:
@@ -5541,11 +5596,13 @@ records:
     read_by:
     - endpoints
     - interactivity
+    - views
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.gpt-oss-120b.mlperf_gpt_oss_performance.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/gpt-oss-120b/r35/system_desc.json
     sha256: d2b8a75a85882447ad6b6cdb5c86bb023de059b25bccc050fa439cbbfc7f0c5e
     read_by:
     - endpoints
     - interactivity
+    - views
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.gpt-oss-120b.mlperf_gpt_oss_performance.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/gpt-oss-120b/r3840/config.yaml
     sha256: e3502cd37eb6837f6ff6860788661d02a9db674a34166e1c804b26f90022eaba
     read_by:
@@ -5561,6 +5618,7 @@ records:
     read_by:
     - endpoints
     - interactivity
+    - views
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.gpt-oss-120b.mlperf_gpt_oss_performance.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/gpt-oss-120b/r3840/report.txt
     sha256: 6ced3f55d6edcfa2880f1f674427e8443419608fa76dd35073c1f4d477c57142
     read_by:
@@ -5570,11 +5628,13 @@ records:
     read_by:
     - endpoints
     - interactivity
+    - views
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.gpt-oss-120b.mlperf_gpt_oss_performance.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/gpt-oss-120b/r3840/system_desc.json
     sha256: 9e5adf1527391f73d91c2647dff82cf3f189330d32f190c1bc59c81432bf450b
     read_by:
     - endpoints
     - interactivity
+    - views
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.gpt-oss-120b.mlperf_gpt_oss_performance.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/gpt-oss-120b/r70/accuracy_results.json
     sha256: bad98e77e91578fdda7d142f25a32717ddbffd86c9dad16c1f670b51369d377c
     read_by:
@@ -5595,6 +5655,7 @@ records:
     read_by:
     - endpoints
     - interactivity
+    - views
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.gpt-oss-120b.mlperf_gpt_oss_performance.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/gpt-oss-120b/r70/report.txt
     sha256: 1256e9a07e6631fdd5c2af148ff73e2b9d7ab22ad7c329b08fcb732dac74a36f
     read_by:
@@ -5604,16 +5665,19 @@ records:
     read_by:
     - endpoints
     - interactivity
+    - views
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.gpt-oss-120b.mlperf_gpt_oss_performance.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/gpt-oss-120b/r70/system_desc.json
     sha256: 2e9ffaf2ff7ba8a695a81b8ba5839064ac821e36e8eed43fbfa3bcb2c186080d
     read_by:
     - endpoints
     - interactivity
+    - views
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.gpt-oss-120b.mlperf_gpt_oss_performance.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/system_power.json
     sha256: 3e7fc0ab9b43ce45ec0f6208dad90a719bfe9edb5b0ead2a686b9e73a5e7f085
     read_by:
     - endpoints
     - interactivity
+    - views
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.gpt-oss-120b.mlperf_gpt_oss_performance.1/src/trtllm-gke/18nodes/point_1024/gpt_oss_120b_gke_disagg_point1024.yaml
     sha256: a924a36681aad2dffffca817d3f4525dce5ccf39ef52a85f25b76715880c5d32
     read_by:
@@ -14587,6 +14651,7 @@ records:
     read_by:
     - endpoints
     - interactivity
+    - views
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/results/ND_MI300X-v5/gpt-oss-120b/r1024/report.txt
     sha256: 902c53c44600fe856bddec77dcedefe8830180272fa747873e35d16fc42471a5
     read_by:
@@ -14596,6 +14661,7 @@ records:
     read_by:
     - endpoints
     - interactivity
+    - views
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/results/ND_MI300X-v5/gpt-oss-120b/r1024/server_configs/servers_from_logs.json
     sha256: 0c4e1214491808bfe39f8e71cd150d2db3ddc3741dda9645838cf57f8113d386
     read_by:
@@ -14609,6 +14675,7 @@ records:
     read_by:
     - endpoints
     - interactivity
+    - views
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/results/ND_MI300X-v5/gpt-oss-120b/r128/accuracy_results.json
     sha256: 257486536cfa0d8d4f44fb580fb20cd46e89f742f0befaef31f689bec6038fa5
     read_by:
@@ -14629,6 +14696,7 @@ records:
     read_by:
     - endpoints
     - interactivity
+    - views
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/results/ND_MI300X-v5/gpt-oss-120b/r128/report.txt
     sha256: 741dcef0d14d73ec803f6aeff43ee81624e995e2b368dfa1b59e786bfbf4c31f
     read_by:
@@ -14638,6 +14706,7 @@ records:
     read_by:
     - endpoints
     - interactivity
+    - views
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/results/ND_MI300X-v5/gpt-oss-120b/r128/server_configs/servers_from_logs.json
     sha256: 41bb1819eff5ff8173f362d335e8364aa42dbcd7e03e28dba9e011b7cb586585
     read_by:
@@ -14651,6 +14720,7 @@ records:
     read_by:
     - endpoints
     - interactivity
+    - views
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/results/ND_MI300X-v5/gpt-oss-120b/r2048/config.yaml
     sha256: 139861c57768cf1ae37d89ff19dfb7ccf38bfdb898affaf3d773922eccb5a7d1
     read_by:
@@ -14666,6 +14736,7 @@ records:
     read_by:
     - endpoints
     - interactivity
+    - views
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/results/ND_MI300X-v5/gpt-oss-120b/r2048/report.txt
     sha256: 1148716383979db5069299e428ed74d46ff0ffea10ee58135a81695d7abc2241
     read_by:
@@ -14675,6 +14746,7 @@ records:
     read_by:
     - endpoints
     - interactivity
+    - views
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/results/ND_MI300X-v5/gpt-oss-120b/r2048/server_configs/servers_from_logs.json
     sha256: 240c3eacb6bc5eda612a1745bc659dfd855050ba7c5ee9a71ddbf0bc51c01265
     read_by:
@@ -14688,6 +14760,7 @@ records:
     read_by:
     - endpoints
     - interactivity
+    - views
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/results/ND_MI300X-v5/gpt-oss-120b/r256/config.yaml
     sha256: a40c4be1c5819e09dc665cdaf9eabf4b1877340dd3e5b0bc99d7e5483f3a750d
     read_by:
@@ -14703,6 +14776,7 @@ records:
     read_by:
     - endpoints
     - interactivity
+    - views
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/results/ND_MI300X-v5/gpt-oss-120b/r256/report.txt
     sha256: f3a2b91c98631dc24f72b570856ad80736f97db2145b14321ffff3d0237802b9
     read_by:
@@ -14712,6 +14786,7 @@ records:
     read_by:
     - endpoints
     - interactivity
+    - views
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/results/ND_MI300X-v5/gpt-oss-120b/r256/server_configs/servers_from_logs.json
     sha256: 7f80186a0b80e6d29c853474356a9856cc53f39ec3321cecb976163d0b390fb3
     read_by:
@@ -14725,6 +14800,7 @@ records:
     read_by:
     - endpoints
     - interactivity
+    - views
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/results/ND_MI300X-v5/gpt-oss-120b/r32/accuracy_results.json
     sha256: 3a8ffd322de11673d9a7f42b24880acfd63299534d393b9840aea8e454ba14ad
     read_by:
@@ -14745,6 +14821,7 @@ records:
     read_by:
     - endpoints
     - interactivity
+    - views
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/results/ND_MI300X-v5/gpt-oss-120b/r32/report.txt
     sha256: d86523b8f7dc2b32298022cd95350357624df353b2bb5fe30859c6f31ea7e97d
     read_by:
@@ -14754,6 +14831,7 @@ records:
     read_by:
     - endpoints
     - interactivity
+    - views
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/results/ND_MI300X-v5/gpt-oss-120b/r32/server_configs/servers_from_logs.json
     sha256: 0fc19e7df30d34bb4878f952c14e6b7bbba6af2b71a3dab7059b21d57416b31a
     read_by:
@@ -14767,6 +14845,7 @@ records:
     read_by:
     - endpoints
     - interactivity
+    - views
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/results/ND_MI300X-v5/gpt-oss-120b/r4096/accuracy_results.json
     sha256: 73c38ff86d976084487a957432db906249738db44b78af76eb83df5311a9aa5b
     read_by:
@@ -14787,6 +14866,7 @@ records:
     read_by:
     - endpoints
     - interactivity
+    - views
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/results/ND_MI300X-v5/gpt-oss-120b/r4096/report.txt
     sha256: aa1b3712f91a8db2e8bb996489747d433f7744afadfc00fdbc41c5bfd59835a8
     read_by:
@@ -14796,6 +14876,7 @@ records:
     read_by:
     - endpoints
     - interactivity
+    - views
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/results/ND_MI300X-v5/gpt-oss-120b/r4096/server_configs/servers_from_logs.json
     sha256: 5cd2b9f6b37d9ddac3290750c4eda98544e1aef1fe8a904988b9c4f3830981ef
     read_by:
@@ -14809,6 +14890,7 @@ records:
     read_by:
     - endpoints
     - interactivity
+    - views
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/results/ND_MI300X-v5/gpt-oss-120b/r48/accuracy_results.json
     sha256: b1058ee436de0d4a5c6fb5208908460e42ba7e4528774a9464dbcad91c78d204
     read_by:
@@ -14829,6 +14911,7 @@ records:
     read_by:
     - endpoints
     - interactivity
+    - views
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/results/ND_MI300X-v5/gpt-oss-120b/r48/report.txt
     sha256: 7fbf7349e18674c416163fecb904a00d53e4664f3d53a3aef152a314d81a8488
     read_by:
@@ -14838,6 +14921,7 @@ records:
     read_by:
     - endpoints
     - interactivity
+    - views
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/results/ND_MI300X-v5/gpt-oss-120b/r48/server_configs/servers_from_logs.json
     sha256: d26e76e4f81fb38d9f8fed043d39256042a25c1b57ffec644ebf0ca03000db02
     read_by:
@@ -14851,6 +14935,7 @@ records:
     read_by:
     - endpoints
     - interactivity
+    - views
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/results/ND_MI300X-v5/gpt-oss-120b/r6396/accuracy_results.json
     sha256: 958950477fa8e25f148372141c819ae772660662b62f097061e32c2e685dc60f
     read_by:
@@ -14871,6 +14956,7 @@ records:
     read_by:
     - endpoints
     - interactivity
+    - views
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/results/ND_MI300X-v5/gpt-oss-120b/r6396/report.txt
     sha256: 15797512bab8640bc062c2c4f3e543e51883960b7e22e2845b7f14f09d38343f
     read_by:
@@ -14880,6 +14966,7 @@ records:
     read_by:
     - endpoints
     - interactivity
+    - views
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/results/ND_MI300X-v5/gpt-oss-120b/r6396/server_configs/servers_from_logs.json
     sha256: cf09073020617f0c2efbd697c7a162247813f1597633cd25572b94607081665d
     read_by:
@@ -14893,11 +14980,13 @@ records:
     read_by:
     - endpoints
     - interactivity
+    - views
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/results/ND_MI300X-v5/system_power.json
     sha256: 8596588e2b02a19ec862fd1037ec12f400adbb9edb79067d4f65b9f6cb9be197
     read_by:
     - endpoints
     - interactivity
+    - views
   - path: data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/src/vllm/README.md
     sha256: 3a32fee526160ea39353560d31a8b5d2161c5004a2bcfb6e970a43498a8c8fc3
     read_by:
@@ -19514,7 +19603,7 @@ records:
     - interactivity
   outputs:
   - path: artifact/figures/fig08_views/fig_views.pdf
-    sha256: b8fe4cd3f8938baafd8288f0e630962504e47b0c34b250017da5089707672bad
+    sha256: 3ba1e19b406ae4884ea2736ddb0114f4a4a79cff9d20e18c5ac3bf66569fade3
   - path: artifact/figures/fig08_views/fig_views.png
-    sha256: d94024fcd6d2475524e0c93348dee64d394dadc55858e9e20554d65fa70948c9
+    sha256: a10e2c84aa2ad8d0273b339984cd9a5da6bfaedccbada48e75211e0518712db2
   drift: []

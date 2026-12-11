@@ -4,11 +4,11 @@ meta:
   matching_rule: printed value p with d decimals matches f(v) within 0.5*10^-d, f in {v, 100v, v/1000, 1000v, 100(v-1), 100(1-v)}
     (each match names its transform); paragraph pointers first, then every key of the units the file cites
   claims: 81
-  numbers: 322
-  numbers_matched_in_paragraph_pointers: 19
+  numbers: 366
+  numbers_matched_in_paragraph_pointers: 18
   numbers_matched_in_file_units: 0
   numbers_unmatched_discriminating: 0
-  numbers_from_registry: 303
+  numbers_from_registry: 348
   numbers_from_registry_unit_not_in_paragraph_pointers: 0
   macros_undefined: 0
 units:
@@ -24065,10 +24065,72 @@ units:
     method: artifact/analyses/suites_state/METHOD.md
   views:
     results: artifact/analyses/views/results.json
-    results_values_sha256: 1ff654ae98f0faa1fc9ec6a3692d27d39c143d8796af674742c0d1159441d21a
+    results_values_sha256: c3fccc47110d26cbd55548d79d5944cd254251f5cec6dd2a0da5785e8805eeff
     script: artifact/analyses/views/analysis.py
-    script_sha256: 6f31b6e6515c741523713e5547b2d3ddb7b8d65157fd81ba73d78eeb91aa9949
+    script_sha256: eb6d4bf61e761b30d1343646b41f2e6c18fc2d1df49216d5a51524087a98dc94
     raw_inputs:
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.deepseek-r1.deepseek_r1_eval.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/deepseek-r1/r1024/point.yaml
+      : 030bc7f0c1ad1e9779159138c5f138fe6c311574481c4ff80a8f3dfaa2055fde
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.deepseek-r1.deepseek_r1_eval.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/deepseek-r1/r1024/result_summary.json
+      : fef3fcc8780225665b002b79cf2117ab3db7d4be59c133a74dfc9ff78759db6b
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.deepseek-r1.deepseek_r1_eval.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/deepseek-r1/r1024/system_desc.json
+      : a3b78d2b8f663efef5507d564877e8453e250b41f2ffd5716a27ba9f8fc51054
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.deepseek-r1.deepseek_r1_eval.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/deepseek-r1/r128/point.yaml
+      : ecc7afa556c235aa9abbf9c69e722aa2eb758c50add72aca4f9d7d536e093167
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.deepseek-r1.deepseek_r1_eval.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/deepseek-r1/r128/result_summary.json
+      : 85a49897b677a922987029c374c39dd4c6cf69adc702d8018a2ceeb718f0d747
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.deepseek-r1.deepseek_r1_eval.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/deepseek-r1/r128/system_desc.json
+      : 2e05e5b2c24f29315a2f16e4b8d8779ef554c90292ba1b55261e08999c42ecdd
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.deepseek-r1.deepseek_r1_eval.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/deepseek-r1/r2048/point.yaml
+      : c714b29c4faa2a5799b7eb1100cd8f61361572d8d7df58d030bac7855dd1c9c8
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.deepseek-r1.deepseek_r1_eval.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/deepseek-r1/r2048/result_summary.json
+      : c3dc72e2e7810d78809b07687cd7f6e8013ad7d5d8d621c23de3f14e7424c028
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.deepseek-r1.deepseek_r1_eval.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/deepseek-r1/r2048/system_desc.json
+      : 1c79f579d7edcc5d6c0c15d7f9160d9d25dc6f9d2846a30f56064934882fc75e
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.deepseek-r1.deepseek_r1_eval.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/deepseek-r1/r256/point.yaml
+      : 9180ec69504c2d7fbfd6eeeec4faf6bc83c1146d50548473d16dec11db12a199
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.deepseek-r1.deepseek_r1_eval.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/deepseek-r1/r256/result_summary.json
+      : 7c579af775fdcf6a9c55dd7478ae722d32681713731774036e16c981138df586
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.deepseek-r1.deepseek_r1_eval.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/deepseek-r1/r256/system_desc.json
+      : 3982f041202dae13c3d24a0f568fa5598f9cb57f5d01ec6d13cb5761d424b54c
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.deepseek-r1.deepseek_r1_eval.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/deepseek-r1/r32/point.yaml
+      : b8fce4e0511b2a6e7fc9db485fdfea0a18ed97e3cfbe81dcb2ad13ec90861d33
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.deepseek-r1.deepseek_r1_eval.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/deepseek-r1/r32/result_summary.json
+      : 6fc8d94a4c3ae78cad73973987f55f0f75ed7a86a7d09780e616f1b68b5dcdc7
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.deepseek-r1.deepseek_r1_eval.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/deepseek-r1/r32/system_desc.json
+      : 82f5cf59c4766408c55b32bf67fbb34cb69b054d7aae0968e0e2c94ac0da3551
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.deepseek-r1.deepseek_r1_eval.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/deepseek-r1/r4096/point.yaml
+      : bcf5dd9ef4e3bbb86924d2cc1d0e2c114527c76ecc576c3d39a0798d8435739c
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.deepseek-r1.deepseek_r1_eval.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/deepseek-r1/r4096/result_summary.json
+      : db0c1261b75d3a63b811a853d791c642498025ecfaee99fd0b1a4c0f03c52b5f
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.deepseek-r1.deepseek_r1_eval.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/deepseek-r1/r4096/system_desc.json
+      : b3595056b8d8242f5c7f41e2fba1f9efa0322036f8d662736ff41219db5e6262
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.deepseek-r1.deepseek_r1_eval.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/deepseek-r1/r48/point.yaml
+      : 7e97a983b2511cce447c9a893900605547384396c4a2377283885d2ad64edd69
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.deepseek-r1.deepseek_r1_eval.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/deepseek-r1/r48/result_summary.json
+      : c092d6a86f290e6477bb1e645352dce895f2132db8b3d421c1b04abd8f9ddfac
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.deepseek-r1.deepseek_r1_eval.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/deepseek-r1/r48/system_desc.json
+      : a1ea822882a03efc481f0322eae4c3f2652cce97e5e06ebd58620a2d96153a6b
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.deepseek-r1.deepseek_r1_eval.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/deepseek-r1/r512/point.yaml
+      : 23d80afc199b8be1b9e3d16bcc520661d19ec221eb397fd1895fbe5eec299f67
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.deepseek-r1.deepseek_r1_eval.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/deepseek-r1/r512/result_summary.json
+      : 909a9f1534d9fe987cb4afadc341c30a31e653c463763348df365b24c1f2361b
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.deepseek-r1.deepseek_r1_eval.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/deepseek-r1/r512/system_desc.json
+      : bd38837eecc542b98c415ec4c1a4dd32e3beafa4118b2e940b966491978be30b
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.deepseek-r1.deepseek_r1_eval.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/deepseek-r1/r64/point.yaml
+      : ea9ed4033f3725ab83230bca7be00634f4c66be4bc3414a08a9993949fac65bc
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.deepseek-r1.deepseek_r1_eval.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/deepseek-r1/r64/result_summary.json
+      : 6e88c7d37e0ea919b2b0a363f5e43c48956bd194aa1f38384689ffb1fe9a5edf
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.deepseek-r1.deepseek_r1_eval.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/deepseek-r1/r64/system_desc.json
+      : fa2446dad95e50b593ed11565003ec778f9e5d278686368c13140221800b3fb7
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.deepseek-r1.deepseek_r1_eval.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/deepseek-r1/r8192/point.yaml
+      : 7f772f578c70f7a5debec0f46bec3fb9f04a4e8bbc73a78ac663594b0ae5756a
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.deepseek-r1.deepseek_r1_eval.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/deepseek-r1/r8192/result_summary.json
+      : a427e25274ddcb661329eaf0d36ba5af0851b9d30988bfd96abd44ca7048baf8
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.deepseek-r1.deepseek_r1_eval.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/deepseek-r1/r8192/system_desc.json
+      : b788fff1985e755286aa9cb8d6a3e61be8519a0d17790dea016db5231bf90fcd
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.deepseek-r1.deepseek_r1_eval.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/system_power.json
+      : 3e7fc0ab9b43ce45ec0f6208dad90a719bfe9edb5b0ead2a686b9e73a5e7f085
       ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.2/results/GB300-NVL72_GB300-288GB_aarch64x4_vLLM-Dynamo/deepseek-v4_1-flash/r1024/point.yaml
       : 0864ebc44bc5943bc328f437c2777471f3e807af7ba105230936b141df893540
       ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.2/results/GB300-NVL72_GB300-288GB_aarch64x4_vLLM-Dynamo/deepseek-v4_1-flash/r1024/result_summary.json
@@ -24125,6 +24187,56 @@ units:
       : 75a5435f610f6fc344a26f6c8dacc5573e6c95b93a2f95a53376d969332ecb44
       ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.deepseek-v4_1-flash.mlperf_agentic_inference_dataset.2/results/GB300-NVL72_GB300-288GB_aarch64x4_vLLM-Dynamo/system_power.json
       : 12cbba05fecd8c534a8698bb8821cf8a07c02f9ae52408917b865fd35e69a8ae
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.gpt-oss-120b.mlperf_gpt_oss_performance.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/gpt-oss-120b/r1024/point.yaml
+      : ae5dbcd7beb94982e011aaca601e66510979f780727754863981f1c9397577fc
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.gpt-oss-120b.mlperf_gpt_oss_performance.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/gpt-oss-120b/r1024/result_summary.json
+      : e705635a2b470efb2b1840f1d887286b9df6f81d765226f91d1c57b14a99ddd7
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.gpt-oss-120b.mlperf_gpt_oss_performance.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/gpt-oss-120b/r1024/system_desc.json
+      : a70c565c718a84235299f51affa079b67ca0906d950ab2cf304d332a1e40a3f8
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.gpt-oss-120b.mlperf_gpt_oss_performance.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/gpt-oss-120b/r140/point.yaml
+      : 80337ff964fb3d68fa3f998016fec80202823ab76f4ad32c4519a2350c36cf7c
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.gpt-oss-120b.mlperf_gpt_oss_performance.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/gpt-oss-120b/r140/result_summary.json
+      : 4f20f135029cd9b7a44b7b3d99bfc4f0abc25e539a08a6d6fa13aee91b1d5330
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.gpt-oss-120b.mlperf_gpt_oss_performance.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/gpt-oss-120b/r140/system_desc.json
+      : a4258a0f3fab2a716f45edfda460d1b30a7c182f028975237fa7459336bb1a96
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.gpt-oss-120b.mlperf_gpt_oss_performance.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/gpt-oss-120b/r17/point.yaml
+      : 44ce0a1f073139da10976cd4290b945ea939c0297f59c3c9320ad0f858eafb1f
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.gpt-oss-120b.mlperf_gpt_oss_performance.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/gpt-oss-120b/r17/result_summary.json
+      : 836cf57f68327724e165752b3efefe553da5a575157064e1467acf6dfb48ab4e
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.gpt-oss-120b.mlperf_gpt_oss_performance.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/gpt-oss-120b/r17/system_desc.json
+      : 1979838b56e55add09bee8bc2660997e75e921187758a178b626f278435d0f7e
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.gpt-oss-120b.mlperf_gpt_oss_performance.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/gpt-oss-120b/r22528/point.yaml
+      : fec90468af53a177efb044703fd0088c6d065786ce61f4a0344289a6992b5691
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.gpt-oss-120b.mlperf_gpt_oss_performance.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/gpt-oss-120b/r22528/result_summary.json
+      : b2c9131538ea200e84e05f8cdf81af70f78ba68cd5aad5bb6c0bb0089285270a
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.gpt-oss-120b.mlperf_gpt_oss_performance.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/gpt-oss-120b/r22528/system_desc.json
+      : 07d5f2136663aab702f923a029cc6665f0a25d9af524042f5a3849a4b9280c68
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.gpt-oss-120b.mlperf_gpt_oss_performance.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/gpt-oss-120b/r272/point.yaml
+      : 919367628b2c0098e4c2aaa4945618853c46701c01cd36cfb40a6a175f687a36
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.gpt-oss-120b.mlperf_gpt_oss_performance.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/gpt-oss-120b/r272/result_summary.json
+      : f8c3ffa4f00b75b0f2b4345fe38e5b8ea08f66b27795a4d34549b11d00e33d08
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.gpt-oss-120b.mlperf_gpt_oss_performance.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/gpt-oss-120b/r272/system_desc.json
+      : c9993508f96450eddc72f1a769b242f6b500823e35f524ae6b96b169581108bc
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.gpt-oss-120b.mlperf_gpt_oss_performance.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/gpt-oss-120b/r35/point.yaml
+      : 42776cedd9e7c9b3e9d306f22fef35b46e9437643d00e40bcbf09aabea27c301
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.gpt-oss-120b.mlperf_gpt_oss_performance.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/gpt-oss-120b/r35/result_summary.json
+      : cdf7b20cad9735043060a252506fa6b46822738f72fcac2de36f3d8535810e41
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.gpt-oss-120b.mlperf_gpt_oss_performance.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/gpt-oss-120b/r35/system_desc.json
+      : d2b8a75a85882447ad6b6cdb5c86bb023de059b25bccc050fa439cbbfc7f0c5e
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.gpt-oss-120b.mlperf_gpt_oss_performance.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/gpt-oss-120b/r3840/point.yaml
+      : cbc5b22d702248b1e5bb1e7cf92fda72e400823a92764aa7b6d48a7e005fa24a
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.gpt-oss-120b.mlperf_gpt_oss_performance.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/gpt-oss-120b/r3840/result_summary.json
+      : 6cf3be7700b8f908be58cc5d110a3554eeb8898b81035d3f9e0ef87759539a01
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.gpt-oss-120b.mlperf_gpt_oss_performance.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/gpt-oss-120b/r3840/system_desc.json
+      : 9e5adf1527391f73d91c2647dff82cf3f189330d32f190c1bc59c81432bf450b
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.gpt-oss-120b.mlperf_gpt_oss_performance.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/gpt-oss-120b/r70/point.yaml
+      : fe7da670fcc00f5570179e6ba37995b5f313e96faf69378412518e79c66671a1
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.gpt-oss-120b.mlperf_gpt_oss_performance.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/gpt-oss-120b/r70/result_summary.json
+      : 4750a9ac32126551de88ca1e5b8acf718aab42cfa4ffbd2054606f16b86c7e4d
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.gpt-oss-120b.mlperf_gpt_oss_performance.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/gpt-oss-120b/r70/system_desc.json
+      : 2e9ffaf2ff7ba8a695a81b8ba5839064ac821e36e8eed43fbfa3bcb2c186080d
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.gpt-oss-120b.mlperf_gpt_oss_performance.1/results/GB300-NVL72_GB300-288GB_aarch64x72_TRTLLM/system_power.json
+      : 3e7fc0ab9b43ce45ec0f6208dad90a719bfe9edb5b0ead2a686b9e73a5e7f085
       ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.kimi-k3.mlperf_agentic_inference_dataset.1/results/GB300-NVL72_GB300-288GB_aarch64x32_TRTLLM-Dynamo/kimi-k3/r1024/point.yaml
       : 9253935e45680d4a77ec312f6c31d169de76fd65ab45aa8aa9c7809e2d1f7743
       ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C0/Google/1.0.0.kimi-k3.mlperf_agentic_inference_dataset.1/results/GB300-NVL72_GB300-288GB_aarch64x32_TRTLLM-Dynamo/kimi-k3/r1024/result_summary.json
@@ -24807,6 +24919,56 @@ units:
       : f7f82b62704e56771e688b04a6ab0ad3bf6854fc46783aa086ed2bf457750e29
       ? data/raw/endpoints/endpoints_results_v1.0/2026-11-C1/org/1.0.1.kimi-k3.agentic_combined.2/results/Azure_ND_GB300-v6/system_power.json
       : d94f57a38fc5345d8e5e2941788afa4372688467b6878388e238c5aa01c87e94
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/results/ND_MI300X-v5/gpt-oss-120b/r1024/point.yaml
+      : b629fd2ac3207cefb59c733c7d3bcd5b5bc92c54deb94e113b13dbfb72dbc097
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/results/ND_MI300X-v5/gpt-oss-120b/r1024/result_summary.json
+      : df96dca14e0684ce2273dd97f190814bd89633088cf7d3422ef6112b8f708e86
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/results/ND_MI300X-v5/gpt-oss-120b/r1024/system_desc.json
+      : 98f32b3404aeac314a742dec997ee05ac0c5a458081d3956e8b6f2c7dd4e83f9
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/results/ND_MI300X-v5/gpt-oss-120b/r128/point.yaml
+      : 4936f6ad2c0587a7e39bf0aca5248cb63cfb7a795b7dddc4dd68dc177d9f8047
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/results/ND_MI300X-v5/gpt-oss-120b/r128/result_summary.json
+      : 46e4d2a19fde2ff426e4bc10a7436034bbc68ff6a8f86c12ed47246ec9abbc23
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/results/ND_MI300X-v5/gpt-oss-120b/r128/system_desc.json
+      : 98f32b3404aeac314a742dec997ee05ac0c5a458081d3956e8b6f2c7dd4e83f9
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/results/ND_MI300X-v5/gpt-oss-120b/r2048/point.yaml
+      : aa8c6b519f355e183443f8a7d8e74c7885c0cc52f0035c2c1e11124a39b842e2
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/results/ND_MI300X-v5/gpt-oss-120b/r2048/result_summary.json
+      : 35cc593860ac39518b9f37d5ca60530bb29032d202bc2255b2505882871cfbc6
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/results/ND_MI300X-v5/gpt-oss-120b/r2048/system_desc.json
+      : 98f32b3404aeac314a742dec997ee05ac0c5a458081d3956e8b6f2c7dd4e83f9
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/results/ND_MI300X-v5/gpt-oss-120b/r256/point.yaml
+      : 0be5134db2c062105b98677d54124cc70670b90ded725bc38a303c128a7cf898
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/results/ND_MI300X-v5/gpt-oss-120b/r256/result_summary.json
+      : 36cb302a82eeb8ad6cc48e59ae243f157d9e1e41b18e7566a44b9b11d97c99d2
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/results/ND_MI300X-v5/gpt-oss-120b/r256/system_desc.json
+      : 98f32b3404aeac314a742dec997ee05ac0c5a458081d3956e8b6f2c7dd4e83f9
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/results/ND_MI300X-v5/gpt-oss-120b/r32/point.yaml
+      : b22e842053926b029d6f1c923f7f51e60dba4c8df2d73c07637431be46fd2c44
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/results/ND_MI300X-v5/gpt-oss-120b/r32/result_summary.json
+      : 816d15b09c725904bab86049f521474305019d95433d8f71c3c83b65672883d7
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/results/ND_MI300X-v5/gpt-oss-120b/r32/system_desc.json
+      : 98f32b3404aeac314a742dec997ee05ac0c5a458081d3956e8b6f2c7dd4e83f9
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/results/ND_MI300X-v5/gpt-oss-120b/r4096/point.yaml
+      : 3f35b1638f098f690f1daf24c3216847f05cb0353401fe09f928b3318f067b3d
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/results/ND_MI300X-v5/gpt-oss-120b/r4096/result_summary.json
+      : 5dfd80939f44fc89b7c0d995967c3dd8c9c0e69c39c22f7cc6c1f59ee0a26911
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/results/ND_MI300X-v5/gpt-oss-120b/r4096/system_desc.json
+      : 98f32b3404aeac314a742dec997ee05ac0c5a458081d3956e8b6f2c7dd4e83f9
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/results/ND_MI300X-v5/gpt-oss-120b/r48/point.yaml
+      : 2f96a8aa0d25b02a77a4598d0ea9dad719f2649f720315b6e6dfd8c9718c4d25
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/results/ND_MI300X-v5/gpt-oss-120b/r48/result_summary.json
+      : 1d57698a0cffd22bafc9cf5ce6dfc64d2b377c70aa97cd5371af992a67b92851
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/results/ND_MI300X-v5/gpt-oss-120b/r48/system_desc.json
+      : 98f32b3404aeac314a742dec997ee05ac0c5a458081d3956e8b6f2c7dd4e83f9
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/results/ND_MI300X-v5/gpt-oss-120b/r6396/point.yaml
+      : a73d0de6e653cc35eb5112d6b458ad5a18a24ee1106b70307acf447fd544ddcf
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/results/ND_MI300X-v5/gpt-oss-120b/r6396/result_summary.json
+      : 9a615bcea7ac36837da8f6c0bd10e6999741de645e4b4da918fdeb12401cb626
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/results/ND_MI300X-v5/gpt-oss-120b/r6396/system_desc.json
+      : 98f32b3404aeac314a742dec997ee05ac0c5a458081d3956e8b6f2c7dd4e83f9
+      ? data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Azure/1.0.1.gpt-oss-120b.mlperf_gpt_oss_performance.2/results/ND_MI300X-v5/system_power.json
+      : 8596588e2b02a19ec862fd1037ec12f400adbb9edb79067d4f65b9f6cb9be197
       ? data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.2/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_vLLM_+_Krai_MoE+sparseMLA_kernels)/deepseek-v4_1-flash/r128/point.yaml
       : f719486e181257a6df58e369ac4888856086f56bef24967fee9096b59aad4393
       ? data/raw/endpoints/endpoints_results_v1.0/2026-12-C0/Krai/1.0.0.deepseek-v4_1-flash.agentic_combined.2/results/Dell_PowerEdge_XE9680_(8x_MI300X-OAM-192GB,_vLLM_+_Krai_MoE+sparseMLA_kernels)/deepseek-v4_1-flash/r128/result_summary.json
@@ -27011,70 +27173,9 @@ claims:
   - artifact/sources/repo_cache/EP/examples/10_Agentic_Inference/README.md
   evidence_pointers:
   - source_facts/swe_bench_runs_agentic
-- id: sec4_endpoints:p20
+- id: sec4_endpoints:p21
   file: sections/sec4_endpoints.tex
-  line: 89
-  text: \begin{figure*}[t] \centering \includegraphics[width=0.93\textwidth]{artifact/figures/fig06_endpoints_modelview/fig_endpoints_modelview.pdf}
-    \caption{A newer system's advantage is larger when each user needs faster replies. Sub-A's HBM4 platform serves 1.83 to
-    1.88$\times$ the throughput of its HBM3e platform at peak, and 2.8 to 4.7$\times$ at the fastest preset per-user rate
-    both reach. (a) to (c
-  numbers:
-  - printed: '1.83'
-    macro: gen-peak-ratio-min
-    unit: interactivity
-    key: gen_pairs_range.value.peak_ratio.min
-    value: 1.8258131684148724
-    transform: 'format {"decimals": 2}'
-    match_scope: registry
-    unit_in_paragraph_pointers: true
-  - printed: '1.88'
-    macro: gen-peak-ratio-max
-    unit: interactivity
-    key: gen_pairs_range.value.peak_ratio.max
-    value: 1.8777877266587808
-    transform: 'format {"decimals": 2}'
-    match_scope: registry
-    unit_in_paragraph_pointers: true
-  - printed: '2.8'
-    macro: gen-fast-ratio-min
-    unit: interactivity
-    key: gen_pairs_range.value.R_at_largest_shared_target.min
-    value: 2.834545982045785
-    transform: 'format {"decimals": 1}'
-    match_scope: registry
-    unit_in_paragraph_pointers: true
-  - printed: '4.7'
-    macro: gen-fast-ratio-max
-    unit: interactivity
-    key: gen_pairs_range.value.R_at_largest_shared_target.max
-    value: 4.701943547215674
-    transform: 'format {"decimals": 1}'
-    match_scope: registry
-    unit_in_paragraph_pointers: true
-  - printed: '100'
-    unit: interactivity
-    key: gen_pairs.G1.R_interp.100(key)
-    value: 100.0
-    transform: none
-    match_scope: paragraph
-  citations: []
-  source_files: []
-  evidence_pointers:
-  - interactivity/fig_series
-  - stepcost/fig7d_series
-  - endpoints/curve_workload_type_by_release
-  - endpoints/METHOD.md
-  - interactivity/gen_pairs.G1.peak_ratio
-  - interactivity/gen_pairs.G2.peak_ratio
-  - interactivity/gen_pairs.G3.peak_ratio
-  - interactivity/gen_pairs.G1.R_interp
-  - interactivity/gen_pairs.G3.R_interp
-  - interactivity/targets_tok_s_user
-  - interactivity/fig_series
-  - findings-curves/e2_nodes_are_4acc_trays
-- id: sec4_endpoints:p22
-  file: sections/sec4_endpoints.tex
-  line: 103
+  line: 91
   text: Lesson~2 showed serving outgrowing one server, so we time the service where a user sits. The clock starts when a client
     issues a request and stops as tokens arrive back at that client, so routing, queueing, cache lookup, and the network hop
     all fall inside the measurement. The client sends each turn over HTTP with a session-ID header~, and the submitter configures
@@ -27085,9 +27186,9 @@ claims:
   - mlcommons2026endpointsrules
   source_files: []
   evidence_pointers: []
-- id: sec4_endpoints:p23
+- id: sec4_endpoints:p22
   file: sections/sec4_endpoints.tex
-  line: 106
+  line: 94
   text: A client outside the service must never become the bottleneck. The reference client spreads requests from one load-generating
     process over worker processes pinned to CPU cores and takes every timestamp in the load-generating process, so TTFT carries
     a small fixed bias that its documentation gives as 20 to 100 microseconds. Against a test server with no compute, the
@@ -27119,9 +27220,9 @@ claims:
   - source_facts/client_per_request_overhead_us
   - source_facts/client_streaming_send_qps_k
   - source_facts/ttft_zmq_bias_us
-- id: sec4_endpoints:p24
+- id: sec4_endpoints:p23
   file: sections/sec4_endpoints.tex
-  line: 110
+  line: 98
   text: 'The rules define two client scenarios, and both include network latency in every timing~. In Client on Prem (CoP),
     the submitter runs the reference client and the server, co-located or joined by a local network, and documents the topology
     and baseline latency~. In Client over Network (CoN), MLCommons runs the client and reaches the endpoint across the public
@@ -27134,9 +27235,9 @@ claims:
   evidence_pointers:
   - corpus/network_division_summary.rows
   - endpoints/rules_system_desc_fields_scenario
-- id: sec4_endpoints:p25
+- id: sec4_endpoints:p24
   file: sections/sec4_endpoints.tex
-  line: 113
+  line: 101
   text: A timer outside the service measures the whole deployment but cannot see how it is built, so every v1.0 accelerator
     load point declares its serving setup. Each states whether it uses disaggregated serving and which scale-up interconnect
     joins its accelerators. In the published results, every multi-tray point runs within one 72-accelerator scale-up domain,
@@ -27172,9 +27273,9 @@ claims:
   - endpoints/accelerator_points_disaggregated_field_stated
   - endpoints/multitray_scaleup_domain_sizes
   - endpoints/multitray_within_one_domain
-- id: sec4_endpoints:p27
+- id: sec4_endpoints:p26
   file: sections/sec4_endpoints.tex
-  line: 121
+  line: 109
   text: A CPU server and a rack cannot be compared on raw throughput, since the larger system would trivially win, so Endpoints
     divides each point's throughput by the power provisioned for the hardware that point engages~. The v1.0 ratings run from
     1.5~kW for the CPU server to 152~kW for a full rack. Measured energy per unit of work would be the ideal denominator,
@@ -27201,9 +27302,9 @@ claims:
   source_files: []
   evidence_pointers:
   - endpoints/rated_kw_range
-- id: sec4_endpoints:p28
+- id: sec4_endpoints:p27
   file: sections/sec4_endpoints.tex
-  line: 126
+  line: 114
   text: Tier~3 offers two paths. A submitter can declare the provisioned power its system is actually rated for, from an official
     published reference such as a rack rating, scaled by whole nodes for a partial rack. Endpoints prefers this path, because
     it keeps results transparent and reproducible. A submitter whose system has no published rating, such as a non-standard
@@ -27264,9 +27365,9 @@ claims:
   evidence_pointers:
   - endpoints/overhead_percent
   - findings-work/e7_same_tray_ratio_minus_1
-- id: sec4_endpoints:p29
+- id: sec4_endpoints:p28
   file: sections/sec4_endpoints.tex
-  line: 130
+  line: 118
   text: Every submitter-supplied value must cite a public, verifiable source, because a self-declared figure counts as no
     value, and a result that relies on MLCommons defaults is tagged as estimated. A submitter that finds the formula or a
     default materially different from its system's actual provisioned power must report the divergence, whether the estimate
@@ -27306,9 +27407,9 @@ claims:
   - endpoints/n_curves
   - endpoints/overhead_percent
   - endpoints/overhead_fraction
-- id: sec4_endpoints:p31
+- id: sec4_endpoints:p30
   file: sections/sec4_endpoints.tex
-  line: 139
+  line: 127
   text: Endpoints keeps what made Inference comparable. It inherits fixed models, per-model accuracy targets, published for
     the agentic models and carried over from Inference for the single-turn ones, and peer review, which the cross-submitter
     spread of Section~ makes necessary. Every multi-turn point cleared its per-model inline accuracy threshold (Section~)~.
@@ -27321,9 +27422,9 @@ claims:
   - spread/spread_all.ratio_median
   - endpoints/agentic_points_inline_meets_threshold
   - spread/spread_all
-- id: sec4_endpoints:p32
+- id: sec4_endpoints:p31
   file: sections/sec4_endpoints.tex
-  line: 143
+  line: 131
   text: Endpoints defines each result by division, client scenario, workload type, and model. Standardized plays the role
     of Inference's Closed division and requires what the rules call model equivalence, full software disclosure, and whitebox
     transparency. Serviced, not yet open in v1.0, is defined for commercial API services reached over the public Internet
@@ -27334,9 +27435,9 @@ claims:
   source_files: []
   evidence_pointers:
   - endpoints/point_division_by_release
-- id: sec4_endpoints:p33
+- id: sec4_endpoints:p32
   file: sections/sec4_endpoints.tex
-  line: 146
+  line: 134
   text: The review process and measurement rules keep results comparable across submitters~. After an automated compliance
     check, reviewers from competing submitters have 21 days to file typed objections, such as methodology or reproducibility.
     A result cannot be edited during review, and an unanswered objection withdraws the submission~. Each submitter chooses
@@ -27432,6 +27533,133 @@ claims:
 - id: sec5a_findings:p5
   file: sections/sec5a_findings.tex
   line: 18
+  text: \begin{figure*}[t] \centering \includegraphics[width=\textwidth]{artifact/figures/fig08_views/fig_views.pdf} \caption{Three
+    readings of the same submitted points. (a)~Throughput per provisioned kilowatt of the 10 DeepSeek-V4.1-Flash curves against
+    E2E interactivity. Each line steps through the best throughput per kilowatt at each E2E interactivity or faster, using
+    submitted points only, and each p
+  numbers:
+  - printed: '10'
+    macro: views-ds-curves
+    unit: views
+    key: peak_spread_by_model.value["DeepSeek-V4.1-Flash"].curves
+    value: 10
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '24'
+    macro: wp-large-acc
+    unit: views
+    key: worked_pair.value.large_accelerators
+    value: 24
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '4'
+    macro: wp-small-acc
+    unit: views
+    key: worked_pair.value.small_accelerators
+    value: 4
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '1.06'
+    macro: wp-peak
+    unit: views
+    key: worked_pair.value.large_over_small_per_kw.peak
+    value: 1.0619074942040252
+    transform: 'format {"decimals": 2}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '1.74'
+    macro: wp-100
+    unit: views
+    key: worked_pair.value.large_over_small_per_kw["100"]
+    value: 1.7434435413082987
+    transform: 'format {"decimals": 2}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '100'
+    macro: gen-target-4-tok-s
+    unit: interactivity
+    key: targets_tok_s_user.value[3]
+    value: 100
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '2.24'
+    macro: wp-200
+    unit: views
+    key: worked_pair.value.large_over_small_per_kw["200"]
+    value: 2.238417138304516
+    transform: 'format {"decimals": 2}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '200'
+    macro: gen-target-top-tok-s
+    unit: interactivity
+    key: targets_top_tok_s_user.value
+    value: 200
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '5.17'
+    macro: wpt-small-lead-02
+    unit: views
+    key: worked_pair_ttft.value.small_over_large["0.2"]
+    value: 5.165596100027413
+    transform: 'format {"decimals": 2}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '0.2'
+    macro: ttft-b-02
+    unit: views
+    key: ttft_bounds_s.value.leader_grid[0]
+    value: 0.2
+    transform: 'format {"decimals": 1}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '1.74'
+    macro: wpt-large-lead-1
+    unit: views
+    key: worked_pair_ttft.value.large_over_small["1"]
+    value: 1.7434435413082987
+    transform: 'format {"decimals": 2}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '1'
+    macro: ttft-b-1
+    unit: views
+    key: ttft_bounds_s.value.leader_grid[2]
+    value: 1
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '1.83'
+    macro: gen-peak-ratio-min
+    unit: interactivity
+    key: gen_pairs_range.value.peak_ratio.min
+    value: 1.8258131684148724
+    transform: 'format {"decimals": 2}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '1.88'
+    macro: gen-peak-ratio-max
+    unit: interactivity
+    key: gen_pairs_range.value.peak_ratio.max
+    value: 1.8777877266587808
+    transform: 'format {"decimals": 2}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  citations: []
+  source_files: []
+  evidence_pointers:
+  - views/points
+  - interactivity/targets_tok_s_user
+  - views/worked_pair
+  - interactivity/gen_pairs
+- id: sec5a_findings:p6
+  file: sections/sec5a_findings.tex
+  line: 27
   text: 'Across the 18 multi-turn v1.0 curves, throughput per provisioned kilowatt places the CPU server, the eight-accelerator
     servers, and deployments of 4 to 48 accelerators on one axis. Taking each curve at its peak, raw throughput across the
     curves of one model spans 182$\times$ for DeepSeek-V4.1-Flash and 162$\times$ for Qwen3.6-35B-A3B, while throughput per
@@ -27569,145 +27797,59 @@ claims:
   source_files: []
   evidence_pointers:
   - views/curves
-- id: sec5a_findings:p6
+- id: sec5a_findings:p7
   file: sections/sec5a_findings.tex
-  line: 21
-  text: \begin{figure}[t] \centering \includegraphics[width=\columnwidth]{artifact/figures/fig08_views/fig_views.pdf} \caption{Throughput
-    per provisioned kilowatt of the 10 DeepSeek-V4.1-Flash curves against E2E interactivity, on log axes. Each line steps
-    through the best throughput per kilowatt at each E2E interactivity or faster, using submitted points only, and each point
-    is rated for the nodes it enga
+  line: 31
+  text: Consider a choice between two deployments of one platform by one submitter, Sub-A's HBM4 trays with 4 and with 24
+    accelerators (Figure~a). At peak, where each user's replies are slowest, the two deliver nearly the same throughput per
+    kilowatt, the larger 1.06$\times$ the smaller, and at 50 tokens per second per user, one of five preset targets from 10
+    to 200 that our pre-registration fixed, the ra
   numbers:
-  - printed: '10'
-    macro: views-ds-curves
+  - printed: '4'
+    macro: wp-small-acc
     unit: views
-    key: peak_spread_by_model.value["DeepSeek-V4.1-Flash"].curves
+    key: worked_pair.value.small_accelerators
+    value: 4
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '24'
+    macro: wp-large-acc
+    unit: views
+    key: worked_pair.value.large_accelerators
+    value: 24
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '1.06'
+    macro: wp-peak
+    unit: views
+    key: worked_pair.value.large_over_small_per_kw.peak
+    value: 1.0619074942040252
+    transform: 'format {"decimals": 2}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '50'
+    macro: gen-target-3-tok-s
+    unit: interactivity
+    key: targets_tok_s_user.value[2]
+    value: 50
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '10'
+    macro: gen-target-1-tok-s
+    unit: interactivity
+    key: targets_tok_s_user.value[0]
     value: 10
     transform: format {}
     match_scope: registry
     unit_in_paragraph_pointers: true
-  - printed: '24'
-    macro: wp-large-acc
-    unit: views
-    key: worked_pair.value.large_accelerators
-    value: 24
-    transform: format {}
-    match_scope: registry
-    unit_in_paragraph_pointers: true
-  - printed: '4'
-    macro: wp-small-acc
-    unit: views
-    key: worked_pair.value.small_accelerators
-    value: 4
-    transform: format {}
-    match_scope: registry
-    unit_in_paragraph_pointers: true
-  - printed: '1.06'
-    macro: wp-peak
-    unit: views
-    key: worked_pair.value.large_over_small_per_kw.peak
-    value: 1.0619074942040252
-    transform: 'format {"decimals": 2}'
-    match_scope: registry
-    unit_in_paragraph_pointers: true
-  - printed: '1.74'
-    macro: wp-100
-    unit: views
-    key: worked_pair.value.large_over_small_per_kw["100"]
-    value: 1.7434435413082987
-    transform: 'format {"decimals": 2}'
-    match_scope: registry
-    unit_in_paragraph_pointers: true
-  - printed: '100'
-    macro: gen-target-4-tok-s
-    unit: interactivity
-    key: targets_tok_s_user.value[3]
-    value: 100
-    transform: format {}
-    match_scope: registry
-    unit_in_paragraph_pointers: true
-  - printed: '2.24'
-    macro: wp-200
-    unit: views
-    key: worked_pair.value.large_over_small_per_kw["200"]
-    value: 2.238417138304516
-    transform: 'format {"decimals": 2}'
-    match_scope: registry
-    unit_in_paragraph_pointers: true
   - printed: '200'
     macro: gen-target-top-tok-s
     unit: interactivity
     key: targets_top_tok_s_user.value
     value: 200
-    transform: format {}
-    match_scope: registry
-    unit_in_paragraph_pointers: true
-  - printed: '50'
-    macro: gen-target-3-tok-s
-    unit: interactivity
-    key: targets_tok_s_user.value[2]
-    value: 50
-    transform: format {}
-    match_scope: registry
-    unit_in_paragraph_pointers: true
-  - printed: '100'
-    macro: gen-target-4-tok-s
-    unit: interactivity
-    key: targets_tok_s_user.value[3]
-    value: 100
-    transform: format {}
-    match_scope: registry
-    unit_in_paragraph_pointers: true
-  - printed: '200'
-    macro: gen-target-top-tok-s
-    unit: interactivity
-    key: targets_top_tok_s_user.value
-    value: 200
-    transform: format {}
-    match_scope: registry
-    unit_in_paragraph_pointers: true
-  citations: []
-  source_files: []
-  evidence_pointers:
-  - views/points
-  - interactivity/targets_tok_s_user
-  - views/worked_pair
-- id: sec5a_findings:p7
-  file: sections/sec5a_findings.tex
-  line: 30
-  text: Consider a choice between two deployments of one platform by one submitter, Sub-A's HBM4 trays with 4 and with 24
-    accelerators (Figure~). At peak, where each user's replies are slowest, the two deliver nearly the same throughput per
-    kilowatt, the larger 1.06$\times$ the smaller, and at 50 tokens per second per user, one of the preset targets of Section~,
-    the ratio is 1.01$\times$. At 100 the large
-  numbers:
-  - printed: '4'
-    macro: wp-small-acc
-    unit: views
-    key: worked_pair.value.small_accelerators
-    value: 4
-    transform: format {}
-    match_scope: registry
-    unit_in_paragraph_pointers: true
-  - printed: '24'
-    macro: wp-large-acc
-    unit: views
-    key: worked_pair.value.large_accelerators
-    value: 24
-    transform: format {}
-    match_scope: registry
-    unit_in_paragraph_pointers: true
-  - printed: '1.06'
-    macro: wp-peak
-    unit: views
-    key: worked_pair.value.large_over_small_per_kw.peak
-    value: 1.0619074942040252
-    transform: 'format {"decimals": 2}'
-    match_scope: registry
-    unit_in_paragraph_pointers: true
-  - printed: '50'
-    macro: gen-target-3-tok-s
-    unit: interactivity
-    key: targets_tok_s_user.value[2]
-    value: 50
     transform: format {}
     match_scope: registry
     unit_in_paragraph_pointers: true
@@ -27830,7 +27972,7 @@ claims:
   - interactivity/targets_tok_s_user
 - id: sec5a_findings:p8
   file: sections/sec5a_findings.tex
-  line: 33
+  line: 34
   text: The 6 DeepSeek-V4.1-Flash curves on eight-accelerator servers, all from Sub-B, reach at most 130 tokens per second
     per user among their submitted points, and none reaches 200, while the 4 deployments on four-accelerator trays reach 270
     to 533. Within one memory type, the best HBM3e tray deployment, with 4 accelerators, leads the best HBM3e server, with
@@ -27987,11 +28129,11 @@ claims:
   - interactivity/targets_tok_s_user
 - id: sec5a_findings:p10
   file: sections/sec5a_findings.tex
-  line: 39
-  text: How much better a newer system is depends on how fast each user needs replies. The same submitter ran each of the
-    three models on two of its rack-scale platforms, an older one with HBM3e memory and a newer one with HBM4, both with the
-    same declared dataset. Figure~a to c highlights each pair. At peak throughput, where replies are slowest, the HBM4 system
-    serves 1.83 to 1.88 times the tokens of the
+  line: 40
+  text: How much better a newer system is depends on how fast each user needs replies. Sub-A ran each of the three multi-turn
+    models on two of its tray platforms, an older one with HBM3e memory and a newer one with HBM4, with the same declared
+    dataset for each model. At peak throughput the HBM4 platform serves 1.83 to 1.88 times the tokens of the HBM3e platform
+    (Figure~c). At the fastest preset target bot
   numbers:
   - printed: '1.83'
     macro: gen-peak-ratio-min
@@ -28041,27 +28183,6 @@ claims:
     transform: 'format {"decimals": 2}'
     match_scope: registry
     unit_in_paragraph_pointers: true
-  citations: []
-  source_files: []
-  evidence_pointers:
-  - interactivity/gen_pairs.G1.peak_ratio
-  - interactivity/gen_pairs
-- id: sec5a_findings:p11
-  file: sections/sec5a_findings.tex
-  line: 42
-  text: 'Figure~d shows the gap larger at fast per-user rates than at peak on every pair, each over its own range of per-user
-    rates, with Kimi K3, the largest model, reaching the lowest per-user rates. Open diamonds interpolate between measured
-    points at our preset per-user targets. The targets stop at 200 tokens per second per user, and the filled marks show the
-    ratio at faster shared rates. The official '
-  numbers:
-  - printed: '200'
-    macro: gen-target-top-tok-s
-    unit: interactivity
-    key: targets_top_tok_s_user.value
-    value: 200
-    transform: format {}
-    match_scope: registry
-    unit_in_paragraph_pointers: true
   - printed: '1.1'
     macro: h1-margin
     unit: interactivity
@@ -28073,49 +28194,15 @@ claims:
   citations: []
   source_files: []
   evidence_pointers:
-  - interactivity/H1_margin
-  - interactivity/gen_pairs
-  - interactivity/H1_summary
-- id: sec5a_findings:p12
+  - interactivity/gen_pairs_range
+- id: sec5a_findings:p11
   file: sections/sec5a_findings.tex
-  line: 47
-  text: A comparison we added after the planned tests pairs load points at equal concurrency instead of equal per-user rate.
-    At the 13 such points where both curves of the DeepSeek-V4.1-Flash or Kimi K3 pair declare the same worker layout, drafter
-    length, and trays, the newer platform serves 1.23 to 1.69 times the throughput of the older one. That is below the ratio
-    of peaks, though other settings, such a
+  line: 43
+  text: The HBM4 platform's provisioned rating is about 1.7 times the older one's, both taken by the same rating path, so
+    per kilowatt, with each point rated for the nodes it engages, its advantage is about 1.1 times at peak and 1.69 to 2.59
+    times at the fastest shared target. At a per-user rate both platforms reach, throughput is roughly that rate times the
+    sessions in flight, so the ratio tracks how man
   numbers:
-  - printed: '13'
-    macro: matched-config-points
-    unit: stepcost
-    key: matched_config_ratios.value.n_points
-    value: 13
-    transform: format {}
-    match_scope: registry
-    unit_in_paragraph_pointers: true
-  - printed: '1.23'
-    macro: matched-config-ratio-min
-    unit: stepcost
-    key: matched_config_ratios.value.min
-    value: 1.22515283722349
-    transform: 'format {"decimals": 2}'
-    match_scope: registry
-    unit_in_paragraph_pointers: true
-  - printed: '1.69'
-    macro: matched-config-ratio-max
-    unit: stepcost
-    key: matched_config_ratios.value.max
-    value: 1.6878715911173323
-    transform: 'format {"decimals": 2}'
-    match_scope: registry
-    unit_in_paragraph_pointers: true
-  - printed: '25'
-    macro: stepcost-threshold-pct
-    unit: stepcost
-    key: threshold_fraction.value
-    value: 0.25
-    transform: 'format {"scale": 100}'
-    match_scope: registry
-    unit_in_paragraph_pointers: true
   - printed: '1.7'
     macro: gen-kw-ratio
     unit: interactivity
@@ -28148,27 +28235,434 @@ claims:
     transform: 'format {"decimals": 2}'
     match_scope: registry
     unit_in_paragraph_pointers: true
+  - printed: '13'
+    macro: matched-config-points
+    unit: stepcost
+    key: matched_config_ratios.value.n_points
+    value: 13
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '1.23'
+    macro: matched-config-ratio-min
+    unit: stepcost
+    key: matched_config_ratios.value.min
+    value: 1.22515283722349
+    transform: 'format {"decimals": 2}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '1.69'
+    macro: matched-config-ratio-max
+    unit: stepcost
+    key: matched_config_ratios.value.max
+    value: 1.6878715911173323
+    transform: 'format {"decimals": 2}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '25'
+    macro: stepcost-threshold-pct
+    unit: stepcost
+    key: threshold_fraction.value
+    value: 0.25
+    transform: 'format {"scale": 100}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
   citations: []
   source_files: []
   evidence_pointers:
-  - interactivity/gen_pairs
+  - interactivity/gen_pairs_range
   - stepcost/matched_config_ratios
-  - endpoints/model_size_sources
-  - interactivity/targets_top_tok_s_user
-  - interactivity/gen_pairs.G1.kw_ratio
-  - interactivity/gen_pairs.G2.kw_ratio
-  - interactivity/gen_pairs.G3.kw_ratio
-  - interactivity/gen_pairs.G1.per_kw_peak_ratio
-  - interactivity/gen_pairs.G1.per_kw_R_interp
-  - interactivity/gen_pairs.G3.sensitivity_rules_4_5_3
-  - interactivity/H1_summary
+- id: sec5a_findings:p12
+  file: sections/sec5a_findings.tex
+  line: 46
+  text: E2E interactivity is one latency target. A service can also bound the wait for a reply's first token, and the summaries
+    report TTFT percentiles at every point except the dedicated Offline run, which queues the whole dataset at once. Across
+    the 21 v1.0 curves, the lowest TTFT P90 a curve reaches ranges from 47~ms to 3.9~s, and 13, 17, and 20 curves have a point
+    at or below 0.5, 1, and 2~s. Such a b
+  numbers:
+  - printed: '21'
+    macro: ttft-curves
+    unit: views
+    key: ttft_floor.value.curves
+    value: 21
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '47'
+    macro: ttft-floor-min-ms
+    unit: views
+    key: ttft_floor.value.min_s
+    value: 0.046810905
+    transform: 'format {"decimals": 0, "scale": 1000}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '3.9'
+    macro: ttft-floor-max-s
+    unit: views
+    key: ttft_floor.value.max_s
+    value: 3.906004924
+    transform: 'format {"decimals": 1}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '13'
+    macro: ttft-meet-05
+    unit: views
+    key: ttft_floor.value.meeting["0.5"]
+    value: 13
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '17'
+    macro: ttft-meet-1
+    unit: views
+    key: ttft_floor.value.meeting["1"]
+    value: 17
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '20'
+    macro: ttft-meet-2
+    unit: views
+    key: ttft_floor.value.meeting["2"]
+    value: 20
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '0.5'
+    macro: ttft-b-05
+    unit: views
+    key: ttft_bounds_s.value.leader_grid[1]
+    value: 0.5
+    transform: 'format {"decimals": 1}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '1'
+    macro: ttft-b-1
+    unit: views
+    key: ttft_bounds_s.value.leader_grid[2]
+    value: 1
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '2'
+    macro: ttft-b-2
+    unit: views
+    key: ttft_bounds_s.value.leader_grid[3]
+    value: 2
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '0.2'
+    macro: ttft-b-02
+    unit: views
+    key: ttft_bounds_s.value.leader_grid[0]
+    value: 0.2
+    transform: 'format {"decimals": 1}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '5.17'
+    macro: wpt-small-lead-02
+    unit: views
+    key: worked_pair_ttft.value.small_over_large["0.2"]
+    value: 5.165596100027413
+    transform: 'format {"decimals": 2}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '256'
+    macro: wpt-small-conc-02
+    unit: views
+    key: worked_pair_ttft_points.value.small["0.2"].conc
+    value: 256
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '64'
+    macro: wpt-small-spa-02
+    unit: views
+    key: worked_pair_ttft_points.value.small["0.2"].sessions_per_accelerator
+    value: 64.0
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '128'
+    macro: wpt-large-conc-02
+    unit: views
+    key: worked_pair_ttft_points.value.large["0.2"].conc
+    value: 128
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '20'
+    macro: wpt-large-acc-02
+    unit: views
+    key: worked_pair_ttft_points.value.large["0.2"].acc_engaged
+    value: 20
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '6.4'
+    macro: wpt-large-spa-02
+    unit: views
+    key: worked_pair_ttft_points.value.large["0.2"].sessions_per_accelerator
+    value: 6.4
+    transform: 'format {"decimals": 1}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '1.18'
+    macro: wpt-small-lead-05
+    unit: views
+    key: worked_pair_ttft.value.small_over_large["0.5"]
+    value: 1.1834240938958882
+    transform: 'format {"decimals": 2}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '0.5'
+    macro: ttft-b-05
+    unit: views
+    key: ttft_bounds_s.value.leader_grid[1]
+    value: 0.5
+    transform: 'format {"decimals": 1}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '1'
+    macro: ttft-b-1
+    unit: views
+    key: ttft_bounds_s.value.leader_grid[2]
+    value: 1
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '1.74'
+    macro: wpt-large-lead-1
+    unit: views
+    key: worked_pair_ttft.value.large_over_small["1"]
+    value: 1.7434435413082987
+    transform: 'format {"decimals": 2}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: 6{,}144
+    macro: wpt-large-conc-1
+    unit: views
+    key: worked_pair_ttft_points.value.large["1"].conc
+    value: 6144
+    transform: 'format {"sep": "{,}"}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '0.86'
+    macro: wpt-large-ttft-1
+    unit: views
+    key: worked_pair_ttft_points.value.large["1"].ttft_p90_s
+    value: 0.857120683
+    transform: 'format {"decimals": 2}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  citations: []
+  source_files: []
+  evidence_pointers:
+  - views/ttft_floor
+- id: sec5a_findings:p13
+  file: sections/sec5a_findings.tex
+  line: 49
+  text: Across the 58 pairs of v1.0 curves that serve the same model, compared under bounds of 0.2, 0.5, 1, 2, 5, and 10~s
+    and under none, the leader per kilowatt changes in 10. Of the 15 changes, 11 occur where the two curves lie within 10\%
+    of each other at one of the two bounds. The other 4 involve Sub-A's 24-accelerator deployment, the two GPT-OSS-120B curves,
+    and Sub-A's Kimi K3 pair. That pair's HBM
+  numbers:
+  - printed: '58'
+    macro: ttft-pairs
+    unit: views
+    key: ttft_leader_changes.N
+    value: 58
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '0.2'
+    macro: ttft-b-02
+    unit: views
+    key: ttft_bounds_s.value.leader_grid[0]
+    value: 0.2
+    transform: 'format {"decimals": 1}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '0.5'
+    macro: ttft-b-05
+    unit: views
+    key: ttft_bounds_s.value.leader_grid[1]
+    value: 0.5
+    transform: 'format {"decimals": 1}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '1'
+    macro: ttft-b-1
+    unit: views
+    key: ttft_bounds_s.value.leader_grid[2]
+    value: 1
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '2'
+    macro: ttft-b-2
+    unit: views
+    key: ttft_bounds_s.value.leader_grid[3]
+    value: 2
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '5'
+    macro: ttft-b-5
+    unit: views
+    key: ttft_bounds_s.value.leader_grid[4]
+    value: 5
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '10'
+    macro: ttft-b-10
+    unit: views
+    key: ttft_bounds_s.value.leader_grid[5]
+    value: 10
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '10'
+    macro: ttft-pairs-changed
+    unit: views
+    key: ttft_leader_changes.value
+    value: 10
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '15'
+    macro: ttft-switches
+    unit: views
+    key: ttft_leader_switches.value.total
+    value: 15
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '11'
+    macro: ttft-switches-near-tie
+    unit: views
+    key: ttft_leader_switches.value.near_tie
+    value: 11
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '10'
+    macro: ttft-near-tie-pct
+    unit: views
+    key: ttft_bounds_s.value.near_tie_fraction
+    value: 0.1
+    transform: 'format {"decimals": 0, "scale": 100}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '4'
+    macro: ttft-switches-clear
+    unit: views
+    key: ttft_leader_switches.value.not_near_tie
+    value: 4
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '24'
+    macro: wp-large-acc
+    unit: views
+    key: worked_pair.value.large_accelerators
+    value: 24
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '1.2'
+    macro: kimi-ttft-floor-hbm3e
+    unit: views
+    key: kimi_pair_ttft.value.ttft_floor_s.hbm3e
+    value: 1.232737609
+    transform: 'format {"decimals": 1}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '3.24'
+    macro: kimi-ttft-2
+    unit: views
+    key: kimi_pair_ttft.value.ratio_by_bound["2"]
+    value: 3.2439141215503513
+    transform: 'format {"decimals": 2}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '2'
+    macro: ttft-b-2
+    unit: views
+    key: ttft_bounds_s.value.leader_grid[3]
+    value: 2
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '3.17'
+    macro: kimi-ttft-5
+    unit: views
+    key: kimi_pair_ttft.value.ratio_by_bound["5"]
+    value: 3.174034271899653
+    transform: 'format {"decimals": 2}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '5'
+    macro: ttft-b-5
+    unit: views
+    key: ttft_bounds_s.value.leader_grid[4]
+    value: 5
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '1.26'
+    macro: kimi-ttft-10-rev
+    unit: views
+    key: kimi_pair_ttft.value.hbm3e_over_hbm4_by_bound["10"]
+    value: 1.257122457749568
+    transform: 'format {"decimals": 2}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '10'
+    macro: ttft-b-10
+    unit: views
+    key: ttft_bounds_s.value.leader_grid[5]
+    value: 10
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '1.09'
+    macro: kimi-ttft-none
+    unit: views
+    key: kimi_pair_ttft.value.ratio_by_bound.none
+    value: 1.090395431665485
+    transform: 'format {"decimals": 2}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '4.9'
+    macro: kimi-ttft-gap-lo
+    unit: views
+    key: kimi_pair_ttft.value.hbm4_largest_ttft_gap.low_s
+    value: 4.897463769
+    transform: 'format {"decimals": 1}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '15.7'
+    macro: kimi-ttft-gap-hi
+    unit: views
+    key: kimi_pair_ttft.value.hbm4_largest_ttft_gap.high_s
+    value: 15.712703081
+    transform: 'format {"decimals": 1}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  citations: []
+  source_files: []
+  evidence_pointers:
+  - views/ttft_leader_changes
 - id: sec5b_findings:p1
   file: sections/sec5b_findings.tex
   line: 6
   text: \begin{figure}[t] \centering \includegraphics[width=0.92\columnwidth]{artifact/figures/fig07_endpoints_config/fig_endpoints_config.pdf}
-    \caption{A published curve changes its configuration from one load point to the next. Sub-A's HBM4 Kimi K3 curve (Figure~c)
-    has 13 evenly spaced points on 48 accelerators, where 192 and 193 are separate. (a)~Throughput at each point, unconnected
-    since each point d
+    \caption{A published curve changes its configuration from one load point to the next. Sub-A's HBM4 Kimi K3 curve has 13
+    evenly spaced points on 48 accelerators, where 192 and 193 are separate. (a)~Throughput at each point, unconnected since
+    each point declares its
   numbers:
   - printed: '13'
     macro: fig8-points
