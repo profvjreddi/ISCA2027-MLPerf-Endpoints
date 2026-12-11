@@ -7,9 +7,9 @@ records:
     path: artifact/figures/fig09_config_load/plot.py
     sha256: e28c6ed587ac805bec56941b2633129f48ec713cd88b981cbdcf9a205f7456e6
   command: cd artifact/figures/fig09_config_load && python3 plot.py
-  generated_utc: '2026-12-11T02:07:29+00:00'
+  generated_utc: '2026-12-11T02:12:48+00:00'
   git:
-    commit: 342368e1cec42d09b924b4025ea5cc27b8f530a4
+    commit: 2d3d43d0e41adf65f9b415ad007ce723c013a91c
     dirty: true
   python: 3.14.3
   packages:
@@ -22,7 +22,7 @@ records:
   results_read:
   - unit: config_load
     path: artifact/analyses/config_load/results.json
-    sha256: 9032f3c38f950d1efb47ba6ed1508e97f9ecb4fe0caf8b2871ee8b54826953dd
+    sha256: 367ba02502ea225f081eba2600ea3ece00050900ff59b4d18d57c4c32a7520ad
     keys_read:
     - change_matrix
     - example_curve
@@ -30,18 +30,18 @@ records:
     - example_points
   - unit: endpoints
     path: artifact/analyses/endpoints/results.json
-    sha256: 459c621c74756a12aa141a4a7a9537607d597e3e2d8aeb52b67cde6a43bd7be0
+    sha256: a7d06efc40049bf828d2de20e8c997e76e615e4190822285bd5896cf53e33f83
     keys_read:
     - display_names
   analysis_units:
   - unit: config_load
     via: script reads artifact/analyses/config_load/results.json
     ledger: artifact/analyses/config_load/inputs.json
-    ledger_sha256: b8581ae9eba15a6925b1f1d7b0130fff3b5df7b319f895a68d66748bcec3e4fb
+    ledger_sha256: e5345fe9fa5cb47febba2e4f2ff1680d272c53b0344085262568e230b27306e7
   - unit: endpoints
     via: config_load reads artifact/analyses/endpoints/results.json
     ledger: artifact/analyses/endpoints/inputs.json
-    ledger_sha256: 4848eb46f70370f954079323472f970060d15eed01ff37bdaa9e99820b597b75
+    ledger_sha256: edc3188f54129997f76fb120146f00b302a2b4dc563229b880121bbb5f7af1c3
   raw_inputs_count: 3326
   raw_inputs:
   - path: data/raw/endpoints/agentic_specs/endpoints_10_Agentic_Inference_README.md
@@ -14138,6 +14138,4 @@ records:
     sha256: 33de63d90fde2b3e6c78f4cecdbc59dc5019ba86bfeaf23e17d9606103e6eddc
   - path: artifact/figures/fig09_config_load/fig_config.png
     sha256: 349a73ff8451980cca26caeb4a148a3c4251af1b946b3106c9f4354b14a1df38
-  drift:
-  - artifact/analyses/endpoints/results.json sha256 459c621c74756a12aa141a4a7a9537607d597e3e2d8aeb52b67cde6a43bd7be0 differs
-    from its ledger f50e0741727890ffff2a792e82c30d757c9fd221e769f65b9b55feb1b07b790d (rerun reproduce.sh)
+  drift: []
