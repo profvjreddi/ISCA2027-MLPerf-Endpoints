@@ -7,9 +7,9 @@ records:
     path: artifact/figures/fig09_config_load/plot.py
     sha256: e28c6ed587ac805bec56941b2633129f48ec713cd88b981cbdcf9a205f7456e6
   command: cd artifact/figures/fig09_config_load && python3 plot.py
-  generated_utc: '2026-12-11T02:29:12+00:00'
+  generated_utc: '2026-12-11T02:32:12+00:00'
   git:
-    commit: 48ca4bf19159832921bd5a821e540481b594b7ba
+    commit: ed852176404a0f1254d6dbf84610773ce0b15b31
     dirty: true
   python: 3.14.3
   packages:
@@ -22,7 +22,7 @@ records:
   results_read:
   - unit: config_load
     path: artifact/analyses/config_load/results.json
-    sha256: 58dc23d4b7d8786802a7a9c201fe9cba80a8c49940df202f66dc7d80e6bd6e85
+    sha256: df4af3d8440bcb0250147835d68967cc523b77031b664789896090191a81ddc7
     keys_read:
     - change_matrix
     - example_curve
@@ -30,18 +30,18 @@ records:
     - example_points
   - unit: endpoints
     path: artifact/analyses/endpoints/results.json
-    sha256: f40e9559c343bce5404fa50fa1c28eb0a2b3b5c426f845f65f657d55dbf3ba04
+    sha256: ce60b468b92cdedc935d91a67b0181af0c8f59cf75da608e9bdfc87affb05112
     keys_read:
     - display_names
   analysis_units:
   - unit: config_load
     via: script reads artifact/analyses/config_load/results.json
     ledger: artifact/analyses/config_load/inputs.json
-    ledger_sha256: 4fe8be8af9de418b25a71f62b9dbcc528ed5570949d739369229f808ae5aaa2f
+    ledger_sha256: a421eac7350f728b45a316372eea59b8da3e1ef4afa04ef78864d8af5f419268
   - unit: endpoints
     via: config_load reads artifact/analyses/endpoints/results.json
     ledger: artifact/analyses/endpoints/inputs.json
-    ledger_sha256: 39b58dc1d3babd82f30cb5fefcdd14bfb890c855ddfda421a605ed4b76d1c201
+    ledger_sha256: 539a1191a0d41c05a174c60d5750d2f0617d0041cdfc42a3475f468b21af6d27
   raw_inputs_count: 3326
   raw_inputs:
   - path: data/raw/endpoints/agentic_specs/endpoints_10_Agentic_Inference_README.md
