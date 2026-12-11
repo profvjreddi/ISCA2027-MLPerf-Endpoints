@@ -1620,3 +1620,497 @@
   unit: views
   path: ttft_bounds_s.value.leader_grid[5]
   what: largest finite TTFT P90 bound, s
+# ---- Section V-C, software on fixed hardware (software unit)
+- key: soft-families
+  unit: software
+  path: family_counts.value.families
+  what: same-hardware families in v1.0
+- key: soft-family-curves
+  unit: software
+  path: family_counts.value.curves
+  what: curves in those families
+- key: soft-hbm3-span-days
+  unit: software
+  path: hbm3_run_span_days.value
+  format: {decimals: 0}
+  what: days spanned by the HBM3 server curves runs
+- key: soft-hbm3-moe-peak
+  unit: software
+  path: hbm3_moe_peak_ratio.value
+  format: {decimals: 2}
+  what: HBM3 MoE-kernel stack over stock build, peak
+- key: soft-hbm3-all-peak
+  unit: software
+  path: hbm3_all_peak_ratio.value
+  format: {decimals: 2}
+  what: HBM3 MoE and attention kernel stack over stock build, peak
+- key: soft-hbm3-all-min
+  unit: software
+  path: hbm3_all_matched_min.value
+  format: {decimals: 2}
+  what: same, matched E2E interactivity, lowest
+- key: soft-hbm3-all-max
+  unit: software
+  path: hbm3_all_matched_max.value
+  format: {decimals: 2}
+  what: same, matched E2E interactivity, highest
+- key: soft-hbm3e-gap-days
+  unit: software
+  path: hbm3e_upgrade_run_gap_days.value
+  format: {decimals: 0}
+  what: median days between the HBM3e first and newer-release runs
+- key: soft-hbm3e-shared-conc
+  unit: software
+  path: hbm3e_upgrade_dominating_points.value[1]
+  what: shared concurrencies of the HBM3e release pair
+- key: soft-hbm3e-flag-points
+  unit: software
+  path: hbm3e_upgrade_flag_diff_points.value
+  what: shared concurrencies where the memory reservation also changes
+- key: soft-hbm3e-peak
+  unit: software
+  path: hbm3e_upgrade_peak_ratio.value
+  format: {decimals: 2}
+  what: HBM3e newer release over first, peak
+- key: soft-hbm3e-min
+  unit: software
+  path: hbm3e_upgrade_matched_min.value
+  format: {decimals: 2}
+  what: same, matched E2E interactivity, lowest
+- key: soft-hbm3e-max
+  unit: software
+  path: hbm3e_upgrade_matched_max.value
+  format: {decimals: 2}
+  what: same, matched E2E interactivity, highest
+- key: soft-hbm3e-opt-peak
+  unit: software
+  path: hbm3e_opt_peak_ratio.value
+  format: {decimals: 2}
+  what: HBM3e patched resubmission over first, peak
+- key: soft-step-min-lo
+  unit: software
+  path: step_min_range.value[0]
+  format: {decimals: 2}
+  what: lowest of the four pairs smallest step ratio
+- key: soft-step-min-hi
+  unit: software
+  path: step_min_range.value[1]
+  format: {decimals: 2}
+  what: highest of the four pairs smallest step ratio
+- key: soft-control-pairs
+  unit: software
+  path: control_pairs_used.value
+  what: same-stack control pairs used
+- key: soft-control-max
+  unit: software
+  path: control_max_fold.value
+  format: {decimals: 2}
+  what: largest matched-rate fold between the control pairs
+- key: soft-step-within
+  unit: software
+  path: step_ratio_counts.value.within_control
+  what: step ratios at or below the control fold
+- key: soft-step-total
+  unit: software
+  path: step_ratio_counts.value.total
+  what: step ratios over the four pairs
+- key: soft-cross-stock
+  unit: software
+  path: cross_hbm3stock_over_hbm3efirst.value.grid_geomean
+  format: {decimals: 2}
+  what: stock HBM3 over first HBM3e, geometric mean at matched rate
+- key: soft-cross-best
+  unit: software
+  path: cross_hbm3best_over_hbm3efirst.value.grid_geomean
+  format: {decimals: 2}
+  what: fully patched HBM3 over first HBM3e, geometric mean at matched rate
+# ---- Section V-D, configuration and load (config_load unit)
+- key: cfg-dims
+  unit: config_load
+  path: n_dims.value
+  what: settings read per point
+- key: cfg-parallel-varies
+  unit: config_load
+  path: curves_parallel_varies.value
+  what: curves that change mode, layout, or attention split
+- key: cfg-any-varies
+  unit: config_load
+  path: curves_any_varies.value
+  what: curves that change any setting
+- key: cfg-unconfirmed
+  unit: config_load
+  path: curves_unconfirmed_sources.value
+  what: single-turn curves whose recipes list cluster runs as pending
+- key: cfg-parallel-confirmed
+  unit: config_load
+  path: curves_parallel_varies_confirmed.value
+  what: curves that change layout, without those two
+- key: cfg-confirmed
+  unit: config_load
+  path: curves_confirmed_sources.value
+  what: curves without those two
+- key: cfg-multi-tray
+  unit: config_load
+  path: curves_multi_tray_parallel_varies.value
+  what: curves engaging more than eight accelerators that change layout
+- key: cfg-multi-threshold
+  unit: config_load
+  path: multi_tray_threshold_accelerators.value
+  what: grouping threshold (assumed)
+- key: cfg-server-varies
+  unit: config_load
+  path: curves_8acc_server_parallel_varies.value
+  what: eight-accelerator server curves that change layout
+- key: cfg-servers
+  unit: config_load
+  path: curves_8acc_server.value
+  what: eight-accelerator server curves
+- key: cfg-trays
+  unit: config_load
+  path: curves_4acc_tray.value
+  what: single-tray curves
+- key: cfg-attn-differs
+  unit: config_load
+  path: curves_attn_shard_hi_smaller.value
+  what: curves whose attention split is smaller at the highest load
+- key: cfg-inst-differs
+  unit: config_load
+  path: curves_dec_instances_hi_more.value
+  what: curves with more decode instances at the highest load
+- key: cfg-drafter-differs
+  unit: config_load
+  path: curves_drafter_hi_shorter.value
+  what: curves drafting fewer tokens at the highest load
+- key: cfg-ex-techniques
+  unit: config_load
+  path: ex_n_decode_techniques.value
+  what: decode attention schemes on the example curve
+- key: cfg-ex-acc
+  unit: config_load
+  path: ex_provisioned_accelerators.value
+  what: provisioned accelerators of the example curve
+- key: cfg-ex-low-cmax
+  unit: config_load
+  path: ex_low_c_max.value
+  what: highest concurrency of the first scheme
+- key: cfg-ex-low-w-min
+  unit: config_load
+  path: ex_low_dec_workers.value[0]
+  what: fewest decode workers, first scheme
+- key: cfg-ex-low-w-max
+  unit: config_load
+  path: ex_low_dec_workers.value[1]
+  what: most decode workers, first scheme
+- key: cfg-ex-low-acc
+  unit: config_load
+  path: ex_low_dec_acc.value[0]
+  what: accelerators per decode worker, first scheme
+- key: cfg-ex-mid-cmin
+  unit: config_load
+  path: ex_mid_c_min.value
+  what: lowest concurrency of the second scheme
+- key: cfg-ex-mid-cmax
+  unit: config_load
+  path: ex_mid_c_max.value
+  what: highest concurrency of the second scheme
+- key: cfg-ex-mid-w
+  unit: config_load
+  path: ex_mid_dec_workers.value[0]
+  what: decode workers, second scheme
+- key: cfg-ex-mid-acc
+  unit: config_load
+  path: ex_mid_dec_acc.value[0]
+  what: accelerators per decode worker, second scheme
+- key: cfg-ex-high-cmin
+  unit: config_load
+  path: ex_high_c_min.value
+  what: lowest concurrency of the third scheme
+- key: cfg-ex-high-acc
+  unit: config_load
+  path: ex_high_dec_acc.value[0]
+  what: accelerators of the one decode worker, third scheme
+- key: cfg-ex-low-attn
+  unit: config_load
+  path: ex_low_attn_shard.value
+  what: attention split, first scheme
+- key: cfg-ex-mid-attn
+  unit: config_load
+  path: ex_mid_attn_shard.value
+  what: attention split, second scheme
+- key: cfg-ex-high-attn
+  unit: config_load
+  path: ex_high_attn_shard.value
+  what: attention split, third scheme
+- key: cfg-ms-disagg
+  unit: config_load
+  path: ms_n_disagg_points.value
+  what: disaggregated points of the mode-switch curve
+- key: cfg-ms-engines
+  unit: config_load
+  path: ms_agg_engines.value
+  what: aggregated engines at its aggregated point
+- key: cfg-ms-engine-acc
+  unit: config_load
+  path: ms_agg_engine_acc.value
+  what: accelerators per aggregated engine
+- key: cfg-recur
+  unit: config_load
+  path: n_curves_deployments_recur.value
+  what: curves on which a worker layout returns
+- key: cfg-sf-tp
+  unit: config_load
+  path: sf_system_desc_tp_values.value[0]
+  what: tensor parallelism in the Sub-F system description
+- key: cfg-sf-points
+  unit: config_load
+  path: sf_n_points.value
+  what: published Sub-F points
+- key: cfg-sf-one
+  unit: config_load
+  path: sf_points_one_server.value[0]
+  what: concurrency with one eight-accelerator server
+- key: cfg-sf-eight
+  unit: config_load
+  path: sf_eight_server_count.value[0]
+  what: single-accelerator servers at the other points
+- key: cfg-sf-eight-points
+  unit: config_load
+  path: sf_points_eight_servers.value
+  what: points with those servers
+- key: cfg-ex-points
+  unit: config_load
+  path: ex_n_points.value
+  what: points of the example curve
+- key: cfg-ms-c
+  unit: config_load
+  path: ms_agg_c.value[0]
+  format: {sep: "{,}"}
+  what: concurrency of the aggregated point
+# ---- Section V-E, the agentic workload (agentic unit)
+- key: ag-points
+  unit: agentic
+  path: multiturn_points.value
+  what: multi-turn points
+- key: ag-curves
+  unit: agentic
+  path: multiturn_curves.value
+  what: multi-turn curves
+- key: ag-tool-min
+  unit: agentic
+  path: tool_call_turn_share.value.min
+  format: {scale: 100, decimals: 0}
+  what: lowest share of timed turns ending in a tool call, percent
+- key: ag-tool-max
+  unit: agentic
+  path: tool_call_turn_share.value.max
+  format: {scale: 100, decimals: 0}
+  what: highest share, percent
+- key: ag-isl-points
+  unit: agentic
+  path: isl_points.value
+  what: points that count input tokens
+- key: ag-isl-curves
+  unit: agentic
+  path: isl_curves.value
+  what: curves of those points
+- key: ag-isl-lo
+  unit: agentic
+  path: isl_mean_per_turn_range.value[0]
+  format: {scale: 0.001, decimals: 0}
+  what: lowest mean input tokens per turn, thousands
+- key: ag-isl-hi
+  unit: agentic
+  path: isl_mean_per_turn_range.value[1]
+  format: {scale: 0.001, decimals: 0}
+  what: highest mean input tokens per turn, thousands
+- key: ag-io-lo
+  unit: agentic
+  path: input_over_output_range.value[0]
+  format: {decimals: 0}
+  what: lowest input over output per turn
+- key: ag-io-hi
+  unit: agentic
+  path: input_over_output_range.value[1]
+  format: {decimals: 0}
+  what: highest input over output per turn
+- key: ag-isl-pos
+  unit: agentic
+  path: isl_vs_window_share_positive_curves.value
+  what: curves with input rising with window share
+- key: ag-rho-lo
+  unit: agentic
+  path: isl_vs_window_share_spearman_range.value[0]
+  format: {decimals: 2}
+  what: lowest Spearman rank correlation
+- key: ag-rho-hi
+  unit: agentic
+  path: isl_vs_window_share_spearman_range.value[1]
+  format: {decimals: 2}
+  what: highest Spearman rank correlation
+- key: ag-hit-lo
+  unit: agentic
+  path: submitter_reported_prefix_hit_pct.value.median_range_pct[0]
+  format: {decimals: 0}
+  what: lowest submitter-reported median prefix-cache hit rate, percent
+- key: ag-hit-hi
+  unit: agentic
+  path: submitter_reported_prefix_hit_pct.value.median_range_pct[1]
+  format: {decimals: 0}
+  what: highest, percent
+- key: ag-hostkv
+  unit: agentic
+  path: kimi_configs_with_host_kv.value
+  what: Kimi K3 worker configurations with a host-DRAM KV tier
+- key: ag-hostkv-n
+  unit: agentic
+  path: kimi_configs_with_host_kv.N
+  what: distinct Kimi K3 worker configurations
+- key: ag-hostkv-lo
+  unit: agentic
+  path: kimi_host_kv_gib_range.value[0]
+  format: {decimals: 0}
+  what: smallest host KV reservation, GiB
+- key: ag-hostkv-hi
+  unit: agentic
+  path: kimi_host_kv_gib_range.value[1]
+  format: {decimals: 0}
+  what: largest host KV reservation, GiB
+- key: ag-pause-lo
+  unit: agentic
+  path: lowest_C_points_between_s_per_turn_range.value[0]
+  format: {decimals: 1}
+  what: shortest mean pause per turn at the lowest concurrency, s
+- key: ag-pause-hi
+  unit: agentic
+  path: lowest_C_points_between_s_per_turn_range.value[1]
+  format: {decimals: 1}
+  what: longest, s
+- key: ag-turn-lo
+  unit: agentic
+  path: lowest_C_points_lat_s_per_turn_range.value[0]
+  format: {decimals: 2}
+  what: shortest mean turn time at the lowest concurrency, s
+- key: ag-turn-hi
+  unit: agentic
+  path: lowest_C_points_lat_s_per_turn_range.value[1]
+  format: {decimals: 1}
+  what: longest, s
+- key: ag-inflight-c
+  unit: agentic
+  path: inflight_min_point.value.C
+  what: concurrency of the lowest in-flight share
+- key: ag-inflight-min
+  unit: agentic
+  path: inflight_min_point.value.inflight
+  format: {scale: 100, decimals: 0}
+  what: lowest share of users with a turn in flight, percent
+- key: ag-inflight-req
+  unit: agentic
+  path: inflight_min_point.value.turns_in_flight
+  format: {decimals: 0}
+  what: turns in flight at that point
+- key: ag-inflight-max
+  unit: agentic
+  path: inflight_max_point.value.inflight
+  format: {scale: 100, decimals: 0}
+  what: CPU server share at the same concurrency, percent
+- key: ag-ttft-qwen-lo
+  unit: agentic
+  path: ttft_share_turn_by_model.value["Qwen3.6-35B-A3B"][0]
+  format: {scale: 100, decimals: 0}
+  what: lowest TTFT share of turn time, Qwen3.6-35B-A3B, percent
+- key: ag-ttft-qwen-hi
+  unit: agentic
+  path: ttft_share_turn_by_model.value["Qwen3.6-35B-A3B"][1]
+  format: {scale: 100, decimals: 0}
+  what: highest, percent
+- key: ag-ttft-kimi-lo
+  unit: agentic
+  path: ttft_share_highest_C_by_model.value["Kimi K3"][0]
+  format: {scale: 100, decimals: 0}
+  what: lowest TTFT share at the highest concurrency of each Kimi K3 curve, percent
+- key: ag-ttft-kimi-hi
+  unit: agentic
+  path: ttft_share_highest_C_by_model.value["Kimi K3"][1]
+  format: {scale: 100, decimals: 0}
+  what: highest, percent
+- key: ag-e2e-below
+  unit: agentic
+  path: e2e_below_tpot_rate_points.value
+  what: points where E2E interactivity is below the TPOT rate
+- key: ag-e2e-lo
+  unit: agentic
+  path: e2e_over_tpot_rate_range.value[0]
+  format: {scale: 100, decimals: 0}
+  what: lowest E2E over TPOT rate, percent
+- key: ag-e2e-hi
+  unit: agentic
+  path: e2e_over_tpot_rate_range.value[1]
+  format: {scale: 100, decimals: 1}
+  what: highest, percent
+- key: ag-e2e-med
+  unit: agentic
+  path: e2e_over_tpot_rate_median.value
+  format: {scale: 100, decimals: 0}
+  what: median, percent
+- key: ag-wall-lo
+  unit: agentic
+  path: wall_over_tpot_rate_range.value[0]
+  format: {scale: 100, decimals: 0}
+  what: lowest wall-clock per-user rate over TPOT rate, percent
+- key: ag-wall-hi
+  unit: agentic
+  path: wall_over_tpot_rate_range.value[1]
+  format: {scale: 100, decimals: 0}
+  what: highest, percent
+- key: ag-wall-med
+  unit: agentic
+  path: wall_over_tpot_rate_median.value
+  format: {scale: 100, decimals: 0}
+  what: median, percent
+- key: ag-checks-pass
+  unit: agentic
+  path: all_three_checks_pass_points.value
+  what: points passing all three accuracy checks
+- key: ag-inline-margin
+  unit: agentic
+  path: inline_margin_min_pct_points.value
+  format: {decimals: 2}
+  what: smallest inline accuracy margin, percentage points
+- key: ag-swe-pass
+  unit: agentic
+  path: swe_mean_pass_curves.value
+  what: curves passing on the SWE-bench mean
+- key: ag-turns-lo
+  unit: agentic
+  path: turns_per_pass_range.value[0]
+  format: {decimals: 1, sep: "{,}"}
+  what: fewest completed turns per pass
+- key: ag-turns-hi
+  unit: agentic
+  path: turns_per_pass_range.value[1]
+  format: {decimals: 0, sep: "{,}"}
+  what: most completed turns per pass
+- key: ag-sha
+  unit: agentic
+  path: official_sha_curves.value
+  what: packages including the official dataset hash
+- key: ag-sha-n
+  unit: agentic
+  path: official_sha_curves.N
+  what: multi-turn packages
+# ---- Section V opening, the worked decision (views unit)
+- key: wpj-lead
+  unit: views
+  path: worked_pair_joint.value.small_over_large
+  format: {decimals: 2}
+  what: smaller over larger deployment per kW at E2E interactivity of 200 or faster and TTFT P90 of 0.2 s or less
+- key: wpj-ttft
+  unit: views
+  path: worked_pair_joint.value.ttft_p90_max_s
+  format: {decimals: 1}
+  what: TTFT P90 bound of the joint target, s
+- key: wpj-conc
+  unit: views
+  path: worked_pair_joint.value.small_point.conc
+  what: concurrency of both deployments' points under the joint target (asserted equal in the views unit)

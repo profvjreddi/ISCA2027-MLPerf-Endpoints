@@ -833,7 +833,7 @@ for coh, tk in [("2026-11-C0", "tree_C0"), ("2026-11-C1", "tree_C1"), ("2026-12-
     blobs = {e["path"]: e["sha"] for e in t["tree"] if e["type"] == "blob"}
     base = RAW + TREE + coh + "/"
     local = {}
-    for f in glob.glob(base + "**/*", recursive=True):
+    for f in glob.glob(base + "**/*", recursive=True, include_hidden=True):
         if os.path.isfile(f):
             local[os.path.relpath(f, base)] = f
     match = sum(1 for rel, f in local.items() if rel in blobs and blobs[rel] == git_blob_sha1(f))

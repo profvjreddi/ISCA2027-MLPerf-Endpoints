@@ -418,7 +418,7 @@ for rs in sorted(glob.glob(RAW + V10_TREE + "*/*/*/results/*/*/*/result_summary.
     cfg = yaml.safe_load(open(os.path.join(d_, "config.yaml"))) if os.path.exists(os.path.join(d_, "config.yaml")) else {}
     eps = ((cfg or {}).get("endpoint_config") or {}).get("endpoints") or []
     eps = eps if isinstance(eps, list) else [eps]
-    loop = any(re.search(r"//(127(?:\.\d{1,3}){3}|localhost|\[::1\])(?:[:/]|$)", str(u)) for u in eps)
+    loop = bool(eps) and all(re.search(r"//(127(?:\.\d{1,3}){3}|localhost|\[::1\])(?:[:/]|$)", str(u)) for u in eps)
     acc = json.load(open(os.path.join(d_, "accuracy_results.json"))) if os.path.exists(os.path.join(d_, "accuracy_results.json")) else {}
     swe_e = [s_ for s_ in (acc.get("accuracy_scores") or []) if s_.get("dataset_name") == "swe_bench"]
     swe = [s_["score"] for s_ in swe_e]

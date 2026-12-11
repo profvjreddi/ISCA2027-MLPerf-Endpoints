@@ -204,6 +204,9 @@ step suites_state/analysis      artifact/analyses/suites_state/analysis.py      
 step crossings/analysis         artifact/analyses/crossings/analysis.py         # interactivity, endpoints results.json (read)
 step curve_cost/analysis        artifact/analyses/curve_cost/analysis.py        # endpoints results.json + data/raw result_summary.json
 step views/analysis             artifact/analyses/views/analysis.py             # endpoints, interactivity results.json + data/raw per-point files (Section V)
+step software/analysis          artifact/analyses/software/analysis.py          # data/raw v1.0 per-point files; endpoints labels (Section V-C)
+step config_load/analysis       artifact/analyses/config_load/analysis.py       # data/raw v1.0 launch records and recipes; endpoints labels (Section V-D)
+step agentic/analysis           artifact/analyses/agentic/analysis.py           # data/raw v1.0 multi-turn points; endpoints labels (Section V-E)
 step pools_inuse/analysis       artifact/analyses/pools_inuse/analysis.py       # findings-curves, endpoints results.json
 step precision_history/analysis artifact/analyses/precision_history/analysis.py # lesson2/results.json (asserts v5.0, v5.1 counts)
 step generations/analysis       artifact/analyses/generations/analysis.py       # lesson1, lesson2, halflife, endpoints, corpus, suites_state results.json (read), by type
@@ -217,7 +220,7 @@ step fig01/plot    $F/fig01_family_tree/plot.py                # fig:family
 step fig02/plot    $F/fig02_lifecycle/plot.py                  # fig:lifecycle (a, b, c in one figure)
 step fig03/plot    $F/fig03_bytes_per_token/plot.py            # fig:bytes
 step fig04/plot    $F/fig04_system_scale/plot.py               # fig:scale
-step fig07/plot    $F/fig07_endpoints_config/plot.py           # fig:endpoints-config
+step fig09/plot    $F/fig09_config_load/plot.py                # fig:endpoints-config
 step fig08/plot    $F/fig08_views/plot.py                      # fig:views
 step tab02/table   artifact/tables/tab02_endpoints/table.py    # tab:endpoints
 step tab01/table   artifact/tables/tab01_generations/table.py  # tab:generations

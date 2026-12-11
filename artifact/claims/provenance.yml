@@ -3,15 +3,23 @@ meta:
   generator_sha256: 52ab3343574aa1652c7732f16af3d3d70d6e0efa05aa6575e455436c144d5693
   matching_rule: printed value p with d decimals matches f(v) within 0.5*10^-d, f in {v, 100v, v/1000, 1000v, 100(v-1), 100(1-v)}
     (each match names its transform); paragraph pointers first, then every key of the units the file cites
-  claims: 81
-  numbers: 366
+  claims: 88
+  numbers: 454
   numbers_matched_in_paragraph_pointers: 18
   numbers_matched_in_file_units: 0
   numbers_unmatched_discriminating: 0
-  numbers_from_registry: 348
+  numbers_from_registry: 436
   numbers_from_registry_unit_not_in_paragraph_pointers: 0
   macros_undefined: 0
 units:
+  agentic:
+    results: artifact/analyses/agentic/results.json
+    results_values_sha256: 5bc2160cdad06ed702f345aae071ff6726353dff7e6774ac76a9210f1f77bb0a
+    method: artifact/analyses/agentic/METHOD.md
+  config_load:
+    results: artifact/analyses/config_load/results.json
+    results_values_sha256: c88a6c2a88314e3517c7fda892f000140d27fe00f91636f7cad9211b8a1eda1f
+    method: artifact/analyses/config_load/METHOD.md
   corpus:
     results: artifact/analyses/corpus/results.json
     results_values_sha256: 832dd691005f01dace146b1081b5eec1a9f2518e4e92726d247c964f88d39760
@@ -22341,6 +22349,10 @@ units:
       artifact/analyses/endpoints/results.json: results:600d7db94f6493f0747a7827ad86ffdf67f7a779fb41541e20f5051c9e35c4b0
       artifact/analyses/session_workload/PREREG_drain_bias.md: 545b44eda9f9f0642d84d78073d92f61c210a2ed833cf1195ddf9bd156dc79ce
     method: artifact/analyses/session_workload/METHOD.md
+  software:
+    results: artifact/analyses/software/results.json
+    results_values_sha256: e1dd04afbcd9c1dcdd9484b21b5c44681a4f14f69394ecb8518c3ada13072a5d
+    method: artifact/analyses/software/METHOD.md
   source_facts:
     results: artifact/analyses/source_facts/results.json
     results_values_sha256: d3c2adc02bf6085f018d16e428fdadb75fbf8100faf85f9492e019df62d1a678
@@ -27485,10 +27497,10 @@ claims:
 - id: sec5a_findings:p3
   file: sections/sec5a_findings.tex
   line: 12
-  text: Measuring serving this way changes what a result says about a system. The 31 load curves of Section~ hold 290 load
-    points in two releases, v0.7 and v1.0. Table~ lists the 21 v1.0 curves. The 10 v0.7 curves, all single-turn, enter only
-    the counts of Section~. Read along the per-user axis, the v1.0 curves show that a comparison at one load point can mislead,
-    and across both releases most curves that
+  text: 'Measuring serving this way changes what a result says about a system. The 31 load curves of Section~ hold 290 load
+    points in two releases, and this section reads the 21 v1.0 curves of Table~, since the 10 v0.7 curves are all single-turn.
+    Consider a choice between two deployments of one platform from one submitter, Sub-A''s HBM4 trays serving DeepSeek-V4.1-Flash
+    on 4 or on 24 accelerators. At their '
   numbers:
   - printed: '31'
     macro: ep-curves
@@ -27522,6 +27534,62 @@ claims:
     transform: format {}
     match_scope: registry
     unit_in_paragraph_pointers: true
+  - printed: '4'
+    macro: wp-small-acc
+    unit: views
+    key: worked_pair.value.small_accelerators
+    value: 4
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '24'
+    macro: wp-large-acc
+    unit: views
+    key: worked_pair.value.large_accelerators
+    value: 24
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '200'
+    macro: gen-target-top-tok-s
+    unit: interactivity
+    key: targets_top_tok_s_user.value
+    value: 200
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '2.24'
+    macro: wp-200
+    unit: views
+    key: worked_pair.value.large_over_small_per_kw["200"]
+    value: 2.238417138304516
+    transform: 'format {"decimals": 2}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '0.2'
+    macro: wpj-ttft
+    unit: views
+    key: worked_pair_joint.value.ttft_p90_max_s
+    value: 0.2
+    transform: 'format {"decimals": 1}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '3.13'
+    macro: wpj-lead
+    unit: views
+    key: worked_pair_joint.value.small_over_large
+    value: 3.125473349595647
+    transform: 'format {"decimals": 2}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '128'
+    macro: wpj-conc
+    unit: views
+    key: worked_pair_joint.value.small_point.conc
+    value: 128
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
   citations: []
   source_files: []
   evidence_pointers:
@@ -27530,6 +27598,8 @@ claims:
   - findings-work/
   - corpus/ep_by_release
   - corpus/ep_curves_total
+  - views/worked_pair
+  - interactivity/targets_tok_s_user
 - id: sec5a_findings:p5
   file: sections/sec5a_findings.tex
   line: 18
@@ -28463,16 +28533,24 @@ claims:
 - id: sec5a_findings:p13
   file: sections/sec5a_findings.tex
   line: 49
-  text: Across the 58 pairs of v1.0 curves that serve the same model, compared under bounds of 0.2, 0.5, 1, 2, 5, and 10~s
-    and under none, the leader per kilowatt changes in 10. Of the 15 changes, 11 occur where the two curves lie within 10\%
-    of each other at one of the two bounds. The other 4 involve Sub-A's 24-accelerator deployment, the two GPT-OSS-120B curves,
-    and Sub-A's Kimi K3 pair. That pair's HBM
+  text: Across the 58 pairs of v1.0 curves that serve the same model, the 57 multi-turn pairs of Section~ and the single-turn
+    GPT-OSS-120B pair, compared under bounds of 0.2, 0.5, 1, 2, 5, and 10~s and under none, the leader per kilowatt changes
+    in 10 pairs, some more than once. Of the 15 changes between adjacent bounds, 11 occur where the two curves lie within
+    10\% of each other at one of the two adjacen
   numbers:
   - printed: '58'
     macro: ttft-pairs
     unit: views
     key: ttft_leader_changes.N
     value: 58
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '57'
+    macro: views-order-pairs
+    unit: views
+    key: peak_order_changes_per_kw.N
+    value: 57
     transform: format {}
     match_scope: registry
     unit_in_paragraph_pointers: true
@@ -28658,453 +28736,1111 @@ claims:
   - views/ttft_leader_changes
 - id: sec5b_findings:p1
   file: sections/sec5b_findings.tex
-  line: 6
-  text: \begin{figure}[t] \centering \includegraphics[width=0.92\columnwidth]{artifact/figures/fig07_endpoints_config/fig_endpoints_config.pdf}
-    \caption{A published curve changes its configuration from one load point to the next. Sub-A's HBM4 Kimi K3 curve has 13
-    evenly spaced points on 48 accelerators, where 192 and 193 are separate. (a)~Throughput at each point, unconnected since
-    each point declares its
+  line: 3
+  text: \begin{figure}[t] \centering \includegraphics[width=\columnwidth]{artifact/figures/fig09_config_load/fig_config.pdf}
+    \caption{Declared deployments along v1.0 load curves. (a)~Sub-A's Kimi K3 curve on HBM3e trays, system throughput against
+    E2E interactivity at its 16 load points (concurrency $C$), with lines joining measured points only. Color gives how each
+    point's decode workers spread one reques
   numbers:
-  - printed: '13'
-    macro: fig8-points
-    unit: findings-curves
-    key: e2_figb_curve.value.n_points
-    value: 13
-    transform: format {}
-    match_scope: registry
-    unit_in_paragraph_pointers: true
-  - printed: '48'
-    macro: fig8-provisioned-accelerators
-    unit: findings-curves
-    key: e2_figb_curve.value.accelerators_provisioned
-    value: 48
-    transform: format {}
-    match_scope: registry
-    unit_in_paragraph_pointers: true
-  - printed: '192'
-    macro: fig8-concurrency-a
-    unit: pools_inuse
-    key: fig7_curve_points.value[7].concurrency
-    value: 192
-    transform: format {}
-    match_scope: registry
-    unit_in_paragraph_pointers: true
-  - printed: '193'
-    macro: fig8-concurrency-b
-    unit: pools_inuse
-    key: fig7_curve_points.value[8].concurrency
-    value: 193
+  - printed: '16'
+    macro: cfg-ex-points
+    unit: config_load
+    key: ex_n_points.value
+    value: 16
     transform: format {}
     match_scope: registry
     unit_in_paragraph_pointers: true
   - printed: '8'
-    macro: fig8-partition-changes
-    unit: findings-curves
-    key: e2_figb_curve.value.partition_changes
+    macro: cfg-ex-low-attn
+    unit: config_load
+    key: ex_low_attn_shard.value
     value: 8
     transform: format {}
     match_scope: registry
     unit_in_paragraph_pointers: true
-  - printed: '12'
-    macro: fig8-steps
-    unit: findings-curves
-    key: e2_figb_curve_steps.value
-    value: 12
-    transform: format {}
-    match_scope: registry
-    unit_in_paragraph_pointers: true
-  - printed: '48'
-    macro: fig8-provisioned-accelerators
-    unit: findings-curves
-    key: e2_figb_curve.value.accelerators_provisioned
-    value: 48
-    transform: format {}
-    match_scope: registry
-    unit_in_paragraph_pointers: true
-  - printed: '32'
-    macro: fig8-accelerators-in-use
-    unit: pools_inuse
-    key: fig7_min_in_pools.value
-    value: 32
-    transform: format {}
-    match_scope: registry
-    unit_in_paragraph_pointers: true
-  - printed: '4'
-    macro: accelerators-per-tray
-    unit: findings-curves
-    key: e2_nodes_are_4acc_trays.value[0]
-    value: 4
+  - printed: '16'
+    macro: cfg-ex-mid-attn
+    unit: config_load
+    key: ex_mid_attn_shard.value
+    value: 16
     transform: format {}
     match_scope: registry
     unit_in_paragraph_pointers: true
   citations: []
   source_files: []
   evidence_pointers:
-  - findings-work/e3_turn_ratio_range_both_subs
-  - swebench_provenance/
-  - findings-work/results.json
-  - findings-work/analysis.py
-  - endpoints/METHOD.md
-  - generations/
-  - findings-curves/fig6b_series
-  - findings-curves/e2_figb_curve
-  - pools_inuse/fig7_curve_points
-  - findings-curves/e2_nodes_are_4acc_trays
+  - config_load/example_curve
 - id: sec5b_findings:p3
   file: sections/sec5b_findings.tex
-  line: 18
-  text: Within a v1.0 curve, the model, dataset, endpoint, software stack, benchmark seeds, and provisioned hardware with
-    its power rating stay fixed. At each load point the submitter may change how the system divides work among its accelerators,
-    including how many workers serve prefill and decode and so how many nodes the point engages. A submitter using speculative
-    decoding keeps one approved drafter al
-  numbers: []
-  citations:
-  - mlcommons2026endpointsrules
-  source_files: []
-  evidence_pointers: []
-- id: sec5b_findings:p4
-  file: sections/sec5b_findings.tex
-  line: 21
-  text: Most curves that record their setup change it as load rises. The benchmark lets submitters change settings at every
-    load point, for example by shifting accelerators from prefill to decode~. Of the 31 curves across both releases, 25 record
-    at least one setting per load point, and 16 of those change it along the curve, counting settings from README and recipe
-    documents (14 of 24 from per-point files
+  line: 14
+  text: Lesson~1 held that serving software improves between rounds (Section~), and the rolling cohorts let the published
+    record measure it. Of the 21 v1.0 curves, 6 form the only 2 families on fixed hardware, Sub-B's DeepSeek-V4.1-Flash curves
+    on an HBM3 and an HBM3e eight-accelerator server. Within a family the model checkpoint, declared dataset, client seeds
+    and sampling, provisioned rating, and use of
   numbers:
-  - printed: '31'
-    macro: config-curves-total
-    unit: findings-curves
-    key: e2_curves_declared_config_varies.N_curves
-    value: 31
-    transform: format {}
-    match_scope: registry
-    unit_in_paragraph_pointers: true
-  - printed: '25'
-    macro: config-recorded-curves
-    unit: findings-curves
-    key: e2_curves_declared_config_varies.N
-    value: 25
-    transform: format {}
-    match_scope: registry
-    unit_in_paragraph_pointers: true
-  - printed: '16'
-    macro: config-varies-curves
-    unit: findings-curves
-    key: e2_curves_declared_config_varies.value
-    value: 16
-    transform: format {}
-    match_scope: registry
-    unit_in_paragraph_pointers: true
-  - printed: '14'
-    macro: config-varies-curves-point-files
-    unit: findings-curves
-    key: e2_curves_declared_config_varies.per_point_files_only.value
-    value: 14
-    transform: format {}
-    match_scope: registry
-    unit_in_paragraph_pointers: true
-  - printed: '24'
-    macro: config-recorded-curves-point-files
-    unit: findings-curves
-    key: e2_curves_declared_config_varies.per_point_files_only.N
-    value: 24
-    transform: format {}
-    match_scope: registry
-    unit_in_paragraph_pointers: true
-  - printed: '19'
-    macro: split-recorded-curves
-    unit: findings-curves
-    key: e2_curves_declared_config_varies.excluding_src_doc_partition_and_no_accel_partition.N
-    value: 19
-    transform: format {}
-    match_scope: registry
-    unit_in_paragraph_pointers: true
-  - printed: '13'
-    macro: config-varies-split-curves
-    unit: findings-curves
-    key: e2_curves_declared_config_varies.excluding_src_doc_partition_and_no_accel_partition.value
-    value: 13
-    transform: format {}
-    match_scope: registry
-    unit_in_paragraph_pointers: true
-  - printed: '12'
-    macro: split-varies-curves
-    unit: findings-curves
-    key: e2_curves_declared_config_varies.excluding_src_doc_partition_and_no_accel_partition.partition_varies
-    value: 12
-    transform: format {}
-    match_scope: registry
-    unit_in_paragraph_pointers: true
-  - printed: '8'
-    macro: split-declared-varies-curves
-    unit: findings-curves
-    key: e2_curves_declared_config_varies.excluding_src_doc_partition_and_no_accel_partition.split_declared_varies
-    value: 8
-    transform: format {}
-    match_scope: registry
-    unit_in_paragraph_pointers: true
-  - printed: '13'
-    macro: fig8-points
-    unit: findings-curves
-    key: e2_figb_curve.value.n_points
-    value: 13
-    transform: format {}
-    match_scope: registry
-    unit_in_paragraph_pointers: true
-  - printed: '8'
-    macro: fig8-partition-changes
-    unit: findings-curves
-    key: e2_figb_curve.value.partition_changes
-    value: 8
-    transform: format {}
-    match_scope: registry
-    unit_in_paragraph_pointers: true
-  - printed: '12'
-    macro: fig8-steps
-    unit: findings-curves
-    key: e2_figb_curve_steps.value
-    value: 12
-    transform: format {}
-    match_scope: registry
-    unit_in_paragraph_pointers: true
-  citations:
-  - mlcommons2026endpointspage
-  source_files: []
-  evidence_pointers:
-  - findings-curves/e2_curves_declared_config_varies.excluding_src_doc_partition_and_no_accel_partition
-- id: sec5b_findings:p5
-  file: sections/sec5b_findings.tex
-  line: 24
-  text: The changes follow load in a consistent direction. With more requests in flight, more prompts can wait for prefill
-    at once, and of the 7 curves whose per-point records declare a prefill pool at both ends, 4 declare more prefill accelerators
-    at their highest load than at their lowest and none declare fewer. The 3 such v1.0 Kimi K3 curves go from 8 to 16 accelerators,
-    and the v0.7 GPT-OSS-120B curve
-  numbers:
-  - printed: '7'
-    macro: prefill-curves
-    unit: findings-curves
-    key: e2_prefill_lo_hi.value.n
-    value: 7
-    transform: format {}
-    match_scope: registry
-    unit_in_paragraph_pointers: true
-  - printed: '4'
-    macro: prefill-grew-curves
-    unit: findings-curves
-    key: e2_prefill_lo_hi.value.grew
-    value: 4
-    transform: format {}
-    match_scope: registry
-    unit_in_paragraph_pointers: true
-  - printed: '3'
-    macro: kimi-prefill-curves
-    unit: findings-curves
-    key: e2_prefill_lo_hi.value.kimi_v10_curves
-    value: 3
-    transform: format {}
-    match_scope: registry
-    unit_in_paragraph_pointers: true
-  - printed: '8'
-    macro: kimi-prefill-lo
-    unit: findings-curves
-    key: e2_prefill_lo_hi.value.kimi_lo
-    value: 8
-    transform: format {}
-    match_scope: registry
-    unit_in_paragraph_pointers: true
-  - printed: '16'
-    macro: kimi-prefill-hi
-    unit: findings-curves
-    key: e2_prefill_lo_hi.value.kimi_hi
-    value: 16
-    transform: format {}
-    match_scope: registry
-    unit_in_paragraph_pointers: true
-  - printed: '8'
-    macro: gptoss-prefill-lo
-    unit: findings-curves
-    key: e2_prefill_lo_hi.value.gptoss_lo
-    value: 8
-    transform: format {}
-    match_scope: registry
-    unit_in_paragraph_pointers: true
-  - printed: '28'
-    macro: gptoss-prefill-hi
-    unit: findings-curves
-    key: e2_prefill_lo_hi.value.gptoss_hi
-    value: 28
-    transform: format {}
-    match_scope: registry
-    unit_in_paragraph_pointers: true
-  - printed: '18'
-    macro: drafter-curves
-    unit: findings-curves
-    key: e2_drafter_lo_hi_v10.value.n
-    value: 18
+  - printed: '21'
+    macro: ep-curves-v10
+    unit: corpus
+    key: ep_by_release.value["v1.0"].curves
+    value: 21
     transform: format {}
     match_scope: registry
     unit_in_paragraph_pointers: true
   - printed: '6'
-    macro: drafter-shorter-curves
-    unit: findings-curves
-    key: e2_drafter_lo_hi_v10.value.shorter_at_hi
+    macro: soft-family-curves
+    unit: software
+    key: family_counts.value.curves
     value: 6
     transform: format {}
     match_scope: registry
     unit_in_paragraph_pointers: true
-  citations: []
-  source_files: []
-  evidence_pointers:
-  - findings-curves/e2_prefill_lo_hi
-  - findings-curves/e2_curves_declared_config_varies.per_point_files_only
-  - findings-curves/e2_curves_declared_config_varies.excluding_src_doc_partition_and_no_accel_partition.split_declared
-  - findings-curves/e2_curves_declared_config_varies.excluding_src_doc_partition_and_no_accel_partition.partition_varies
-  - findings-curves/e2_curves_declared_config_varies
-  - findings-curves/e2_figb_curve
-  - corpus/ep_curves_total
-- id: sec5b_findings:p6
-  file: sections/sec5b_findings.tex
-  line: 29
-  text: 'The records also show how much of the provisioned system each point puts to work. Nine of the 13 points in Figure~,
-    including the three with the highest throughput, each run one prefill and decode deployment on 32 of the 48 provisioned
-    accelerators (red band in Figure~b). The rules count only the engaged trays in each point''s rating, 8 of 12 here, so
-    these points are compared on the capacity they '
-  numbers:
-  - printed: '13'
-    macro: fig8-points
-    unit: findings-curves
-    key: e2_figb_curve.value.n_points
-    value: 13
-    transform: format {}
-    match_scope: registry
-    unit_in_paragraph_pointers: true
-  - printed: '32'
-    macro: fig8-accelerators-in-use
-    unit: pools_inuse
-    key: fig7_min_in_pools.value
-    value: 32
-    transform: format {}
-    match_scope: registry
-    unit_in_paragraph_pointers: true
-  - printed: '48'
-    macro: fig8-provisioned-accelerators
-    unit: findings-curves
-    key: e2_figb_curve.value.accelerators_provisioned
-    value: 48
-    transform: format {}
-    match_scope: registry
-    unit_in_paragraph_pointers: true
-  - printed: '8'
-    macro: fig8-trays-in-use
-    unit: findings-curves
-    key: e2_figb_curve.value.nodes_used_values[0]
-    value: 8
-    transform: format {}
-    match_scope: registry
-    unit_in_paragraph_pointers: true
-  - printed: '12'
-    macro: fig8-trays-provisioned
-    unit: findings-curves
-    key: e2_figb_curve.value.nodes_provisioned
-    value: 12
-    transform: format {}
-    match_scope: registry
-    unit_in_paragraph_pointers: true
-  - printed: '33'
-    macro: below-provisioned-points
-    unit: pools_inuse
-    key: all_v10_nodes_used_below_provisioned_points.value
-    value: 33
-    transform: format {}
-    match_scope: registry
-    unit_in_paragraph_pointers: true
-  - printed: '95'
-    macro: trays-in-use-points
-    unit: pools_inuse
-    key: all_v10_nodes_used_declared_points.value
-    value: 95
-    transform: format {}
-    match_scope: registry
-    unit_in_paragraph_pointers: true
-  - printed: '190'
-    macro: v10-points
-    unit: endpoints
-    key: n_points.value
-    value: 190
+  - printed: '2'
+    macro: soft-families
+    unit: software
+    key: family_counts.value.families
+    value: 2
     transform: format {}
     match_scope: registry
     unit_in_paragraph_pointers: true
   citations: []
   source_files: []
   evidence_pointers:
-  - pools_inuse/fig7_points_below_provisioned
-  - findings-curves/e2_figb_curve
-  - endpoints/n_points
-  - pools_inuse/all_v10_nodes_used_declared_points
-  - pools_inuse/fig7_points_below_provisioned
-  - pools_inuse/fig7_top3_throughput_points_in_pools
-  - pools_inuse/fig7_min_in_pools
-  - pools_inuse/fig7_provisioned_accelerators
-  - pools_inuse/all_v10_nodes_used_below_provisioned_points
-  - pools_inuse/all_v10_nodes_used_declared_points
-- id: sec5b_findings:p8
+  - software/family_counts
+  - corpus/ep_curves_v10
+- id: sec5b_findings:p4
   file: sections/sec5b_findings.tex
-  line: 38
-  text: Turns of multi-turn sessions carry far more context than they produce, and the Kimi K3 configurations reserve room
-    for it outside HBM. In Gen III agentic serving, each turn carries the context of the turns before it, and decode reads
-    the model weights and the cached context for every output token, adding to the per-token memory reads of Section~. Only
-    51 of the 164 multi-turn points, all from 7 cu
+  line: 17
+  text: The HBM3 server's three curves ran on one host over 11 days. Over the stock framework build, the stack with the submitter's
+    MoE kernels gives 1.52 times the peak, and the stack that also adds sparse-attention decode kernels gives 2.05 times,
+    and 2.16 to 2.30 times at matched E2E interactivity. These stacks also change graph capture, warmup, the sequence cap,
+    and the conversations issued per point,
   numbers:
-  - printed: '51'
-    macro: input-length-points
-    unit: findings-work
-    key: e4_points_with_input_length.value
-    value: 51
-    transform: format {}
+  - printed: '11'
+    macro: soft-hbm3-span-days
+    unit: software
+    key: hbm3_run_span_days.value
+    value: 11.19226851851852
+    transform: 'format {"decimals": 0}'
     match_scope: registry
     unit_in_paragraph_pointers: true
-  - printed: '164'
-    macro: multiturn-points
-    unit: endpoints
-    key: n_agentic_points.value
-    value: 164
-    transform: format {}
+  - printed: '1.52'
+    macro: soft-hbm3-moe-peak
+    unit: software
+    key: hbm3_moe_peak_ratio.value
+    value: 1.5157729166165541
+    transform: 'format {"decimals": 2}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '2.05'
+    macro: soft-hbm3-all-peak
+    unit: software
+    key: hbm3_all_peak_ratio.value
+    value: 2.048056427506366
+    transform: 'format {"decimals": 2}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '2.16'
+    macro: soft-hbm3-all-min
+    unit: software
+    key: hbm3_all_matched_min.value
+    value: 2.1593697659917894
+    transform: 'format {"decimals": 2}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '2.30'
+    macro: soft-hbm3-all-max
+    unit: software
+    key: hbm3_all_matched_max.value
+    value: 2.301777185800376
+    transform: 'format {"decimals": 2}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '26'
+    macro: soft-hbm3e-gap-days
+    unit: software
+    key: hbm3e_upgrade_run_gap_days.value
+    value: 26.035960648148148
+    transform: 'format {"decimals": 0}'
     match_scope: registry
     unit_in_paragraph_pointers: true
   - printed: '7'
-    macro: input-length-curves
-    unit: findings-work
-    key: e4_curves_with_input_length.value
+    macro: soft-hbm3e-shared-conc
+    unit: software
+    key: hbm3e_upgrade_dominating_points.value[1]
     value: 7
     transform: format {}
     match_scope: registry
     unit_in_paragraph_pointers: true
-  - printed: '67'
-    macro: input-over-output-min
-    unit: findings-work
-    key: e4_input_over_output_range.value[0]
-    value: 66.57900705814123
+  - printed: '1'
+    macro: soft-hbm3e-flag-points
+    unit: software
+    key: hbm3e_upgrade_flag_diff_points.value
+    value: 1
     transform: format {}
     match_scope: registry
     unit_in_paragraph_pointers: true
-  - printed: '207'
-    macro: input-over-output-max
-    unit: findings-work
-    key: e4_input_over_output_range.value[1]
-    value: 207.4225645595622
+  - printed: '1.35'
+    macro: soft-hbm3e-peak
+    unit: software
+    key: hbm3e_upgrade_peak_ratio.value
+    value: 1.3480894594029182
+    transform: 'format {"decimals": 2}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '1.24'
+    macro: soft-hbm3e-min
+    unit: software
+    key: hbm3e_upgrade_matched_min.value
+    value: 1.2400645494328544
+    transform: 'format {"decimals": 2}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '1.48'
+    macro: soft-hbm3e-max
+    unit: software
+    key: hbm3e_upgrade_matched_max.value
+    value: 1.4838173402988486
+    transform: 'format {"decimals": 2}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '1.72'
+    macro: soft-hbm3e-opt-peak
+    unit: software
+    key: hbm3e_opt_peak_ratio.value
+    value: 1.717036932879431
+    transform: 'format {"decimals": 2}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '1.14'
+    macro: soft-step-min-lo
+    unit: software
+    key: step_min_range.value[0]
+    value: 1.142840502019921
+    transform: 'format {"decimals": 2}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '1.91'
+    macro: soft-step-min-hi
+    unit: software
+    key: step_min_range.value[1]
+    value: 1.9098166824864085
+    transform: 'format {"decimals": 2}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  citations: []
+  source_files: []
+  evidence_pointers:
+  - software/hbm3_run_span_days
+- id: sec5b_findings:p5
+  file: sections/sec5b_findings.tex
+  line: 20
+  text: These shifts exceed what separates results that share a stack. The 2 pairs of different submitters' curves that declare
+    one framework build and the official dataset hash on HBM3e trays lie at most 1.21$\times$ apart at matched E2E interactivity,
+    and 3 of the 32 step ratios, all from the release upgrade, fall within that spread. Those pairs run on a different platform,
+    so they bound the spread acro
+  numbers:
+  - printed: '2'
+    macro: soft-control-pairs
+    unit: software
+    key: control_pairs_used.value
+    value: 2
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '1.21'
+    macro: soft-control-max
+    unit: software
+    key: control_max_fold.value
+    value: 1.2087252122750252
+    transform: 'format {"decimals": 2}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '3'
+    macro: soft-step-within
+    unit: software
+    key: step_ratio_counts.value.within_control
+    value: 3
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '32'
+    macro: soft-step-total
+    unit: software
+    key: step_ratio_counts.value.total
+    value: 32
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '0.56'
+    macro: soft-cross-stock
+    unit: software
+    key: cross_hbm3stock_over_hbm3efirst.value.grid_geomean
+    value: 0.5629993111618562
+    transform: 'format {"decimals": 2}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '1.30'
+    macro: soft-cross-best
+    unit: software
+    key: cross_hbm3best_over_hbm3efirst.value.grid_geomean
+    value: 1.3004498944806604
+    transform: 'format {"decimals": 2}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  citations: []
+  source_files: []
+  evidence_pointers:
+  - software/control_pairs_used
+- id: sec5b_findings:p6
+  file: sections/sec5b_findings.tex
+  line: 23
+  text: \begin{table}[t] \caption{Software on fixed hardware. Sub-B's DeepSeek-V4.1-Flash curves on two eight-accelerator
+    servers, each later curve over its server's earliest. Matched rates interpolate between frontier points.} \centering \footnotesize
+    \setlength{\tabcolsep}{3pt} \begin{tabular}{@{}llrrr@{}} \toprule Server & Later stack & Days & Peak & Matched rate \\
+    \midrule HBM3 & MoE and attention ke
+  numbers:
+  - printed: '11'
+    macro: soft-hbm3-span-days
+    unit: software
+    key: hbm3_run_span_days.value
+    value: 11.19226851851852
+    transform: 'format {"decimals": 0}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '2.05'
+    macro: soft-hbm3-all-peak
+    unit: software
+    key: hbm3_all_peak_ratio.value
+    value: 2.048056427506366
+    transform: 'format {"decimals": 2}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '2.16'
+    macro: soft-hbm3-all-min
+    unit: software
+    key: hbm3_all_matched_min.value
+    value: 2.1593697659917894
+    transform: 'format {"decimals": 2}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '2.30'
+    macro: soft-hbm3-all-max
+    unit: software
+    key: hbm3_all_matched_max.value
+    value: 2.301777185800376
+    transform: 'format {"decimals": 2}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '26'
+    macro: soft-hbm3e-gap-days
+    unit: software
+    key: hbm3e_upgrade_run_gap_days.value
+    value: 26.035960648148148
+    transform: 'format {"decimals": 0}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '1.35'
+    macro: soft-hbm3e-peak
+    unit: software
+    key: hbm3e_upgrade_peak_ratio.value
+    value: 1.3480894594029182
+    transform: 'format {"decimals": 2}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '1.24'
+    macro: soft-hbm3e-min
+    unit: software
+    key: hbm3e_upgrade_matched_min.value
+    value: 1.2400645494328544
+    transform: 'format {"decimals": 2}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '1.48'
+    macro: soft-hbm3e-max
+    unit: software
+    key: hbm3e_upgrade_matched_max.value
+    value: 1.4838173402988486
+    transform: 'format {"decimals": 2}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  citations: []
+  source_files: []
+  evidence_pointers:
+  - software/hbm3_all_
+- id: sec5b_findings:p8
+  file: sections/sec5b_findings.tex
+  line: 43
+  text: Within a v1.0 curve, the model, dataset, software stack, benchmark seeds, and provisioned hardware with its power
+    rating stay fixed, and at each load point the submitter may change how the system divides work among its accelerators,
+    including whether a drafter runs and how many tokens it drafts~. Each load point thus declares its own deployment, and
+    on most curves larger than one tray the deployme
+  numbers:
+  - printed: '6'
+    macro: cfg-dims
+    unit: config_load
+    key: n_dims.value
+    value: 6
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '21'
+    macro: ep-curves-v10
+    unit: corpus
+    key: ep_by_release.value["v1.0"].curves
+    value: 21
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '12'
+    macro: cfg-parallel-varies
+    unit: config_load
+    key: curves_parallel_varies.value
+    value: 12
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '15'
+    macro: cfg-any-varies
+    unit: config_load
+    key: curves_any_varies.value
+    value: 15
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '6'
+    macro: cfg-dims
+    unit: config_load
+    key: n_dims.value
+    value: 6
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '2'
+    macro: cfg-unconfirmed
+    unit: config_load
+    key: curves_unconfirmed_sources.value
+    value: 2
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '10'
+    macro: cfg-parallel-confirmed
+    unit: config_load
+    key: curves_parallel_varies_confirmed.value
+    value: 10
     transform: format {}
     match_scope: registry
     unit_in_paragraph_pointers: true
   - printed: '19'
-    macro: kimi-worker-configs
-    unit: findings-work
-    key: e6_distinct_configs_with_host_kv.N
+    macro: cfg-confirmed
+    unit: config_load
+    key: curves_confirmed_sources.value
     value: 19
     transform: format {}
     match_scope: registry
     unit_in_paragraph_pointers: true
+  - printed: '7'
+    macro: cfg-multi-tray
+    unit: config_load
+    key: curves_multi_tray_parallel_varies.value
+    value: 7
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '8'
+    macro: cfg-multi-threshold
+    unit: config_load
+    key: multi_tray_threshold_accelerators.value
+    value: 8
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '5'
+    macro: cfg-server-varies
+    unit: config_load
+    key: curves_8acc_server_parallel_varies.value
+    value: 5
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '7'
+    macro: cfg-servers
+    unit: config_load
+    key: curves_8acc_server.value
+    value: 7
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '6'
+    macro: cfg-trays
+    unit: config_load
+    key: curves_4acc_tray.value
+    value: 6
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  citations:
+  - mlcommons2026endpointsrules
+  source_files: []
+  evidence_pointers:
+  - config_load/n_dims
+  - corpus/ep_curves_v10
+- id: sec5b_findings:p9
+  file: sections/sec5b_findings.tex
+  line: 46
+  text: Comparing each curve's lowest and highest load points gives one direction. On all 10 curves whose attention split
+    differs between those two points, the highest-load point splits each request's attention over fewer accelerators, and
+    on all 11 whose number of independent decode attention instances differs, it runs more instances. The 6 curves that change
+    drafter length all draft fewer tokens at thei
+  numbers:
+  - printed: '10'
+    macro: cfg-attn-differs
+    unit: config_load
+    key: curves_attn_shard_hi_smaller.value
+    value: 10
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '11'
+    macro: cfg-inst-differs
+    unit: config_load
+    key: curves_dec_instances_hi_more.value
+    value: 11
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '6'
+    macro: cfg-drafter-differs
+    unit: config_load
+    key: curves_drafter_hi_shorter.value
+    value: 6
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '3'
+    macro: cfg-ex-techniques
+    unit: config_load
+    key: ex_n_decode_techniques.value
+    value: 3
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '48'
+    macro: cfg-ex-acc
+    unit: config_load
+    key: ex_provisioned_accelerators.value
+    value: 48
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '80'
+    macro: cfg-ex-low-cmax
+    unit: config_load
+    key: ex_low_c_max.value
+    value: 80
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '3'
+    macro: cfg-ex-low-w-min
+    unit: config_load
+    key: ex_low_dec_workers.value[0]
+    value: 3
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '5'
+    macro: cfg-ex-low-w-max
+    unit: config_load
+    key: ex_low_dec_workers.value[1]
+    value: 5
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '8'
+    macro: cfg-ex-low-acc
+    unit: config_load
+    key: ex_low_dec_acc.value[0]
+    value: 8
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '192'
+    macro: cfg-ex-mid-cmin
+    unit: config_load
+    key: ex_mid_c_min.value
+    value: 192
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '384'
+    macro: cfg-ex-mid-cmax
+    unit: config_load
+    key: ex_mid_c_max.value
+    value: 384
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '2'
+    macro: cfg-ex-mid-w
+    unit: config_load
+    key: ex_mid_dec_workers.value[0]
+    value: 2
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '16'
+    macro: cfg-ex-mid-acc
+    unit: config_load
+    key: ex_mid_dec_acc.value[0]
+    value: 16
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '448'
+    macro: cfg-ex-high-cmin
+    unit: config_load
+    key: ex_high_c_min.value
+    value: 448
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '16'
+    macro: cfg-ex-high-acc
+    unit: config_load
+    key: ex_high_dec_acc.value[0]
+    value: 16
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '8'
+    macro: cfg-ex-low-attn
+    unit: config_load
+    key: ex_low_attn_shard.value
+    value: 8
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '16'
+    macro: cfg-ex-mid-attn
+    unit: config_load
+    key: ex_mid_attn_shard.value
+    value: 16
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '1'
+    macro: cfg-ex-high-attn
+    unit: config_load
+    key: ex_high_attn_shard.value
+    value: 1
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  citations: []
+  source_files: []
+  evidence_pointers:
+  - config_load/curves_attn_shard_lo_hi_differs
+- id: sec5b_findings:p10
+  file: sections/sec5b_findings.tex
+  line: 49
+  text: Disaggregation is itself a per-point choice. Sub-A's HBM4 DeepSeek-V4.1-Flash deployment of Section~ runs separate
+    prefill and decode workers at its first 9 points and serves from 6 aggregated engines of 4 accelerators at concurrency
+    18{,}432. The steps need not be monotone, and on 4 curves, including Sub-A's HBM4 Kimi K3 curve, a worker layout returns
+    after a different one. A configuration summar
+  numbers:
+  - printed: '9'
+    macro: cfg-ms-disagg
+    unit: config_load
+    key: ms_n_disagg_points.value
+    value: 9
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '6'
+    macro: cfg-ms-engines
+    unit: config_load
+    key: ms_agg_engines.value
+    value: 6
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '4'
+    macro: cfg-ms-engine-acc
+    unit: config_load
+    key: ms_agg_engine_acc.value
+    value: 4
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: 18{,}432
+    macro: cfg-ms-c
+    unit: config_load
+    key: ms_agg_c.value[0]
+    value: 18432
+    transform: 'format {"sep": "{,}"}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '4'
+    macro: cfg-recur
+    unit: config_load
+    key: n_curves_deployments_recur.value
+    value: 4
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '8'
+    macro: cfg-sf-tp
+    unit: config_load
+    key: sf_system_desc_tp_values.value[0]
+    value: 8
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '8'
+    macro: cfg-sf-points
+    unit: config_load
+    key: sf_n_points.value
+    value: 8
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '32'
+    macro: cfg-sf-one
+    unit: config_load
+    key: sf_points_one_server.value[0]
+    value: 32
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '8'
+    macro: cfg-sf-eight
+    unit: config_load
+    key: sf_eight_server_count.value[0]
+    value: 8
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '7'
+    macro: cfg-sf-eight-points
+    unit: config_load
+    key: sf_points_eight_servers.value
+    value: 7
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  citations: []
+  source_files: []
+  evidence_pointers:
+  - config_load/mode_switch_curve
+- id: sec5b_findings:p12
+  file: sections/sec5b_findings.tex
+  line: 56
+  text: 'In Gen~III agentic serving each turn carries the context of the turns before it, and decode reads the model weights
+    and that cached context for every output token, adding to the per-token memory reads of Section~. The 164 multi-turn points
+    of v1.0, on 18 curves, show what such a session asks of a server. Between 77\% and 87\% of timed turns end in a tool call.
+    On the 51 points, from 7 single-node '
+  numbers:
+  - printed: '164'
+    macro: ag-points
+    unit: agentic
+    key: multiturn_points.value
+    value: 164
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
   - printed: '18'
-    macro: kimi-host-kv-configs
-    unit: findings-work
-    key: e6_distinct_configs_with_host_kv.value
+    macro: ag-curves
+    unit: agentic
+    key: multiturn_curves.value
+    value: 18
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '77'
+    macro: ag-tool-min
+    unit: agentic
+    key: tool_call_turn_share.value.min
+    value: 0.7682356625309101
+    transform: 'format {"decimals": 0, "scale": 100}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '87'
+    macro: ag-tool-max
+    unit: agentic
+    key: tool_call_turn_share.value.max
+    value: 0.8685303277472934
+    transform: 'format {"decimals": 0, "scale": 100}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '51'
+    macro: ag-isl-points
+    unit: agentic
+    key: isl_points.value
+    value: 51
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '7'
+    macro: ag-isl-curves
+    unit: agentic
+    key: isl_curves.value
+    value: 7
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '60'
+    macro: ag-isl-lo
+    unit: agentic
+    key: isl_mean_per_turn_range.value[0]
+    value: 59565.99339430894
+    transform: 'format {"decimals": 0, "scale": 0.001}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '80'
+    macro: ag-isl-hi
+    unit: agentic
+    key: isl_mean_per_turn_range.value[1]
+    value: 80250.48605858922
+    transform: 'format {"decimals": 0, "scale": 0.001}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '67'
+    macro: ag-io-lo
+    unit: agentic
+    key: input_over_output_range.value[0]
+    value: 66.57900705814123
+    transform: 'format {"decimals": 0}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '207'
+    macro: ag-io-hi
+    unit: agentic
+    key: input_over_output_range.value[1]
+    value: 207.4225645595622
+    transform: 'format {"decimals": 0}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '7'
+    macro: ag-isl-pos
+    unit: agentic
+    key: isl_vs_window_share_positive_curves.value
+    value: 7
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '0.82'
+    macro: ag-rho-lo
+    unit: agentic
+    key: isl_vs_window_share_spearman_range.value[0]
+    value: 0.8214285714285714
+    transform: 'format {"decimals": 2}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '1.00'
+    macro: ag-rho-hi
+    unit: agentic
+    key: isl_vs_window_share_spearman_range.value[1]
+    value: 1.0
+    transform: 'format {"decimals": 2}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '95'
+    macro: ag-hit-lo
+    unit: agentic
+    key: submitter_reported_prefix_hit_pct.value.median_range_pct[0]
+    value: 95.3
+    transform: 'format {"decimals": 0}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '98'
+    macro: ag-hit-hi
+    unit: agentic
+    key: submitter_reported_prefix_hit_pct.value.median_range_pct[1]
+    value: 98.4
+    transform: 'format {"decimals": 0}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '18'
+    macro: ag-hostkv
+    unit: agentic
+    key: kimi_configs_with_host_kv.value
+    value: 18
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '19'
+    macro: ag-hostkv-n
+    unit: agentic
+    key: kimi_configs_with_host_kv.N
+    value: 19
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '104'
+    macro: ag-hostkv-lo
+    unit: agentic
+    key: kimi_host_kv_gib_range.value[0]
+    value: 104.0
+    transform: 'format {"decimals": 0}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '160'
+    macro: ag-hostkv-hi
+    unit: agentic
+    key: kimi_host_kv_gib_range.value[1]
+    value: 160.0
+    transform: 'format {"decimals": 0}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  citations: []
+  source_files: []
+  evidence_pointers:
+  - agentic/multiturn_points
+- id: sec5b_findings:p13
+  file: sections/sec5b_findings.tex
+  line: 59
+  text: A simulated user alternates between a turn in flight and a pause before its next turn. Throughput and E2E interactivity
+    divide the same output tokens by the timed window and by the summed turn time, so throughput over concurrency times E2E
+    interactivity is the share of users with a turn in flight. At each curve's lowest concurrency the pause averages 1.6 to
+    1.8~s per turn on all 18 curves, while t
+  numbers:
+  - printed: '1.6'
+    macro: ag-pause-lo
+    unit: agentic
+    key: lowest_C_points_between_s_per_turn_range.value[0]
+    value: 1.5622122528142406
+    transform: 'format {"decimals": 1}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '1.8'
+    macro: ag-pause-hi
+    unit: agentic
+    key: lowest_C_points_between_s_per_turn_range.value[1]
+    value: 1.7674691474420023
+    transform: 'format {"decimals": 1}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '18'
+    macro: ag-curves
+    unit: agentic
+    key: multiturn_curves.value
+    value: 18
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '0.34'
+    macro: ag-turn-lo
+    unit: agentic
+    key: lowest_C_points_lat_s_per_turn_range.value[0]
+    value: 0.34324267168540823
+    transform: 'format {"decimals": 2}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '20.4'
+    macro: ag-turn-hi
+    unit: agentic
+    key: lowest_C_points_lat_s_per_turn_range.value[1]
+    value: 20.397628161128978
+    transform: 'format {"decimals": 1}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '32'
+    macro: ag-inflight-c
+    unit: agentic
+    key: inflight_min_point.value.C
+    value: 32
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '18'
+    macro: ag-inflight-min
+    unit: agentic
+    key: inflight_min_point.value.inflight
+    value: 0.1801368624742146
+    transform: 'format {"decimals": 0, "scale": 100}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '6'
+    macro: ag-inflight-req
+    unit: agentic
+    key: inflight_min_point.value.turns_in_flight
+    value: 5.764379599174867
+    transform: 'format {"decimals": 0}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '96'
+    macro: ag-inflight-max
+    unit: agentic
+    key: inflight_max_point.value.inflight
+    value: 0.9553364249590466
+    transform: 'format {"decimals": 0, "scale": 100}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  citations: []
+  source_files: []
+  evidence_pointers:
+  - agentic/lowest_C_points_between_s_per_turn_range
+- id: sec5b_findings:p14
+  file: sections/sec5b_findings.tex
+  line: 62
+  text: Measured at the client, the time to first token, which includes queueing and prefill, takes 2 to 11\% of turn time
+    on Qwen3.6-35B-A3B but 35 to 56\% at the highest concurrency of each Kimi K3 curve. E2E interactivity lies below the per-token
+    rate implied by the median time per output token at all 164 points, at 39 to 99.9\% of it (median 82\%), and the wall-clock
+    rate per user, which adds the paus
+  numbers:
+  - printed: '2'
+    macro: ag-ttft-qwen-lo
+    unit: agentic
+    key: ttft_share_turn_by_model.value["Qwen3.6-35B-A3B"][0]
+    value: 0.019749530280054828
+    transform: 'format {"decimals": 0, "scale": 100}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '11'
+    macro: ag-ttft-qwen-hi
+    unit: agentic
+    key: ttft_share_turn_by_model.value["Qwen3.6-35B-A3B"][1]
+    value: 0.10566001828011315
+    transform: 'format {"decimals": 0, "scale": 100}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '35'
+    macro: ag-ttft-kimi-lo
+    unit: agentic
+    key: ttft_share_highest_C_by_model.value["Kimi K3"][0]
+    value: 0.3459461466652976
+    transform: 'format {"decimals": 0, "scale": 100}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '56'
+    macro: ag-ttft-kimi-hi
+    unit: agentic
+    key: ttft_share_highest_C_by_model.value["Kimi K3"][1]
+    value: 0.5583160084417724
+    transform: 'format {"decimals": 0, "scale": 100}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '164'
+    macro: ag-e2e-below
+    unit: agentic
+    key: e2e_below_tpot_rate_points.value
+    value: 164
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '39'
+    macro: ag-e2e-lo
+    unit: agentic
+    key: e2e_over_tpot_rate_range.value[0]
+    value: 0.39395798725526904
+    transform: 'format {"decimals": 0, "scale": 100}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '99.9'
+    macro: ag-e2e-hi
+    unit: agentic
+    key: e2e_over_tpot_rate_range.value[1]
+    value: 0.9990842025402559
+    transform: 'format {"decimals": 1, "scale": 100}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '82'
+    macro: ag-e2e-med
+    unit: agentic
+    key: e2e_over_tpot_rate_median.value
+    value: 0.8227941985112404
+    transform: 'format {"decimals": 0, "scale": 100}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '16'
+    macro: ag-wall-lo
+    unit: agentic
+    key: wall_over_tpot_rate_range.value[0]
+    value: 0.15651287102739583
+    transform: 'format {"decimals": 0, "scale": 100}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '92'
+    macro: ag-wall-hi
+    unit: agentic
+    key: wall_over_tpot_rate_range.value[1]
+    value: 0.9241720290201962
+    transform: 'format {"decimals": 0, "scale": 100}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '65'
+    macro: ag-wall-med
+    unit: agentic
+    key: wall_over_tpot_rate_median.value
+    value: 0.6531554360259348
+    transform: 'format {"decimals": 0, "scale": 100}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  citations: []
+  source_files: []
+  evidence_pointers:
+  - agentic/ttft_share_turn_by_model
+- id: sec5b_findings:p15
+  file: sections/sec5b_findings.tex
+  line: 65
+  text: All 164 points pass the three accuracy checks of Section~, the closest inline score by 0.03 percentage points, and
+    all 18 curves pass on the mean of their four submitter-reported SWE-bench Verified runs. Every point counts 20{,}402.5
+    to 20{,}403 completed turns per pass over the dataset, consistent with one dataset behind every curve, and 17 of the 18
+    packages include its official hash.
+  numbers:
+  - printed: '164'
+    macro: ag-checks-pass
+    unit: agentic
+    key: all_three_checks_pass_points.value
+    value: 164
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '0.03'
+    macro: ag-inline-margin
+    unit: agentic
+    key: inline_margin_min_pct_points.value
+    value: 0.029999999999996696
+    transform: 'format {"decimals": 2}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '18'
+    macro: ag-swe-pass
+    unit: agentic
+    key: swe_mean_pass_curves.value
+    value: 18
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: 20{,}402.5
+    macro: ag-turns-lo
+    unit: agentic
+    key: turns_per_pass_range.value[0]
+    value: 20402.5
+    transform: 'format {"decimals": 1, "sep": "{,}"}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: 20{,}403
+    macro: ag-turns-hi
+    unit: agentic
+    key: turns_per_pass_range.value[1]
+    value: 20403.0
+    transform: 'format {"decimals": 0, "sep": "{,}"}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '17'
+    macro: ag-sha
+    unit: agentic
+    key: official_sha_curves.value
+    value: 17
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '18'
+    macro: ag-sha-n
+    unit: agentic
+    key: official_sha_curves.N
     value: 18
     transform: format {}
     match_scope: registry
@@ -29112,19 +29848,83 @@ claims:
   citations: []
   source_files: []
   evidence_pointers:
-  - findings-work/e4_points_with_input_length
-  - findings-work/e6_distinct_configs_with_host_kv
-  - endpoints/n_agentic_points
-  - endpoints/agentic_isl_measured_points
-  - findings-work/e4_input_over_output_range
-  - findings-work/e6_distinct_worker_configs
-  - findings-curves/e1_server_fail_breakdown
-- id: sec5b_findings:p10
+  - agentic/all_three_checks_pass_points
+- id: sec5b_findings:p16
   file: sections/sec5b_findings.tex
-  line: 52
+  line: 68
+  text: Read together, these views settle the choice of Section~ only once the latency target is fixed, favoring the 24-accelerator
+    deployment when each user needs 200 tokens per second and the 4-accelerator deployment once a 0.2~s TTFT P90 bound joins
+    that target. The published points measure such reversals but cannot explain them, and a per-point record of memory traffic
+    and of where each turn's time go
+  numbers:
+  - printed: '24'
+    macro: wp-large-acc
+    unit: views
+    key: worked_pair.value.large_accelerators
+    value: 24
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '200'
+    macro: gen-target-top-tok-s
+    unit: interactivity
+    key: targets_top_tok_s_user.value
+    value: 200
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '4'
+    macro: wp-small-acc
+    unit: views
+    key: worked_pair.value.small_accelerators
+    value: 4
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '0.2'
+    macro: wpj-ttft
+    unit: views
+    key: worked_pair_joint.value.ttft_p90_max_s
+    value: 0.2
+    transform: 'format {"decimals": 1}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  citations: []
+  source_files: []
+  evidence_pointers:
+  - views/worked_pair_joint
+  - agentic/
+  - interactivity/targets_tok_s_user
+- id: sec6_discussion:p3
+  file: sections/sec6_discussion.tex
+  line: 8
+  text: A serving result is now a curve, not a point. Workloads turn over within a system's service life, and the comparison
+    between two platforms changes as the required per-user rate rises (Section~), so one operating point on a fixed suite
+    no longer describes a system. Because a submitter may retune at every load point, a published curve is a sequence of deployments.
+    We see value in pairing it with a c
+  numbers: []
+  citations:
+  - henning2000speccpu2000
+  source_files: []
+  evidence_pointers: []
+- id: sec6_discussion:p6
+  file: sections/sec6_discussion.tex
+  line: 14
+  text: Several questions remain open. Production sessions arrive whether or not earlier ones have finished, which a fixed
+    concurrency does not model~, and a timed window that closes before long conversations finish leaves out their later, longer
+    turns. Every v1.0 client ran on the submitter's site, so timing a service across a public network remains ahead. Metered
+    power must be practical enough at rack s
+  numbers: []
+  citations:
+  - schroeder2006openclosed
+  source_files: []
+  evidence_pointers: []
+- id: sec6_discussion:p8
+  file: sections/sec6_discussion.tex
+  line: 25
   text: Every result comes from the one setup v1.0 opens~, and every client ran inside the submitter's site, 105 of 190 points
     through a loopback address on the server host. The multi-turn curves used at most 48 accelerators, and 11 of the 18 ran
-    on hardware built around a 72-accelerator rack-scale domain.
+    on hardware built around a 72-accelerator scale-up domain.
   numbers:
   - printed: '105'
     macro: loopback-points
@@ -29185,9 +29985,9 @@ claims:
   - session_workload/nonloopback_split_points
   - session_workload/templated_declared_client_placement
   - endpoints/multitray_scaleup_domain_sizes
-- id: sec5b_findings:p11
-  file: sections/sec5b_findings.tex
-  line: 56
+- id: sec6_discussion:p9
+  file: sections/sec6_discussion.tex
+  line: 29
   text: 'The evidence is concentrated. Across v1.0, 16 of the 21 curves run on one accelerator vendor, and all three platform
     pairs come from Sub-A. Each point is one run with a configuration and dataset the submitter declares, and 17 of the 18
     multi-turn curves carry the official dataset hash. On the HBM3e platform, the three pairs of different submitters'' curves
@@ -29256,13 +30056,13 @@ claims:
   - findings-work/e8_curves_top_vendor
   - interactivity/overlays
   - endpoints/n_curves
-- id: sec5b_findings:p12
-  file: sections/sec5b_findings.tex
-  line: 60
+- id: sec6_discussion:p10
+  file: sections/sec6_discussion.tex
+  line: 33
   text: Each number also has a defined coverage. Power is a provisioned Tier~3 rating, and the two rating paths of Section~,
-    a rack rating scaled by trays and summed component ratings, differ by 12.5\% for the same tray. Every published multi-turn
+    a platform rating scaled by trays and summed component ratings, differ by 12.5\% for the same tray. Every published multi-turn
     throughput and per-user rate covers the timed window of Section~. Counting the drain as well would lower multi-turn throughput
-    to a median 0.94 of the published
+    to a median 0.94 of the publi
   numbers:
   - printed: '12.5'
     macro: rating-paths-gap-pct
@@ -29361,30 +30161,6 @@ claims:
   - interactivity/H3
   - findings-work/e7_same_tray_ratio_minus_1
   - session_workload/drain_bias_throughput
-- id: sec6_discussion:p3
-  file: sections/sec6_discussion.tex
-  line: 8
-  text: A serving result is now a curve, not a point. Workloads turn over within a system's service life, and the comparison
-    between two platforms changes as the required per-user rate rises (Section~), so one operating point on a fixed suite
-    no longer describes a system. Because a submitter may retune at every load point, a published curve is a sequence of deployments.
-    We see value in pairing it with a c
-  numbers: []
-  citations:
-  - henning2000speccpu2000
-  source_files: []
-  evidence_pointers: []
-- id: sec6_discussion:p6
-  file: sections/sec6_discussion.tex
-  line: 14
-  text: Several questions remain open. Production sessions arrive whether or not earlier ones have finished, which a fixed
-    concurrency does not model~, and a timed window that closes before long conversations finish leaves out their later, longer
-    turns. Every v1.0 client ran on the submitter's site, so timing a service across a public network remains ahead. Metered
-    power must be practical enough at rack s
-  numbers: []
-  citations:
-  - schroeder2006openclosed
-  source_files: []
-  evidence_pointers: []
 - id: sec7_related:p3
   file: sections/sec7_related.tex
   line: 6

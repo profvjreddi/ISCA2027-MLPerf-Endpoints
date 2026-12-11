@@ -265,6 +265,7 @@ def joint(c, xstar, ttft_s):
 
 WP_X, WP_TTFT = TARGETS[-1], 0.2   # illustrative joint target of the worked example
 js, jl = joint(small, WP_X, WP_TTFT), joint(large, WP_X, WP_TTFT)
+assert js["conc"] == jl["conc"], "the joint-target points no longer share a concurrency; revise the opening sentence"
 put("worked_pair_joint", dict(x_min=WP_X, ttft_p90_max_s=WP_TTFT,
                               small_point=dict(conc=js["conc"], tps_per_kw=js["tps_per_kw"], ttft_p90_s=js["ttft_p90_s"]),
                               large_point=dict(conc=jl["conc"], tps_per_kw=jl["tps_per_kw"], ttft_p90_s=jl["ttft_p90_s"]),
