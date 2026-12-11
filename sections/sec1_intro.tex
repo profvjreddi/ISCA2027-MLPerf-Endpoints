@@ -27,11 +27,19 @@
 % source: artifact/analyses/corpus/ ep_curves_total, artifact/analyses/interactivity/ gen_pairs.G1.peak_ratio, artifact/analyses/interactivity/ gen_pairs.G2.peak_ratio, artifact/analyses/interactivity/ gen_pairs.G3.peak_ratio, artifact/analyses/interactivity/ gen_pairs.G1.R_interp, artifact/analyses/interactivity/ gen_pairs.G3.R_interp, artifact/analyses/findings-curves/ e2_curves_declared_config_varies.excluding_src_doc_partition_and_no_accel_partition
 \section{Introduction}
 \label{sec:intro}
+% source: artifact/analyses/halflife/ headline (half-life per series), survival curves; Figure: artifact/figures/fig02_lifecycle/ (fig_halflife)
+\begin{figure}[b]
+  \centering
+  \includegraphics[width=\columnwidth]{artifact/figures/fig02_lifecycle/fig_halflife.pdf}
+  \caption{MLPerf's models turn over in two to two and a half years, several times faster than the SPEC and TPC benchmark series. Each curve is the share of a snapshot's workloads still measured after a delay, on a log axis, averaged over snapshots, and its marker and key give the half-life. SPEC and TPC curves are dashed or dotted, and a curve can step up at long delays, where few snapshots remain.}
+  \label{fig:halflife}
+\end{figure}
+
 
 Benchmarks have steered processor and system design for decades~\cite{patterson2012benchmarks, hennessy2019goldenage}. A benchmark guides architects only while its workloads match the systems they build~\cite{henning2000speccpu2000}, and for processors that match held for years. SPEC CPU released seven suites from CPU89 to CPU2026~\cite{madhav2026speccpu2026}, and it renews by replacing its whole suite, most recently after about nine years. Database and supercomputing benchmarks show the same stability, as TPC-C, approved in \val{tpcc-approved-year}, remains a current TPC benchmark~\cite{tpc2026tpcc}, and TOP500 has ranked systems by LINPACK since \val{top500-first-year}~\cite{top5002026intro}.
 % source: artifact/analyses/impact/ tpcc_approved_year, artifact/analyses/impact/ top500_first_year (quotes in artifact/sources/BENCHMARK_HISTORY_NOTES.md, fetched 2026-11-25)
 
-AI breaks that cadence. Its workloads turn over by generation within a few years. Among \MLPerfInference's datacenter results in its Closed division, where every submitter runs the same reference models, half of the models measured at a given date are gone two to two and a half years later on average (Section~\ref{sec:lesson1}). Each generation also changes the unit of work, the state a server keeps between requests, and the size of the machine that serves it. The systems that serve AI are therefore hard to build and harder to benchmark.
+AI breaks that cadence. Its workloads turn over by generation within a few years. Among \MLPerfInference's datacenter results in its Closed division, where every submitter runs the same reference models, half of the models measured at a given date are gone two to two and a half years later on average, several times faster than in the SPEC and TPC benchmark series (Figure~\ref{fig:halflife} and Section~\ref{sec:lesson1}). Each generation also changes the unit of work, the state a server keeps between requests, and the size of the machine that serves it. The systems that serve AI are therefore hard to build and harder to benchmark.
 % source: artifact/analyses/halflife/ headline.inf_datacenter.halflife_months, artifact/analyses/halflife/ inf_datacenter_summary.sensitivity.split_3dunet_dataset, artifact/analyses/halflife/ headline.spec.halflife_months
 % source: artifact/analyses/generations/ spec_contrast (7 suites, CPU89 to CPU2026, halflife_years 8.91 -> about nine years), artifact/analyses/halflife/ headline.spec.halflife_months
 
@@ -55,14 +63,6 @@ Serving has since moved through two more generations. The generative generation 
 % source: artifact/analyses/lesson1/ llm_first_entry (gptj, v3.1, 2023-09-11, months_after_chatgpt 9.36), artifact/analyses/lesson1/ llm_first_most_submitted (llama2-70b, v4.1, llm_led_every_round_since true)
 
 To bring that work back into the measurement, we built \MLPerfEndpoints in 2026 to measure AI serving as a network service~\cite{mlcommons2026endpointspage}, and it is now the successor to \MLPerfInference in the datacenter. This paper shows how MLPerf's own record shaped that design and what its initial results reveal, through three contributions.
-
-% source: artifact/analyses/halflife/ headline (half-life per series), survival curves; Figure: artifact/figures/fig02_lifecycle/ (fig_halflife)
-\begin{figure}[t]
-  \centering
-  \includegraphics[width=\columnwidth]{artifact/figures/fig02_lifecycle/fig_halflife.pdf}
-  \caption{MLPerf's models turn over in two to two and a half years, several times faster than the SPEC and TPC benchmark series. Each curve is the share of a snapshot's workloads still measured after a delay, on a log axis, averaged over snapshots, and its marker and key give the half-life. SPEC and TPC curves are dashed or dotted, and a curve can step up at long delays, where few snapshots remain.}
-  \label{fig:halflife}
-\end{figure}
 
 First, we characterize nearly eight years of MLPerf's published results (Section~\ref{sec:corpus}) and draw four lessons. Three test assumptions that held when \Inference was designed, and one concerns the rules and review that make its results trusted (Section~\ref{sec:lessons}). Measured by model half-life, which applies to any benchmark with a dated workload list, MLPerf's workloads turn over within a few years (Figure~\ref{fig:halflife}), and the serving software changes within months, yet a new model waits for the next round to enter a suite that changes, and reports results, only twice a year. Multi-turn sessions reuse context cached by earlier turns, which a stateless query never does, and systems grew from single servers to \val{inf-max-system-accelerators} accelerators, yet outside a Network division whose results appear only in v2.1 to v4.0, \Inference timed them with a load generator inside the system under test, leaving out the network path a client sees, and its results describe a system by its node count. \Inference measures one operating point per scenario, with power optional, and few of its results carried power, none after round v5.1 and none beyond one node, so it offers no factor that normalizes systems of different scale. Its results are trusted because of clear rules and peer review, which a faster benchmark must keep while it reviews each result on its own schedule.
 % source: artifact/analyses/corpus/ corpus_results_total.all_divisions, artifact/analyses/corpus/ div_orgs.overall_normalized
