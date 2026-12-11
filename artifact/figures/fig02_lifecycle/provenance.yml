@@ -2,14 +2,14 @@
 folder: artifact/figures/fig02_lifecycle
 generated_by: artifact/common/provenance.py, when each script below runs (do not edit by hand)
 records:
-- paper_label: fig:lifecycle
+- paper_label: fig:lifecycle and fig:halflife
   script:
     path: artifact/figures/fig02_lifecycle/plot.py
-    sha256: 5828c0704663c456bf0df15355d391310b6bfc47d72eba2d64b4d7ae5b9f32c7
+    sha256: 46b6a10a75c6fb47d76fb57969f6c3f1c644877a842fde71b076f59af7ba1bba
   command: cd artifact/figures/fig02_lifecycle && python3 plot.py
-  generated_utc: '2026-12-11T01:50:25+00:00'
+  generated_utc: '2026-12-11T01:52:21+00:00'
   git:
-    commit: a638477311a4e12c5ac1638d2fc10f6e7ecb41e8
+    commit: 58f579b1b9c7dbafac21dbb719318f4d60a722ed
     dirty: true
   python: 3.14.3
   packages:
@@ -16593,8 +16593,12 @@ records:
     read_by:
     - suites_state
   outputs:
+  - path: artifact/figures/fig02_lifecycle/fig_halflife.pdf
+    sha256: 2df498761c74d21c88572310319ccfe8ebde36a08f8cf4d336b68a7951a06796
+  - path: artifact/figures/fig02_lifecycle/fig_halflife.png
+    sha256: 61b3c8a0a5a814dfdeaaa35dca3a22902df6ba02991e8667ff1ef49551e4920c
   - path: artifact/figures/fig02_lifecycle/fig_lifecycle.pdf
-    sha256: de6d0ccd914f4a3de8c4720158a6909253473777967e0f7c842719643f1c5ea9
+    sha256: 879738b05d50cbc784196d43b8405f10a55d1cacc9ce446f925ab2e4fd5753a6
   - path: artifact/figures/fig02_lifecycle/fig_lifecycle.png
-    sha256: 75301e521c74607f2a96237b33c3fc891bb20d6bc18fd185c3c3710012a2a8ec
+    sha256: 221b7ff894af2e7744ee6baa226b589e95a4df27f1a89752905f54ee4d1b5e06
   drift: []

@@ -32,7 +32,7 @@ sys.path.insert(0, os.path.join(ROOT, "artifact", "common"))
 import isca_style as S  # noqa: E402
 
 import provenance  # noqa: E402
-PROV = provenance.start(__file__, label="fig:lifecycle")
+PROV = provenance.start(__file__, label="fig:lifecycle and fig:halflife")
 
 # Pin PYTHONHASHSEED and SOURCE_DATE_EPOCH so the PDF's creation date and font-subset bytes repeat run to run.
 S.ensure_deterministic_env()
@@ -103,9 +103,11 @@ FS = 7.0
 
 
 def _panel_heading(fig, width, height, x, y, letter, title):
-    fig.text(x / width, y / height, letter, fontsize=S.FONT_PANEL_LETTER, fontweight="bold", color=S.INK,
-             ha="left", va="bottom")
-    fig.text((x + 0.19) / width, y / height, title, fontsize=S.FONT_PANEL_TITLE, fontweight="bold",
+    if letter:
+        fig.text(x / width, y / height, letter, fontsize=S.FONT_PANEL_LETTER, fontweight="bold", color=S.INK,
+                 ha="left", va="bottom")
+        x += 0.19
+    fig.text(x / width, y / height, title, fontsize=S.FONT_PANEL_TITLE, fontweight="bold",
              color=S.INK, ha="left", va="bottom")
 
 
@@ -361,7 +363,7 @@ def draw_panel_a(fig, W, H, hm_bot, hm_h, d):
     draw_block(hmL, rounds, ["predictive"], 0)
     draw_block(hmR, right_rounds, ["generative", "stateful"], split)
     n_ret, n_half = _retire_title(d)
-    _panel_heading(fig, W, H, 0.04, H - 0.20, "a",
+    _panel_heading(fig, W, H, 0.04, H - 0.20, "",
                      f"{len(order)} families across three eras; {n_half} of {n_ret} retired with at least half "
                      f"their peak submitters")
     return hmL, hmR
@@ -420,30 +422,39 @@ def draw_strip(fig, W, H, y_bot, y_top, x0, x1):
     return ax
 
 
-def render(d):
-    DY = 0.12  # extra height for panel b
-    RIB = 0.34  # added height for the strip
-    SHRINK = 0.20  # the bottom row holds one panel with its legend at the side, so it needs less height
-    W, H = 7.0, 3.92 + DY + RIB - SHRINK
+def render_lifecycle(d):
+    """Full-width figure: the family heatmap and, under it, the strip of first Gen III workloads by suite."""
+    DY = 0.12
+    RIB = 0.34  # height for the strip
+    SHRINK = 0.20
+    B = 1.59 - SHRINK  # the half-life panel that sat below the strip is now its own figure
+    W, H = 7.0, 3.92 + DY + RIB - SHRINK - B
     fig = plt.figure(figsize=(W, H))
-    hm_top = 1.80 + DY + RIB + 1.56 - SHRINK  # heatmap top
+    hm_top = 1.80 + DY + RIB + 1.56 - SHRINK - B  # heatmap top
     hm_h = ROW_IN * ROWS_TOTAL
     hm_bot = hm_top - hm_h
     draw_panel_a(fig, W, H, hm_bot, hm_h, d)
-    # strip sits between the heatmap and panel b's title, with a hairline rule above it
-    b_title_y = 1.59 - SHRINK
     rule_y = hm_bot - 0.06
     rib_top = rule_y - 0.035
-    rib_bot = b_title_y + 0.14
-    # axis spans from right of the strip title to the heatmap's right edge
+    rib_bot = 0.14
     draw_strip(fig, W, H, rib_bot, rib_top, x0=1.74, x1=HM_RIGHT)
     fig.add_artist(Line2D([0.23 / W, HM_RIGHT / W], [rule_y / H, rule_y / H], color=S.CONTEXT, lw=0.45))
+    fig.savefig(OUTSTEM + ".pdf", metadata={"CreationDate": None})
+    fig.savefig(OUTSTEM + ".png", dpi=300)
+    plt.close(fig)
+    print("wrote", OUTSTEM + ".pdf", OUTSTEM + ".png")
 
-    # title span: Training and datacenter Inference half-lives in years, each rounded to the nearest half year
+
+def render_halflife(d):
+    """One-column figure: share of a snapshot's workloads still measured after a delay, with half-lives."""
+    hd = d["hd"]
+    W, H = 3.35, 2.25
+    fig = plt.figure(figsize=(W, H))
+    # title: Training and datacenter Inference half-lives in years, each rounded to the nearest half year
     _hl_yr = sorted(round(hd[k]["halflife_months"] / 12 * 2) / 2 for k in ("trn", "inf_datacenter"))
-    _panel_heading(fig, W, H, 0.04, b_title_y, "b", f"MLPerf turns over in {_hl_yr[0]:g}–{_hl_yr[1]:g} yr")
-    ax_x0, ax_w = 0.68, 4.45
-    axsurv = fig.add_axes([ax_x0 / W, 0.40 / H, ax_w / W, (0.56 + DY - SHRINK + 0.06) / H])
+    _panel_heading(fig, W, H, 0.04, H - 0.20, "", f"MLPerf turns over in {_hl_yr[0]:g}\u2013{_hl_yr[1]:g} yr")
+    ax_x0, ax_y0 = 0.52, 0.36
+    axsurv = fig.add_axes([ax_x0 / W, ax_y0 / H, (W - ax_x0 - 0.10) / W, 1.08 / H])
     handles = _survival_plot(axsurv, d, marker_size=3.3)
     top = axsurv.twiny()
     top.set_xscale("log")
@@ -451,27 +462,29 @@ def render(d):
     top.set_xticks([12, 24, 60, 120, 240])
     top.set_xticklabels(["1y", "2y", "5y", "10y", "20y"], fontsize=FS, color=S.MUTED)
     top.tick_params(axis="x", direction="out", length=1.8, width=0.5, pad=1, colors=S.MUTED)
-    top.tick_params(axis="x", labelcolor=S.MUTED)
     top.minorticks_off()
     for side in ("bottom", "left", "right"):
         top.spines[side].set_visible(False)
     top.spines["top"].set_visible(True)
     top.spines["top"].set_color(S.CONTEXT)
     top.spines["top"].set_linewidth(0.5)
-    leg = fig.legend(handles=handles, loc="upper left", bbox_to_anchor=((ax_x0 + ax_w + 0.30) / W, (b_title_y - 0.10) / H),
-                     ncol=1, frameon=False, fontsize=FS, handlelength=1.6, handletextpad=0.3,
-                     borderaxespad=0.0, labelspacing=0.30)
+    leg = fig.legend(handles=handles, loc="upper left", bbox_to_anchor=(0.04 / W, (H - 0.28) / H),
+                     ncol=2, frameon=False, fontsize=FS, handlelength=1.6, handletextpad=0.3,
+                     borderaxespad=0.0, labelspacing=0.25, columnspacing=1.0)
     _style_legend(leg)
-    fig.savefig(OUTSTEM + ".pdf", metadata={"CreationDate": None})
-    fig.savefig(OUTSTEM + ".png", dpi=300)
+    stem = os.path.join(HERE, "fig_halflife")
+    fig.savefig(stem + ".pdf", metadata={"CreationDate": None})
+    fig.savefig(stem + ".png", dpi=300)
     plt.close(fig)
-    print("wrote", OUTSTEM + ".pdf", OUTSTEM + ".png")
+    print("wrote", stem + ".pdf", stem + ".png")
 
 
-render({
+_d = ({
     "rounds": rounds_a, "order": order, "names": names, "M": M,
     "life": life, "ftype": ftype, "tname": tname,
     "era_span": era_span, "vmax": vmax,
     "sv": sv, "hd": hd,
 })
+render_lifecycle(_d)
+render_halflife(_d)
 PROV.write()
