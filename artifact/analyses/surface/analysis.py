@@ -67,6 +67,8 @@ CLOUD = [
     ("submitter", r"^Google$", "submitter is a cloud provider; system descriptions name its cloud instances "
                                "(A4X-MAX in v0.7, availability_url cloud.google.com in v1.0)"),
     ("system", r"^Azure ND ", "system name is a cloud virtual-machine instance type"),
+    ("submitter", r"^Azure$", "submitter is a cloud provider; its system description names a cloud virtual-machine "
+                              "size (ND MI300X-v5)"),
 ]
 R = {}
 READ = []
@@ -218,10 +220,13 @@ for r in v10:
     py_path = os.path.join(os.path.dirname(r["source_path"]), "point.yaml")
     READ.append(py_path)
     with open(RAW + py_path) as f:
-        nu = (yaml.safe_load(f) or {}).get("nodes_used")
+        _py = yaml.safe_load(f) or {}
+    nu = _py.get("nodes_used")
+    offline = (_py.get("runtime_settings") or {}).get("load_pattern") == "max_throughput"
     curves[k].append({"c": int(r["concurrency"]), "tps": float(rs["tps"]), "x": float(rs["e2e_avg_interactivity"]),
                       "ttft90_s": float(rs["ttft"]["percentiles"]["90.0"]) / 1e9, "region": r["region"],
-                      "nodes_used": sum(x["nodes"] for x in nu) if nu else None})
+                      "nodes_used": sum(x["nodes"] for x in nu) if nu else None,
+                      "offline": offline})
     multiturn[k] = r["dataset"] not in SINGLE_TURN_DATASETS
 for ps in curves.values():
     ps.sort(key=lambda p: p["c"])
@@ -267,12 +272,17 @@ for k, ps in curves.items():
 assert len(set(cid_of.values())) == len(curves)
 
 MT = [k for k in curves if multiturn[k]]
+# A dedicated Offline run (load_pattern max_throughput) queues the whole dataset at once: it has no fixed concurrency
+# and no comparable first-token latency, so the fixed-load analyses below (B1-B3, C, D) use fixed-concurrency points.
+fixed = {k: [p for p in ps if not p["offline"]] for k, ps in curves.items()}
+put("offline_points_set_aside", sum(len(ps) - len(fixed[k]) for k, ps in curves.items()), "count",
+    filt="point.yaml runtime_settings.load_pattern == max_throughput; excluded from B1-B3, C, D")
 put("n_curves", len(curves), "count", source=SRC_V10)
 put("n_multiturn_curves", len(MT), "count", source=SRC_V10, filt="dataset not in single-turn datasets")
 
 # B1. P90 TTFT at each multi-turn curve's peak-throughput point and at its lowest-concurrency point
-pk = sorted(max(curves[k], key=lambda p: p["tps"])["ttft90_s"] for k in MT)
-lo = sorted(curves[k][0]["ttft90_s"] for k in MT)
+pk = sorted(max(fixed[k], key=lambda p: p["tps"])["ttft90_s"] for k in MT)
+lo = sorted(fixed[k][0]["ttft90_s"] for k in MT)
 put("mt_peak_ttft_p90_s", {"min": pk[0], "median": statistics.median(pk), "max": pk[-1]}, "measured", n=len(pk),
     source="result_summary.json ttft.percentiles['90.0']", formula="over multi-turn curves, at the point of max tps")
 put("mt_lowest_conc_ttft_p90_s", {"min": lo[0], "median": statistics.median(lo), "max": lo[-1]}, "measured",
@@ -281,7 +291,7 @@ put("mt_lowest_conc_ttft_p90_s", {"min": lo[0], "median": statistics.median(lo),
 
 # B2. curves on which P90 TTFT falls as concurrency rises
 nonmono = {}
-for k, ps in curves.items():
+for k, ps in fixed.items():
     drops = [ps[i]["ttft90_s"] / ps[i + 1]["ttft90_s"] for i in range(len(ps) - 1)]
     nonmono[cid_of[k]] = max(drops)
 put("ttft_thresholds", dict(worse=TTFT_WORSE, drop=TTFT_DROP), "parameter",
@@ -300,7 +310,7 @@ for k in MT:
     bym[k[5]].append(k)
 for model, ks in sorted(bym.items()):
     for a, b in itertools.combinations(sorted(ks), 2):
-        fa, fb = frontier(curves[a]), frontier(curves[b])
+        fa, fb = frontier(fixed[a]), frontier(fixed[b])
         for t in TARGETS:
             ta, tb = at(fa, t, "tps"), at(fb, t, "tps")
             if ta is None or tb is None:
@@ -349,7 +359,7 @@ put("gen_pairs_targets_newer_slower_ttft", sum(1 for x in _r if x >= TTFT_WORSE)
 # ================================================================ Part C: range (v1.0)
 REGIONS = ("low_latency", "low_concurrency", "med_concurrency", "high_concurrency")
 rng = {}
-for k, ps in curves.items():
+for k, ps in fixed.items():
     cid = cid_of[k]
     v = pc[cid]
     trays = v["trays"]
@@ -385,8 +395,8 @@ put("range_summary", {
 cpu_model = _cpu[0].split(" | ")[2]
 same = {c: v for c, v in acc.items() if c.split(" | ")[2] == cpu_model}
 cpu_k = [k for k in curves if cid_of[k] == _cpu[0]][0]
-cpu_xmax = max(p["x"] for p in curves[cpu_k])
-same_xmin = min(p["x"] for k in curves if cid_of[k] in same for p in curves[k])
+cpu_xmax = max(p["x"] for p in fixed[cpu_k])
+same_xmin = min(p["x"] for k in fixed if cid_of[k] in same for p in fixed[k])
 put("cpu_vs_same_model", {
     "model": cpu_model, "accelerator_curves": len(same),
     "cpu_peak_tps": cpu["peak_tps"], "cpu_rated_kw": cpu["rated_kw"], "cpu_peak_tps_per_kw": cpu["peak_tps_per_kw"],
@@ -400,7 +410,7 @@ put("cpu_vs_same_model", {
 
 # ================================================================ Part D: service-level bound (v1.0)
 sla = {}
-for k, ps in curves.items():
+for k, ps in fixed.items():
     cid = cid_of[k]
     v = pc[cid]
     trays = v["trays"]
