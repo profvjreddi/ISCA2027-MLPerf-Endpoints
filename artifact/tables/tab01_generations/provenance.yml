@@ -7,9 +7,9 @@ records:
     path: artifact/tables/tab01_generations/table.py
     sha256: 6af41e79ba603ed0918ecc11decf59e6d5fabfcfebce2d8bac9f8e5aec0101d9
   command: cd artifact/tables/tab01_generations && python3 table.py
-  generated_utc: '2026-12-11T00:31:44+00:00'
+  generated_utc: '2026-12-11T00:35:45+00:00'
   git:
-    commit: ef10032e94695ed91be83ab43f47c3c53d94a4ab
+    commit: a5531d98dd63b34a540f076d527f120c5b344e72
     dirty: true
   python: 3.14.3
   packages:
@@ -22,7 +22,7 @@ records:
   results_read:
   - unit: generations
     path: artifact/analyses/generations/results.json
-    sha256: 912ea7910b050edfc10279fb07ae0c96dc868a90b75609957003ed2e2f169a1c
+    sha256: 39e5be06860315ecfa8db255afaca7f6529828b3961029fbf6bb4c63718504b2
     keys_read:
     - closed_dc_rows_by_type
     - descriptive_cells
@@ -46,7 +46,7 @@ records:
     - type_definitions
   - unit: suites_state
     path: artifact/analyses/suites_state/results.json
-    sha256: e5686e84ede384951689350988c7afff7793a14e0b47f3fd9baa02a7726d6926
+    sha256: 5e0cea0acac795d0e1e2148346bce572fb1bacd349a750ba46be86a1d03570e7
     keys_read:
     - entrants_by_suite
     - era_boundaries
@@ -60,39 +60,39 @@ records:
   - unit: generations
     via: script reads artifact/analyses/generations/results.json
     ledger: artifact/analyses/generations/inputs.json
-    ledger_sha256: d2f81607be332482035e8e2353e7ab5d315adc393bb5bc07f0af7c062b89dde7
+    ledger_sha256: 0809dab85752c29533205a28de709d5a1e9c6eb7ce431c048d27a4a6153b5314
   - unit: corpus
     via: generations reads artifact/analyses/corpus/results.json
     ledger: artifact/analyses/corpus/inputs.json
-    ledger_sha256: 519531960f634c3b0cf4dd55f2eba6339270fa1df244ac0a626398275e2c8c25
+    ledger_sha256: 3ad8155f53e69cad97bdba5c02351810139060fa691d9622372dddefc20b23f8
   - unit: endpoints
     via: generations reads artifact/analyses/endpoints/results.json
     ledger: artifact/analyses/endpoints/inputs.json
-    ledger_sha256: 47c240d054ae6cbac7da9a389b320ad214ec42f48ba1cd13bfd42f7c7b573b47
+    ledger_sha256: e2c84d121d64b4df84df42b822ea6f4e04714fe82a8cde9d6db8d9c1e38209ee
   - unit: halflife
     via: generations reads artifact/analyses/halflife/results.json
     ledger: artifact/analyses/halflife/inputs.json
-    ledger_sha256: 1a94d27a9be14480e760c3c8465298b6a7c35e28e854aff90450594b2595205e
+    ledger_sha256: 65f92e7347fa2984499afd6209c529e6cdbb778daac4e9b31bcb0768d71e4aac
   - unit: lesson1
     via: generations reads artifact/analyses/lesson1/results.json
     ledger: artifact/analyses/lesson1/inputs.json
-    ledger_sha256: 09141493cf0e3530f41353c06e132d4a3acd5930adbd0ec7ef499643a1a4fab5
+    ledger_sha256: 5a56ca78b7bb47fe0a79afe64030beed629a7958638768011250941ccd5fa36d
   - unit: lesson2
     via: generations reads artifact/analyses/lesson2/results.json
     ledger: artifact/analyses/lesson2/inputs.json
-    ledger_sha256: 0e73fe1d6dd638e5f4bfc6ce7edb9b51070abad6a8369618186f0f6f688774ce
+    ledger_sha256: f63533ca87bc31010f0d6900b0118daa347a2fe416a0c76b2be34a2d1727645f
   - unit: suites_state
     via: generations reads artifact/analyses/suites_state/results.json
     ledger: artifact/analyses/suites_state/inputs.json
-    ledger_sha256: a5d06abfb4d07d24865138be7034d129cbe5dfcef7708d5e08c4be418b6d9504
+    ledger_sha256: 9d46ed5557197cbf593b864e80bd28c0af75804de0ed8bbb346526256e9cc4a2
   - unit: findings-work
     via: suites_state reads artifact/analyses/findings-work/results.json
     ledger: artifact/analyses/findings-work/inputs.json
-    ledger_sha256: e3057f3b0a1956f33d9f819cd2f595a2176d5c7e5c80b05aaa9d587f4793fff3
+    ledger_sha256: 5ce81cb413e2363b4692159a009c5fa811637b82d717331b7a31da31d27b9565
   - unit: session_workload
     via: suites_state reads artifact/analyses/session_workload/results.json
     ledger: artifact/analyses/session_workload/inputs.json
-    ledger_sha256: 8e79f06a98cf0b8177f4d441871f85c0d8d4f75b040885d2069860e6604de3a4
+    ledger_sha256: 5807c53339ee982bad42ce01c0f44ec4f9507afa814dff73eaaf518441b8d7b9
   raw_inputs_count: 3558
   raw_inputs:
   - path: data/raw/automotive_and_algoperf/mlperf_algoperf_v0.5.csv
