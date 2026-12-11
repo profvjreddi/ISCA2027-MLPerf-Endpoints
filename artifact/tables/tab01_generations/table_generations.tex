@@ -14,7 +14,7 @@
 Era begins & 2019 (\Inference v0.5) & 2023 (\Inference v3.1, GPT-J) & 2026 (Storage v3.0, \Inference v6.1, \Endpoints v1.0) \\
 Most-run workloads & ResNet-50, 3D-UNet, BERT & Llama 2 70B, GPT-J, Stable Diffusion XL & DeepSeek-V4.1-Flash (10 curves), Kimi K3 (4 curves), Qwen3.6-35B-A3B (4 curves) \\
 Input per request & one input, such as a 224$\times$224 image (ResNet-50) or a 384-token passage (BERT) & a prompt of at most 1{,}024 (Llama 2 70B) to 20{,}000 tokens (Llama 3.1 405B) & a median context of 52{,}296 to 58{,}870 tokens per turn (median of each curve's timed-window load-point medians), from the only 7 of 18 curves that record input tokens, about 33 turns per session \\
-What it stresses (our reading) & compute throughput and batching on small, stateless inputs & memory bandwidth and capacity within one request, per-token latency, models larger than one device & state kept across requests (KV capacity over turns and across memory tiers), routing each turn to its context, rack-scale service \\
+What it stresses (our reading) & compute throughput and batching on small, stateless inputs & memory bandwidth and capacity within one request, per-token latency, models larger than one device & state kept across requests (KV capacity over turns and across memory tiers), routing each turn to its context, multi-node service \\
 Still measured 24 months after entry & 7 of 8 eligible workloads & 3 of 4 eligible workloads & not yet measurable \\
 Results in this study & 6{,}587 Closed datacenter results & 2{,}497 Closed datacenter results & 18 \Endpoints v1.0 multi-turn curves \\
 \midrule

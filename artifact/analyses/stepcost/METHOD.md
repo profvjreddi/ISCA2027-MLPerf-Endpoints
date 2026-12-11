@@ -75,7 +75,7 @@ of the modeled ratio at every target and the floor adds the growth (share 0.11 a
 
 ## Figure series [`fig7d_series`]
 
-Panel d of the former Fig. 6 (retired; `fig:views` c now draws `gen_pairs` R_step at the preset targets instead) draws the S1 ratios at Acc-1 frontier points as filled dots, with the ratio of peaks (`peak_ratio`) as a dashed line (`acc1_anchored_points`; PREREG
+Panel d of the former Fig. 6 (retired; `fig:views` panel c, which drew `gen_pairs` R_step, was also removed on 2026-12-10) draws the S1 ratios at Acc-1 frontier points as filled dots, with the ratio of peaks (`peak_ratio`) as a dashed line (`acc1_anchored_points`; PREREG
 amendment 1). The modeled line (`model_line`) is null: PREREG s7 allows it only if the primary test
 passes on all three pairs.
 

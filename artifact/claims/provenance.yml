@@ -3,12 +3,12 @@ meta:
   generator_sha256: 52ab3343574aa1652c7732f16af3d3d70d6e0efa05aa6575e455436c144d5693
   matching_rule: printed value p with d decimals matches f(v) within 0.5*10^-d, f in {v, 100v, v/1000, 1000v, 100(v-1), 100(1-v)}
     (each match names its transform); paragraph pointers first, then every key of the units the file cites
-  claims: 93
-  numbers: 495
+  claims: 95
+  numbers: 520
   numbers_matched_in_paragraph_pointers: 18
   numbers_matched_in_file_units: 0
   numbers_unmatched_discriminating: 0
-  numbers_from_registry: 477
+  numbers_from_registry: 502
   numbers_from_registry_unit_not_in_paragraph_pointers: 0
   macros_undefined: 0
 units:
@@ -35994,9 +35994,9 @@ claims:
   file: sections/abstract.tex
   line: 15
   text: \begin{abstract} AI serving has changed faster than the benchmarks that guide its hardware. Since 2019 it has moved
-    from a model answering stateless queries on a single server to large language models spread across racks to agentic sessions
-    that maintain their context across many turns. \MLPerfInference has made serving results comparable throughout. In 2026
-    we built \MLPerfEndpoints, now the succ
+    from a model answering stateless queries on a single server to large language models spread across many nodes to agentic
+    sessions that maintain their context across many turns. \MLPerfInference has made serving results comparable throughout.
+    In 2026 we built \MLPerfEndpoints, now the
   numbers:
   - printed: 68{,}247
     macro: corpus-results
@@ -37089,10 +37089,10 @@ claims:
 - id: sec3_lesson3:p4
   file: sections/sec3_lesson3.tex
   line: 29
-  text: 'The single-server assumption held until the large LLMs and MoE models of Gen~II spread across machines and into racks.
-    Once a model and its KV cache outgrow a single server''s HBM, serving systems split prefill and decode across machines~
-    and spread MoE models over many accelerators~, which puts the interconnect on the serving path. MLPerf''s \Inference results
-    show the shift arriving late. Through '
+  text: The single-server assumption held until the large LLMs and MoE models of Gen~II spread across many nodes. Once a model
+    and its KV cache outgrow a single server's HBM, serving systems split prefill and decode across machines~ and spread MoE
+    models over many accelerators~, which puts the interconnect on the serving path. MLPerf's \Inference results show the
+    shift arriving late. Through v4.0 every Cl
   numbers:
   - printed: '24'
     macro: inf-max-single-node-accelerators-v40
@@ -37142,10 +37142,10 @@ claims:
 - id: sec3_lesson3:p5
   file: sections/sec3_lesson3.tex
   line: 41
-  text: How these large systems are built is harder to see. The result schema records scale only as a node count, so a rack
-    that reports each of its compute trays as a node looks the same as a cluster of servers joined by a network. In v6.1,
-    16 of the 26 multi-node systems are trays inside one rack, and the rest, including the largest, are network-linked clusters.\footnote{A
-    multi-node system from a tray-
+  text: How these large systems are built is harder to see. The result schema records scale only as a node count, so a tray
+    platform that reports each of its compute trays as a node looks the same as a cluster of servers joined by a network.
+    In v6.1, 16 of the 26 multi-node systems are trays inside one scale-up domain, and the rest, including the largest, are
+    network-linked clusters.\footnote{A multi-node
   numbers:
   - printed: '16'
     macro: multinode-tray-rack-systems-v61
@@ -37230,10 +37230,10 @@ claims:
 - id: sec3_lesson3:p7
   file: sections/sec3_lesson3.tex
   line: 53
-  text: 'The range of scale also strained how \Inference judged latency. Its Server and Interactive scenarios fix one bound
+  text: The range of scale also strained how \Inference judged latency. Its Server and Interactive scenarios fix one bound
     per model on the 99th-percentile time to first token and time per output token, and each bound had to suit every system
-    that might run the model, from a single CPU server to a multi-accelerator node and, from v4.1, racks of many nodes, built
-    on accelerators of very different designs. '
+    that might run the model, from a single CPU server to a multi-accelerator node and, from v4.1, systems of many nodes,
+    built on accelerators of very different designs
   numbers:
   - printed: 2{,}000
     macro: inf-bound-server-ttft-dsr1-ms
@@ -37369,9 +37369,9 @@ claims:
   file: sections/sec3_lesson4.tex
   line: 8
   text: Under \Inference's fourth assumption (Section~), one operating point describes a system, and power is an optional
-    measurement taken at that point~. Throughput alone cannot compare a single CPU server with a multi-rack deployment, since
-    the larger system trivially wins, so a serving benchmark needs a normalization factor, and one that every submitter accepts.
-    For commercial deployments, performance
+    measurement taken at that point~. Throughput alone cannot compare a single CPU server with a deployment of many nodes,
+    since the larger system trivially wins, so a serving benchmark needs a normalization factor, and one that every submitter
+    accepts. For commercial deployments, performa
   numbers: []
   citations:
   - tschand2025mlperfpower
@@ -37433,9 +37433,9 @@ claims:
   file: sections/sec3_lesson4.tex
   line: 17
   text: The method also stopped describing the systems being built. Metered \Inference systems reached at most 18 accelerators
-    on one node, and no multi-node \Inference result in any division carried power, even as performance submissions grew past
-    a rack (Section~). A wall-plug meter on one server has no simple counterpart for a rack whose trays share power delivery,
-    fabric, and cooling. One metered poin
+    on one node, and no multi-node \Inference result in any division carried power, even as performance submissions grew to
+    many nodes (Section~). A wall-plug meter on one server has no simple counterpart for a tray platform whose trays share
+    power delivery, fabric, and cooling. One m
   numbers:
   - printed: '18'
     macro: metered-max-accelerators
@@ -37534,10 +37534,10 @@ claims:
 - id: sec4_endpoints:p4
   file: sections/sec4_endpoints.tex
   line: 31
-  text: The working group wrote the v1.0 rules to eight principles that serve these goals. \Endpoints is \textit{relevant},
-    measuring the latest industry-standard models behind real customer spend, and \textit{fair}, neutral to architecture and
+  text: 'The working group wrote the v1.0 rules to eight principles that serve these goals. \Endpoints is \textit{relevant},
+    measuring the latest industry-standard models that customers spend on, and \textit{fair}, neutral to architecture and
     to resource tier, so that system builders and cloud providers compete on a level field. It is \textit{trusted and robust},
-    through transparency, peer review of eve
+    through transparency, peer review of every '
   numbers: []
   citations:
   - mlcommons2026endpointsrules
@@ -37613,8 +37613,8 @@ claims:
   line: 52
   text: A result is a load curve because a serving system has no single operating point. Where \Inference measures one point
     per scenario, \Endpoints, like the open InferenceX benchmark~, reports a curve across concurrency levels, here a Pareto
-    frontier of throughput against per-user rate~. In the words of the submission documentation, real serving systems ``have
-    a tradeoff between total throughput and pe
+    frontier of throughput against per-user rate~. In the words of the submission documentation, serving systems ``have a
+    tradeoff between total throughput and per-use
   numbers: []
   citations:
   - chen2025inferencemax
@@ -38010,10 +38010,10 @@ claims:
 - id: sec4_endpoints:p27
   file: sections/sec4_endpoints.tex
   line: 112
-  text: A CPU server and a rack cannot be compared on raw throughput, since the larger system would trivially win, so \Endpoints
-    divides each point's throughput by the power provisioned for the hardware that point engages~. The v1.0 ratings run from
-    1.5~kW for the CPU server to 152~kW for a full platform. Measured energy per unit of work would be the ideal denominator,
-    but Lesson~3 found metering abandone
+  text: A CPU server and a deployment of many trays cannot be compared on raw throughput, since the larger system would trivially
+    win, so \Endpoints divides each point's throughput by the power provisioned for the hardware that point engages~. The
+    v1.0 ratings run from 1.5~kW for the CPU server to 152~kW for a full platform. Measured energy per unit of work would
+    be the ideal denominator, but Lesson~3 fou
   numbers:
   - printed: '1.5'
     macro: ep-rated-kw-min
@@ -38395,6 +38395,141 @@ claims:
     transform: format {}
     match_scope: registry
     unit_in_paragraph_pointers: true
+  citations:
+  - mlcommons2026endpointspage
+  - mlcommons2026endpointsrules
+  source_files: []
+  evidence_pointers:
+  - surface/mt_peak_ttft_p90_s
+  - interactivity/targets_tok_s_user
+- id: sec5a_findings:p7
+  file: sections/sec5a_findings.tex
+  line: 25
+  text: Fast replies cost some models far more throughput than others. At 100 tokens per second per user, one of five per-user
+    rates from 10 to 200 that our pre-registration fixed, the Qwen3.6-35B-A3B curves that reach that rate keep 0.83 to 0.98
+    of their peak throughput when interpolated on log-log axes, the DeepSeek-V4.1-Flash curves keep 0.33 to 0.87, and the
+    Kimi K3 curves keep 0.07 to 0.19. Read from
+  numbers:
+  - printed: '100'
+    macro: gen-target-4-tok-s
+    unit: interactivity
+    key: targets_tok_s_user.value[3]
+    value: 100
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '10'
+    macro: gen-target-1-tok-s
+    unit: interactivity
+    key: targets_tok_s_user.value[0]
+    value: 10
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '200'
+    macro: gen-target-top-tok-s
+    unit: interactivity
+    key: targets_top_tok_s_user.value
+    value: 200
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '0.83'
+    macro: qwen-frac-peak-interp-min
+    unit: interactivity
+    key: frac_peak_range_by_model.value["100"]["35B MoE (3B active)"].interp.min
+    value: 0.8292356752460265
+    transform: 'format {"decimals": 2}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '0.98'
+    macro: qwen-frac-peak-interp-max
+    unit: interactivity
+    key: frac_peak_range_by_model.value["100"]["35B MoE (3B active)"].interp.max
+    value: 0.9802198517226854
+    transform: 'format {"decimals": 2}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '0.33'
+    macro: deepseek-frac-peak-interp-min
+    unit: interactivity
+    key: frac_peak_range_by_model.value["100"]["552B MoE"].interp.min
+    value: 0.32688599822728054
+    transform: 'format {"decimals": 2}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '0.87'
+    macro: deepseek-frac-peak-interp-max
+    unit: interactivity
+    key: frac_peak_range_by_model.value["100"]["552B MoE"].interp.max
+    value: 0.8678889133281203
+    transform: 'format {"decimals": 2}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '0.07'
+    macro: kimi-frac-peak-interp-min
+    unit: interactivity
+    key: frac_peak_range_by_model.value["100"]["largest MoE"].interp.min
+    value: 0.07138023380482185
+    transform: 'format {"decimals": 2}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '0.19'
+    macro: kimi-frac-peak-interp-max
+    unit: interactivity
+    key: frac_peak_range_by_model.value["100"]["largest MoE"].interp.max
+    value: 0.18801673657834178
+    transform: 'format {"decimals": 2}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '0.67'
+    macro: qwen-frac-peak-step-min
+    unit: interactivity
+    key: frac_peak_range_by_model.value["100"]["35B MoE (3B active)"].step.min
+    value: 0.666969484570091
+    transform: 'format {"decimals": 2}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '0.86'
+    macro: qwen-frac-peak-step-max
+    unit: interactivity
+    key: frac_peak_range_by_model.value["100"]["35B MoE (3B active)"].step.max
+    value: 0.8567281945845601
+    transform: 'format {"decimals": 2}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '0.25'
+    macro: deepseek-frac-peak-step-min
+    unit: interactivity
+    key: frac_peak_range_by_model.value["100"]["552B MoE"].step.min
+    value: 0.25232752654052065
+    transform: 'format {"decimals": 2}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '0.85'
+    macro: deepseek-frac-peak-step-max
+    unit: interactivity
+    key: frac_peak_range_by_model.value["100"]["552B MoE"].step.max
+    value: 0.8528272463887828
+    transform: 'format {"decimals": 2}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '0.07'
+    macro: kimi-frac-peak-step-min
+    unit: interactivity
+    key: frac_peak_range_by_model.value["100"]["largest MoE"].step.min
+    value: 0.06904887272891658
+    transform: 'format {"decimals": 2}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '0.18'
+    macro: kimi-frac-peak-step-max
+    unit: interactivity
+    key: frac_peak_range_by_model.value["100"]["largest MoE"].step.max
+    value: 0.1758212484941175
+    transform: 'format {"decimals": 2}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
   - printed: '6'
     macro: surf-peak-ttft-p90-median-s
     unit: surface
@@ -38419,16 +38554,14 @@ claims:
     transform: 'format {"decimals": 1}'
     match_scope: registry
     unit_in_paragraph_pointers: true
-  citations:
-  - mlcommons2026endpointspage
-  - mlcommons2026endpointsrules
+  citations: []
   source_files: []
   evidence_pointers:
+  - interactivity/frac_peak_range_by_model
   - surface/mt_peak_ttft_p90_s
-  - interactivity/targets_tok_s_user
-- id: sec5a_findings:p7
+- id: sec5a_findings:p8
   file: sections/sec5a_findings.tex
-  line: 25
+  line: 28
   text: \begin{figure*}[t] \centering \includegraphics[width=\textwidth]{artifact/figures/fig08_views/fig_views.pdf} \caption{Comparisons
     that change with the latency target. (a)~Throughput per provisioned kilowatt of the 10 DeepSeek-V4.1-Flash curves against
     E2E interactivity. Each line steps through the best throughput per kilowatt at each E2E interactivity or faster, using
@@ -38537,9 +38670,9 @@ claims:
   - interactivity/targets_tok_s_user
   - views/worked_pair
   - interactivity/gen_pairs
-- id: sec5a_findings:p8
+- id: sec5a_findings:p9
   file: sections/sec5a_findings.tex
-  line: 34
+  line: 37
   text: 'Across the 18 multi-turn v1.0 curves, throughput per provisioned kilowatt places the CPU server, the eight-accelerator
     servers, and deployments of 4 to 48 accelerators on one axis. Taking each curve at its peak, raw throughput across the
     curves of one model spans 182$\times$ for DeepSeek-V4.1-Flash and 162$\times$ for Qwen3.6-35B-A3B, while throughput per
@@ -38677,13 +38810,13 @@ claims:
   source_files: []
   evidence_pointers:
   - views/curves
-- id: sec5a_findings:p9
+- id: sec5a_findings:p10
   file: sections/sec5a_findings.tex
-  line: 38
+  line: 41
   text: The two deployments of Sub-A's Tray B platform in the opening, with 4 and with 24 accelerators, show how (Figure~a).
     At peak, where each user's replies are slowest, the two deliver nearly the same throughput per kilowatt, the larger 1.06$\times$
-    the smaller, and at 50 tokens per second per user, one of five preset targets from 10 to 200 that our pre-registration
-    fixed, the ratio is 1.01$\times$. A
+    the smaller, and at 50 tokens per second per user the ratio is 1.01$\times$. At 100 the larger deployment leads by 1.74$\times$,
+    and at 200 by 2.24$\times
   numbers:
   - printed: '4'
     macro: wp-small-acc
@@ -38714,22 +38847,6 @@ claims:
     unit: interactivity
     key: targets_tok_s_user.value[2]
     value: 50
-    transform: format {}
-    match_scope: registry
-    unit_in_paragraph_pointers: true
-  - printed: '10'
-    macro: gen-target-1-tok-s
-    unit: interactivity
-    key: targets_tok_s_user.value[0]
-    value: 10
-    transform: format {}
-    match_scope: registry
-    unit_in_paragraph_pointers: true
-  - printed: '200'
-    macro: gen-target-top-tok-s
-    unit: interactivity
-    key: targets_top_tok_s_user.value
-    value: 200
     transform: format {}
     match_scope: registry
     unit_in_paragraph_pointers: true
@@ -38850,9 +38967,9 @@ claims:
   evidence_pointers:
   - views/worked_pair
   - interactivity/targets_tok_s_user
-- id: sec5a_findings:p10
+- id: sec5a_findings:p11
   file: sections/sec5a_findings.tex
-  line: 41
+  line: 44
   text: The 6 DeepSeek-V4.1-Flash curves on eight-accelerator servers, all from Sub-B, reach at most 130 tokens per second
     per user among their submitted points, and none reaches 200, while the 4 deployments on four-accelerator trays reach 270
     to 533. The tray and server curves differ in accelerator generation, software, and submitter as well as in form.
@@ -38910,9 +39027,9 @@ claims:
   evidence_pointers:
   - views/max_interactivity_by_form
   - interactivity/targets_tok_s_user
-- id: sec5a_findings:p12
+- id: sec5a_findings:p13
   file: sections/sec5a_findings.tex
-  line: 48
+  line: 51
   text: Concurrency is the one dimension every submitter sweeps, and each submitter chooses where. A fixed set of concurrencies
     would favor the systems it happened to fit, so the rules sample each curve from an Ultra Low region at the lightest load
     through Low, Medium, and High regions spaced logarithmically up to the submitter's own $C_{max}$, with a point in each
@@ -38931,9 +39048,9 @@ claims:
   source_files: []
   evidence_pointers:
   - source_facts/curve_point_cap_rationale
-- id: sec5a_findings:p13
+- id: sec5a_findings:p14
   file: sections/sec5a_findings.tex
-  line: 51
+  line: 54
   text: All 21 v1.0 curves place points in all four regions, with 7 to 16 points each. Within a curve, the highest concurrency
     is 16 to 1{,}325 times the lowest, and peak throughput is 2.1 to 150 times (median 10) the throughput at the lowest concurrency.
     Across curves, the same procedure measured a two-socket CPU server, eight-accelerator servers, four-accelerator trays,
@@ -39120,13 +39237,13 @@ claims:
   evidence_pointers:
   - surface/range_regions_all_four
   - endpoints/rated_kw_range
-- id: sec5a_findings:p15
+- id: sec5a_findings:p16
   file: sections/sec5a_findings.tex
-  line: 57
-  text: How much better a newer system is depends on how fast each user needs replies. Sub-A ran each of the three multi-turn
+  line: 60
+  text: 'How much better a newer system is depends on how fast each user needs replies. Sub-A ran each of the three multi-turn
     models on two generations of its tray platform, Tray A and the newer Tray B, with the same declared dataset for each model.
-    At peak throughput Tray B serves 1.83 to 1.88 times the tokens of Tray A. At the fastest preset target both curves reach,
-    it serves 2.8 to 4.7 times as many w
+    At peak throughput Tray B serves 1.83 to 1.88 times the tokens of Tray A. At the fastest of those rates that both curves
+    reach, it serves 2.8 to 4.7 times as '
   numbers:
   - printed: '1.83'
     macro: gen-peak-ratio-min
@@ -39188,9 +39305,9 @@ claims:
   source_files: []
   evidence_pointers:
   - interactivity/gen_pairs_range
-- id: sec5a_findings:p16
+- id: sec5a_findings:p17
   file: sections/sec5a_findings.tex
-  line: 60
+  line: 63
   text: Tray B's provisioned rating is about 1.7 times the older one's, both taken by the same rating path, so per kilowatt,
     with each point rated for the nodes it engages, its advantage is about 1.1 times at peak and 1.69 to 2.59 times at the
     fastest shared target. At a per-user rate both platforms reach, throughput is that rate times the turns in flight (Section~),
@@ -39265,9 +39382,9 @@ claims:
   evidence_pointers:
   - interactivity/gen_pairs_range
   - stepcost/matched_config_ratios
-- id: sec5a_findings:p17
+- id: sec5a_findings:p18
   file: sections/sec5a_findings.tex
-  line: 63
+  line: 66
   text: E2E interactivity is one latency target. A service can also bound the wait for a reply's first token, and the summaries
     report TTFT percentiles at every point. We leave out the dedicated Offline run, which queues the whole dataset at once,
     so that its first tokens wait behind the queue. Across the 21 v1.0 curves, the lowest TTFT P90 a curve reaches ranges
@@ -39374,6 +39491,70 @@ claims:
     unit: surface
     key: ttft_thresholds.value.worse
     value: 1.1
+    transform: 'format {"decimals": 1}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '1.9'
+    macro: surf-g2-50-tps-ratio
+    unit: surface
+    key: gen_pairs_ttft.value.G2["50"].tps_ratio
+    value: 1.8681735732022924
+    transform: 'format {"decimals": 1}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '50'
+    macro: gen-target-3-tok-s
+    unit: interactivity
+    key: targets_tok_s_user.value[2]
+    value: 50
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '0.5'
+    macro: surf-g2-50-ttft-ratio
+    unit: surface
+    key: gen_pairs_ttft.value.G2["50"].ttft90_ratio
+    value: 0.5209327153482901
+    transform: 'format {"decimals": 1}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '2.8'
+    macro: surf-g2-100-tps-ratio
+    unit: surface
+    key: gen_pairs_ttft.value.G2["100"].tps_ratio
+    value: 2.819214367955839
+    transform: 'format {"decimals": 1}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '100'
+    macro: gen-target-4-tok-s
+    unit: interactivity
+    key: targets_tok_s_user.value[3]
+    value: 100
+    transform: format {}
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '6.0'
+    macro: surf-g2-100-ttft-ratio
+    unit: surface
+    key: gen_pairs_ttft.value.G2["100"].ttft90_ratio
+    value: 6.027794774045102
+    transform: 'format {"decimals": 1}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '1.3'
+    macro: surf-g2-100-ttft-newer-s
+    unit: surface
+    key: gen_pairs_ttft.value.G2["100"].ttft90_s_newer
+    value: 1.3138426339828575
+    transform: 'format {"decimals": 1}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '0.2'
+    macro: surf-g2-100-ttft-older-s
+    unit: surface
+    key: gen_pairs_ttft.value.G2["100"].ttft90_s_older
+    value: 0.21796406202150287
     transform: 'format {"decimals": 1}'
     match_scope: registry
     unit_in_paragraph_pointers: true
@@ -39536,9 +39717,61 @@ claims:
   - interactivity/targets_tok_s_user
   - surface/pair_comparisons
   - corpus/ep_curves_v10
-- id: sec5a_findings:p18
+- id: sec5a_findings:p19
   file: sections/sec5a_findings.tex
-  line: 66
+  line: 69
+  text: Which system is more efficient also depends on the service level a buyer sets, since a buyer fixes the time to first
+    token and the per-user rate its application needs and then asks how much throughput, and throughput per kilowatt, a system
+    delivers within them. Taking only load points whose P90 time to first token is within 1.5~s, an illustrative bound, Sub-A's
+    Tray B Kimi K3 curve delivers 5.2 ti
+  numbers:
+  - printed: '1.5'
+    macro: sla-bound-s
+    unit: surface
+    key: ttft_bound_printed_s.value
+    value: 1.5
+    transform: 'format {"decimals": 1}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '5.2'
+    macro: sla-g3-bound-ratio
+    unit: surface
+    key: gen_pairs_perkw_bound.value.G3.ratio_bound
+    value: 5.222067404200579
+    transform: 'format {"decimals": 1}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '1.09'
+    macro: sla-g3-none-ratio
+    unit: surface
+    key: gen_pairs_perkw_bound.value.G3.ratio_none
+    value: 1.0903716543149315
+    transform: 'format {"decimals": 2}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '0.91'
+    macro: sla-g2-bound-ratio
+    unit: surface
+    key: gen_pairs_perkw_bound.value.G2.ratio_bound
+    value: 0.9090412584598513
+    transform: 'format {"decimals": 2}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  - printed: '1.12'
+    macro: sla-g2-none-ratio
+    unit: surface
+    key: gen_pairs_perkw_bound.value.G2.ratio_none
+    value: 1.116746988759177
+    transform: 'format {"decimals": 2}'
+    match_scope: registry
+    unit_in_paragraph_pointers: true
+  citations: []
+  source_files: []
+  evidence_pointers:
+  - surface/ttft_bound_printed_s
+- id: sec5a_findings:p20
+  file: sections/sec5a_findings.tex
+  line: 72
   text: Across the 58 pairs of v1.0 curves that serve the same model, the 57 multi-turn pairs of Section~ and the single-turn
     GPT-OSS-120B pair, compared under bounds of 0.2, 0.5, 1, 2, 5, and 10~s and under none, the leader per kilowatt changes
     in 10 pairs, some more than once. Of the 15 changes between adjacent bounds, 9 occur where the two curves lie within 10\%
@@ -39734,14 +39967,6 @@ claims:
     key: ttft_bounds_s.value.leader_grid[5]
     value: 10
     transform: format {}
-    match_scope: registry
-    unit_in_paragraph_pointers: true
-  - printed: '1.09'
-    macro: kimi-ttft-none
-    unit: views
-    key: kimi_pair_ttft.value.ratio_by_bound.none
-    value: 1.0903714141449634
-    transform: 'format {"decimals": 2}'
     match_scope: registry
     unit_in_paragraph_pointers: true
   - printed: '4.9'

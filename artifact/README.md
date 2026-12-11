@@ -83,12 +83,13 @@ numbers. Table III (`tab:lesson-status`) is written inline in
 | Paper (printed) | Page | Label | Folder | File to include, width | Script | Results read |
 |---|---|---|---|---|---|---|
 | Figure 1 | 2 | `fig:family` | [`figures/fig01_family_tree`](figures/fig01_family_tree) | `fig1_mlperf_family_tree.pdf`, 0.94 textwidth | `plot.py` | corpus |
-| Figure 2 | 3 | `fig:lifecycle` | [`figures/fig02_lifecycle`](figures/fig02_lifecycle) | `fig_lifecycle.pdf` (panels a, b, c in one file, drawn 7.0 in wide) | `plot.py` | lesson1, generations, suites_state (a); lesson1 (b); halflife (c) |
+| Figure 1 | 1 | `fig:halflife` | [`figures/fig02_lifecycle`](figures/fig02_lifecycle) | `fig_halflife.pdf`, columnwidth, input by `sections/sec1_intro.tex` | `plot.py` | halflife |
+| Figure 3 | 4 | `fig:lifecycle` | [`figures/fig02_lifecycle`](figures/fig02_lifecycle) | `fig_lifecycle.pdf` (heatmap and Gen III strip, drawn 7.0 in wide) | `plot.py` (same script) | lesson1, generations, suites_state |
 | Table I | 4 | `tab:generations` | [`tables/tab01_generations`](tables/tab01_generations) | `table_generations.tex` (`table*`), input by `sections/sec2_corpus.tex` | `table.py` | generations, suites_state |
 | Figure 3 | 6 | `fig:bytes` | [`figures/fig03_bytes_per_token`](figures/fig03_bytes_per_token) | `fig3_bytes_per_token.pdf`, 0.9 textwidth | `plot.py` | lesson2 |
 | Figure 4 | 7 | `fig:scale` | [`figures/fig04_system_scale`](figures/fig04_system_scale) | `fig4_system_scale.pdf`, 0.9 columnwidth | `plot.py` | lesson3 |
 | Figure 5 | 7 | `fig:endpoints-arch` | [`figures/fig05_endpoints_architecture`](figures/fig05_endpoints_architecture) | `fig5_endpoints_architecture.pdf`, columnwidth | `plot.py` | none; reads `data/raw`; labels checked by `endpoints` key `fig5_label_checks` |
-| Figure 6 | 13 | `fig:views` | [`figures/fig08_views`](figures/fig08_views) | `fig_views.pdf` (panels a, b, c), `figure*` at textwidth, input by `sections/sec5a_findings.tex` | `plot.py` | views, interactivity, endpoints |
+| Figure 6 | 13 | `fig:views` | [`figures/fig08_views`](figures/fig08_views) | `fig_views.pdf` (panels a, b), `figure*` at textwidth, input by `sections/sec5a_findings.tex` | `plot.py` | views, interactivity, endpoints |
 | Table II | 10 | `tab:endpoints` | [`tables/tab02_endpoints`](tables/tab02_endpoints) | `table_endpoints.tex` (`table`, column width), input by `sections/sec5a_findings.tex` | `table.py` | endpoints |
 | Figure 7 | 11 | `fig:endpoints-config` | [`figures/fig07_endpoints_config`](figures/fig07_endpoints_config) | `fig_endpoints_config.pdf`, 0.92 columnwidth | `plot.py` | findings-curves, pools_inuse, endpoints |
 | Table III | 12 | `tab:lesson-status` | none (inline) | `table` (column width) in `sections/sec6_discussion.tex` | hand-written; numbers are `\val{}` macros | findings-work, interactivity, source_facts |

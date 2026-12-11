@@ -13,9 +13,8 @@ Paper label `fig:views`, a `figure*` at `\textwidth` input by `sections/sec5a_fi
 - (b) The same curves against a bound on TTFT P90: at each bound, the best throughput per kW among points with TTFT
   P90 at or below it. Arrows give the worked pair's ratio at 0.2 s and 1 s; the script asserts both equal
   `worked_pair_ttft`.
-- (c) Sub-A HBM4 over HBM3e throughput, one line per model, at each preset target both curves reach: interpolated
-  (`gen_pairs` `R_interp`, open diamonds, joined) and read from the step frontiers (`R_step`, dots). The shaded band
-  spans the three `peak_ratio` values.
+- Panel c (newer over older tray platform throughput) was removed on 2026-12-10; the prose reports those ratios.
+- Platforms carry their paper labels (Tray A/B, Server A/B) from endpoints `display_names` `paper_label`.
 
 ## Inputs
 

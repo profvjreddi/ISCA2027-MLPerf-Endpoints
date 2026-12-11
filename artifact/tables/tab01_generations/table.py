@@ -135,7 +135,7 @@ groups = [
         ("What it stresses (our reading)", [  # authors' characterization of each workload type
             "compute throughput and batching on small, stateless inputs",
             "memory bandwidth and capacity within one request, per-token latency, models larger than one device",
-            "state kept across requests (KV capacity over turns and across memory tiers), routing each turn to its context, rack-scale service"]),
+            "state kept across requests (KV capacity over turns and across memory tiers), routing each turn to its context, multi-node service"]),
         ("Still measured 24 months after entry", [
             "%d of %d eligible workloads" % (TT["predictive"]["alive"], TT["predictive"]["followed"]),
             "%d of %d eligible workloads" % (TT["generative"]["alive"], TT["generative"]["followed"]),
