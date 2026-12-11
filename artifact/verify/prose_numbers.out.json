@@ -982,7 +982,7 @@
    "sections/sec5a_findings.tex",
    21,
    "wpt-small-lead-02",
-   "5.17"
+   "5.16"
   ],
   [
    "sections/sec5a_findings.tex",
@@ -1425,8 +1425,8 @@
   [
    "sections/sec5a_findings.tex",
    43,
-   "stepcost-threshold-pct",
-   "25"
+   "stepcost-threshold-factor",
+   "1.25"
   ],
   [
    "sections/sec5a_findings.tex",
@@ -1492,7 +1492,7 @@
    "sections/sec5a_findings.tex",
    46,
    "wpt-small-lead-02",
-   "5.17"
+   "5.16"
   ],
   [
    "sections/sec5a_findings.tex",
@@ -1562,6 +1562,24 @@
   ],
   [
    "sections/sec5a_findings.tex",
+   46,
+   "gen-target-top-tok-s",
+   "200"
+  ],
+  [
+   "sections/sec5a_findings.tex",
+   46,
+   "wpj-ttft",
+   "0.2"
+  ],
+  [
+   "sections/sec5a_findings.tex",
+   46,
+   "wpj-lead",
+   "3.13"
+  ],
+  [
+   "sections/sec5a_findings.tex",
    49,
    "ttft-pairs",
    "58"
@@ -1624,7 +1642,7 @@
    "sections/sec5a_findings.tex",
    49,
    "ttft-switches-near-tie",
-   "11"
+   "9"
   ],
   [
    "sections/sec5a_findings.tex",
@@ -1635,14 +1653,32 @@
   [
    "sections/sec5a_findings.tex",
    49,
-   "ttft-switches-clear",
-   "4"
+   "ttft-near-lo",
+   "5"
   ],
   [
    "sections/sec5a_findings.tex",
    49,
-   "wp-large-acc",
-   "24"
+   "ttft-near-hi",
+   "12"
+  ],
+  [
+   "sections/sec5a_findings.tex",
+   49,
+   "ttft-near-cut-lo",
+   "5"
+  ],
+  [
+   "sections/sec5a_findings.tex",
+   49,
+   "ttft-near-cut-hi",
+   "20"
+  ],
+  [
+   "sections/sec5a_findings.tex",
+   49,
+   "ttft-switches-clear",
+   "6"
   ],
   [
    "sections/sec5a_findings.tex",
@@ -1863,594 +1899,648 @@
   [
    "sections/sec5b_findings.tex",
    33,
-   "soft-hbm3-span-days",
-   "11"
+   "soft-hbm3-moe-days",
+   "2"
   ],
   [
    "sections/sec5b_findings.tex",
    33,
+   "soft-hbm3-moe-peak",
+   "1.52"
+  ],
+  [
+   "sections/sec5b_findings.tex",
+   33,
+   "soft-hbm3-moe-min",
+   "1.71"
+  ],
+  [
+   "sections/sec5b_findings.tex",
+   33,
+   "soft-hbm3-moe-max",
+   "1.86"
+  ],
+  [
+   "sections/sec5b_findings.tex",
+   34,
+   "soft-hbm3-all-days",
+   "10"
+  ],
+  [
+   "sections/sec5b_findings.tex",
+   34,
    "soft-hbm3-all-peak",
    "2.05"
   ],
   [
    "sections/sec5b_findings.tex",
-   33,
+   34,
    "soft-hbm3-all-min",
    "2.16"
   ],
   [
    "sections/sec5b_findings.tex",
-   33,
+   34,
    "soft-hbm3-all-max",
    "2.30"
   ],
   [
    "sections/sec5b_findings.tex",
-   34,
+   35,
    "soft-hbm3e-gap-days",
    "26"
   ],
   [
    "sections/sec5b_findings.tex",
-   34,
+   35,
    "soft-hbm3e-peak",
    "1.35"
   ],
   [
    "sections/sec5b_findings.tex",
-   34,
+   35,
    "soft-hbm3e-min",
    "1.24"
   ],
   [
    "sections/sec5b_findings.tex",
-   34,
+   35,
    "soft-hbm3e-max",
    "1.48"
   ],
   [
    "sections/sec5b_findings.tex",
-   43,
+   36,
+   "soft-hbm3e-opt-days",
+   "26"
+  ],
+  [
+   "sections/sec5b_findings.tex",
+   36,
+   "soft-hbm3e-opt-peak",
+   "1.72"
+  ],
+  [
+   "sections/sec5b_findings.tex",
+   36,
+   "soft-hbm3e-opt-min",
+   "1.76"
+  ],
+  [
+   "sections/sec5b_findings.tex",
+   36,
+   "soft-hbm3e-opt-max",
+   "2.04"
+  ],
+  [
+   "sections/sec5b_findings.tex",
+   45,
    "cfg-dims",
    "6"
   ],
   [
    "sections/sec5b_findings.tex",
-   43,
+   45,
    "ep-curves-v10",
    "21"
   ],
   [
    "sections/sec5b_findings.tex",
-   43,
+   45,
    "cfg-parallel-varies",
    "12"
   ],
   [
    "sections/sec5b_findings.tex",
-   43,
+   45,
    "cfg-any-varies",
    "15"
   ],
   [
    "sections/sec5b_findings.tex",
-   43,
+   45,
    "cfg-dims",
    "6"
   ],
   [
    "sections/sec5b_findings.tex",
-   43,
+   45,
    "cfg-unconfirmed",
    "2"
   ],
   [
    "sections/sec5b_findings.tex",
-   43,
+   45,
    "cfg-parallel-confirmed",
    "10"
   ],
   [
    "sections/sec5b_findings.tex",
-   43,
+   45,
    "cfg-confirmed",
    "19"
   ],
   [
    "sections/sec5b_findings.tex",
-   43,
+   45,
    "cfg-multi-tray",
    "7"
   ],
   [
    "sections/sec5b_findings.tex",
-   43,
+   45,
    "cfg-multi-threshold",
    "8"
   ],
   [
    "sections/sec5b_findings.tex",
-   43,
+   45,
    "cfg-server-varies",
    "5"
   ],
   [
    "sections/sec5b_findings.tex",
-   43,
+   45,
    "cfg-servers",
    "7"
   ],
   [
    "sections/sec5b_findings.tex",
-   43,
+   45,
    "cfg-trays",
    "6"
   ],
   [
    "sections/sec5b_findings.tex",
-   46,
+   48,
    "cfg-attn-differs",
    "10"
   ],
   [
    "sections/sec5b_findings.tex",
-   46,
+   48,
    "cfg-inst-differs",
    "11"
   ],
   [
    "sections/sec5b_findings.tex",
-   46,
+   48,
    "cfg-drafter-differs",
    "6"
   ],
   [
    "sections/sec5b_findings.tex",
-   46,
+   48,
    "cfg-ex-techniques",
    "3"
   ],
   [
    "sections/sec5b_findings.tex",
-   46,
+   48,
    "cfg-ex-acc",
    "48"
   ],
   [
    "sections/sec5b_findings.tex",
-   46,
+   48,
    "cfg-ex-low-cmax",
    "80"
   ],
   [
    "sections/sec5b_findings.tex",
-   46,
+   48,
    "cfg-ex-low-w-min",
    "3"
   ],
   [
    "sections/sec5b_findings.tex",
-   46,
+   48,
    "cfg-ex-low-w-max",
    "5"
   ],
   [
    "sections/sec5b_findings.tex",
-   46,
+   48,
    "cfg-ex-low-acc",
    "8"
   ],
   [
    "sections/sec5b_findings.tex",
-   46,
+   48,
    "cfg-ex-mid-cmin",
    "192"
   ],
   [
    "sections/sec5b_findings.tex",
-   46,
+   48,
    "cfg-ex-mid-cmax",
    "384"
   ],
   [
    "sections/sec5b_findings.tex",
-   46,
+   48,
    "cfg-ex-mid-w",
    "2"
   ],
   [
    "sections/sec5b_findings.tex",
-   46,
+   48,
    "cfg-ex-mid-acc",
    "16"
   ],
   [
    "sections/sec5b_findings.tex",
-   46,
+   48,
    "cfg-ex-high-cmin",
    "448"
   ],
   [
    "sections/sec5b_findings.tex",
-   46,
+   48,
    "cfg-ex-high-acc",
    "16"
   ],
   [
    "sections/sec5b_findings.tex",
-   46,
+   48,
    "cfg-ex-low-attn",
    "8"
   ],
   [
    "sections/sec5b_findings.tex",
-   46,
+   48,
    "cfg-ex-mid-attn",
    "16"
   ],
   [
    "sections/sec5b_findings.tex",
-   46,
+   48,
    "cfg-ex-high-attn",
    "1"
   ],
   [
    "sections/sec5b_findings.tex",
-   49,
-   "cfg-ms-disagg",
-   "9"
-  ],
-  [
-   "sections/sec5b_findings.tex",
-   49,
-   "cfg-ms-engines",
-   "6"
-  ],
-  [
-   "sections/sec5b_findings.tex",
-   49,
-   "cfg-ms-engine-acc",
-   "4"
-  ],
-  [
-   "sections/sec5b_findings.tex",
-   49,
-   "cfg-ms-c",
-   "18{,}432"
-  ],
-  [
-   "sections/sec5b_findings.tex",
-   49,
-   "cfg-recur",
-   "4"
-  ],
-  [
-   "sections/sec5b_findings.tex",
-   49,
-   "cfg-sf-tp",
-   "8"
-  ],
-  [
-   "sections/sec5b_findings.tex",
-   49,
-   "cfg-sf-points",
-   "8"
-  ],
-  [
-   "sections/sec5b_findings.tex",
-   49,
-   "cfg-sf-one",
-   "32"
-  ],
-  [
-   "sections/sec5b_findings.tex",
-   49,
-   "cfg-sf-eight",
-   "8"
-  ],
-  [
-   "sections/sec5b_findings.tex",
-   49,
-   "cfg-sf-eight-points",
-   "7"
-  ],
-  [
-   "sections/sec5b_findings.tex",
-   56,
-   "ag-points",
-   "164"
-  ],
-  [
-   "sections/sec5b_findings.tex",
-   56,
-   "ag-curves",
-   "18"
-  ],
-  [
-   "sections/sec5b_findings.tex",
-   56,
-   "ag-tool-min",
-   "77"
-  ],
-  [
-   "sections/sec5b_findings.tex",
-   56,
-   "ag-tool-max",
-   "87"
-  ],
-  [
-   "sections/sec5b_findings.tex",
-   56,
-   "ag-isl-points",
-   "51"
-  ],
-  [
-   "sections/sec5b_findings.tex",
-   56,
-   "ag-isl-curves",
-   "7"
-  ],
-  [
-   "sections/sec5b_findings.tex",
-   56,
-   "ag-isl-lo",
-   "60"
-  ],
-  [
-   "sections/sec5b_findings.tex",
-   56,
-   "ag-isl-hi",
-   "80"
-  ],
-  [
-   "sections/sec5b_findings.tex",
-   56,
-   "ag-io-lo",
-   "67"
-  ],
-  [
-   "sections/sec5b_findings.tex",
-   56,
-   "ag-io-hi",
-   "207"
-  ],
-  [
-   "sections/sec5b_findings.tex",
-   56,
-   "ag-isl-pos",
-   "7"
-  ],
-  [
-   "sections/sec5b_findings.tex",
-   56,
-   "ag-rho-lo",
-   "0.82"
-  ],
-  [
-   "sections/sec5b_findings.tex",
-   56,
-   "ag-rho-hi",
-   "1.00"
-  ],
-  [
-   "sections/sec5b_findings.tex",
-   56,
-   "ag-hit-lo",
-   "95"
-  ],
-  [
-   "sections/sec5b_findings.tex",
-   56,
-   "ag-hit-hi",
-   "98"
-  ],
-  [
-   "sections/sec5b_findings.tex",
-   56,
-   "ag-hostkv",
-   "18"
-  ],
-  [
-   "sections/sec5b_findings.tex",
-   56,
-   "ag-hostkv-n",
-   "19"
-  ],
-  [
-   "sections/sec5b_findings.tex",
-   56,
-   "ag-hostkv-lo",
-   "104"
-  ],
-  [
-   "sections/sec5b_findings.tex",
-   56,
-   "ag-hostkv-hi",
-   "160"
-  ],
-  [
-   "sections/sec5b_findings.tex",
-   59,
-   "ag-pause-lo",
-   "1.6"
-  ],
-  [
-   "sections/sec5b_findings.tex",
-   59,
-   "ag-pause-hi",
-   "1.8"
-  ],
-  [
-   "sections/sec5b_findings.tex",
-   59,
-   "ag-curves",
-   "18"
-  ],
-  [
-   "sections/sec5b_findings.tex",
-   59,
-   "ag-turn-lo",
-   "0.34"
-  ],
-  [
-   "sections/sec5b_findings.tex",
-   59,
-   "ag-turn-hi",
-   "20.4"
-  ],
-  [
-   "sections/sec5b_findings.tex",
-   59,
-   "ag-inflight-c",
-   "32"
-  ],
-  [
-   "sections/sec5b_findings.tex",
-   59,
-   "ag-inflight-min",
-   "18"
-  ],
-  [
-   "sections/sec5b_findings.tex",
-   59,
-   "ag-inflight-req",
-   "6"
-  ],
-  [
-   "sections/sec5b_findings.tex",
-   59,
-   "ag-inflight-max",
-   "96"
-  ],
-  [
-   "sections/sec5b_findings.tex",
-   62,
-   "ag-ttft-qwen-lo",
-   "2"
-  ],
-  [
-   "sections/sec5b_findings.tex",
-   62,
-   "ag-ttft-qwen-hi",
-   "11"
-  ],
-  [
-   "sections/sec5b_findings.tex",
-   62,
-   "ag-ttft-kimi-lo",
-   "35"
-  ],
-  [
-   "sections/sec5b_findings.tex",
-   62,
-   "ag-ttft-kimi-hi",
-   "56"
-  ],
-  [
-   "sections/sec5b_findings.tex",
-   62,
-   "ag-e2e-below",
-   "164"
-  ],
-  [
-   "sections/sec5b_findings.tex",
-   62,
-   "ag-e2e-lo",
-   "39"
-  ],
-  [
-   "sections/sec5b_findings.tex",
-   62,
-   "ag-e2e-hi",
-   "99.9"
-  ],
-  [
-   "sections/sec5b_findings.tex",
-   62,
-   "ag-e2e-med",
-   "82"
-  ],
-  [
-   "sections/sec5b_findings.tex",
-   62,
-   "ag-wall-lo",
-   "16"
-  ],
-  [
-   "sections/sec5b_findings.tex",
-   62,
-   "ag-wall-hi",
-   "92"
-  ],
-  [
-   "sections/sec5b_findings.tex",
-   62,
-   "ag-wall-med",
-   "65"
-  ],
-  [
-   "sections/sec5b_findings.tex",
-   65,
-   "ag-checks-pass",
-   "164"
-  ],
-  [
-   "sections/sec5b_findings.tex",
-   65,
-   "ag-inline-margin",
-   "0.03"
-  ],
-  [
-   "sections/sec5b_findings.tex",
-   65,
-   "ag-swe-pass",
-   "18"
-  ],
-  [
-   "sections/sec5b_findings.tex",
-   65,
-   "ag-turns-lo",
-   "20{,}402.5"
-  ],
-  [
-   "sections/sec5b_findings.tex",
-   65,
-   "ag-turns-hi",
-   "20{,}403"
-  ],
-  [
-   "sections/sec5b_findings.tex",
-   65,
-   "ag-sha",
-   "17"
-  ],
-  [
-   "sections/sec5b_findings.tex",
-   65,
-   "ag-sha-n",
-   "18"
-  ],
-  [
-   "sections/sec5b_findings.tex",
-   68,
+   51,
    "wp-large-acc",
    "24"
   ],
   [
    "sections/sec5b_findings.tex",
-   68,
+   51,
+   "cfg-ms-disagg",
+   "9"
+  ],
+  [
+   "sections/sec5b_findings.tex",
+   51,
+   "cfg-ms-engines",
+   "6"
+  ],
+  [
+   "sections/sec5b_findings.tex",
+   51,
+   "cfg-ms-engine-acc",
+   "4"
+  ],
+  [
+   "sections/sec5b_findings.tex",
+   51,
+   "cfg-ms-c",
+   "18{,}432"
+  ],
+  [
+   "sections/sec5b_findings.tex",
+   51,
+   "cfg-recur",
+   "4"
+  ],
+  [
+   "sections/sec5b_findings.tex",
+   51,
+   "cfg-sf-tp",
+   "8"
+  ],
+  [
+   "sections/sec5b_findings.tex",
+   51,
+   "cfg-sf-points",
+   "8"
+  ],
+  [
+   "sections/sec5b_findings.tex",
+   51,
+   "cfg-sf-one",
+   "32"
+  ],
+  [
+   "sections/sec5b_findings.tex",
+   51,
+   "cfg-sf-eight",
+   "8"
+  ],
+  [
+   "sections/sec5b_findings.tex",
+   51,
+   "cfg-sf-eight-points",
+   "7"
+  ],
+  [
+   "sections/sec5b_findings.tex",
+   58,
+   "ag-points",
+   "164"
+  ],
+  [
+   "sections/sec5b_findings.tex",
+   58,
+   "ag-curves",
+   "18"
+  ],
+  [
+   "sections/sec5b_findings.tex",
+   58,
+   "ag-tool-min",
+   "77"
+  ],
+  [
+   "sections/sec5b_findings.tex",
+   58,
+   "ag-tool-max",
+   "87"
+  ],
+  [
+   "sections/sec5b_findings.tex",
+   58,
+   "ag-isl-points",
+   "51"
+  ],
+  [
+   "sections/sec5b_findings.tex",
+   58,
+   "ag-isl-curves",
+   "7"
+  ],
+  [
+   "sections/sec5b_findings.tex",
+   58,
+   "ag-isl-lo",
+   "60"
+  ],
+  [
+   "sections/sec5b_findings.tex",
+   58,
+   "ag-isl-hi",
+   "80"
+  ],
+  [
+   "sections/sec5b_findings.tex",
+   58,
+   "ag-io-lo",
+   "67"
+  ],
+  [
+   "sections/sec5b_findings.tex",
+   58,
+   "ag-io-hi",
+   "207"
+  ],
+  [
+   "sections/sec5b_findings.tex",
+   58,
+   "ag-isl-pos",
+   "7"
+  ],
+  [
+   "sections/sec5b_findings.tex",
+   58,
+   "ag-rho-lo",
+   "0.82"
+  ],
+  [
+   "sections/sec5b_findings.tex",
+   58,
+   "ag-rho-hi",
+   "1.00"
+  ],
+  [
+   "sections/sec5b_findings.tex",
+   58,
+   "ag-hit-lo",
+   "95"
+  ],
+  [
+   "sections/sec5b_findings.tex",
+   58,
+   "ag-hit-hi",
+   "98"
+  ],
+  [
+   "sections/sec5b_findings.tex",
+   58,
+   "ag-hostkv",
+   "18"
+  ],
+  [
+   "sections/sec5b_findings.tex",
+   58,
+   "ag-hostkv-n",
+   "19"
+  ],
+  [
+   "sections/sec5b_findings.tex",
+   58,
+   "ag-hostkv-lo",
+   "104"
+  ],
+  [
+   "sections/sec5b_findings.tex",
+   58,
+   "ag-hostkv-hi",
+   "160"
+  ],
+  [
+   "sections/sec5b_findings.tex",
+   61,
+   "ag-pause-lo",
+   "1.6"
+  ],
+  [
+   "sections/sec5b_findings.tex",
+   61,
+   "ag-pause-hi",
+   "1.8"
+  ],
+  [
+   "sections/sec5b_findings.tex",
+   61,
+   "ag-curves",
+   "18"
+  ],
+  [
+   "sections/sec5b_findings.tex",
+   61,
+   "ag-turn-lo",
+   "0.34"
+  ],
+  [
+   "sections/sec5b_findings.tex",
+   61,
+   "ag-turn-hi",
+   "20.4"
+  ],
+  [
+   "sections/sec5b_findings.tex",
+   61,
+   "ag-inflight-c",
+   "32"
+  ],
+  [
+   "sections/sec5b_findings.tex",
+   61,
+   "ag-inflight-min",
+   "18"
+  ],
+  [
+   "sections/sec5b_findings.tex",
+   61,
+   "ag-inflight-req",
+   "6"
+  ],
+  [
+   "sections/sec5b_findings.tex",
+   61,
+   "ag-inflight-max",
+   "96"
+  ],
+  [
+   "sections/sec5b_findings.tex",
+   64,
+   "ag-ttft-qwen-lo",
+   "2"
+  ],
+  [
+   "sections/sec5b_findings.tex",
+   64,
+   "ag-ttft-qwen-hi",
+   "11"
+  ],
+  [
+   "sections/sec5b_findings.tex",
+   64,
+   "ag-ttft-kimi-lo",
+   "35"
+  ],
+  [
+   "sections/sec5b_findings.tex",
+   64,
+   "ag-ttft-kimi-hi",
+   "56"
+  ],
+  [
+   "sections/sec5b_findings.tex",
+   64,
+   "ag-e2e-below",
+   "164"
+  ],
+  [
+   "sections/sec5b_findings.tex",
+   64,
+   "ag-e2e-lo",
+   "39"
+  ],
+  [
+   "sections/sec5b_findings.tex",
+   64,
+   "ag-e2e-hi",
+   "99.9"
+  ],
+  [
+   "sections/sec5b_findings.tex",
+   64,
+   "ag-e2e-med",
+   "82"
+  ],
+  [
+   "sections/sec5b_findings.tex",
+   64,
+   "ag-wall-lo",
+   "16"
+  ],
+  [
+   "sections/sec5b_findings.tex",
+   64,
+   "ag-wall-hi",
+   "92"
+  ],
+  [
+   "sections/sec5b_findings.tex",
+   64,
+   "ag-wall-med",
+   "65"
+  ],
+  [
+   "sections/sec5b_findings.tex",
+   67,
+   "ag-checks-pass",
+   "164"
+  ],
+  [
+   "sections/sec5b_findings.tex",
+   67,
+   "ag-inline-margin",
+   "0.03"
+  ],
+  [
+   "sections/sec5b_findings.tex",
+   67,
+   "ag-swe-pass",
+   "18"
+  ],
+  [
+   "sections/sec5b_findings.tex",
+   67,
+   "ag-turns-lo",
+   "20{,}402.5"
+  ],
+  [
+   "sections/sec5b_findings.tex",
+   67,
+   "ag-turns-hi",
+   "20{,}403"
+  ],
+  [
+   "sections/sec5b_findings.tex",
+   67,
+   "ag-sha",
+   "17"
+  ],
+  [
+   "sections/sec5b_findings.tex",
+   67,
+   "ag-sha-n",
+   "18"
+  ],
+  [
+   "sections/sec5b_findings.tex",
+   70,
+   "wp-large-acc",
+   "24"
+  ],
+  [
+   "sections/sec5b_findings.tex",
+   70,
    "gen-target-top-tok-s",
    "200"
   ],
   [
    "sections/sec5b_findings.tex",
-   68,
+   70,
    "wp-small-acc",
    "4"
   ],
   [
    "sections/sec5b_findings.tex",
-   68,
+   70,
    "wpj-ttft",
    "0.2"
   ],
@@ -4372,39 +4462,27 @@
   ],
   [
    "sections/sec5a_findings.tex",
-   12,
-   "one",
-   "Measuring serving this way changes what a result says about a system. The \\val{ep-curves} load curves of Section~\\ref{sec:intro} hold \\val{e"
-  ],
-  [
-   "sections/sec5a_findings.tex",
-   21,
-   "Three",
-   "\\caption{Three readings of the same submitted points. (a)~Throughput per provisioned kilowatt of the \\val{views-ds-curves} DeepSeek-V4.1-Fla"
-  ],
-  [
-   "sections/sec5a_findings.tex",
    21,
    "four",
-   "\\caption{Three readings of the same submitted points. (a)~Throughput per provisioned kilowatt of the \\val{views-ds-curves} DeepSeek-V4.1-Fla"
+   "\\caption{Comparisons that change with the latency target. (a)~Throughput per provisioned kilowatt of the \\val{views-ds-curves} DeepSeek-V4.1"
   ],
   [
    "sections/sec5a_findings.tex",
    21,
    "eight",
-   "\\caption{Three readings of the same submitted points. (a)~Throughput per provisioned kilowatt of the \\val{views-ds-curves} DeepSeek-V4.1-Fla"
+   "\\caption{Comparisons that change with the latency target. (a)~Throughput per provisioned kilowatt of the \\val{views-ds-curves} DeepSeek-V4.1"
   ],
   [
    "sections/sec5a_findings.tex",
    21,
    "one",
-   "\\caption{Three readings of the same submitted points. (a)~Throughput per provisioned kilowatt of the \\val{views-ds-curves} DeepSeek-V4.1-Fla"
+   "\\caption{Comparisons that change with the latency target. (a)~Throughput per provisioned kilowatt of the \\val{views-ds-curves} DeepSeek-V4.1"
   ],
   [
    "sections/sec5a_findings.tex",
    21,
    "three",
-   "\\caption{Three readings of the same submitted points. (a)~Throughput per provisioned kilowatt of the \\val{views-ds-curves} DeepSeek-V4.1-Fla"
+   "\\caption{Comparisons that change with the latency target. (a)~Throughput per provisioned kilowatt of the \\val{views-ds-curves} DeepSeek-V4.1"
   ],
   [
    "sections/sec5a_findings.tex",
@@ -4434,49 +4512,37 @@
    "sections/sec5a_findings.tex",
    31,
    "two",
-   "Consider a choice between two deployments of one platform by one submitter, Sub-A's HBM4 trays with \\val{wp-small-acc} and with \\val{wp-larg"
-  ],
-  [
-   "sections/sec5a_findings.tex",
-   31,
-   "one",
-   "Consider a choice between two deployments of one platform by one submitter, Sub-A's HBM4 trays with \\val{wp-small-acc} and with \\val{wp-larg"
-  ],
-  [
-   "sections/sec5a_findings.tex",
-   31,
-   "one",
-   "Consider a choice between two deployments of one platform by one submitter, Sub-A's HBM4 trays with \\val{wp-small-acc} and with \\val{wp-larg"
+   "The two deployments of Sub-A's HBM4 trays in the opening, with \\val{wp-small-acc} and with \\val{wp-large-acc} accelerators, show how (Figure"
   ],
   [
    "sections/sec5a_findings.tex",
    31,
    "two",
-   "Consider a choice between two deployments of one platform by one submitter, Sub-A's HBM4 trays with \\val{wp-small-acc} and with \\val{wp-larg"
+   "The two deployments of Sub-A's HBM4 trays in the opening, with \\val{wp-small-acc} and with \\val{wp-large-acc} accelerators, show how (Figure"
   ],
   [
    "sections/sec5a_findings.tex",
    31,
    "one",
-   "Consider a choice between two deployments of one platform by one submitter, Sub-A's HBM4 trays with \\val{wp-small-acc} and with \\val{wp-larg"
+   "The two deployments of Sub-A's HBM4 trays in the opening, with \\val{wp-small-acc} and with \\val{wp-large-acc} accelerators, show how (Figure"
   ],
   [
    "sections/sec5a_findings.tex",
    31,
    "five",
-   "Consider a choice between two deployments of one platform by one submitter, Sub-A's HBM4 trays with \\val{wp-small-acc} and with \\val{wp-larg"
+   "The two deployments of Sub-A's HBM4 trays in the opening, with \\val{wp-small-acc} and with \\val{wp-large-acc} accelerators, show how (Figure"
   ],
   [
    "sections/sec5a_findings.tex",
    31,
    "two",
-   "Consider a choice between two deployments of one platform by one submitter, Sub-A's HBM4 trays with \\val{wp-small-acc} and with \\val{wp-larg"
+   "The two deployments of Sub-A's HBM4 trays in the opening, with \\val{wp-small-acc} and with \\val{wp-large-acc} accelerators, show how (Figure"
   ],
   [
    "sections/sec5a_findings.tex",
    31,
    "two",
-   "Consider a choice between two deployments of one platform by one submitter, Sub-A's HBM4 trays with \\val{wp-small-acc} and with \\val{wp-larg"
+   "The two deployments of Sub-A's HBM4 trays in the opening, with \\val{wp-small-acc} and with \\val{wp-large-acc} accelerators, show how (Figure"
   ],
   [
    "sections/sec5a_findings.tex",
@@ -4672,12 +4738,6 @@
   ],
   [
    "sections/sec5b_findings.tex",
-   20,
-   "one",
-   "These shifts exceed what separates results that share a stack. The \\val{soft-control-pairs} pairs of different submitters' curves that decla"
-  ],
-  [
-   "sections/sec5b_findings.tex",
    24,
    "two",
    "\\caption{Software on fixed hardware. Sub-B's DeepSeek-V4.1-Flash curves on two eight-accelerator servers, each later curve over its server's"
@@ -4690,111 +4750,141 @@
   ],
   [
    "sections/sec5b_findings.tex",
-   43,
-   "one",
-   "Within a v1.0 curve, the model, dataset, software stack, benchmark seeds, and provisioned hardware with its power rating stay fixed, and at "
+   24,
+   "two",
+   "\\caption{Software on fixed hardware. Sub-B's DeepSeek-V4.1-Flash curves on two eight-accelerator servers, each later curve over its server's"
   ],
   [
    "sections/sec5b_findings.tex",
-   43,
+   45,
    "one",
-   "Within a v1.0 curve, the model, dataset, software stack, benchmark seeds, and provisioned hardware with its power rating stay fixed, and at "
+   "Within a v1.0 curve, the model, dataset, software stack, benchmark seeds, and provisioned hardware with its power rating stay fixed, while e"
   ],
   [
    "sections/sec5b_findings.tex",
-   43,
+   45,
    "one",
-   "Within a v1.0 curve, the model, dataset, software stack, benchmark seeds, and provisioned hardware with its power rating stay fixed, and at "
+   "Within a v1.0 curve, the model, dataset, software stack, benchmark seeds, and provisioned hardware with its power rating stay fixed, while e"
   ],
   [
    "sections/sec5b_findings.tex",
-   43,
+   45,
    "one",
-   "Within a v1.0 curve, the model, dataset, software stack, benchmark seeds, and provisioned hardware with its power rating stay fixed, and at "
+   "Within a v1.0 curve, the model, dataset, software stack, benchmark seeds, and provisioned hardware with its power rating stay fixed, while e"
   ],
   [
    "sections/sec5b_findings.tex",
-   43,
+   45,
+   "one",
+   "Within a v1.0 curve, the model, dataset, software stack, benchmark seeds, and provisioned hardware with its power rating stay fixed, while e"
+  ],
+  [
+   "sections/sec5b_findings.tex",
+   45,
    "eight",
-   "Within a v1.0 curve, the model, dataset, software stack, benchmark seeds, and provisioned hardware with its power rating stay fixed, and at "
+   "Within a v1.0 curve, the model, dataset, software stack, benchmark seeds, and provisioned hardware with its power rating stay fixed, while e"
   ],
   [
    "sections/sec5b_findings.tex",
-   46,
+   48,
    "one",
    "Comparing each curve's lowest and highest load points gives one direction. On all \\val{cfg-attn-differs} curves whose attention split differ"
   ],
   [
    "sections/sec5b_findings.tex",
-   46,
+   48,
    "two",
    "Comparing each curve's lowest and highest load points gives one direction. On all \\val{cfg-attn-differs} curves whose attention split differ"
   ],
   [
    "sections/sec5b_findings.tex",
-   46,
+   48,
    "one",
    "Comparing each curve's lowest and highest load points gives one direction. On all \\val{cfg-attn-differs} curves whose attention split differ"
   ],
   [
    "sections/sec5b_findings.tex",
-   46,
+   48,
    "one",
    "Comparing each curve's lowest and highest load points gives one direction. On all \\val{cfg-attn-differs} curves whose attention split differ"
   ],
   [
    "sections/sec5b_findings.tex",
-   49,
+   51,
    "one",
-   "Disaggregation is itself a per-point choice. Sub-A's HBM4 DeepSeek-V4.1-Flash deployment of Section~\\ref{sec:findings-modelview} runs separa"
+   "Disaggregation is itself a per-point choice. Sub-A's \\val{wp-large-acc}-accelerator HBM4 DeepSeek-V4.1-Flash deployment of Section~\\ref{sec:"
   ],
   [
    "sections/sec5b_findings.tex",
-   49,
+   51,
    "one",
-   "Disaggregation is itself a per-point choice. Sub-A's HBM4 DeepSeek-V4.1-Flash deployment of Section~\\ref{sec:findings-modelview} runs separa"
+   "Disaggregation is itself a per-point choice. Sub-A's \\val{wp-large-acc}-accelerator HBM4 DeepSeek-V4.1-Flash deployment of Section~\\ref{sec:"
   ],
   [
    "sections/sec5b_findings.tex",
-   49,
+   51,
    "eight",
-   "Disaggregation is itself a per-point choice. Sub-A's HBM4 DeepSeek-V4.1-Flash deployment of Section~\\ref{sec:findings-modelview} runs separa"
+   "Disaggregation is itself a per-point choice. Sub-A's \\val{wp-large-acc}-accelerator HBM4 DeepSeek-V4.1-Flash deployment of Section~\\ref{sec:"
   ],
   [
    "sections/sec5b_findings.tex",
-   56,
+   58,
    "One",
    "In Gen~III agentic serving each turn carries the context of the turns before it, and decode reads the model weights and that cached context "
   ],
   [
    "sections/sec5b_findings.tex",
-   59,
+   61,
    "one",
    "A simulated user alternates between a turn in flight and a pause before its next turn. Throughput and E2E interactivity divide the same outp"
   ],
   [
    "sections/sec5b_findings.tex",
-   59,
+   61,
    "two",
    "A simulated user alternates between a turn in flight and a pause before its next turn. Throughput and E2E interactivity divide the same outp"
   ],
   [
    "sections/sec5b_findings.tex",
-   65,
+   67,
    "three",
    "All \\val{ag-checks-pass} points pass the three accuracy checks of Section~\\ref{sec:endpoints-sessions}, the closest inline score by \\val{ag-"
   ],
   [
    "sections/sec5b_findings.tex",
-   65,
+   67,
    "four",
    "All \\val{ag-checks-pass} points pass the three accuracy checks of Section~\\ref{sec:endpoints-sessions}, the closest inline score by \\val{ag-"
   ],
   [
    "sections/sec5b_findings.tex",
-   65,
+   67,
    "one",
    "All \\val{ag-checks-pass} points pass the three accuracy checks of Section~\\ref{sec:endpoints-sessions}, the closest inline score by \\val{ag-"
+  ],
+  [
+   "sections/sec5b_findings.tex",
+   70,
+   "one",
+   "Read together, these views show that a v1.0 result describes one deployment at one load on one software date, and that the choice of Section"
+  ],
+  [
+   "sections/sec5b_findings.tex",
+   70,
+   "one",
+   "Read together, these views show that a v1.0 result describes one deployment at one load on one software date, and that the choice of Section"
+  ],
+  [
+   "sections/sec5b_findings.tex",
+   70,
+   "one",
+   "Read together, these views show that a v1.0 result describes one deployment at one load on one software date, and that the choice of Section"
+  ],
+  [
+   "sections/sec5b_findings.tex",
+   70,
+   "two",
+   "Read together, these views show that a v1.0 result describes one deployment at one load on one software date, and that the choice of Section"
   ],
   [
    "sections/sec6_discussion.tex",
@@ -5310,13 +5400,13 @@
   ],
   [
    "sections/sec5b_findings.tex",
-   59,
+   61,
    "35B",
    "A simulated user alternates between a turn in flight and a pause before its next turn. Throughput and E2E interactivity divide the same outp"
   ],
   [
    "sections/sec5b_findings.tex",
-   62,
+   64,
    "35B",
    "Measured at the client, the time to first token, which includes queueing and prefill, takes \\val{ag-ttft-qwen-lo} to \\val{ag-ttft-qwen-hi}\\%"
   ],
@@ -6127,6 +6217,11 @@
   ],
   [
    "sections/sec5a_findings.tex",
+   12,
+   "v1"
+  ],
+  [
+   "sections/sec5a_findings.tex",
    21,
    "a"
   ],
@@ -6308,11 +6403,6 @@
   [
    "sections/sec5a_findings.tex",
    49,
-   "Sub-A"
-  ],
-  [
-   "sections/sec5a_findings.tex",
-   49,
    "HBM3e"
   ],
   [
@@ -6422,6 +6512,11 @@
   ],
   [
    "sections/sec5b_findings.tex",
+   20,
+   "HBM3"
+  ],
+  [
+   "sections/sec5b_findings.tex",
    24,
    "Sub-B"
   ],
@@ -6433,96 +6528,116 @@
   [
    "sections/sec5b_findings.tex",
    34,
+   "HBM3"
+  ],
+  [
+   "sections/sec5b_findings.tex",
+   35,
    "HBM3e"
   ],
   [
    "sections/sec5b_findings.tex",
-   43,
+   36,
+   "HBM3e"
+  ],
+  [
+   "sections/sec5b_findings.tex",
+   36,
+   "FP8"
+  ],
+  [
+   "sections/sec5b_findings.tex",
+   45,
    "v1"
   ],
   [
    "sections/sec5b_findings.tex",
-   43,
+   45,
    "b"
   ],
   [
    "sections/sec5b_findings.tex",
-   46,
+   48,
    "Sub-A"
   ],
   [
    "sections/sec5b_findings.tex",
-   46,
+   48,
    "HBM3e"
   ],
   [
    "sections/sec5b_findings.tex",
-   46,
+   48,
    "a"
   ],
   [
    "sections/sec5b_findings.tex",
-   46,
+   48,
    "Sub-C"
   ],
   [
    "sections/sec5b_findings.tex",
-   46,
+   48,
    "Sub-E"
   ],
   [
    "sections/sec5b_findings.tex",
-   46,
+   48,
    "Sub-A"
   ],
   [
    "sections/sec5b_findings.tex",
-   49,
+   51,
    "Sub-A"
   ],
   [
    "sections/sec5b_findings.tex",
-   49,
+   51,
    "HBM4"
   ],
   [
    "sections/sec5b_findings.tex",
-   49,
+   51,
    "Sub-A"
   ],
   [
    "sections/sec5b_findings.tex",
-   49,
+   51,
    "HBM4"
   ],
   [
    "sections/sec5b_findings.tex",
-   49,
+   51,
    "Sub-F"
   ],
   [
    "sections/sec5b_findings.tex",
-   56,
+   58,
    "Gen III"
   ],
   [
    "sections/sec5b_findings.tex",
-   56,
+   58,
    "v1"
   ],
   [
    "sections/sec5b_findings.tex",
-   59,
+   61,
    "Sub-A"
   ],
   [
    "sections/sec5b_findings.tex",
-   59,
+   61,
    "HBM4"
   ],
   [
    "sections/sec5b_findings.tex",
-   68,
+   70,
+   "v1"
+  ],
+  [
+   "sections/sec5b_findings.tex",
+   70,
    "P90"
   ],
   [
