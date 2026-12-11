@@ -202,6 +202,7 @@ step interactivity/analysis     artifact/analyses/interactivity/analysis.py     
 step stepcost/analysis          artifact/analyses/stepcost/analysis.py          # interactivity/results.json; execs the findings-curves loader prefix
 step suites_state/analysis      artifact/analyses/suites_state/analysis.py      # corpus, lesson1, endpoints, session_workload, findings-work results.json (read)
 step crossings/analysis         artifact/analyses/crossings/analysis.py         # interactivity, endpoints results.json (read)
+step surface/analysis           artifact/analyses/surface/analysis.py           # corpus, interactivity, endpoints results.json (read; asserts against interactivity)
 step curve_cost/analysis        artifact/analyses/curve_cost/analysis.py        # endpoints results.json + data/raw result_summary.json
 step views/analysis             artifact/analyses/views/analysis.py             # endpoints, interactivity results.json + data/raw per-point files (Section V)
 step software/analysis          artifact/analyses/software/analysis.py          # data/raw v1.0 per-point files; endpoints labels (Section V-C)

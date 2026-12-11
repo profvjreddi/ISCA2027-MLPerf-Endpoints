@@ -2177,3 +2177,221 @@
   path: matched_min_over_later_curves.value
   format: {decimals: 2}
   what: smallest matched-rate gain over the four later curves
+- key: ep-submitters
+  unit: corpus
+  path: ep_submitters_distinct.value
+  what: distinct Endpoints submitters, v0.7 and v1.0
+- key: deploy-cloud-curves
+  unit: surface
+  path: deployment_curves.value.cloud
+  what: Endpoints curves (v0.7 and v1.0) measuring rented cloud infrastructure
+- key: deploy-onprem-curves
+  unit: surface
+  path: deployment_curves.value.on_prem
+  what: Endpoints curves (v0.7 and v1.0) measuring on-premises systems
+- key: deploy-cloud-points
+  unit: surface
+  path: deployment_points.value.cloud
+  what: load points of the cloud-hosted curves
+- key: deploy-cloud-submitters
+  unit: surface
+  path: deployment_submitters.value.cloud
+  what: submitters with a cloud-hosted curve
+- key: deploy-cloud-curves-v10
+  unit: surface
+  path: 'deployment_curves_by_release.value.cloud["v1.0"]'
+  what: v1.0 curves measuring rented cloud infrastructure
+- key: surf-peak-ttft-p90-median-s
+  unit: surface
+  path: mt_peak_ttft_p90_s.value.median
+  format: {decimals: 0}
+  what: median over multi-turn curves of P90 TTFT at the peak-throughput point, seconds
+- key: surf-peak-ttft-p90-max-s
+  unit: surface
+  path: mt_peak_ttft_p90_s.value.max
+  format: {decimals: 0}
+  what: largest P90 TTFT at a multi-turn curve's peak-throughput point, seconds
+- key: surf-low-ttft-p90-median-s
+  unit: surface
+  path: mt_lowest_conc_ttft_p90_s.value.median
+  format: {decimals: 1}
+  what: median over multi-turn curves of P90 TTFT at the lowest-concurrency point, seconds
+- key: surf-ttft-falls-curves
+  unit: surface
+  path: curves_ttft_falls_with_load.value
+  what: v1.0 curves on which P90 TTFT falls by a tenth or more from one load point to the next higher-concurrency one
+- key: surf-pair-comparisons
+  unit: surface
+  path: pair_comparisons.value
+  what: same-model multi-turn curve comparisons at a shared preset per-user target
+- key: surf-pair-curve-pairs
+  unit: surface
+  path: pair_comparisons_curve_pairs.value
+  what: same-model multi-turn curve pairs behind those comparisons
+- key: surf-leader-slower-ttft
+  unit: surface
+  path: pair_leader_slower_ttft.value
+  what: comparisons in which the higher-throughput curve has P90 TTFT at least 1.1 times the other's
+- key: surf-g2-50-tps-ratio
+  unit: surface
+  path: 'gen_pairs_ttft.value.G2["50"].tps_ratio'
+  format: {decimals: 1}
+  what: DeepSeek-V4.1-Flash generation pair, HBM4 over HBM3e throughput at 50 tok/s/user (interpolated)
+- key: surf-g2-50-ttft-ratio
+  unit: surface
+  path: 'gen_pairs_ttft.value.G2["50"].ttft90_ratio'
+  format: {decimals: 1}
+  what: same pair, HBM4 over HBM3e P90 TTFT at 50 tok/s/user (interpolated)
+- key: surf-g2-100-tps-ratio
+  unit: surface
+  path: 'gen_pairs_ttft.value.G2["100"].tps_ratio'
+  format: {decimals: 1}
+  what: same pair, HBM4 over HBM3e throughput at 100 tok/s/user (interpolated)
+- key: surf-g2-100-ttft-ratio
+  unit: surface
+  path: 'gen_pairs_ttft.value.G2["100"].ttft90_ratio'
+  format: {decimals: 1}
+  what: same pair, HBM4 over HBM3e P90 TTFT at 100 tok/s/user (interpolated)
+- key: surf-g2-100-ttft-older-s
+  unit: surface
+  path: 'gen_pairs_ttft.value.G2["100"].ttft90_s_older'
+  format: {decimals: 1}
+  what: same pair, HBM3e P90 TTFT at 100 tok/s/user, seconds (interpolated)
+- key: surf-g2-100-ttft-newer-s
+  unit: surface
+  path: 'gen_pairs_ttft.value.G2["100"].ttft90_s_newer'
+  format: {decimals: 1}
+  what: same pair, HBM4 P90 TTFT at 100 tok/s/user, seconds (interpolated)
+- key: rng-regions-all
+  unit: surface
+  path: range_regions_all_four.value
+  what: v1.0 curves with at least one point in each of the four concurrency regions
+- key: rng-points-min
+  unit: surface
+  path: range_summary.value.points_min
+  what: fewest load points on a v1.0 curve
+- key: rng-points-max
+  unit: surface
+  path: range_summary.value.points_max
+  what: most load points on a v1.0 curve
+- key: rng-conc-span-min
+  unit: surface
+  path: range_summary.value.conc_span_min
+  format: {decimals: 0}
+  what: smallest ratio of highest to lowest concurrency on a v1.0 curve
+- key: rng-conc-span-max
+  unit: surface
+  path: range_summary.value.conc_span_max
+  format: {decimals: 0, sep: "{,}"}
+  what: largest ratio of highest to lowest concurrency on a v1.0 curve
+- key: rng-tps-span-min
+  unit: surface
+  path: range_summary.value.tps_span_min
+  format: {decimals: 1}
+  what: smallest ratio of peak throughput to throughput at the lowest concurrency on a v1.0 curve
+- key: rng-tps-span-median
+  unit: surface
+  path: range_summary.value.tps_span_median
+  format: {decimals: 0}
+  what: median over v1.0 curves of peak throughput over throughput at the lowest concurrency
+- key: rng-tps-span-max
+  unit: surface
+  path: range_summary.value.tps_span_max
+  format: {decimals: 0}
+  what: largest ratio of peak throughput to throughput at the lowest concurrency on a v1.0 curve
+- key: rng-peak-tps-min
+  unit: surface
+  path: range_summary.value.peak_tps_min
+  format: {decimals: 0}
+  what: lowest peak throughput of a v1.0 curve (the CPU curve), output tokens per second
+- key: rng-peak-tps-max
+  unit: surface
+  path: range_summary.value.peak_tps_max
+  format: {decimals: 0, sep: "{,}"}
+  what: highest peak throughput of a v1.0 curve (a GPT-OSS-120B curve on 72 accelerators), output tokens per second
+- key: rng-peak-tps-ratio
+  unit: surface
+  path: range_summary.value.peak_tps_max_over_min
+  format: {decimals: 0, sep: "{,}"}
+  what: highest over lowest peak throughput among v1.0 curves
+- key: rng-accelerators-max
+  unit: surface
+  path: range_summary.value.accelerators_max
+  what: most accelerators provisioned on a v1.0 curve
+- key: cpu-same-acc-curves
+  unit: surface
+  path: cpu_vs_same_model.value.accelerator_curves
+  what: accelerator curves of the CPU curve's model (Qwen3.6-35B-A3B)
+- key: cpu-same-cpu-max-rate
+  unit: surface
+  path: cpu_vs_same_model.value.cpu_max_per_user_rate
+  format: {decimals: 0}
+  what: highest whole-turn per-user rate on the CPU curve, tokens per second per user
+- key: cpu-same-acc-min-rate
+  unit: surface
+  path: cpu_vs_same_model.value.accelerator_min_per_user_rate
+  format: {decimals: 0}
+  what: lowest whole-turn per-user rate on the same model's accelerator curves, tokens per second per user
+- key: cpu-same-peak-ratio-min
+  unit: surface
+  path: cpu_vs_same_model.value.peak_ratio_min
+  format: {decimals: 0}
+  what: smallest ratio of a same-model accelerator curve's peak throughput to the CPU curve's
+- key: cpu-same-peak-ratio-max
+  unit: surface
+  path: cpu_vs_same_model.value.peak_ratio_max
+  format: {decimals: 0}
+  what: largest ratio of a same-model accelerator curve's peak throughput to the CPU curve's
+- key: cpu-same-perkw-ratio-min
+  unit: surface
+  path: cpu_vs_same_model.value.per_kw_ratio_min
+  format: {decimals: 0}
+  what: smallest ratio of peak throughput per provisioned kW, same-model accelerator curve over the CPU curve
+- key: cpu-same-perkw-ratio-max
+  unit: surface
+  path: cpu_vs_same_model.value.per_kw_ratio_max
+  format: {decimals: 0}
+  what: largest ratio of peak throughput per provisioned kW, same-model accelerator curve over the CPU curve
+- key: sla-bound-s
+  unit: surface
+  path: ttft_bound_printed_s.value
+  format: {decimals: 1}
+  what: illustrative P90 TTFT service level, seconds (authors' choice)
+- key: sla-g3-bound-ratio
+  unit: surface
+  path: gen_pairs_perkw_bound.value.G3.ratio_bound
+  format: {decimals: 1}
+  what: Kimi K3 generation pair, HBM4 over HBM3e best throughput per provisioned kW among points within the TTFT bound
+- key: sla-g3-none-ratio
+  unit: surface
+  path: gen_pairs_perkw_bound.value.G3.ratio_none
+  format: {decimals: 2}
+  what: same pair, best throughput per provisioned kW with no TTFT bound
+- key: sla-g2-bound-ratio
+  unit: surface
+  path: gen_pairs_perkw_bound.value.G2.ratio_bound
+  format: {decimals: 2}
+  what: DeepSeek-V4.1-Flash generation pair, HBM4 over HBM3e best throughput per provisioned kW within the TTFT bound
+- key: sla-g2-none-ratio
+  unit: surface
+  path: gen_pairs_perkw_bound.value.G2.ratio_none
+  format: {decimals: 2}
+  what: same pair, best throughput per provisioned kW with no TTFT bound
+- key: xs-same-size-pairs
+  unit: surface
+  path: crossings_same_class_size.value.pairs
+  what: cross-submitter same-model curve pairs on the same accelerator class and count
+- key: xs-same-size-crossing
+  unit: surface
+  path: crossings_same_class_size.value.crossing
+  what: of those pairs, the ones whose step frontiers cross
+- key: surf-ttft-slower-factor
+  unit: surface
+  path: ttft_thresholds.value.worse
+  format: {decimals: 1}
+  what: P90 TTFT factor at which the throughput leader counts as slower to first token
+- key: surf-ttft-drop-factor
+  unit: surface
+  path: ttft_thresholds.value.drop
+  format: {decimals: 1}
+  what: P90 TTFT factor of a fall between adjacent load points

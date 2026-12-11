@@ -115,7 +115,8 @@ stage 2b  analyses that read only data/raw                corpus, endpoints, fin
                                                           sources/repo_cache, not data/raw)
 stage 2c  analyses that read another unit                 session_workload, range, interactivity, stepcost
                                                           (after interactivity), suites_state, crossings,
-                                                          curve_cost, pools_inuse, precision_history, generations
+                                                          surface, curve_cost, pools_inuse, precision_history,
+                                                          generations
 stage 2d  repro/write_unit_inputs.py                      analyses/<unit>/inputs.json from the file trace
 stage 3   figures/*/plot.py (fig01, fig02, fig03,         outputs + provenance.yml
           fig04, fig07, fig08),
